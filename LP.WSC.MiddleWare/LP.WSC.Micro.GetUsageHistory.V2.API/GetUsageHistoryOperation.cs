@@ -1076,6 +1076,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                                                         {
                                                             arg1.Calls,
                                                             ServiceType = c ?? (arg1.Calls.countertypename == "PAYG" ? new Service() { ChargingType = eServiceChargingType.PAYG } : new Service() { ChargingType = eServiceChargingType.Other }) /*{ ChargingType = eServiceChargingType.NonRenewableBundle }*/
+                                                            
                                                         }).ToList()
                                                         .GroupBy(l => l.ServiceType.ChargingType)
                                                         .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => v.Calls.amount).Value);
@@ -1179,6 +1180,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == number.RegId);
                 DateTime FromDate = user.DateTime ?? DateTime.Now;
                 DateTime ToDate = DateTime.Now;
+                DateTime FromDateNew = DateTime.Now;
                 ResultCode resultCode = new ResultCode();
                 List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
@@ -1187,24 +1189,29 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
                 if (user.ID == FatherRegidInt || access != null)
                 {
-                    using (POPlanServices client = new POPlanServices())
-                    {
-                        renewalHistoryList = client.GetSubscriptionActionHistory(MSISDN, user.DateTime ?? DateTime.Now, DateTime.Now, false, false, out resultCode);
-                    }
+                    //using (POPlanServices client = new POPlanServices())
+                    //{
+                    //    renewalHistoryList = client.GetSubscriptionActionHistory(MSISDN, user.DateTime ?? DateTime.Now, DateTime.Now, false, false, out resultCode);
+                    //}
                     List<string> planRenewalActionsList = _planRenewalActions.Split(',').ToList();
-                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
-                    {
+                    //if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                    //{
                         renewalHistoryList = renewalHistoryList.Where(p => planRenewalActionsList.Contains(p.Action)).OrderByDescending(p => p.ActionDateTime).ToList();
-                        if (filterId == (int)FilterIdType.CurrentMonth && renewalHistoryList.Count >= 1)
+                        if (filterId == (int)FilterIdType.CurrentMonth /*&& renewalHistoryList.Count >= 1*/)
                         {
-                            FromDate = renewalHistoryList.FirstOrDefault().ActionDateTime;
-                            ToDate = DateTime.Now;
-                        }
-                        else if (filterId == (int)FilterIdType.LastMonth && renewalHistoryList.Count >= 2)
+                        var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
+
+                        FromDate = firstDayOfMonth;
+
+                        ToDate = DateTime.Now;
+                    }
+                        else if (filterId == (int)FilterIdType.LastMonth /*&& renewalHistoryList.Count >= 2*/)
                         {
-                            FromDate = renewalHistoryList.Skip(1).FirstOrDefault().ActionDateTime;
-                            ToDate = renewalHistoryList.FirstOrDefault().ActionDateTime;
-                        }
+                        var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
+                        FromDate = firstDayOfMonth.AddMonths(-1);
+                        var lastDayOfMonth = FromDate.AddMonths(1).AddDays(-1);
+                        ToDate = lastDayOfMonth;
+                    }
                         else if (filterId == (int)FilterIdType.AllTime)
                         {
                             FromDate = user.DateTime ?? DateTime.Now;
@@ -1223,7 +1230,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                                 ToDate = DateTime.Now;
                             }
                         }
-                    }
+                    //}
                     int response = 0;
                     Response = GetAccountHistoryByType_Details(FromDate.ToString(DATE_TIME_FORMAT), ToDate.ToString(DATE_TIME_FORMAT), eEventType.all.ToString(), MSISDN, planTypes, out response);
 
@@ -1242,119 +1249,119 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             }
         }
 
-        public UsageDailyDetails_Response GetUsageDailyDetails(string planTypes, string MSISDN, int filterId)
-        {
-            UsageDailyDetails_Response Response = new UsageDailyDetails_Response();
-            string Email = string.Empty;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            {
-                Email = ClientContext.Instance["Email"].Trim();
-            }
-            else
-            {
-                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return Response;
-            }
-            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-            // int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            using (WSCEntities db = new WSCEntities())
-            {
-                Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
-                if (number == null)
-                {
-                    Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-                    return Response;
-                }
-                Registration user = db.Registration.FirstOrDefault(p => p.ID == number.RegId);
-                DateTime FromDate = user.DateTime ?? DateTime.Now;
-                DateTime ToDate = DateTime.Now;
-                ResultCode resultCode = new ResultCode();
-                List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
-                string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
-                var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
-                if (user.ID == FatherRegidInt || access != null)
-                {
-                    using (POPlanServices client = new POPlanServices())
-                    {
-                        renewalHistoryList = client.GetSubscriptionActionHistory(MSISDN, user.DateTime ?? DateTime.Now, DateTime.Now, false, false, out resultCode);
-                    }
-                    List<string> planRenewalActionsList = _planRenewalActions.Split(',').ToList();
-                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
-                    {
-                        renewalHistoryList = renewalHistoryList.Where(p => planRenewalActionsList.Contains(p.Action)).OrderByDescending(p => p.ActionDateTime).ToList();
-                        if (filterId == (int)FilterIdType.CurrentMonth && renewalHistoryList.Count >= 1)
-                        {
-                            FromDate = renewalHistoryList.FirstOrDefault().ActionDateTime;
-                            ToDate = DateTime.Now;
-                        }
-                        else if (filterId == (int)FilterIdType.LastMonth && renewalHistoryList.Count >= 2)
-                        {
+        //public UsageDailyDetails_Response GetUsageDailyDetails(string planTypes, string MSISDN, int filterId)
+        //{
+        //    UsageDailyDetails_Response Response = new UsageDailyDetails_Response();
+        //    string Email = string.Empty;
+        //    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+        //    {
+        //        Email = ClientContext.Instance["Email"].Trim();
+        //    }
+        //    else
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+        //        return Response;
+        //    }
+        //    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+        //    // int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+        //        if (number == null)
+        //        {
+        //            Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+        //            return Response;
+        //        }
+        //        Registration user = db.Registration.FirstOrDefault(p => p.ID == number.RegId);
+        //        DateTime FromDate = user.DateTime ?? DateTime.Now;
+        //        DateTime ToDate = DateTime.Now;
+        //        ResultCode resultCode = new ResultCode();
+        //        List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
+        //        string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+        //        string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+        //        int FatherRegidInt = int.Parse(FatherRegid);
+        //        var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
+        //        if (user.ID == FatherRegidInt || access != null)
+        //        {
+        //            using (POPlanServices client = new POPlanServices())
+        //            {
+        //                renewalHistoryList = client.GetSubscriptionActionHistory(MSISDN, user.DateTime ?? DateTime.Now, DateTime.Now, false, false, out resultCode);
+        //            }
+        //            List<string> planRenewalActionsList = _planRenewalActions.Split(',').ToList();
+        //            if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+        //            {
+        //                renewalHistoryList = renewalHistoryList.Where(p => planRenewalActionsList.Contains(p.Action)).OrderByDescending(p => p.ActionDateTime).ToList();
+        //                if (filterId == (int)FilterIdType.CurrentMonth && renewalHistoryList.Count >= 1)
+        //                {
+        //                    FromDate = renewalHistoryList.FirstOrDefault().ActionDateTime;
+        //                    ToDate = DateTime.Now;
+        //                }
+        //                else if (filterId == (int)FilterIdType.LastMonth && renewalHistoryList.Count >= 2)
+        //                {
 
-                            FromDate = renewalHistoryList.Skip(1).FirstOrDefault().ActionDateTime;
-                            ToDate = renewalHistoryList.FirstOrDefault().ActionDateTime;
-                        }
-                        //else if (filterId == (int)FilterIdType.LastHalfHour)
-                        //{
-                        //    UsageHistoryDetailsResponse result = new UsageHistoryDetailsResponse();
-                        //    UserAccountHistoryRequest request = new UserAccountHistoryRequest();
-                        //    UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
-                        //    GetUsageHistory getUsageHistory = new GetUsageHistory();
-                        //    History NobillData = null;
-                        //    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-                        //    request.MSISDN = MSISDN;
-                        //    NobillRequest.MSISDN = request.MSISDN;
-                        //    DateTime varTime = DateTime.Now.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
-                        //    if (varTime < DateTime.Now)
-                        //    {
+        //                    FromDate = renewalHistoryList.Skip(1).FirstOrDefault().ActionDateTime;
+        //                    ToDate = renewalHistoryList.FirstOrDefault().ActionDateTime;
+        //                }
+        //                //else if (filterId == (int)FilterIdType.LastHalfHour)
+        //                //{
+        //                //    UsageHistoryDetailsResponse result = new UsageHistoryDetailsResponse();
+        //                //    UserAccountHistoryRequest request = new UserAccountHistoryRequest();
+        //                //    UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
+        //                //    GetUsageHistory getUsageHistory = new GetUsageHistory();
+        //                //    History NobillData = null;
+        //                //    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+        //                //    request.MSISDN = MSISDN;
+        //                //    NobillRequest.MSISDN = request.MSISDN;
+        //                //    DateTime varTime = DateTime.Now.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
+        //                //    if (varTime < DateTime.Now)
+        //                //    {
 
-                        //        NobillRequest.fromDate = DateTime.Now.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
-                        //        NobillRequest.toDate = DateTime.Now;
-                        //        NobillData = getUsageHistory.GetAccountHistoryByType(NobillRequest, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes)));
-                        //        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                        //        return Response;
-                        //    }
+        //                //        NobillRequest.fromDate = DateTime.Now.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
+        //                //        NobillRequest.toDate = DateTime.Now;
+        //                //        NobillData = getUsageHistory.GetAccountHistoryByType(NobillRequest, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes)));
+        //                //        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //                //        return Response;
+        //                //    }
 
-                        //}
+        //                //}
 
-                        else if (filterId == (int)FilterIdType.AllTime)
-                        {
-                            FromDate = user.DateTime ?? DateTime.Now;
-                            ToDate = DateTime.Now;
-                        }
+        //                else if (filterId == (int)FilterIdType.AllTime)
+        //                {
+        //                    FromDate = user.DateTime ?? DateTime.Now;
+        //                    ToDate = DateTime.Now;
+        //                }
 
-                        else
-                        {
-                            if (filterId == (int)FilterIdType.LastMonth)
-                            {
-                                FromDate = DateTime.Now.AddDays(-1);
-                                ToDate = DateTime.Now.AddDays(-1);
-                            }
-                            else
-                            {
-                                FromDate = user.DateTime ?? DateTime.Now;
-                                ToDate = DateTime.Now;
-                            }
-                        }
-                    }
-                    int response = 0;
-                    Response = GetAccountHistoryByType_DailyDetails(FromDate.ToString(DATE_TIME_FORMAT), ToDate.ToString(DATE_TIME_FORMAT), eEventType.all.ToString(), MSISDN, planTypes, out response);
+        //                else
+        //                {
+        //                    if (filterId == (int)FilterIdType.LastMonth)
+        //                    {
+        //                        FromDate = DateTime.Now.AddDays(-1);
+        //                        ToDate = DateTime.Now.AddDays(-1);
+        //                    }
+        //                    else
+        //                    {
+        //                        FromDate = user.DateTime ?? DateTime.Now;
+        //                        ToDate = DateTime.Now;
+        //                    }
+        //                }
+        //            }
+        //            int response = 0;
+        //            Response = GetAccountHistoryByType_DailyDetails(FromDate.ToString(DATE_TIME_FORMAT), ToDate.ToString(DATE_TIME_FORMAT), eEventType.all.ToString(), MSISDN, planTypes, out response);
 
-                    if (Response != null && response == 0)
-                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    else if (response == 1)
-                        Response.Response = (new ValidationMsg())[ResponseCode.theDifferenceBetweenFromDateAndToDateMoreThan90Day].Result;
-                    else
-                        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                }
-                else
-                {
-                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                }
-                return Response;
-            }
-        }
+        //            if (Response != null && response == 0)
+        //                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //            else if (response == 1)
+        //                Response.Response = (new ValidationMsg())[ResponseCode.theDifferenceBetweenFromDateAndToDateMoreThan90Day].Result;
+        //            else
+        //                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+        //        }
+        //        else
+        //        {
+        //            Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+        //        }
+        //        return Response;
+        //    }
+        //}
 
         internal UsageHistoryDetailsResponse GetAccountHistoryByType_Details(string fromDate, string toDate, string eventType, string msisdn, string planTypes, out int responseCode)
         {
@@ -1450,7 +1457,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         //Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
                         Unit = "milliseconds",
                         Duration = TimeSpan.FromMilliseconds(call.duration).TotalMilliseconds,
-                        Timestamp = call.localtimestamp.ToWSCFormat(),
+                        Timestamp = call.localtimestamp.ToWSCFormat(localTime: true),
                         TrafficRecordType = call.calltype == 0 ? "OutBound" : "InBound",
                         Destination = call.ano,
                         Cost = call.amount,
@@ -1467,7 +1474,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             foreach (GetSMSHistory_Result call in GetDWHData.SMSHistory)
                 SMS_UsagePlan.Add(new SMS_Details()
                 {
-                    Timestamp = call.localtimestamp.ToWSCFormat(),
+                    Timestamp = call.localtimestamp.ToWSCFormat(localTime: true),
                     TrafficRecordType = call.calltype == 0 ? "InBound" : "OutBound",
                     Destination = call.ano,
                     Cost = call.amount,
@@ -1501,7 +1508,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Value = data.Size,
                     Cost = record.amount,
                     Source = Enum.GetName(typeof(eServiceChargingType), record.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.Other),
-                    Timestamp = record.localtimestamp.ToWSCFormat()
+                    Timestamp = record.localtimestamp.ToWSCFormat(localTime: true)
 
                 });
             }
@@ -1516,7 +1523,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Value = SocialData.Size,
                     Cost = record.amount,
                     Source = Enum.GetName(typeof(eServiceChargingType), (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.Other),
-                    Timestamp = record.localtimestamp.ToWSCFormat()
+                    Timestamp = record.localtimestamp.ToWSCFormat(localTime: true)
                 });
             }
 
@@ -1541,7 +1548,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Value = RoamingData.Size,
                     Cost = record.amount,
                     Source = Enum.GetName(typeof(eServiceChargingType), (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.Other),
-                    Timestamp = record.localtimestamp.ToWSCFormat()
+                    Timestamp = record.localtimestamp.ToWSCFormat(localTime: true)
 
                 });
             }
@@ -1555,10 +1562,10 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             return result;
         }
 
-        internal UsageDailyDetails_Response GetAccountHistoryByType_DailyDetails(string fromDate, string toDate, string eventType, string msisdn, string planTypes, out int responseCode)
+        internal UsageDailyDetails_ResponseV2 GetAccountHistoryByType_DailyDetails(string fromDate, string toDate, string eventType, string msisdn, string planTypes, out int responseCode)
         {
             responseCode = 0;
-            UsageDailyDetails_Response result = new UsageDailyDetails_Response();
+            UsageDailyDetails_ResponseV2 result = new UsageDailyDetails_ResponseV2();
             UserAccountHistoryRequest request = new UserAccountHistoryRequest();
             UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
             msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
@@ -1632,7 +1639,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 AvailableServices = client.GetServices(new ServiceRequest() { MSISDN = msisdn, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.Booster, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Other, eServiceChargingType.PAYG, eServiceChargingType.Promotion, eServiceChargingType.RenewableBundle, eServiceChargingType.StandaloneRenewable } }, out resultCode);
             }
 
-            List<UsageDailyDetails> Calls_UsagePlan = new List<UsageDailyDetails>();
+            List<UsageDailyDetailsV2> Calls_UsagePlan = new List<UsageDailyDetailsV2>();
             //List<Data_Details> Data_UsagePlan = new List<Data_Details>();
             //List<SMS_Details> SMS_UsagePlan = new List<SMS_Details>();
             List<LP.WSC.DataAccess.PlanType> planType = null;
@@ -1646,7 +1653,8 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                                                             .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new
                                                             {
                                                                 arg1.Calls,
-                                                                ServiceType = c ?? (arg1.Calls.countertypename == "PAYG" ? new Service() { ChargingType = eServiceChargingType.PAYG } : new Service() { ChargingType = eServiceChargingType.Other }) /*{ ChargingType = eServiceChargingType.NonRenewableBundle }*/
+                                                                ServiceType = c ?? (arg1.Calls.countertypename == "PAYG" ? new Service() { ChargingType = eServiceChargingType.PAYG } : new Service() { ChargingType = eServiceChargingType.Other })
+                                                               
                                                             }).ToList()
                                                             .GroupBy(p => new { p.ServiceType.ChargingType, p.Calls.localtimestamp.Date }).Select(p => new
                                                             {
@@ -1658,20 +1666,20 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                                                             }).ToList())
             {
 
-                var index = Calls_UsagePlan.FindIndex(p => p.Source == call.ChargingType);
+                var index = Calls_UsagePlan.FindIndex(p => p.Timestamp == call.timestamp.ToWSCFormat(localTime: true));
                 if (call.value > 0)
                 {
                     if (index == -1)
                     {
 
-                        Calls_UsagePlan.Add(new UsageDailyDetails()
+                        Calls_UsagePlan.Add(new UsageDailyDetailsV2()
                         {
-                            Source = call.ChargingType,
-                            Data = new List<DailyDetails_Data>
+                            Timestamp = call.timestamp.ToWSCFormat(localTime: true),
+                            Usage = new List<DailyDetails_DataV2>
                     {
-                        new DailyDetails_Data()
+                        new DailyDetails_DataV2()
                             {
-                                Timestamp = call.timestamp.ToWSCFormat(localTime:true),
+                                Source = call.ChargingType,
                                 Value = call.value,
                                 Unit = call.unit
                             }
@@ -1680,9 +1688,9 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     }
                     else
                     {
-                        Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
+                        Calls_UsagePlan[index].Usage.Add(new DailyDetails_DataV2()
                         {
-                            Timestamp = call.timestamp.ToWSCFormat(localTime: true),
+                            Source = call.ChargingType,
                             Value = call.value,
                             Unit = call.unit
                         });
@@ -1711,19 +1719,19 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                                                             }).ToList())
             {
 
-                var index = Calls_UsagePlan.FindIndex(p => p.Source == call.ChargingType);
+                var index = Calls_UsagePlan.FindIndex(p => p.Timestamp == call.timestamp.ToWSCFormat(localTime: true));
                 if (call.value > 0)
                 {
                     if (index == -1)
                     {
-                        Calls_UsagePlan.Add(new UsageDailyDetails()
+                        Calls_UsagePlan.Add(new UsageDailyDetailsV2()
                         {
-                            Source = call.ChargingType,
-                            Data = new List<DailyDetails_Data>
+                            Timestamp = call.timestamp.ToWSCFormat(localTime: true),
+                            Usage = new List<DailyDetails_DataV2>
                     {
-                        new DailyDetails_Data()
+                        new DailyDetails_DataV2()
                             {
-                                Timestamp = call.timestamp.ToWSCFormat(localTime: true),
+                                Source = call.ChargingType,
                                 Value = call.value,
                                 Unit = call.unit
                             }
@@ -1732,9 +1740,9 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     }
                     else
                     {
-                        Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
+                        Calls_UsagePlan[index].Usage.Add(new DailyDetails_DataV2()
                         {
-                            Timestamp = call.timestamp.ToWSCFormat(localTime: true),
+                            Source = call.ChargingType,
                             Value = call.value,
                             Unit = call.unit
                         });
@@ -1780,18 +1788,18 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
                 if (data.Size > 0)
                 {
-                    var index = Calls_UsagePlan.FindIndex(p => p.Source == record.ChargingType);
+                    var index = Calls_UsagePlan.FindIndex(p => p.Timestamp == record.timestamp.ToWSCFormat(localTime: true));
 
                     if (index == -1)
                     {
-                        Calls_UsagePlan.Add(new UsageDailyDetails()
+                        Calls_UsagePlan.Add(new UsageDailyDetailsV2()
                         {
-                            Source = record.ChargingType,
-                            Data = new List<DailyDetails_Data>
+                            Timestamp = record.timestamp.ToWSCFormat(localTime: true),
+                            Usage = new List<DailyDetails_DataV2>
                         {
-                            new DailyDetails_Data()
+                            new DailyDetails_DataV2()
                             {
-                                Timestamp = record.timestamp.ToWSCFormat(localTime:true),
+                                 Source = record.ChargingType,
                                 Unit = data.Type,
                                 Value = data.Size
                             }
@@ -1800,9 +1808,9 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     }
                     else
                     {
-                        Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
+                        Calls_UsagePlan[index].Usage.Add(new DailyDetails_DataV2()
                         {
-                            Timestamp = record.timestamp.ToWSCFormat(localTime: true),
+                            Source = record.ChargingType,
                             Unit = data.Type,
                             Value = data.Size
                         });
@@ -1827,17 +1835,17 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
                 if (data.Size > 0)
                 {
-                    var index = Calls_UsagePlan.FindIndex(p => p.Source == record.ChargingType);
+                    var index = Calls_UsagePlan.FindIndex(p => p.Timestamp == record.timestamp.ToWSCFormat(localTime: true));
                     if (index == -1)
                     {
-                        Calls_UsagePlan.Add(new UsageDailyDetails()
+                        Calls_UsagePlan.Add(new UsageDailyDetailsV2()
                         {
-                            Source = record.ChargingType,
-                            Data = new List<DailyDetails_Data>
+                            Timestamp = record.timestamp.ToWSCFormat(localTime: true),
+                            Usage = new List<DailyDetails_DataV2>
                         {
-                            new DailyDetails_Data()
+                            new DailyDetails_DataV2()
                             {
-                                Timestamp = record.timestamp.ToWSCFormat(localTime:true),
+                                Source = record.ChargingType,
                                 Unit = data.Type,
                                 Value = data.Size
                             }
@@ -1846,9 +1854,9 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     }
                     else
                     {
-                        Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
+                        Calls_UsagePlan[index].Usage.Add(new DailyDetails_DataV2()
                         {
-                            Timestamp = record.timestamp.ToWSCFormat(localTime: true),
+                            Source = record.ChargingType,
                             Unit = data.Type,
                             Value = data.Size
                         });
@@ -1893,18 +1901,18 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 SizeType data = GetSizeType(Convert.ToDouble(record.value));
                 if (data.Size > 0)
                 {
-                    var index = Calls_UsagePlan.FindIndex(p => p.Source == record.ChargingType);
+                    var index = Calls_UsagePlan.FindIndex(p => p.Timestamp == record.timestamp.ToWSCFormat(localTime: true));
 
                     if (index == -1)
                     {
-                        Calls_UsagePlan.Add(new UsageDailyDetails()
+                        Calls_UsagePlan.Add(new UsageDailyDetailsV2()
                         {
-                            Source = record.ChargingType,
-                            Data = new List<DailyDetails_Data>
+                            Timestamp = record.timestamp.ToWSCFormat(localTime: true),
+                            Usage = new List<DailyDetails_DataV2>
                         {
-                            new DailyDetails_Data()
+                            new DailyDetails_DataV2()
                             {
-                                Timestamp = record.timestamp.ToWSCFormat(),
+                                Source = record.ChargingType,
                                 Unit = data.Type,
                                 Value = data.Size
                             }
@@ -1913,9 +1921,9 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     }
                     else
                     {
-                        Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
+                        Calls_UsagePlan[index].Usage.Add(new DailyDetails_DataV2()
                         {
-                            Timestamp = record.timestamp.ToWSCFormat(),
+                            Source = record.ChargingType,
                             Unit = data.Type,
                             Value = data.Size
                         });
@@ -1938,6 +1946,126 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             result.DailyHistory = Calls_UsagePlan;
             result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return result;
+        }
+
+
+        public UsageDailyDetails_ResponseV2 GetUsageDailyDetails(string planTypes, string MSISDN, int filterId)
+        {
+            UsageDailyDetails_ResponseV2 Response = new UsageDailyDetails_ResponseV2();
+            string Email = string.Empty;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            // int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                if (number == null)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Response;
+                }
+                Registration user = db.Registration.FirstOrDefault(p => p.ID == number.RegId);
+                DateTime FromDate = user.DateTime ?? DateTime.Now;
+                DateTime FromDateNew = DateTime.Now;
+                DateTime ToDate = DateTime.Now;
+                ResultCode resultCode = new ResultCode();
+                List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
+                string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                int FatherRegidInt = int.Parse(FatherRegid);
+                var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
+                if (user.ID == FatherRegidInt || access != null)
+                {
+                    //using (POPlanServices client = new POPlanServices())
+                    //{
+                    //    renewalHistoryList = client.GetSubscriptionActionHistory(MSISDN, user.DateTime ?? DateTime.Now, DateTime.Now, false, false, out resultCode);
+                    //}
+                    List<string> planRenewalActionsList = _planRenewalActions.Split(',').ToList();
+                    //if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                    //{
+                        renewalHistoryList = renewalHistoryList.Where(p => planRenewalActionsList.Contains(p.Action)).OrderByDescending(p => p.ActionDateTime).ToList();
+                        if (filterId == (int)FilterIdType.CurrentMonth/* && renewalHistoryList.Count >= 1*/)
+                        {
+                            var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
+                          
+                            FromDate = firstDayOfMonth;
+                            
+                            ToDate = DateTime.Now;
+                        }
+                        else if (filterId == (int)FilterIdType.LastMonth )
+                        {
+                            var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
+                            FromDate = firstDayOfMonth.AddMonths(-1); 
+                            var lastDayOfMonth = FromDate.AddMonths(1).AddDays(-1);
+                            ToDate = lastDayOfMonth;
+                        }
+                        //else if (filterId == (int)FilterIdType.LastHalfHour)
+                        //{
+                        //    UsageHistoryDetailsResponse result = new UsageHistoryDetailsResponse();
+                        //    UserAccountHistoryRequest request = new UserAccountHistoryRequest();
+                        //    UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
+                        //    GetUsageHistory getUsageHistory = new GetUsageHistory();
+                        //    History NobillData = null;
+                        //    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                        //    request.MSISDN = MSISDN;
+                        //    NobillRequest.MSISDN = request.MSISDN;
+                        //    DateTime varTime = DateTime.Now.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
+                        //    if (varTime < DateTime.Now)
+                        //    {
+
+                        //        NobillRequest.fromDate = DateTime.Now.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
+                        //        NobillRequest.toDate = DateTime.Now;
+                        //        NobillData = getUsageHistory.GetAccountHistoryByType(NobillRequest, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes)));
+                        //        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        //        return Response;
+                        //    }
+
+                        //}
+
+                        else if (filterId == (int)FilterIdType.AllTime)
+                        {
+                            FromDate = user.DateTime ?? DateTime.Now;
+                            ToDate = DateTime.Now;
+                        }
+
+                        else
+                        {
+                            if (filterId == (int)FilterIdType.LastMonth)
+                            {
+                                FromDate = DateTime.Now.AddDays(-1);
+                                ToDate = DateTime.Now.AddDays(-1);
+                            }
+                            else
+                            {
+                                FromDate = user.DateTime ?? DateTime.Now;
+                                ToDate = DateTime.Now;
+                            }
+                        }
+                    //}
+                    int response = 0;
+                    Response = GetAccountHistoryByType_DailyDetails(FromDate.ToString(DATE_TIME_FORMAT), ToDate.ToString(DATE_TIME_FORMAT), eEventType.all.ToString(), MSISDN, planTypes, out response);
+
+                    if (Response != null && response == 0)
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    else if (response == 1)
+                        Response.Response = (new ValidationMsg())[ResponseCode.theDifferenceBetweenFromDateAndToDateMoreThan90Day].Result;
+                    else
+                        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                }
+                return Response;
+            }
         }
     }
 

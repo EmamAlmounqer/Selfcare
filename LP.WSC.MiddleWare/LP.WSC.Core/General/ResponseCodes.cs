@@ -2264,6 +2264,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7113")]
         ThereIsNoActiveIMSI,
 
+        [Description("Plans For This User is Not Paid. ")]
+        [WSCEnumAttribute("-7113")]
+        PlansNotPaid,
+
     }
 
     public class ValidationMsg

@@ -20,6 +20,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
     public class NumberBooking
     {
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
+        private string InitialReservePeriodBeforConfirmation = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriodBeforConfirmation"];
         private string InitialReserveUsingdeviceIdPeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReserveUsingdeviceIdPeriod"];
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string ReservationCustomerNumber = System.Configuration.ConfigurationManager.AppSettings["RESERVATION_CUSTOMERNO"];
@@ -36,6 +37,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
         public bool InitialReservation(string Email, string MSISDN, string lang, out string _bookingCode, out string reservationDate, out int responseCode)
         {
+            string IsRandomOrResserveWitheNumber = "InitialReservation";
             reservationDate = string.Empty;
             _bookingCode = string.Empty;
             if (string.IsNullOrEmpty(MSISDN))
@@ -94,49 +96,49 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     }
 
 
-                    //Commented out by Adham -- will be checked later with promotions release 
-                    //if (!ValidateVanityNumberWithPlans.ValidateNumberWithPaidPlan(RegId, MSISDN))
-                    //{
-                    //    responseCode = 11;
-                    //    return false;
-                    //}
-
-                    responseCode = Reserve(MSISDN, registrationTbl, Email, lang, db, true, out _bookingCode, out reservationDate);
-                    return true;
-                }
-                else if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
-                {
-                    DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id");
-                    registrationTbl = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceID && string.IsNullOrEmpty(x.Email));
-                    if (registrationTbl == null)
+                    //Commented out by Adham --will be checked later with promotions release
+                    if (!ValidateVanityNumberWithPlans.ValidateNumberWithPaidPlan(RegId, MSISDN))
                     {
-                        registrationTbl = new Registration
-                        {
-                            DeviceId = DeviceID,
-                            Email = "",
-                            IsActive = true,
-                        };
-                        db.Registration.Add(registrationTbl);
-                        db.SaveChanges();
-                    }
-                    if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit).Count() >= MaximumCountOfCommitReservedNumbers)
-                    {
-                        responseCode = 9;
+                        responseCode = 11;
                         return false;
                     }
 
-                    responseCode = Reserve(MSISDN, registrationTbl, Email, lang, db, false, out _bookingCode, out reservationDate);
-                    HttpClientContext.Add("BookingCode", _bookingCode);
-
+                    responseCode = Reserve(MSISDN, registrationTbl, Email, lang, IsRandomOrResserveWitheNumber, db, true, out _bookingCode, out reservationDate);
                     return true;
-                }
-                else
-                {
-                    responseCode = 10;
-                    return false;
+                    }
+                else if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
+                    {
+                        DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id");
+                        registrationTbl = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceID && string.IsNullOrEmpty(x.Email));
+                        if (registrationTbl == null)
+                        {
+                            registrationTbl = new Registration
+                            {
+                                DeviceId = DeviceID,
+                                Email = "",
+                                IsActive = true,
+                            };
+                            db.Registration.Add(registrationTbl);
+                            db.SaveChanges();
+                        }
+                        if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit).Count() >= MaximumCountOfCommitReservedNumbers)
+                        {
+                            responseCode = 9;
+                            return false;
+                        }
+
+                        responseCode = Reserve(MSISDN, registrationTbl, Email, lang, IsRandomOrResserveWitheNumber, db, false, out _bookingCode, out reservationDate);
+                        HttpClientContext.Add("BookingCode", _bookingCode);
+
+                        return true;
+                    }
+                    else
+                    {
+                        responseCode = 10;
+                        return false;
+                    }
                 }
             }
-        }
 
         public bool ReserveRandomForMNP(string email, string externalNumber, int operatorId, string lang, out BookedNumber bookedNumber, out int responseCode)
         {
@@ -343,7 +345,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             return true;
         }
 
-        private int Reserve(string MSISDN, Registration registration, string Email, string lang, WSCEntities db, bool isUserHaveEmail, out string _bookingCode, out string ReservationDate, bool IsRandomNumber = false)
+        private int Reserve(string MSISDN, Registration registration, string Email, string lang, string IsRandomOrResserveWitheNumber, WSCEntities db, bool isUserHaveEmail, out string _bookingCode, out string ReservationDate, bool IsRandomNumber = false)
         {
 
             int responseCode = -1;
@@ -380,7 +382,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             }
             else
             {
-                InitialexpiryDate = Intervalfun(InitialReservePeriod);
+                if (IsRandomOrResserveWitheNumber == "ReservRandomNumber") { InitialexpiryDate = Intervalfun(InitialReservePeriodBeforConfirmation); }
+                else { InitialexpiryDate = Intervalfun(InitialReservePeriod); }
                 HttpClientContext.Add("InitialReservePeriod", InitialReservePeriod);
                 HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
 
@@ -424,6 +427,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
             return 0;
         }
+
+
 
         public DateTime Intervalfun(string resarvationPeriod)
         {
@@ -549,6 +554,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
         public bool ReservRandomNumber(string Email, out BookedNumber bookedNumber, out int responseCode)
         {
+            string IsRandomOrResserveWitheNumber = "ReservRandomNumber";
             using (WSCEntities db = new WSCEntities())
             {
                 string MSISDN = string.Empty;
@@ -618,7 +624,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId);
                 if (registrationTbl != null && regId != -1)
                 {
-                    responseCode = Reserve(MSISDN, registrationTbl, Email, "en", db, true, out _bookingCode, out ReservationDate, true);
+                    responseCode = Reserve(MSISDN, registrationTbl, Email, "en", IsRandomOrResserveWitheNumber, db, true, out _bookingCode, out ReservationDate, true);
                     bookedNumber = GetUserInitialBookedNumbers(regId);
                     HttpClientContext.Add("ResponseCode", "Reserve");
                     return true;
@@ -642,7 +648,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                         responseCode = 9;
                         return false;
                     }
-                    responseCode = Reserve(MSISDN, registrationTbl, registrationTbl.Email, "en", db, false, out _bookingCode, out ReservationDate, true);
+                    responseCode = Reserve(MSISDN, registrationTbl, registrationTbl.Email, "en", IsRandomOrResserveWitheNumber, db, false, out _bookingCode, out ReservationDate, true);
                     HttpClientContext.Add("BookingCode", _bookingCode);
                     HttpClientContext.Add("BookedNumber", MSISDN);
                     bookedNumber = GetUserInitialBookedNumbers(registrationTbl.ID);
@@ -686,6 +692,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             }
             return bookednumber;
         }
+
+      
 
     }
 }
