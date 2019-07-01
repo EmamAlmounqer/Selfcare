@@ -1127,13 +1127,18 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 Core.POPlanServices.ResultCode resultCode;
                 using (POPlanServices PO = new POPlanServices())
                 {
-                    Booked_Numbers bookedNumbers = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId); ;
+                    Booked_Numbers bookedNumbers = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId ); 
                     UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive);
                     PO.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = bookedNumbers?.BookedNumber, RemoveCreditCard = true }, out resultCode);
                     if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                     {
                         if (userCreditCard != null)
                         {
+                            if(db.Threshold.Any(x=>x.RegId == regId && x.CardId == userCreditCard.CreditID && x.IsActive == 1))
+                            {
+                                db.Threshold.Where(x => x.RegId == regId && x.CardId == userCreditCard.CreditID && x.IsActive == 1).ToList().ForEach(x=> { x.IsActive = 0 ; x.LastUpdate = DateTime.Now; });
+                            }
+                           
                             userCreditCard.IsActive = false;
                             db.SaveChanges();
                         }

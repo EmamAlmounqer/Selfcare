@@ -366,7 +366,14 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         #endregion ---------Update email in TaxInvoiceSystem----------
 
                         #region ---------Update email in SRE----------
-
+                        NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                        UpdateCustomerPreferences.ChangeEmail(new Core.NotificationIntegration.NotificationContract.ChangEmailRequest()
+                        {
+                            oldEmail = currentEmail,
+                            NewEmail = updateEmailRequest.NewEmail,
+                            WaitResponse = true
+                        }
+                       );
                         using (POPlanServices client = new POPlanServices())
                         {
                             Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
@@ -380,8 +387,8 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         #endregion ---------Update email in CRM----------
 
 
-                        NotificationWrapper ChangEmail = new NotificationWrapper();
-                        ChangEmail.ChangeEmail(currentEmail, updateEmailRequest.NewEmail, false);
+                        //NotificationWrapper ChangEmail = new NotificationWrapper();
+                        //ChangEmail.ChangeEmail(currentEmail, updateEmailRequest.NewEmail, false);
                         
 
                     }
@@ -401,16 +408,20 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
                 #endregion ---------Update email in SC,SRE,CRM,CAS,Notification-Engine----------
 
-                    NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                    UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
-                    {
-                        Email = updateEmailRequest.NewEmail,
-                        MSISDN = new List<string>() { ActiveNumber.BookedNumber }
-                        ,
-                        OperationType = "UPDATEEMAIL",
-                        WaitResponse=false
-                    }
-                        );
+                
+                //UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                //{
+                //    Email = updateEmailRequest.NewEmail,
+                //    MSISDN = new List<string>() { ActiveNumber.BookedNumber }
+                //    ,
+                //    OperationType = "UPDATEEMAIL",
+                //    WaitResponse = false
+                //}
+                //    );
+
+               
+
+
 
 
                 responseCode = ResponseCode.Success;
