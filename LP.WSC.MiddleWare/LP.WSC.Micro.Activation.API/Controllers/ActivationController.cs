@@ -135,10 +135,10 @@ namespace LP.WSC.Micro.Activation.API.Controllers
         }
         [Route("token")]
         [HttpPost]
-        public booleanResult token(string Token, DateTime ExpiryData)
+        public booleanResult token(string Token, DateTime ExpiryDate)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "Token", Token }, { "ExpiryData", ExpiryData } };
+            var param = new Dictionary<string, object> { { "Token", Token }, { "ExpiryData", ExpiryDate } };
 
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
@@ -149,7 +149,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
 
                     using (ActivationOperation activationOperation = new ActivationOperation())
                     {
-                        returnParam = activationOperation.token(Token, ExpiryData);
+                        returnParam = activationOperation.token(Token, ExpiryDate);
 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "token");

@@ -482,7 +482,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                     int UserAddonsID = db.UserSelectedAddOns.FirstOrDefault(x => x.RegID == booked_numbers.RegId && x.BookedNumberId == booked_numbers.ID && x.ProcessID == 2).ID;
                     Allowance = db.UserSelectedAddOnsDetails.FirstOrDefault(x => x.UserSelectedAddOnID == UserAddonsID).Value;
                 }
-                
+
 
                 List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Data", Value = data });

@@ -2867,7 +2867,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 responseCode = ResponseCode.Success;
                                 return true;
                             }
-                            scheduledActionMAP = SREServices.eAutoRenewalScheduledActions.Hibernate;
+                            scheduledActionMAP = SREServices.eAutoRenewalScheduledActions.CancelSchedule;
                             resultcode = ApplyCustomerPlansScheduleStatus(number.BookedNumber, scheduledActionMAP);
                             if (resultcode == true)
                             {
@@ -4349,12 +4349,17 @@ namespace LP.WSC.Micro.ExternalApis
 
         public booleanResult ChangeEmail(string OldEmail, string NewEmail, out int responseCode)
         {
-
+            List<string> productcategory = new List<string>();
+            POPlanServices client = new POPlanServices();
+            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+            List<Core.ExternalProductAPIs.Product> products = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
             booleanResult ChangeEmail = new booleanResult();
             RegexUtilities regUtil = new RegexUtilities();
             string verficationCode = string.Empty;
             Core.Integration.CAS_ServicesIntegration CAS = new Core.Integration.CAS_ServicesIntegration();
             string notificationResponse = null;
+            string AccountNumber = null;
+            NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
             using (WSCEntities db = new WSCEntities())
             {
                 Registration user = db.Registration.OrderByDescending(p => p.DateTime).FirstOrDefault(p => p.Email == OldEmail);
@@ -4364,6 +4369,19 @@ namespace LP.WSC.Micro.ExternalApis
                 HttpClientContext.Add("RegId", user.ID);
                 var readCustomerObj = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = user.CustomerID });
 
+               
+                List<string> listOfProdactCodes = bookednumber.Select(x => x.ProductCode).Distinct().ToList();
+                foreach (var listOfProdactCode in listOfProdactCodes)
+                {
+                    int productId = int.Parse(listOfProdactCode);
+                    if (productId == 0)
+                    {
+                        productId = int.Parse(user.ProductCode);
+                    }
+                    Core.ExternalProductAPIs.Product product = products.FirstOrDefault(x => x.ProductCode == productId);
+                    productcategory.Add(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value);
+
+                }
                 #region ---------Validations----------
 
 
@@ -4476,16 +4494,48 @@ namespace LP.WSC.Micro.ExternalApis
                         #endregion ---------Update email in TaxInvoiceSystem----------
 
                         #region ---------Update email in SRE----------
+  
+                        client.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = ActiveNumber.BookedNumber, Email = NewEmail }, out resultCode);
 
-                        using (POPlanServices client = new POPlanServices())
-                        {
-                            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
-                            client.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = ActiveNumber.BookedNumber, Email = NewEmail }, out resultCode);
-                        }
                         #endregion ---------Update email in SRE----------
                         #region ---------Update email in CRM----------
+                        if (user.AccountNumber != null)
+                        {
+                            AccountNumber = user.AccountNumber;
+                        }
+                        else
+                        {
+                            AccountNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID).CRMAccountID;
+                        }
 
-                        CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, oldemail = OldEmail, accountid = user.AccountNumber });
+                        if (!productcategory.Contains("Family"))
+                        {
+                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, Action_Level = 1 });
+                        }
+                        else
+                        {
+                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, accountno = AccountNumber, Action_Level = 2 });
+                        }
+
+                       // NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                        UpdateCustomerPreferences.ChangeEmail(new Core.NotificationIntegration.NotificationContract.ChangEmailRequest()
+                        {
+                            oldEmail = OldEmail,
+                            NewEmail = NewEmail,
+                            WaitResponse = true
+                        }
+                       );
+
+                   //     UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                   //     {
+                   //         Email = NewEmail,
+                   //         MSISDN = new List<string>() { ActiveNumber.BookedNumber }
+                   //,
+                   //         OperationType = "UPDATEEMAIL",
+                   //         WaitResponse = false
+                   //     }
+                   //);
+
 
                         #endregion ---------Update email in CRM----------
                     }
@@ -4503,15 +4553,8 @@ namespace LP.WSC.Micro.ExternalApis
                     return ChangeEmail;
                 }
 
-                NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
-                {
-                    Email = NewEmail,
-                    MSISDN = new List<string>() { ActiveNumber.BookedNumber }
-                    ,
-                    OperationType = "UPDATEEMAIL"
-                }
-                    );
+              
+               
 
 
                 responseCode = 0;

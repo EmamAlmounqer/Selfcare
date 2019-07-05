@@ -135,11 +135,11 @@ namespace LP.WSC.Core.CRMIntegration
                     PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_UpdateSubscription, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, int.Parse(HttpClientContext.Get("RegId")));
                     LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateNewEmail", "StatusCode: " + response.StatusCode, response);
                 }
-                //if (UpdateCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
-                //{
-                //    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_UpdateSubscription, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, int.Parse(HttpClientContext.Get("RegId")));
-                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateNewEmail", "ErrorCode: " + UpdateCustomerResponse.StatusCode + " message: " + UpdateCustomerResponse.Status, response);
-                //}
+                if (UpdateCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_UpdateSubscription, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, int.Parse(HttpClientContext.Get("RegId")));
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateNewEmail", "ErrorCode: " + UpdateCustomerResponse.StatusCode + " message: " + UpdateCustomerResponse.Status, response);
+                }
             }
             catch (Exception ex)
             {

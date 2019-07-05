@@ -276,7 +276,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
                         ResultCode priceResultCode;
                         planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCode(RegID) } }, out priceResultCode);
-                        var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
+                       // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
                         
                         if (priceResultCode.ErrorCode == "000")
                         {

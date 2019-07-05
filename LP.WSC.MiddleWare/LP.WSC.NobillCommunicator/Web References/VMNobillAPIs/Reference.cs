@@ -463,7 +463,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         public NobillCalls() {
-            this.Url = "http://10.4.1.27/nobillproxy.digital/NobillCalls.asmx";
+            this.Url = "http://10.4.1.38/NobillAPIs/NobillCalls.asmx";
             if ((this.IsLocalFileSystemWebService(this.Url) == true)) {
                 this.UseDefaultCredentials = true;
                 this.useDefaultCredentialsSetExplicitly = false;

@@ -1136,7 +1136,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         {
                             if(db.Threshold.Any(x=>x.RegId == regId && x.CardId == userCreditCard.CreditID && x.IsActive == 1))
                             {
-                                db.Threshold.Where(x => x.RegId == regId && x.CardId == userCreditCard.CreditID && x.IsActive == 1).ToList().ForEach(x=> { x.IsActive = 0 ; x.LastUpdate = DateTime.Now; });
+                                db.Threshold.Where(x => x.RegId == regId && x.CardId ==  userCreditCard.CreditID && x.IsActive == 1).ToList().ForEach(x=> { x.IsActive = 0 ; x.LastUpdate = DateTime.Now; });
                             }
                            
                             userCreditCard.IsActive = false;

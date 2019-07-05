@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.DataContract.Activations
         [DataMember]
         public string ProcessName { get; set; }
         [DataMember]
-        public List<Fulfuilments> Fulfuilments { get; set; }
+        public List<Fulfuilments> Fulfilments { get; set; }
 
 
     }
@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.DataContract.Activations
         public bool Mandatory { get; set; }
 
         [DataMember]
-        public List<data> Data { get; set; }
+        public data Data { get; set; }
 
     }
     [Serializable]
@@ -64,7 +64,7 @@ namespace LP.WSC.Micro.DataContract.Activations
         public string CardNumber { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string CardExpiry { get; set; }
-        [DataMember(EmitDefaultValue = false)]
+        [DataMember(EmitDefaultValue = false )]
         public bool IsPaid { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string Token { get; set; }
@@ -89,7 +89,7 @@ namespace LP.WSC.Micro.DataContract.Activations
         public string Token { get; set; }
 
         [DataMember]
-        public string ExpiryData { get; set; }
+        public string ExpiryDate { get; set; }
 
 
 
@@ -117,4 +117,3 @@ namespace LP.WSC.Micro.DataContract.Activations
     }
 
 }
-

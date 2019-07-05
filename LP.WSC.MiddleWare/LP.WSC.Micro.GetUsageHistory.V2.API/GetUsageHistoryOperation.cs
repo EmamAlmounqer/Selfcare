@@ -1396,7 +1396,6 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
 
             #region ---------Remove Duplicate Records----------
-
             if (NobillData != null)
             {
                 Parallel.Invoke(() =>
@@ -1457,7 +1456,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         //Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
                         Unit = "milliseconds",
                         Duration = TimeSpan.FromMilliseconds(call.duration).TotalMilliseconds,
-                        Timestamp = call.localtimestamp.ToWSCFormat(localTime: true),
+                        Timestamp = call.localtimestamp.ToWSCFormat(),
                         TrafficRecordType = call.calltype == 0 ? "OutBound" : "InBound",
                         Destination = call.ano,
                         Cost = call.amount,
@@ -1474,7 +1473,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             foreach (GetSMSHistory_Result call in GetDWHData.SMSHistory)
                 SMS_UsagePlan.Add(new SMS_Details()
                 {
-                    Timestamp = call.localtimestamp.ToWSCFormat(localTime: true),
+                    Timestamp = call.localtimestamp.ToWSCFormat(),
                     TrafficRecordType = call.calltype == 0 ? "InBound" : "OutBound",
                     Destination = call.ano,
                     Cost = call.amount,
@@ -1508,7 +1507,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Value = data.Size,
                     Cost = record.amount,
                     Source = Enum.GetName(typeof(eServiceChargingType), record.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.Other),
-                    Timestamp = record.localtimestamp.ToWSCFormat(localTime: true)
+                    Timestamp = record.localtimestamp.ToWSCFormat()
 
                 });
             }
@@ -1523,7 +1522,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Value = SocialData.Size,
                     Cost = record.amount,
                     Source = Enum.GetName(typeof(eServiceChargingType), (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.Other),
-                    Timestamp = record.localtimestamp.ToWSCFormat(localTime: true)
+                    Timestamp = record.localtimestamp.ToWSCFormat()
                 });
             }
 
@@ -1548,7 +1547,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Value = RoamingData.Size,
                     Cost = record.amount,
                     Source = Enum.GetName(typeof(eServiceChargingType), (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.Other),
-                    Timestamp = record.localtimestamp.ToWSCFormat(localTime: true)
+                    Timestamp = record.localtimestamp.ToWSCFormat()
 
                 });
             }
@@ -1674,7 +1673,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
                         Calls_UsagePlan.Add(new UsageDailyDetailsV2()
                         {
-                            Timestamp = call.timestamp.ToWSCFormat(localTime: true),
+                            Timestamp = call.timestamp.ToWSCFormat(),
                             Usage = new List<DailyDetails_DataV2>
                     {
                         new DailyDetails_DataV2()
@@ -1726,7 +1725,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     {
                         Calls_UsagePlan.Add(new UsageDailyDetailsV2()
                         {
-                            Timestamp = call.timestamp.ToWSCFormat(localTime: true),
+                            Timestamp = call.timestamp.ToWSCFormat(),
                             Usage = new List<DailyDetails_DataV2>
                     {
                         new DailyDetails_DataV2()
@@ -1794,7 +1793,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     {
                         Calls_UsagePlan.Add(new UsageDailyDetailsV2()
                         {
-                            Timestamp = record.timestamp.ToWSCFormat(localTime: true),
+                            Timestamp = record.timestamp.ToWSCFormat(),
                             Usage = new List<DailyDetails_DataV2>
                         {
                             new DailyDetails_DataV2()
@@ -1840,7 +1839,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     {
                         Calls_UsagePlan.Add(new UsageDailyDetailsV2()
                         {
-                            Timestamp = record.timestamp.ToWSCFormat(localTime: true),
+                            Timestamp = record.timestamp.ToWSCFormat(),
                             Usage = new List<DailyDetails_DataV2>
                         {
                             new DailyDetails_DataV2()
@@ -1907,7 +1906,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     {
                         Calls_UsagePlan.Add(new UsageDailyDetailsV2()
                         {
-                            Timestamp = record.timestamp.ToWSCFormat(localTime: true),
+                            Timestamp = record.timestamp.ToWSCFormat(),
                             Usage = new List<DailyDetails_DataV2>
                         {
                             new DailyDetails_DataV2()
