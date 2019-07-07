@@ -34,6 +34,7 @@ namespace LP.WSC.Core.SecurityManagement
             var aesAlg = NewRijndaelManaged(salt);
 
             var encryptor = aesAlg.CreateEncryptor(aesAlg.Key, aesAlg.IV);
+
             var msEncrypt = new MemoryStream();
             using (var csEncrypt = new CryptoStream(msEncrypt, encryptor, CryptoStreamMode.Write))
             using (var swEncrypt = new StreamWriter(csEncrypt))
@@ -41,9 +42,43 @@ namespace LP.WSC.Core.SecurityManagement
                 swEncrypt.Write(text);
             }
 
+
             return Convert.ToBase64String(msEncrypt.ToArray());
         }
+        public static string EncryptRijndaelSHA256(string text, string salt)
+        {
+            if (string.IsNullOrEmpty(text))
+                throw new ArgumentNullException("text");
 
+            var aesAlg = NewRijndaelManaged(salt);
+
+            var encryptor = aesAlg.CreateEncryptor(aesAlg.Key, aesAlg.IV);
+
+            var msEncrypt = new MemoryStream();
+            using (var csEncrypt = new CryptoStream(msEncrypt, encryptor, CryptoStreamMode.Write))
+            using (var swEncrypt = new StreamWriter(csEncrypt))
+            {
+                swEncrypt.Write(text);
+            }
+
+
+
+            SHA512 sha512Hash = SHA512.Create();
+            // ComputeHash - returns byte array  
+            byte[] bytes = sha512Hash.ComputeHash(msEncrypt.ToArray());
+
+            // Convert byte array to a string   
+            StringBuilder builder = new StringBuilder();
+            for (int i = 0; i < bytes.Length; i++)
+            {
+                builder.Append(bytes[i].ToString("x2"));
+            }
+
+            return builder.ToString();
+
+
+            // return Convert.ToBase64String(msEncrypt.ToArray());
+        }
         #endregion Rijndael Encryption
 
         #region Rijndael Dycryption

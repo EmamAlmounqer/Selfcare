@@ -22,7 +22,7 @@ namespace LP.WSC.Core.SecurityManagement
         {
             try
             {
-                return RijndaelManagedEncryption.EncryptRijndael(cipher, "P#$$77rd");
+                return RijndaelManagedEncryption.EncryptRijndaelSHA256(cipher, "P#$$77rd");
             }
             catch { return null; }
         }

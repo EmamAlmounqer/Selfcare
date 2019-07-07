@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         /// <param name="selectedSubscriptionTypeIDs"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public SaveSelectedPlanResponse SaveUserSelectedPlans (int RegID, string selectedSubscriptionTypeIDs, /* string productCode,*/ out int responseCode)
+        public SaveSelectedPlanResponse SaveUserSelectedPlans(int RegID, string selectedSubscriptionTypeIDs, /* string productCode,*/ out int responseCode)
         {
             bool DiscountFlag = false;
             SaveSelectedPlanResponse saveSelectedPlanResponse = new SaveSelectedPlanResponse();
@@ -70,14 +70,15 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             using (WSCEntities db = new WSCEntities())
             {
                 int bookedNumberId;
-                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.ReservationStatus==1);
+                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.ReservationStatus == 1);
                 if (bookednumber == null)
                 {
                     bookedNumberId = 0;
                 }
-                else{
+                else
+                {
                     bookedNumberId = bookednumber.ID;
-                    }
+                }
                 string StrRegID = RegID.ToString();
                 if (RegID != 0)
                 {
@@ -277,7 +278,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         ResultCode priceResultCode;
                         planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCode(RegID) } }, out priceResultCode);
                         var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
-                        
+
                         if (priceResultCode.ErrorCode == "000")
                         {
                             result.DiscountedPrice = (float)planprice.NetCost;
@@ -287,7 +288,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             result.OriginalPriceVATExc = planprice.NetCostVATExc;
                             result.VATPercentage = planprice.VATPercentage;
                             result.DiscountedPriceVATExc = planprice.NetCostVATExc;
-                            
+
 
                             if (planprice.Promotions != null && planprice.Promotions.Count > 0)
                             {
@@ -723,7 +724,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             using (WSCEntities context = new WSCEntities())
             {
                 numbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit) && (x.BookingExpiryDate > DateTime.Now || x.BookingExpiryDate == null)).ToList<Booked_Numbers>();
-                
+
                 //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
                 foreach (Booked_Numbers number in numbers)
                 {

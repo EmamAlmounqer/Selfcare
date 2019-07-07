@@ -484,7 +484,7 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                     {
                         returnParam = opration.ValidateMSISDN(MSISDN);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "SaveVATDetails");
+                        audit.NotifyOutputParameters(outParam, "", "ValidateMSISDN");
                         // return returnParam;
                     }
                 }

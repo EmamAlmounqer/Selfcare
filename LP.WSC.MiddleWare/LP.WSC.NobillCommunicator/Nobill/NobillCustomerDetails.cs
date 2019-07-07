@@ -10,8 +10,8 @@ namespace LP.WSC.NobillCommunicator
     {
         private static string userName = ConfigurationManager.AppSettings.Get("NobillCallsServiceUserName")??"wsc";
         private static string password = ConfigurationManager.AppSettings.Get("NobillCallsServicePassword") ?? "p@ssw0rd";
+        private static string NobillURL = ConfigurationManager.AppSettings.Get("NobillCallsURL");
 
-        
         private static string RemainingBalanceCounterId = ConfigurationManager.AppSettings.Get("REMAINING_BALANCE_COUNTERID");
         private static string VmPrepaidTackingUsageCounterId = ConfigurationManager.AppSettings.Get("VM_PREPAID_TACKING_USAGE_COUNTERID");
         
@@ -31,6 +31,7 @@ namespace LP.WSC.NobillCommunicator
             int result = -1;
             using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
             {
+
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
                 //MSISDN = "96898400515";
                 result = serviceInstance.GetCustomer(MSISDN, out customerDetails);
