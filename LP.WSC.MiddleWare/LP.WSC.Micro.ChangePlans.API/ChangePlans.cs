@@ -216,7 +216,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             code = 0;
             if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
             {
-                PlanUpgradeCost.newPlanPrice = planPrice.TotalCost;
+                PlanUpgradeCost.newPlanPrice = planPrice.NetCost;
                 PlanUpgradeCost.RefundAmount = planRefund.RefundAmount;
                 PlanUpgradeCost.WalletNeededBalance = (PlanUpgradeCost.newPlanPrice - PlanUpgradeCost.RefundAmount);
                 code = 0;

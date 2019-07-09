@@ -392,9 +392,10 @@ namespace LP.WSC.Core.CRMIntegration
     public class UpdateNewEmailRequest
     {
         public string contactid { get; set; }
-        public string accountid { get; set; }
+        public string accountno { get; set; }
         public string newemail { get; set; }
         public string oldemail { get; set; }
+        public int Action_Level { get; set; }
     }
 
     public class UpdateNewEmailResponse

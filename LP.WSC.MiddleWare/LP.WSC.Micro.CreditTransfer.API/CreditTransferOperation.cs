@@ -178,9 +178,21 @@ namespace LP.WSC.Micro.CreditTransfer.API
                     HttpClientContext.Add("URl_VerificationCode_DP", Url);
                     HttpClientContext.Add("VerficationCode", verficationCode);
 
+                    //NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                    //UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                    //{
+                    //    Lang = HttpClientContext.Get("Lang"),
+                    //    DeviceId = new List<string>() { (string)HttpClientContext.Get("Virgin-Device-Id") },
+                    //    Email = Email,
+                    //    OperationType = "UPDATELANG",
+                    //    WaitResponse = false
 
+
+                    //}
 
                     #endregion ---------Generate Deeplink & Notification Parameters----------
+
+
 
                 }
 

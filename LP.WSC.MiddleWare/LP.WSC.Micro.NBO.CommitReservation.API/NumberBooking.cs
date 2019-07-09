@@ -393,6 +393,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             decimal DevicePrice;
             string price = "0";
             string Premium_MSISDN = null;
+            string Allowance = "0";
             if (booked_numbers.VanityLevelId != 0)
             {
                 Premium_MSISDN = booked_numbers.BookedNumber;
@@ -453,7 +454,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                     totalamount = +subscription.CostVATExc;
 
                 }
-
+              
             if (DevicePrice!=0)
             {
                 totalamount = DevicePrice;
@@ -469,13 +470,19 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = null });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
-                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Price", Value = price });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN_Price", Value = price });
 
                 HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
                 HttpClientContext.Add("plans", param);
             }
             else
             {
+                if (db.UserSelectedAddOns.Any(x => x.RegID == booked_numbers.RegId && x.BookedNumberId == booked_numbers.ID && x.ProcessID == 2))
+                {
+                    int UserAddonsID = db.UserSelectedAddOns.FirstOrDefault(x => x.RegID == booked_numbers.RegId && x.BookedNumberId == booked_numbers.ID && x.ProcessID == 2).ID;
+                    Allowance = db.UserSelectedAddOnsDetails.FirstOrDefault(x => x.UserSelectedAddOnID == UserAddonsID).Value;
+                }
+
 
                 List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Data", Value = data });
@@ -483,10 +490,11 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Local_Min", Value = voice_LCL });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DevicePrice", Value = DevicePrice.ToString() });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DATA_SOCIAL", Value = data_SOCIAL });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Allowance", Value = Allowance });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = totalamount.ToString() });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
-                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Price", Value = price });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN_Price", Value = price });
 
                 HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
                 HttpClientContext.Add("plans", param);

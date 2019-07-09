@@ -179,10 +179,15 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
         public bool ConfirmUpdateEmail(string code, string currentEmail, out ResponseCode responseCode)
         {
+            List<string> productcategory = new List<string>();
             RegexUtilities regUtil = new RegexUtilities();
             string verficationCode = string.Empty;
             Core.Integration.CAS_ServicesIntegration CAS = new Core.Integration.CAS_ServicesIntegration();
             string notificationResponse = null;
+            POPlanServices client = new POPlanServices();
+            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+            List<Core.ExternalProductAPIs.Product> products = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
+            string AccountNumber = null;
             using (WSCEntities db = new WSCEntities())
             {
                 Registration user = db.Registration.OrderByDescending(p => p.DateTime).FirstOrDefault(p => p.Email == currentEmail);
@@ -191,6 +196,19 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 Verification verification = user.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.UpdateEamil);
                 bool iSEmailUpdatedInCAS = false;
                 bool iSEmailUpdatedInNotificationEngine = true;
+                List<string> listOfProdactCodes = bookednumber.Select(x => x.ProductCode).Distinct().ToList();
+                foreach (var listOfProdactCode in listOfProdactCodes)
+                {
+                    int productId = int.Parse(listOfProdactCode);
+                    if (productId == 0)
+                    {
+                        productId = int.Parse(user.ProductCode);
+                    }
+                    Core.ExternalProductAPIs.Product product = products.FirstOrDefault(x => x.ProductCode == productId);
+                    productcategory.Add(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value);
+
+                }
+
 
                 var readCustomerObj = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = user.CustomerID });
 
@@ -359,30 +377,51 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
                         #endregion ---------Update email in TaxInvoiceSystem DB----------
 
-                        #region ---------Update email in TaxInvoiceSystem----------
+                        //#region ---------Update email in TaxInvoiceSystem----------
 
-                        TaxInvoiceSystemWrapper.Customer(new Core.TaxInvoiceSystemIntegration.CustomerRequest { CRMCustomerID = user.CustomerID, Email = updateEmailRequest.NewEmail, MSISDN = ActiveNumber.BookedNumber, Name = readCustomerObj?.Data?.firstname });
+                        //TaxInvoiceSystemWrapper.Customer(new Core.TaxInvoiceSystemIntegration.CustomerRequest { CRMCustomerID = user.CustomerID, Email = updateEmailRequest.NewEmail, MSISDN = ActiveNumber.BookedNumber, Name = readCustomerObj?.Data?.firstname });
 
-                        #endregion ---------Update email in TaxInvoiceSystem----------
+                        //#endregion ---------Update email in TaxInvoiceSystem----------
 
                         #region ---------Update email in SRE----------
-
-                        using (POPlanServices client = new POPlanServices())
-                        {
-                            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
-                            client.UpdateCustomerInfo(new SRECustomerInfo { MSISDN= ActiveNumber.BookedNumber, Email = updateEmailRequest.NewEmail } ,out resultCode);
-                        }
+                      
+                       
+                        client.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = ActiveNumber.BookedNumber, Email = updateEmailRequest.NewEmail }, out resultCode);
+                       
                         #endregion ---------Update email in SRE----------
                         #region ---------Update email in CRM----------
+                        if (user.AccountNumber != null)
+                        {
+                            AccountNumber = user.AccountNumber;
+                        }
+                        else
+                        {
+                            AccountNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID).CRMAccountID;
+                        }
 
-                        CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = updateEmailRequest.NewEmail, oldemail = currentEmail, accountid = user.AccountNumber });
+                       
+
+                        if (!productcategory.Contains("Family"))
+                        {
+                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = updateEmailRequest.NewEmail, Action_Level = 1 });
+                        }
+                        else
+                        {
+                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = updateEmailRequest.NewEmail, accountno = AccountNumber, Action_Level = 2 });
+                        }
 
                         #endregion ---------Update email in CRM----------
 
-
-                        NotificationWrapper ChangEmail = new NotificationWrapper();
-                        ChangEmail.ChangeEmail(currentEmail, updateEmailRequest.NewEmail, false);
-                        
+                        #region ---------Update email in NE----------
+                        NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                        UpdateCustomerPreferences.ChangeEmail(new Core.NotificationIntegration.NotificationContract.ChangEmailRequest()
+                        {
+                            oldEmail = currentEmail,
+                            NewEmail = updateEmailRequest.NewEmail,
+                            WaitResponse = true
+                        }
+                       );
+                        #endregion ---------Update email in NE----------
 
                     }
                     else
@@ -401,16 +440,10 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
                 #endregion ---------Update email in SC,SRE,CRM,CAS,Notification-Engine----------
 
-                    NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                    UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
-                    {
-                        Email = updateEmailRequest.NewEmail,
-                        MSISDN = new List<string>() { ActiveNumber.BookedNumber }
-                        ,
-                        OperationType = "UPDATEEMAIL",
-                        WaitResponse=false
-                    }
-                        );
+
+              
+
+
 
 
                 responseCode = ResponseCode.Success;

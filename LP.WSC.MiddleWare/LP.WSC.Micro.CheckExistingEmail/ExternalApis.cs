@@ -2867,7 +2867,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 responseCode = ResponseCode.Success;
                                 return true;
                             }
-                            scheduledActionMAP = SREServices.eAutoRenewalScheduledActions.Hibernate;
+                            scheduledActionMAP = SREServices.eAutoRenewalScheduledActions.CancelSchedule;
                             resultcode = ApplyCustomerPlansScheduleStatus(number.BookedNumber, scheduledActionMAP);
                             if (resultcode == true)
                             {
@@ -4295,7 +4295,7 @@ namespace LP.WSC.Micro.ExternalApis
                 //{
 
                 var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free);
-                if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
+                if (numberCollection.Numbers != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                 {
                     if (numberCollection.Numbers[0].Value != null)
                     {
@@ -4349,12 +4349,17 @@ namespace LP.WSC.Micro.ExternalApis
 
         public booleanResult ChangeEmail(string OldEmail, string NewEmail, out int responseCode)
         {
-           
+            List<string> productcategory = new List<string>();
+            POPlanServices client = new POPlanServices();
+            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+            List<Core.ExternalProductAPIs.Product> products = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
             booleanResult ChangeEmail = new booleanResult();
             RegexUtilities regUtil = new RegexUtilities();
             string verficationCode = string.Empty;
             Core.Integration.CAS_ServicesIntegration CAS = new Core.Integration.CAS_ServicesIntegration();
             string notificationResponse = null;
+            string AccountNumber = null;
+            NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
             using (WSCEntities db = new WSCEntities())
             {
                 Registration user = db.Registration.OrderByDescending(p => p.DateTime).FirstOrDefault(p => p.Email == OldEmail);
@@ -4364,6 +4369,19 @@ namespace LP.WSC.Micro.ExternalApis
                 HttpClientContext.Add("RegId", user.ID);
                 var readCustomerObj = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = user.CustomerID });
 
+               
+                List<string> listOfProdactCodes = bookednumber.Select(x => x.ProductCode).Distinct().ToList();
+                foreach (var listOfProdactCode in listOfProdactCodes)
+                {
+                    int productId = int.Parse(listOfProdactCode);
+                    if (productId == 0)
+                    {
+                        productId = int.Parse(user.ProductCode);
+                    }
+                    Core.ExternalProductAPIs.Product product = products.FirstOrDefault(x => x.ProductCode == productId);
+                    productcategory.Add(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value);
+
+                }
                 #region ---------Validations----------
 
 
@@ -4397,7 +4415,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                 #endregion ---------Validations----------
 
-                Booked_Numbers ActiveNumber = bookednumber.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit );
+                Booked_Numbers ActiveNumber = bookednumber.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit);
 
                 #region ---------Update email in SC,SRE,CRM,CAS,Notification-Engine----------
 
@@ -4476,16 +4494,48 @@ namespace LP.WSC.Micro.ExternalApis
                         #endregion ---------Update email in TaxInvoiceSystem----------
 
                         #region ---------Update email in SRE----------
+  
+                        client.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = ActiveNumber.BookedNumber, Email = NewEmail }, out resultCode);
 
-                        using (POPlanServices client = new POPlanServices())
-                        {
-                            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
-                            client.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = ActiveNumber.BookedNumber, Email = NewEmail }, out resultCode);
-                        }
                         #endregion ---------Update email in SRE----------
                         #region ---------Update email in CRM----------
+                        if (user.AccountNumber != null)
+                        {
+                            AccountNumber = user.AccountNumber;
+                        }
+                        else
+                        {
+                            AccountNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID).CRMAccountID;
+                        }
 
-                        CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, oldemail = OldEmail, accountid = user.AccountNumber });
+                        if (!productcategory.Contains("Family"))
+                        {
+                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, Action_Level = 1 });
+                        }
+                        else
+                        {
+                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, accountno = AccountNumber, Action_Level = 2 });
+                        }
+
+                       // NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                        UpdateCustomerPreferences.ChangeEmail(new Core.NotificationIntegration.NotificationContract.ChangEmailRequest()
+                        {
+                            oldEmail = OldEmail,
+                            NewEmail = NewEmail,
+                            WaitResponse = true
+                        }
+                       );
+
+                   //     UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                   //     {
+                   //         Email = NewEmail,
+                   //         MSISDN = new List<string>() { ActiveNumber.BookedNumber }
+                   //,
+                   //         OperationType = "UPDATEEMAIL",
+                   //         WaitResponse = false
+                   //     }
+                   //);
+
 
                         #endregion ---------Update email in CRM----------
                     }
@@ -4503,20 +4553,92 @@ namespace LP.WSC.Micro.ExternalApis
                     return ChangeEmail;
                 }
 
-                NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
-                {
-                    Email = NewEmail,
-                    MSISDN = new List<string>() { ActiveNumber.BookedNumber }
-                    ,
-                    OperationType = "UPDATEEMAIL"
-                }
-                    );
+              
+               
 
 
                 responseCode = 0;
                 return ChangeEmail;
             }
+        }
+
+        public CreditCardDetailsResponse GetCreditCardDetails(string CRMAccountNumber, out int responseCode)
+        {
+            int RegId ;
+            DateTime? CheckPaymentDate = null;
+            DateTime? CreationDate = null;
+            CreditCardDetailsResponse CreditCardDetailsobj = new CreditCardDetailsResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration registrationRegId = db.Registration.FirstOrDefault(x => x.AccountNumber == CRMAccountNumber);
+                if (registrationRegId == null)
+                {
+                    Booked_Numbers bookedNumberRegId = db.Booked_Numbers.FirstOrDefault(x => x.CRMAccountID == CRMAccountNumber && x.ReservationStatus == 3 && x.BookingStatus == 1);
+
+                    if (bookedNumberRegId == null)
+                    {
+                        responseCode = -5;
+                        return CreditCardDetailsobj;
+                    }
+                    RegId = bookedNumberRegId.RegId ?? 0;
+                }
+                else
+                {
+                    RegId = registrationRegId.ID;
+                }
+                bool IsActive = db.Booked_Numbers.Any(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1);
+
+                if (IsActive)
+                {
+
+                    UserCreditCard credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == RegId && p.IsActive && p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
+
+                    var paymentgateway = new PaymentGateWayAPIs();
+                    if (credit != null)
+                    {
+                        LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(credit.CreditID);
+                        if (!string.IsNullOrWhiteSpace(creditCard.ExpiryDate))
+                        {
+                            DateTime ExpiryDate = DateTime.Parse(creditCard.ExpiryDate);
+                           if(!string.IsNullOrEmpty(creditCard.CheckPaymentDate.ToString())) CheckPaymentDate = (DateTime)creditCard.CheckPaymentDate;
+                           if(!string.IsNullOrEmpty(creditCard.CreationDate.ToString())) CreationDate = (DateTime)creditCard.CreationDate;
+                           
+
+                            CreditCardDetailsobj.HolderName = creditCard.HolderName;
+                            CreditCardDetailsobj.CARDNO = creditCard.CARDNO;
+                            CreditCardDetailsobj.CardType = creditCard.CardType;
+                            CreditCardDetailsobj.ExpiryDate = ExpiryDate;
+                            CreditCardDetailsobj.CheckPaymentDate = CheckPaymentDate;
+                            CreditCardDetailsobj.CreationDate = CreationDate;
+
+                            responseCode = 0;
+                            return CreditCardDetailsobj;
+
+
+                        }
+                        else
+                        {
+                            responseCode = -3;
+                            return CreditCardDetailsobj;
+                        }
+                    }
+                    else
+                    {
+                        responseCode = -3;
+                        return CreditCardDetailsobj;
+                    }
+                }
+                else
+                {
+                    responseCode = -6;
+                    return CreditCardDetailsobj;
+                }
+
+            }
+
+            responseCode = 0;
+            return CreditCardDetailsobj;
+
         }
     }
 }

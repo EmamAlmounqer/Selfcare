@@ -241,6 +241,8 @@ namespace DocumentsGenerator
                 EmailCell.HorizontalAlignment = Element.ALIGN_RIGHT;
                 EmailCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 EmailCell.MinimumHeight = 20f;
+                
+
                 infoTBL.AddCell(EmailCell);
 
                 #endregion ---------Emial----------
@@ -374,7 +376,7 @@ namespace DocumentsGenerator
                     double vatAmount = 0;
                     foreach (LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions record in accountStatementData.PaymentTransactions.Where(r => r.Amount > 0))
                     {
-                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day > 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM") }", infoFont));
+                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day >= 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM") }", infoFont));
                         PaymentDate.Colspan = 1;
                         PaymentDate.PaddingLeft = 60f;
                         PaymentDate.VerticalAlignment = Element.ALIGN_TOP;
@@ -500,7 +502,7 @@ namespace DocumentsGenerator
                     //double vatChargesAmount = 0;
                     foreach (LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions record in accountStatementData.PaymentTransactions.Where(r => r.Amount < 0))
                     {
-                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day > 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM") }", infoFont));
+                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day >= 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM") }", infoFont));
                         PaymentDate.Colspan = 1;
                         PaymentDate.PaddingLeft = 60f;
                         PaymentDate.VerticalAlignment = Element.ALIGN_TOP;
@@ -856,7 +858,7 @@ namespace DocumentsGenerator
                 byte[] returnDataBytes = memory.ToArray();
                 returnData = new MemoryStream(returnDataBytes);
 
-                SaveData("test16", returnDataBytes);
+                SaveData("TestEn", returnDataBytes);
 
                 DMSContract DMSContractobj = new DMSContract()
                 {
@@ -1017,7 +1019,7 @@ namespace DocumentsGenerator
                 PdfPCell AccountLabel = new PdfPCell(new Phrase("الحساب", customerNameFont));
 
                 AccountLabel.Colspan = 1;
-                AccountLabel.PaddingLeft = 5f;
+                AccountLabel.PaddingLeft = 40f;
                 AccountLabel.RunDirection = PdfWriter.RUN_DIRECTION_RTL;
                 AccountLabel.VerticalAlignment = Element.ALIGN_TOP;
                 AccountLabel.HorizontalAlignment = Element.ALIGN_RIGHT;
@@ -1029,7 +1031,7 @@ namespace DocumentsGenerator
 
                 PdfPCell AccountNO = new PdfPCell(new Phrase(accountStatementData.AccountNo, infoFont));
                 AccountNO.Colspan = 1;
-                AccountNO.PaddingRight = 5f;
+                AccountNO.PaddingRight = -32f;
                 AccountNO.VerticalAlignment = Element.ALIGN_TOP;
                 AccountNO.HorizontalAlignment = Element.ALIGN_LEFT;
 
@@ -1052,10 +1054,10 @@ namespace DocumentsGenerator
                 infoTBL.AddCell(EmptyLabel);
 
 
-                PdfPCell EmialLabel = new PdfPCell(new Phrase("رقم الجوال", labelFont));
+                PdfPCell EmialLabel = new PdfPCell(new Phrase("البريد الألكتروني", labelFont));
                 EmialLabel.RunDirection = PdfWriter.RUN_DIRECTION_RTL;
                 EmialLabel.Colspan = 1;
-                EmialLabel.PaddingLeft = 5f;
+                EmialLabel.PaddingLeft = 40f;
                 EmialLabel.VerticalAlignment = Element.ALIGN_TOP;
                 EmialLabel.HorizontalAlignment = Element.ALIGN_RIGHT;
                 EmialLabel.Border = iTextSharp.text.Rectangle.NO_BORDER;
@@ -1063,9 +1065,9 @@ namespace DocumentsGenerator
                 EmialLabel.MinimumHeight = 20f;
                 infoTBL.AddCell(EmialLabel);
 
-                PdfPCell EmailCell = new PdfPCell(new Phrase(accountStatementData.MSISDN, infoFont));
+                PdfPCell EmailCell = new PdfPCell(new Phrase(accountStatementData.Email, infoFont));
                 EmailCell.Colspan = 1;
-                EmailCell.PaddingRight = 5f;
+                EmailCell.PaddingRight = -32f;
                 EmailCell.VerticalAlignment = Element.ALIGN_TOP;
                 EmailCell.HorizontalAlignment = Element.ALIGN_LEFT;
                 EmailCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
@@ -1081,25 +1083,27 @@ namespace DocumentsGenerator
 
                 DateTime dtStartDate = Convert.ToDateTime(accountStatementData.StartDate);
                 DateTime dtEndDate = Convert.ToDateTime(accountStatementData.EndDate);
-                string periodText = $"{dtStartDate.Day} {dtStartDate.ToString(dtStartDate.Year == dtEndDate.Year ? "MMM" : "MMM yyyy")} - {dtEndDate.Day} {dtEndDate.ToString("MMM yyyy")}";
+                string periodText = $"{dtStartDate.Day}-{dtStartDate.ToString(dtStartDate.Year == dtEndDate.Year ? "MMM" : "MMM yyyy")} - {dtEndDate.Day}-{dtEndDate.ToString("MMM yyyy")}";
 
                 PdfPCell periodLabel = new PdfPCell(new Phrase("الفترة", labelFont));
                 periodLabel.Colspan = 1;
-                periodLabel.PaddingLeft = 5f;
+                periodLabel.PaddingLeft = 40f;
                 periodLabel.VerticalAlignment = Element.ALIGN_TOP;
                 periodLabel.HorizontalAlignment = Element.ALIGN_RIGHT;
                 periodLabel.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 periodLabel.MinimumHeight = 20f;
                 infoTBL.AddCell(periodLabel);
 
-                PdfPCell periodCell = new PdfPCell(new Phrase(periodText, infoFont));
+                PdfPCell periodCell = new PdfPCell(new Phrase( periodText , infoFont));
                 periodCell.Colspan = 1;
-                periodCell.PaddingRight = 5f;
+                periodCell.PaddingRight = -32f;
+                
                 periodCell.VerticalAlignment = Element.ALIGN_TOP;
                 periodCell.HorizontalAlignment = Element.ALIGN_LEFT;
                 periodCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                periodLabel.RunDirection = PdfWriter.RUN_DIRECTION_LTR;
-                periodCell.MinimumHeight = 20f;
+                //periodLabel.RunDirection = PdfWriter.RUN_DIRECTION_LTR;
+                periodCell.MinimumHeight = 40f;
+                periodCell.NoWrap = false;
                 infoTBL.AddCell(periodCell);
 
 
@@ -1118,7 +1122,7 @@ namespace DocumentsGenerator
                 emptyspace.MinimumHeight = 40f;
                 infoTBL.AddCell(emptyspace);
 
-                PdfPCell Header = new PdfPCell(new Paragraph("ملخص الرسوم", Head));
+                PdfPCell Header = new PdfPCell(new Paragraph( " ملخص الرسوم" + accountStatementData.MSISDN  , Head));
                 Header.Colspan = 3;
                 Header.PaddingRight = 40f;
                 Header.VerticalAlignment = Element.ALIGN_TOP;
@@ -1209,7 +1213,7 @@ namespace DocumentsGenerator
                 {
                     foreach (LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions record in accountStatementData.PaymentTransactions.Where(r => r.Amount > 0))
                     {
-                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day > 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM", new CultureInfo("ar-AE")) }", infoFont));
+                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day >= 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM", new CultureInfo("ar-AE")) }", infoFont));
                         PaymentDate.Colspan = 1;
                         PaymentDate.PaddingRight = 60f;
                         PaymentDate.VerticalAlignment = Element.ALIGN_TOP;
@@ -1259,7 +1263,7 @@ namespace DocumentsGenerator
                     #endregion ---------Payments Data---------- 
 
 
-                    PdfPCell totalPaymentsVatCell = new PdfPCell(new Phrase("("+"ضريبه"+"إجمالي المدفوعات (شاملة ال", Head));
+                    PdfPCell totalPaymentsVatCell = new PdfPCell(new Phrase("إجمالي المدفوعات (شاملة ال" + "VAT" +")", Head));
                     totalPaymentsVatCell.Colspan = 3;
                     totalPaymentsVatCell.PaddingRight = 40f;
                     totalPaymentsVatCell.PaddingTop = 10f;
@@ -1300,7 +1304,7 @@ namespace DocumentsGenerator
 
 
 
-                    PdfPCell totalPaymentsCell = new PdfPCell(new Phrase("(" + "ضريبه" + "إجمالي المدفوعات ( غير شاملة ال)", Head));
+                    PdfPCell totalPaymentsCell = new PdfPCell(new Phrase("إجمالي المدفوعات ( غير شاملة ال" + "VAT" +")" , Head));
                     totalPaymentsCell.Colspan = 3;
                     totalPaymentsCell.PaddingRight = 40f;
                     totalPaymentsCell.VerticalAlignment = Element.ALIGN_TOP;
@@ -1338,7 +1342,7 @@ namespace DocumentsGenerator
                     //double vatChargesAmount = 0;
                     foreach (LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions record in accountStatementData.PaymentTransactions.Where(r => r.Amount < 0))
                     {
-                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day > 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM", new CultureInfo("ar-AE")) }", infoFont));
+                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day >= 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM", new CultureInfo("ar-AE")) }", infoFont));
                         PaymentDate.Colspan = 1;
                         PaymentDate.PaddingRight = 60f;
                         PaymentDate.VerticalAlignment = Element.ALIGN_TOP;
@@ -1697,7 +1701,7 @@ namespace DocumentsGenerator
                 byte[] returnDataBytes = memory.ToArray();
                 returnData = new MemoryStream(returnDataBytes);
 
-                SaveData("testAR", returnDataBytes);
+                SaveData("TestAR2", returnDataBytes);
 
                 DMSContract DMSContractobj = new DMSContract()
                 {

@@ -12,6 +12,8 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
     public class CurrentBalance
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private string AggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["AggWalletCounter"];
+        private string BalanceCurrency = System.Configuration.ConfigurationManager.AppSettings["BalanceCurrency"];
         /// <summary>
         /// Get Current Balance
         /// </summary>
@@ -50,17 +52,48 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                 }
                 try
                 {
-                    AccountData accountDetails = null;
-                    responseCode = CreditManagementAPIs.GetAccountData(MSISDN, out accountDetails);
-                    if (responseCode == CreditManagementAPIs.NobillSuccessCode)
+                    int aggCounterID = int.Parse(AggWalletCounter);
+                    bool checkRegulareWallet = false;
+                    //incase the aggCounterID is 0 => feature is off, or if the customer has no such counter=>go the old way
+                    if(aggCounterID>0)
                     {
-                        result.RemainingBalance = Convert.ToDecimal(accountDetails.Balance).ToString() + " " + accountDetails.BalanceCurrency;
-                        result.Currency = accountDetails.BalanceCurrency;
-                        result.RemainingBalanceValue = Convert.ToDecimal(accountDetails.Balance);
+                        Counter[] counterStrike = null;
+                        int getAccountCountersResult = CreditManagementAPIs.GetAccountCounters(MSISDN, out counterStrike);
+                        if(getAccountCountersResult==0)
+                        {
+                            var aggWalletCounter = counterStrike.FirstOrDefault(x => x.ID == aggCounterID.ToString());
+                            if (aggWalletCounter!=null)
+                            {
+                                result.RemainingBalance = Convert.ToDecimal(aggWalletCounter.CounterValue).ToString() + " " + BalanceCurrency;
+                                result.Currency = BalanceCurrency;
+                                result.RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue);
+                            }
+                        }
+                        else
+                        {
+                            //failed to get account coutners, go old fation
+                            checkRegulareWallet = true;
+                        }
                     }
                     else
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetAccountData", "MSISDN=" + MSISDN + ",responseCode=" + responseCode);
+                        //Agg counter feature is disabled.
+                        checkRegulareWallet = true;
+                    }
+                    if (checkRegulareWallet)
+                    {
+                        AccountData accountDetails = null;
+                        responseCode = CreditManagementAPIs.GetAccountData(MSISDN, out accountDetails);
+                        if (responseCode == CreditManagementAPIs.NobillSuccessCode)
+                        {
+                            result.RemainingBalance = Convert.ToDecimal(accountDetails.Balance).ToString() + " " + accountDetails.BalanceCurrency;
+                            result.Currency = accountDetails.BalanceCurrency;
+                            result.RemainingBalanceValue = Convert.ToDecimal(accountDetails.Balance);
+                        }
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetAccountData", "MSISDN=" + MSISDN + ",responseCode=" + responseCode);
+                        } 
                     }
                 }
                 catch (Exception ex)

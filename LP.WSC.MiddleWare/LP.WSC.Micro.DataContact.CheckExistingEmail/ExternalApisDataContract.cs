@@ -1215,6 +1215,25 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public bool IsMonthlyAllowance { set; get; }
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class CreditCardDetailsResponse : ReturnResponse
+    {
+        [DataMember]
+        public string CARDNO { set; get; }
+        [DataMember]
+        public string CardType { set; get; }
+        [DataMember]
+        public  DateTime? CheckPaymentDate { set; get; }
+        [DataMember]
+        public  DateTime? CreationDate { set; get; }
+        [DataMember]
+        public DateTime ExpiryDate { set; get; }
+        [DataMember]
+        public string HolderName { set; get; }
+    }
+
     [Serializable]
     [DataContract]
     public class VanityDetailsResponse

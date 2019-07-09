@@ -42,7 +42,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             DataHistory.RoamSMSs = new List<GetRoamingSMS_Result>();
 
             var final = finalData.Where(p => p.eventTypeField == getEventType(type).ToString());
-            if(final!=null && getEventType(type).ToString() == "all")
+            if (final != null && getEventType(type).ToString() == "all")
             {
                 final = finalData;
             }

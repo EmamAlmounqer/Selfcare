@@ -29,6 +29,7 @@ namespace LP.WSC.Core.NotificationIntegration
             public string ParentEmail { get; set; }
             public string IMEI { get; set; }
             public bool? WaitResponse { get; set; }
+            public bool? IsParent { get; set; }
 
             public UserChannelPermission userChannelPermission { get; set; }
             

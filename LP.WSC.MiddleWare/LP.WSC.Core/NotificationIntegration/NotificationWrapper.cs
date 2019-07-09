@@ -11,12 +11,13 @@ using System.Threading.Tasks;
 using LP.WSC.DataAccess;
 using System.Web.Script.Serialization;
 using LP.WSC.Core.NotificationContract;
+using RestSharp;
 
 namespace LP.WSC.Core.NotificationIntegration
 {
     public class NotificationWrapper
     {
-        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
+        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.84/LP.Virgin.NE.ExSystemAPI/";
 
         public bool  UpdateCustomerPreferences( NotificationContract.UpdateCustomerPreferencesRequest objUpdateCustomerPreferencesRequest)
         {
@@ -83,79 +84,79 @@ namespace LP.WSC.Core.NotificationIntegration
 
         }
 
-        public bool ChangeEmail(string oldEmail, string NewEmail, bool WaitResponse)
-        {
-            using (WSCEntities db = new WSCEntities())
-            {
-                NotificationContract.ChangEmailRequest objChangEmailRequest = new NotificationContract.ChangEmailRequest()
-                {
-                    NewEmail = NewEmail,
-                    oldEmail = oldEmail,
-                    WaitResponse = WaitResponse
-                };
+        //public bool ChangeEmail(string oldEmail, string NewEmail, bool WaitResponse)
+        //{
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        NotificationContract.ChangEmailRequest objChangEmailRequest = new NotificationContract.ChangEmailRequest()
+        //        {
+        //            NewEmail = NewEmail,
+        //            oldEmail = oldEmail,
+        //            WaitResponse = WaitResponse
+        //        };
 
-                CustomerPreferencesLogs log = new CustomerPreferencesLogs();
-                log.Request = new JavaScriptSerializer().Serialize(objChangEmailRequest);
-                log.datetime = DateTime.Now;
+        //        CustomerPreferencesLogs log = new CustomerPreferencesLogs();
+        //        log.Request = new JavaScriptSerializer().Serialize(objChangEmailRequest);
+        //        log.datetime = DateTime.Now;
                
-                try
-                {
-                    using (var client = new HttpClient())
-                    {
-                        client.BaseAddress = new Uri(NotificationURL);
-                        client.DefaultRequestHeaders.Accept.Clear();
-                        client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        //        try
+        //        {
+        //            using (var client = new HttpClient())
+        //            {
+        //                client.BaseAddress = new Uri(NotificationURL);
+        //                client.DefaultRequestHeaders.Accept.Clear();
+        //                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-                        PostEventData __PostEventData = new PostEventData();
+        //                PostEventData __PostEventData = new PostEventData();
 
-                        var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/ChangeEmail?oldEmail={0}&newEmail={1}&WaitResponse={2}", oldEmail, NewEmail, WaitResponse), __PostEventData);
+        //                var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/ChangeEmail?oldEmail={0}&newEmail={1}&WaitResponse={2}", oldEmail, NewEmail, WaitResponse), __PostEventData);
 
-                        var response2 = response.GetAwaiter().GetResult();
-                        if (response2.IsSuccessStatusCode)
-                        {
-                            var result = response2.Content.ReadAsStringAsync();
-                            result.Wait();
-                            NotificationContract.ChangEmailResponse Result = JsonConvert.DeserializeObject<NotificationContract.ChangEmailResponse>(result.Result);
-                            log.Response = new JavaScriptSerializer().Serialize(Result);
-                            if (Result.Code == "0")
-                            {
-                                db.CustomerPreferencesLogs.Add(log);
-                                db.SaveChanges();
-                                return true;
-                            }
-                            else
-                            {
-                                db.CustomerPreferencesLogs.Add(log);
-                                db.SaveChanges();
-                                LP.WSC.Core.Logs.Logs.IntegrationError("Notification-ChangEmailRequest", "ErrorCode: " + Result.Code + " message: " + Result.Message, result);
-                                return false;
-                            }
-                        }
-                        else
-                        {
-                            db.CustomerPreferencesLogs.Add(log);
-                            db.SaveChanges();
-                            LP.WSC.Core.Logs.Logs.IntegrationError("Notification-ChangEmailRequest", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
-                            return false;
-                        }
+        //                var response2 = response.GetAwaiter().GetResult();
+        //                if (response2.IsSuccessStatusCode)
+        //                {
+        //                    var result = response2.Content.ReadAsStringAsync();
+        //                    result.Wait();
+        //                    NotificationContract.ChangEmailResponse Result = JsonConvert.DeserializeObject<NotificationContract.ChangEmailResponse>(result.Result);
+        //                    log.Response = new JavaScriptSerializer().Serialize(Result);
+        //                    if (Result.Code == "0")
+        //                    {
+        //                        db.CustomerPreferencesLogs.Add(log);
+        //                        db.SaveChanges();
+        //                        return true;
+        //                    }
+        //                    else
+        //                    {
+        //                        db.CustomerPreferencesLogs.Add(log);
+        //                        db.SaveChanges();
+        //                        LP.WSC.Core.Logs.Logs.IntegrationError("Notification-ChangEmailRequest", "ErrorCode: " + Result.Code + " message: " + Result.Message, result);
+        //                        return false;
+        //                    }
+        //                }
+        //                else
+        //                {
+        //                    db.CustomerPreferencesLogs.Add(log);
+        //                    db.SaveChanges();
+        //                    LP.WSC.Core.Logs.Logs.IntegrationError("Notification-ChangEmailRequest", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
+        //                    return false;
+        //                }
 
-                    }
-                }
-                catch (HttpRequestException e)
-                {
-                    log.Exception = new JavaScriptSerializer().Serialize(e.ToString());
-                    return false;
-                }
-                catch (Exception ex)
-                {
-                    log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
-                    return false;
-                }
+        //            }
+        //        }
+        //        catch (HttpRequestException e)
+        //        {
+        //            log.Exception = new JavaScriptSerializer().Serialize(e.ToString());
+        //            return false;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
+        //            return false;
+        //        }
 
-            }
+        //    }
 
 
-        }
+        //}
 
         public bool ChangeNumber(string Oldmsisdn, string newmsisdn, bool WaitResponse)
         {
@@ -229,6 +230,92 @@ namespace LP.WSC.Core.NotificationIntegration
             }
 
 
+        }
+
+        public bool ChangeEmail(NotificationContract.ChangEmailRequest changEmailRequest)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                NotificationContract.ChangEmailRequest objChangEmailRequest = new NotificationContract.ChangEmailRequest()
+                {
+                    NewEmail = changEmailRequest.NewEmail,
+                    oldEmail = changEmailRequest.oldEmail,
+                    WaitResponse = changEmailRequest.WaitResponse
+                };
+
+                CustomerPreferencesLogs log = new CustomerPreferencesLogs();
+                log.Request = new JavaScriptSerializer().Serialize(objChangEmailRequest);
+                log.datetime = DateTime.Now;
+
+                try
+                {
+                    using (var client = new HttpClient())
+                    {
+                        //client.BaseAddress = new Uri(NotificationURL);
+                        //client.DefaultRequestHeaders.Accept.Clear();
+                        //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                        //PostEventData __PostEventData = new PostEventData();
+
+                        //var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/ChangeEmail?oldemail={0}&newEmail={1}&WaitResponse={2}", objChangEmailRequest.oldEmail, objChangEmailRequest.NewEmail, objChangEmailRequest.WaitResponse), __PostEventData);
+
+                        IRestResponse response1 = null;
+                        RestClient client1 = new RestClient(NotificationURL);
+                        RestRequest request1 = new RestRequest("/api/NotificationMGMT/ChangeEmail", Method.POST);
+                        request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                        request1.AddParameter("oldemail", objChangEmailRequest.oldEmail, ParameterType.QueryString);
+                        request1.AddParameter("newEmail", objChangEmailRequest.NewEmail, ParameterType.QueryString);
+                        request1.AddParameter("WaitResponse", true, ParameterType.QueryString);
+                       
+                        response1 = client1.Execute(request1);
+
+
+
+
+                        //var response2 = response1.GetAwaiter().GetResult();
+                        if (response1.IsSuccessful)
+                        {
+                            var result = response1.Content;
+                           // result.Wait();
+                            NotificationContract.ChangEmailResponse Result = JsonConvert.DeserializeObject<NotificationContract.ChangEmailResponse>(result);
+                            log.Response = new JavaScriptSerializer().Serialize(Result);
+                            if (Result.Code == "0")
+                            {
+                                db.CustomerPreferencesLogs.Add(log);
+                                db.SaveChanges();
+                                return true;
+                            }
+                            else
+                            {
+                                db.CustomerPreferencesLogs.Add(log);
+                                db.SaveChanges();
+                                LP.WSC.Core.Logs.Logs.IntegrationError("Notification-ChangEmailRequest", "ErrorCode: " + Result.Code + " message: " + Result.Message, result);
+                                return false;
+                            }
+                        }
+                        else
+                        {
+                            db.CustomerPreferencesLogs.Add(log);
+                            db.SaveChanges();
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Notification-ChangEmailRequest", "ErrorCode: " + response1.IsSuccessful + " message: " + response1.StatusCode);
+                            return false;
+                        }
+
+                    }
+                }
+                catch (HttpRequestException e)
+                {
+                    log.Exception = new JavaScriptSerializer().Serialize(e.ToString());
+                    return false;
+                }
+                catch (Exception ex)
+                {
+                    log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
+                    return false;
+                }
+
+            }
         }
     }
 

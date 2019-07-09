@@ -629,7 +629,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     Type = planType.Name,
                                     Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(subscription.MeasurementUnit) : orignalUnit,
                                     RemainingUnit = string.IsNullOrEmpty(RemainingUnit) ? subscription.MeasurementUnit.ToString() : RemainingUnit,
-                                    Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToString(),
+                                    Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToWSCFormat(),
                                     Value = string.IsNullOrEmpty(orignalSize.ToString()) ? subscription.InitialBalance : orignalSize,
                                     Price = (float)subscription.ServiceCost,
                                     ExpiryDate = subscription.ExpiresOn.ToWSCFormat(),
@@ -665,7 +665,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             subscriptionPlan.NextRenew.Name = AvailablePlans.Name;
                                             subscriptionPlan.NextRenew.Price = (float)AvailablePlans.Price;
                                             subscriptionPlan.NextRenew.Type = AvailablePlans.Type;
-                                            subscriptionPlan.NextRenew.Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToString();
+                                            subscriptionPlan.NextRenew.Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToWSCFormat();
                                             subscriptionPlan.NextRenew.Value = AvailablePlans.Value;
                                             subscriptionPlan.NextRenew.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(subscription.MeasurementUnit) : orignalUnit;
                                             subscriptionPlan.NextRenew.IsChangeBase = false;
@@ -682,7 +682,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             subscriptionPlan.NextRenew.Name = subscription.ServiceNameEn;
                                             subscriptionPlan.NextRenew.Price = (float)subscription.ServiceCost;
                                             subscriptionPlan.NextRenew.Type = planType.Name;
-                                            subscriptionPlan.NextRenew.Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToString();
+                                            subscriptionPlan.NextRenew.Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToWSCFormat();
                                             subscriptionPlan.NextRenew.Value = string.IsNullOrEmpty(orignalUnit) ? subscription.InitialBalance : orignalSize;
                                             subscriptionPlan.NextRenew.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(subscription.MeasurementUnit) : orignalUnit;
                                             subscriptionPlan.NextRenew.IsChangeBase = IsChangeBase;

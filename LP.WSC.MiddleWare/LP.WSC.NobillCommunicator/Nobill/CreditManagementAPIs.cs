@@ -90,5 +90,15 @@ namespace LP.WSC.NobillCommunicator
             }
             return result;
         }
+        public static int GetAccountCounters(string MSISDN, out  Counter[] counterStrike)
+        {
+            int result = -1;
+            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            {
+                serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
+                result = serviceInstance.GetAccountCounters(MSISDN, out counterStrike);
+            }
+            return result;
+        }
     }
 }

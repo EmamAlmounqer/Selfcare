@@ -78,7 +78,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 else
                 {
                     bookedNumberId = bookednumber.ID;
-                }
+                    }
                 string StrRegID = RegID.ToString();
                 if (RegID != 0)
                 {
@@ -277,8 +277,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
                         ResultCode priceResultCode;
                         planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCode(RegID) } }, out priceResultCode);
-                        var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
-
+                       // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
+                        
                         if (priceResultCode.ErrorCode == "000")
                         {
                             result.DiscountedPrice = (float)planprice.NetCost;
@@ -288,7 +288,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             result.OriginalPriceVATExc = planprice.NetCostVATExc;
                             result.VATPercentage = planprice.VATPercentage;
                             result.DiscountedPriceVATExc = planprice.NetCostVATExc;
-
+                            
 
                             if (planprice.Promotions != null && planprice.Promotions.Count > 0)
                             {
@@ -724,7 +724,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             using (WSCEntities context = new WSCEntities())
             {
                 numbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit) && (x.BookingExpiryDate > DateTime.Now || x.BookingExpiryDate == null)).ToList<Booked_Numbers>();
-
+                
                 //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
                 foreach (Booked_Numbers number in numbers)
                 {

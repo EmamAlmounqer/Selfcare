@@ -358,17 +358,7 @@ namespace LP.WSC.Micro.Login.API
                         RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRegisterURL"]);
                         RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterApiURL"], Method.POST);
                         request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-                        // request.AddParameter("sessionId", WSCAPISession.WSCAPISessionID);
-                        //request.AddHeader("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
-                        //request.AddHeader("UserIP", "10.10.10.10");
-                        //if (!string.IsNullOrEmpty(((string)HttpClientContext.Get("Virgin-Device-Id"))))
-                        //{
-                        //    DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id");
-                        //}
-                        //ServRegister.booleanResult regresult = Client.Register(Email, null, Lang, ChannelID, DeviceID, isSocial);
-                        //request.AddHeader("Content-Type", "application/json");
-
-                        //request.AddParameter("sessionId",   WSCAPISession.WSCAPISessionID);
+                      
                         request.AddParameter("Email", Email, ParameterType.QueryString);
                         request.AddParameter("password", "", ParameterType.QueryString);
                         request.AddParameter("lang", Lang, ParameterType.QueryString);

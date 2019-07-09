@@ -26,20 +26,20 @@ namespace LP.WSC.NobillCommunicator
             }
             return finalData;
         }
-        //public static UserAccountHistory[] GetTransactionsDataWithStaticCounterRecordIndexs(UserAccountHistoryRequest request)
-        //{
-        //    List<collectionData> response = new List<collectionData>();
-        //    UserAccountHistory[] finalData = null;
-        //    int returnValue;
-        //    using (VMNobillAPIs.NobillCalls serviceInstance = new NobillCalls())
-        //    {
-        //        serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-        //        response = serviceInstance.GetTransactionsDataWithStaticCounterRecordIndexs(request.MSISDN, request.fromDate.ToString("yyyy-MM-dd HH:mm:ss"), request.toDate.ToString("yyyy-MM-dd HH:mm:ss"),
-        //           ((int)eEventType.all).ToString(), out returnValue).ToList();
-        //        finalData = GetHistoryData(response, request);
-        //    }
-        //    return finalData;
-        //}
+        public static UserAccountHistory[] GetTransactionsDataWithStaticCounterRecordIndexs(UserAccountHistoryRequest request)
+        {
+            List<collectionData> response = new List<collectionData>();
+            UserAccountHistory[] finalData = null;
+            int returnValue;
+            using (VMNobillAPIs.NobillCalls serviceInstance = new NobillCalls())
+            {
+                serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
+                response = serviceInstance.GetTransactionsDataWithStaticCounterRecordIndexs(request.MSISDN, request.fromDate.ToString("yyyy-MM-dd HH:mm:ss"), request.toDate.ToString("yyyy-MM-dd HH:mm:ss"),
+                   ((int)eEventType.all).ToString(), out returnValue).ToList();
+                finalData = GetHistoryData(response, request);
+            }
+            return finalData;
+        }
 
 
 
