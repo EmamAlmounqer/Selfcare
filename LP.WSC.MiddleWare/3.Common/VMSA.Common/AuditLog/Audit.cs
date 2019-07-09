@@ -17,6 +17,7 @@ using System.Data;
 using System.Diagnostics;
 using Newtonsoft.Json;
 using System.Runtime.Serialization.Formatters;
+//using LP.WSC.Core.SessionsManagement;
 
 namespace VMSA.Common.AuditLog
 {
@@ -132,6 +133,7 @@ namespace VMSA.Common.AuditLog
 
         public void Dispose()
         {
+            //int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (!_isDisposed)
             {
                 if (_auditEnabled)
@@ -153,7 +155,8 @@ namespace VMSA.Common.AuditLog
                                 Response = response ?? "",
                                 TimeElapsed = (int)processStopwatch.ElapsedMilliseconds,
                                 Timestamp = DateTime.Now,
-                                Application = _application
+                                Application = _application,
+                              
                             });
                             context.SaveChanges();
                         }

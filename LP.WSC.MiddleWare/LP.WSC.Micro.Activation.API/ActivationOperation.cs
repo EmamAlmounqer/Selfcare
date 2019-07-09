@@ -169,7 +169,7 @@ namespace LP.WSC.Micro.Activation.API
 
         public ModulesResponse Modules(bool IncludeCustomerData)
         {
-            string flowStatusFlagsIsPlanPaid = "IsPlanPaid";
+           // string flowStatusFlagsIsPlanPaid = "IsPlanPaid";
             POPlanServices POPlanServices = new POPlanServices();
             ResultCode resultCode = new ResultCode();
             ConfirmationResponse ConfirmationResult = null;
@@ -178,6 +178,10 @@ namespace LP.WSC.Micro.Activation.API
             List<Fulfuilments> listOfFulfuilmentsTest = new List<Fulfuilments>();
             List<modules> listOfModules = new List<modules>();
             ModulesResponse modules = new ModulesResponse();
+            bool isfulfilledForSim = false;
+            int mandatoryCounter = 0;
+            //  bool isfulfilledForPayment = false;
+            bool isfulfilledForAbsher = false;
             bool isPlansPaid = false;
             int userServicePaymentId = 0;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
@@ -235,10 +239,10 @@ namespace LP.WSC.Micro.Activation.API
                     bool isValidToken = true;
                     bool ifUserHadServicePaymentId = db.UserSelectedPlan.Any(x => x.RegId == regId && x.ServicePayment != null);
 
-                    if (ifUserHadServicePaymentId )
+                    if (ifUserHadServicePaymentId)
                     {
-                        userServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.ServicePayment != null).ServicePaymentId??0;
-                        isPlansPaid = db.ServicePayment.Any(x => x.ID == userServicePaymentId && /*x.PaymentStatus == 4*/ x.IsConfirmed==true);
+                        userServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.ServicePayment != null).ServicePaymentId ?? 0;
+                        isPlansPaid = db.ServicePayment.Any(x => x.ID == userServicePaymentId && /*x.PaymentStatus == 4*/ x.IsConfirmed == true);
                     }
                     Registration user = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
                     List<ActivationModules> _activationModules = db.ActivationModules.Select(x => x).ToList();
@@ -249,12 +253,23 @@ namespace LP.WSC.Micro.Activation.API
                         EsimDetail = new ESimDetails();
                         isValidToken = false;
                     }
+                    else
+                    {
+                        isfulfilledForSim = true;
+                    }
+
+
 
                     AbsherDetails AbsherDetail = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now);
                     if (AbsherDetail == null)
                     {
                         AbsherDetail = new AbsherDetails();
                     }
+                    else
+                    {
+                        isfulfilledForAbsher = true;
+                    }
+
 
                     foreach (var _activationModule in _activationModules)
                     {
@@ -263,30 +278,56 @@ namespace LP.WSC.Micro.Activation.API
                         _modules.Name = _activationModule.Name;
                         _modules.ID = _activationModule.ID;
                         _modules.ProcessName = _activationModule.ProcessName;
-
+                        _modules.IsFulfilled = false;
 
                         foreach (var _processFulfuilments in processFulfuilments)
                         {
                             LP.WSC.Micro.DataContract.Activations.Fulfuilments _fulfuilments = new LP.WSC.Micro.DataContract.Activations.Fulfuilments();
                             _fulfuilments.Key = _processFulfuilments.Key;
                             _fulfuilments.Mandatory = db.ActivationModuleFulfuilments.FirstOrDefault(x => x.ProcessFulfuilmentID == _processFulfuilments.ID && x.ActivationModuleID == _modules.ID).IsMandotry;
+
                             if (IncludeCustomerData)
                             {
                                 if (_fulfuilments.Key == "SIM")
                                 {
-                                    _fulfuilments.Data = 
-                                
-                                    new data
+                                    if (_fulfuilments.Mandatory)
+
                                     {
-                                        IsESimSelected = EsimDetail.IsESIM??false,
-                                        IMSI=string.IsNullOrEmpty(EsimDetail.IMSI) ? "" : EsimDetail.IMSI
+                                        mandatoryCounter  = + 1;
+
+                                        if (isfulfilledForSim)
+                                        { _modules.IsFulfilled = true; }
+                                        else
+                                        {
+                                            _modules.IsFulfilled = false;
+                                        }
+                                    }
+                                    _fulfuilments.IsFulfilled = isfulfilledForSim;
+                                    _fulfuilments.Data =
+
+                                     new data
+                                     {
+                                         IsESimSelected = EsimDetail.IsESIM ?? false,
+                                         IMSI = string.IsNullOrEmpty(EsimDetail.IMSI) ? "" : EsimDetail.IMSI
 
 
-                               
-                                };
+
+                                     };
                                 }
                                 else if (_fulfuilments.Key == "Payment")
                                 {
+                                    if (_fulfuilments.Mandatory)
+
+                                    {
+                                        mandatoryCounter = +1;
+                                        if (isPlansPaid)
+                                        { _modules.IsFulfilled = true; }
+                                        else
+                                        {
+                                            _modules.IsFulfilled = false;
+                                        }
+                                    }
+                                    _fulfuilments.IsFulfilled = isPlansPaid;
                                     _fulfuilments.Data =
 
                                     new data
@@ -296,37 +337,84 @@ namespace LP.WSC.Micro.Activation.API
                                         CardExpiry = CreditCardInfo.ExpiryDate ?? "",
                                         IsPaid = isPlansPaid/*db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == flowStatusFlagsIsPlanPaid.ToLower())?.Value)*/
                                     };
-                                
+
                                 }
                                 else if (_fulfuilments.Key == "Absher")
                                 {
-                                    _fulfuilments.Data = 
-                                
+                                    if (_fulfuilments.Mandatory)
+
+                                    {
+                                        mandatoryCounter = +1;
+                                        if (isfulfilledForAbsher)
+                                        { _modules.IsFulfilled = true; }
+                                        else
+                                        {
+                                            _modules.IsFulfilled = false;
+                                        }
+                                    }
+                                    _fulfuilments.IsFulfilled = isfulfilledForAbsher;
+                                    _fulfuilments.Data =
+
                                     new data
                                     {
-                                        Token=string.IsNullOrEmpty(AbsherDetail.Token) ?  "" : AbsherDetail.Token ,
-                                        ExpiryDate=(AbsherDetail.ExpiryTime).ToWSCFormat()?? "",
+                                        Token = string.IsNullOrEmpty(AbsherDetail.Token) ? "" : AbsherDetail.Token,
+                                        ExpiryDate = (AbsherDetail.ExpiryTime).ToWSCFormat() ?? "",
                                         IsValid = isValidToken,
 
-                                    
-                                };
+
+                                    };
                                 }
 
                             }
                             else
                             {
                                 _fulfuilments.Data = new data();
-                            }
+                                if (_fulfuilments.Mandatory) {
+                                    mandatoryCounter = +1;
 
+                                        if (isfulfilledForSim)
+                                        { _modules.IsFulfilled = true;
+                                        }
+                                        else
+                                        {
+                                            _modules.IsFulfilled = false;
+                                        }
+
+                                    };
+                                if (_fulfuilments.Mandatory)
+                                {
+                                    mandatoryCounter = +1;
+                                    if (isPlansPaid)
+                                    { _modules.IsFulfilled = true; }
+                                    else
+                                    {
+                                        _modules.IsFulfilled = false;
+                                    }
+                                };
+
+                                if (_fulfuilments.Mandatory)
+
+                                {
+                                    mandatoryCounter = +1;
+                                    if (isfulfilledForAbsher)
+                                    { _modules.IsFulfilled = true; }
+                                    else
+                                    {
+                                        _modules.IsFulfilled = false;
+                                    }
+                                };
+                            }
+                          
                             listOfFulfuilments.Add(_fulfuilments);
 
-
+                           
 
                         }
+                        if (mandatoryCounter == 0) _modules.IsFulfilled = true;
                         _modules.Fulfilments = listOfFulfuilments;
                         listOfModules.Add(_modules);
                         listOfFulfuilments = new List<Fulfuilments>();
-
+                        mandatoryCounter = 0;
 
 
                     }
@@ -353,7 +441,7 @@ namespace LP.WSC.Micro.Activation.API
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             ResultCode resultCode = new ResultCode();
             POPlanServices POPlanServices = new POPlanServices();
-            string flowStatusFlagsIsPlanPaid = "IsPlanPaid";
+            //string flowStatusFlagsIsPlanPaid = "IsPlanPaid";
             int userServicePaymentId = 0;
             bool isPlansPaid = false;
             using (WSCEntities db = new WSCEntities())
@@ -373,50 +461,50 @@ namespace LP.WSC.Micro.Activation.API
                             //if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == flowStatusFlagsIsPlanPaid.ToLower())?.Value))
                             //{
                             bool ifUserHadServicePaymentId = db.UserSelectedPlan.Any(x => x.RegId == regId && x.ServicePayment != null);
-                           
-                           // int userPlans = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.ServicePayment != null).ServicePaymentId??0;
-                                if (ifUserHadServicePaymentId)
-                                {
+
+                            // int userPlans = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.ServicePayment != null).ServicePaymentId??0;
+                            if (ifUserHadServicePaymentId)
+                            {
                                 userServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.ServicePayment != null).ServicePaymentId ?? 0;
-                                isPlansPaid = db.ServicePayment.Any(x => x.ID == userServicePaymentId && /*x.PaymentStatus == 4*/ x.IsConfirmed == true && x.RegId==user.ID);
-                               // bool usePlansAmount = db.ServicePayment.Any(x => x.ID == userServicePaymentId && x.PaymentStatus==4);
-                                    if(isPlansPaid)
-                                    {
-                                        //IRestResponse response = null;
-                                        //RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
-                                        //RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
-                                        //request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                                isPlansPaid = db.ServicePayment.Any(x => x.ID == userServicePaymentId && /*x.PaymentStatus == 4*/ x.IsConfirmed == true && x.RegId == user.ID);
+                                // bool usePlansAmount = db.ServicePayment.Any(x => x.ID == userServicePaymentId && x.PaymentStatus==4);
+                                if (isPlansPaid)
+                                {
+                                    //IRestResponse response = null;
+                                    //RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
+                                    //RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
+                                    //request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
-                                        //request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-                                        //request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                                        //request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                                        //request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                                        //request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                                        //request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                                    //request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                                    //request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                    //request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                    //request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                    //request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                    //request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
 
-                                        //response = client.Execute(request);
-                                        //var summaryResponse = Newtonsoft.Json.JsonConvert.DeserializeObject<ConfirmationResponse>(response.Content);
-                                        //if (response.StatusCode == System.Net.HttpStatusCode.OK)
-                                        //{
-                                        //    paymentAmount = summaryResponse.TotalAmountVatIncluded;
+                                    //response = client.Execute(request);
+                                    //var summaryResponse = Newtonsoft.Json.JsonConvert.DeserializeObject<ConfirmationResponse>(response.Content);
+                                    //if (response.StatusCode == System.Net.HttpStatusCode.OK)
+                                    //{
+                                    //    paymentAmount = summaryResponse.TotalAmountVatIncluded;
 
-                                        //}
-                                        selfActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                        return selfActivation;
-                                    }
-                                    else
-                                    {
-                                        selfActivation.Response = (new ValidationMsg())[ResponseCode.PlansNotPaid].Result;
-                                        return selfActivation;
-                                    }
-
+                                    //}
+                                    selfActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return selfActivation;
                                 }
                                 else
                                 {
                                     selfActivation.Response = (new ValidationMsg())[ResponseCode.PlansNotPaid].Result;
                                     return selfActivation;
-                                    
                                 }
+
+                            }
+                            else
+                            {
+                                selfActivation.Response = (new ValidationMsg())[ResponseCode.PlansNotPaid].Result;
+                                return selfActivation;
+
+                            }
                             //}
 
                         }

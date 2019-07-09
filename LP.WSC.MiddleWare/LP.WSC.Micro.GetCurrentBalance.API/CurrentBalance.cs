@@ -68,6 +68,10 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                                 result.Currency = BalanceCurrency;
                                 result.RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue);
                             }
+                            else
+                            {
+                                checkRegulareWallet = true;
+                            }
                         }
                         else
                         {

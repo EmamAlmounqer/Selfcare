@@ -174,12 +174,14 @@ namespace LP.WSC.Micro.Extras
             }
 
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+           
             summary.Extras = new List<Extra>();
             using (WSCEntities db = new WSCEntities())
             {
                 decimal valueBaseAddOnsPrice = 0;
-                List<UserSelectedAddOns> objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).ToList();
-
+                int bookedNumberID = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus == 0).ID;
+                List<UserSelectedAddOns> objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && (p.BookedNumberId==null ||p.BookedNumberId == bookedNumberID)).OrderByDescending(p => p.CreationDate).ToList();
+                
                 if (objSingupAddOns != null && objSingupAddOns.Count > 0)
                 {
                     foreach (UserSelectedAddOns _objSingupAddOns in objSingupAddOns)

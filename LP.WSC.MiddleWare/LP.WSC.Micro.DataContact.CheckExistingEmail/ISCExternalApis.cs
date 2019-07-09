@@ -172,5 +172,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         CreditCardDetailsResponse GetCreditCardDetails(string CRMAccountNumber);
 
+        [OperationContract]
+        booleanResult CancelDelarRegistertion(string MSISDN);
     }
 }

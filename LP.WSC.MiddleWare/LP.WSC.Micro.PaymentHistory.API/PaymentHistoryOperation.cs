@@ -488,56 +488,56 @@ namespace LP.WSC.Micro.PaymentHistory.API
             {
                 #region Voucher Refills
 
-                //List<GetVoucherRefills_Result> refills = db.GetVoucherRefills(MSISDN, FromDate, ToDate).ToList();
+                List<GetVoucherRefills_Result> refills = db.GetVoucherRefills(MSISDN, FromDate, ToDate).ToList();
 
-                //foreach (GetVoucherRefills_Result item in refills)
-                //{
-                //    if (item.amount != 0)
-                //    {
-                //        LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-
-                //        transaction.ServiceTypeDetails = null;
-                //        transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
-                //        transaction.Amount = Convert.ToDouble(item.amount);
-                //        transaction.ServiceType = ePaymentMethodServiceType.Recharge.ToString();
-                //        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Voucher.ToString();
-                //        transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
-                //        transaction.ServiceTypeDetails = null;
-
-                //        TotalAmount += Convert.ToDouble(item.amount);
-
-                //        Response.PaymentTransaction.Add(transaction);
-                //    }
-                //}
-
-                #endregion
-
-                #region Event Charges
-
-                List<GetEventCharges_Result> events = db.GetEventCharges(MSISDN, FromDate, ToDate).Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
-                //events = events.Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
-
-                foreach (GetEventCharges_Result item in events)
+                foreach (GetVoucherRefills_Result item in refills)
                 {
                     if (item.amount != 0)
                     {
                         LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+
                         transaction.ServiceTypeDetails = null;
                         transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
-
-                        transaction.Amount = Math.Abs(Convert.ToDouble(item.amount)) * -1;
-                        transaction.ServiceType = DWH_events.FirstOrDefault(e => e.dev_event_id == item.eventid)?.dev_category_6.Replace(" ", "");
-                        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
-                        transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+                        transaction.Amount = Convert.ToDouble(item.amount);
+                        transaction.ServiceType = ePaymentMethodServiceType.Recharge.ToString();
+                        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Voucher.ToString();
+                        transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
                         transaction.ServiceTypeDetails = null;
-                        
-                        //TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
+
+                        TotalAmount += Convert.ToDouble(item.amount);
+
                         Response.PaymentTransaction.Add(transaction);
-                        }
+                    }
                 }
 
-
                 #endregion
+
+                //#region Event Charges
+
+                //List<GetEventCharges_Result> events = db.GetEventCharges(MSISDN, FromDate, ToDate).Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
+                ////events = events.Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
+
+                //foreach (GetEventCharges_Result item in events)
+                //{
+                //    if (item.amount != 0)
+                //    {
+                //        LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                //        transaction.ServiceTypeDetails = null;
+                //        transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
+
+                //        transaction.Amount = Math.Abs(Convert.ToDouble(item.amount)) * -1;
+                //        transaction.ServiceType = DWH_events.FirstOrDefault(e => e.dev_event_id == item.eventid)?.dev_category_6.Replace(" ", "");
+                //        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
+                //        transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+                //        transaction.ServiceTypeDetails = null;
+                        
+                //        //TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
+                //        Response.PaymentTransaction.Add(transaction);
+                //        }
+                //}
+
+
+                //#endregion
 
             }
 

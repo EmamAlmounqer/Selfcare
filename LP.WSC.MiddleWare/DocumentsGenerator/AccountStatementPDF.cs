@@ -15,6 +15,7 @@ using System.Web.Hosting;
 
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
+using System.Text.RegularExpressions;
 
 namespace DocumentsGenerator
 {
@@ -102,7 +103,7 @@ namespace DocumentsGenerator
                 BaseFont fntLight = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_lightFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
                 BaseFont fntMedium = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, _mediumFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
                 BaseFont fntBold = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, _boldFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
-
+                BaseFont fntBoldAR = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, _boldFontPathAR), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
                 iTextSharp.text.Font dateFont = new iTextSharp.text.Font(fntLight, _regularFontSize);
 
                 SetFontColor(dateFont);
@@ -111,6 +112,9 @@ namespace DocumentsGenerator
                 SetFontColor(labelFont);
 
                 iTextSharp.text.Font customerNameFont = new iTextSharp.text.Font(fntBold, _customerNameFontSize);
+                SetFontColor(customerNameFont);
+
+                iTextSharp.text.Font customerNameFontAR = new iTextSharp.text.Font(fntBoldAR, _customerNameFontSize);
                 SetFontColor(customerNameFont);
 
                 iTextSharp.text.Font lastNameFont = new iTextSharp.text.Font(fntExtraBold, 50);
@@ -179,14 +183,30 @@ namespace DocumentsGenerator
 
                 infoTBL.HorizontalAlignment = Element.ALIGN_MIDDLE;
                 infoTBL.WidthPercentage = 95;
-                PdfPCell NameCell = new PdfPCell(new Phrase(accountStatementData.CustomerName, customerNameFont));
-                NameCell.RunDirection = PdfWriter.RUN_DIRECTION_RTL;
+                string CustomerName = Regex.Replace(accountStatementData.CustomerName, @"\s+", " ");
+                accountStatementData.CustomerName = accountStatementData.CustomerName.Replace(" ", string.Empty);
+                PdfPCell NameCell = new PdfPCell(new Phrase(CustomerName, Regex.IsMatch(accountStatementData.CustomerName, "^[a-zA-Z0-9]*$")? customerNameFont: customerNameFontAR));
+                //accountStatementData.CustomerName = accountStatementData.CustomerName.Replace(" ", string.Empty);
+                if (!Regex.IsMatch(accountStatementData.CustomerName, "^[a-zA-Z0-9]*$"))
+                { NameCell.RunDirection = PdfWriter.RUN_DIRECTION_RTL; }
                 NameCell.Colspan = 3;
                 NameCell.PaddingRight = 40f;
                 NameCell.VerticalAlignment = Element.ALIGN_TOP;
                 NameCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
 
                 infoTBL.AddCell(NameCell);
+
+                //PdfPTable infoTBL = new PdfPTable(5);
+
+                //infoTBL.HorizontalAlignment = Element.ALIGN_MIDDLE;
+                //infoTBL.WidthPercentage = 95;
+                //PdfPCell NameCell = new PdfPCell(new Phrase(accountStatementData.CustomerName, customerNameFont));
+                //NameCell.Colspan = 3;
+                //NameCell.PaddingLeft = 40f;
+                //NameCell.VerticalAlignment = Element.ALIGN_TOP;
+                //NameCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+
+                //infoTBL.AddCell(NameCell);
 
                 #endregion ---------Customer Name----------
 
@@ -218,7 +238,7 @@ namespace DocumentsGenerator
                 EmptyLabel.Colspan = 3;
                 EmptyLabel.PaddingRight = 5f;
                 EmptyLabel.VerticalAlignment = Element.ALIGN_TOP;
-                EmptyLabel.HorizontalAlignment = Element.ALIGN_LEFT;
+                EmptyLabel.HorizontalAlignment = Element.ALIGN_LEFT; 
                 EmptyLabel.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 EmptyLabel.PaddingLeft = 40f;
                 EmptyLabel.MinimumHeight = 20f;
@@ -232,17 +252,16 @@ namespace DocumentsGenerator
                 EmialLabel.HorizontalAlignment = Element.ALIGN_LEFT;
                 EmialLabel.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 EmialLabel.MinimumHeight = 20f;
+
                 infoTBL.AddCell(EmialLabel);
 
                 PdfPCell EmailCell = new PdfPCell(new Phrase(accountStatementData.Email, infoFont));
                 EmailCell.Colspan = 1;
-                EmailCell.PaddingRight = 5f;
-                EmailCell.VerticalAlignment = Element.ALIGN_TOP;
-                EmailCell.HorizontalAlignment = Element.ALIGN_RIGHT;
+                EmailCell.PaddingLeft = -70f;
+                //EmailCell.VerticalAlignment = 50;
+                EmailCell.HorizontalAlignment = Element.ALIGN_LEFT;
                 EmailCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 EmailCell.MinimumHeight = 20f;
-                
-
                 infoTBL.AddCell(EmailCell);
 
                 #endregion ---------Emial----------
@@ -386,15 +405,15 @@ namespace DocumentsGenerator
 
                         if (record.ServiceType != null)
                         {
-                            if (!_PAYG.Any(s => s == (record.ServiceType)))
-                            {
+                            //if (!_PAYG.Any(s => s == (record.ServiceType)))
+                            //{
                                 record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueEN;
-                            }
-                            else
-                            {
-                                record.ServiceType = "PAYG";
-                                record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueEN;
-                            }
+                            //}
+                            ////else
+                            ////{
+                            ////    record.ServiceType = "PAYG";
+                            ////    record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueEN;
+                            ////}
 
                         }
                         
@@ -511,18 +530,18 @@ namespace DocumentsGenerator
                         DataTBL.AddCell(PaymentDate);
                         if (record.ServiceType != null)
                         {
-                            if (!_PAYG.Any(s => s == (record.ServiceType)))
-                            {
+                            //if (!_PAYG.Any(s => s == (record.ServiceType)))
+                            //{
                                 record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueEN;
-                            }
-                            else
-                            {
-                                record.ServiceType = "PAYG";
-                                record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueEN;
-                            }
+                            //}
+                            //else
+                            //{
+                            //record.ServiceType = "PAYG";
+                            //record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueEN;
+                            //}
 
-                          
-                            
+
+
                         }
                         PdfPCell PaymentDetails = new PdfPCell(new Phrase(record.ServiceType, infoFont));
                         PaymentDetails.Colspan = 3;
@@ -999,6 +1018,7 @@ namespace DocumentsGenerator
 
 
                 //Paragraph CustomerName = new Paragraph(accountStatementData.CustomerName, customerNameFont);
+                accountStatementData.CustomerName = Regex.Replace(accountStatementData.CustomerName, @"\s+", " ");
                 PdfPCell NameCell = new PdfPCell(new Phrase(accountStatementData.CustomerName, customerNameFont));
                 NameCell.HorizontalAlignment = Element.ALIGN_RIGHT;
                 NameCell.RunDirection = PdfWriter.RUN_DIRECTION_DEFAULT;
@@ -1223,15 +1243,15 @@ namespace DocumentsGenerator
 
                         if (record.ServiceType != null)
                         {
-                            if (!_PAYG.Any(s => s == (record.ServiceType)))
-                            {
+                            //if (!_PAYG.Any(s => s == (record.ServiceType)))
+                            //{
                                 record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueAR;
-                            }
-                            else
-                            {
-                                record.ServiceType = "PAYG";
-                                record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueAR;
-                            }
+                            //}
+                            //else
+                            //{
+                            //    record.ServiceType = "PAYG";
+                            //    record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueAR;
+                            //}
 
 
 
@@ -1352,15 +1372,15 @@ namespace DocumentsGenerator
 
                         if (record.ServiceType != null)
                         {
-                            if (!_PAYG.Any(s => s == (record.ServiceType)))
-                            {
+                            //if (!_PAYG.Any(s => s == (record.ServiceType)))
+                            //{
                                 record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueAR;
-                            }
-                            else
-                            {
-                                record.ServiceType = "PAYG";
-                                record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueAR;
-                            }
+                            //}
+                            //else
+                            //{
+                            //    record.ServiceType = "PAYG";
+                            //    record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueAR;
+                            //}
 
 
 
@@ -1861,6 +1881,8 @@ namespace DocumentsGenerator
             //templatestatement.ShowTextAligned(PdfContentByte.ALIGN_RIGHT, "For details, check your usage reports in the mobile app", 0, 0, 0);
             //templatestatement.EndText();
         }
+
+      
     }
 
 

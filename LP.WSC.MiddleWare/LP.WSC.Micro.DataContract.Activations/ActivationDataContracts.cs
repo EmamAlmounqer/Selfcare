@@ -32,6 +32,8 @@ namespace LP.WSC.Micro.DataContract.Activations
         [DataMember]
         public string ProcessName { get; set; }
         [DataMember]
+        public bool IsFulfilled { get; set; }
+        [DataMember]
         public List<Fulfuilments> Fulfilments { get; set; }
 
 
@@ -45,6 +47,9 @@ namespace LP.WSC.Micro.DataContract.Activations
 
         [DataMember]
         public bool Mandatory { get; set; }
+
+        [DataMember]
+        public bool IsFulfilled { get; set; }
 
         [DataMember]
         public data Data { get; set; }
