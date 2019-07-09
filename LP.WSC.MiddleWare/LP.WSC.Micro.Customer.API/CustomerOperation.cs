@@ -139,6 +139,7 @@ namespace LP.WSC.Micro.Customer.API
         {
             CustomerData customerDataDetails;
             ValidateMSISDNResponse Response = new ValidateMSISDNResponse();
+            MSISDN = MSISDN.Replace(" ", string.Empty);
             if (!MSISDN.StartsWith(COUNTRY_CODE))
             {
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);

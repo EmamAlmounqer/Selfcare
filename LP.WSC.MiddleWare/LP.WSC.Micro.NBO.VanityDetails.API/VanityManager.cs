@@ -16,7 +16,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
 
             using (WSCEntities db = new WSCEntities())
             {
-                List<VanityLevels> levels = db.VanityLevels.Include("VanityLevelPromotions").ToList();
+                List<VanityLevels> levels = db.VanityLevels.Include("VanityLevelPromotions").OrderBy(p => p.Ordinal).ToList();
 
                 foreach (VanityLevels level in levels)
                 {

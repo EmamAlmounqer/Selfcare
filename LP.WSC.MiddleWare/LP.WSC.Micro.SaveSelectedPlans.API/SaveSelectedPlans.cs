@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         /// <param name="selectedSubscriptionTypeIDs"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public SaveSelectedPlanResponse SaveUserSelectedPlans (int RegID, string selectedSubscriptionTypeIDs, /* string productCode,*/ out int responseCode)
+        public SaveSelectedPlanResponse SaveUserSelectedPlans(int RegID, string selectedSubscriptionTypeIDs, /* string productCode,*/ out int responseCode)
         {
             bool DiscountFlag = false;
             SaveSelectedPlanResponse saveSelectedPlanResponse = new SaveSelectedPlanResponse();
@@ -70,12 +70,13 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             using (WSCEntities db = new WSCEntities())
             {
                 int bookedNumberId;
-                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.ReservationStatus==1);
+                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.ReservationStatus == 1);
                 if (bookednumber == null)
                 {
                     bookedNumberId = 0;
                 }
-                else{
+                else
+                {
                     bookedNumberId = bookednumber.ID;
                     }
                 string StrRegID = RegID.ToString();

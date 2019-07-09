@@ -174,14 +174,14 @@ namespace LP.WSC.Micro.Login.API
 
                 if (user != null && hadbookednumber)
                 {
-                    if (((CommonSecurity.DecryptPassword(user.Password) == Password || SkipPassword) || ((string.IsNullOrWhiteSpace(user.Password) && string.IsNullOrEmpty(Password)) && (user.IsSubscribed == null || user.IsSubscribed == false))))
+                    if (((user.Password == CommonSecurity.EncryptPassword(Password) || SkipPassword) || ((string.IsNullOrWhiteSpace(user.Password) && string.IsNullOrEmpty(Password)) && (user.IsSubscribed == null || user.IsSubscribed == false))))
                     {
 
                         Core.CRMIntegration.ReadCustomerResponse CustomerData;
                         var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
                         bool isPasswordSet = true;
 
-                        if (string.IsNullOrEmpty(user.Password) || SkipPassword)
+                        if (string.IsNullOrEmpty(user.Password) || (SkipPassword && !isSocial))
                         {
                             Response.loginStatus = LoginStatus.yourPasswordIsNotSet;
                             isPasswordSet = false;
@@ -654,9 +654,9 @@ namespace LP.WSC.Micro.Login.API
                         AddLoginProviderDetails(SocialLoginResult, socialRegistrationID, token);
                     }
                 }
-                bool skipPassword = string.IsNullOrEmpty(registrationObj?.Password) ? true : false;
-                string Password = CommonSecurity.DecryptPassword(registrationObj?.Password);
-                logindata = Login(SocialLoginResult.email, Password, lang, skipPassword, true);
+                //bool skipPassword = string.IsNullOrEmpty(registrationObj?.Password) ? true : false;
+                //string Password = CommonSecurity.DecryptPassword(registrationObj?.Password);
+                logindata = Login(SocialLoginResult.email, null/*Password*/, lang, true /*skipPassword*/, true);
                 logindata.Profile.isSocialLogin = true;
                 if (ClientContext.Instance != null)
                     ClientContext.Instance.Add("IsSocialLogin", "True");

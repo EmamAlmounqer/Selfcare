@@ -50,9 +50,9 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         returnparam.ErrorMessage = returnparam.ErrorMessage + " password may be not set.";
                         return returnparam;
                     }
-                    if (CommonSecurity.DecryptPassword(user.Password) == oldPassword)
+                    if (user.Password == CommonSecurity.EncryptPassword(oldPassword))
                     {
-                        if (newPassword != CommonSecurity.DecryptPassword(user.Password))
+                        if (CommonSecurity.EncryptPassword(newPassword) != user.Password)
                         {
                             if (CommonUtilites.ValidPassword(newPassword))
                             {
@@ -99,7 +99,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                 var user = db.Registration.FirstOrDefault(z => z.Email.Equals(Email, StringComparison.OrdinalIgnoreCase) && z.IsActive);
                 if (user != null)
                 {
-                    if (CommonSecurity.DecryptPassword(user.Password) != Password)
+                    if (user.Password != CommonSecurity.EncryptPassword(Password))
                     {
                         return (new ValidationMsg())[ResponseCode.OldPasswordInvalid].Result;
                     }
@@ -186,63 +186,21 @@ namespace LP.WSC.Micro.PasswordManagement.API
                 Registration registration = db.Registration.FirstOrDefault(p => p.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase));
                 if (registration != null)
                 {
-                    if (!registration.IsEmailVerified || (registration.IsEmailVerified && (registration.AccountStatus == (int)AccountStatus.AccountRecovery || registration.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)) || string.IsNullOrEmpty(code))
+                    if (string.IsNullOrWhiteSpace(code))
                     {
-                        bool alreadyHasPassword = string.IsNullOrEmpty(registration.Password) ? false : true;
-                        if (CommonUtilites.ValidPassword(newPassword))
+                        if (ClientContext.Instance["Email"] == email)
                         {
-                            registration.Password = CommonSecurity.EncryptPassword(newPassword);
-                            //registration.IsEmailVerified = true;
-                            db.SaveChanges();
-                            if (string.IsNullOrEmpty(registration.Password))
+                            if (!registration.IsEmailVerified || (registration.IsEmailVerified && (registration.AccountStatus == (int)AccountStatus.AccountRecovery || registration.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)) || string.IsNullOrEmpty(code))
                             {
-                                Booked_Numbers bookedNumber = registration.Booked_Numbers.FirstOrDefault(p => p.RegId == registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
-                                if (bookedNumber != null)
-                                {
-                                    HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
-                                    HttpClientContext.Add("ResponseCode", "9");
-                                }
-                                else
-                                    HttpClientContext.Add("BookedNumber", string.Empty);
-                            }
-                            else if (!alreadyHasPassword && string.IsNullOrEmpty(code))
-                            {
-                                HttpClientContext.Add("ResponseCode", "11"); // to stop sending email during sign up 
-                            }
-                            if (ChannelID.ToLower() != "web")
-                            {
-                                CommonSession.ClearSessionsDBExceptSessionID(registration.Email, ClientContext.APISessionId());
-                            }
-                            return (new ValidationMsg())[ResponseCode.Success].Result;
-                        }
-                        else
-                        {
-                            return (new ValidationMsg())[ResponseCode.RegPasswordInvalid].Result;
-                        }
-                    }
-                    Verification verficationTbl = registration.Verification.Where(p => p.MonitoredProcessID == (int)MonitoredProcesses.resetPassword).OrderByDescending(p => p.ID).FirstOrDefault();
-                    if (verficationTbl != null)
-                    {
-                        if (verficationTbl.Code == code)
-                        {
-                            HttpClientContext.Add("uniqueDeviceId", email);
-
-                            if (verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1)
-                            {
+                                bool alreadyHasPassword = string.IsNullOrEmpty(registration.Password) ? false : true;
                                 if (CommonUtilites.ValidPassword(newPassword))
                                 {
-                                    verficationTbl.Registration.Password = CommonSecurity.EncryptPassword(newPassword);
-                                    verficationTbl.Registration.IsEmailVerified = true;
-                                    verficationTbl.Status = 2;
-                                    verficationTbl.UpdateTime = DateTime.Now;
+                                    registration.Password = CommonSecurity.EncryptPassword(newPassword);
+                                    //registration.IsEmailVerified = true;
                                     db.SaveChanges();
-
-                                    //for notification call in case of reset or OTP
-                                    HttpClientContext.Add("ResponseCode", "Changed");
-
-                                    if (string.IsNullOrEmpty(verficationTbl.Registration.Password))
+                                    if (string.IsNullOrEmpty(registration.Password))
                                     {
-                                        Booked_Numbers bookedNumber = verficationTbl.Registration.Booked_Numbers.FirstOrDefault(p => p.RegId == verficationTbl.Registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                                        Booked_Numbers bookedNumber = registration.Booked_Numbers.FirstOrDefault(p => p.RegId == registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
                                         if (bookedNumber != null)
                                         {
                                             HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
@@ -251,30 +209,85 @@ namespace LP.WSC.Micro.PasswordManagement.API
                                         else
                                             HttpClientContext.Add("BookedNumber", string.Empty);
                                     }
+                                    else if (!alreadyHasPassword && string.IsNullOrEmpty(code))
+                                    {
+                                        HttpClientContext.Add("ResponseCode", "11"); // to stop sending email during sign up 
+                                    }
                                     if (ChannelID.ToLower() != "web")
                                     {
-                                        CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId());
+                                        CommonSession.ClearSessionsDBExceptSessionID(registration.Email, ClientContext.APISessionId());
                                     }
+                                    return (new ValidationMsg())[ResponseCode.Success].Result;
                                 }
                                 else
                                 {
                                     return (new ValidationMsg())[ResponseCode.RegPasswordInvalid].Result;
                                 }
                             }
-                            else
-                            {
-                                return (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
-                            }
                         }
                         else
                         {
-                            return (new ValidationMsg())[ResponseCode.InvalidCode].Result;
+                            return (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
                         }
                     }
                     else
                     {
+                        Verification verficationTbl = registration.Verification.Where(p => p.MonitoredProcessID == (int)MonitoredProcesses.resetPassword).OrderByDescending(p => p.ID).FirstOrDefault();
+                        if (verficationTbl != null)
+                        {
+                            if (verficationTbl.Code == code)
+                            {
+                                HttpClientContext.Add("uniqueDeviceId", email);
 
-                        return (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                                if (verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1)
+                                {
+                                    if (CommonUtilites.ValidPassword(newPassword))
+                                    {
+                                        verficationTbl.Registration.Password = CommonSecurity.EncryptPassword(newPassword);
+                                        verficationTbl.Registration.IsEmailVerified = true;
+                                        verficationTbl.Status = 2;
+                                        verficationTbl.UpdateTime = DateTime.Now;
+                                        db.SaveChanges();
+
+                                        //for notification call in case of reset or OTP
+                                        HttpClientContext.Add("ResponseCode", "Changed");
+
+                                        if (string.IsNullOrEmpty(verficationTbl.Registration.Password))
+                                        {
+                                            Booked_Numbers bookedNumber = verficationTbl.Registration.Booked_Numbers.FirstOrDefault(p => p.RegId == verficationTbl.Registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                                            if (bookedNumber != null)
+                                            {
+                                                HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
+                                                HttpClientContext.Add("ResponseCode", "9");
+                                            }
+                                            else
+                                                HttpClientContext.Add("BookedNumber", string.Empty);
+                                        }
+                                        if (ChannelID.ToLower() != "web")
+                                        {
+                                            CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId());
+                                        }
+                                    }
+                                    else
+                                    {
+                                        return (new ValidationMsg())[ResponseCode.RegPasswordInvalid].Result;
+                                    }
+                                }
+                                else
+                                {
+                                    return (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                                }
+                            }
+                            else
+                            {
+                                return (new ValidationMsg())[ResponseCode.InvalidCode].Result;
+                            }
+                        }
+                        else
+                        {
+
+                            return (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                        }
                     }
                 }
                 else

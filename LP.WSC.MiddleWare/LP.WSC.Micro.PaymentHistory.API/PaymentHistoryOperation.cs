@@ -220,7 +220,8 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         {
                             if (detail.ExtraDetails == number.BookedNumber && (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.RECURRENT_TOP_UP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE))
                             {
-                                if (detail.Amount != 0) { 
+                                if (detail.Amount != 0)
+                                {
                                 transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
                                 transaction.Datetime = Convert.ToDateTime(item.TransactionDateTime).ToWSCFormat();
                                 transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
@@ -335,7 +336,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                                 transaction.PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString();
                             }
                         }
-                        else if (item.Services.Count >= 1 && (item.Action.ToLower() == SREPaymentActions.Subscribe || item.Action.ToLower() == SREPaymentActions.Renew || item.Action.ToLower() == SREPaymentActions.Resume || item.Action.ToLower() == SREPaymentActions.AutoResume || item.Action.ToLower() == SREPaymentActions.autoRenew || item.Action.ToLower() == SREPaymentActions.ActivateChangedPlanWithRefund ))
+                        else if (item.Services.Count >= 1 && (item.Action.ToLower() == SREPaymentActions.Subscribe || item.Action.ToLower() == SREPaymentActions.Renew || item.Action.ToLower() == SREPaymentActions.Resume || item.Action.ToLower() == SREPaymentActions.AutoResume || item.Action.ToLower() == SREPaymentActions.autoRenew || item.Action.ToLower() == SREPaymentActions.ActivateChangedPlanWithRefund))
                         {
                             Service plan = item.Services.FirstOrDefault();
                             if (plan.ChargingType == eServiceChargingType.Booster)
@@ -464,7 +465,8 @@ namespace LP.WSC.Micro.PaymentHistory.API
                     }
                     else
                     {
-                        if (item.Amount != 0) { 
+                        if (item.Amount != 0)
+                        {
                         transaction.Amount = Math.Abs(Convert.ToDouble(item.Amount)) * -1;
                         transaction.PaymentMethod = ePaymentMethodServiceType.CreditTransfer.ToString();
                         transaction.ServiceType = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
@@ -490,7 +492,34 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
                 List<GetVoucherRefills_Result> refills = db.GetVoucherRefills(MSISDN, FromDate, ToDate).ToList();
 
-                foreach (GetVoucherRefills_Result item in refills)
+                foreach (GetVoucherRefills_Result item in refills.Where(p => p.adjustmenttype == "voucher"))
+                {
+                    if (item.amount != 0)
+                    {
+                        LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+
+                //        transaction.ServiceTypeDetails = null;
+                //        transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
+                //        transaction.Amount = Convert.ToDouble(item.amount);
+                //        transaction.ServiceType = ePaymentMethodServiceType.Recharge.ToString();
+                //        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Voucher.ToString();
+                //        transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
+                //        transaction.ServiceTypeDetails = null;
+
+                //        TotalAmount += Convert.ToDouble(item.amount);
+
+                //        Response.PaymentTransaction.Add(transaction);
+                //    }
+                //}
+
+                #endregion
+
+                #region Event Charges
+
+                List<GetEventCharges_Result> events = db.GetEventCharges(MSISDN, FromDate, ToDate).Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
+                //events = events.Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
+
+                foreach (GetEventCharges_Result item in events)
                 {
                     if (item.amount != 0)
                     {
@@ -567,31 +596,31 @@ namespace LP.WSC.Micro.PaymentHistory.API
                 
 
 
-                UsageDailyDetailsPAYG_Response usageHistoryResponse = JsonConvert.DeserializeObject<UsageDailyDetailsPAYG_Response>(response.Content);
+            UsageDailyDetailsPAYG_Response usageHistoryResponse = JsonConvert.DeserializeObject<UsageDailyDetailsPAYG_Response>(response.Content);
 
-                foreach (var item in usageHistoryResponse.UsageDailyDetailsPAYG)
+            foreach (var item in usageHistoryResponse.UsageDailyDetailsPAYG)
+            {
+                foreach (var item1 in item.Data)
                 {
-                    foreach (var item1 in item.Data)
+                    if (item.Data != null && item1.Cost != 0)
                     {
-                        if (item.Data != null && item1.Cost != 0)
-                        {
-                            LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-                            transaction.ServiceTypeDetails = null;
-                            // transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
+                        LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                        transaction.ServiceTypeDetails = null;
+                        // transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
 
-                            transaction.Amount = Math.Abs(Convert.ToDouble(item1.Cost)) * -1;
-                            transaction.ServiceType = item1.Type;
-                            transaction.PaymentMethod = item.Source;
-                            transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
-                            transaction.ServiceTypeDetails = null;
-                            transaction.Datetime = item1.Timestamp.ToString();
+                        transaction.Amount = Math.Abs(Convert.ToDouble(item1.Cost)) * -1;
+                        transaction.ServiceType = item1.Type;
+                        transaction.PaymentMethod = item.Source;
+                        transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+                        transaction.ServiceTypeDetails = null;
+                        transaction.Datetime = item1.Timestamp.ToString();
 
 
-                            //TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
-                            Response.PaymentTransaction.Add(transaction);
-                        }
+                        //TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
+                        Response.PaymentTransaction.Add(transaction);
                     }
                 }
+            }
             }
             #endregion
 
@@ -675,7 +704,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
             string FromDateDWH = FromDate1.ToString("yyy-MM-dd");
             string ToDateDWH = ToDate1.ToString("yyy-MM-dd");
             
-            int  finalData = NobillCustomerDetails.GetAccountData(MSISDN, out accountDetails);
+            int finalData = NobillCustomerDetails.GetAccountData(MSISDN, out accountDetails);
 
             string AccountNumber = accountDetails.AccountNum;
 
