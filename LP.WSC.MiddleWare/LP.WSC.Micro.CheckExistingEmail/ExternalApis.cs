@@ -451,6 +451,7 @@ namespace LP.WSC.Micro.ExternalApis
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
             List<Access> accesses = new List<Access>();
             SREServices.PlanPrice price = new SREServices.PlanPrice();
+            Dictionary<string, string> _PromoDetails = new Dictionary<string, string>();
             result = 0;
             using (WSCEntities context = new WSCEntities())
             {
@@ -511,6 +512,8 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         _simPrice = 0;
                     }
+
+                   
                     DataContact.ExternalApis.BookedNumber bookedNumber = new DataContact.ExternalApis.BookedNumber()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
@@ -534,7 +537,10 @@ namespace LP.WSC.Micro.ExternalApis
                         PaymentTransactionID = number.ServicePayment?.PAYID,
                         TagName = number.TagName,
                         DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0),
-                        IsDealerReg = number.IsDealerReg
+                        IsDealerReg = number.IsDealerReg,
+                        EventId = 1,
+                        PromoId = 2,
+                        PromoDetails = _PromoDetails
 
 
                     };
@@ -600,7 +606,10 @@ namespace LP.WSC.Micro.ExternalApis
                         TopupAmount = 0,
                         IsPrimary = false,
                         TagName = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.TagName : "",
-                        DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0)
+                        DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0),
+                        EventId = 1,
+                        PromoId = 2,
+                        PromoDetails = _PromoDetails
                     };
                     response.Add(bookedNumber);
                 }

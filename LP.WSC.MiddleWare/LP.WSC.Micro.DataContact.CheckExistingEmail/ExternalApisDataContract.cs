@@ -195,6 +195,12 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public decimal DevicePrice { set; get; }
         [DataMember]
         public bool IsDealerReg { set; get; }
+        [DataMember]
+        public int PromoId { set; get; }
+        [DataMember]
+        public int EventId { set; get; }
+        [DataMember]
+        public Dictionary<string,string> PromoDetails { set; get; }
 
 
     }
