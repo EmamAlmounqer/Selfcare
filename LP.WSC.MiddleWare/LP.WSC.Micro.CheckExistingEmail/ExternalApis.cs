@@ -609,7 +609,8 @@ namespace LP.WSC.Micro.ExternalApis
                         DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0),
                         EventId = 1,
                         PromoId = 2,
-                        PromoDetails = _PromoDetails
+                        PromoDetails = _PromoDetails,
+                        IsDealerReg = access.Booked_Numbers.IsDealerReg,
                     };
                     response.Add(bookedNumber);
                 }

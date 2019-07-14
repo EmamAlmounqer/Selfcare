@@ -45,7 +45,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 responseCode = 14;
                 return false;
             }
-            DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+            //DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
             List<@params> param = new List<@params>();
             string Url = string.Empty;
             while (MSISDN.StartsWith("0"))
@@ -58,8 +58,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             }
 
             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-            string MSISDN_returnFromNobill = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN.Remove(0, 3) : MSISDN;
-            MSISDN_returnFromNobill = "0" + MSISDN_returnFromNobill;
+            //string MSISDN_returnFromNobill = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN.Remove(0, 3) : MSISDN;
+            //MSISDN_returnFromNobill = "0" + MSISDN_returnFromNobill;
             using (WSCEntities db = new WSCEntities())
             {
                 Booked_Numbers BookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
@@ -81,15 +81,15 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     RegId = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
                 }
 
-                Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == RegId);
+                Registration registrationTbl = db.Registration.Include("Booked_Numbers").FirstOrDefault(x => x.ID == RegId);
                 if (registrationTbl != null)
                 {
-                    if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate > DateTime.Now).Count() >= MaximumCountOfReservedNumbers)
+                    if (registrationTbl.Booked_Numbers.Count(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate > DateTime.Now) >= MaximumCountOfReservedNumbers)
                     {// MAXIMUM NUMBER OF  Reservation
                         responseCode = 6;
                         return false;
                     }
-                    if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit).Count() >= MaximumCountOfCommitReservedNumbers)
+                    if (registrationTbl.Booked_Numbers.Count(x => x.ReservationStatus == (int)ReservationType.commit) >= MaximumCountOfCommitReservedNumbers)
                     {// MAXIMUM NUMBER OF  Commit Reservation
                         responseCode = 9;
                         return false;
@@ -97,48 +97,48 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
 
                     //Commented out by Adham --will be checked later with promotions release
-                    if (!ValidateVanityNumberWithPlans.ValidateNumberWithPaidPlan(RegId, MSISDN))
-                    {
-                        responseCode = 11;
-                        return false;
-                    }
+                    //if (!ValidateVanityNumberWithPlans.ValidateNumberWithPaidPlan(RegId, MSISDN))
+                    //{
+                    //    responseCode = 11;
+                    //    return false;
+                    //}
 
                     responseCode = Reserve(MSISDN, registrationTbl, Email, lang, IsRandomOrResserveWitheNumber, db, true, out _bookingCode, out reservationDate);
                     return true;
-                    }
+                }
                 else if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
+                {
+                    DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id");
+                    registrationTbl = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceID && string.IsNullOrEmpty(x.Email));
+                    if (registrationTbl == null)
                     {
-                        DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id");
-                        registrationTbl = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceID && string.IsNullOrEmpty(x.Email));
-                        if (registrationTbl == null)
+                        registrationTbl = new Registration
                         {
-                            registrationTbl = new Registration
-                            {
-                                DeviceId = DeviceID,
-                                Email = "",
-                                IsActive = true,
-                            };
-                            db.Registration.Add(registrationTbl);
-                            db.SaveChanges();
-                        }
-                        if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit).Count() >= MaximumCountOfCommitReservedNumbers)
-                        {
-                            responseCode = 9;
-                            return false;
-                        }
-
-                        responseCode = Reserve(MSISDN, registrationTbl, Email, lang, IsRandomOrResserveWitheNumber, db, false, out _bookingCode, out reservationDate);
-                        HttpClientContext.Add("BookingCode", _bookingCode);
-
-                        return true;
+                            DeviceId = DeviceID,
+                            Email = "",
+                            IsActive = true,
+                        };
+                        db.Registration.Add(registrationTbl);
+                        db.SaveChanges();
                     }
-                    else
+                    if (registrationTbl.Booked_Numbers.Count(x => x.ReservationStatus == (int)ReservationType.commit) >= MaximumCountOfCommitReservedNumbers)
                     {
-                        responseCode = 10;
+                        responseCode = 9;
                         return false;
                     }
+
+                    responseCode = Reserve(MSISDN, registrationTbl, Email, lang, IsRandomOrResserveWitheNumber, db, false, out _bookingCode, out reservationDate);
+                    HttpClientContext.Add("BookingCode", _bookingCode);
+
+                    return true;
+                }
+                else
+                {
+                    responseCode = 10;
+                    return false;
                 }
             }
+        }
 
         public bool ReserveRandomForMNP(string email, string externalNumber, int operatorId, string lang, out BookedNumber bookedNumber, out int responseCode)
         {
@@ -353,25 +353,25 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             ReservationDate = string.Empty;
             DateTime InitialexpiryDate;
             string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
-            NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);
+             NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);
             if (IsRandomNumber)
             {
                 responseCode = 0;
             }
             else
             {
-                if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
-                {
-                    responseCode = NumberBookingAPIs.ReserveVanityNumber(MSISDN, numberResponse.Number.Category);
-                    if (responseCode != 0)
-                    {
-                        return responseCode = 2;
-                    }
-                }
-                else
+                //if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
+                //{
+                responseCode = NumberBookingAPIs.ReserveVanityNumber(MSISDN, 0);
+                if (responseCode != 0)
                 {
                     return responseCode = 2;
                 }
+                //}
+                //else
+                //{
+                //    return responseCode = 2;
+                //}
             }
 
             if (!isUserHaveEmail)
@@ -423,6 +423,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 SavedPlan.BookedNumberId = booked_numbers.ID;
                 db.SaveChanges();
             }
+
             _bookingCode = booked_numbers.NumberBookingCode;
             ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
             return 0;
@@ -693,7 +694,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             return bookednumber;
         }
 
-      
+
 
     }
 }
