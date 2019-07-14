@@ -94,7 +94,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                         userdata.JoiningDate = user.DateTime.ToWSCFormat();
                         userdata.AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList());
                         userdata.FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData);
-                        userdata.FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData);
+                        userdata.FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID/*, out customerData*/);
 
                         userdata.OwnerEmail = OWnerE;
                         userdata.OwnerName = OwnerN;
@@ -239,19 +239,20 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                 int regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 Core.CRMIntegration.ReadCustomerResponse customerData;
                 Response.Status = (int)CommonUtilites.GetFlowStatus(regid, out customerData);
-                Response.FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(regid, out customerData);
-                using (WSCEntities db = new WSCEntities())
-                {
-                    Response.force_3ds = Convert.ToBoolean(Force_3ds);
-                    Registration reg = db.Registration.FirstOrDefault(p => p.ID == regid);
-                    if (reg != null)
-                    {
-                        if (reg?.ChannelID == "DST" || (!db.UserCreditCard.Any(p => p.RegID == regid && p.IsActive) && reg.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)))
-                        {
-                            Response.IsCustomerAssisted = true;
-                        }
-                    }
-                }
+                Response.FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(regid/*, out customerData*/);
+                //using (WSCEntities db = new WSCEntities())
+                //{
+
+                //    Registration reg = db.Registration.FirstOrDefault(p => p.ID == regid);
+                //    if (reg != null)
+                //    {
+                //        if (reg?.ChannelID == "DST" || (!db.UserCreditCard.Any(p => p.RegID == regid && p.IsActive) && reg.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)))
+                //        {
+                //            Response.IsCustomerAssisted = true;
+                //        }
+                //    }
+                //}
+                Response.force_3ds = Convert.ToBoolean(Force_3ds);
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
             }

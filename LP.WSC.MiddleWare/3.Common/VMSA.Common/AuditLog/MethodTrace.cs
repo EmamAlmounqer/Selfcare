@@ -23,6 +23,5 @@ namespace VMSA.Common.AuditLog
         public string Application { get; set; }
         public int TimeElapsed { get; set; }
         public System.DateTime Timestamp { get; set; }
-        public Nullable<int> RegID { get; set; }
     }
 }

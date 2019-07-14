@@ -679,7 +679,7 @@ namespace LP.WSC.Core.Utilites
                 Response = null; //
                 string flagName = FlowStatusFlags.IsCreditCardSkipped.ToString().ToLower();
                 bool isCreditCardSkipped = db.CustomerFlowStatusFlags.Any(x => x.RegId == RegId && x.FlagCode.Equals(flagName, StringComparison.OrdinalIgnoreCase) && x.Value == true);
-                bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
+                //bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
 
                 if (ClientContext.Instance != null && !string.IsNullOrEmpty(ClientContext.Instance["IsSocialLogin"]) && Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]))
                 {
@@ -769,67 +769,69 @@ namespace LP.WSC.Core.Utilites
                     }
                 }
 
-                else if ((Response == null || Response.Data == null || string.IsNullOrEmpty(Response.Data.idnumber) && enableuploaddocument))
-                {
-                    status = (int)FlowStatus.IDDetailsNotUploaded;
-                    return status;
-                }
+                //else if ((Response == null || Response.Data == null || string.IsNullOrEmpty(Response.Data.idnumber) && enableuploaddocument))
+                //{
+                //    status = (int)FlowStatus.IDDetailsNotUploaded;
+                //    return status;
+                //}
 
-                else if (GetSubscribtionStatus(number.BookedNumber) == NobillCommunicator.VMNobillAPIs.status.activeCold && AccountSuspendedFlag)
-                {
-                    status = (int)FlowStatus.AccountSuspended;
-                    return status;
-                }
-                else if (IsCustomerBlacklisted || user.Email == Blacklisted || (Response != null && Response.Data != null && !string.IsNullOrEmpty(Response.Data.verificationstatus) && Response.Data.verificationstatus.ToLower() == "fraud"))
-                {
-                    status = (int)FlowStatus.CustomerBlacklisted;
-                    return status;
-                }
+                //else if (GetSubscribtionStatus(number.BookedNumber) == NobillCommunicator.VMNobillAPIs.status.activeCold && AccountSuspendedFlag)
+                //{
+                //    status = (int)FlowStatus.AccountSuspended;
+                //    return status;
+                //}
+
+                //else if (IsCustomerBlacklisted || user.Email == Blacklisted || (Response != null && Response.Data != null && !string.IsNullOrEmpty(Response.Data.verificationstatus) && Response.Data.verificationstatus.ToLower() == "fraud"))
+                //{
+                //    status = (int)FlowStatus.CustomerBlacklisted;
+                //    return status;
+                //}
+
                 // check  Verification Suspicious
-                else if (user.Email == Suspicious || (Response != null && Response.Data != null && !string.IsNullOrEmpty(Response.Data.verificationstatus) && Response.Data.verificationstatus.ToLower() == "suspicious"))
-                {
-                    status = (int)FlowStatus.VerificationSuspicious;
-                    return status;
-                }
+                //else if (user.Email == Suspicious || (Response != null && Response.Data != null && !string.IsNullOrEmpty(Response.Data.verificationstatus) && Response.Data.verificationstatus.ToLower() == "suspicious"))
+                //{
+                //    status = (int)FlowStatus.VerificationSuspicious;
+                //    return status;
+                //}
 
                 // No delivery Request
                 else if ((delivery == null) || IsTripEnded)
                 {
                     //isIDVerified = true 
-                    LP.WSC.Core.Integration.CAS_ServicesIntegration CallCAS = new LP.WSC.Core.Integration.CAS_ServicesIntegration();
+                    //LP.WSC.Core.Integration.CAS_ServicesIntegration CallCAS = new LP.WSC.Core.Integration.CAS_ServicesIntegration();
                     Registration reg = db.Registration.FirstOrDefault(p => p.ID == RegId);
 
-                    if (CallCAS.IsIdVerification(reg.CustomerID).Isverified)
+                    //if (CallCAS.IsIdVerification(reg.CustomerID).Isverified)
+                    //{
+                    //no active sim 
+                    if (!(number.ReservationStatus == (int)ReservationType.commit && number.BookingStatus == 1))
                     {
-                        //no active sim 
-                        if (!(number.ReservationStatus == (int)ReservationType.commit && number.BookingStatus == 1))
-                        {
-                            if ((CallCAS.IsIdVerification(reg.CustomerID).CustomerStatus == 0 && IsEnableVideoVerification()))
-                            {
-                                status = (int)FlowStatus.IDVerified;
-                            }
-                            else
-                            {
-                                status = (int)FlowStatus.SIMNotDelivered;
-                            }
-                            return status;
-                        }
-                        else if (number.ReservationStatus == (int)ReservationType.Termination)
-                        {
-                            status = (int)FlowStatus.SIMTerminated;
-                            return status;
-                        }
-                        else if (number.ReservationStatus != (int)ReservationType.Termination)
-                        {
-                            status = (int)FlowStatus.SIMActivated;
-                            return status;
-                        }
-                    }
-                    else
-                    {
+                        //if ((CallCAS.IsIdVerification(reg.CustomerID).CustomerStatus == 0 && IsEnableVideoVerification()))
+                        //{
+                        //    status = (int)FlowStatus.IDVerified;
+                        //}
+                        //else
+                        //{
                         status = (int)FlowStatus.SIMNotDelivered;
+                        //}
                         return status;
                     }
+                    else if (number.ReservationStatus == (int)ReservationType.Termination)
+                    {
+                        status = (int)FlowStatus.SIMTerminated;
+                        return status;
+                    }
+                    else if (number.ReservationStatus != (int)ReservationType.Termination)
+                    {
+                        status = (int)FlowStatus.SIMActivated;
+                        return status;
+                    }
+                    //}
+                    //else
+                    //{
+                    //    status = (int)FlowStatus.SIMNotDelivered;
+                    //    return status;
+                    //}
                 }
                 //is delivery in progress
                 else
@@ -884,11 +886,11 @@ namespace LP.WSC.Core.Utilites
 
 
 
-        public static Dictionary<string, bool> GetFlowStatusFlags(int RegId, out ReadCustomerResponse Response, bool isLogin = false)
+        public static Dictionary<string, bool> GetFlowStatusFlags(int RegId, /*out ReadCustomerResponse Response,*/ bool isLogin = false)
         {
             using (WSCEntities db = new WSCEntities())
             {
-                ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
+                //ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
                 Dictionary<string, bool> flowStatusFlags = new Dictionary<string, bool>();
                 List<DataAccess.FlowStatusFlags> flowStatusFlagsList = db.FlowStatusFlags.Where(x => x.IsVisible == true).ToList();
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId && p.IsActive);
@@ -897,7 +899,7 @@ namespace LP.WSC.Core.Utilites
                 //CRMWrapper CRMIntegration = new CRMWrapper();
                 //subscribtionStatus = new status();
                 POPlanServices.POPlanServices POPlanServices = new POPlanServices.POPlanServices();
-                LP.WSC.Core.Integration.CAS_ServicesIntegration CallCAS = new LP.WSC.Core.Integration.CAS_ServicesIntegration();
+                //LP.WSC.Core.Integration.CAS_ServicesIntegration CallCAS = new LP.WSC.Core.Integration.CAS_ServicesIntegration();
                 #region CheckDeliveryInfo
                 //bool enableuploaddocument = false;
                 bool IsTripEnded = false;
@@ -930,13 +932,14 @@ namespace LP.WSC.Core.Utilites
                             }
                         }
                     }
-                    , () => { readCustomerResponse = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID }); }
+                    //, () => { readCustomerResponse = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID }); }
                     //, () => { enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value); }
                     );
                 }
-                Response =  readCustomerResponse;
+                //Response =  readCustomerResponse;
                 #endregion
                 List<Booked_Numbers> number = user.Booked_Numbers.ToList();
+                List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID).ToList();
                 foreach (var item in flowStatusFlagsList)
                 {
                     try
@@ -1143,7 +1146,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
                             case (int)FlowStatusFlags.AccountSuspended:
 
-                                status status = GetSubscribtionStatus(number.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber ?? string.Empty);
+                                //status status = GetSubscribtionStatus(number.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber ?? string.Empty);
                                 //subscribtionStatus = status;
                                 //if (status == NobillCommunicator.VMNobillAPIs.status.activeCold && AccountSuspendedFlag)
                                 //    flowStatusFlags.Add(item.FlagsName, true);
@@ -1189,11 +1192,11 @@ namespace LP.WSC.Core.Utilites
                                 {
                                     if (payment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed)
                                     {
-                                        if ((db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 && p.ServicePaymentId == payment.ID) || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus != 1 && p.Booked_Numbers.ServicePaymentId == payment.ID)))
+                                        if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 && p.ServicePaymentId == payment.ID) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus != 1 && p.Booked_Numbers.ServicePaymentId == payment.ID)))
                                         {
-                                            if ((db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "1" || p.ProductCode == "2"))
-                                                 || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (p.Booked_Numbers.ProductCode == "1" || p.Booked_Numbers.ProductCode == "2")))
-                                                 && (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1) >= 1))
+                                            if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "1" || p.ProductCode == "2"))
+                                                 || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (p.Booked_Numbers.ProductCode == "1" || p.Booked_Numbers.ProductCode == "2")))
+                                                 && (number.Count(p => p.BookingStatus == 1) + Accesses.Count(p => p.Booked_Numbers.BookingStatus == 1) >= 1))
                                             {
                                                 flowStatusFlags.Add(item.FlagsName, true);
                                                 break;
@@ -1218,7 +1221,7 @@ namespace LP.WSC.Core.Utilites
                                 }
                                 break;
                             case (int)FlowStatusFlags.IoTPaymentCompleted:
-                                Booked_Numbers IoTnumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.ProductCode == "3");
+                                Booked_Numbers IoTnumber = number.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && p.ProductCode == "3");
                                 ServicePayment IoTpayment = db.ServicePayment.Where(p => p.RegId == RegId && p.ServiceId == (int)Services.FamilyPayment).OrderByDescending(p => p.CreationDate).FirstOrDefault();
                                 if (IoTnumber != null && IoTpayment != null)
                                 {
@@ -1228,8 +1231,8 @@ namespace LP.WSC.Core.Utilites
                                     //    flowStatusFlags.Add(item.FlagsName, false);
                                     if (IoTpayment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed)
                                     {
-                                        if ((db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "3"))
-                                                && (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) >= 1)))
+                                        if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "3"))
+                                                && (number.Count(p => p.BookingStatus == 1) >= 1)))
                                             flowStatusFlags.Add(item.FlagsName, true);
                                         else
                                             flowStatusFlags.Add(item.FlagsName, false);
@@ -1243,9 +1246,9 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasCompletedFamilyActivation:
-                                if ((db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "1" || p.ProductCode == "2"))
-                                    || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (p.Booked_Numbers.ProductCode == "1" || p.Booked_Numbers.ProductCode == "2")))
-                                    && (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1) >= 1))
+                                if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "1" || p.ProductCode == "2"))
+                                    || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (p.Booked_Numbers.ProductCode == "1" || p.Booked_Numbers.ProductCode == "2")))
+                                    && (number.Count(p => p.BookingStatus == 1) + Accesses.Count(p => p.Booked_Numbers.BookingStatus == 1) >= 1))
                                     //|| (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1)) <= 1)
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 else
@@ -1253,8 +1256,8 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
                             case (int)FlowStatusFlags.HasCompletedIoTActivation:
-                                if ((db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "3"))
-                                    && (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) >= 1)))
+                                if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "3"))
+                                    && (number.Count(p => p.BookingStatus == 1) >= 1)))
                                     //|| (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1)) <= 1)
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 else
@@ -1263,7 +1266,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingFamilyReservation:
-                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now && p.ProductCode != "3") || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
+                                if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now && p.ProductCode != "3") || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);

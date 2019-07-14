@@ -513,7 +513,7 @@ namespace LP.WSC.Micro.ExternalApis
                         _simPrice = 0;
                     }
 
-                   
+
                     DataContact.ExternalApis.BookedNumber bookedNumber = new DataContact.ExternalApis.BookedNumber()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
@@ -538,9 +538,9 @@ namespace LP.WSC.Micro.ExternalApis
                         TagName = number.TagName,
                         DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0),
                         IsDealerReg = number.IsDealerReg,
-                        EventId = 1,
-                        PromoId = 2,
-                        PromoDetails = _PromoDetails
+                        EventId = vanitydetails.EventID,
+                        PromoId = vanitydetails.PromotionID,
+                        PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } }
 
 
                     };
@@ -607,9 +607,9 @@ namespace LP.WSC.Micro.ExternalApis
                         IsPrimary = false,
                         TagName = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.TagName : "",
                         DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0),
-                        EventId = 1,
-                        PromoId = 2,
-                        PromoDetails = _PromoDetails
+                        EventId = vanitydetails.EventID,
+                        PromoId = vanitydetails.PromotionID,
+                        PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } }
                     };
                     response.Add(bookedNumber);
                 }
@@ -4378,7 +4378,7 @@ namespace LP.WSC.Micro.ExternalApis
                 HttpClientContext.Add("RegId", user.ID);
                 var readCustomerObj = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = user.CustomerID });
 
-               
+
                 List<string> listOfProdactCodes = bookednumber.Select(x => x.ProductCode).Distinct().ToList();
                 foreach (var listOfProdactCode in listOfProdactCodes)
                 {
@@ -4503,7 +4503,7 @@ namespace LP.WSC.Micro.ExternalApis
                         #endregion ---------Update email in TaxInvoiceSystem----------
 
                         #region ---------Update email in SRE----------
-  
+
                         client.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = ActiveNumber.BookedNumber, Email = NewEmail }, out resultCode);
 
                         #endregion ---------Update email in SRE----------
@@ -4526,7 +4526,7 @@ namespace LP.WSC.Micro.ExternalApis
                             CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = NewEmail, accountno = AccountNumber, Action_Level = 2 });
                         }
 
-                       // NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                        // NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                         UpdateCustomerPreferences.ChangeEmail(new Core.NotificationIntegration.NotificationContract.ChangEmailRequest()
                         {
                             oldEmail = OldEmail,
@@ -4535,15 +4535,15 @@ namespace LP.WSC.Micro.ExternalApis
                         }
                        );
 
-                   //     UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
-                   //     {
-                   //         Email = NewEmail,
-                   //         MSISDN = new List<string>() { ActiveNumber.BookedNumber }
-                   //,
-                   //         OperationType = "UPDATEEMAIL",
-                   //         WaitResponse = false
-                   //     }
-                   //);
+                        //     UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                        //     {
+                        //         Email = NewEmail,
+                        //         MSISDN = new List<string>() { ActiveNumber.BookedNumber }
+                        //,
+                        //         OperationType = "UPDATEEMAIL",
+                        //         WaitResponse = false
+                        //     }
+                        //);
 
 
                         #endregion ---------Update email in CRM----------
@@ -4562,8 +4562,8 @@ namespace LP.WSC.Micro.ExternalApis
                     return ChangeEmail;
                 }
 
-              
-               
+
+
 
 
                 responseCode = 0;
@@ -4573,7 +4573,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         public CreditCardDetailsResponse GetCreditCardDetails(string CRMAccountNumber, out int responseCode)
         {
-            int RegId ;
+            int RegId;
             DateTime? CheckPaymentDate = null;
             DateTime? CreationDate = null;
             CreditCardDetailsResponse CreditCardDetailsobj = new CreditCardDetailsResponse();
@@ -4609,9 +4609,9 @@ namespace LP.WSC.Micro.ExternalApis
                         if (!string.IsNullOrWhiteSpace(creditCard.ExpiryDate))
                         {
                             DateTime ExpiryDate = DateTime.Parse(creditCard.ExpiryDate);
-                           if(!string.IsNullOrEmpty(creditCard.CheckPaymentDate.ToString())) CheckPaymentDate = (DateTime)creditCard.CheckPaymentDate;
-                           if(!string.IsNullOrEmpty(creditCard.CreationDate.ToString())) CreationDate = (DateTime)creditCard.CreationDate;
-                           
+                            if (!string.IsNullOrEmpty(creditCard.CheckPaymentDate.ToString())) CheckPaymentDate = (DateTime)creditCard.CheckPaymentDate;
+                            if (!string.IsNullOrEmpty(creditCard.CreationDate.ToString())) CreationDate = (DateTime)creditCard.CreationDate;
+
 
                             CreditCardDetailsobj.HolderName = creditCard.HolderName;
                             CreditCardDetailsobj.CARDNO = creditCard.CARDNO;

@@ -41,6 +41,9 @@ namespace LP.WSC.DataAccess
         public decimal PriceWithoutPlan { get; set; }
         public string NOBILL_CS_Name { get; set; }
         public int Ordinal { get; set; }
+        public int PromotionID { get; set; }
+        public decimal NumberPrice { get; set; }
+        public decimal PlanCost { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<VanityLevelPromotions> VanityLevelPromotions { get; set; }

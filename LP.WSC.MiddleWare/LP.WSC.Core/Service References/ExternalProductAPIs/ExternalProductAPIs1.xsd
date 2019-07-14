@@ -105,6 +105,7 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="DiscountValue" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Discounts" nillable="true" type="tns:ArrayOfPackagePriceDiscount" />
       <xs:element minOccurs="0" name="Enabled" nillable="true" type="xs:boolean" />
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="NetPrice" type="xs:decimal" />
@@ -119,6 +120,19 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PackagePrice" nillable="true" type="tns:PackagePrice" />
+  <xs:complexType name="ArrayOfPackagePriceDiscount">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PackagePriceDiscount" nillable="true" type="tns:PackagePriceDiscount" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPackagePriceDiscount" nillable="true" type="tns:ArrayOfPackagePriceDiscount" />
+  <xs:complexType name="PackagePriceDiscount">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DiscountValue" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ServiceTypeId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PackagePriceDiscount" nillable="true" type="tns:PackagePriceDiscount" />
   <xs:complexType name="ArrayOfPluginInstance">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="PluginInstance" nillable="true" type="tns:PluginInstance" />

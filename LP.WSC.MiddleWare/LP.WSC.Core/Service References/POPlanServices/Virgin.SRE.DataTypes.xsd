@@ -112,6 +112,7 @@
       <xs:enumeration value="UpgradePlan" />
       <xs:enumeration value="AddPromotion" />
       <xs:enumeration value="ActivateChangedPlanWithRefund" />
+      <xs:enumeration value="SubscribeRenewablePromotion" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eProcessAction" nillable="true" type="tns:eProcessAction" />
@@ -159,6 +160,7 @@
       <xs:element minOccurs="0" name="DeliveryCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="DiscountPercent" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Discounts" nillable="true" type="tns:ArrayOfPlanPriceDiscount" />
       <xs:element minOccurs="0" name="NetCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="NetCostVATExc" type="xs:decimal" />
       <xs:element minOccurs="0" name="PaymentComment" nillable="true" type="xs:string" />
@@ -174,6 +176,19 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PlanPrice" nillable="true" type="tns:PlanPrice" />
+  <xs:complexType name="ArrayOfPlanPriceDiscount">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlanPriceDiscount" nillable="true" type="tns:PlanPriceDiscount" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPlanPriceDiscount" nillable="true" type="tns:ArrayOfPlanPriceDiscount" />
+  <xs:complexType name="PlanPriceDiscount">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DiscountValue" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ServiceTypeId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlanPriceDiscount" nillable="true" type="tns:PlanPriceDiscount" />
   <xs:complexType name="ArrayOfPromotionBenefit">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
@@ -193,6 +208,7 @@
       <xs:element minOccurs="0" name="Priority" type="xs:int" />
       <xs:element minOccurs="0" name="PromotionDTO" nillable="true" type="tns:PromotionDTO" />
       <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
+      <xs:element minOccurs="0" name="RenewablePackage" nillable="true" type="tns:RenewablePackage" />
       <xs:element minOccurs="0" name="SchedulingType" type="tns:ScheduledCustomerPromotionType" />
     </xs:sequence>
   </xs:complexType>
@@ -204,6 +220,14 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PromotionDTO" nillable="true" type="tns:PromotionDTO" />
+  <xs:complexType name="RenewablePackage">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="RemaningfRenewals" type="xs:int" />
+      <xs:element xmlns:q4="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIDs" nillable="true" type="q4:ArrayOfint" />
+      <xs:element minOccurs="0" name="TotalRenewals" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RenewablePackage" nillable="true" type="tns:RenewablePackage" />
   <xs:simpleType name="ScheduledCustomerPromotionType">
     <xs:restriction base="xs:string">
       <xs:enumeration value="NextRenew" />
@@ -253,7 +277,7 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="CycleRenewalDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="PlanRecommendationDate" type="xs:dateTime" />
-      <xs:element xmlns:q4="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="RecommendedPlansIDs" nillable="true" type="q4:ArrayOfint" />
+      <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="RecommendedPlansIDs" nillable="true" type="q5:ArrayOfint" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="SubscriptionRecommendedPlans" nillable="true" type="tns:SubscriptionRecommendedPlans" />
@@ -590,12 +614,14 @@
   <xs:complexType name="ServiceRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="ChannelID" type="xs:int" />
+      <xs:element xmlns:q6="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Filters" nillable="true" type="q6:ArrayOfKeyValueOfstringstring" />
       <xs:element minOccurs="0" name="IncludeDisabledServices" type="xs:boolean" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ProductCode" type="xs:int" />
+      <xs:element minOccurs="0" name="Promotion" nillable="true" type="tns:PromotionRequest" />
       <xs:element minOccurs="0" name="ServiceChargingType" nillable="true" type="tns:ArrayOfeServiceChargingType" />
-      <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q5:ArrayOfint" />
-      <xs:element xmlns:q6="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceTypes" nillable="true" type="q6:ArrayOfint" />
+      <xs:element xmlns:q7="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q7:ArrayOfint" />
+      <xs:element xmlns:q8="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceTypes" nillable="true" type="q8:ArrayOfint" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ServiceRequest" nillable="true" type="tns:ServiceRequest" />
@@ -639,7 +665,7 @@
       <xs:element minOccurs="0" name="Unit" type="tns:eMeasurementUnit" />
       <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
       <xs:element minOccurs="0" name="ZoneId" nillable="true" type="xs:int" />
-      <xs:element xmlns:q7="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ZoneIds" nillable="true" type="q7:ArrayOfint" />
+      <xs:element xmlns:q9="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ZoneIds" nillable="true" type="q9:ArrayOfint" />
       <xs:element minOccurs="0" name="ZoneName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Zones" nillable="true" type="tns:ArrayOfZone" />
     </xs:sequence>
@@ -687,6 +713,13 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="RenewablePromotion">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
@@ -753,7 +786,7 @@
       <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="EventId" type="xs:int" />
       <xs:element minOccurs="0" name="Id" type="xs:int" />
-      <xs:element xmlns:q8="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PaymentMethods" nillable="true" type="q8:ArrayOfint" />
+      <xs:element xmlns:q10="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PaymentMethods" nillable="true" type="q10:ArrayOfint" />
       <xs:element minOccurs="0" name="Price" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
@@ -770,7 +803,7 @@
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PayID" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ProductCode" type="xs:int" />
-      <xs:element xmlns:q9="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q9:ArrayOfint" />
+      <xs:element xmlns:q11="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q11:ArrayOfint" />
       <xs:element minOccurs="0" name="SubscriptionId" type="xs:int" />
       <xs:element minOccurs="0" name="TransactionId" type="xs:int" />
     </xs:sequence>
@@ -800,7 +833,7 @@
   <xs:complexType name="ManageSubscriptionRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
-      <xs:element xmlns:q10="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIDs" nillable="true" type="q10:ArrayOfint" />
+      <xs:element xmlns:q12="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIDs" nillable="true" type="q12:ArrayOfint" />
       <xs:element minOccurs="0" name="SubscriptionAction" type="tns:eSubscriptionAction" />
       <xs:element minOccurs="0" name="SubscriptionID" type="xs:int" />
     </xs:sequence>
