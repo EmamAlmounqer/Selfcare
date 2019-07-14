@@ -1026,11 +1026,6 @@ warning 6002: The table/view 'VMWSC.dbo.NobillRechargeConfiguration' does not ha
           <Property Name="Adjustment Type" Type="nvarchar" MaxLength="250" />
           <Property Name="Process" Type="nvarchar" MaxLength="250" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.NobillReservationExport' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="NobillReservationExport">
-          <Property Name="MSISDN" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <EntityType Name="NotificationChannels">
           <Key>
             <PropertyRef Name="ID" />
@@ -1147,12 +1142,6 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="operation" Type="varchar" MaxLength="50" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="OperationTypeDelivery">
-          <Property Name="id" Type="int" />
-          <Property Name="Operation" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <EntityType Name="PaymentBatchTransactions">
           <Key>
             <PropertyRef Name="Id" />
@@ -2046,6 +2035,9 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="PriceWithoutPlan" Type="decimal" Precision="18" Scale="3" Nullable="false" />
           <Property Name="NOBILL_CS_Name" Type="nvarchar" MaxLength="50" />
           <Property Name="Ordinal" Type="int" Nullable="false" />
+          <Property Name="PromotionID" Type="int" Nullable="false" />
+          <Property Name="NumberPrice" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="PlanCost" Type="decimal" Precision="18" Scale="2" Nullable="false" />
         </EntityType>
         <EntityType Name="Verification">
           <Key>
@@ -4853,20 +4845,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="EnglishTemplet" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="ArabicTemplet" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
-        <EntityType Name="MethodTrace">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
-          <Property Name="ConversationID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Headers" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
-          <Property Name="Request" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Response" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Application" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="TimeElapsed" Type="Int32" Nullable="false" />
-          <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
-        </EntityType>
         <EntityType Name="MNPChangeNumberLog">
           <Key>
             <PropertyRef Name="Id" />
@@ -5976,6 +5954,9 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="VanityLevelPromotions" Relationship="Self.FK_VanityLevelPromotions_VanityLevels" FromRole="VanityLevels" ToRole="VanityLevelPromotions" />
           <Property Name="Ordinal" Type="Int32" Nullable="false" />
           <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_VanityLevels" FromRole="VanityLevels" ToRole="Booked_Numbers" />
+          <Property Name="PromotionID" Type="Int32" Nullable="false" />
+          <Property Name="NumberPrice" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="PlanCost" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="Verification">
           <Key>
@@ -7344,7 +7325,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="LookUpsTypes" EntityType="Self.LookUpsTypes" />
           <EntitySet Name="LostSIMsLogs" EntityType="Self.LostSIMsLogs" />
           <EntitySet Name="MessagesTemplates" EntityType="Self.MessagesTemplates" />
-          <EntitySet Name="MethodTrace" EntityType="Self.MethodTrace" />
           <EntitySet Name="MNPChangeNumberLog" EntityType="Self.MNPChangeNumberLog" />
           <EntitySet Name="MNPStaging" EntityType="Self.MNPStaging" />
           <EntitySet Name="MNPStatuses" EntityType="Self.MNPStatuses" />
@@ -7915,6 +7895,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="ActivationModules" EntityType="WSCModel.ActivationModules" />
           <EntitySet Name="ProcessFulfuilments" EntityType="WSCModel.ProcessFulfuilments" />
           <EntitySet Name="ESimDetails" EntityType="WSCModel.ESimDetails" />
+          <EntitySet Name="MethodTrace" EntityType="WSCModel.MethodTrace" />
           </EntityContainer>
         <EntityType Name="Booked_Numbers">
           <Key>
@@ -8429,6 +8410,20 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="IMSI" Type="String" Nullable="false" MaxLength="18" FixedLength="false" Unicode="true" />
           <Property Name="IsValid" Type="Boolean" Nullable="false" />
           <Property Name="IsESIM" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="MethodTrace">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ConversationID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Headers" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="Request" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Response" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Application" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TimeElapsed" Type="Int32" Nullable="false" />
+          <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
         </EntityType>
         </Schema>
     </edmx:ConceptualModels>
@@ -9188,21 +9183,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="Message_Key" ColumnName="Message_Key" />
                 <ScalarProperty Name="EnglishTemplet" ColumnName="EnglishTemplet" />
                 <ScalarProperty Name="ArabicTemplet" ColumnName="ArabicTemplet" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="MethodTrace">
-            <EntityTypeMapping TypeName="WSCModel.MethodTrace">
-              <MappingFragment StoreEntitySet="MethodTrace">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="ConversationID" ColumnName="ConversationID" />
-                <ScalarProperty Name="Headers" ColumnName="Headers" />
-                <ScalarProperty Name="Request" ColumnName="Request" />
-                <ScalarProperty Name="Response" ColumnName="Response" />
-                <ScalarProperty Name="Application" ColumnName="Application" />
-                <ScalarProperty Name="TimeElapsed" ColumnName="TimeElapsed" />
-                <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -10230,6 +10210,9 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="VanityLevels">
             <EntityTypeMapping TypeName="WSCModel.VanityLevels">
               <MappingFragment StoreEntitySet="VanityLevels">
+                <ScalarProperty Name="PlanCost" ColumnName="PlanCost" />
+                <ScalarProperty Name="NumberPrice" ColumnName="NumberPrice" />
+                <ScalarProperty Name="PromotionID" ColumnName="PromotionID" />
                 <ScalarProperty Name="Ordinal" ColumnName="Ordinal" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="VanityID" ColumnName="VanityID" />
@@ -10716,6 +10699,21 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="IsValid" ColumnName="IsValid" />
                 <ScalarProperty Name="IMSI" ColumnName="IMSI" />
                 <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MethodTrace">
+            <EntityTypeMapping TypeName="WSCModel.MethodTrace">
+              <MappingFragment StoreEntitySet="MethodTrace">
+                <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
+                <ScalarProperty Name="TimeElapsed" ColumnName="TimeElapsed" />
+                <ScalarProperty Name="Application" ColumnName="Application" />
+                <ScalarProperty Name="Response" ColumnName="Response" />
+                <ScalarProperty Name="Request" ColumnName="Request" />
+                <ScalarProperty Name="Headers" ColumnName="Headers" />
+                <ScalarProperty Name="ConversationID" ColumnName="ConversationID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

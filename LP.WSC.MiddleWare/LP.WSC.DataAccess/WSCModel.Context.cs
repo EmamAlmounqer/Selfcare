@@ -88,7 +88,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<LookUpsTypes> LookUpsTypes { get; set; }
         public virtual DbSet<LostSIMsLogs> LostSIMsLogs { get; set; }
         public virtual DbSet<MessagesTemplates> MessagesTemplates { get; set; }
-        public virtual DbSet<MethodTrace> MethodTrace { get; set; }
         public virtual DbSet<MNPChangeNumberLog> MNPChangeNumberLog { get; set; }
         public virtual DbSet<MNPStaging> MNPStaging { get; set; }
         public virtual DbSet<MNPStatuses> MNPStatuses { get; set; }
@@ -207,5 +206,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<ActivationModules> ActivationModules { get; set; }
         public virtual DbSet<ProcessFulfuilments> ProcessFulfuilments { get; set; }
         public virtual DbSet<ESimDetails> ESimDetails { get; set; }
+        public virtual DbSet<MethodTrace> MethodTrace { get; set; }
     }
 }

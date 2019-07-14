@@ -1401,13 +1401,11 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 {
                     GetDWHData.Data.AddRange(NobillData.Data);
                     GetDWHData.Data = GetDWHData.Data.DistinctBy(p => p.internalreferenceid).ToList();
-                    GetDWHData.Data = GetDWHData.Data.Where(p => p.localtimestamp.Value.Date.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
                 },
                 () =>
                 {
                     GetDWHData.RoamData.AddRange(NobillData.RoamData);
                     GetDWHData.RoamData = GetDWHData.RoamData.DistinctBy(p => p.internalreferenceid).ToList();
-                    GetDWHData.RoamData = GetDWHData.RoamData.Where(p => p.localtimestamp.Value.Date.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
                 },
                 //() =>
                 //{
@@ -1418,16 +1416,17 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 {
                     GetDWHData.CallsHistory.AddRange(NobillData.CallsHistory);
                     GetDWHData.CallsHistory = GetDWHData.CallsHistory.DistinctBy(p => p.internalreferenceid).ToList();
-                    GetDWHData.CallsHistory = GetDWHData.CallsHistory.Where(p => p.localtimestamp.Date.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
                 },
                 () =>
                 {
                     GetDWHData.SMSHistory.AddRange(NobillData.SMSHistory);
                     GetDWHData.SMSHistory = GetDWHData.SMSHistory.DistinctBy(p => p.internalreferenceid).ToList();
-                    GetDWHData.SMSHistory = GetDWHData.SMSHistory.Where(p => p.localtimestamp.Date.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
                 });
             }
-
+            GetDWHData.Data = GetDWHData.Data.Where(p => p.localtimestamp.Value.Date.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
+            GetDWHData.RoamData = GetDWHData.RoamData.Where(p => p.localtimestamp.Value.Date.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
+            GetDWHData.CallsHistory = GetDWHData.CallsHistory.Where(p => p.localtimestamp.Date.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
+            GetDWHData.SMSHistory = GetDWHData.SMSHistory.Where(p => p.localtimestamp.Date.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
 
             #endregion ---------Remove Duplicate Records----------
 
@@ -1604,25 +1603,25 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 {
                     GetDWHData.Data.AddRange(NobillData.Data);
                     GetDWHData.Data = GetDWHData.Data.DistinctBy(p => p.internalreferenceid).ToList();
-                    GetDWHData.Data = GetDWHData.Data.Where(p => p.localtimestamp.Value.Date.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
+
                 },
                 () =>
                 {
                     GetDWHData.RoamData.AddRange(NobillData.RoamData);
                     GetDWHData.RoamData = GetDWHData.RoamData.DistinctBy(p => p.internalreferenceid).ToList();
-                    GetDWHData.RoamData = GetDWHData.RoamData.Where(p => p.localtimestamp.Value.Date.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
+
                 },
                 () =>
                 {
                     GetDWHData.CallsHistory.AddRange(NobillData.CallsHistory);
                     GetDWHData.CallsHistory = GetDWHData.CallsHistory.DistinctBy(p => p.internalreferenceid).ToList();
-                    GetDWHData.CallsHistory = GetDWHData.CallsHistory.Where(p => p.localtimestamp.Date.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
+
                 },
                 () =>
                  {
                      GetDWHData.SMSHistory.AddRange(NobillData.SMSHistory);
                      GetDWHData.SMSHistory = GetDWHData.SMSHistory.DistinctBy(p => p.internalreferenceid).ToList();
-                     GetDWHData.SMSHistory = GetDWHData.SMSHistory.Where(p => p.localtimestamp.Date.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
+
                  });
                 //() =>
                 //{
@@ -1635,6 +1634,10 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 //    GetDWHData.RoamOutCalls = GetDWHData.RoamOutCalls.DistinctBy(p => p.internalreferenceid).ToList();
                 //}
             }
+            GetDWHData.Data = GetDWHData.Data.Where(p => p.localtimestamp.Value.Date.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
+            GetDWHData.RoamData = GetDWHData.RoamData.Where(p => p.localtimestamp.Value.Date.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
+            GetDWHData.CallsHistory = GetDWHData.CallsHistory.Where(p => p.localtimestamp.Date.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
+            GetDWHData.SMSHistory = GetDWHData.SMSHistory.Where(p => p.localtimestamp.Date.ToUniversalTime() >= DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture)).ToList();
 
             #endregion ---------Remove Duplicate Records----------
 
