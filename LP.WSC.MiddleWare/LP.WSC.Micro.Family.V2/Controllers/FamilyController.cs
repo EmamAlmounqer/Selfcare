@@ -167,7 +167,7 @@ namespace LP.WSC.Micro.Family.V2.Controllers
                     {
                         returnParam = opration.Reservation(MSISDN,Email, process);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "Reservation");
+                        audit.NotifyOutputParameters(outParam, "", "FamilyReservation");
                         //   // return returnParam;
                         ////   var statusCode = returnParam == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
                         //   return SendResponse(returnParam, HttpStatusCode.OK);

@@ -50,7 +50,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                                     promotion.Validity = validty;
                                     promotion.IsChangeBase = false;
                                     promotion.Name = service.Name;
-                                    promotion.Type = service.ServiceType.ToString();
+                                    promotion.Type = service.ServiceType.ToString().Replace("_", "-");
                                     promotion.Unit = unit;
                                     promotion.Value = value;
                                     promotion.ChargingType = service.ChargingType.ToString();
