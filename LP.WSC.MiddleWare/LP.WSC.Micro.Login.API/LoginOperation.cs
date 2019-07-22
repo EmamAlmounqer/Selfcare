@@ -111,6 +111,7 @@ namespace LP.WSC.Micro.Login.API
 
         public booleanResult LogOut(bool AllSessions)
         {
+            string lang = (string)HttpClientContext.Get("Lang");
             int RegId = 0;
             string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") /*ClientContext.Instance["Virgin-Device-Id"]*/;
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
@@ -120,7 +121,7 @@ namespace LP.WSC.Micro.Login.API
             if (ClientContext.Instance != null)
                 ClientContext.Instance.Clear();
             if (DeviceId != null && RegId != 0)
-                CommonUtilites.UpdateNotification(RegId, DeviceId, "LogOut", lang: (string)HttpClientContext.Get("Lang"));
+                Task.Run(() => CommonUtilites.UpdateNotification(RegId, DeviceId, "LogOut", lang: lang));
             return new booleanResult() { Response = validationMsg[ResponseCode.Success].Result };
         }
 
@@ -146,8 +147,9 @@ namespace LP.WSC.Micro.Login.API
                 if (hadbookednumber == false)
                 {
 
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email);
-                    if (bookednumber == null)
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email /*&& x.RegId == user.ID*/);
+                    
+                    if (bookednumber == null )
                     {
                         hadbookednumber = true;
                     }
@@ -160,19 +162,19 @@ namespace LP.WSC.Micro.Login.API
                     return Response;
                 }
                 //-------------------------------------------------------
-               if (user != null && hadbookednumber)
-                {
-                    int blockDurationInMin = 0;
-                    if (CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.Login, out blockDurationInMin))
-                    {
-                        if (ClientContext.Instance["ReleaseBlockedTime"] == null)
-                            ClientContext.Instance.Add("ReleaseBlockedTime", blockDurationInMin.ToString());
-                        Response.Email = null;
-                        Response.loginStatus = LoginStatus.NumberBlockedDueToFailureRetry;
-                        Response.Email = null;
-                        return Response;
-                    }
-                }
+                //if (user != null && hadbookednumber)
+                //{
+                //    int blockDurationInMin = 0;
+                //    if (CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.Login, out blockDurationInMin))
+                //    {
+                //        if (ClientContext.Instance["ReleaseBlockedTime"] == null)
+                //            ClientContext.Instance.Add("ReleaseBlockedTime", blockDurationInMin.ToString());
+                //        Response.Email = null;
+                //        Response.loginStatus = LoginStatus.NumberBlockedDueToFailureRetry;
+                //        Response.Email = null;
+                //        return Response;
+                //    }
+                //}
                 //-------------------------------------------------------
                 if (user != null && hadbookednumber)
                 {
@@ -197,7 +199,7 @@ namespace LP.WSC.Micro.Login.API
                             UID = user.ID,
                             #region UpdateProfile
                             JoiningDate = user.DateTime.ToWSCFormat(),
-                            AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
+                            AnyFrozenNumber = false,//IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out CustomerData, true),
                             force_3ds = Convert.ToBoolean(Force_3ds),
                             #endregion UpdateProfile
@@ -318,16 +320,17 @@ namespace LP.WSC.Micro.Login.API
                             string lang = (string)HttpClientContext.Get("Lang");
                             new System.Threading.Tasks.Task(() => CommonSession.addRegIDToUserDevice(user.ID, deviceId)).Start();
                             new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(user.ID, deviceId, "Login", lang: lang)).Start();
-                            try
-                            {
-                                AssignInitialBookingToUserUsingDeviceId(user.ID, HttpClientContext.Get("Virgin-Device-Id"));
-                            }
-                            catch (Exception ex)
-                            {
+                            //try
+                            //{
+                            /*new System.Threading.Tasks.Task(() =>*/ AssignInitialBookingToUserUsingDeviceId(user.ID, HttpClientContext.Get("Virgin-Device-Id"))/*)*/;
 
-                                db.CRM_LogTransaction.Add(new CRM_LogTransaction() { Request = ex.ToString() });
-                                db.SaveChanges();
-                            }
+                            //}
+                            //catch (Exception ex)
+                            //{
+
+                            //    db.CRM_LogTransaction.Add(new CRM_LogTransaction() { Request = ex.ToString() });
+                            //    db.SaveChanges();
+                            //}
                         }
                         return Response;
                     }
@@ -438,10 +441,11 @@ namespace LP.WSC.Micro.Login.API
             logindata.Profile = userdata;
             logindata.Profile.UID = GetRegId(Email);
             logindata.SessionID = logindata.ValidationResponse.SessionID;
+            string channelId = (string)HttpClientContext.Get("ChannelID") ?? "Web";
             if (logindata.ValidationResponse.loginStatus == LoginStatus.EmailAddressNotVerfied)
             {
-                var ConcurrentSessions =  CommonSession.CheckConcurrentSessions(ClientContext.Instance["RegId"], ClientContext.Instance["ChannelID"] ?? "Web");
-                DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
+                var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
+                // DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
                 ClientContext.Instance.Add("IsLogin", "True");
                 ClientContext.Instance.Add("IsConnected", "True");
                 ClientContext.Instance.Add("IsSocialLogin", "False");
@@ -465,8 +469,8 @@ namespace LP.WSC.Micro.Login.API
                 }
                     ));
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
-                var ConcurrentSessions = CommonSession.CheckConcurrentSessions(ClientContext.Instance["RegId"], ClientContext.Instance["ChannelID"] ?? "Web");
-                DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
+                var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
+                //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
                 ClientContext.Instance.Add("IsLogin", "True");
                 ClientContext.Instance.Add("Email", Email);
                 ClientContext.Instance.Add("IsConnected", "True");
@@ -481,8 +485,8 @@ namespace LP.WSC.Micro.Login.API
             }
             if (logindata.ValidationResponse.loginStatus == LoginStatus.yourPasswordIsNotSet)
             {
-                var ConcurrentSessions = CommonSession.CheckConcurrentSessions(ClientContext.Instance["RegId"], ClientContext.Instance["ChannelID"] ?? "Web");
-                DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
+                var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
+                //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
                 ClientContext.Instance.Add("Email", Email);
                 ClientContext.Instance.Add("IsSocialLogin", "False");
                 userdata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;

@@ -49,7 +49,7 @@ namespace LP.WSC.Micro.Family
                 responseCode = 14;
                 return false;
             }
-            DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+            //DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
             List<@params> param = new List<@params>();
             string Url = string.Empty;
             while (MSISDN.StartsWith("0"))
@@ -62,8 +62,8 @@ namespace LP.WSC.Micro.Family
             }
 
             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-            string MSISDN_returnFromNobill = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN.Remove(0, 3) : MSISDN;
-            MSISDN_returnFromNobill = "0" + MSISDN_returnFromNobill;
+            //string MSISDN_returnFromNobill = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN.Remove(0, 3) : MSISDN;
+            //MSISDN_returnFromNobill = "0" + MSISDN_returnFromNobill;
             using (WSCEntities db = new WSCEntities())
             {
 

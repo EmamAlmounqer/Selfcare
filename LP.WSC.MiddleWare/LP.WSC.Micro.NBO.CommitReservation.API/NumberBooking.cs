@@ -10,6 +10,7 @@ using LP.WSC.Core.SessionsManagement;
 using System.ServiceModel.Web;
 using System.Configuration;
 using LP.WSC.Core.POPlanServices;
+using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.NBO.CommitReservation.API
 {
@@ -51,7 +52,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 int FatherRegidInt = int.Parse(FatherRegid);
                 var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.initial);
-                var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                // var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regId);
                 UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                 if (bookingNumber == null)
@@ -72,26 +73,26 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                     {
                         HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
                     }
-                    if (bookednumbersisactive != null)
-                    {
-                        //HttpClientContext.Add("BookedNumber", bookednumbersisactive.BookedNumber);
-                        //if (registrationTbl.ChannelID.ToUpper() == "DST")
-                        //{
-                        //    if (bookednumbersisactive.PromotionID != null)
-                        //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
-                        //    else
-                        //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
-                        //}
-                        //else
-                        //{
-                        //    if (bookednumbersisactive.PromotionID != null)
-                        //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
-                        //    else
-                        //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
-                        //}
-                        //responseCode = 13;
-                        return commitResult;
-                    }
+                    //if (bookednumbersisactive != null)
+                    //{
+                    //    //HttpClientContext.Add("BookedNumber", bookednumbersisactive.BookedNumber);
+                    //    //if (registrationTbl.ChannelID.ToUpper() == "DST")
+                    //    //{
+                    //    //    if (bookednumbersisactive.PromotionID != null)
+                    //    //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
+                    //    //    else
+                    //    //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
+                    //    //}
+                    //    //else
+                    //    //{
+                    //    //    if (bookednumbersisactive.PromotionID != null)
+                    //    //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
+                    //    //    else
+                    //    //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
+                    //    //}
+                    //    //responseCode = 13;
+                    //    return commitResult;
+                    //}
 
                     #region ************************ fix change number error ************************
 
@@ -398,10 +399,11 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             {
                 Premium_MSISDN = booked_numbers.BookedNumber;
             }
-           
+
             if (Premium_MSISDN != null)
             {
-                 price = db.VanityLevels.FirstOrDefault(x => x.VanityID == booked_numbers.VanityLevelId).Price.ToString();
+                price = vanitylevels.Price.ToString();
+                //price = db.VanityLevels.FirstOrDefault(x => x.VanityID == booked_numbers.VanityLevelId).Price.ToString();
             }
             string notificationResponse = "8";
             //we call the  ExternalProductAPIs to get the prodact category and the device price for the iot Account
@@ -413,26 +415,25 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 {
                     if (product.ProductAttributes.FirstOrDefault(pt => pt.Key == "NotificationProductCategory") != null)
                         notificationResponse = product.ProductAttributes.FirstOrDefault(pt => pt.Key == "NotificationProductCategory").Value;
-                        HttpClientContext.Add("ResponseCode", notificationResponse);
+                    HttpClientContext.Add("ResponseCode", notificationResponse);
                 }
-                 DevicePrice = product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0;
+                DevicePrice = product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0;
             }
             CustomerSubscriptionInfo customerSubscriptionInfo = new CustomerSubscriptionInfo();
             //we call the PlanServiceClient Api to get the plan by the MSISDN and the product code
-            using (PlanServiceClient client = new PlanServiceClient())
+
+
+            //var plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL).ToList();
+
+            if (!(notificationResponse == "Digital"))
             {
-
-                AvailableService = client.GetServices(new ServiceRequest { MSISDN = booked_numbers.BookedNumber,  ProductCode = int.Parse(booked_numbers.ProductCode), IncludeDisabledServices = true });
-                
-            }
-
-            var plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL).ToList();
-           
-
-                
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    AvailableService = client.GetServices(new ServiceRequest { MSISDN = booked_numbers.BookedNumber, ProductCode = int.Parse(booked_numbers.ProductCode), IncludeDisabledServices = true });
+                }
                 foreach (var subscription in AvailableService)
                 {
-                    
+
                     if (subscription.ServiceType.ToString() == "DATA")
                     {
                         data = subscription.Name;
@@ -450,17 +451,19 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                         data_SOCIAL = subscription.Name;
                     }
 
-              
+
                     totalamount = +subscription.CostVATExc;
 
                 }
-              
-            if (DevicePrice!=0)
-            {
-                totalamount = DevicePrice;
+
+                if (DevicePrice != 0)
+                {
+                    totalamount = DevicePrice;
+                }
             }
 
-           if(notificationResponse == "Digital" ) {
+            if (notificationResponse == "Digital")
+            {
                 List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Data", Value = null });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_International_Min", Value = null });
@@ -477,10 +480,13 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             }
             else
             {
-                if (db.UserSelectedAddOns.Any(x => x.RegID == booked_numbers.RegId && x.BookedNumberId == booked_numbers.ID && x.ProcessID == 2))
+
+                var UserSelectedAddOns = db.UserSelectedAddOns.Include("UserSelectedAddOnsDetails").Where(x => x.RegID == booked_numbers.RegId && x.BookedNumberId == booked_numbers.ID && x.ProcessID == 2).ToList();
+
+                if (UserSelectedAddOns != null && UserSelectedAddOns.Count > 0)
                 {
-                    int UserAddonsID = db.UserSelectedAddOns.FirstOrDefault(x => x.RegID == booked_numbers.RegId && x.BookedNumberId == booked_numbers.ID && x.ProcessID == 2).ID;
-                    Allowance = db.UserSelectedAddOnsDetails.FirstOrDefault(x => x.UserSelectedAddOnID == UserAddonsID).Value;
+                    int UserAddonsID = UserSelectedAddOns.FirstOrDefault().ID;
+                    Allowance = UserSelectedAddOns.FirstOrDefault().UserSelectedAddOnsDetails.FirstOrDefault().Value;
                 }
 
 
@@ -503,7 +509,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
 
 
             LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
-            LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = booked_numbers.Registration.CustomerID, description = "Number Commited: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+            Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = booked_numbers.Registration.CustomerID, description = "Number Commited: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
             MSISDN = booked_numbers.BookedNumber;
             db.SaveChanges();
         }

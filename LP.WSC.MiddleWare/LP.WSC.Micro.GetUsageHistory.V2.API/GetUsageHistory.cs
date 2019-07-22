@@ -12,7 +12,6 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
     public class GetUsageHistory
     {
         private static string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
-
         private static bool _includeLocalCalls = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IncludeLocalCalls"]);
         private static bool _includeInternationalCalls = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IncludeInternationalCalls"]);
         private static bool _includeRoamInCalls = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IncludeRoamInCalls"]);
@@ -274,7 +273,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
         public List<GetRoamingDataUsage_Result> RoamData { get; set; }
         public List<GetCallHistory_Result> CallsHistory { get; set; }
         public List<GetSMSHistory_Result> SMSHistory { get; set; }
-        //public List<GetLocalCalls_Result> LocalCalls { get; set; }
+        public List<GetLocalCalls_Result> LocalCalls { get; set; }
         //public List<GetInternationalCalls_Result> InitCalls { get; set; }
         //public List<GetRoamInCalls_Result> RoamInCalls { get; set; }
         //public List<GetRoamOutCalls_Result> RoamOutCalls { get; set; }

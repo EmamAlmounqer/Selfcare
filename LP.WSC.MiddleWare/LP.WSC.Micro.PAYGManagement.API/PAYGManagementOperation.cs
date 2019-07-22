@@ -1,0 +1,137 @@
+﻿using System.ServiceModel;
+using System.Web;
+using LP.WSC.Core.General;
+using VMSA.Common.AuditLog;
+using LP.WSC.Micro.DataContract.PAYGManagement;
+using LP.WSC.Core.SessionsManagement;
+using System;
+using LP.WSC.DataAccess;
+using System.Linq;
+using LP.WSC.NobillCommunicator;
+using System.Configuration;
+
+namespace LP.WSC.Micro.PAYGManagement.API
+{
+    public class PAYGManagementOperation : OperationBase
+    {
+        private static string INServiceName = ConfigurationManager.AppSettings["INServiceName"];
+
+        public PAYGDataResult PAYGData()
+        {
+            int returnValue;
+            PAYGDataResult Result = new PAYGDataResult();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (regId != 0)
+            {
+
+                using (WSCEntities db = new WSCEntities())
+                {
+                    string BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber;
+                    if (BookedNumber != null)
+                    {
+                        bool serviceStatus = NobillCustomerDetails.GetListCustomerServicesData(BookedNumber, INServiceName, out returnValue);
+                        if (returnValue == 0)
+                        {
+                            Result.IsPAYGDataActive = serviceStatus;
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        }
+                        else
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.NoPAYGServes].Result;
+                            return Result;
+                        }
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
+                        return Result;
+                    }
+                }
+            }
+            else
+            {
+
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+
+
+            }
+
+
+
+
+            return Result;
+        }
+
+        public PAYGManagementDataResult PAYGData(bool IsActivate)
+        {
+            PAYGManagementDataResult boolResult = new PAYGManagementDataResult();
+
+            int returnValue;
+            PAYGDataResult Result = new PAYGDataResult();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (regId != 0)
+            {
+
+                using (WSCEntities db = new WSCEntities())
+                {
+                    string BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber;
+                    if (BookedNumber != null)
+                    {
+                        bool serviceStatus = NobillCustomerDetails.GetListCustomerServicesData(BookedNumber, INServiceName, out returnValue);
+                        if (returnValue == 0)
+                        {
+                            if (IsActivate)
+                            {
+                                if (!serviceStatus)
+                                {
+                                    int AddServesResults = NobillCustomerDetails.AddCustomerService(BookedNumber, INServiceName);
+                                    if (AddServesResults == 0) boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    else boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                }
+                                else
+                                {
+                                    boolResult.Response = (new ValidationMsg())[ResponseCode.ServiceActive].Result;
+                                }
+                            }
+                            else
+                            {
+                                if (serviceStatus)
+                                {
+                                    int DeleteServesResults = NobillCustomerDetails.RemoveCustomerService(BookedNumber, INServiceName);
+                                    if (DeleteServesResults == 0) boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    else boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                }
+                                else
+                                {
+                                    boolResult.Response = (new ValidationMsg())[ResponseCode.ServiceNotActive].Result;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            boolResult.Response = (new ValidationMsg())[ResponseCode.NoPAYGServes].Result;
+                            return boolResult;
+                        }
+                    }
+                    else
+                    {
+                        boolResult.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
+                        return boolResult;
+                    }
+                }
+            }
+            else
+            {
+
+                boolResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return boolResult;
+
+
+            }
+
+            return boolResult;
+        }
+
+    }
+}

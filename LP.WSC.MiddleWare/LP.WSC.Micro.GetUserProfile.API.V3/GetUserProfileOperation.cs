@@ -92,7 +92,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                         userdata.isPasswordSet = isPasswordSet;
                         userdata.UID = user.ID;
                         userdata.JoiningDate = user.DateTime.ToWSCFormat();
-                        userdata.AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList());
+                        userdata.AnyFrozenNumber = false;//IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList());
                         userdata.FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData);
                         userdata.FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID/*, out customerData*/);
 

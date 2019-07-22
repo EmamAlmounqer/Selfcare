@@ -70,14 +70,14 @@ namespace LP.WSC.Micro.Register.API
                                 }
                                 else
                                 {
-                                    //List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == registration.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
-                                    //if (canceledNumbers != null || canceledNumbers.Count > 0)
-                                    //{
-                                    //    foreach (Booked_Numbers canceledNumber in canceledNumbers)
-                                    //    {
-                                    //        canceledNumber.Email = string.Empty;
-                                    //    }
-                                    //}
+                                    List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == registration.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
+                                    if (canceledNumbers != null || canceledNumbers.Count > 0)
+                                    {
+                                        foreach (Booked_Numbers canceledNumber in canceledNumbers)
+                                        {
+                                            canceledNumber.Email = string.Empty;
+                                        }
+                                    }
                                     AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
                                     registration.Email = string.Empty;
                                     db.SaveChanges();
@@ -203,7 +203,7 @@ namespace LP.WSC.Micro.Register.API
                     HttpClientContext.Add("BookedNumber", BookedNumber);
                 }
                 // CommonUtilites.UpdateNotification(reg.ID, /*DeviceID*/Email, "Register");
-                CommonUtilites.UpdateNotification(reg.ID, DeviceID, "Register", null, Email);
+                Task.Run(() => CommonUtilites.UpdateNotification(reg.ID, DeviceID, "Register", null, Email));
             }
             HttpClientContext.Add("Email",/* DeviceID*/Email);
             result.Response = validationMsg[ResponseCode.Success].Result;
@@ -534,7 +534,7 @@ namespace LP.WSC.Micro.Register.API
                         BookedNumber = number.BookedNumber;
                     HttpClientContext.Add("BookedNumber", BookedNumber);
                 }
-                CommonUtilites.UpdateNotification(reg.ID, DeviceID/*Email*/, "Register");
+                Task.Run(() => CommonUtilites.UpdateNotification(reg.ID, DeviceID/*Email*/, "Register"));
                 //CommonUtilites.CallNotification("Register", null, Email, "Register");
             }
             HttpClientContext.Add("uniqueDeviceId", Email);

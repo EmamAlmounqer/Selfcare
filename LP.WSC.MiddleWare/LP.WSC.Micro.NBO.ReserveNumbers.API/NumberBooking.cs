@@ -353,25 +353,25 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             ReservationDate = string.Empty;
             DateTime InitialexpiryDate;
             string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
-             NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);
+            NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);
             if (IsRandomNumber)
             {
                 responseCode = 0;
             }
             else
             {
-                //if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
-                //{
-                responseCode = NumberBookingAPIs.ReserveVanityNumber(MSISDN, 0);
-                if (responseCode != 0)
+                if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
+                {
+                    responseCode = NumberBookingAPIs.ReserveVanityNumber(MSISDN, numberResponse.Number.Category);
+                    if (responseCode != 0)
+                    {
+                        return responseCode = 2;
+                    }
+                }
+                else
                 {
                     return responseCode = 2;
                 }
-                //}
-                //else
-                //{
-                //    return responseCode = 2;
-                //}
             }
 
             if (!isUserHaveEmail)
@@ -390,8 +390,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             }
             //POPlanServices client = new POPlanServices();
             //List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-            Dictionary<string, string> customerDetails = new Dictionary<string, string>();
-            customerDetails["VirginDigital"] = "true";
+            //Dictionary<string, string> customerDetails = new Dictionary<string, string>();
+            //customerDetails["VirginDigital"] = "true";
             //productList = client.GetProducts(null);
             HttpClientContext.Add("BookedNumber", MSISDN);
             HttpClientContext.Add("uniqueDeviceId", registration?.DeviceId);

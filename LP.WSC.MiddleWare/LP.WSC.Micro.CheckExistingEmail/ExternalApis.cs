@@ -471,7 +471,7 @@ namespace LP.WSC.Micro.ExternalApis
                 List<DataContact.ExternalApis.BookedNumber> response = new List<DataContact.ExternalApis.BookedNumber>();
                 foreach (var number in numbers)
                 {
-
+                    
                     int productId = int.Parse(number.ProductCode);
                     if (productId == 0)
                     {
@@ -609,7 +609,8 @@ namespace LP.WSC.Micro.ExternalApis
                         DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0),
                         EventId = vanitydetails.EventID,
                         PromoId = vanitydetails.PromotionID,
-                        PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } }
+                        PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
+                        IsDealerReg = access.Booked_Numbers.IsDealerReg,
                     };
                     response.Add(bookedNumber);
                 }
