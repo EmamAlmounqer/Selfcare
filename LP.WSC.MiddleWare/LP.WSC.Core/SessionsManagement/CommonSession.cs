@@ -10,15 +10,17 @@ namespace LP.WSC.Core.SessionsManagement
 {
     public class CommonSession
     {
-        public static bool CheckConcurrentSessions()
+        public static bool CheckConcurrentSessions(string RegID = "", string Channel = "")
         {
             using (WSCEntities db = new WSCEntities())
             {
-                string RegId = ClientContext.Instance["RegId"];
-                string ChannelID = ClientContext.Instance["ChannelID"] ?? "Web";
-                var userSessions = db.WSCAPISession.Where(z => z.APIValue == RegId && z.APIKey == "RegId").Select(si => si.WSCAPISessionID).ToList();
+                if (string.IsNullOrEmpty(RegID))
+                    RegID = ClientContext.Instance["RegId"];
+                if (string.IsNullOrEmpty(Channel))
+                    Channel = ClientContext.Instance["ChannelID"] ?? "Web";
+                var userSessions = db.WSCAPISession.Where(z => z.APIValue == RegID && z.APIKey == "RegId").Select(si => si.WSCAPISessionID).ToList();
                 var userSessions_Channels = db.WSCAPISession.Where(z => userSessions.Contains(z.WSCAPISessionID) && z.APIKey == "ChannelID").ToList();
-                var channel = db.SCChannels.Where(z => z.ID.ToLower() == ChannelID.ToLower()).FirstOrDefault();
+                var channel = db.SCChannels.Where(z => z.ID.ToLower() == Channel.ToLower()).FirstOrDefault();
                 var concurrentSessions_Channel = userSessions_Channels.Where(z => z.APIValue == channel.ID).OrderBy(z => z.CreationDate).ToList();
 
                 if (concurrentSessions_Channel.Count >= channel.MaxAllowedConcurrentSessions)
@@ -130,9 +132,10 @@ namespace LP.WSC.Core.SessionsManagement
             }
         }
 
-        public static bool ClearAllDbSessionsESB(WSCEntities db,string email)
+        public static bool ClearAllDbSessionsESB(WSCEntities db, string email)
         {
-            try {
+            try
+            {
                 var list = db.WSCAPISession.Where(z => z.APIValue == email && z.APIKey == "Email").Select(si => si.WSCAPISessionID).ToList();
                 foreach (var seOut in list)
                 {

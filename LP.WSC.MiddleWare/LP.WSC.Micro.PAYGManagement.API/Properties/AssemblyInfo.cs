@@ -5,12 +5,12 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("LP.WSC.Micro.Boosters.API")]
+[assembly: AssemblyTitle("LP.WSC.Micro.PAYGManagement.API")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("LP.WSC.Micro.Boosters.API")]
-[assembly: AssemblyCopyright("Copyright ©  2018")]
+[assembly: AssemblyProduct("LP.WSC.Micro.PAYGManagement.API")]
+[assembly: AssemblyCopyright("Copyright ©  2019")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -20,7 +20,7 @@ using System.Runtime.InteropServices;
 [assembly: ComVisible(false)]
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
-[assembly: Guid("1637c546-473f-42c2-bf1b-f16374a0562f")]
+[assembly: Guid("d95371ac-d288-45c6-a06a-c6d21cb574b2")]
 
 // Version information for an assembly consists of the following four values:
 //

@@ -9,7 +9,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.Termination;
 using LP.WSC.Core.POPlanServices;
-
+using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.Termination.API
 {
@@ -45,7 +45,7 @@ namespace LP.WSC.Micro.Termination.API
                             registration.AccountStatus = (int)AccountStatus.Terminated;
                             usercreditcard.IsActive = false;
                             CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
-                            CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
+                            Task.Run(() => CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister"));
                             db.SaveChanges();
                             responseCode = 0;
                             return true;

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
 
-namespace LP.WSC.Micro.Boosters.API
+namespace LP.WSC.Micro.PAYGManagement.API
 {
     public static class WebApiConfig
     {
@@ -15,14 +15,10 @@ namespace LP.WSC.Micro.Boosters.API
             config.MapHttpAttributeRoutes();
 
             config.Routes.MapHttpRoute(
-               name: "DefaultApi",
-               routeTemplate: "{id}",
-               defaults: new
-               {
-                   controller = "PAYGManagement",
-                   id = RouteParameter.Optional
-               }
-           );
+                name: "DefaultApi",
+                routeTemplate: "api/{controller}/{id}",
+                defaults: new { id = RouteParameter.Optional }
+            );
         }
     }
 }

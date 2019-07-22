@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.Http;
 using System.Web.Routing;
 
-namespace LP.WSC.Micro.Boosters.API
+namespace LP.WSC.Micro.PAYGManagement.API
 {
     public class WebApiApplication : System.Web.HttpApplication
     {

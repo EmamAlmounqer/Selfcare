@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.CheckEmail.API
         APIResponse APIResultResponse = null;
         public CheckEmailResponse CheckEmail(string email)
         {
-            bool IfHadBookedNumber = true;
+            bool IfHaveBookedNumber = true;
             List <Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
             string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") /*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
             CheckEmailResponse checkemailresp = new CheckEmailResponse()
@@ -56,7 +56,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                 //int FatherRegidInt = int.Parse(FatherRegid);
                 var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
                 if (user != null) {
-                    IfHadBookedNumber = db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.BookingStatus == 1));
+                    IfHaveBookedNumber = db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.BookingStatus == 1));
                 }
                
 
@@ -74,7 +74,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                     {
                         status = (new ValidationMsg())[ResponseCode.NotVerifiedEmaild].Result;
                     }
-                    else if (!IfHadBookedNumber)
+                    else if (!IfHaveBookedNumber)
                     {
                         status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                     }

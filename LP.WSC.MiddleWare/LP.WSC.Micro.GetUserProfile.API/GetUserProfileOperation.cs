@@ -67,7 +67,7 @@ namespace LP.WSC.Micro.GetUserProfile.API
                             isPasswordSet = !string.IsNullOrEmpty(user.Password) ? true : false,
                             UID = user.ID,
                             JoiningDate = user.DateTime.ToWSCFormat(),
-                            AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
+                            AnyFrozenNumber = false,//IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
                             // FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData)
 

@@ -2268,6 +2268,18 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7113")]
         PlansNotPaid,
 
+        [Description("There Is No PAYG Serves For This Custoumer. ")]
+        [WSCEnumAttribute("-7114")]
+        NoPAYGServes,
+
+        [Description("Your Service Already Active. ")]
+        [WSCEnumAttribute("-7115")]
+        ServiceActive,
+
+        [Description("Your Service Already Not Active. ")]
+        [WSCEnumAttribute("-7116")]
+        ServiceNotActive,
+
     }
 
     public class ValidationMsg

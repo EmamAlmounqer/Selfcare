@@ -140,7 +140,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
                 #region --------- Save Credit-Transfer and Generate verficationCode ----------
                 using (WSCEntities db = new WSCEntities())
                 {
-                    //TODO :: Shahrour: change the status from 1 to enum
+                   
                     Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.CreditTransfer);
                     if (ExistVerification != null)
                         verficationCode = ExistVerification.Code;

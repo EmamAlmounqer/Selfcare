@@ -169,7 +169,7 @@ namespace LP.WSC.Micro.Activation.API
 
         public ModulesResponse Modules(bool IncludeCustomerData)
         {
-           // string flowStatusFlagsIsPlanPaid = "IsPlanPaid";
+            // string flowStatusFlagsIsPlanPaid = "IsPlanPaid";
             POPlanServices POPlanServices = new POPlanServices();
             ResultCode resultCode = new ResultCode();
             ConfirmationResponse ConfirmationResult = null;
@@ -293,14 +293,14 @@ namespace LP.WSC.Micro.Activation.API
                                     if (_fulfuilments.Mandatory)
 
                                     {
-                                        mandatoryCounter  = + 1;
+                                        mandatoryCounter = +1;
 
-                                        if (isfulfilledForSim)
-                                        { _modules.IsFulfilled = true; }
-                                        else
-                                        {
-                                            _modules.IsFulfilled = false;
-                                        }
+                                        if (isfulfilledForSim) _modules.IsFulfilled = true;
+
+                                        else _modules.IsFulfilled = false;
+
+
+
                                     }
                                     _fulfuilments.IsFulfilled = isfulfilledForSim;
                                     _fulfuilments.Data =
@@ -320,12 +320,12 @@ namespace LP.WSC.Micro.Activation.API
 
                                     {
                                         mandatoryCounter = +1;
-                                        if (isPlansPaid)
-                                        { _modules.IsFulfilled = true; }
-                                        else
-                                        {
-                                            _modules.IsFulfilled = false;
-                                        }
+                                        if (isPlansPaid) _modules.IsFulfilled = true;
+
+                                        else _modules.IsFulfilled = false;
+
+
+
                                     }
                                     _fulfuilments.IsFulfilled = isPlansPaid;
                                     _fulfuilments.Data =
@@ -345,12 +345,10 @@ namespace LP.WSC.Micro.Activation.API
 
                                     {
                                         mandatoryCounter = +1;
-                                        if (isfulfilledForAbsher)
-                                        { _modules.IsFulfilled = true; }
-                                        else
-                                        {
-                                            _modules.IsFulfilled = false;
-                                        }
+                                        if (isfulfilledForAbsher) _modules.IsFulfilled = true;
+
+                                        else _modules.IsFulfilled = false;
+
                                     }
                                     _fulfuilments.IsFulfilled = isfulfilledForAbsher;
                                     _fulfuilments.Data =
@@ -369,45 +367,40 @@ namespace LP.WSC.Micro.Activation.API
                             else
                             {
                                 _fulfuilments.Data = new data();
-                                if (_fulfuilments.Mandatory) {
-                                    mandatoryCounter = +1;
-
-                                        if (isfulfilledForSim)
-                                        { _modules.IsFulfilled = true;
-                                        }
-                                        else
-                                        {
-                                            _modules.IsFulfilled = false;
-                                        }
-
-                                    };
                                 if (_fulfuilments.Mandatory)
                                 {
                                     mandatoryCounter = +1;
-                                    if (isPlansPaid)
-                                    { _modules.IsFulfilled = true; }
-                                    else
-                                    {
-                                        _modules.IsFulfilled = false;
-                                    }
+
+                                    if (isfulfilledForSim) _modules.IsFulfilled = true;
+
+
+                                    else _modules.IsFulfilled = false;
+
+
+                                };
+                                if (_fulfuilments.Mandatory)
+                                {
+                                    mandatoryCounter = +1;
+                                    if (isPlansPaid) _modules.IsFulfilled = true;
+
+                                    else _modules.IsFulfilled = false;
+
                                 };
 
                                 if (_fulfuilments.Mandatory)
 
                                 {
                                     mandatoryCounter = +1;
-                                    if (isfulfilledForAbsher)
-                                    { _modules.IsFulfilled = true; }
-                                    else
-                                    {
-                                        _modules.IsFulfilled = false;
-                                    }
+                                    if (isfulfilledForAbsher) _modules.IsFulfilled = true;
+
+                                    else _modules.IsFulfilled = false;
+
                                 };
                             }
-                          
+
                             listOfFulfuilments.Add(_fulfuilments);
 
-                           
+
 
                         }
                         if (mandatoryCounter == 0) _modules.IsFulfilled = true;

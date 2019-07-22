@@ -103,13 +103,13 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                     numbers.AddRange(numbersWitheAcces);
                 }
 
-                externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
-                List<int> externalNumbersAccess = context.Access.Where(z => z.RegID == RegId).Select(b => b.BookedNumberID).ToList();
-                if (externalNumbersAccess != null)
-                {
-                    _externalNumbersAccess = context.Booked_Numbers.Where(y => externalNumbersAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && y.BookingExpiryDate > DateTime.Now).ToList();
-                    externalNumbers.AddRange(_externalNumbersAccess);
-                }
+                //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
+                //List<int> externalNumbersAccess = context.Access.Where(z => z.RegID == RegId).Select(b => b.BookedNumberID).ToList();
+                //if (externalNumbersAccess != null)
+                //{
+                //    _externalNumbersAccess = context.Booked_Numbers.Where(y => externalNumbersAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && y.BookingExpiryDate > DateTime.Now).ToList();
+                //    externalNumbers.AddRange(_externalNumbersAccess);
+                //}
 
                 if (!context.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) && numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1))
                 {
@@ -134,7 +134,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                 {
                     status = LP.WSC.Core.Utilites.ReservationType.Activated;
                 }
-                var GetSubscriptionDataObj = number.BookingStatus == 1 ? GetSubscriptionData(number) : new GetSubscriptionDataResponse
+                var GetSubscriptionDataObj = number.BookingStatus == 1 ? new GetSubscriptionDataResponse { NumberStatus = (int)Core.Utilites.NumberStatus.active } : new GetSubscriptionDataResponse
                 {
                     NumberStatus = (int)Core.Utilites.NumberStatus.NotBookedYet
                 };
@@ -158,13 +158,13 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                     ReservationDate = reservationDate,
                     StatusDesc = status.ToString(),
                     TagName = number.TagName,
-                    PUKCode = ViewPUKcode(number.BookedNumber),
+                    PUKCode = "",//ViewPUKcode(number.BookedNumber),
                     SubscriptionStatus = GetSubscriptionDataObj.SubscriptionStatus,
                     NumberStatus = GetSubscriptionDataObj.NumberStatus,
                     BookingStatus = status,
                     SubscriptionStatusChangeDays = GetSubscriptionDataObj.SubscriptionStatusChangeDays,
                     Status = Numberstatus,
-                    IsCustomerAllowedToChangeNumber = IsCustomerAllowedToChangeNumber(number.BookedNumber, RegId),
+                    IsCustomerAllowedToChangeNumber = false,//IsCustomerAllowedToChangeNumber(number.BookedNumber, RegId),
                     VanityLevelId = number.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId,
                     InTransferTo = inTransferTo,
                     MNPRecentStatus = recentMNPStatus,
@@ -219,13 +219,13 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                     numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber) && y.BookingExpiryDate > DateTime.Now).ToList<Booked_Numbers>();
                     numbers.AddRange(numbersWitheAcces);
                 }
-                externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
-                List<int> externalNumbersAccess = context.Access.Where(z => z.RegID == RegId).Select(b => b.BookedNumberID).ToList();
-                if (externalNumbersAccess != null)
-                {
-                    _externalNumbersAccess = context.Booked_Numbers.Where(y => externalNumbersAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && y.BookingExpiryDate > DateTime.Now).ToList();
-                    externalNumbers.AddRange(_externalNumbersAccess);
-                }
+                //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
+                //List<int> externalNumbersAccess = context.Access.Where(z => z.RegID == RegId).Select(b => b.BookedNumberID).ToList();
+                //if (externalNumbersAccess != null)
+                //{
+                //    _externalNumbersAccess = context.Booked_Numbers.Where(y => externalNumbersAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && y.BookingExpiryDate > DateTime.Now).ToList();
+                //    externalNumbers.AddRange(_externalNumbersAccess);
+                //}
             }
 
             List<BookedNumberOldV2> response = new List<BookedNumberOldV2>();
@@ -234,12 +234,19 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                 LP.WSC.Core.Utilites.ReservationType status = number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial ? LP.WSC.Core.Utilites.ReservationType.initial : LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber;
                 string reservationDate = string.Empty;
                 reservationDate = number.ReservationTime.ToWSCFormat();
-                var GetSubscriptionDataObj = GetSubscriptionData(number);
+                // var GetSubscriptionDataObj = GetSubscriptionData(number);
+                var GetSubscriptionDataObj = number.BookingStatus == 1 ? new GetSubscriptionDataResponse
+                {
+                    NumberStatus = (int)Core.Utilites.NumberStatus.active
+                } : new GetSubscriptionDataResponse
+                {
+                    NumberStatus = (int)Core.Utilites.NumberStatus.NotBookedYet
+                };
                 int Numberstatus = GetStatus(number);
-                string inTransferTo;
-                int? operatorId;
+                string inTransferTo=null;
+                int? operatorId=null;
                 int regid = (int)number.RegId;
-                int recentMNPStatus = GetRecentMNPStatus(regid, out inTransferTo, out operatorId);
+                int recentMNPStatus = (int)TransferStatus.noSubmitted;//GetRecentMNPStatus(RegId, out inTransferTo, out operatorId);
                 int productId = Int32.Parse(number.ProductCode);
                 POPlanServices client = new POPlanServices();
                 Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
@@ -253,13 +260,13 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                     ReservationDate = reservationDate,
                     StatusDesc = status.ToString(),
                     TagName = number.TagName,
-                    PUKCode = ViewPUKcode(number.BookedNumber),
+                    PUKCode = "",//ViewPUKcode(number.BookedNumber),
                     SubscriptionStatus = GetSubscriptionDataObj.SubscriptionStatus,
                     NumberStatus = GetSubscriptionDataObj.NumberStatus,
                     BookingStatus = status,
                     SubscriptionStatusChangeDays = GetSubscriptionDataObj.SubscriptionStatusChangeDays,
                     Status = Numberstatus,
-                    IsCustomerAllowedToChangeNumber = IsCustomerAllowedToChangeNumber(number.BookedNumber, RegId),
+                    IsCustomerAllowedToChangeNumber = false,//IsCustomerAllowedToChangeNumber(number.BookedNumber, RegId),
                     VanityLevelId = number.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId,
                     InTransferTo = inTransferTo,
                     MNPRecentStatus = recentMNPStatus,
@@ -489,43 +496,43 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
             if (booked_numbers.BookingStatus == 1)
             {
                 SubscribtionData subscribtionDetails = null;
-                int result = NobillCustomerDetails.GetSubscribtionData(msisdn, out subscribtionDetails);
+                //int result = NobillCustomerDetails.GetSubscribtionData(msisdn, out subscribtionDetails);
 
-                if (booked_numbers.ReservationStatus == (int)ReservationType.commit /*&& booked_numbers.BookingStatus == 1*/)
-                {
+                //if (booked_numbers.ReservationStatus == (int)ReservationType.commit /*&& booked_numbers.BookingStatus == 1*/)
+                //{
 
-                    if (Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), subscribtionDetails.blocked) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), NobillCommunicator.VMNobillAPIs.blocked.notBlocked))
-                    {
-                        StatusResult = (int)NumberBookingStatus.Activated;
-                    }
-                    else
-                    {
-                        StatusResult = (int)NumberBookingStatus.Deactivated;
-                        // CAS_ServicesIntegration CallCAS = new CAS_ServicesIntegration();
-                        ////  IdVerificationResponse Response = CallCAS.IsIdVerification(booked_numbers.Registration.CustomerID);
+                //    if (Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), subscribtionDetails.blocked) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), NobillCommunicator.VMNobillAPIs.blocked.notBlocked))
+                //    {
+                StatusResult = (int)NumberBookingStatus.Activated;
+                //}
+                //else
+                //{
+                //    StatusResult = (int)NumberBookingStatus.Deactivated;
+                // CAS_ServicesIntegration CallCAS = new CAS_ServicesIntegration();
+                ////  IdVerificationResponse Response = CallCAS.IsIdVerification(booked_numbers.Registration.CustomerID);
 
-                        //  if ((Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), subscribtionDetails.blocked) != Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked)) && Response.CustomerStatus == (int)CustomerStatus.Verified)
-                        //  {
-                        //      using (WSCEntities db = new WSCEntities())
-                        //      {
-                        //          LostSIMsLogs log = db.LostSIMsLogs.OrderByDescending(p => p.Id).FirstOrDefault(p => p.BookedNumberId == booked_numbers.ID);
-                        //          if (log != null && booked_numbers.RedemptionTime != null && log.CreationDate > booked_numbers.RedemptionTime && log.CreationDate > DateTime.Now.AddMonths(-3))
-                        //          {
-                        //              StatusResult = (int)NumberBookingStatus.LostSIM;
-                        //          }
-                        //      }
-                        //  }
-                    }
-                }
+                //  if ((Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), subscribtionDetails.blocked) != Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked)) && Response.CustomerStatus == (int)CustomerStatus.Verified)
+                //  {
+                //      using (WSCEntities db = new WSCEntities())
+                //      {
+                //          LostSIMsLogs log = db.LostSIMsLogs.OrderByDescending(p => p.Id).FirstOrDefault(p => p.BookedNumberId == booked_numbers.ID);
+                //          if (log != null && booked_numbers.RedemptionTime != null && log.CreationDate > booked_numbers.RedemptionTime && log.CreationDate > DateTime.Now.AddMonths(-3))
+                //          {
+                //              StatusResult = (int)NumberBookingStatus.LostSIM;
+                //          }
+                //      }
+                //  }
+                //}
+                //}
 
-                if (Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), subscribtionDetails.status) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), NobillCommunicator.VMNobillAPIs.status.activeForzen) || Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), subscribtionDetails.status) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), NobillCommunicator.VMNobillAPIs.status.activeCooling) || Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), subscribtionDetails.status) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), NobillCommunicator.VMNobillAPIs.status.activeCold))
-                {
-                    StatusResult = (int)NumberBookingStatus.Frozen;
-                }
-                if (booked_numbers.ReservationStatus == (int)ReservationType.Termination/* && booked_numbers.BookingStatus == 1*/)
-                {
-                    StatusResult = (int)NumberBookingStatus.Terminated;
-                }
+                //if (Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), subscribtionDetails.status) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), NobillCommunicator.VMNobillAPIs.status.activeForzen) || Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), subscribtionDetails.status) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), NobillCommunicator.VMNobillAPIs.status.activeCooling) || Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), subscribtionDetails.status) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), NobillCommunicator.VMNobillAPIs.status.activeCold))
+                //{
+                //    StatusResult = (int)NumberBookingStatus.Frozen;
+                //}
+                //if (booked_numbers.ReservationStatus == (int)ReservationType.Termination/* && booked_numbers.BookingStatus == 1*/)
+                //{
+                //    StatusResult = (int)NumberBookingStatus.Terminated;
+                //}
             }
             return StatusResult;
         }
@@ -660,7 +667,10 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                     {
                         status = (LP.WSC.Core.Utilites.ReservationType)number.ReservationStatus;
                     }
-                    var GetSubscriptionDataObj = number.BookingStatus == 1 ? GetSubscriptionData(number) : new GetSubscriptionDataResponse
+                    var GetSubscriptionDataObj = number.BookingStatus == 1 ? new GetSubscriptionDataResponse
+                    {
+                        NumberStatus = (int)Core.Utilites.NumberStatus.active
+                    } : new GetSubscriptionDataResponse
                     {
                         NumberStatus = (int)Core.Utilites.NumberStatus.NotBookedYet
                     };
@@ -681,11 +691,11 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                         SubscriptionStatus = GetSubscriptionDataObj.SubscriptionStatus,
                         NumberStatus = GetSubscriptionDataObj.NumberStatus,
                         TagName = number.TagName,
-                        PUKCode = number.BookingStatus == 1 ? ViewPUKcode(number.BookedNumber) : "",
+                        PUKCode = number.BookingStatus == 1 ? /*ViewPUKcode(number.BookedNumber)*/"" : "",
                         BookingStatus = status,
                         SubscriptionStatusChangeDays = GetSubscriptionDataObj.SubscriptionStatusChangeDays,
                         Status = Numberstatus,
-                        IsCustomerAllowedToChangeNumber = IsCustomerAllowedToChangeNumber(number.BookedNumber, RegId),
+                        IsCustomerAllowedToChangeNumber = false,//IsCustomerAllowedToChangeNumber(number.BookedNumber, RegId),
                         VanityLevelId = number.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId,
                         MNPRecentStatus = recentMNPStatus,
                         InTransferTo = inTransferTo,

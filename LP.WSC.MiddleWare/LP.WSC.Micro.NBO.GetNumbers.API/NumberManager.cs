@@ -35,13 +35,15 @@ namespace LP.WSC.Micro.NBO.GetNumbers.API
                 //{
                 searchPattern = STAR + searchPattern + STAR;
                 //}
-                numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, vanityLevelIDs.ToIntegerList().ToArray(), pageSize, pageNumber);
             }
             else
             {
                 searchPattern = searchPattern.Replace(PATTERN_SYMBOL, ".");
-                numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, vanityLevelIDs.ToIntegerList().ToArray(), pageSize, pageNumber);
+                
             }
+
+            numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, vanityLevelIDs.ToIntegerList().ToArray(), pageSize, pageNumber);
+
             if (searchPattern.Length >= 3 && numberCollection.Numbers == null)
             {
                 numberCollection = GetClosestNumber(searchPattern, MNCCode, pageNumber, pageSize, vanityLevelIDs, out IsRecommendedNumber);

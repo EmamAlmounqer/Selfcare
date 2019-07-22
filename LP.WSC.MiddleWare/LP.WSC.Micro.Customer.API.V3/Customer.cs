@@ -118,6 +118,14 @@ namespace LP.WSC.Micro.Customer.API
                         if (registration.ID == number.RegId)
                         {
                             numberwithfamilyDetails.Name = number.TagName;
+                            if (number.TagName == null)
+                            {
+                                var TgeNameForChild = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID).TagName;
+                                if(TgeNameForChild!=null)
+                                {
+                                    numberwithfamilyDetails.Name = TgeNameForChild;
+                                }
+                            }
                         }
                         else
                         {

@@ -16,6 +16,7 @@ using LP.WSC.Core.TaxInvoiceSystem;
 using static LP.WSC.Core.CRMIntegration.CRMEnums;
 using LP.WSC.Core.NotificationIntegration;
 using LP.WSC.Core.POPlanServices;
+using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.UpdateEmail.API
 {
@@ -179,6 +180,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
         public bool ConfirmUpdateEmail(string code, string currentEmail, out ResponseCode responseCode)
         {
+            int RegId = Convert.ToInt32(ClientContext.Instance["RegId"]); ;
             List<string> productcategory = new List<string>();
             RegexUtilities regUtil = new RegexUtilities();
             string verficationCode = string.Empty;
@@ -190,12 +192,13 @@ namespace LP.WSC.Micro.UpdateEmail.API
             string AccountNumber = null;
             using (WSCEntities db = new WSCEntities())
             {
-                Registration user = db.Registration.OrderByDescending(p => p.DateTime).FirstOrDefault(p => p.Email == currentEmail);
+                Registration user = db.Registration./*OrderByDescending(p => p.DateTime).*/FirstOrDefault(p => p.Email == currentEmail && p.ID == RegId );
                 DataAccess.UpdateEmailRequest updateEmailRequest = user.UpdateEmailRequest.OrderByDescending(p => p.ID).FirstOrDefault(p => p.Code == code && p.CodeExpiryDate > DateTime.Now && p.Registration.IsActive);
                 List<Booked_Numbers> bookednumber = user.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
                 Verification verification = user.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.UpdateEamil);
                 bool iSEmailUpdatedInCAS = false;
                 bool iSEmailUpdatedInNotificationEngine = true;
+
                 List<string> listOfProdactCodes = bookednumber.Select(x => x.ProductCode).Distinct().ToList();
                 foreach (var listOfProdactCode in listOfProdactCodes)
                 {
@@ -414,13 +417,14 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
                         #region ---------Update email in NE----------
                         NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                        UpdateCustomerPreferences.ChangeEmail(new Core.NotificationIntegration.NotificationContract.ChangEmailRequest()
+                        Task.Run(() => UpdateCustomerPreferences.ChangeEmail(new Core.NotificationIntegration.NotificationContract.ChangEmailRequest()
                         {
                             oldEmail = currentEmail,
                             NewEmail = updateEmailRequest.NewEmail,
                             WaitResponse = true
                         }
-                       );
+                       ));
+                        
                         #endregion ---------Update email in NE----------
 
                     }

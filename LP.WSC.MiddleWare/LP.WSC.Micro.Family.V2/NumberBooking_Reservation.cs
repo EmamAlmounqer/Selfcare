@@ -62,8 +62,8 @@ namespace LP.WSC.Micro.Family.V2
             }
 
             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-            string MSISDN_returnFromNobill = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN.Remove(0, 3) : MSISDN;
-            MSISDN_returnFromNobill = "0" + MSISDN_returnFromNobill;
+            //string MSISDN_returnFromNobill = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN.Remove(0, 3) : MSISDN;
+            //MSISDN_returnFromNobill = "0" + MSISDN_returnFromNobill;
             using (WSCEntities db = new WSCEntities())
             {
 
@@ -522,7 +522,7 @@ namespace LP.WSC.Micro.Family.V2
             {
                 IRestResponse response = null;
                 RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSetPrimaryURL"]);
-                RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RemoveSetPrimaryApiURL"], Method.POST);
+                RestRequest request = new RestRequest(ConfigurationManager.AppSettings["SetPrimaryApiURL"], Method.POST);
                 request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
                 request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
                 request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));

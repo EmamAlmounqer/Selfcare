@@ -1,1 +1,1 @@
-﻿<%@ Application Codebehind="Global.asax.cs" Inherits="LP.WSC.Micro.Boosters.API.WebApiApplication" Language="C#" %>
+﻿<%@ Application Codebehind="Global.asax.cs" Inherits="LP.WSC.Micro.PAYGManagement.API.WebApiApplication" Language="C#" %>
