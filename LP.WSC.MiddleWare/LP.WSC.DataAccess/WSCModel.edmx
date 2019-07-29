@@ -2268,6 +2268,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Booked_Numbers_VanityLevels">
+          <End Role="VanityLevels" Type="Self.VanityLevels" Multiplicity="0..1" />
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VanityLevels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="VanityLevelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_BoostersHistory_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
           <End Role="BoostersHistory" Type="Self.BoostersHistory" Multiplicity="*" />
@@ -3336,6 +3348,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_VanityLevels_VanityLevels">
+          <End Role="VanityLevels" Type="Self.VanityLevels" Multiplicity="1" />
+          <End Role="VanityLevels1" Type="Self.VanityLevels" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="VanityLevels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="VanityLevels1">
+              <PropertyRef Name="Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Verification_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
           <End Role="Verification" Type="Self.Verification" Multiplicity="*" />
@@ -3725,6 +3749,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
           </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_VanityLevels" Association="Self.FK_Booked_Numbers_VanityLevels">
+            <End Role="VanityLevels" EntitySet="VanityLevels" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
           <AssociationSet Name="FK_BoostersHistory_Registration" Association="Self.FK_BoostersHistory_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="BoostersHistory" EntitySet="BoostersHistory" />
@@ -4080,6 +4108,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_VanityLevelPromotions_VanityLevels" Association="Self.FK_VanityLevelPromotions_VanityLevels">
             <End Role="VanityLevels" EntitySet="VanityLevels" />
             <End Role="VanityLevelPromotions" EntitySet="VanityLevelPromotions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VanityLevels_VanityLevels" Association="Self.FK_VanityLevels_VanityLevels">
+            <End Role="VanityLevels" EntitySet="VanityLevels" />
+            <End Role="VanityLevels1" EntitySet="VanityLevels" />
           </AssociationSet>
           <AssociationSet Name="FK_Verification_Registration" Association="Self.FK_Verification_Registration">
             <End Role="Registration" EntitySet="Registration" />
@@ -5957,6 +5989,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="PromotionID" Type="Int32" Nullable="false" />
           <Property Name="NumberPrice" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
           <Property Name="PlanCost" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <NavigationProperty Name="VanityLevels1" Relationship="WSCModel.FK_VanityLevels_VanityLevels" FromRole="VanityLevels" ToRole="VanityLevels1" />
+          <NavigationProperty Name="VanityLevels2" Relationship="WSCModel.FK_VanityLevels_VanityLevels" FromRole="VanityLevels1" ToRole="VanityLevels" />
         </EntityType>
         <EntityType Name="Verification">
           <Key>
@@ -7896,6 +7930,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="ProcessFulfuilments" EntityType="WSCModel.ProcessFulfuilments" />
           <EntitySet Name="ESimDetails" EntityType="WSCModel.ESimDetails" />
           <EntitySet Name="MethodTrace" EntityType="WSCModel.MethodTrace" />
+          <AssociationSet Name="FK_VanityLevels_VanityLevels" Association="WSCModel.FK_VanityLevels_VanityLevels">
+            <End Role="VanityLevels" EntitySet="VanityLevels" />
+            <End Role="VanityLevels1" EntitySet="VanityLevels" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="Booked_Numbers">
           <Key>
@@ -8425,6 +8463,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="TimeElapsed" Type="Int32" Nullable="false" />
           <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
         </EntityType>
+        <Association Name="FK_VanityLevels_VanityLevels">
+          <End Type="WSCModel.VanityLevels" Role="VanityLevels" Multiplicity="1" />
+          <End Type="WSCModel.VanityLevels" Role="VanityLevels1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="VanityLevels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="VanityLevels1">
+              <PropertyRef Name="Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->

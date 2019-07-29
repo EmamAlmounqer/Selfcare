@@ -300,7 +300,10 @@ namespace LP.WSC.Micro.ExternalApis
 
                                     if (AvailableService.Count > 2) //many services allowed, will go with PAYG
                                     {
-                                        AvailableService = AvailableService.Where(p => p.ChargingType == eServiceChargingType.PAYG).ToList();
+                                        List<eServiceChargingType> serviceChargingType = new List<eServiceChargingType>();
+                                        serviceChargingType.Add(eServiceChargingType.PAYG);
+                                        AvailableService = client1.GetServices(new ServiceRequest { ServiceChargingType = serviceChargingType }, out resultCode);
+
                                     }
                                     if (AvailableService.Count == 2)
                                     {
@@ -471,7 +474,7 @@ namespace LP.WSC.Micro.ExternalApis
                 List<DataContact.ExternalApis.BookedNumber> response = new List<DataContact.ExternalApis.BookedNumber>();
                 foreach (var number in numbers)
                 {
-                    
+
                     int productId = int.Parse(number.ProductCode);
                     if (productId == 0)
                     {

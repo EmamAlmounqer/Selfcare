@@ -78,7 +78,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 else
                 {
                     bookedNumberId = bookednumber.ID;
-                    }
+                }
                 string StrRegID = RegID.ToString();
                 if (RegID != 0)
                 {
@@ -277,8 +277,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
                         ResultCode priceResultCode;
                         planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCode(RegID) } }, out priceResultCode);
-                       // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
-                        
+                        // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
+
                         if (priceResultCode.ErrorCode == "000")
                         {
                             result.DiscountedPrice = (float)planprice.NetCost;
@@ -288,7 +288,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             result.OriginalPriceVATExc = planprice.NetCostVATExc;
                             result.VATPercentage = planprice.VATPercentage;
                             result.DiscountedPriceVATExc = planprice.NetCostVATExc;
-                            
+
 
                             if (planprice.Promotions != null && planprice.Promotions.Count > 0)
                             {
@@ -724,7 +724,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             using (WSCEntities context = new WSCEntities())
             {
                 numbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit) && (x.BookingExpiryDate > DateTime.Now || x.BookingExpiryDate == null)).ToList<Booked_Numbers>();
-                
+
                 //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
                 foreach (Booked_Numbers number in numbers)
                 {
@@ -739,20 +739,53 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         SimPrice = vanity.PriceWithoutPlan - vanity.Price
                     };
 
-                    foreach (VanityLevelPromotions promo in vanity.VanityLevelPromotions)
+                    if (vanity.PromotionID != 0)
                     {
-                        SubscriptionType plan = new SubscriptionType();
-                        plan.ID = promo.ID;
-                        plan.Name = promo.Name;
-                        plan.Price = float.Parse(promo.Price.ToString());
-                        plan.Type = promo.Type;
-                        plan.Unit = promo.Unit;
-                        plan.Validity = promo.Validity;
-                        plan.Value = double.Parse(promo.Value);
-                        plan.ChargingType = promo.ChargingType;
-                        plan.SubscriptionID = promo.SubscriptionID;
-                        plans.Add(plan);
+                        using (POPlanServices planServices = new POPlanServices())
+                        {
+                            ResultCode code = new ResultCode();
+                            List<Service> services = planServices.GetServices(new ServiceRequest { ProductCode = 1, Promotion = new PromotionRequest { PromotionId = vanity.PromotionID, PromotionDetails = new Dictionary<string, string> { { "VanityLevelID", vanity.Id.ToString() } }, } }, out code);
+                            if (services != null && services.Count > 0)
+                            {
+                                string validty = services[0].Promotions[0].RenewablePackage.TotalRenewals.ToString() + " " + (services[0].DurationInDays == 30 ? "Month" : "Day");
+                                foreach (Service service in services)
+                                {
+
+                                    SubscriptionType promotion = new SubscriptionType();
+                                    string unit = "";
+                                    int value = ConverterByUnit(service.Unit, service.InitialValue, out unit);
+                                    promotion.ID = service.Id;
+                                    promotion.Price = float.Parse(service.Cost.ToString());
+                                    promotion.SubscriptionID = service.Id;
+                                    promotion.Validity = validty;
+                                    promotion.IsChangeBase = false;
+                                    promotion.Name = service.Name;
+                                    promotion.Type = service.ServiceType.ToString().Replace("_", "-");
+                                    promotion.Unit = unit;
+                                    promotion.Value = value;
+                                    promotion.ChargingType = service.ChargingType.ToString();
+
+                                    plans.Add(promotion);
+                                    //}
+                                }
+                            }
+                        }
                     }
+
+                    //foreach (VanityLevelPromotions promo in vanity.VanityLevelPromotions)
+                    //{
+                    //    SubscriptionType plan = new SubscriptionType();
+                    //    plan.ID = promo.ID;
+                    //    plan.Name = promo.Name;
+                    //    plan.Price = float.Parse(promo.Price.ToString());
+                    //    plan.Type = promo.Type;
+                    //    plan.Unit = promo.Unit;
+                    //    plan.Validity = promo.Validity;
+                    //    plan.Value = double.Parse(promo.Value);
+                    //    plan.ChargingType = promo.ChargingType;
+                    //    plan.SubscriptionID = promo.SubscriptionID;
+                    //    plans.Add(plan);
+                    //}
 
                     response.Add(bookedNumber);
                     //};
@@ -761,6 +794,47 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             }
             promotions = plans;
             return response;
+        }
+
+        private int ConverterByUnit(eMeasurementUnit unit, double size, out string Unit)
+        {
+            int data = 0;
+            Unit = "";
+            if (unit == eMeasurementUnit.MilliSeconds)
+            {
+                data = Convert.ToInt32(TimeSpan.FromMilliseconds(size).TotalMinutes);
+                Unit = "MINUTE";
+                return data;
+            }
+            else if (unit == eMeasurementUnit.SMSs)
+            {
+                data = 0;
+                Unit = "SMS";
+                return data;
+
+            }
+            else if (unit == eMeasurementUnit.BYTES)
+            {
+                //if (size >= 1073741824.0)
+                //{
+                data = Convert.ToInt32(size / 1073741824.0);
+                Unit = "GB";
+                //}
+                //else if (size >= 1048576.0)
+                //{
+                //    data = String.Format("{0:0000}", size / 1048576.0) + " MB";
+                //}
+                //else if (size >= 1024.0)
+                //{
+                //    data = String.Format("{0:##.##}", size / 1024.0) + " KB";
+                //}
+                //else if (size > 0 && size < 1024.0)
+                //{
+                //    data = size.ToString() + " BYTES";
+                //}
+
+            }
+            return data;
         }
 
     }
