@@ -120,9 +120,10 @@ namespace LP.WSC.Micro.Customer.API
                             numberwithfamilyDetails.Name = number.TagName;
                             if (number.TagName == null)
                             {
-                                var TgeNameForChild = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID).TagName;
-                                if(TgeNameForChild!=null)
+                                bool IFTgeNameForChild = db.Access.Any(x => x.BookedNumberID == number.ID && x.TagName !=null);
+                                if(IFTgeNameForChild)
                                 {
+                                    var TgeNameForChild = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID ).TagName;
                                     numberwithfamilyDetails.Name = TgeNameForChild;
                                 }
                             }

@@ -35,7 +35,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-<DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -44,7 +44,7 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-<DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Microsoft.CSharp" />
@@ -212,10 +212,6 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.GetCountryRates\LP.WSC.Micro.DataContract.GetCountryRates.csproj">
       <Project>{c845f7d9-1d3b-4b9c-aab1-ec3ca8dfcb01}</Project>
       <Name>LP.WSC.Micro.DataContract.GetCountryRates</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.DataContact.GetUserProfile\LP.WSC.Micro.DataContract.GetUserProfile.csproj">
-      <Project>{4faf5ac7-e664-417c-946c-bd017db1df72}</Project>
-      <Name>LP.WSC.Micro.DataContract.GetUserProfile</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.Login\LP.WSC.Micro.DataContact.Login.csproj">
       <Project>{b89608e3-128c-4d33-8566-d0de24065c43}</Project>

@@ -539,7 +539,7 @@ namespace LP.WSC.Micro.ExternalApis
                         DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0),
                         IsDealerReg = number.IsDealerReg,
                         EventId = vanitydetails.EventID,
-                        PromoId = vanitydetails.PromotionID,
+                        PromoId = 0,//vanitydetails.PromotionID,
                         PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } }
 
 
@@ -608,7 +608,7 @@ namespace LP.WSC.Micro.ExternalApis
                         TagName = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.TagName : "",
                         DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0),
                         EventId = vanitydetails.EventID,
-                        PromoId = vanitydetails.PromotionID,
+                        PromoId = 0,//vanitydetails.PromotionID,
                         PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
                         IsDealerReg = access.Booked_Numbers.IsDealerReg,
                     };
@@ -4271,7 +4271,8 @@ namespace LP.WSC.Micro.ExternalApis
 
                         if (registration != null)
                         {
-                            registration.Email = "";
+                            registration.Email = string.Empty;
+                            registration.DeviceId = string.Empty;
 
                         }
 

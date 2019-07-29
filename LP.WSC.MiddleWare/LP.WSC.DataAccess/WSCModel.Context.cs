@@ -159,7 +159,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<SubscribeBilling> SubscribeBilling { get; set; }
         public virtual DbSet<SubscribeBillingTransaction> SubscribeBillingTransaction { get; set; }
         public virtual DbSet<SubscripthionPlan> SubscripthionPlan { get; set; }
-        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<Threshold> Threshold { get; set; }
         public virtual DbSet<ThresholdTransaction> ThresholdTransaction { get; set; }
         public virtual DbSet<ThresholdType> ThresholdType { get; set; }
@@ -172,7 +171,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<UserSelectedBundle> UserSelectedBundle { get; set; }
         public virtual DbSet<UserSignature> UserSignature { get; set; }
         public virtual DbSet<VanityLevelPromotions> VanityLevelPromotions { get; set; }
-        public virtual DbSet<VanityLevels> VanityLevels { get; set; }
         public virtual DbSet<Verification> Verification { get; set; }
         public virtual DbSet<VerificationDetails> VerificationDetails { get; set; }
         public virtual DbSet<VerificationOTP> VerificationOTP { get; set; }
@@ -201,11 +199,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<HomeScreenNotification> HomeScreenNotification { get; set; }
         public virtual DbSet<UserSelectedAddOnsDetails> UserSelectedAddOnsDetails { get; set; }
         public virtual DbSet<AccountStatementPDFValue> AccountStatementPDFValue { get; set; }
-        public virtual DbSet<AbsherDetails> AbsherDetails { get; set; }
-        public virtual DbSet<ActivationModuleFulfuilments> ActivationModuleFulfuilments { get; set; }
-        public virtual DbSet<ActivationModules> ActivationModules { get; set; }
-        public virtual DbSet<ProcessFulfuilments> ProcessFulfuilments { get; set; }
-        public virtual DbSet<ESimDetails> ESimDetails { get; set; }
         public virtual DbSet<MethodTrace> MethodTrace { get; set; }
+        public virtual DbSet<VanityLevels> VanityLevels { get; set; }
     }
 }

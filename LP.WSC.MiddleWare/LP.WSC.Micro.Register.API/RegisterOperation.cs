@@ -76,10 +76,12 @@ namespace LP.WSC.Micro.Register.API
                                         foreach (Booked_Numbers canceledNumber in canceledNumbers)
                                         {
                                             canceledNumber.Email = string.Empty;
+                                            
                                         }
                                     }
                                     AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
                                     registration.Email = string.Empty;
+                                    registration.DeviceId= string.Empty;
                                     db.SaveChanges();
 
                                 }
