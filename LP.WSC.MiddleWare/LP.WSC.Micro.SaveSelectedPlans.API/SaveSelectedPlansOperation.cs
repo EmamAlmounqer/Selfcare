@@ -99,7 +99,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
             SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
             int responseCode = -1;
-            Response.SavePlans = SaveSelectedPlansObj.GetSavedPlans(RegID, out responseCode);
+            bool isPlansPaid;
+            Response.SavePlans = SaveSelectedPlansObj.GetSavedPlans(RegID, out responseCode,out isPlansPaid);
 
             if (Response != null && responseCode == 0)
             {
@@ -148,11 +149,12 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
             SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
             int responseCode = -1;
-            Response.SavedPlans = SaveSelectedPlansObj.GetSavedPlans(RegID, out responseCode);
+            bool isPlansPaid;
+            Response.SavedPlans = SaveSelectedPlansObj.GetSavedPlans(RegID, out responseCode, out isPlansPaid);
 
             BookedNumber details = new BookedNumber();
             List<SubscriptionType> Promotions = new List<SubscriptionType>();
-            Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetails(RegID, out Promotions).FirstOrDefault();
+            Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetails(RegID, out Promotions, isPlansPaid).FirstOrDefault();
             Response.Promotions = Promotions;
             if (Response.NumberDetails == null)
             {

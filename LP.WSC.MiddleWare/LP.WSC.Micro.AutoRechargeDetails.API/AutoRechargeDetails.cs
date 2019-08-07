@@ -43,7 +43,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 if (Booked_Numbers != null)
                 {
-                    Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID);
+                    Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1);
                     if (objThreshold != null)
                     {
 
@@ -136,7 +136,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
                         if (ExpiredCreditCard == 3)
                         {
-                            Threshold CheckThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID);
+                            Threshold CheckThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1 );
                             if (CheckThreshold == null)
                             {
                                 if (Amount == 0)

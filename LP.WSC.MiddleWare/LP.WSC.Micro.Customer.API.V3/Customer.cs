@@ -120,9 +120,10 @@ namespace LP.WSC.Micro.Customer.API
                             numberwithfamilyDetails.Name = number.TagName;
                             if (number.TagName == null)
                             {
-                                var TgeNameForChild = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID).TagName;
-                                if(TgeNameForChild!=null)
+                                bool IFTgeNameForChild = db.Access.Any(x => x.BookedNumberID == number.ID && x.TagName != null);
+                                if (IFTgeNameForChild)
                                 {
+                                    var TgeNameForChild = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID).TagName;
                                     numberwithfamilyDetails.Name = TgeNameForChild;
                                 }
                             }
@@ -162,6 +163,7 @@ namespace LP.WSC.Micro.Customer.API
                                 numberwithfamilyDetails.Token = null;
                             }
                         }
+                        numberwithfamilyDetails.Status = GetStatus(number);
                         Numbers.Add(numberwithfamilyDetails);
 
                     }
@@ -179,6 +181,43 @@ namespace LP.WSC.Micro.Customer.API
             }
 
 
+        }
+
+        public int GetStatus(Booked_Numbers booked_numbers)
+        {
+            int StatusResult = 1;
+            string msisdn = booked_numbers.BookedNumber;
+
+
+            if (booked_numbers.ReservationStatus == (int)ReservationType.initial)
+            {
+                StatusResult = (int)NumberBookingStatus.Initial;
+            }
+            if (booked_numbers.ReservationStatus == (int)ReservationType.commit)
+            {
+                StatusResult = (int)NumberBookingStatus.Committed;
+            }
+            if (booked_numbers.ReservationStatus == (int)ReservationType.cancel)
+            {
+                StatusResult = (int)NumberBookingStatus.Canceled;
+            }
+            if (booked_numbers.ReservationStatus == (int)ReservationType.autoCancel)
+            {
+                StatusResult = (int)NumberBookingStatus.AutoCanceled;
+            }
+            if (booked_numbers.ReservationStatus == (int)ReservationType.MNPInitial)
+            {
+                StatusResult = (int)NumberBookingStatus.InitialMNP;
+            }
+            if (booked_numbers.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
+            {
+                StatusResult = (int)NumberBookingStatus.InitialNChange;
+            }
+            if (booked_numbers.BookingStatus == 1)
+            {
+                StatusResult = (int)NumberBookingStatus.Activated;
+            }
+            return StatusResult;
         }
 
         public TerminatedAccountMSISDNResponse GetTerminatedAccountMSISDN(string email)

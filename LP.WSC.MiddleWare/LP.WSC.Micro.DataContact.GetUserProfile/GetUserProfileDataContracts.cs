@@ -955,6 +955,15 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         }
     }
 
+    [Serializable]
+    [DataContract]
+    public class IspasswordSetResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool IsPasswordSet { set; get; }
+
+    }
+
 
     public class VATDetails
     {

@@ -787,6 +787,10 @@ namespace LP.WSC.Micro.DataContact.Login
         public string JoiningDate { get; set; }
         [DataMember]
         public bool AnyFrozenNumber { get; set; }
+
+        [DataMember]
+        public string OwnerEmail { get; set; }
+
         [DataMember]
         public int FlowStatus { get; set; }
         [DataMember]

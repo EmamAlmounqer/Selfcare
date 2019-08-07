@@ -85,34 +85,56 @@ namespace LP.WSC.Micro.Family.V2
                 {
                     regId = RegidByEmail.ID;
                 }
+                //var CheckingForActiveNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                //if (CheckingForActiveNumber == null)
+                //{
 
-                List<Booked_Numbers> CheckingNumbers = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit)).ToList();
-                //Checking If the Customer Not The owner Have Other Number Initial or Committed in the database 
+                    List<Booked_Numbers> CheckingNumbers = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit)).ToList();
+                    //Checking If the Customer Not The owner Have Other Number Initial or Committed in the database 
 
-                if (CheckingNumbers != null && FatherRegidInt != regId)
-                {
-                    foreach (Booked_Numbers _CheckingNumbers in CheckingNumbers)
+                    if ((CheckingNumbers != null && CheckingNumbers.Count >= 1) && FatherRegidInt != regId)
                     {
-                        IRestResponse response = null;
-                        RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRemoveBookingURL"]);
-                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RemoveBookingApiURL"], Method.POST);
-                        request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                        request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-                        request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                        request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                        request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                        request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                        request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-                        request.AddParameter("MSISDN", _CheckingNumbers.BookedNumber, ParameterType.QueryString);
+                        List<int> CheckingNumbersId = CheckingNumbers.Select(x => x.ID).ToList<int>();
+                        List<Access> IfAccessFromAnotherFather = db.Access.Where(x => (CheckingNumbersId.Contains(x.BookedNumberID)) && x.RegID != FatherRegidInt).ToList<Access>();
+                        if (IfAccessFromAnotherFather == null || IfAccessFromAnotherFather.Count == 0)
+                        {
+
+                            foreach (Booked_Numbers _CheckingNumbers in CheckingNumbers)
+                            {
+
+                                IRestResponse response = null;
+                                RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRemoveBookingURL"]);
+                                RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RemoveBookingApiURL"], Method.POST);
+                                request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                                request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                                request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                                request.AddParameter("MSISDN", _CheckingNumbers.BookedNumber, ParameterType.QueryString);
 
 
-                        response = client1.Execute(request);
+                                response = client1.Execute(request);
 
-                        var responseResult = new { ErrorCode = "", ErrorMessage = "" };
-                        dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+                                var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                                dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+
+                            }
+                        }
+                        else
+                        {
+                            responseCode = 13;
+                            return false;
+                        }
                     }
-                }
-               
+                //}
+                //else
+                //{
+                //    responseCode = 14;
+                //    return false;
+                //}
+
                 List<Booked_Numbers> CheckIfDelaerReg = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0 && x.IsDealerReg == true).ToList();
                 List<int> CheckIfDelaerRegHaveAccessPinding = db.Access.Where(z => z.RegID == regId).Select(b => b.BookedNumberID).ToList();
                 List<Booked_Numbers> numbersWitheAcces1 = db.Booked_Numbers.Where(y => (CheckIfDelaerRegHaveAccessPinding.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 0 && y.IsDealerReg == true)).ToList();
@@ -743,33 +765,55 @@ namespace LP.WSC.Micro.Family.V2
                 {
                     regId = RegidByEmail.ID;
                 }
+                //var CheckingForActiveNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                //if (CheckingForActiveNumber == null)
+                //{
 
-                List<Booked_Numbers> CheckingNumbers = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit)).ToList();
-                //Checking If the Customer Not The owner Have Other Number Initial or Committed in the database 
+                    List<Booked_Numbers> CheckingNumbers = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit)).ToList();
+                    //Checking If the Customer Not The owner Have Other Number Initial or Committed in the database 
 
-                if (CheckingNumbers != null && FatherRegidInt != regId)
-                {
-                    foreach (Booked_Numbers _CheckingNumbers in CheckingNumbers)
+                    if ((CheckingNumbers != null && CheckingNumbers.Count >= 1) && FatherRegidInt != regId)
                     {
-                        IRestResponse response = null;
-                        RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRemoveBookingURL"]);
-                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RemoveBookingApiURL"], Method.POST);
-                        request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                        request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-                        request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                        request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                        request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                        request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                        request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-                        request.AddParameter("MSISDN", _CheckingNumbers.BookedNumber, ParameterType.QueryString);
+                        List<int> CheckingNumbersId = CheckingNumbers.Select(x => x.ID).ToList<int>();
+                        List<Access> IfAccessFromAnotherFather = db.Access.Where(x => (CheckingNumbersId.Contains(x.BookedNumberID)) && x.RegID != FatherRegidInt).ToList<Access>();
+                        if (IfAccessFromAnotherFather == null || IfAccessFromAnotherFather.Count == 0)
+                        {
+
+                            foreach (Booked_Numbers _CheckingNumbers in CheckingNumbers)
+                            {
+
+                                IRestResponse response = null;
+                                RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRemoveBookingURL"]);
+                                RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RemoveBookingApiURL"], Method.POST);
+                                request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                                request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                                request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                                request.AddParameter("MSISDN", _CheckingNumbers.BookedNumber, ParameterType.QueryString);
 
 
-                        response = client1.Execute(request);
+                                response = client1.Execute(request);
 
-                        var responseResult = new { ErrorCode = "", ErrorMessage = "" };
-                        dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+                                var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                                dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+
+                            }
+                        }
+                        else
+                        {
+                            responseCode = 12;
+                            return false;
+                        }
                     }
-                }
+                //}
+                //else
+                //{
+                //    responseCode = 13;
+                //    return false;
+                //}
                 List<Booked_Numbers> CheckIfDelaerReg = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0 && x.IsDealerReg == true ).ToList();
                 List<int> CheckIfDelaerRegHaveAccessPinding = db.Access.Where(z => z.RegID == regId).Select(b => b.BookedNumberID).ToList();
                 List<Booked_Numbers> numbersWitheAcces1 = db.Booked_Numbers.Where(y => (CheckIfDelaerRegHaveAccessPinding.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 0 && y.IsDealerReg==true)).ToList();

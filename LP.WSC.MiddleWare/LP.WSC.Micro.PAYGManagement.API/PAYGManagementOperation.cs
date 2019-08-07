@@ -57,9 +57,6 @@ namespace LP.WSC.Micro.PAYGManagement.API
 
             }
 
-
-
-
             return Result;
         }
 

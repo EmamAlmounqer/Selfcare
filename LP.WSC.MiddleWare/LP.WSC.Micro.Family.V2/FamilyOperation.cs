@@ -359,6 +359,16 @@ namespace LP.WSC.Micro.Family.V2
                 Result.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
                 return Result;
             }
+            else if (result == 13)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.ThisEmailAlreadyExists].Result;
+                return Result;
+            }
+            else if (result == 14)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.ThisCustomerHasActiveNumber].Result;
+                return Result;
+            }
 
             Result.Response = (new ValidationMsg())[ResponseCode.UnkonwnError].Result;
             return Result;
@@ -443,6 +453,17 @@ namespace LP.WSC.Micro.Family.V2
             else if (result == 11)
             {
                 Result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return Result;
+            }
+            else if (result == 12)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.ThisEmailAlreadyExists].Result;
+                return Result;
+            }
+
+            else if (result == 13)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.ThisCustomerHasActiveNumber].Result;
                 return Result;
             }
             Result.Response = (new ValidationMsg())[ResponseCode.UnkonwnError].Result;

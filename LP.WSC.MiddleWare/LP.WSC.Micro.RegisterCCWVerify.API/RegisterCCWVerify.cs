@@ -20,6 +20,7 @@ using RestSharp;
 using Newtonsoft.Json;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
 using LP.WSC.Micro.DataContract.Extras;
+using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.API
 {
@@ -538,9 +539,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                         paymentsManagement.SaveCreditCard_Payfort_(db, cardid.ID, (int)paymenttransaction.RegId, payment.CardBrand, "name");
                                     }
 
+                                    //mohammad: add Task.Run(() =>
                                     LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
-                                    LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "Card_No" + " " + cardid.CARDNO, customerjourneystatus = customerjourneystatus_CCregistration, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
-                                    LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "CreditCard", customerjourneystatus = customerjourneystatus_PaymentMethod, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                                    Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "Card_No" + " " + cardid.CARDNO, customerjourneystatus = customerjourneystatus_CCregistration, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+                                    Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "CreditCard", customerjourneystatus = customerjourneystatus_PaymentMethod, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
 
                                     if (user != null)
                                     {
@@ -551,6 +553,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                             var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == paymenttransaction.RegId && x.IsActive && x.PaymentType == 1);
                                             using (POPlanServices client = new POPlanServices())
                                             {
+                                                //mohammad: add Task.Run(() =>
                                                 Core.POPlanServices.ResultCode resultCode;
                                                 client.UpdateCustomerInfo(new SRECustomerInfo() { Email = user.Email, CardId = usercredit.CreditID, ProductCode = client.GetProductCode(user.ID), MSISDN = bookednumber?.BookedNumber }, out resultCode);
                                                 // planservices.ForceRetryActivateServices(bookednumbers.BookedNumber, usercredit.CreditID);

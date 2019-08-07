@@ -228,6 +228,8 @@ namespace LP.WSC.Micro.DataContract.Customer
         public int productCode { get; set; }
         [DataMember]
         public string deviceIdentifier { get; set; }
+        [DataMember]
+        public int Status { set; get; }
     }
 
     [Serializable]
