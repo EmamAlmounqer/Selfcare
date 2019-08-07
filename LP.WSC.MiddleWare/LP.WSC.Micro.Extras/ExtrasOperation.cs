@@ -166,7 +166,7 @@ namespace LP.WSC.Micro.Extras
 
         internal static SummaryResult Summary()
         {
-
+            int bookedNumberID = 0;
             SummaryResult summary = new SummaryResult();
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
@@ -179,8 +179,9 @@ namespace LP.WSC.Micro.Extras
             using (WSCEntities db = new WSCEntities())
             {
                 decimal valueBaseAddOnsPrice = 0;
-                int bookedNumberID = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus == 0).ID;
-                List<UserSelectedAddOns> objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && (p.BookedNumberId==null ||p.BookedNumberId == bookedNumberID)).OrderByDescending(p => p.CreationDate).ToList();
+                if(db.Booked_Numbers.Any(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus == 0))
+                 bookedNumberID  = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus == 0).ID;
+                List<UserSelectedAddOns> objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && (p.BookedNumberId == null || p.BookedNumberId == bookedNumberID)).OrderByDescending(p => p.CreationDate).ToList();
                 
                 if (objSingupAddOns != null && objSingupAddOns.Count > 0)
                 {

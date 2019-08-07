@@ -77,7 +77,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<HDPAuditLog> HDPAuditLog { get; set; }
         public virtual DbSet<HDPConfiguration> HDPConfiguration { get; set; }
         public virtual DbSet<HDPGeneratedPin> HDPGeneratedPin { get; set; }
-        public virtual DbSet<HomeDeliveryStatus> HomeDeliveryStatus { get; set; }
         public virtual DbSet<HomeScreenNotificationButton> HomeScreenNotificationButton { get; set; }
         public virtual DbSet<IDType> IDType { get; set; }
         public virtual DbSet<IncreaseCreditLimitByCardLog> IncreaseCreditLimitByCardLog { get; set; }
@@ -181,11 +180,9 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<WSCAPIRoles> WSCAPIRoles { get; set; }
         public virtual DbSet<WSCAPISession> WSCAPISession { get; set; }
         public virtual DbSet<WSCAPIUsers> WSCAPIUsers { get; set; }
-        public virtual DbSet<ActivationNumbers_BK> ActivationNumbers_BK { get; set; }
         public virtual DbSet<AuditLogBackUp> AuditLogBackUp { get; set; }
         public virtual DbSet<connected> connected { get; set; }
         public virtual DbSet<NobillRechargeConfiguration> NobillRechargeConfiguration { get; set; }
-        public virtual DbSet<NumberSwap> NumberSwap { get; set; }
         public virtual DbSet<PromoCode_Backup_25jan> PromoCode_Backup_25jan { get; set; }
         public virtual DbSet<Province_BackUp> Province_BackUp { get; set; }
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
@@ -194,12 +191,24 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
         public virtual DbSet<UserSelectedAddOns> UserSelectedAddOns { get; set; }
         public virtual DbSet<UserSelectedPlan> UserSelectedPlan { get; set; }
-        public virtual DbSet<Access> Access { get; set; }
         public virtual DbSet<DWH_Events> DWH_Events { get; set; }
         public virtual DbSet<HomeScreenNotification> HomeScreenNotification { get; set; }
         public virtual DbSet<UserSelectedAddOnsDetails> UserSelectedAddOnsDetails { get; set; }
         public virtual DbSet<AccountStatementPDFValue> AccountStatementPDFValue { get; set; }
         public virtual DbSet<MethodTrace> MethodTrace { get; set; }
+        public virtual DbSet<Access> Access { get; set; }
+        public virtual DbSet<ActivationNumbers_BK> ActivationNumbers_BK { get; set; }
         public virtual DbSet<VanityLevels> VanityLevels { get; set; }
+        public virtual DbSet<AbsherDetails> AbsherDetails { get; set; }
+        public virtual DbSet<ActivationModuleFulfuilments> ActivationModuleFulfuilments { get; set; }
+        public virtual DbSet<ActivationModules> ActivationModules { get; set; }
+        public virtual DbSet<ESimDetails> ESimDetails { get; set; }
+        public virtual DbSet<ProcessFulfuilments> ProcessFulfuilments { get; set; }
+        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
+        public virtual DbSet<reg_bkp_today> reg_bkp_today { get; set; }
+        public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
+        public virtual DbSet<NumberSwap> NumberSwap { get; set; }
+        public virtual DbSet<HomeDeliveryStatus> HomeDeliveryStatus { get; set; }
+        public virtual DbSet<FulfillmentPreRequisites> FulfillmentPreRequisites { get; set; }
     }
 }

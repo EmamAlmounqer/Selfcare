@@ -1,0 +1,942 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="PlanService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:Policy wsu:Id="WSHttpBinding_IPlanService_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <wsaw:UsingAddressing />
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import namespace="http://tempuri.org/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IPlanService_Subscribe_InputMessage">
+    <wsdl:part name="parameters" element="tns:Subscribe" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_Subscribe_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_Subscribe_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q1="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q1:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_RetrySubsription_InputMessage">
+    <wsdl:part name="parameters" element="tns:RetrySubsription" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_RetrySubsription_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RetrySubsriptionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_RetrySubsription_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q2="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q2:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_Renew_InputMessage">
+    <wsdl:part name="parameters" element="tns:Renew" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_Renew_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RenewResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_Renew_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q3="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q3:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPackagePrice_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPackagePrice" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPackagePrice_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPackagePriceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPackagePrice_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q4="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q4:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_PayForEvent_InputMessage">
+    <wsdl:part name="parameters" element="tns:PayForEvent" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_PayForEvent_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PayForEventResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_PayForEvent_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q5="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q5:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_AddCustomerPromotion_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddCustomerPromotion" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_AddCustomerPromotion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddCustomerPromotionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_AddCustomerPromotion_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q6="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q6:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ChangeNextPlans_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeNextPlans" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ChangeNextPlans_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeNextPlansResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ChangeNextPlans_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q7="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q7:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ApplyCustomerPlansScheduleStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:ApplyCustomerPlansScheduleStatus" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ApplyCustomerPlansScheduleStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ApplyCustomerPlansScheduleStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ApplyCustomerPlansScheduleStatus_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q8="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q8:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetSubscriptionRecommendedPlans_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSubscriptionRecommendedPlans" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetSubscriptionRecommendedPlans_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSubscriptionRecommendedPlansResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetSubscriptionRecommendedPlans_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q9:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CalculateAndNotifyPlanRecommendationTesting_InputMessage">
+    <wsdl:part name="parameters" element="tns:CalculateAndNotifyPlanRecommendationTesting" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CalculateAndNotifyPlanRecommendationTesting_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CalculateAndNotifyPlanRecommendationTestingResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CalculateAndNotifyPlanRecommendationTesting_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q10="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q10:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetNextRenewalDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNextRenewalDetails" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetNextRenewalDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNextRenewalDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetNextRenewalDetails_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q11="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q11:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetCustomerSubscriptionInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerSubscriptionInfo" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetCustomerSubscriptionInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerSubscriptionInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetCustomerSubscriptionInfo_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q12="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q12:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetNextRenewablePlansPrice_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNextRenewablePlansPrice" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetNextRenewablePlansPrice_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNextRenewablePlansPriceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetNextRenewablePlansPrice_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q13="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q13:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetLowBalanceFlags_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLowBalanceFlags" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetLowBalanceFlags_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLowBalanceFlagsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetLowBalanceFlags_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q14="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q14:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetServices_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetServices" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetServices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetServicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetServices_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q15="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q15:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPredefinedPlans_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPredefinedPlans" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPredefinedPlans_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPredefinedPlansResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPredefinedPlans_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q16="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q16:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPackagePriceList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPackagePriceList" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPackagePriceList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPackagePriceListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPackagePriceList_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q17="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q17:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPackagePriceListByCustomer_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPackagePriceListByCustomer" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPackagePriceListByCustomer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPackagePriceListByCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPackagePriceListByCustomer_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q18="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q18:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetRecommendedBooster_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecommendedBooster" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetRecommendedBooster_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecommendedBoosterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetRecommendedBooster_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q19="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q19:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_UpdateCustomerInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateCustomerInfo" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_UpdateCustomerInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateCustomerInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_UpdateCustomerInfo_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q20="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q20:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetSubscriptionActionHistory_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSubscriptionActionHistory" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetSubscriptionActionHistory_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSubscriptionActionHistoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetSubscriptionActionHistory_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q21="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q21:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_NotifyOnlinePaymentSREProcessStart_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyOnlinePaymentSREProcessStart" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ForceRetrySubsription_InputMessage">
+    <wsdl:part name="parameters" element="tns:ForceRetrySubsription" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityToPurchaseService_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAbilityToPurchaseService" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityToPurchaseService_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAbilityToPurchaseServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityToPurchaseService_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q22="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q22:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityForPromotion_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAbilityForPromotion" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityForPromotion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAbilityForPromotionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityForPromotion_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q23="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q23:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_TerminateSubscription_InputMessage">
+    <wsdl:part name="parameters" element="tns:TerminateSubscription" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_TerminateSubscription_OutputMessage">
+    <wsdl:part name="parameters" element="tns:TerminateSubscriptionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_TerminateSubscription_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q24="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q24:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetEventChargingDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEventChargingDetails" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetEventChargingDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEventChargingDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetEventChargingDetails_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q25="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q25:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsCustomerSubscribedToPlan_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsCustomerSubscribedToPlan" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsCustomerSubscribedToPlan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsCustomerSubscribedToPlanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsCustomerSubscribedToPlan_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q26="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q26:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetScheduledCustomerPromotion_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetScheduledCustomerPromotion" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetScheduledCustomerPromotion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetScheduledCustomerPromotionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetScheduledCustomerPromotion_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q27="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q27:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_NotifyOnlinePaymentTransactionServiceStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyOnlinePaymentTransactionServiceStatus" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_NotifyOnlinePaymentTransactionServiceStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyOnlinePaymentTransactionServiceStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_NotifyOnlinePaymentTransactionServiceStatus_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q28="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q28:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanRefund_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanRefund" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanRefund_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanRefundResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanRefund_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q29="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q29:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsPlanUpgrade_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsPlanUpgrade" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsPlanUpgrade_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsPlanUpgradeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsPlanUpgrade_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q30="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q30:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ChangePlanNowWithRefund_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangePlanNowWithRefund" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ChangePlanNowWithRefund_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangePlanNowWithRefundResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ChangePlanNowWithRefund_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q31="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q31:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetNextBoosterValidty_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNextBoosterValidty" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetNextBoosterValidty_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNextBoosterValidtyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetNextBoosterValidty_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q32="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q32:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CanBoost_InputMessage">
+    <wsdl:part name="parameters" element="tns:CanBoost" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CanBoost_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CanBoostResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CanBoost_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q33="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q33:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ManageSubscription_InputMessage">
+    <wsdl:part name="parameters" element="tns:ManageSubscription" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ManageSubscription_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ManageSubscriptionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ManageSubscription_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q34="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q34:ResultCode" />
+  </wsdl:message>
+  <wsdl:portType name="IPlanService">
+    <wsdl:operation name="Subscribe">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/SubscribeResponse" message="tns:IPlanService_Subscribe_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/SubscribeResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_Subscribe_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RetrySubsription">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/RetrySubsription" message="tns:IPlanService_RetrySubsription_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/RetrySubsriptionResponse" message="tns:IPlanService_RetrySubsription_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/RetrySubsriptionResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_RetrySubsription_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Renew">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Renew" message="tns:IPlanService_Renew_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/RenewResponse" message="tns:IPlanService_Renew_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/RenewResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_Renew_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPackagePrice">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPackagePrice" message="tns:IPlanService_GetPackagePrice_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceResponse" message="tns:IPlanService_GetPackagePrice_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPackagePrice_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PayForEvent">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/PayForEvent" message="tns:IPlanService_PayForEvent_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/PayForEventResponse" message="tns:IPlanService_PayForEvent_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/PayForEventResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_PayForEvent_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerPromotion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/AddCustomerPromotion" message="tns:IPlanService_AddCustomerPromotion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/AddCustomerPromotionResponse" message="tns:IPlanService_AddCustomerPromotion_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/AddCustomerPromotionResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_AddCustomerPromotion_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeNextPlans">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/ChangeNextPlans" message="tns:IPlanService_ChangeNextPlans_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/ChangeNextPlansResponse" message="tns:IPlanService_ChangeNextPlans_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/ChangeNextPlansResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_ChangeNextPlans_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ApplyCustomerPlansScheduleStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatus" message="tns:IPlanService_ApplyCustomerPlansScheduleStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatusResponse" message="tns:IPlanService_ApplyCustomerPlansScheduleStatus_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatusResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_ApplyCustomerPlansScheduleStatus_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionRecommendedPlans">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetSubscriptionRecommendedPlans" message="tns:IPlanService_GetSubscriptionRecommendedPlans_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetSubscriptionRecommendedPlansResponse" message="tns:IPlanService_GetSubscriptionRecommendedPlans_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetSubscriptionRecommendedPlansResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetSubscriptionRecommendedPlans_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CalculateAndNotifyPlanRecommendationTesting">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTesting" message="tns:IPlanService_CalculateAndNotifyPlanRecommendationTesting_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTestingResponse" message="tns:IPlanService_CalculateAndNotifyPlanRecommendationTesting_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTestingResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CalculateAndNotifyPlanRecommendationTesting_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNextRenewalDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetNextRenewalDetails" message="tns:IPlanService_GetNextRenewalDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetNextRenewalDetailsResponse" message="tns:IPlanService_GetNextRenewalDetails_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetNextRenewalDetailsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetNextRenewalDetails_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerSubscriptionInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfo" message="tns:IPlanService_GetCustomerSubscriptionInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoResponse" message="tns:IPlanService_GetCustomerSubscriptionInfo_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetCustomerSubscriptionInfo_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNextRenewablePlansPrice">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPrice" message="tns:IPlanService_GetNextRenewablePlansPrice_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceResponse" message="tns:IPlanService_GetNextRenewablePlansPrice_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetNextRenewablePlansPrice_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLowBalanceFlags">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetLowBalanceFlags" message="tns:IPlanService_GetLowBalanceFlags_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetLowBalanceFlagsResponse" message="tns:IPlanService_GetLowBalanceFlags_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetLowBalanceFlagsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetLowBalanceFlags_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServices">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetServices" message="tns:IPlanService_GetServices_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetServicesResponse" message="tns:IPlanService_GetServices_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetServicesResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetServices_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPredefinedPlans">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPredefinedPlans" message="tns:IPlanService_GetPredefinedPlans_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPredefinedPlansResponse" message="tns:IPlanService_GetPredefinedPlans_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPredefinedPlansResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPredefinedPlans_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPackagePriceList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceList" message="tns:IPlanService_GetPackagePriceList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceListResponse" message="tns:IPlanService_GetPackagePriceList_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceListResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPackagePriceList_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPackagePriceListByCustomer">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceListByCustomer" message="tns:IPlanService_GetPackagePriceListByCustomer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceListByCustomerResponse" message="tns:IPlanService_GetPackagePriceListByCustomer_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceListByCustomerResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPackagePriceListByCustomer_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRecommendedBooster">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetRecommendedBooster" message="tns:IPlanService_GetRecommendedBooster_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetRecommendedBoosterResponse" message="tns:IPlanService_GetRecommendedBooster_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetRecommendedBoosterResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetRecommendedBooster_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomerInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/UpdateCustomerInfo" message="tns:IPlanService_UpdateCustomerInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/UpdateCustomerInfoResponse" message="tns:IPlanService_UpdateCustomerInfo_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/UpdateCustomerInfoResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_UpdateCustomerInfo_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionActionHistory">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetSubscriptionActionHistory" message="tns:IPlanService_GetSubscriptionActionHistory_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetSubscriptionActionHistoryResponse" message="tns:IPlanService_GetSubscriptionActionHistory_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetSubscriptionActionHistoryResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetSubscriptionActionHistory_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyOnlinePaymentSREProcessStart">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentSREProcessStart" message="tns:IPlanService_NotifyOnlinePaymentSREProcessStart_InputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ForceRetrySubsription">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/ForceRetrySubsription" message="tns:IPlanService_ForceRetrySubsription_InputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAbilityToPurchaseService">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityToPurchaseService" message="tns:IPlanService_CheckAbilityToPurchaseService_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityToPurchaseServiceResponse" message="tns:IPlanService_CheckAbilityToPurchaseService_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityToPurchaseServiceResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CheckAbilityToPurchaseService_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAbilityForPromotion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityForPromotion" message="tns:IPlanService_CheckAbilityForPromotion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityForPromotionResponse" message="tns:IPlanService_CheckAbilityForPromotion_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityForPromotionResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CheckAbilityForPromotion_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="TerminateSubscription">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/TerminateSubscription" message="tns:IPlanService_TerminateSubscription_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/TerminateSubscriptionResponse" message="tns:IPlanService_TerminateSubscription_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/TerminateSubscriptionResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_TerminateSubscription_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEventChargingDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetEventChargingDetails" message="tns:IPlanService_GetEventChargingDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetEventChargingDetailsResponse" message="tns:IPlanService_GetEventChargingDetails_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetEventChargingDetailsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetEventChargingDetails_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IsCustomerSubscribedToPlan">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlan" message="tns:IPlanService_IsCustomerSubscribedToPlan_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlanResponse" message="tns:IPlanService_IsCustomerSubscribedToPlan_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlanResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_IsCustomerSubscribedToPlan_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetScheduledCustomerPromotion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetScheduledCustomerPromotion" message="tns:IPlanService_GetScheduledCustomerPromotion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetScheduledCustomerPromotionResponse" message="tns:IPlanService_GetScheduledCustomerPromotion_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetScheduledCustomerPromotionResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetScheduledCustomerPromotion_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyOnlinePaymentTransactionServiceStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatus" message="tns:IPlanService_NotifyOnlinePaymentTransactionServiceStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatusResponse" message="tns:IPlanService_NotifyOnlinePaymentTransactionServiceStatus_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatusResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_NotifyOnlinePaymentTransactionServiceStatus_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlanRefund">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPlanRefund" message="tns:IPlanService_GetPlanRefund_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPlanRefundResponse" message="tns:IPlanService_GetPlanRefund_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPlanRefundResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPlanRefund_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IsPlanUpgrade">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/IsPlanUpgrade" message="tns:IPlanService_IsPlanUpgrade_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/IsPlanUpgradeResponse" message="tns:IPlanService_IsPlanUpgrade_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/IsPlanUpgradeResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_IsPlanUpgrade_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangePlanNowWithRefund">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefund" message="tns:IPlanService_ChangePlanNowWithRefund_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResponse" message="tns:IPlanService_ChangePlanNowWithRefund_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_ChangePlanNowWithRefund_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNextBoosterValidty">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetNextBoosterValidty" message="tns:IPlanService_GetNextBoosterValidty_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetNextBoosterValidtyResponse" message="tns:IPlanService_GetNextBoosterValidty_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetNextBoosterValidtyResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetNextBoosterValidty_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CanBoost">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CanBoost" message="tns:IPlanService_CanBoost_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CanBoostResponse" message="tns:IPlanService_CanBoost_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CanBoostResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CanBoost_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ManageSubscription">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/ManageSubscription" message="tns:IPlanService_ManageSubscription_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/ManageSubscriptionResponse" message="tns:IPlanService_ManageSubscription_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/ManageSubscriptionResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_ManageSubscription_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
+    <wsp:PolicyReference URI="#WSHttpBinding_IPlanService_policy" />
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Subscribe">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/Subscribe" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="RetrySubsription">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/RetrySubsription" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="Renew">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/Renew" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPackagePrice">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPackagePrice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="PayForEvent">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/PayForEvent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AddCustomerPromotion">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/AddCustomerPromotion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeNextPlans">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/ChangeNextPlans" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ApplyCustomerPlansScheduleStatus">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionRecommendedPlans">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetSubscriptionRecommendedPlans" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CalculateAndNotifyPlanRecommendationTesting">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTesting" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetNextRenewalDetails">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetNextRenewalDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerSubscriptionInfo">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetNextRenewablePlansPrice">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetNextRenewablePlansPrice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetLowBalanceFlags">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetLowBalanceFlags" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetServices">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetServices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPredefinedPlans">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPredefinedPlans" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPackagePriceList">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPackagePriceList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPackagePriceListByCustomer">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPackagePriceListByCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetRecommendedBooster">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetRecommendedBooster" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomerInfo">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/UpdateCustomerInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionActionHistory">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetSubscriptionActionHistory" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyOnlinePaymentSREProcessStart">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/NotifyOnlinePaymentSREProcessStart" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="ForceRetrySubsription">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/ForceRetrySubsription" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAbilityToPurchaseService">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CheckAbilityToPurchaseService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAbilityForPromotion">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CheckAbilityForPromotion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="TerminateSubscription">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/TerminateSubscription" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetEventChargingDetails">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetEventChargingDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="IsCustomerSubscribedToPlan">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlan" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetScheduledCustomerPromotion">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetScheduledCustomerPromotion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyOnlinePaymentTransactionServiceStatus">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlanRefund">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPlanRefund" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="IsPlanUpgrade">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/IsPlanUpgrade" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ChangePlanNowWithRefund">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/ChangePlanNowWithRefund" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetNextBoosterValidty">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetNextBoosterValidty" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CanBoost">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CanBoost" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ManageSubscription">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/ManageSubscription" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PlanService">
+    <wsdl:port name="WSHttpBinding_IPlanService" binding="tns:WSHttpBinding_IPlanService">
+      <soap12:address location="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc" />
+      <wsa10:EndpointReference>
+        <wsa10:Address>http://10.4.1.38/Virgin.SRE.Services/PlanService.svc</wsa10:Address>
+      </wsa10:EndpointReference>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

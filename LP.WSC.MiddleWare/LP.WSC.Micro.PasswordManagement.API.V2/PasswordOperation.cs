@@ -652,73 +652,80 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
 
         public ResponseResult ResetPasswordOTP(string MSISDNOrEmail)
         {
-            string _MSISDNOrEmail;
-            using (WSCEntities db = new WSCEntities())
+            if (MSISDNOrEmail != null)
             {
-                if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05"))
+                string _MSISDNOrEmail;
+                using (WSCEntities db = new WSCEntities())
                 {
-
-                    if (!MSISDNOrEmail.StartsWith(COUNTRY_CODE))
+                    if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05"))
                     {
-                        MSISDNOrEmail = CommonUtilites.AddCountryCodeToMSISDN(MSISDNOrEmail);
+
+                        if (!MSISDNOrEmail.StartsWith(COUNTRY_CODE))
+                        {
+                            MSISDNOrEmail = CommonUtilites.AddCountryCodeToMSISDN(MSISDNOrEmail);
+                        }
+                        Booked_Numbers MSISDNEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDNOrEmail && x.BookingStatus == 1 && x.ReservationStatus == 3);
+                        if (MSISDNEmail == null)
+                        {
+                            return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        }
+                        _MSISDNOrEmail = MSISDNEmail.Email;
                     }
-                    Booked_Numbers MSISDNEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDNOrEmail && x.BookingStatus == 1 && x.ReservationStatus == 3);
-                    if (MSISDNEmail == null)
+                    else
+                    {
+                        _MSISDNOrEmail = MSISDNOrEmail;
+                    }
+                    int regId;
+                    string verficationCode = string.Empty;
+                    ResponseResult Response = new ResponseResult();
+                    // var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus == 3);
+                    var user = db.Registration.FirstOrDefault(y => y.Email == _MSISDNOrEmail);
+
+                    var PrimaryNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == _MSISDNOrEmail && x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
+                    if (PrimaryNumber == null)
                     {
                         return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                     }
-                    _MSISDNOrEmail = MSISDNEmail.Email;
-                }
-                else
-                {
-                    _MSISDNOrEmail = MSISDNOrEmail;
-                }
-                int regId;
-                string verficationCode = string.Empty;
-                ResponseResult Response = new ResponseResult();
-                // var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus == 3);
-                var user = db.Registration.FirstOrDefault(y => y.Email == _MSISDNOrEmail);
-
-                var PrimaryNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == _MSISDNOrEmail && x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
-                if (PrimaryNumber == null)
-                {
-                    return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                }
-                //if (string.IsNullOrEmpty(user.Password) && string.IsNullOrEmpty(user.Email))
-                //{
-                regId = user.ID;
-                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP);
-                if (ExistVerification != null)
-                    verficationCode = ExistVerification.Code;
-                else
-                {
-                    verficationCode = CommonUtilites.GeneratePin();
-                    //ADD RECORD TO VERFICATION TABLE
-                    Verification verficationTbl = (new Verification
+                    //if (string.IsNullOrEmpty(user.Password) && string.IsNullOrEmpty(user.Email))
+                    //{
+                    regId = user.ID;
+                    Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP);
+                    if (ExistVerification != null)
+                        verficationCode = ExistVerification.Code;
+                    else
                     {
-                        RegID = regId,
-                        Code = verficationCode,
-                        CodeDateTime = DateTime.Now,
-                        MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP,
-                        ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                        Status = 1
-                    });
-                    db.Verification.Add(verficationTbl);
-                    db.SaveChanges();
+                        verficationCode = CommonUtilites.GeneratePin();
+                        //ADD RECORD TO VERFICATION TABLE
+                        Verification verficationTbl = (new Verification
+                        {
+                            RegID = regId,
+                            Code = verficationCode,
+                            CodeDateTime = DateTime.Now,
+                            MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP,
+                            ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                            Status = 1
+                        });
+                        db.Verification.Add(verficationTbl);
+                        db.SaveChanges();
+                    }
+
+
+                    HttpClientContext.Add("ResponseCode", "OTP");
+                    HttpClientContext.Add("uniqueDeviceId", _MSISDNOrEmail);
+                    HttpClientContext.Add("VerficationCode", verficationCode);
+                    HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));
+
+                    return (new ValidationMsg())[ResponseCode.Success].Result;
+
+                    //}
+
+                    return (new ValidationMsg())[ResponseCode.FAILED].Result;
+
                 }
-
-
-                HttpClientContext.Add("ResponseCode", "OTP");
-                HttpClientContext.Add("uniqueDeviceId", _MSISDNOrEmail);
-                HttpClientContext.Add("VerficationCode", verficationCode);
-                HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));
-
-                return (new ValidationMsg())[ResponseCode.Success].Result;
-
-                //}
-
-                return (new ValidationMsg())[ResponseCode.FAILED].Result;
-
+            }
+            else
+            {
+                return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
             }
         }
     }

@@ -48,7 +48,7 @@ namespace LP.WSC.Micro.GetPackagesPricing.API
 
                             Promotions = lstPromotionDTOs.Select(promo => new PackagePromotion()
                             {
-                                Value = promo.Value,
+                                Value = promo.Value.Replace("_", "-"),
                                 Type = promo.Type
                             }).ToList()
 

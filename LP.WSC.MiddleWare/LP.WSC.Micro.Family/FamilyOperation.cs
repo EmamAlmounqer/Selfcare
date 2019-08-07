@@ -850,8 +850,6 @@ namespace LP.WSC.Micro.Family
             return result;
         }
 
-
-
         public booleanResult RemoveAllBookings(string UIProcess)
         {
             booleanResult Result = new booleanResult();

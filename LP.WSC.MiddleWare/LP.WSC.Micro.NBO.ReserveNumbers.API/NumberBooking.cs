@@ -383,7 +383,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             else
             {
                 if (IsRandomOrResserveWitheNumber == "ReservRandomNumber") { InitialexpiryDate = Intervalfun(InitialReservePeriodBeforConfirmation); }
-                else { InitialexpiryDate = Intervalfun(InitialReservePeriod); }
+                else {
+                    //if(registration.Email!=null && registration.Password!=null) InitialexpiryDate = Intervalfun(InitialReservePeriodBeforConfirmation);
+
+                   /* else*/ InitialexpiryDate = Intervalfun(InitialReservePeriod);
+                }
                 HttpClientContext.Add("InitialReservePeriod", InitialReservePeriod);
                 HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
 

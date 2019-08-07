@@ -301,6 +301,10 @@ namespace LP.WSC.Micro.ExternalApis
                                     if (AvailableService.Count > 2) //many services allowed, will go with PAYG
                                     {
                                         AvailableService = AvailableService.Where(p => p.ChargingType == eServiceChargingType.PAYG).ToList();
+                                        if (AvailableService.Count==0)
+                                        {
+                                            AvailableService = client1.GetServices(new ServiceRequest { ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.PAYG } }, out resultCode);
+                                        }
                                     }
                                     if (AvailableService.Count == 2)
                                     {
@@ -447,6 +451,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         public List<DataContact.ExternalApis.BookedNumber> GetUserBookedNumbers(string Email, out int result)
         {
+            bool IsUserHasActiveNumber;
             decimal _simPrice;
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
             List<Access> accesses = new List<Access>();
@@ -463,7 +468,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                 numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
                 accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now)).ToList();
-
+                IsUserHasActiveNumber = context.Booked_Numbers.Any(x => x.RegId == UserReg.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 POPlanServices clientPoplan = new POPlanServices();
                 Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                 List<Core.ExternalProductAPIs.Product> products = clientPoplan.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
@@ -471,7 +476,7 @@ namespace LP.WSC.Micro.ExternalApis
                 List<DataContact.ExternalApis.BookedNumber> response = new List<DataContact.ExternalApis.BookedNumber>();
                 foreach (var number in numbers)
                 {
-                    
+
                     int productId = int.Parse(number.ProductCode);
                     if (productId == 0)
                     {
@@ -504,15 +509,30 @@ namespace LP.WSC.Micro.ExternalApis
                     LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), number.ReservationStatus.ToString());
                     string reservationDate = string.Empty;
                     reservationDate = number.ReservationTime.ToWSCFormat();
-                    if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanitydetails.Price == 0 && price.NetCost == 0)
+
+                    if (IsUserHasActiveNumber)
                     {
-                        _simPrice = vanitydetails.PriceWithoutPlan;
+                        if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsAdditionalSIMFree") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsAdditionalSIMFree").Value) : false) && vanitydetails.Price == 0 && price.NetCost == 0)
+                        {
+                            _simPrice = vanitydetails.PriceWithoutPlan;
+                        }
+                        else
+                        {
+                            _simPrice = 0;
+                        }
+
                     }
                     else
                     {
-                        _simPrice = 0;
+                        if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanitydetails.Price == 0 && price.NetCost == 0)
+                        {
+                            _simPrice = vanitydetails.PriceWithoutPlan;
+                        }
+                        else
+                        {
+                            _simPrice = 0;
+                        }
                     }
-
 
                     DataContact.ExternalApis.BookedNumber bookedNumber = new DataContact.ExternalApis.BookedNumber()
                     {
@@ -1180,6 +1200,7 @@ namespace LP.WSC.Micro.ExternalApis
                 return email;
             }
         }
+
         private List<VanityLevels> GetAllVanityLevel()
         {
             using (WSCEntities db = new WSCEntities())
@@ -2669,7 +2690,8 @@ namespace LP.WSC.Micro.ExternalApis
                     var result = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = registration.CustomerID });
                     if (result?.Data != null && !string.IsNullOrEmpty(result.Data.birthdate))
                     {
-                        DateTime birthdate = DateTime.ParseExact(result.Data.birthdate, "dd/MM/yyyy HH:mm:ss", null);
+                        //String input = result.Data.birthdate.Replace("T", "");
+                        DateTime birthdate = DateTime.ParseExact(result.Data.birthdate, "dd/MM/yyyy HH:mm:ss.S", null);
                         var today = DateTime.Today;
                         age = today.Year - birthdate.Year;
                         responseCode = ResponseCode.Success;

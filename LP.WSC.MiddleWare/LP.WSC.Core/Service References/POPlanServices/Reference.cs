@@ -1145,6 +1145,9 @@ namespace LP.WSC.Core.POPlanServices {
         private decimal DiscountValueField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> ServiceChargingTypeIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ServiceTypeIdField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -1166,6 +1169,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.DiscountValueField.Equals(value) != true)) {
                     this.DiscountValueField = value;
                     this.RaisePropertyChanged("DiscountValue");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> ServiceChargingTypeId {
+            get {
+                return this.ServiceChargingTypeIdField;
+            }
+            set {
+                if ((this.ServiceChargingTypeIdField.Equals(value) != true)) {
+                    this.ServiceChargingTypeIdField = value;
+                    this.RaisePropertyChanged("ServiceChargingTypeId");
                 }
             }
         }
@@ -1210,6 +1226,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal DiscountPercentageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPriceDiscount> DiscountsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> ExpiryDateField;
@@ -1286,6 +1305,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.DiscountPercentageField.Equals(value) != true)) {
                     this.DiscountPercentageField = value;
                     this.RaisePropertyChanged("DiscountPercentage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPriceDiscount> Discounts {
+            get {
+                return this.DiscountsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DiscountsField, value) != true)) {
+                    this.DiscountsField = value;
+                    this.RaisePropertyChanged("Discounts");
                 }
             }
         }
@@ -2840,6 +2872,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         NetFlix = 12,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_ON_NET = 13,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]

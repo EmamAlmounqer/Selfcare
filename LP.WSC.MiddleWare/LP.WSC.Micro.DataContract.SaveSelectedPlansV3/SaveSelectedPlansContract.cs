@@ -289,4 +289,13 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [EnumMember]
         Recurring = 5
     }
+
+    [Serializable]
+    [DataContract]
+    public class CartItemsCountResponse : ReturnResponse
+    {
+        [DataMember]
+        public int CartItemsCount { set; get; }
+        
+    }
 }
