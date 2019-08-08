@@ -293,7 +293,6 @@
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_VanityLevels" />
         <AssociationConnector Association="WSCModel.FK_VanityLevelPromotions_VanityLevels" />
         <EntityTypeShape EntityType="WSCModel.AbsherDetails" Width="1.5" PointX="27.375" PointY="21.75" />
-        <EntityTypeShape EntityType="WSCModel.ActivationModuleFulfuilments" Width="1.5" PointX="22.375" PointY="27.75" />
         <EntityTypeShape EntityType="WSCModel.ActivationModules" Width="1.5" PointX="3.375" PointY="28.75" />
         <EntityTypeShape EntityType="WSCModel.ESimDetails" Width="1.5" PointX="5.375" PointY="28.75" />
         <EntityTypeShape EntityType="WSCModel.ProcessFulfuilments" Width="1.5" PointX="28.375" PointY="24.75" />
@@ -304,6 +303,7 @@
         <EntityTypeShape EntityType="WSCModel.NumberSwap" Width="1.5" PointX="24.375" PointY="24.75" />
         <EntityTypeShape EntityType="WSCModel.HomeDeliveryStatus" Width="1.5" PointX="19.375" PointY="28.75" />
         <EntityTypeShape EntityType="WSCModel.FulfillmentPreRequisites" Width="1.5" PointX="29.375" PointY="14.75" />
+        <EntityTypeShape EntityType="WSCModel.ActivationModuleFulfuilments" Width="1.5" PointX="21.375" PointY="27.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

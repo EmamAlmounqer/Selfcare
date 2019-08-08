@@ -62,4 +62,14 @@ namespace LP.WSC.Micro.DataContract.CheckEligibility
         [DataMember]
         public string City { set; get; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class CheckEligibilityResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool IsEligible { set; get; }
+    }
+
+   
 }

@@ -202,7 +202,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<ActivationNumbers_BK> ActivationNumbers_BK { get; set; }
         public virtual DbSet<VanityLevels> VanityLevels { get; set; }
         public virtual DbSet<AbsherDetails> AbsherDetails { get; set; }
-        public virtual DbSet<ActivationModuleFulfuilments> ActivationModuleFulfuilments { get; set; }
         public virtual DbSet<ActivationModules> ActivationModules { get; set; }
         public virtual DbSet<ESimDetails> ESimDetails { get; set; }
         public virtual DbSet<ProcessFulfuilments> ProcessFulfuilments { get; set; }
@@ -212,5 +211,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<NumberSwap> NumberSwap { get; set; }
         public virtual DbSet<HomeDeliveryStatus> HomeDeliveryStatus { get; set; }
         public virtual DbSet<FulfillmentPreRequisites> FulfillmentPreRequisites { get; set; }
+        public virtual DbSet<ActivationModuleFulfuilments> ActivationModuleFulfuilments { get; set; }
     }
 }

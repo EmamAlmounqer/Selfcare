@@ -96,6 +96,58 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
 
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class BookedNumberV3
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public string BookingCode { set; get; }
+        [DataMember]
+        public string ReservationDate { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public string StatusDesc { set; get; }
+        [DataMember]
+        public string TagName { set; get; }
+        [DataMember]
+        public int SubscriptionStatus { set; get; }
+        [DataMember]
+        public int NumberStatus { set; get; }
+        [DataMember]
+        public LP.WSC.Core.Utilites.ReservationType BookingStatus { get; set; }
+        [DataMember]
+        public int SubscriptionStatusChangeDays { get; set; }
+        [DataMember]
+        public string PUKCode { set; get; }
+        [DataMember]
+        public string InTransferTo { set; get; }
+        [DataMember]
+        public int TransferStatus { set; get; }
+        [DataMember]
+        public int Status { set; get; }
+        [DataMember]
+        public int? OperatorId { set; get; }
+        [DataMember]
+        public bool IsCustomerAllowedToChangeNumber { set; get; }
+        [DataMember]
+        public int MNPRecentStatus { set; get; }
+        [DataMember]
+        public int VanityLevelId { set; get; }
+        [DataMember]
+        public string Email { set; get; }
+        [DataMember]
+        public string productcategory { set; get; }
+        [DataMember]
+        public string productCode { set; get; }
+        [DataMember]
+        public bool IsMNP { set; get; }
+
+    }
+
     [Serializable]
     [DataContract]
     public class BookedNumberOld
@@ -189,6 +241,56 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
 
     [Serializable]
     [DataContract]
+    public class BookedNumberOldV3
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public string BookingCode { set; get; }
+        [DataMember]
+        public string ReservationDate { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public string StatusDesc { set; get; }
+        [DataMember]
+        public string TagName { set; get; }
+        [DataMember]
+        public int SubscriptionStatus { set; get; }
+        [DataMember]
+        public int NumberStatus { set; get; }
+        [DataMember]
+        public LP.WSC.Core.Utilites.ReservationType BookingStatus { get; set; }
+        [DataMember]
+        public int SubscriptionStatusChangeDays { get; set; }
+        [DataMember]
+        public string PUKCode { set; get; }
+        [DataMember]
+        public string InTransferTo { set; get; }
+        [DataMember]
+        public int TransferStatus { set; get; }
+        [DataMember]
+        public int Status { set; get; }
+        [DataMember]
+        public int? OperatorId { set; get; }
+        [DataMember]
+        public bool IsCustomerAllowedToChangeNumber { set; get; }
+        [DataMember]
+        public int MNPRecentStatus { set; get; }
+        [DataMember]
+        public int VanityLevelId { set; get; }
+        [DataMember]
+        public string Email { set; get; }
+        [DataMember]
+        public string productcategory { set; get; }
+        [DataMember]
+        public string productCode { set; get; }
+        [DataMember]
+        public bool IsMNP { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
     public class GetSubscriptionDataResponse
     {
         [DataMember]
@@ -227,6 +329,19 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
 
     [Serializable]
     [DataContract]
+    public class GetRandomNumberDetailsResponseV3 : ReturnResponse
+    {
+        [DataMember]
+        public List<BookedNumberOldV3> ListResult { set; get; }
+        public GetRandomNumberDetailsResponseV3()
+            : base()
+        {
+            ListResult = new List<BookedNumberOldV3>();
+        }
+    }
+
+    [Serializable]
+    [DataContract]
     public class GetMyNumbersResponse : ReturnResponse
     {
         [DataMember]
@@ -239,14 +354,14 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
     }
     [Serializable]
     [DataContract]
-    public class GetMyNumbersResponseV2 : ReturnResponse
+    public class GetMyNumbersResponseV3 : ReturnResponse
     {
         [DataMember]
-        public List<BookedNumberV2> ListResult { set; get; }
-        public GetMyNumbersResponseV2()
+        public List<BookedNumberV3> ListResult { set; get; }
+        public GetMyNumbersResponseV3()
             : base()
         {
-            ListResult = new List<BookedNumberV2>();
+            ListResult = new List<BookedNumberV3>();
         }
     }
     //[Serializable]
@@ -289,6 +404,19 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
 
     [Serializable]
     [DataContract]
+    public class CommitedBookingNumbersResponseV3 : ReturnResponse
+    {
+        [DataMember]
+        public List<BookedNumberOldV3> ListResult { set; get; }
+        public CommitedBookingNumbersResponseV3()
+            : base()
+        {
+            ListResult = new List<BookedNumberOldV3>();
+        }
+    }
+
+    [Serializable]
+    [DataContract]
     public class IsUserCommitedBookingNumbers : ReturnResponse
     {
     }
@@ -318,7 +446,18 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
             ListResult = new List<BookedNumberOldV2>();
         }
     }
-
+    [Serializable]
+    [DataContract]
+    public class InitialBookingNumbersResponseV3 : ReturnResponse
+    {
+        [DataMember]
+        public List<BookedNumberOldV3> ListResult { set; get; }
+        public InitialBookingNumbersResponseV3()
+            : base()
+        {
+            ListResult = new List<BookedNumberOldV3>();
+        }
+    }
     [Serializable]
     [DataContract]
     public enum eProcessType
