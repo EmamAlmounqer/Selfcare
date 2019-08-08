@@ -99,7 +99,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
             SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
             int responseCode = -1;
-           // bool isPlansPaid;
+            // bool isPlansPaid;
             Response.SavePlans = SaveSelectedPlansObj.GetSavedPlans(RegID, out responseCode);
 
             if (Response != null && responseCode == 0)
@@ -154,8 +154,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
             BookedNumber details = new BookedNumber();
             List<SubscriptionType> Promotions = new List<SubscriptionType>();
-            Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetails(RegID, out Promotions).FirstOrDefault();
+            bool isPlanPaid = false;
+            Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetails(RegID, out Promotions, out isPlanPaid).FirstOrDefault();
             Response.Promotions = Promotions;
+            Response.isPlanPaid = isPlanPaid;
             if (Response.NumberDetails == null)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
@@ -359,11 +361,20 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         public CartItemsCountResponse CartItemsCount()
         {
             CartItemsCountResponse _cartItemsCountResponse = new CartItemsCountResponse();
-            _cartItemsCountResponse.CartItemsCount = 1;
-            _cartItemsCountResponse.Response= (new ValidationMsg())[ResponseCode.Success].Result;
+            _cartItemsCountResponse.CartItemsCount = 0;
+            try
+            {
+                ConfirmationResponse response = Confirmation();
+                _cartItemsCountResponse.CartItemsCount += response.isPlanPaid ? 1 : 0;
+                _cartItemsCountResponse.CartItemsCount += response.Extras.Where(e => e.Ispaid = false).Count();
+            }
+            catch
+            {
+
+            }
+            _cartItemsCountResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return _cartItemsCountResponse;
         }
-
 
     }
 }

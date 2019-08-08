@@ -17,8 +17,8 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public VanityLevels()
         {
-            this.VanityLevelPromotions = new HashSet<VanityLevelPromotions>();
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
+            this.VanityLevelPromotions = new HashSet<VanityLevelPromotions>();
         }
     
         public int Id { get; set; }
@@ -46,9 +46,9 @@ namespace LP.WSC.DataAccess
         public decimal PlanCost { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<VanityLevelPromotions> VanityLevelPromotions { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<VanityLevelPromotions> VanityLevelPromotions { get; set; }
         public virtual VanityLevels VanityLevels1 { get; set; }
         public virtual VanityLevels VanityLevels2 { get; set; }
     }

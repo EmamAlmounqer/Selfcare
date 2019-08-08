@@ -78,7 +78,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 else
                 {
                     bookedNumberId = bookednumber.ID;
-                    }
+                }
                 string StrRegID = RegID.ToString();
                 if (RegID != 0)
                 {
@@ -270,7 +270,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                 if (bookednumber != null && bookednumber.PromotionID != null)
                     result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
-                if (userSelectedPlan != null )
+                if (userSelectedPlan != null)
                 {
                     result.Plans = GetAvailable(userSelectedPlan.SubscriptionTypeIDs, out planID);
 
@@ -279,9 +279,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
                         ResultCode priceResultCode;
                         planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCode(RegID) } }, out priceResultCode);
-                       // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
-                        
-                        if (priceResultCode.ErrorCode == "000" )
+                        // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
+
+                        if (priceResultCode.ErrorCode == "000")
                         {
                             result.DiscountedPrice = (float)planprice.NetCost;
                             result.DiscountPercentage = (float)planprice.DiscountPercent;
@@ -290,7 +290,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             result.OriginalPriceVATExc = planprice.NetCostVATExc;
                             result.VATPercentage = planprice.VATPercentage;
                             result.DiscountedPriceVATExc = planprice.NetCostVATExc;
-                            
+
 
                             if (planprice.Promotions != null && planprice.Promotions.Count > 0)
                             {
@@ -315,7 +315,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
 
                 }
-                else if (UserSelectedBundle != null )
+                else if (UserSelectedBundle != null)
                 {
                     var savebundle = GetPreDefinedBundles(null, UserSelectedBundle.IsDiscounted);
                     var selectedBundle = savebundle.FirstOrDefault(x => x.ID == int.Parse(UserSelectedBundle.BundleID));
@@ -715,7 +715,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             return service;
         }
 
-        public List<BookedNumber> GetNumberDetails(int RegId, out List<SubscriptionType> promotions)
+        public List<BookedNumber> GetNumberDetails(int RegId, out List<SubscriptionType> promotions, out bool isPlanPaid)
         {
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
             List<BookedNumber> response = new List<BookedNumber>();
@@ -726,11 +726,16 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
             using (WSCEntities context = new WSCEntities())
             {
+                //POPlanServices.ResultCode resultCode = new POPlanServices.ResultCode();
                 numbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit) && (x.BookingExpiryDate > DateTime.Now || x.BookingExpiryDate == null)).ToList<Booked_Numbers>();
+                if (context.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) /*|| Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(numbers.FirstOrDefault()?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value)*/)
+                    isPlanPaid = true;
+                else
+                    isPlanPaid = false;
 
                 //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
-               
-            
+
+
                 foreach (Booked_Numbers number in numbers)
                 {
                     vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
@@ -796,7 +801,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     //};
 
                 }
-                
+
             }
             promotions = plans;
             return response;
