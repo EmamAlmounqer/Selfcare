@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
@@ -185,6 +185,7 @@
   <xs:complexType name="PlanPriceDiscount">
     <xs:sequence>
       <xs:element minOccurs="0" name="DiscountValue" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ServiceChargingTypeId" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="ServiceTypeId" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
@@ -200,6 +201,7 @@
       <xs:element minOccurs="0" name="AppliedForLastRenewal" type="xs:boolean" />
       <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="DiscountPercentage" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Discounts" nillable="true" type="tns:ArrayOfPlanPriceDiscount" />
       <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="FreeServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="IsAllowed" type="xs:boolean" />
@@ -585,6 +587,13 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">12</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="VOICE_ON_NET">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">13</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>

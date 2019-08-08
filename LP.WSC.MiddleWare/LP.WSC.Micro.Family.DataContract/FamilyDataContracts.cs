@@ -192,7 +192,17 @@ namespace LP.WSC.Micro.Family.DataContract
             Recurring = 5
         }
 
-   
+    [Serializable]
+    [DataContract]
+    public enum FamilydProcesses
+    {
+        [EnumMember]
+        FamilySameEmail = 1,
+        [EnumMember]
+        FamilyNewEmail = 2,
+        [EnumMember]
+        IOT = 3
+    }
 
 
 

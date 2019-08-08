@@ -137,15 +137,20 @@ namespace LP.WSC.Micro.Login.API
             Response.Result.Status = StatusCode.Valid;
             Access Access = null;
             int scheduledaction = 0;
+            bool hadbookednumber=false;
             UserProfileData = null;
             string OwnerEmail;
             string NewSessionId = HttpClientContext.Get("APISessionId");//  ClientContext.Instance["APISessionId"]  HttpContext.Current.Items["APISessionId"].ToString(); HttpClientContext.Get("APISessionId")
             using (WSCEntities db = new WSCEntities())
             {
                 var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
-
+                if (user != null)
+                {
+                    hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
+                }
+               
                 //add this code for checking, if the email  had commited or initial numbers
-                bool hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email /*&& p.RegId == user.ID*/ && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
+                
                 if (hadbookednumber == false)
                 {
 
@@ -472,22 +477,24 @@ namespace LP.WSC.Micro.Login.API
                 logindata.Response = validationMsg[ResponseCode.EmailNotVerifyed].Result;
                 return logindata;
             }
+
             if (logindata.ValidationResponse.loginStatus == LoginStatus.Loggedin)
             {
-
+                string Language = HttpClientContext.Get("Lang");
+                string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
 
                 NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                 Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
                 {
-                    Lang = HttpClientContext.Get("Lang"),
-                    DeviceId = new List<string>() { (string)HttpClientContext.Get("Virgin-Device-Id") },
+                    Lang = Language,//HttpClientContext.Get("Lang"),
+                    DeviceId = new List<string>() { DeviceId/*(string)HttpClientContext.Get("Virgin-Device-Id")*/ },
                     Email = Email,
                     OperationType = "UPDATELANG",
                     WaitResponse = false
 
 
                 }
-                    ));
+                  ));
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
                 //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();

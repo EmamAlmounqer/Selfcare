@@ -17,5 +17,6 @@ namespace LP.WSC.DataAccess
         public int ActivationModuleID { get; set; }
         public int ProcessFulfuilmentID { get; set; }
         public bool IsMandotry { get; set; }
+        public int ModuleFulfillmentId { get; set; }
     }
 }

@@ -85,11 +85,11 @@ namespace LP.WSC.Micro.Family.V2
                 {
                     regId = RegidByEmail.ID;
                 }
-                //var CheckingForActiveNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                //if (CheckingForActiveNumber == null)
-                //{
+                bool CheckForActiveNumberIfTheEmailForChild = db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.ProductCode == ((int)DataContract.FamilydProcesses.FamilyNewEmail).ToString());
+                if (CheckForActiveNumberIfTheEmailForChild == false)
+                {
 
-                    List<Booked_Numbers> CheckingNumbers = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit)).ToList();
+                    List<Booked_Numbers> CheckingNumbers = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)).ToList();
                     //Checking If the Customer Not The owner Have Other Number Initial or Committed in the database 
 
                     if ((CheckingNumbers != null && CheckingNumbers.Count >= 1) && FatherRegidInt != regId)
@@ -128,12 +128,12 @@ namespace LP.WSC.Micro.Family.V2
                             return false;
                         }
                     }
-                //}
-                //else
-                //{
-                //    responseCode = 14;
-                //    return false;
-                //}
+                }
+                else
+                {
+                    responseCode = 14;
+                    return false;
+                }
 
                 List<Booked_Numbers> CheckIfDelaerReg = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0 && x.IsDealerReg == true).ToList();
                 List<int> CheckIfDelaerRegHaveAccessPinding = db.Access.Where(z => z.RegID == regId).Select(b => b.BookedNumberID).ToList();
@@ -765,11 +765,11 @@ namespace LP.WSC.Micro.Family.V2
                 {
                     regId = RegidByEmail.ID;
                 }
-                //var CheckingForActiveNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                //if (CheckingForActiveNumber == null)
-                //{
+                bool CheckForActiveNumberIfTheEmailForChild = db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.ProductCode==((int)DataContract.FamilydProcesses.FamilyNewEmail).ToString());
+                if (CheckForActiveNumberIfTheEmailForChild == false)
+                {
 
-                    List<Booked_Numbers> CheckingNumbers = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit)).ToList();
+                    List<Booked_Numbers> CheckingNumbers = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)).ToList();
                     //Checking If the Customer Not The owner Have Other Number Initial or Committed in the database 
 
                     if ((CheckingNumbers != null && CheckingNumbers.Count >= 1) && FatherRegidInt != regId)
@@ -808,12 +808,12 @@ namespace LP.WSC.Micro.Family.V2
                             return false;
                         }
                     }
-                //}
-                //else
-                //{
-                //    responseCode = 13;
-                //    return false;
-                //}
+                }
+                else
+                {
+                    responseCode = 13;
+                    return false;
+                }
                 List<Booked_Numbers> CheckIfDelaerReg = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0 && x.IsDealerReg == true ).ToList();
                 List<int> CheckIfDelaerRegHaveAccessPinding = db.Access.Where(z => z.RegID == regId).Select(b => b.BookedNumberID).ToList();
                 List<Booked_Numbers> numbersWitheAcces1 = db.Booked_Numbers.Where(y => (CheckIfDelaerRegHaveAccessPinding.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 0 && y.IsDealerReg==true)).ToList();

@@ -1,0 +1,65 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Runtime.Serialization;
+using LP.WSC.Core.General;
+
+namespace LP.WSC.Micro.DataContract.CheckEligibility
+{
+    [Serializable]
+    [DataContract]
+    public class GetTypeResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<ListOfTypes> Types { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class ListOfTypes : ReturnResponse
+    {
+        [DataMember]
+        public int Id { set; get; }
+        [DataMember]
+        public string Type { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class NationalitiesResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<ListOfNationalities> Nationalities { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class ListOfNationalities : ReturnResponse
+    {
+        [DataMember]
+        public int Id { set; get; }
+        [DataMember]
+        public string Nationality { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CitiesResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<ListOfCities> Cities { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class ListOfCities : ReturnResponse
+    {
+        [DataMember]
+        public int Id { set; get; }
+        [DataMember]
+        public string City { set; get; }
+    }
+}

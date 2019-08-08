@@ -43,6 +43,8 @@ namespace LP.WSC.Micro.DataContract.Activations
     public class Fulfuilments : ReturnResponse
     {
         [DataMember]
+        public int Id { get; set; }
+        [DataMember]
         public string Key { get; set; }
 
         [DataMember]
@@ -53,6 +55,9 @@ namespace LP.WSC.Micro.DataContract.Activations
 
         [DataMember]
         public data Data { get; set; }
+
+        [DataMember]
+        public int ModuleState { get; set; }
 
     }
     [Serializable]
@@ -119,6 +124,36 @@ namespace LP.WSC.Micro.DataContract.Activations
     {
         [DataMember]
         public string SMDP_URL { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum eModuleState
+    {
+        [EnumMember]
+        Enabled = 1,
+        [EnumMember]
+        InProgress = 2,
+        [EnumMember]
+        Completed = 3,
+        [EnumMember]
+        Disabled = 4,
+       
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum eFulfilment
+    {
+        [EnumMember]
+        Sim = 1,
+        [EnumMember]
+        Payment = 2,
+        [EnumMember]
+        Absher = 3,
+        [EnumMember]
+        Delivery = 4,
+
     }
 
 }

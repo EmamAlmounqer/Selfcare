@@ -3580,6 +3580,8 @@ namespace LP.WSC.Core.Utilites
         LostSIMAndReactivate = 6,
         [EnumMember]
         CustomerHasSIM = 7,
+        [EnumMember]
+        SIMOnly = 8,
     }
 
     [Serializable]

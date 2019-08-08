@@ -99,8 +99,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
             SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
             int responseCode = -1;
-            bool isPlansPaid;
-            Response.SavePlans = SaveSelectedPlansObj.GetSavedPlans(RegID, out responseCode,out isPlansPaid);
+           // bool isPlansPaid;
+            Response.SavePlans = SaveSelectedPlansObj.GetSavedPlans(RegID, out responseCode);
 
             if (Response != null && responseCode == 0)
             {
@@ -150,11 +150,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
             int responseCode = -1;
             bool isPlansPaid;
-            Response.SavedPlans = SaveSelectedPlansObj.GetSavedPlans(RegID, out responseCode, out isPlansPaid);
+            Response.SavedPlans = SaveSelectedPlansObj.GetSavedPlans(RegID, out responseCode);
 
             BookedNumber details = new BookedNumber();
             List<SubscriptionType> Promotions = new List<SubscriptionType>();
-            Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetails(RegID, out Promotions, isPlansPaid).FirstOrDefault();
+            Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetails(RegID, out Promotions).FirstOrDefault();
             Response.Promotions = Promotions;
             if (Response.NumberDetails == null)
             {
@@ -355,6 +355,15 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
 
         }
+
+        public CartItemsCountResponse CartItemsCount()
+        {
+            CartItemsCountResponse _cartItemsCountResponse = new CartItemsCountResponse();
+            _cartItemsCountResponse.CartItemsCount = 1;
+            _cartItemsCountResponse.Response= (new ValidationMsg())[ResponseCode.Success].Result;
+            return _cartItemsCountResponse;
+        }
+
 
     }
 }

@@ -267,6 +267,9 @@
     <Compile Include="FlowStatusFlags.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="FulfillmentPreRequisites.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="GetCallHistory_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
@@ -526,6 +529,9 @@
     <Compile Include="RegLogDetails.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="reg_bkp_today.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="ReportCoverage.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -652,6 +658,9 @@
     <Compile Include="VanityLevelPromotions.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="VanityLevelPromotions_bkp_11_7.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="VanityLevels.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -702,6 +711,11 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>WSCModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="WSCModel1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="_DWHStagingData.Context.cs">
       <AutoGen>True</AutoGen>
@@ -768,7 +782,7 @@
     <Content Include="WSCModel.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>WSCModel.edmx</DependentUpon>
-      <LastGenOutput>WSCModel.cs</LastGenOutput>
+      <LastGenOutput>WSCModel1.cs</LastGenOutput>
     </Content>
     <Content Include="_DWHStagingData.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>

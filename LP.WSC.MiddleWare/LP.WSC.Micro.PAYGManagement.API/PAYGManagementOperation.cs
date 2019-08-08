@@ -83,12 +83,22 @@ namespace LP.WSC.Micro.PAYGManagement.API
                                 if (!serviceStatus)
                                 {
                                     int AddServesResults = NobillCustomerDetails.AddCustomerService(BookedNumber, INServiceName);
-                                    if (AddServesResults == 0) boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                    else boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                    if (AddServesResults == 0)
+                                    {
+                                        boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                        HttpClientContext.Add("ResponseCode", "Enabled");
+                                    }
+                                    else
+                                    {
+
+                                        boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                        HttpClientContext.Add("ResponseCode", "FAILED");
+                                    }
                                 }
                                 else
                                 {
                                     boolResult.Response = (new ValidationMsg())[ResponseCode.ServiceActive].Result;
+                                    HttpClientContext.Add("ResponseCode", "FAILED");
                                 }
                             }
                             else
@@ -96,24 +106,35 @@ namespace LP.WSC.Micro.PAYGManagement.API
                                 if (serviceStatus)
                                 {
                                     int DeleteServesResults = NobillCustomerDetails.RemoveCustomerService(BookedNumber, INServiceName);
-                                    if (DeleteServesResults == 0) boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                    else boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                    if (DeleteServesResults == 0)
+                                    {
+                                        boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                        HttpClientContext.Add("ResponseCode", "Disabled");
+                                    }
+                                    else
+                                    {
+                                        boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                        HttpClientContext.Add("ResponseCode", "FAILED");
+                                    }
                                 }
                                 else
                                 {
                                     boolResult.Response = (new ValidationMsg())[ResponseCode.ServiceNotActive].Result;
+                                    HttpClientContext.Add("ResponseCode", "FAILED");
                                 }
                             }
                         }
                         else
                         {
                             boolResult.Response = (new ValidationMsg())[ResponseCode.NoPAYGServes].Result;
+                            HttpClientContext.Add("ResponseCode", "FAILED");
                             return boolResult;
                         }
                     }
                     else
                     {
                         boolResult.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
+                        HttpClientContext.Add("ResponseCode", "FAILED");
                         return boolResult;
                     }
                 }
@@ -122,6 +143,7 @@ namespace LP.WSC.Micro.PAYGManagement.API
             {
 
                 boolResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                HttpClientContext.Add("ResponseCode", "FAILED");
                 return boolResult;
 
 
