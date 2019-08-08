@@ -2280,6 +2280,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7116")]
         ServiceNotActive,
 
+        [Description("Invalid OTP. ")]
+        [WSCEnumAttribute("-7118")]
+        InvalidOTP,
+
     }
 
     public class ValidationMsg

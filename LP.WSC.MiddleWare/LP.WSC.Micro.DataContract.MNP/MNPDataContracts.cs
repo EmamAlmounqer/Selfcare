@@ -19,6 +19,41 @@ namespace LP.WSC.Micro.DataContract.MNP
     [DataContract]
     public class OperatorsInfoResponse : ReturnResponse
     {
+        [DataMember]
+        public List<ListOfOperators> Operators { set; get; }
+    }
+    
+    [Serializable]
+    [DataContract]
+    public class ListOfOperators : ReturnResponse
+    {
+        [DataMember]
+        public int Id { set; get; }
+        [DataMember]
+        public string Operator { set; get; }
+    }
+    [Serializable]
+    [DataContract]
+    public class MNPStatusResponse : ReturnResponse
+    {
+        [DataMember]
+        public int MNPStatus { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum eMNPStatus
+    {
+        [EnumMember]
+        pending = 1,
+        [EnumMember]
+        Rejected = 2,
+        [EnumMember]
+        Activated = 3,
+        [EnumMember]
+        cancel = 4,
 
     }
+
+   
 }
