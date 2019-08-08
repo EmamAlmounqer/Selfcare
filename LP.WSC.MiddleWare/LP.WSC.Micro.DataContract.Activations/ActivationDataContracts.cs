@@ -82,6 +82,8 @@ namespace LP.WSC.Micro.DataContract.Activations
         public string ExpiryDate { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public bool IsValid { get; set; }
+        [DataMember(EmitDefaultValue = false)]
+        public int Operation { get; set; }
 
 
     }
@@ -152,7 +154,29 @@ namespace LP.WSC.Micro.DataContract.Activations
         [EnumMember]
         Absher = 3,
         [EnumMember]
-        Delivery = 4,
+        ActivationDelivery = 4,
+        [EnumMember]
+        SIMDelivery = 5,
+
+       
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum eDelivery
+    {
+        [EnumMember]
+        DeliveryRequested = 1,
+        [EnumMember]
+        DeliveryInProgress = 2,
+        [EnumMember]
+        SIMDelivered = 3,
+        [EnumMember]
+        NoDelivery = 4,
+      
+
+
 
     }
 

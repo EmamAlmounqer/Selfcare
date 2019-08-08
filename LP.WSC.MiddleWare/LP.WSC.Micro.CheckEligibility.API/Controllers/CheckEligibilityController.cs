@@ -29,32 +29,12 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
                 try
                 {
 
-
-                    //using (CheckEligibilitOperation activationOperation = new CheckEligibilitOperation())
-                    //{
-                    //    returnParam = activationOperation.GetToken();
-                    returnParam = new GetTypeResponse
+                    using (CheckEligibilitOperation checkEligibilitOperation = new CheckEligibilitOperation())
                     {
-                        Types = new List<ListOfTypes>
-                        {
-                           new ListOfTypes
-                           {
-                               Id=1,
-                               Type="test"
-                           },
-                           new ListOfTypes
-                           {
-                               Id=2,
-                               Type="test2"
-                           }
-
-                        }
-                    };
-
-                        returnParam.Response.Code = 8;
+                        returnParam = checkEligibilitOperation.GetType();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetType");
-
+                    }
                    
 
                 }
@@ -114,7 +94,7 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
 
         [Route("Nationalities")]
         [HttpGet]
-        public NationalitiesResponse GetNationalities()
+        public NationalitiesResponse GetNationalities(string IdType)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
@@ -125,32 +105,13 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
             {
                 try
                 {
-
-
-                    //using (ActivationOperation activationOperation = new ActivationOperation())
-                    //{
-                    returnParam = new NationalitiesResponse
+                    using (CheckEligibilitOperation checkEligibilitOperation = new CheckEligibilitOperation())
                     {
-                        Nationalities = new List<ListOfNationalities>
-                        {
-                           new ListOfNationalities
-                           {
-                               Id=1,
-                               Nationality="Saudi"
-                           },
-                           new ListOfNationalities
-                           {
-                               Id=2,
-                               Nationality="Emirates"
-                           }
-
-                        }
-                    };
-                    returnParam.Response.Code = 8;
+                        returnParam = checkEligibilitOperation.GetNationalities(IdType);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetNationalities");
 
-                    //}
+                    }
 
                 }
                 catch (FaultException ex)
@@ -222,30 +183,13 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
                 {
 
 
-                    //using (ActivationOperation activationOperation = new ActivationOperation())
-                    //{
-                    returnParam = new CitiesResponse
+                    using (CheckEligibilitOperation checkEligibilitOperation = new CheckEligibilitOperation())
                     {
-                         Cities = new List<ListOfCities>
-                        {
-                           new ListOfCities
-                           {
-                               Id=1,
-                               City="Jeddah"
-                           },
-                           new ListOfCities
-                           {
-                               Id=2,
-                               City="Riyadh"
-                           }
-
-                        }
-                    };
-                        returnParam.Response.Code = 8;
+                        returnParam = checkEligibilitOperation.GetCities();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCities");
 
-                    //}
+                    }
 
                 }
                 catch (FaultException ex)
