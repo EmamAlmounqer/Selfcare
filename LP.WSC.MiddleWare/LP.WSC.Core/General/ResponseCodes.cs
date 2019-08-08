@@ -2284,6 +2284,26 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7118")]
         InvalidOTP,
 
+        [Description("Empty SIM. ")]
+        [WSCEnumAttribute("-7119")]
+        EmptySIM,
+
+        [Description("SIMIs Not Associated. ")]
+        [WSCEnumAttribute("-7120")]
+        SIMIsNotAssociated,
+
+        [Description("In Valid SIM Format. ")]
+        [WSCEnumAttribute("-7121")]
+        InValidSIMFormat,
+
+        [Description("SIM Is Active. ")]
+        [WSCEnumAttribute("-7122")]
+        SIMIsActive,
+
+        [Description("SIM Not Allocated For SelfActivation. ")]
+        [WSCEnumAttribute("-7123")]
+        SIMNotAllocatedForSelfActivation,
+
     }
 
     public class ValidationMsg

@@ -944,6 +944,9 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Activation", "Activation", "{C583F5F3-30FD-4ACE-A413-7E3959AE242E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.Activation.API", "LP.WSC.Micro.Activation.API\LP.WSC.Micro.Activation.API.csproj", "{7FEB7A39-7266-470A-9D3C-A9175F0A7C21}"
+	ProjectSection(ProjectDependencies) = postProject
+		{5D92CB95-BC2D-4846-990E-1C103C3D97E2} = {5D92CB95-BC2D-4846-990E-1C103C3D97E2}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DataContract.Activations", "LP.WSC.Micro.DataContract.Activations\LP.WSC.Micro.DataContract.Activations.csproj", "{454E8603-5F56-4295-88E4-A2F6C06FE593}"
 EndProject

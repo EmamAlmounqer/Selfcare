@@ -287,6 +287,13 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
+
+
+        [APIResponse(-7119, "Empty SIM.")]
+        [APIResponse(-7120, "SIM Is Not Associated.")]
+        [APIResponse(-7121, "In Valid SIM Format.")]
+        [APIResponse(-7122, "SIM Is Active.")]
+        [APIResponse(-7122, "SIM Not Allocated For SelfActivation.")]
         [Route("SIM")]
         [HttpPost]
         public booleanResult SIM(bool IsESIM, string IMSI)

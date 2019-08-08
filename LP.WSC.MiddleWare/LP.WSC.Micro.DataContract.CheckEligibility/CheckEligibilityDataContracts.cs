@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.DataContract.CheckEligibility
     public class ListOfTypes : ReturnResponse
     {
         [DataMember]
-        public int Id { set; get; }
+        public string Id { set; get; }
         [DataMember]
         public string Type { set; get; }
     }
@@ -40,7 +40,7 @@ namespace LP.WSC.Micro.DataContract.CheckEligibility
     public class ListOfNationalities : ReturnResponse
     {
         [DataMember]
-        public int Id { set; get; }
+        public string Id { set; get; }
         [DataMember]
         public string Nationality { set; get; }
     }
