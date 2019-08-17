@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 14
-VisualStudioVersion = 14.0.23107.0
+# Visual Studio 15
+VisualStudioVersion = 15.0.26430.15
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.DataAccess", "LP.WSC.DataAccess\LP.WSC.DataAccess.csproj", "{96215213-995D-4B4E-A81D-F3D983A5CAB0}"
 EndProject
@@ -963,8 +963,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DataContract.MNP", "LP.WSC.Micro.DataContract.MNP\LP.WSC.Micro.DataContract.MNP.csproj", "{36DDCF22-1C54-4EE2-8CA4-1280C821D932}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.MNP.API", "LP.WSC.Micro.MNP.API\LP.WSC.Micro.MNP.API.csproj", "{B49E3B73-CA55-4EC2-B6DB-78710581227E}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "V2", "V2", "{BFE1AEEB-20EA-4FB1-823D-F25B8DC44796}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.CreditTransfer.V2.API", "LP.WSC.Micro.CreditTransfer.V2.API\LP.WSC.Micro.CreditTransfer.V2.API.csproj", "{DE8413B5-87DD-4786-9E1B-32D9B9AD6F7F}"
 EndProject
@@ -4851,7 +4849,7 @@ Global
 		{3E2C8A67-20A6-455D-A0BA-7C59041E5086} = {28E781F3-AE9E-42D0-A728-7BDCC412BAE0}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 	EndGlobalSection
 EndGlobal

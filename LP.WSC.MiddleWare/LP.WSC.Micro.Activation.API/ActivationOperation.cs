@@ -336,7 +336,7 @@ namespace LP.WSC.Micro.Activation.API
 
                     int DeliveryOperation;
                     if (tripInfo != null && tripInfo.status != null) DeliveryOperation = (int)eDelivery.SIMDelivered;
-                    else if (tripInfo.status != null &&(tripInfo.status.ToUpper() == "UPCOMING") && !(userbookedNumber.Any(x => x.BookingStatus == 1))) DeliveryOperation = (int)eDelivery.DeliveryRequested;
+                    else if (tripInfo.status != null && (tripInfo.status.ToUpper() == "UPCOMING") && !(userbookedNumber.Any(x => x.BookingStatus == 1))) DeliveryOperation = (int)eDelivery.DeliveryRequested;
                     else if (!IsTripEnded && delivery != null && !(userbookedNumber.Any(x => x.BookingStatus == 1))) DeliveryOperation = (int)eDelivery.DeliveryInProgress;
                     else DeliveryOperation = (int)eDelivery.NoDelivery;
 
@@ -473,16 +473,16 @@ namespace LP.WSC.Micro.Activation.API
 
                                 }
 
-                                else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery && _activationModule.Name == "Full digital")
+                                else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery /*&& _activationModule.Name == "Full digital"*/)
                                 {
 
                                     if (_fulfuilments.Mandatory)
 
                                     {
                                         mandatoryCounter = +1;
-                                        if (isfulfilledForAbsher) _modules.IsFulfilled = true;
+                                        //f (isfulfilledForAbsher) _modules.IsFulfilled = true;
 
-                                        else _modules.IsFulfilled = false;
+                                        _modules.IsFulfilled = false;
 
                                     }
 
@@ -496,16 +496,16 @@ namespace LP.WSC.Micro.Activation.API
                                     _fulfuilments.ModuleState = (int)eModuleState.Disabled;
 
                                 }
-                                else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery && _activationModule.Name == "Full digital")
+                                else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery /*&& _activationModule.Name == "Full digital"*/)
                                 {
 
                                     if (_fulfuilments.Mandatory)
 
                                     {
                                         mandatoryCounter = +1;
-                                        if (isfulfilledForAbsher) _modules.IsFulfilled = true;
+                                        //if (isfulfilledForAbsher) _modules.IsFulfilled = true;
 
-                                        else _modules.IsFulfilled = false;
+                                        _modules.IsFulfilled = false;
 
                                     }
                                     _fulfuilments.IsFulfilled = isfulfilledForAbsher;
@@ -525,10 +525,36 @@ namespace LP.WSC.Micro.Activation.API
                             {
                                 _fulfuilments.Data = new data();
 
-                                if (_fulfuilments.IsFulfilled == true) _fulfuilments.ModuleState = (int)eModuleState.Completed;
-                                else _fulfuilments.ModuleState = (int)eModuleState.InProgress;
+                                if (_fulfuilments.Id == (int)eFulfilment.Sim)
+                                {
+                                    if (isfulfilledForSim) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                    else _fulfuilments.ModuleState = (int)eModuleState.InProgress;
+                                }
 
+                                else if (_fulfuilments.Id == (int)eFulfilment.Payment)
+                                {
+                                    if (isPlansPaid) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                    else _fulfuilments.ModuleState = (int)eModuleState.InProgress;
+                                }
 
+                                else if (_fulfuilments.Id == (int)eFulfilment.Payment)
+                                {
+                                    if (isPlansPaid) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                    else _fulfuilments.ModuleState = (int)eModuleState.InProgress;
+                                }
+                                else if (_fulfuilments.Id == (int)eFulfilment.Absher)
+                                {
+                                    if (isfulfilledForAbsher) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                    else _fulfuilments.ModuleState = (int)eModuleState.InProgress;
+                                }
+                                else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery)
+                                {
+                                    _fulfuilments.ModuleState = (int)eModuleState.Disabled;
+                                }
+                                else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery)
+                                {
+                                    _fulfuilments.ModuleState = (int)eModuleState.Disabled;
+                                }
 
                                 if (_fulfuilments.Mandatory)
                                 {
@@ -574,22 +600,24 @@ namespace LP.WSC.Micro.Activation.API
                             List<FulfillmentPreRequisites> PreRequisites = ListOfFulfillmentPreRequisites.Where(x => x.PreRequisitesModuleFulfillmentId != null).ToList<FulfillmentPreRequisites>();
                             if (PreRequisites != null || PreRequisites.Count != 0)
                             {
-                                foreach (var _preRequisitesForSim in PreRequisites)
+                                int PreRequisiteCounter = 0;
+                                foreach (var _preRequisite in PreRequisites)
                                 {
 
-                                    var preRequisites = listOfFulfuilments.FirstOrDefault(x => x.Id == _preRequisitesForSim.PreRequisitesModuleFulfillmentId);
-                                    var Fulfillment = listOfFulfuilments.FirstOrDefault(x => x.Id == _preRequisitesForSim.ModuleFulfillmentId);
+                                    var preRequisites = listOfFulfuilments.FirstOrDefault(x => x.Id == _preRequisite.PreRequisitesModuleFulfillmentId);
+                                    var Fulfillment = listOfFulfuilments.FirstOrDefault(x => x.Id == _preRequisite.ModuleFulfillmentId);
                                     if (preRequisites != null && Fulfillment != null)
                                     {
 
-                                        if (preRequisites.ModuleState == _preRequisitesForSim.PreRequisitesStateId)
+                                        if (preRequisites.ModuleState == _preRequisite.PreRequisitesStateId && PreRequisiteCounter == 0)
                                         {
 
-                                            Fulfillment.ModuleState = _preRequisitesForSim.ActionStateId ?? 0;
+                                            Fulfillment.ModuleState = _preRequisite.ActionStateId ?? 0;
                                         }
                                         else
                                         {
-                                            Fulfillment.ModuleState = _preRequisitesForSim.InitialStateId ?? 0;
+                                            PreRequisiteCounter += 1;
+                                            Fulfillment.ModuleState = _preRequisite.InitialStateId ?? 0;
                                         }
                                     }
                                     //else
