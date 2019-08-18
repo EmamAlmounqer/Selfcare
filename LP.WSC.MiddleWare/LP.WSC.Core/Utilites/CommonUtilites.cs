@@ -3738,6 +3738,7 @@ namespace LP.WSC.Core.Utilites
         VOICE_IN_ROM = 8,
         VOICE_OUT_ROM = 9,
         DATA_SOCIAL = 10,
+        VOICE_ON_NET = 13,
         all = 0
     }
 
