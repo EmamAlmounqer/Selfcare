@@ -248,7 +248,7 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
 
         [Route("CheckEligibility")]
         [HttpPost]
-        public CheckEligibilityResponse CheckEligibility(string IDNumber,int IDType ,int NationalityID , int CityId)
+        public CheckEligibilityResponse CheckEligibility(string IDNumber, string IDType ,string  NationalityID , string CityId)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "IDNumber", IDNumber }, { "IDType", IDType }, { "NationalityID", NationalityID } , { "CityId", CityId } };
