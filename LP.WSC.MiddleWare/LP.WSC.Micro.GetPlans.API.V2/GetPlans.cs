@@ -612,7 +612,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     orignalSize = ConvertMillisecondsToMinutes(subscription.InitialBalance);
                                 }
 
-                                if (subscription.ServiceChargingType == eServiceChargingType.RenewableBundle || subscription.ServiceChargingType == eServiceChargingType.PAYG)
+                                if (subscription.ServiceChargingType == eServiceChargingType.RenewableBundle || subscription.ServiceChargingType == eServiceChargingType.PAYG || subscription.ServiceChargingType==eServiceChargingType.Promotion) 
                                 {
                                     IsChangeBase = true;
                                     IsChangeBaseList.Add(subscription.CurrentServiceID);

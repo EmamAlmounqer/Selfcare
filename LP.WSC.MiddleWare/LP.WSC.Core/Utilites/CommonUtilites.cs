@@ -1896,19 +1896,30 @@ namespace LP.WSC.Core.Utilites
                             //    flowStatusFlags.Add(item.FlagsName, false);
                             //    break;
 
-                            //case (int)FlowStatusFlags.HasPendingInitialReservation:
-                            //    if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now))
-                            //        flowStatusFlags.Add(item.FlagsName, true);
-                            //    else
-                            //        flowStatusFlags.Add(item.FlagsName, false);
+                            case (int)FlowStatusFlags.HasPendingInitialReservation:
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+                            //case (int)FlowStatusFlags.dislable_3ds:
+                            //    flowStatusFlags.Add(item.FlagsName, Dislable_3ds);
                             //    break;
 
-                            case (int)FlowStatusFlags.dislable_3ds:
-                                flowStatusFlags.Add(item.FlagsName, Dislable_3ds);
+                            case (int)FlowStatusFlags.HasPendingMNPApproval:
+                                flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+                            case (int)FlowStatusFlags.IsEligible:
+                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                               else
+                                    flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
                             default:
-                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
+                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName ))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 //else
                                 //    flowStatusFlags.Add(item.FlagsName, false);
@@ -2222,9 +2233,9 @@ namespace LP.WSC.Core.Utilites
                                 flowStatusFlags.Add(item.FlagsName, Dislable_3ds);
                                 break;
 
-                            case (int)FlowStatusFlags.HasPendingInitialReservation:
-                                flowStatusFlags.Add(item.FlagsName, false);
-                                break;
+                            //case (int)FlowStatusFlags.HasPendingInitialReservation:
+                            //    flowStatusFlags.Add(item.FlagsName, false);
+                            //    break;
                                 
                             //case (int)FlowStatusFlags.IsCreditCardSkipped:
                             //    //string flagCode = FlowStatusFlags.IsCreditCardSkipped.ToString();
@@ -2320,7 +2331,12 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
-                          
+                            case (int)FlowStatusFlags.HasPendingIoTReservation:
+                                if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now && p.ProductCode == "3"))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
 
                             default:
                                 if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName ))
@@ -3282,7 +3298,16 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         dislable_3ds = 39,
         [EnumMember]
-        HasPendingInitialReservation = 40
+        HasPendingInitialReservation = 40,
+        [EnumMember]
+        IsEligible = 41,
+        [EnumMember]
+        HasPendingMNPApproval = 42,
+        [EnumMember]
+        HasPendingIoTReservation = 43,
+       
+
+        
 
 
 

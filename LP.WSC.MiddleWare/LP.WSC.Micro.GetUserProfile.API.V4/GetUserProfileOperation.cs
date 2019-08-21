@@ -231,16 +231,16 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
             return false;
         }
 
-        public GetFlowStatusResponse GetFlowStatus()
+        public GetFlowStatusV2Response GetFlowStatus()
         {
-            GetFlowStatusResponse Response = new GetFlowStatusResponse();
+            GetFlowStatusV2Response Response = new GetFlowStatusV2Response();
             Response.IsCustomerAssisted = false;
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
                 int regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 Core.CRMIntegration.ReadCustomerResponse customerData;
                 Response.Status = (int)CommonUtilites.GetFlowStatus(regid, out customerData);
-                Response.FlowStatusFlages = CommonUtilites.GetFlowStatusFlagsForV3(regid/*, out customerData*/);
+                Response.FlowStatusFlags = CommonUtilites.GetFlowStatusFlagsForV3(regid/*, out customerData*/);
                 //using (WSCEntities db = new WSCEntities())
                 //{
 
@@ -295,16 +295,16 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
             }
         }
 
-        public GetFlowStatusResponse GetFamilyFlowStatus()
+        public GetFlowStatusV2Response GetFamilyFlowStatus()
         {
-            GetFlowStatusResponse Response = new GetFlowStatusResponse();
+            GetFlowStatusV2Response Response = new GetFlowStatusV2Response();
             Response.IsCustomerAssisted = false;
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
                 int regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 Core.CRMIntegration.ReadCustomerResponse customerData;
                 Response.Status = (int)CommonUtilites.GetFlowStatus(regid, out customerData);
-                Response.FlowStatusFlages = CommonUtilites.GetFamilyFlowStatusFlags(regid/*, out customerData*/);
+                Response.FlowStatusFlags = CommonUtilites.GetFamilyFlowStatusFlags(regid/*, out customerData*/);
                 //using (WSCEntities db = new WSCEntities())
                 //{
 

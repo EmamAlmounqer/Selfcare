@@ -45,13 +45,13 @@ namespace LP.WSC.Micro.DataContract.MNP
     public enum eMNPStatus
     {
         [EnumMember]
-        pending = 1,
+        Pending = 1,
         [EnumMember]
         Rejected = 2,
         [EnumMember]
         Activated = 3,
         [EnumMember]
-        cancel = 4,
+        Cancel = 4,
 
     }
 
