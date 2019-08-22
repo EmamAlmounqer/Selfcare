@@ -121,5 +121,21 @@ namespace LP.WSC.Micro.CheckEligibility.API
             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return Result;
         }
+
+        public CheckEligibilityResponse CheckEligibility(string IDNumber, string IDType, string NationalityID, string CityId)
+        {
+            CheckEligibilityResponse Result = new CheckEligibilityResponse();
+            using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+            {
+                ActivationService.EligibilityServiceResponse checkEligibility = new ActivationService.EligibilityServiceResponse();
+
+                checkEligibility = client.CheckEligibilityService(new ActivationService.EligibilityServiceRequest { IDNumber = IDNumber, IDType = IDType,NationalityCode = NationalityID , SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid  });
+
+                Result.IsEligible = checkEligibility.IsEligible;
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Result;
+            }
+        
+        }
     }
 }

@@ -265,7 +265,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
             POPlanServices planservices = new POPlanServices();
             ResultCode resultCode = null;
             CreditCardRegistrationResponse result = paymentGateWayAPIs.ConfirmUIPaymentAsync(orderId, status);
-            if (result.ID != 0)2
+            if (result.ID != 0)
             {
                 using (WSCEntities db = new WSCEntities())
                 {

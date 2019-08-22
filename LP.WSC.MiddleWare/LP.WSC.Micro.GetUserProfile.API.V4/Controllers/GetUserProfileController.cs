@@ -101,13 +101,13 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4.Controllers
         /// <returns></returns>
         [HttpGet]
         [Route("FlowStatus")]
-        public GetFlowStatusResponse FlowStatus()
+        public GetFlowStatusV2Response FlowStatus()
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
 
 
-            GetFlowStatusResponse returnParam = new GetFlowStatusResponse();
+            GetFlowStatusV2Response returnParam = new GetFlowStatusV2Response();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -178,13 +178,13 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4.Controllers
 
         [HttpGet]
         [Route("FamilyFlowStatus")]
-        public GetFlowStatusResponse FamilyFlowStatus()
+        public GetFlowStatusV2Response FamilyFlowStatus()
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
 
 
-            GetFlowStatusResponse returnParam = new GetFlowStatusResponse();
+            GetFlowStatusV2Response returnParam = new GetFlowStatusV2Response();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {

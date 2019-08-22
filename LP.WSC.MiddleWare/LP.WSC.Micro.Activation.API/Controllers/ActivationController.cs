@@ -27,50 +27,6 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 try
                 {
 
-                    //returnParam = new ModulesResponse
-                    //{
-                    //    Modules = new List<modules> {
-
-
-                    //                            new modules
-                    //                            {
-                    //                               ID= 1,
-                    //                               Name= "Full digital",
-                    //                               Code= "FullD",
-                    //                               ProcessName= "full_digital_activation",
-                    //                               Fulfuilments= new List<Fulfuilments>(){ new  Fulfuilments(){
-                    //                                   Key="Payment",
-                    //                                   Mandatory = true,
-                    //                                   Data = new List<data>(){ new data() {
-                    //                                       TotalCost=50.0,
-                    //                                       CardNumber="1234",
-                    //                                       CardExpiry="12-22",
-                    //                                       IsPaid=true
-                    //                                   } } } , new Fulfuilments()
-                    //                                   {
-                    //                                   Key="SIM",
-                    //                                   Mandatory = true,
-                    //                                   Data = new List<data>(){ new data() {
-                    //                                       IsESimSelected=false,
-                    //                                       IMSI="420051007392126"
-                    //                                   }
-                    //                                   } }, new Fulfuilments()
-                    //                                   {
-                    //                                       Key= "Absher",
-                    //                                       Mandatory= true,
-                    //                                       Data = new List<data>(){ new data() {
-                    //                                       Token= "",
-                    //                                       ExpiryDate= "2019-05-22T12:26:19Z",
-                    //                                       IsValid= true
-                    //                                   } }
-                    //                               },
-                    //                               } } }
-                    //};
-
-
-
-
-
                     using (ActivationOperation activationOperation = new ActivationOperation())
                     {
                         returnParam = activationOperation.Modules(IncludeCustomerData);
