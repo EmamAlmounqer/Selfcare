@@ -888,6 +888,9 @@ namespace LP.WSC.Micro.Family
                 List<string> Numbers = context.Booked_Numbers.Where(x => x.RegId == OwnerRegidInt && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(x.ProductCode) && x.BookingExpiryDate > DateTime.Now).Select(x => x.BookedNumber).ToList<string>();
 
                 List<string> numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(y.ProductCode)) && y.BookingExpiryDate > DateTime.Now).Select(x => x.BookedNumber).ToList<string>();
+
+                List<string> numbersWitheAccess = context.Access.Where(z => z.RegID == OwnerRegidInt && z.Booked_Numbers.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(z.Booked_Numbers.ProductCode) && z.Booked_Numbers.BookingExpiryDate > DateTime.Now).Select(x => x.Booked_Numbers.BookedNumber).ToList<string>();
+
                 //if(numbersWitheAcces == null && Numbers == null)
                 //{
                 //    Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
