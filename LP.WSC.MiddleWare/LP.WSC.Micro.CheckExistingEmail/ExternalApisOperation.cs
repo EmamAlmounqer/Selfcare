@@ -1155,8 +1155,12 @@ namespace LP.WSC.Micro.ExternalApis
             return booleanResultobj;
         }
 
+        public void MNPStatus(string MSISDN, int statusId)
+        {
 
-       
+        }
+
+
     }
 }
 

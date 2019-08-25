@@ -1319,6 +1319,20 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     }
 
+    [Serializable]
+    [DataContract]
+    public enum eMNPStatus
+    {
+        [EnumMember]
+        Pending = 1,
+        [EnumMember]
+        Rejected = 2,
+        [EnumMember]
+        Activated = 3,
+        [EnumMember]
+        Cancel = 4,
+
+    }
 
 
 }

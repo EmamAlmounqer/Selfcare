@@ -296,7 +296,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 if (!string.IsNullOrEmpty(MSISDN))
                                 {
                                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                                    AvailableService = client1.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null, ProductCode = int.Parse(bookednumbers.ProductCode) }, out resultCode);
+                                    AvailableService = client1.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null/*, ProductCode = int.Parse(bookednumbers.ProductCode)*/ }, out resultCode);
 
                                     if (AvailableService.Count > 2) //many services allowed, will go with PAYG
                                     {

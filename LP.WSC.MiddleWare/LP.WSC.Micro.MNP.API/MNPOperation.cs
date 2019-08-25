@@ -15,67 +15,96 @@ using System.Configuration;
 
 namespace LP.WSC.Micro.MNP.API
 {
-    public class MNPOperation
+    public class MNPOperation : OperationBase
     {
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
-        public MNPResponse GetRequestMNP()
+        private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
+
+        public MNPResponse GetMNPOTP(string MSISDN )
         {
+            string verficationCode = string.Empty;
             MNPResponse MNPResult = new MNPResponse();
-            //using (WSCEntities db = new WSCEntities())
-            //    {
-            //    int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            //    if (regId != 0)
-            //    {
-            //        string verficationCode = string.Empty;
-            //        ResponseResult Response = new ResponseResult();
-            //        // var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus == 3);
-            //        var user = db.Registration.FirstOrDefault(y => y.ID == regId);
-            //        if(){
+          if( MSISDN.StartsWith(COUNTRY_CODE) && MSISDN.Length == 12)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1 );
+                    if (ExistVerification != null)
+                        verficationCode = ExistVerification.Code;
+                    else
+                    {
+                        verficationCode = CommonUtilites.GeneratePin();
+                        //ADD RECORD TO VERFICATION TABLE
+                        VerificationOTP verficationTbl = (new VerificationOTP
+                        {
+                            MSISDN = MSISDN,
+                            Code = verficationCode,
+                            CodeDateTime = DateTime.Now,
+                            ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                            Status = 1
+                        });
+                        db.VerificationOTP.Add(verficationTbl);
+                        db.SaveChanges();
+                    }
 
-            //          }
+                }
+                HttpClientContext.Add("ResponseCode", "MNPOTP");
+                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                HttpClientContext.Add("VerficationCode", verficationCode);
+                HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));
 
-            //        //if (string.IsNullOrEmpty(user.Password) && string.IsNullOrEmpty(user.Email))
-            //        //{
-            //        regId = user.ID;
-            //        Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP);
-            //        if (ExistVerification != null)
-            //            verficationCode = ExistVerification.Code;
-            //        else
-            //        {
-            //            verficationCode = CommonUtilites.GeneratePin();
-            //            //ADD RECORD TO VERFICATION TABLE
-            //            Verification verficationTbl = (new Verification
-            //            {
-            //                RegID = regId,
-            //                Code = verficationCode,
-            //                CodeDateTime = DateTime.Now,
-            //                MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP,
-            //                ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-            //                Status = 1
-            //            });
-            //            db.Verification.Add(verficationTbl);
-            //            db.SaveChanges();
-            //        }
+                MNPResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return MNPResult;
+            }
 
-
-            //        HttpClientContext.Add("ResponseCode", "OTP");
-            //        HttpClientContext.Add("uniqueDeviceId", Email);
-            //        HttpClientContext.Add("VerficationCode", verficationCode);
-            //        HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));
-
-            //        MNPResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            //        return MNPResult;
-            //    }
-            //    else
-            //    {
-            MNPResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            MNPResult.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
             return MNPResult;
-            //    }
-
-            //    }
-            //}
+           
 
 
         }
+
+        public OperatorsInfoResponse GetOperatorsInfo()
+        {
+            using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+            {
+                OperatorsInfoResponse Result = new OperatorsInfoResponse();
+                List<ListOfOperators> ListOfOperators = new List<ListOfOperators>();
+                string lang = HttpClientContext.Get("Lang").ToLower();
+                var Results = client.GetServiceProviders();
+                if (lang == "ar")
+                {
+                    foreach (var result in Results)
+                    {
+                        ListOfOperators Operator = new ListOfOperators()
+                        {
+                            Id = result.ID,
+                            Operator = result.NameAr
+                        };
+                        ListOfOperators.Add(Operator);
+                    }
+                }
+                else
+                {
+                    foreach (var result in Results)
+                    {
+                        ListOfOperators Operator = new ListOfOperators()
+                        {
+                            Id = result.ID,
+                            Operator = result.NameEn
+                        };
+                        ListOfOperators.Add(Operator);
+
+                    }
+                }
+                Result.Operators = ListOfOperators;
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Result;
+
+            }
+         
+        }
+
+
     }
 }
