@@ -560,7 +560,9 @@ namespace LP.WSC.Micro.ExternalApis
                         IsDealerReg = number.IsDealerReg,
                         EventId = vanitydetails.EventID,
                         PromoId = vanitydetails.PromotionID,
-                        PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } }
+                        PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
+                        IsMNP=number.IsMNP
+                        
 
 
                     };
@@ -631,6 +633,7 @@ namespace LP.WSC.Micro.ExternalApis
                         PromoId = vanitydetails.PromotionID,
                         PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
                         IsDealerReg = access.Booked_Numbers.IsDealerReg,
+                        IsMNP = access.Booked_Numbers.IsMNP
                     };
                     response.Add(bookedNumber);
                 }

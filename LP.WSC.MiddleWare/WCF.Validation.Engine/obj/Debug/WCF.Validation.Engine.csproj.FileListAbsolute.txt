@@ -13,12 +13,6 @@ D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\WCF.Validation.E
 D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojResolveAssemblyReference.cache
 D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
 D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
-D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\Documentation.xml
-D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.dll
-D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.pdb
-D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
-D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
-D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojResolveAssemblyReference.cache
 C:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.dll
 C:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.pdb
 C:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\Documentation.xml
@@ -38,3 +32,8 @@ C:\Git\KSA\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Valida
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
 C:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojResolveAssemblyReference.cache
+D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.dll
+D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.pdb
+D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\Documentation.xml
+D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
+D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb

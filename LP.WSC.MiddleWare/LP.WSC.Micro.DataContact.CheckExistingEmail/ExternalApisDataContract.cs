@@ -201,6 +201,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public int EventId { set; get; }
         [DataMember]
         public Dictionary<string,string> PromoDetails { set; get; }
+        [DataMember]
+        public bool IsMNP { set; get; }
 
 
     }

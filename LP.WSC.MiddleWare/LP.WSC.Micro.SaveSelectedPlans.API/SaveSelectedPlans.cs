@@ -298,8 +298,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 planprice.Promotions.ForEach(p =>
                                 {
                                     if (p.PromotionDTO != null)
+
                                     {
-                                        result.PlanPromotions.Add(new Promotions() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value });
+                                        result.PlanPromotions.Add(new Promotions() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-") });
                                     }
                                 });
                             }
