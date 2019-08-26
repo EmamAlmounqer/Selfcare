@@ -885,7 +885,7 @@ namespace LP.WSC.Micro.ExternalApis
                             LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}day.AutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-
+                            
                             //return Result;
                         }
 
@@ -894,7 +894,7 @@ namespace LP.WSC.Micro.ExternalApis
                             LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}day.WithoutAutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-
+                           
                         }
 
                         LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", bookedNumber.Email);
@@ -1138,7 +1138,7 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidCreditCard].Result;
             }
-
+          
             else if (responseCode == -5)
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
@@ -1147,7 +1147,7 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NoActivation].Result;
             }
-
+           
             else
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
@@ -1157,7 +1157,16 @@ namespace LP.WSC.Micro.ExternalApis
 
         public void MNPStatus(string MSISDN, int statusId)
         {
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers UpdateBookedNumberStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.IsMNP==true);
+                if(UpdateBookedNumberStatus!=null)
+                {
+                    UpdateBookedNumberStatus.MNPStatusID = statusId;
+                    db.SaveChanges();
+                }
 
+        }
         }
 
         public booleanResult CancelInitialReservation(string MSISDN, string Email)

@@ -39,7 +39,14 @@ namespace LP.WSC.Micro.DataContract.MNP
         [DataMember]
         public int MNPStatus { set; get; }
     }
+    [Serializable]
+    [DataContract]
+    public class SubmitFormAndVerifyResponse : ReturnResponse
+    {
+       
+    }
 
+    
     [Serializable]
     [DataContract]
     public enum eMNPStatus

@@ -111,7 +111,8 @@ namespace LP.WSC.Micro.Activation.API
                 using (WSCEntities db = new WSCEntities())
                 {
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
-                    // string UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 3 || x.ReservationStatus == 1) && x.BookingStatus == 0).BookedNumber;
+                    Booked_Numbers UserBookedNumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 1 && x.BookingExpiryDate > DateTime.Now);
+                    if (UserBookedNumber != null) { 
                     using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                     {
                         var Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = UserRegistration.ProductCode });
@@ -129,7 +130,8 @@ namespace LP.WSC.Micro.Activation.API
                                     RegID = regId,
                                     //IMSI = IMSI,
                                     IsValid = true,
-                                    IsESIM = IsESIM
+                                    IsESIM = IsESIM,
+                                    BookedNumberID= UserBookedNumber.ID
                                 });
                                 db.ESimDetails.Add(eSimDetails);
                                 db.SaveChanges();
@@ -141,7 +143,8 @@ namespace LP.WSC.Micro.Activation.API
                                     RegID = regId,
                                     IMSI = IMSI,
                                     IsValid = true,
-                                    IsESIM = IsESIM
+                                    IsESIM = IsESIM,
+                                    BookedNumberID = UserBookedNumber.ID
                                 });
                                 db.ESimDetails.Add(eSimDetails);
                                 db.SaveChanges();
@@ -176,7 +179,12 @@ namespace LP.WSC.Micro.Activation.API
                     }
 
                     return tokenResult;
-
+                    }
+                    else
+                    {
+                        tokenResult.Response = (new ValidationMsg())[ResponseCode.ThisUserIsNotInQueueOrDoesnotReservedAnyNumber].Result;
+                        return tokenResult;
+                    }
                 }
             }
 

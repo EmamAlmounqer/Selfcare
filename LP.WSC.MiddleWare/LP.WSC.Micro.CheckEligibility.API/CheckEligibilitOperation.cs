@@ -9,6 +9,7 @@ using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.DataContract.CheckEligibility;
 using LP.WSC.Core.SessionsManagement;
+using LP.WSC.DataAccess;
 
 namespace LP.WSC.Micro.CheckEligibility.API
 {
@@ -124,18 +125,77 @@ namespace LP.WSC.Micro.CheckEligibility.API
 
         public CheckEligibilityResponse CheckEligibility(string IDNumber, string IDType, string NationalityID, string CityId)
         {
+            string UserSessionId = (string)HttpClientContext.Get("APISessionId");
             CheckEligibilityResponse Result = new CheckEligibilityResponse();
-            using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+            using (WSCEntities db = new WSCEntities())
             {
-                ActivationService.EligibilityServiceResponse checkEligibility = new ActivationService.EligibilityServiceResponse();
+                try
+                {
+                    if (UserSessionId != null)
+                    {
+                        string UserRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == UserSessionId && x.APIKey == "RegId").APIValue;
+                        int UserRegidInt = int.Parse(UserRegid);
+                        Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == UserRegidInt);
+                        if (UserRegistration.CustomerEligibililty == null)
+                        {
+                            UserRegistration.CustomerEligibililty = new CustomerEligibililty()
+                            {
+                                IDNumber = IDNumber,
+                                IDType = IDType,
+                                NationalityID = NationalityID,
+                                CityID = CityId
 
-                checkEligibility = client.CheckEligibilityService(new ActivationService.EligibilityServiceRequest { IDNumber = IDNumber, IDType = IDType,NationalityCode = NationalityID , SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid  });
+                            };
+                           
+                        }
+                        else
+                        {
+                            UserRegistration.CustomerEligibililty.IDNumber = IDNumber;
+                            UserRegistration.CustomerEligibililty.IDType = IDType;
+                            UserRegistration.CustomerEligibililty.NationalityID = NationalityID;
+                            UserRegistration.CustomerEligibililty.CityID = CityId;
+                        }
+                        
+                        using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                        {
+                            try
+                            {
+                                ActivationService.EligibilityServiceResponse checkEligibility = new ActivationService.EligibilityServiceResponse();
 
-                Result.IsEligible = checkEligibility.IsEligible;
-                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                return Result;
+                                checkEligibility = client.CheckEligibilityService(new ActivationService.EligibilityServiceRequest { IDNumber = IDNumber, IDType = IDType, NationalityCode = NationalityID, SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid });
+                                Result.IsEligible = checkEligibility.IsEligible;
+                                UserRegistration.CustomerEligibililty.IsEligibile = checkEligibility.IsEligible;
+
+
+                                db.SaveChanges();
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+                            }
+                            catch (Exception ex)
+                            {
+                                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                                Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                db.SaveChanges();
+                                return Result;
+                            }
+                        }
+
+                        
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                        return Result;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return Result;
+                }
+
             }
-        
         }
     }
 }

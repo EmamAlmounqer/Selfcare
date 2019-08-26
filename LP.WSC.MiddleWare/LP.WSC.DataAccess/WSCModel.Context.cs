@@ -210,5 +210,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<HomeDeliveryStatus> HomeDeliveryStatus { get; set; }
         public virtual DbSet<FulfillmentPreRequisites> FulfillmentPreRequisites { get; set; }
         public virtual DbSet<ActivationModuleFulfuilments> ActivationModuleFulfuilments { get; set; }
+        public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
     }
 }

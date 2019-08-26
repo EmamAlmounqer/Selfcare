@@ -244,8 +244,8 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3
                     NumberStatus = (int)Core.Utilites.NumberStatus.NotBookedYet
                 };
                 int Numberstatus = GetStatus(number);
-                string inTransferTo=null;
-                int? operatorId=null;
+                string inTransferTo = null;
+                int? operatorId = null;
                 int regid = (int)number.RegId;
                 int recentMNPStatus = (int)TransferStatus.noSubmitted;//GetRecentMNPStatus(RegId, out inTransferTo, out operatorId);
                 int productId = Int32.Parse(number.ProductCode);
@@ -275,7 +275,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3
                     Email = number.Email,
                     productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
                     productCode = number.ProductCode,
-                    IsMNP=false
+                    IsMNP = false
 
                     //TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
                 };
@@ -618,7 +618,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3
             }
             List<Booked_Numbers> externalNumbers = new List<Booked_Numbers>();
 
-            List<int> ListIDs = reservationTypes.ToIntegerList();
+            List<int> ListIDs = UINumberStatus(reservationTypes.ToIntegerList());
             ListIDs = ListIDs.Distinct().ToList();
             POPlanServices client = new POPlanServices();
             List<Core.ExternalProductAPIs.Product> products = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
@@ -663,11 +663,30 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3
                     }
                     if (number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && number.BookingStatus == 1)
                     {
-                        status = LP.WSC.Core.Utilites.ReservationType.Activated;
+                       
+                        if(number.IsMNP==true)
+                        {
+                            status = LP.WSC.Core.Utilites.ReservationType.MNPActivated ;
+                        }
+                        else
+                        {
+                            status = LP.WSC.Core.Utilites.ReservationType.Activated;
+                        }
                     }
                     else
                     {
-                        status = (LP.WSC.Core.Utilites.ReservationType)number.ReservationStatus;
+                        if (number.IsMNP == true)
+                        {
+
+                            status = (LP.WSC.Core.Utilites.ReservationType)number.ReservationStatus;
+
+
+                        }
+                        else
+                        {
+                            status = (LP.WSC.Core.Utilites.ReservationType)number.ReservationStatus;
+                        }
+                           
                     }
                     var GetSubscriptionDataObj = number.BookingStatus == 1 ? new GetSubscriptionDataResponse
                     {
@@ -705,7 +724,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3
                         Email = number.Email,
                         productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
                         productCode = number.ProductCode,
-                        IsMNP=false
+                        IsMNP = number.IsMNP
                         //TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
                     };
                     foreach (Booked_Numbers item in externalNumbers)
@@ -797,5 +816,43 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3
                 }
             }
         }
+
+        public List<int> UINumberStatus(List<int> StatusIds)
+        {
+            List<int> UIStatusIds = new List<int>();
+            foreach (int StatusId in StatusIds)
+            {
+                if (StatusId == (int)eUINumberStatus.Initial)
+                {
+                    UIStatusIds.Add((int)ReservationType.initial);
+                }
+                if (StatusId == (int)eUINumberStatus.commit)
+                {
+                    UIStatusIds.Add((int)ReservationType.commit);
+                }
+                if (StatusId == (int)eUINumberStatus.cancel)
+                {
+                    UIStatusIds.Add((int)ReservationType.cancel);
+
+                }
+                if (StatusId == (int)eUINumberStatus.AUTO_CANCELED)
+                {
+                    UIStatusIds.Add((int)ReservationType.autoCancel);
+
+                }
+                if (StatusId == (int)eUINumberStatus.INITIAL_MNP)
+                {
+                    UIStatusIds.Add((int)ReservationType.initial);
+
+                }
+                if (StatusId == (int)eUINumberStatus.INITIAL_N_CHANGE)
+                {
+                    UIStatusIds.Add((int)ReservationType.InitialToChangeNumber);
+
+                }
+
+            }
+            return UIStatusIds;
+        }
     }
-}
+    }
