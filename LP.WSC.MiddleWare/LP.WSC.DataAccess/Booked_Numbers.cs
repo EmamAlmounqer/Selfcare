@@ -71,6 +71,7 @@ namespace LP.WSC.DataAccess
         public bool IsMNP { get; set; }
         public int MNPStatusID { get; set; }
         public Nullable<System.DateTime> MNPStatusUpdateTime { get; set; }
+        public string MNPContactNumber { get; set; }
     
         public virtual Booked_Numbers Booked_Numbers1 { get; set; }
         public virtual Booked_Numbers Booked_Numbers2 { get; set; }

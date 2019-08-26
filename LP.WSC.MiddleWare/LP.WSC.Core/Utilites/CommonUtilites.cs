@@ -1655,28 +1655,7 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
 
                                 break;
-                            //case (int)FlowStatusFlags.FamilyDeliveryInProgress:
-
-                            //    //if (!IsTripEnded && delivery != null && (number.Any(x => x.BookingStatus == 1)))
-                            //    //    flowStatusFlags.Add(item.FlagsName, true);
-                            //    //else
-                            //    flowStatusFlags.Add(item.FlagsName, false);
-
-                            //    break;
-                            //case (int)FlowStatusFlags.FamilyDeliveryRequested:
-                            //    //if (tripInfo != null && tripInfo.status != null)
-                            //    //{
-                            //    //    if ((tripInfo.status.ToUpper() == "UPCOMING") && (number.Any(x => x.BookingStatus == 1)))
-                            //    //        flowStatusFlags.Add(item.FlagsName, true);
-                            //    //    else
-                            //    //        flowStatusFlags.Add(item.FlagsName, false);
-                            //    //}
-                            //    //else
-                            //    //{
-                            //    flowStatusFlags.Add(item.FlagsName, false);
-                            //    //}
-
-                            //    break;
+                           
                             case (int)FlowStatusFlags.DeliveryArrived:
 
                                 if ((IsTripEnded && delivery != null) && !(number.Any(x => x.ReservationStatus == (int)ReservationType.commit) && number.Any(x => x.BookingStatus == 1)))
@@ -1686,32 +1665,9 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
                             case (int)FlowStatusFlags.HasSocialPlan:
-                                //string bookedNumber = number.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber ?? string.Empty;
-                                //string userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == RegId)?.SubscriptionTypeIDs ?? string.Empty;
+                               
                                 POPlanServices.ResultCode resultCode = new POPlanServices.ResultCode();
-                                ////if (!string.IsNullOrEmpty(bookedNumber))
-                                ////{
-                                ////    using (POPlanServices.POPlanServices planServices = new POPlanServices.POPlanServices())
-                                ////    {
-
-                                ////        CustomerSubscriptionInfo customerService = new CustomerSubscriptionInfo();
-                                ////        customerService = planServices.GetCustomerSubscriptionInfo(bookedNumber, out resultCode);
-                                ////        if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() && customerService?.CustomerServices != null && customerService.CustomerServices.Any(x => x.IsSocial))
-                                ////            flowStatusFlags.Add(item.FlagsName, true);
-                                ////        else
-                                ////            flowStatusFlags.Add(item.FlagsName, false);
-                                ////    }
-                                ////}
-                                ////else 
-                                //if (!string.IsNullOrEmpty(userSelectedPlan))
-                                //{
-                                //    List<POPlanServices.Service> Service = POPlanServices.GetServices(new ServiceRequest { ServiceIds = userSelectedPlan.ToIntegerList(), ProductCode = POPlanServices.GetProductCode(RegId) }, out resultCode);
-                                //    if (Service.Any(x => x.ServiceType == Core.POPlanServices.eServiceType.DATA_SOCIAL))
-                                //    {
-                                //        flowStatusFlags.Add(item.FlagsName, true);
-                                //    }
-                                //}
-                                //else
+                                
                                 flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.IsLoggedIn:
@@ -1727,16 +1683,11 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.IsMnp:
-                                //if (number.Any(x => x.ReservationStatus == (int)ReservationType.MNPInitial))
-                                //    flowStatusFlags.Add(item.FlagsName, true);
-                                //else
+                                
                                 flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.IsVip:
-                                //if (number.Any(x => x.VanityLevelId > (int)VanityLevelId.Bronze && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.initial)))
-                                //    flowStatusFlags.Add(item.FlagsName, true);
-                                //else
-                                flowStatusFlags.Add(item.FlagsName, false);
+                                  flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.SIMActivated:
                                 if (number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1))

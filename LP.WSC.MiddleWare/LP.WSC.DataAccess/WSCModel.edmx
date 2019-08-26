@@ -230,6 +230,7 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="IsMNP" Type="bit" Nullable="false" />
           <Property Name="MNPStatusID" Type="int" Nullable="false" />
           <Property Name="MNPStatusUpdateTime" Type="datetime" />
+          <Property Name="MNPContactNumber" Type="nvarchar" MaxLength="15" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -8101,6 +8102,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="IsMNP" Type="Boolean" Nullable="false" />
           <Property Name="MNPStatusID" Type="Int32" Nullable="false" />
           <Property Name="MNPStatusUpdateTime" Type="DateTime" Precision="3" />
+          <Property Name="MNPContactNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_Booked_Numbers_Booked_Numbers">
           <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
@@ -10792,6 +10794,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="Booked_Numbers">
             <EntityTypeMapping TypeName="WSCModel.Booked_Numbers">
               <MappingFragment StoreEntitySet="Booked_Numbers">
+                <ScalarProperty Name="MNPContactNumber" ColumnName="MNPContactNumber" />
                 <ScalarProperty Name="MNPStatusUpdateTime" ColumnName="MNPStatusUpdateTime" />
                 <ScalarProperty Name="MNPStatusID" ColumnName="MNPStatusID" />
                 <ScalarProperty Name="IsMNP" ColumnName="IsMNP" />

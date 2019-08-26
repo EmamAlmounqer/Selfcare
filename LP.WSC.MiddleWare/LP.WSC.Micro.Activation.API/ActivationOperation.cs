@@ -26,6 +26,8 @@ namespace LP.WSC.Micro.Activation.API
 
         private static string _creditCardInfoAPIURL = ConfigurationManager.AppSettings["CreditCardInfoAPIURL"];
         private static int ExpectedTimeOfDelivery = Convert.ToInt32(ConfigurationManager.AppSettings["ExpectedTimeOfDeliveryInMin"]);
+        private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
+
 
         public DataContract.Activations.booleanResult token(string Token, DateTime ExpiryDate)
         {
@@ -670,13 +672,15 @@ namespace LP.WSC.Micro.Activation.API
             using (WSCEntities db = new WSCEntities())
             {
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
-                bool IfHadCommitNumber = db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == 3);
-                if (IfHadCommitNumber)
+                Booked_Numbers UserCommitNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 0 && x.BookingExpiryDate>=DateTime.Now );
+                CustomerEligibililty customerEligibililtyDetails = user.CustomerEligibililty;
+                if (customerEligibililtyDetails != null) { 
+                if (UserCommitNumber != null)
                 {
                     string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now).Token ?? "";
                     if (absherToken != "")
                     {
-                        ESimDetails _eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
+                        ESimDetails _eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true  );
                         if (_eSimDetails != null)
                         {
                             userIMSI = _eSimDetails.IMSI;
@@ -693,25 +697,24 @@ namespace LP.WSC.Micro.Activation.API
                                 // bool usePlansAmount = db.ServicePayment.Any(x => x.ID == userServicePaymentId && x.PaymentStatus==4);
                                 if (isPlansPaid)
                                 {
-                                    //IRestResponse response = null;
-                                    //RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
-                                    //RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
-                                    //request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                                    using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                                    {
+                                            ActivationService.EngineLanguage language;
+                                            string lang = HttpClientContext.Get("Lang").ToLower();
+                                            if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
+                                            else language = ActivationService.EngineLanguage.Local;
+                                            var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest { Email = user.Email, IDNumber = customerEligibililtyDetails.IDNumber, IDTypeCode = customerEligibililtyDetails.IDType, CountryCode = customerEligibililtyDetails.CityID, MSISDN = UserCommitNumber.BookedNumber, IAMToken = absherToken, IsESIMActivation = isESIM, Brand = ActivationService.BrandsEnum.Virgin, Address = customerEligibililtyDetails.CityID, RatePlan = null, IsDefaultSubscription = true, Language = language, KitID = userIMSI ?? null, MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn { ContactNumber=UserCommitNumber.MNPContactNumber,MSISDN= UserCommitNumber.BookedNumber,OperatorID= UserCommitNumber.OperatorId??0 } : new ActivationService.MNPPortIn() });
+                                        if (Results.IsSuccess == true)
+                                        {
+                                            selfActivation.SMDP_URL = Results.ExtensionData.ToString();
+                                        }
+                                        else
+                                        {
+                                            selfActivation.Response.ErrorMessage = Results.ResponseMessage;
+                                            return selfActivation;
+                                        }
+                                    }
 
-                                    //request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-                                    //request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                                    //request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                                    //request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                                    //request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                                    //request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-
-                                    //response = client.Execute(request);
-                                    //var summaryResponse = Newtonsoft.Json.JsonConvert.DeserializeObject<ConfirmationResponse>(response.Content);
-                                    //if (response.StatusCode == System.Net.HttpStatusCode.OK)
-                                    //{
-                                    //    paymentAmount = summaryResponse.TotalAmountVatIncluded;
-
-                                    //}
                                     selfActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                     return selfActivation;
                                 }
@@ -746,6 +749,12 @@ namespace LP.WSC.Micro.Activation.API
                 else
                 {
                     selfActivation.Response = (new ValidationMsg())[ResponseCode.NoAvailablePhoneNumbersFound].Result;
+                    return selfActivation;
+                }
+                }
+                else
+                {
+                    selfActivation.Response = (new ValidationMsg())[ResponseCode.ValidateMSISDNFirst].Result;
                     return selfActivation;
                 }
             }

@@ -17,6 +17,7 @@ namespace LP.WSC.Micro.MNP.API
 {
     public class MNPOperation : OperationBase
     {
+        private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
 
@@ -128,30 +129,76 @@ namespace LP.WSC.Micro.MNP.API
 
         public SubmitFormAndVerifyResponse SubmitFormAndVerify(string MNPNumber, string ContactNumber, int OperatorId, string OTP)
         {
+            DateTime  InitialexpiryDate = Intervalfun(InitialReservePeriod);
             SubmitFormAndVerifyResponse Result = new SubmitFormAndVerifyResponse();
-            if (MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12)
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (regId != 0)
             {
-                using (WSCEntities db = new WSCEntities())
+               
+                if (MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12)
                 {
-                    var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
-                    if (ValidateOTP)
+                    using (WSCEntities db = new WSCEntities())
                     {
+                        var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
+                        if (ValidateOTP)
+                        {
+                            Booked_Numbers MNPBookedNumber = new Booked_Numbers
+                            {
+                                RegId = regId,
+                                BookedNumber = MNPNumber,
+                                OperatorId= OperatorId,
+                                IsMNP=true,
+                                ReservationStatus= (int)ReservationType.initial,
+                                BookingExpiryDate = InitialexpiryDate,
+                                UserIP = (string)HttpClientContext.Get("UserIP"),
+                                ProductCode = "1",
+                                VanityLevelId = 0,
+                                MNPContactNumber = ContactNumber
 
+
+                            };
+                        }
+                        else
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                            return Result;
+                        }
                     }
-                    else
-                    {
-                        Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
-                        return Result;
-                    }
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
                 }
-                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                return Result;
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return Result;
+                }
             }
-            else
-            {
-                Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                return Result;
+            else { 
+            Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            return Result;
             }
+        }
+
+        public DateTime Intervalfun(string resarvationPeriod)
+        {
+            string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
+            string partOne = splitSpace[0];
+            string partTwo = splitSpace[1];
+            string[] splitColonPartOne = partOne.Split(new Char[] { ':' });
+            int MonthS = int.Parse(splitColonPartOne[0]);
+            int DayS = int.Parse(splitColonPartOne[1]);
+
+            string[] splitColonPartTwo = partTwo.Split(new Char[] { ':' });
+            int HourS = int.Parse(splitColonPartTwo[0]);
+            int MinuteS = int.Parse(splitColonPartTwo[1]);
+
+            DateTime ExpiryreservationDate = DateTime.Now;
+            ExpiryreservationDate = DateTime.Now.AddMinutes(MinuteS);
+            ExpiryreservationDate = ExpiryreservationDate.AddHours(HourS);
+            ExpiryreservationDate = ExpiryreservationDate.AddDays(DayS);
+            ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
+
+            return ExpiryreservationDate;
         }
     }
 }
