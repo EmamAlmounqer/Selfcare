@@ -1908,7 +1908,10 @@ namespace LP.WSC.Core.Utilites
                             //    break;
 
                             case (int)FlowStatusFlags.HasPendingMNPApproval:
-                                flowStatusFlags.Add(item.FlagsName, false);
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now && x.IsMNP == true))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                 else
+                                    flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
                             case (int)FlowStatusFlags.IsEligible:
@@ -3095,6 +3098,8 @@ namespace LP.WSC.Core.Utilites
         MNPRejected = 12,
         [EnumMember]
         Recovery = 13,
+        [EnumMember]
+        MNPActivated = 14,
     }
 
     [Serializable]

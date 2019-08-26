@@ -469,6 +469,17 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Data" Type="nvarchar(max)" />
           <Property Name="Server" Type="varchar" MaxLength="20" Nullable="false" />
         </EntityType>
+        <EntityType Name="CustomerEligibililty">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IDNumber" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IDType" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="NationalityID" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CityID" Type="nvarchar" MaxLength="50" />
+          <Property Name="IsEligibile" Type="bit" />
+        </EntityType>
         <EntityType Name="CustomerFlowStatusFlags">
           <Key>
             <PropertyRef Name="ID" />
@@ -716,6 +727,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="IMSI" Type="nvarchar" MaxLength="18" />
           <Property Name="IsValid" Type="bit" Nullable="false" />
           <Property Name="IsESIM" Type="bit" />
+          <Property Name="BookedNumberID" Type="int" />
         </EntityType>
         <EntityType Name="ExchangePricePlan">
           <Key>
@@ -1522,6 +1534,7 @@ warning 6002: The table/view 'VMWSC.dbo.reg_bkp_today' does not have a primary k
           <Property Name="ProductCode" Type="nvarchar" MaxLength="150" />
           <Property Name="TrackingToken" Type="nvarchar" MaxLength="50" />
           <Property Name="IsDealerReg" Type="bit" Nullable="false" />
+          <Property Name="CustomerEligibililtyID" Type="int" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -2457,6 +2470,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_CustomerEligibililty_CustomerEligibililty">
+          <End Role="CustomerEligibililty" Type="Self.CustomerEligibililty" Multiplicity="1" />
+          <End Role="CustomerEligibililty1" Type="Self.CustomerEligibililty" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerEligibililty">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomerEligibililty1">
+              <PropertyRef Name="ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_CustomerFlowStatusFlags_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
           <End Role="CustomerFlowStatusFlags" Type="Self.CustomerFlowStatusFlags" Multiplicity="*" />
@@ -3033,6 +3058,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Registration_CustomerEligibililty">
+          <End Role="CustomerEligibililty" Type="Self.CustomerEligibililty" Multiplicity="0..1" />
+          <End Role="Registration" Type="Self.Registration" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerEligibililty">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Registration">
+              <PropertyRef Name="CustomerEligibililtyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Registration_PromoCode">
           <End Role="PromoCode" Type="Self.PromoCode" Multiplicity="0..1" />
           <End Role="Registration" Type="Self.Registration" Multiplicity="*" />
@@ -3550,6 +3587,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="CreditTransferLog" EntityType="Self.CreditTransferLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CRM_LogTransaction" EntityType="Self.CRM_LogTransaction" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerDelivaryErrors" EntityType="Self.CustomerDelivaryErrors" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerEligibililty" EntityType="Self.CustomerEligibililty" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerFlowStatusFlags" EntityType="Self.CustomerFlowStatusFlags" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerIdUpdate" EntityType="Self.CustomerIdUpdate" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerPreferencesLogs" EntityType="Self.CustomerPreferencesLogs" Schema="dbo" store:Type="Tables" />
@@ -3921,6 +3959,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="Registration" EntitySet="Registration" />
             <End Role="CreditCardRegistration" EntitySet="CreditCardRegistration" />
           </AssociationSet>
+          <AssociationSet Name="FK_CustomerEligibililty_CustomerEligibililty" Association="Self.FK_CustomerEligibililty_CustomerEligibililty">
+            <End Role="CustomerEligibililty" EntitySet="CustomerEligibililty" />
+            <End Role="CustomerEligibililty1" EntitySet="CustomerEligibililty" />
+          </AssociationSet>
           <AssociationSet Name="FK_CustomerFlowStatusFlags_Registration" Association="Self.FK_CustomerFlowStatusFlags_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="CustomerFlowStatusFlags" EntitySet="CustomerFlowStatusFlags" />
@@ -4112,6 +4154,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_RedemptionType_RedemptionType" Association="Self.FK_RedemptionType_RedemptionType">
             <End Role="PromotionType" EntitySet="PromotionType" />
             <End Role="PromotionType1" EntitySet="PromotionType" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Registration_CustomerEligibililty" Association="Self.FK_Registration_CustomerEligibililty">
+            <End Role="CustomerEligibililty" EntitySet="CustomerEligibililty" />
+            <End Role="Registration" EntitySet="Registration" />
           </AssociationSet>
           <AssociationSet Name="FK_Registration_PromoCode" Association="Self.FK_Registration_PromoCode">
             <End Role="PromoCode" EntitySet="PromoCode" />
@@ -5553,6 +5599,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="TrackingToken" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="IsDealerReg" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="Access" Relationship="WSCModel.FK_Access_Registration" FromRole="Registration" ToRole="Access" />
+          <Property Name="CustomerEligibililtyID" Type="Int32" />
+          <NavigationProperty Name="CustomerEligibililty" Relationship="WSCModel.FK_Registration_CustomerEligibililty" FromRole="Registration" ToRole="CustomerEligibililty" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -7974,6 +8022,15 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="HomeDeliveryStatus" EntityType="WSCModel.HomeDeliveryStatus" />
           <EntitySet Name="FulfillmentPreRequisites" EntityType="WSCModel.FulfillmentPreRequisites" />
           <EntitySet Name="ActivationModuleFulfuilments" EntityType="WSCModel.ActivationModuleFulfuilments" />
+          <EntitySet Name="CustomerEligibililty" EntityType="WSCModel.CustomerEligibililty" />
+          <AssociationSet Name="FK_CustomerEligibililty_CustomerEligibililty" Association="WSCModel.FK_CustomerEligibililty_CustomerEligibililty">
+            <End Role="CustomerEligibililty" EntitySet="CustomerEligibililty" />
+            <End Role="CustomerEligibililty1" EntitySet="CustomerEligibililty" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Registration_CustomerEligibililty" Association="WSCModel.FK_Registration_CustomerEligibililty">
+            <End Role="CustomerEligibililty" EntitySet="CustomerEligibililty" />
+            <End Role="Registration" EntitySet="Registration" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="Booked_Numbers">
           <Key>
@@ -8542,6 +8599,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="IMSI" Type="String" MaxLength="18" FixedLength="false" Unicode="true" />
           <Property Name="IsValid" Type="Boolean" Nullable="false" />
           <Property Name="IsESIM" Type="Boolean" />
+          <Property Name="BookedNumberID" Type="Int32" />
         </EntityType>
         <EntityType Name="ProcessFulfuilments">
           <Key>
@@ -8696,6 +8754,44 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="ProcessFulfuilmentID" Type="Int32" Nullable="false" />
           <Property Name="IsMandotry" Type="Boolean" Nullable="false" />
         </EntityType>
+        <EntityType Name="CustomerEligibililty">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IDNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IDType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NationalityID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CityID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsEligibile" Type="Boolean" />
+          <NavigationProperty Name="CustomerEligibililty1" Relationship="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" FromRole="CustomerEligibililty" ToRole="CustomerEligibililty1" />
+          <NavigationProperty Name="CustomerEligibililty2" Relationship="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" FromRole="CustomerEligibililty1" ToRole="CustomerEligibililty" />
+          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_Registration_CustomerEligibililty" FromRole="CustomerEligibililty" ToRole="Registration" />
+        </EntityType>
+        <Association Name="FK_CustomerEligibililty_CustomerEligibililty">
+          <End Type="WSCModel.CustomerEligibililty" Role="CustomerEligibililty" Multiplicity="1" />
+          <End Type="WSCModel.CustomerEligibililty" Role="CustomerEligibililty1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerEligibililty">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomerEligibililty1">
+              <PropertyRef Name="ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Registration_CustomerEligibililty">
+          <End Type="WSCModel.CustomerEligibililty" Role="CustomerEligibililty" Multiplicity="0..1" />
+          <End Type="WSCModel.Registration" Role="Registration" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerEligibililty">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Registration">
+              <PropertyRef Name="CustomerEligibililtyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -9915,6 +10011,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="Registration">
             <EntityTypeMapping TypeName="WSCModel.Registration">
               <MappingFragment StoreEntitySet="Registration">
+                <ScalarProperty Name="CustomerEligibililtyID" ColumnName="CustomerEligibililtyID" />
                 <ScalarProperty Name="IsDealerReg" ColumnName="IsDealerReg" />
                 <ScalarProperty Name="TrackingToken" ColumnName="TrackingToken" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
@@ -10922,6 +11019,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="ESimDetails">
             <EntityTypeMapping TypeName="WSCModel.ESimDetails">
               <MappingFragment StoreEntitySet="ESimDetails">
+                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
                 <ScalarProperty Name="IsESIM" ColumnName="IsESIM" />
                 <ScalarProperty Name="IsValid" ColumnName="IsValid" />
                 <ScalarProperty Name="IMSI" ColumnName="IMSI" />
@@ -11052,6 +11150,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="ProcessFulfuilmentID" ColumnName="ProcessFulfuilmentID" />
                 <ScalarProperty Name="ActivationModuleID" ColumnName="ActivationModuleID" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerEligibililty">
+            <EntityTypeMapping TypeName="WSCModel.CustomerEligibililty">
+              <MappingFragment StoreEntitySet="CustomerEligibililty">
+                <ScalarProperty Name="IsEligibile" ColumnName="IsEligibile" />
+                <ScalarProperty Name="CityID" ColumnName="CityID" />
+                <ScalarProperty Name="NationalityID" ColumnName="NationalityID" />
+                <ScalarProperty Name="IDType" ColumnName="IDType" />
+                <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

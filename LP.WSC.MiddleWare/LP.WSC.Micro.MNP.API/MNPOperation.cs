@@ -105,6 +105,53 @@ namespace LP.WSC.Micro.MNP.API
          
         }
 
+        public MNPStatusResponse CheckStatus(string MSISDN)
+        {
+            MNPStatusResponse Result = new MNPStatusResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers MNPStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus==1||x.ReservationStatus==3)&& x.IsMNP==true);
+                if (MNPStatus != null)
+                {
+                    Result.MNPStatus = MNPStatus.MNPStatusID;
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
+                }
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return Result;
+                }
+                
+            }
+        }
 
+        public SubmitFormAndVerifyResponse SubmitFormAndVerify(string MNPNumber, string ContactNumber, int OperatorId, string OTP)
+        {
+            SubmitFormAndVerifyResponse Result = new SubmitFormAndVerifyResponse();
+            if (MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
+                    if (ValidateOTP)
+                    {
+
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                        return Result;
+                    }
+                }
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Result;
+            }
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                return Result;
+            }
+        }
     }
 }

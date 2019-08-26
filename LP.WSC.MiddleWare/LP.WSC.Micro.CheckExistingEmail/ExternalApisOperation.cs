@@ -1157,9 +1157,17 @@ namespace LP.WSC.Micro.ExternalApis
 
         public void MNPStatus(string MSISDN, int statusId)
         {
-
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers UpdateBookedNumberStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.IsMNP==true);
+                if(UpdateBookedNumberStatus!=null)
+                {
+                    UpdateBookedNumberStatus.MNPStatusID = statusId;
+                    db.SaveChanges();
+                }
+              
+            }
         }
-
 
     }
 }

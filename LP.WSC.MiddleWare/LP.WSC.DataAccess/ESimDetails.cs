@@ -19,5 +19,6 @@ namespace LP.WSC.DataAccess
         public string IMSI { get; set; }
         public bool IsValid { get; set; }
         public Nullable<bool> IsESIM { get; set; }
+        public Nullable<int> BookedNumberID { get; set; }
     }
 }
