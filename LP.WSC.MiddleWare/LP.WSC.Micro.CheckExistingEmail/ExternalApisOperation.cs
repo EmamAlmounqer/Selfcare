@@ -1165,8 +1165,32 @@ namespace LP.WSC.Micro.ExternalApis
                     UpdateBookedNumberStatus.MNPStatusID = statusId;
                     db.SaveChanges();
                 }
-              
-            }
+
+        }
+        }
+
+        public booleanResult CancelInitialReservation(string MSISDN, string Email)
+        {
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            externalApi.CancelInitialReservation(MSISDN, Email);
+            booleanResult response = new booleanResult
+            {
+                Response = (new ValidationMsg())[responseCode].Result
+            };
+            return response;
+        }
+
+        public booleanResult ExtendNumberReservation(string MSISDN, string Email, int ExtensionPeriodinDays)
+        {
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            externalApi.ExtendNumberReservation(MSISDN, Email, ExtensionPeriodinDays);
+            booleanResult response = new booleanResult
+            {
+                Response = (new ValidationMsg())[responseCode].Result
+            };
+            return response;
         }
 
     }

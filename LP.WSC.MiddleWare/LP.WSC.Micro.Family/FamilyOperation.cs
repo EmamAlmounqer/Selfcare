@@ -49,6 +49,8 @@ namespace LP.WSC.Micro.Family
             string errorMsg = string.Empty;
             string Email = string.Empty;
 
+
+
             commitResult = numberBookingObj.commitReservation(bookingCode, out responseCode);
             errorMsg = commitResult.Response.ErrorMessage;
             if (commitResult != null && responseCode == 1)
