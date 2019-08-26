@@ -16,7 +16,7 @@ namespace LP.WSC.Micro.Family
     public class Family
     {
         private string customerjourneystatus = System.Configuration.ConfigurationManager.AppSettings["customerjourneystatus"];
-        public  CommitResult commitReservation(List<string> bookingCode, out int responseCode)
+        public CommitResult commitReservation(List<string> bookingCode, out int responseCode)
         {
             CommitResult commitResult = new CommitResult();
             responseCode = 100;
@@ -24,6 +24,8 @@ namespace LP.WSC.Micro.Family
             {
                 foreach (string _bookingCode in bookingCode)
                 {
+                    string FatherSession = "";
+                    int FatherRegidInt = 0;
                     IRestResponse response = null;
                     RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCommitURL"]);
                     RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CommitApiURL"], Method.POST);
@@ -37,19 +39,19 @@ namespace LP.WSC.Micro.Family
                     request.AddParameter("bookingCode", _bookingCode, ParameterType.QueryString);
 
                     response = client1.Execute(request);
-                    
+
                     var responseResult = new { ErrorCode = "", ErrorMessage = "" };
                     dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
-                    
+
                     Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
                     if (response.IsSuccessful == true)
                     {
-                        var booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == _bookingCode ).FirstOrDefault();
-                        string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                        string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                        int FatherRegidInt = int.Parse(FatherRegid);
+                        FatherSession = (string)HttpClientContext.Get("APISessionId");
+                        string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSession && x.APIKey == "RegId").APIValue;
+                        FatherRegidInt = int.Parse(FatherRegid);
                         var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
                         var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == FatherRegidInt && x.ReservationStatus == (int)ReservationType.commit);
+                        var booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == _bookingCode).OrderByDescending(x => x.ID).FirstOrDefault();
 
                         AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { EmailAddress = booked_numbers.Registration.Email, ContactID = Convert.ToInt32(FatherRegistration.CustomerID) });
 
@@ -68,9 +70,9 @@ namespace LP.WSC.Micro.Family
 
                         LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
                         LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = FatherRegistration.CustomerID, description = "Booked Number: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
-                       // MSISDN = booked_numbers.BookedNumber;
+                        // MSISDN = booked_numbers.BookedNumber;
                         db.SaveChanges();
-                        
+
                         responseCode = 0;
 
                     }
@@ -82,11 +84,11 @@ namespace LP.WSC.Micro.Family
                         commitResult.Response.ErrorMessage = checkResponse.ErrorMessage;
                         commitResult.Response.IsSuccess = false;
                         return commitResult;
-                        
-                       
+
+
                     }
 
-                   
+
 
                 }
             }

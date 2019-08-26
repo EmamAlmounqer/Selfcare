@@ -301,10 +301,10 @@ namespace LP.WSC.Micro.ExternalApis
                                     if (AvailableService.Count > 2) //many services allowed, will go with PAYG
                                     {
                                         AvailableService = AvailableService.Where(p => p.ChargingType == eServiceChargingType.PAYG).ToList();
-                                        if (AvailableService.Count==0)
+                                        if (AvailableService.Count == 0)
                                         {
                                             AvailableService = client1.GetServices(new ServiceRequest { ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.PAYG } }, out resultCode);
-                                    }
+                                        }
                                     }
                                     if (AvailableService.Count == 2)
                                     {
@@ -476,7 +476,7 @@ namespace LP.WSC.Micro.ExternalApis
                 List<DataContact.ExternalApis.BookedNumber> response = new List<DataContact.ExternalApis.BookedNumber>();
                 foreach (var number in numbers)
                 {
-                    
+
                     int productId = int.Parse(number.ProductCode);
                     if (productId == 0)
                     {
@@ -524,14 +524,14 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                     else
                     {
-                    if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanitydetails.Price == 0 && price.NetCost == 0)
-                    {
-                        _simPrice = vanitydetails.PriceWithoutPlan;
-                    }
-                    else
-                    {
-                        _simPrice = 0;
-                    }
+                        if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanitydetails.Price == 0 && price.NetCost == 0)
+                        {
+                            _simPrice = vanitydetails.PriceWithoutPlan;
+                        }
+                        else
+                        {
+                            _simPrice = 0;
+                        }
                     }
 
                     DataContact.ExternalApis.BookedNumber bookedNumber = new DataContact.ExternalApis.BookedNumber()
@@ -4673,7 +4673,128 @@ namespace LP.WSC.Micro.ExternalApis
             return CreditCardDetailsobj;
 
         }
+
+        public DataContact.ExternalApis.booleanResult CancelInitialReservation(string MSISDN, string Email)
+        {
+            DataContact.ExternalApis.booleanResult Result = new DataContact.ExternalApis.booleanResult();
+            Registration user = null;
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                user = db.Registration.FirstOrDefault(x => x.Email == Email);
+                if (user == null)
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+                    return Result;
+                }
+
+                if (!MSISDN.StartsWith(COUNTRY_CODE))
+                {
+                    MSISDN = COUNTRY_CODE + MSISDN;
+                }
+
+                var bookedNumber = user.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).ToList();
+                int responseCode = -1;
+
+                if (bookedNumber == null || bookedNumber.Count < 1)
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Result;
+                }
+                foreach (var number in bookedNumber)
+                {
+                    Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
+                    if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
+                    {
+                        responseCode = NumberBookingAPIs.UnReserveNumber(MSISDN);
+                        if (responseCode == 0)
+                        {
+                            try
+                            {
+
+                                number.ReservationStatus = (int)ReservationType.cancel;
+                                number.CancelReservationTime = DateTime.Now;
+                                ValidateVanityNumberWithPlans.CancelUserSelectedPlan(user.ID);
+                                if (MNPNumber != null)
+                                {
+                                    MNPNumber.ReservationStatus = (int)ReservationType.cancel;
+                                    MNPNumber.CancelReservationTime = DateTime.Now;
+                                }
+                                UpdatePromoCode(number.PromotionID ?? 0);
+                                db.SaveChanges();
+                            }
+                            catch (Exception ex)
+                            {
+                                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                                responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
+                                number.ReservationStatus = (int)ReservationType.initial;
+                                db.SaveChanges();
+                            }
+                        }
+                    }
+                }
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Result;
+            }
+        }
+
+        public DataContact.ExternalApis.booleanResult ExtendNumberReservation(string MSISDN, string Email, int ExtensionPeriodinDays)
+        {
+            DataContact.ExternalApis.booleanResult Result = new DataContact.ExternalApis.booleanResult();
+            //int regId = 0;
+            //string DeviceID = null;
+            //string Email = null;
+            Registration user = null;
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                user = db.Registration.FirstOrDefault(x => x.Email == Email);
+
+                if (user == null)
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+                    return Result;
+                }
+
+                if (!MSISDN.StartsWith(COUNTRY_CODE))
+                {
+                    MSISDN = COUNTRY_CODE + MSISDN;
+                }
+
+                var bookedNumber = user.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).ToList();
+                int responseCode = -1;
+
+                if (bookedNumber == null || bookedNumber.Count < 1)
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Result;
+                }
+                foreach (var number in bookedNumber)
+                {
+                    Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
+                    if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
+                    {
+                        try
+                        {
+                            number.BookingExpiryDate = number.BookingExpiryDate.Value.AddDays(ExtensionPeriodinDays);
+                            db.SaveChanges();
+                        }
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(ex, null);
+                            responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
+                            number.ReservationStatus = (int)ReservationType.initial;
+                            db.SaveChanges();
+                        }
+                    }
+                }
+
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Result;
+            }
+        }
     }
 }
+
 
 

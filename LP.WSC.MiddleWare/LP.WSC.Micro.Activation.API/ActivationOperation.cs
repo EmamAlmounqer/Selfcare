@@ -158,7 +158,6 @@ namespace LP.WSC.Micro.Activation.API
                                 case 2:
                                     tokenResult.Response = (new ValidationMsg())[ResponseCode.SIMIsNotAssociated].Result;
                                     return tokenResult;
-
                                 case 3:
                                     tokenResult.Response = (new ValidationMsg())[ResponseCode.InValidSIMFormat].Result;
                                     return tokenResult;

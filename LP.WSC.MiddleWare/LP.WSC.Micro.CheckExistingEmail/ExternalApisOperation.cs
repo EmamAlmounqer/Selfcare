@@ -885,7 +885,7 @@ namespace LP.WSC.Micro.ExternalApis
                             LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}day.AutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-                            
+
                             //return Result;
                         }
 
@@ -894,7 +894,7 @@ namespace LP.WSC.Micro.ExternalApis
                             LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}day.WithoutAutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-                           
+
                         }
 
                         LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", bookedNumber.Email);
@@ -1138,7 +1138,7 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidCreditCard].Result;
             }
-          
+
             else if (responseCode == -5)
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
@@ -1147,7 +1147,7 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NoActivation].Result;
             }
-           
+
             else
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
@@ -1160,6 +1160,29 @@ namespace LP.WSC.Micro.ExternalApis
 
         }
 
+        public booleanResult CancelInitialReservation(string MSISDN, string Email)
+        {
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            externalApi.CancelInitialReservation(MSISDN, Email);
+            booleanResult response = new booleanResult
+            {
+                Response = (new ValidationMsg())[responseCode].Result
+            };
+            return response;
+        }
+
+        public booleanResult ExtendNumberReservation(string MSISDN, string Email, int ExtensionPeriodinDays)
+        {
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            externalApi.ExtendNumberReservation(MSISDN, Email, ExtensionPeriodinDays);
+            booleanResult response = new booleanResult
+            {
+                Response = (new ValidationMsg())[responseCode].Result
+            };
+            return response;
+        }
 
     }
 }
