@@ -177,5 +177,12 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         void MNPStatus(string MSISDN, int statusId);
+
+        [OperationContract]
+        booleanResult CancelInitialReservation(string MSISDN, string Email);
+
+        [OperationContract]
+        booleanResult ExtendNumberReservation(string MSISDN, string Email, int ExtensionPeriodinDays);
+
     }
 }

@@ -165,32 +165,42 @@ namespace LP.WSC.WindowsHost
             {
                 Stopwatch sw = new Stopwatch();
                 sw.Start();
-                responseCode = NumberBookingAPIs.UnReserveNumber(BookedMSISDN1);
-                if (responseCode == 0 || responseCode == 5)
+
+                if (!number.IsMNP)
                 {
-                    try
+                    responseCode = NumberBookingAPIs.UnReserveNumber(BookedMSISDN1);
+                    if (responseCode == 0 || responseCode == 5)
                     {
-                        sw.Reset();
-                        sw.Start();
-                        bool IsSendEmailNeeded = (number.ReservationStatus == (int)ReservationType.commit || number.ReservationStatus == (int)ReservationType.CommitedWaitingPayment);
-                        number.ReservationStatus = (int)ReservationType.autoCancel;
-                        number.CancelReservationTime = DateTime.Now;
-                        //  number.PaymentTransactions.StatusID = (int)LP.WSC.BusinessLogic.Modules.PaymentStatus.PaymentDeclined;
-                        context.SaveChanges();
-                        //string CRMNUmberExpiered = ConfigurationManager.AppSettings["CRMNUmberExpiered"];
+                        try
+                        {
+                            sw.Reset();
+                            sw.Start();
+                            bool IsSendEmailNeeded = (number.ReservationStatus == (int)ReservationType.commit || number.ReservationStatus == (int)ReservationType.CommitedWaitingPayment);
+                            number.ReservationStatus = (int)ReservationType.autoCancel;
+                            number.CancelReservationTime = DateTime.Now;
+                            //  number.PaymentTransactions.StatusID = (int)LP.WSC.BusinessLogic.Modules.PaymentStatus.PaymentDeclined;
+                            context.SaveChanges();
+                            //string CRMNUmberExpiered = ConfigurationManager.AppSettings["CRMNUmberExpiered"];
 
-                        //if (number.Registration.CustomerID != null)
-                        //    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = number.Registration.CustomerID.ToString(), customerjourneystatus = CRMNUmberExpiered, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN" + number.BookedNumber });
+                            //if (number.Registration.CustomerID != null)
+                            //    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = number.Registration.CustomerID.ToString(), customerjourneystatus = CRMNUmberExpiered, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN" + number.BookedNumber });
 
-                        // elapsed = sw.Elapsed;
-                        //LPLogger.Information("MSISDN=" + BookedMSISDN1 +"Update Status Call:" + elapsed.ToString());
-                        if (IsSendEmailNeeded) UnSubscribeEmail(number);
+                            // elapsed = sw.Elapsed;
+                            //LPLogger.Information("MSISDN=" + BookedMSISDN1 +"Update Status Call:" + elapsed.ToString());
+                            if (IsSendEmailNeeded) UnSubscribeEmail(number);
+                        }
+                        catch (Exception ex)
+                        {
+                            LPLogger.Information("MSISDN=" + BookedMSISDN1 + "ex = " + ex.ToString());
+                            responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
+                        }
                     }
-                    catch (Exception ex)
-                    {
-                        LPLogger.Information("MSISDN=" + BookedMSISDN1 + "ex = " + ex.ToString());
-                        responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
-                    }
+                }
+                else
+                {
+                    number.ReservationStatus = (int)ReservationType.autoCancel;
+                    number.CancelReservationTime = DateTime.Now;
+                    context.SaveChanges();
                 }
             }
         }
@@ -221,33 +231,46 @@ namespace LP.WSC.WindowsHost
             }
             else if (bookedNumberLatest.ReservationStatus == number.ReservationStatus)
             {
-                responseCode = NumberBookingAPIs.UnReserveNumber(BookedMSISDN1);
-                if (responseCode == 0)
+                if (!number.IsMNP)
                 {
-                    try
+                    responseCode = NumberBookingAPIs.UnReserveNumber(BookedMSISDN1);
+                    if (responseCode == 0)
                     {
-                        if (activeNumber != null)
+                        try
                         {
-                            UpdatePromoCode(activeNumber.PromotionID ?? 0);
-                            activeNumber.PromotionID = null;
-                        }
-                        number.ReservationStatus = (int)ReservationType.autoCancel;
-                        number.CancelReservationTime = DateTime.Now;
-                        UpdatePromoCode(number.PromotionID ?? 0);
-                        if (number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2")
-                        {
-                            CancelUserSelectedPlan(number.Registration);
-                        }
-                        context.SaveChanges();
-                        using (VMKSAWSCWindowsHost.NotificationIntegration notification = new VMKSAWSCWindowsHost.NotificationIntegration())
-                        {
-                            notification.CallNotification("CancelReservation", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId);
-                        }
+                            if (activeNumber != null)
+                            {
+                                UpdatePromoCode(activeNumber.PromotionID ?? 0);
+                                activeNumber.PromotionID = null;
+                            }
+                            number.ReservationStatus = (int)ReservationType.autoCancel;
+                            number.CancelReservationTime = DateTime.Now;
+                            //UpdatePromoCode(number.PromotionID ?? 0);
+                            if (number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2")
+                            {
+                                CancelUserSelectedPlan(number.Registration);
+                            }
+                            context.SaveChanges();
+                            using (VMKSAWSCWindowsHost.NotificationIntegration notification = new VMKSAWSCWindowsHost.NotificationIntegration())
+                            {
+                                notification.CallNotification("CancelReservation", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId);
+                            }
 
+                        }
+                        catch (Exception)
+                        {
+                            responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
+                        }
                     }
-                    catch (Exception)
+                }
+                else
+                {
+                    number.ReservationStatus = (int)ReservationType.autoCancel;
+                    number.CancelReservationTime = DateTime.Now;
+                    context.SaveChanges();
+                    using (VMKSAWSCWindowsHost.NotificationIntegration notification = new VMKSAWSCWindowsHost.NotificationIntegration())
                     {
-                        responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
+                        notification.CallNotification("CancelReservationMNP", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId);
                     }
                 }
             }
