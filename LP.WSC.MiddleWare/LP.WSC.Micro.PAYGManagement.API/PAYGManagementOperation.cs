@@ -75,6 +75,7 @@ namespace LP.WSC.Micro.PAYGManagement.API
                     string BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber;
                     if (BookedNumber != null)
                     {
+                        HttpClientContext.Add("AlternativeEmail", BookedNumber);
                         bool serviceStatus = NobillCustomerDetails.GetListCustomerServicesData(BookedNumber, INServiceName, out returnValue);
                         if (returnValue == 0)
                         {

@@ -82,47 +82,55 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
 
                 var bookedNumber = db.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && z.RegId == regId && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).ToList();
                 int responseCode = -1;
-                bool isNumberReserved = false;
+                //bool isNumberReserved = false;
                 foreach (var number in bookedNumber)
                 {
-                    Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
+                    //Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
                     if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && (number.Registration.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase) || number.Registration.DeviceId == DeviceID || number.RegId == regId))
                     {
-                        responseCode = NumberBookingAPIs.UnReserveNumber(MSISDN);
-                        if (responseCode == 0)
+                        if (!number.IsMNP)
                         {
-                            try
+                            responseCode = NumberBookingAPIs.UnReserveNumber(MSISDN);
+                            if (responseCode == 0)
                             {
-                                if (ActiveNumber != null && (number.ReservationStatus == (int)ReservationType.InitialToChangeNumber || number.ReservationStatus == (int)ReservationType.MNPInitial))
+                                try
                                 {
-                                    UpdatePromoCode(ActiveNumber.PromotionID ?? 0);
-                                    ActiveNumber.PromotionID = null;
+                                    if (ActiveNumber != null && (number.ReservationStatus == (int)ReservationType.InitialToChangeNumber || number.ReservationStatus == (int)ReservationType.MNPInitial))
+                                    {
+                                        UpdatePromoCode(ActiveNumber.PromotionID ?? 0);
+                                        ActiveNumber.PromotionID = null;
+                                    }
+                                    //isNumberReserved = true;
+                                    number.ReservationStatus = (int)ReservationType.cancel;
+                                    number.CancelReservationTime = DateTime.Now;
+                                    ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
+                                    //if (MNPNumber != null)
+                                    //{
+                                    //    MNPNumber.ReservationStatus = (int)ReservationType.cancel;
+                                    //    MNPNumber.CancelReservationTime = DateTime.Now;
+                                    //}
+                                    //UpdatePromoCode(number.PromotionID ?? 0);
+                                    db.SaveChanges();
                                 }
-                                isNumberReserved = true;
+
+                                catch (Exception ex)
+                                {
+                                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                                    responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
+                                    number.ReservationStatus = (int)ReservationType.initial;
+                                    db.SaveChanges();
+                                }
+                            }
+                            else
+                            {
                                 number.ReservationStatus = (int)ReservationType.cancel;
                                 number.CancelReservationTime = DateTime.Now;
-                                ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
-                                if (MNPNumber != null)
-                                {
-                                    MNPNumber.ReservationStatus = (int)ReservationType.cancel;
-                                    MNPNumber.CancelReservationTime = DateTime.Now;
-                                }
-                                UpdatePromoCode(number.PromotionID ?? 0);
-                                db.SaveChanges();
-
-
-                            }
-                            catch (Exception ex)
-                            {
-                                LP.WSC.Core.Logs.Logs.Error(ex, null);
-                                responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
-                                number.ReservationStatus = (int)ReservationType.initial;
                                 db.SaveChanges();
                             }
 
                             string CRMNUmberCancellation = ConfigurationManager.AppSettings["CRMNUmberCancellation"];
                             if (user.CustomerID != null)
-                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMNUmberCancellation, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN: " + number.BookedNumber });
+                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMNUmberCancellation, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN: " + number.BookedNumber + " IsMNP: " + number.IsMNP });
                         }
                     }
                 }
