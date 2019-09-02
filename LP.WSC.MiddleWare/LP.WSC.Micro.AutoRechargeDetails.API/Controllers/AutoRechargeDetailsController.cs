@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
         [HttpGet]
         public AutomaticRechargeFromCardResponse AutomaticRechargeFromCard(string MSISDN)
         {
-            //shadi
+            //shadi Change
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
 
