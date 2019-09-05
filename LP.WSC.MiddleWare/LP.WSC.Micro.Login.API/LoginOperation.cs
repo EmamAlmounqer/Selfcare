@@ -642,17 +642,19 @@ namespace LP.WSC.Micro.Login.API
                     return logindata;
                 }
 
-                Registration registration = null;
+                //Registration registration = null;
 
                 if (socialMediaType == SocialMediaType.Apple && SocialLoginResult.email == null)
                 {
-                    registration = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.Registration;
-                    SocialLoginResult.email = registration?.Email;
+                    //registration = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.Registration;
+                    SocialLoginResult.email = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.Registration?.Email;
                 }
                 else
                 {
-                    registration = db.Registration.FirstOrDefault(x => x.Email == SocialLoginResult.email.Trim() && x.TerminationDate != null && !x.IsActive);
+                    //registration = db.Registration.FirstOrDefault(x => x.Email == SocialLoginResult.email.Trim() && x.TerminationDate != null && !x.IsActive);
                 }
+
+                Registration registration = db.Registration.FirstOrDefault(x => x.Email == SocialLoginResult.email.Trim() && x.TerminationDate != null && !x.IsActive);
 
                 if (string.IsNullOrEmpty(SocialLoginResult.email))
                 {
