@@ -29,14 +29,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     [System.Web.Services.WebServiceBindingAttribute(Name="NobillCallsSoap", Namespace="http://tempuri.org/")]
     public partial class NobillCalls : System.Web.Services.Protocols.SoapHttpClientProtocol {
         
-        private System.Threading.SendOrPostCallback RefillCounterByMSISDNAndValueOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback MigrateCustomerOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback CompletePortInOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback ReplacePhoneNumberPortInOperationCompleted;
-        
         private System.Threading.SendOrPostCallback GetAvilableNumbersOperationCompleted;
         
         private System.Threading.SendOrPostCallback ReserveSpecialNumberOperationCompleted;
@@ -106,8 +98,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private System.Threading.SendOrPostCallback TransferFromMainAccountToCounterDifferentAccountOperationCompleted;
         
         private System.Threading.SendOrPostCallback TransferFromCounterToMainDifferentAccountOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback TransferFromCounterToCounterDifferentAccountOperationCompleted;
         
         private System.Threading.SendOrPostCallback AddFNFOnnetNumberOperationCompleted;
         
@@ -255,8 +245,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         private System.Threading.SendOrPostCallback ChargeEventWithAmountOperationCompleted;
         
-        private System.Threading.SendOrPostCallback ChargeEventWithAmountV2OperationCompleted;
-        
         private System.Threading.SendOrPostCallback GetSubscriptionDataByICCIDOperationCompleted;
         
         private System.Threading.SendOrPostCallback AdjustCounterValueByCounterNameOperationCompleted;
@@ -269,6 +257,12 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         private System.Threading.SendOrPostCallback ReserveEventWithAmountOperationCompleted;
         
+        private System.Threading.SendOrPostCallback RefillCounterByMSISDNAndValueOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback MigrateCustomerOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback CompletePortInOperationCompleted;
+        
         private System.Threading.SendOrPostCallback SendSMPPSMSOperationCompleted;
         
         private System.Threading.SendOrPostCallback SendHTTPSMSOperationCompleted;
@@ -280,8 +274,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private System.Threading.SendOrPostCallback CreditEventOperationCompleted;
         
         private System.Threading.SendOrPostCallback ChargeReservedEventOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback CreateDeviationOperationCompleted;
         
         private System.Threading.SendOrPostCallback ChargeReservedEventWithCreditAbilityOperationCompleted;
         
@@ -465,11 +457,13 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         private System.Threading.SendOrPostCallback ReplacePhoneNumberOperationCompleted;
         
+        private System.Threading.SendOrPostCallback ReplacePhoneNumberPortInOperationCompleted;
+        
         private bool useDefaultCredentialsSetExplicitly;
         
         /// <remarks/>
         public NobillCalls() {
-            this.Url = "http://10.4.1.38/NobillAPIs/NobillCalls.asmx";
+            this.Url = "http://10.4.1.48/nobillproxy.digital/NobillCalls.asmx";
             if ((this.IsLocalFileSystemWebService(this.Url) == true)) {
                 this.UseDefaultCredentials = true;
                 this.useDefaultCredentialsSetExplicitly = false;
@@ -502,18 +496,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
                 this.useDefaultCredentialsSetExplicitly = true;
             }
         }
-        
-        /// <remarks/>
-        public event RefillCounterByMSISDNAndValueCompletedEventHandler RefillCounterByMSISDNAndValueCompleted;
-        
-        /// <remarks/>
-        public event MigrateCustomerCompletedEventHandler MigrateCustomerCompleted;
-        
-        /// <remarks/>
-        public event CompletePortInCompletedEventHandler CompletePortInCompleted;
-        
-        /// <remarks/>
-        public event ReplacePhoneNumberPortInCompletedEventHandler ReplacePhoneNumberPortInCompleted;
         
         /// <remarks/>
         public event GetAvilableNumbersCompletedEventHandler GetAvilableNumbersCompleted;
@@ -619,9 +601,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         public event TransferFromCounterToMainDifferentAccountCompletedEventHandler TransferFromCounterToMainDifferentAccountCompleted;
-        
-        /// <remarks/>
-        public event TransferFromCounterToCounterDifferentAccountCompletedEventHandler TransferFromCounterToCounterDifferentAccountCompleted;
         
         /// <remarks/>
         public event AddFNFOnnetNumberCompletedEventHandler AddFNFOnnetNumberCompleted;
@@ -843,9 +822,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         public event ChargeEventWithAmountCompletedEventHandler ChargeEventWithAmountCompleted;
         
         /// <remarks/>
-        public event ChargeEventWithAmountV2CompletedEventHandler ChargeEventWithAmountV2Completed;
-        
-        /// <remarks/>
         public event GetSubscriptionDataByICCIDCompletedEventHandler GetSubscriptionDataByICCIDCompleted;
         
         /// <remarks/>
@@ -864,6 +840,15 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         public event ReserveEventWithAmountCompletedEventHandler ReserveEventWithAmountCompleted;
         
         /// <remarks/>
+        public event RefillCounterByMSISDNAndValueCompletedEventHandler RefillCounterByMSISDNAndValueCompleted;
+        
+        /// <remarks/>
+        public event MigrateCustomerCompletedEventHandler MigrateCustomerCompleted;
+        
+        /// <remarks/>
+        public event CompletePortInCompletedEventHandler CompletePortInCompleted;
+        
+        /// <remarks/>
         public event SendSMPPSMSCompletedEventHandler SendSMPPSMSCompleted;
         
         /// <remarks/>
@@ -880,9 +865,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         public event ChargeReservedEventCompletedEventHandler ChargeReservedEventCompleted;
-        
-        /// <remarks/>
-        public event CreateDeviationCompletedEventHandler CreateDeviationCompleted;
         
         /// <remarks/>
         public event ChargeReservedEventWithCreditAbilityCompletedEventHandler ChargeReservedEventWithCreditAbilityCompleted;
@@ -1158,129 +1140,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         public event ReplacePhoneNumberCompletedEventHandler ReplacePhoneNumberCompleted;
         
         /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/RefillCounterByMSISDNAndValue", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int RefillCounterByMSISDNAndValue(string MSISDN, string csName, string value, string refillReason, out RefillCounterDetails refillCounterDetails) {
-            object[] results = this.Invoke("RefillCounterByMSISDNAndValue", new object[] {
-                        MSISDN,
-                        csName,
-                        value,
-                        refillReason});
-            refillCounterDetails = ((RefillCounterDetails)(results[1]));
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void RefillCounterByMSISDNAndValueAsync(string MSISDN, string csName, string value, string refillReason) {
-            this.RefillCounterByMSISDNAndValueAsync(MSISDN, csName, value, refillReason, null);
-        }
-        
-        /// <remarks/>
-        public void RefillCounterByMSISDNAndValueAsync(string MSISDN, string csName, string value, string refillReason, object userState) {
-            if ((this.RefillCounterByMSISDNAndValueOperationCompleted == null)) {
-                this.RefillCounterByMSISDNAndValueOperationCompleted = new System.Threading.SendOrPostCallback(this.OnRefillCounterByMSISDNAndValueOperationCompleted);
-            }
-            this.InvokeAsync("RefillCounterByMSISDNAndValue", new object[] {
-                        MSISDN,
-                        csName,
-                        value,
-                        refillReason}, this.RefillCounterByMSISDNAndValueOperationCompleted, userState);
-        }
-        
-        private void OnRefillCounterByMSISDNAndValueOperationCompleted(object arg) {
-            if ((this.RefillCounterByMSISDNAndValueCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.RefillCounterByMSISDNAndValueCompleted(this, new RefillCounterByMSISDNAndValueCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/MigrateCustomer", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int MigrateCustomer(string phoneNum) {
-            object[] results = this.Invoke("MigrateCustomer", new object[] {
-                        phoneNum});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void MigrateCustomerAsync(string phoneNum) {
-            this.MigrateCustomerAsync(phoneNum, null);
-        }
-        
-        /// <remarks/>
-        public void MigrateCustomerAsync(string phoneNum, object userState) {
-            if ((this.MigrateCustomerOperationCompleted == null)) {
-                this.MigrateCustomerOperationCompleted = new System.Threading.SendOrPostCallback(this.OnMigrateCustomerOperationCompleted);
-            }
-            this.InvokeAsync("MigrateCustomer", new object[] {
-                        phoneNum}, this.MigrateCustomerOperationCompleted, userState);
-        }
-        
-        private void OnMigrateCustomerOperationCompleted(object arg) {
-            if ((this.MigrateCustomerCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.MigrateCustomerCompleted(this, new MigrateCustomerCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/CompletePortIn", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int CompletePortIn(string phoneNum) {
-            object[] results = this.Invoke("CompletePortIn", new object[] {
-                        phoneNum});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void CompletePortInAsync(string phoneNum) {
-            this.CompletePortInAsync(phoneNum, null);
-        }
-        
-        /// <remarks/>
-        public void CompletePortInAsync(string phoneNum, object userState) {
-            if ((this.CompletePortInOperationCompleted == null)) {
-                this.CompletePortInOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCompletePortInOperationCompleted);
-            }
-            this.InvokeAsync("CompletePortIn", new object[] {
-                        phoneNum}, this.CompletePortInOperationCompleted, userState);
-        }
-        
-        private void OnCompletePortInOperationCompleted(object arg) {
-            if ((this.CompletePortInCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.CompletePortInCompleted(this, new CompletePortInCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ReplacePhoneNumberPortIn", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int ReplacePhoneNumberPortIn(string OldMSISDN, string NewMSISDN) {
-            object[] results = this.Invoke("ReplacePhoneNumberPortIn", new object[] {
-                        OldMSISDN,
-                        NewMSISDN});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void ReplacePhoneNumberPortInAsync(string OldMSISDN, string NewMSISDN) {
-            this.ReplacePhoneNumberPortInAsync(OldMSISDN, NewMSISDN, null);
-        }
-        
-        /// <remarks/>
-        public void ReplacePhoneNumberPortInAsync(string OldMSISDN, string NewMSISDN, object userState) {
-            if ((this.ReplacePhoneNumberPortInOperationCompleted == null)) {
-                this.ReplacePhoneNumberPortInOperationCompleted = new System.Threading.SendOrPostCallback(this.OnReplacePhoneNumberPortInOperationCompleted);
-            }
-            this.InvokeAsync("ReplacePhoneNumberPortIn", new object[] {
-                        OldMSISDN,
-                        NewMSISDN}, this.ReplacePhoneNumberPortInOperationCompleted, userState);
-        }
-        
-        private void OnReplacePhoneNumberPortInOperationCompleted(object arg) {
-            if ((this.ReplacePhoneNumberPortInCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.ReplacePhoneNumberPortInCompleted(this, new ReplacePhoneNumberPortInCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
+        public event ReplacePhoneNumberPortInCompletedEventHandler ReplacePhoneNumberPortInCompleted;
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetAvilableNumbers", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
@@ -2478,49 +2338,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
             if ((this.TransferFromCounterToMainDifferentAccountCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.TransferFromCounterToMainDifferentAccountCompleted(this, new TransferFromCounterToMainDifferentAccountCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/TransferFromCounterToCounterDifferentAccount", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int TransferFromCounterToCounterDifferentAccount(string sourceMsisdn, string destMsisdn, string sourceCounterTypeName, string destCounterTypeName, decimal amount, string reason, string userName, string comment) {
-            object[] results = this.Invoke("TransferFromCounterToCounterDifferentAccount", new object[] {
-                        sourceMsisdn,
-                        destMsisdn,
-                        sourceCounterTypeName,
-                        destCounterTypeName,
-                        amount,
-                        reason,
-                        userName,
-                        comment});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void TransferFromCounterToCounterDifferentAccountAsync(string sourceMsisdn, string destMsisdn, string sourceCounterTypeName, string destCounterTypeName, decimal amount, string reason, string userName, string comment) {
-            this.TransferFromCounterToCounterDifferentAccountAsync(sourceMsisdn, destMsisdn, sourceCounterTypeName, destCounterTypeName, amount, reason, userName, comment, null);
-        }
-        
-        /// <remarks/>
-        public void TransferFromCounterToCounterDifferentAccountAsync(string sourceMsisdn, string destMsisdn, string sourceCounterTypeName, string destCounterTypeName, decimal amount, string reason, string userName, string comment, object userState) {
-            if ((this.TransferFromCounterToCounterDifferentAccountOperationCompleted == null)) {
-                this.TransferFromCounterToCounterDifferentAccountOperationCompleted = new System.Threading.SendOrPostCallback(this.OnTransferFromCounterToCounterDifferentAccountOperationCompleted);
-            }
-            this.InvokeAsync("TransferFromCounterToCounterDifferentAccount", new object[] {
-                        sourceMsisdn,
-                        destMsisdn,
-                        sourceCounterTypeName,
-                        destCounterTypeName,
-                        amount,
-                        reason,
-                        userName,
-                        comment}, this.TransferFromCounterToCounterDifferentAccountOperationCompleted, userState);
-        }
-        
-        private void OnTransferFromCounterToCounterDifferentAccountOperationCompleted(object arg) {
-            if ((this.TransferFromCounterToCounterDifferentAccountCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.TransferFromCounterToCounterDifferentAccountCompleted(this, new TransferFromCounterToCounterDifferentAccountCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -4913,42 +4730,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ChargeEventWithAmountV2", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int ChargeEventWithAmountV2(string msisdn, int eventId, decimal amount, string additionalInfo, out string chargeReference) {
-            object[] results = this.Invoke("ChargeEventWithAmountV2", new object[] {
-                        msisdn,
-                        eventId,
-                        amount,
-                        additionalInfo});
-            chargeReference = ((string)(results[1]));
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void ChargeEventWithAmountV2Async(string msisdn, int eventId, decimal amount, string additionalInfo) {
-            this.ChargeEventWithAmountV2Async(msisdn, eventId, amount, additionalInfo, null);
-        }
-        
-        /// <remarks/>
-        public void ChargeEventWithAmountV2Async(string msisdn, int eventId, decimal amount, string additionalInfo, object userState) {
-            if ((this.ChargeEventWithAmountV2OperationCompleted == null)) {
-                this.ChargeEventWithAmountV2OperationCompleted = new System.Threading.SendOrPostCallback(this.OnChargeEventWithAmountV2OperationCompleted);
-            }
-            this.InvokeAsync("ChargeEventWithAmountV2", new object[] {
-                        msisdn,
-                        eventId,
-                        amount,
-                        additionalInfo}, this.ChargeEventWithAmountV2OperationCompleted, userState);
-        }
-        
-        private void OnChargeEventWithAmountV2OperationCompleted(object arg) {
-            if ((this.ChargeEventWithAmountV2Completed != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.ChargeEventWithAmountV2Completed(this, new ChargeEventWithAmountV2CompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetSubscriptionDataByICCID", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         public int GetSubscriptionDataByICCID(string iccid, out SubscribtionData details) {
             object[] results = this.Invoke("GetSubscriptionDataByICCID", new object[] {
@@ -5148,6 +4929,100 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/RefillCounterByMSISDNAndValue", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int RefillCounterByMSISDNAndValue(string MSISDN, string csName, string value, string refillReason, out RefillCounterDetails refillCounterDetails) {
+            object[] results = this.Invoke("RefillCounterByMSISDNAndValue", new object[] {
+                        MSISDN,
+                        csName,
+                        value,
+                        refillReason});
+            refillCounterDetails = ((RefillCounterDetails)(results[1]));
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void RefillCounterByMSISDNAndValueAsync(string MSISDN, string csName, string value, string refillReason) {
+            this.RefillCounterByMSISDNAndValueAsync(MSISDN, csName, value, refillReason, null);
+        }
+        
+        /// <remarks/>
+        public void RefillCounterByMSISDNAndValueAsync(string MSISDN, string csName, string value, string refillReason, object userState) {
+            if ((this.RefillCounterByMSISDNAndValueOperationCompleted == null)) {
+                this.RefillCounterByMSISDNAndValueOperationCompleted = new System.Threading.SendOrPostCallback(this.OnRefillCounterByMSISDNAndValueOperationCompleted);
+            }
+            this.InvokeAsync("RefillCounterByMSISDNAndValue", new object[] {
+                        MSISDN,
+                        csName,
+                        value,
+                        refillReason}, this.RefillCounterByMSISDNAndValueOperationCompleted, userState);
+        }
+        
+        private void OnRefillCounterByMSISDNAndValueOperationCompleted(object arg) {
+            if ((this.RefillCounterByMSISDNAndValueCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.RefillCounterByMSISDNAndValueCompleted(this, new RefillCounterByMSISDNAndValueCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/MigrateCustomer", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int MigrateCustomer(string phoneNum) {
+            object[] results = this.Invoke("MigrateCustomer", new object[] {
+                        phoneNum});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void MigrateCustomerAsync(string phoneNum) {
+            this.MigrateCustomerAsync(phoneNum, null);
+        }
+        
+        /// <remarks/>
+        public void MigrateCustomerAsync(string phoneNum, object userState) {
+            if ((this.MigrateCustomerOperationCompleted == null)) {
+                this.MigrateCustomerOperationCompleted = new System.Threading.SendOrPostCallback(this.OnMigrateCustomerOperationCompleted);
+            }
+            this.InvokeAsync("MigrateCustomer", new object[] {
+                        phoneNum}, this.MigrateCustomerOperationCompleted, userState);
+        }
+        
+        private void OnMigrateCustomerOperationCompleted(object arg) {
+            if ((this.MigrateCustomerCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.MigrateCustomerCompleted(this, new MigrateCustomerCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/CompletePortIn", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int CompletePortIn(string phoneNum) {
+            object[] results = this.Invoke("CompletePortIn", new object[] {
+                        phoneNum});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void CompletePortInAsync(string phoneNum) {
+            this.CompletePortInAsync(phoneNum, null);
+        }
+        
+        /// <remarks/>
+        public void CompletePortInAsync(string phoneNum, object userState) {
+            if ((this.CompletePortInOperationCompleted == null)) {
+                this.CompletePortInOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCompletePortInOperationCompleted);
+            }
+            this.InvokeAsync("CompletePortIn", new object[] {
+                        phoneNum}, this.CompletePortInOperationCompleted, userState);
+        }
+        
+        private void OnCompletePortInOperationCompleted(object arg) {
+            if ((this.CompletePortInCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.CompletePortInCompleted(this, new CompletePortInCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/SendSMPPSMS", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         public int SendSMPPSMS(string from, string to, string content) {
             object[] results = this.Invoke("SendSMPPSMS", new object[] {
@@ -5339,39 +5214,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
             if ((this.ChargeReservedEventCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.ChargeReservedEventCompleted(this, new ChargeReservedEventCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/CreateDeviation", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int CreateDeviation(string msisdn, string spid, System.DateTime effectiveDateTime) {
-            object[] results = this.Invoke("CreateDeviation", new object[] {
-                        msisdn,
-                        spid,
-                        effectiveDateTime});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void CreateDeviationAsync(string msisdn, string spid, System.DateTime effectiveDateTime) {
-            this.CreateDeviationAsync(msisdn, spid, effectiveDateTime, null);
-        }
-        
-        /// <remarks/>
-        public void CreateDeviationAsync(string msisdn, string spid, System.DateTime effectiveDateTime, object userState) {
-            if ((this.CreateDeviationOperationCompleted == null)) {
-                this.CreateDeviationOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCreateDeviationOperationCompleted);
-            }
-            this.InvokeAsync("CreateDeviation", new object[] {
-                        msisdn,
-                        spid,
-                        effectiveDateTime}, this.CreateDeviationOperationCompleted, userState);
-        }
-        
-        private void OnCreateDeviationOperationCompleted(object arg) {
-            if ((this.CreateDeviationCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.CreateDeviationCompleted(this, new CreateDeviationCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -7475,7 +7317,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/SetPropertyByMSISDN", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int SetPropertyByMSISDN(string customernum, string prpoertyName, string propertyValue) {
+        public int SetPropertyByMSISDN(string customernum, string prpoertyName, bool propertyValue) {
             object[] results = this.Invoke("SetPropertyByMSISDN", new object[] {
                         customernum,
                         prpoertyName,
@@ -7484,12 +7326,12 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
-        public void SetPropertyByMSISDNAsync(string customernum, string prpoertyName, string propertyValue) {
+        public void SetPropertyByMSISDNAsync(string customernum, string prpoertyName, bool propertyValue) {
             this.SetPropertyByMSISDNAsync(customernum, prpoertyName, propertyValue, null);
         }
         
         /// <remarks/>
-        public void SetPropertyByMSISDNAsync(string customernum, string prpoertyName, string propertyValue, object userState) {
+        public void SetPropertyByMSISDNAsync(string customernum, string prpoertyName, bool propertyValue, object userState) {
             if ((this.SetPropertyByMSISDNOperationCompleted == null)) {
                 this.SetPropertyByMSISDNOperationCompleted = new System.Threading.SendOrPostCallback(this.OnSetPropertyByMSISDNOperationCompleted);
             }
@@ -8400,6 +8242,37 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ReplacePhoneNumberPortIn", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int ReplacePhoneNumberPortIn(string OldMSISDN, string NewMSISDN) {
+            object[] results = this.Invoke("ReplacePhoneNumberPortIn", new object[] {
+                        OldMSISDN,
+                        NewMSISDN});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void ReplacePhoneNumberPortInAsync(string OldMSISDN, string NewMSISDN) {
+            this.ReplacePhoneNumberPortInAsync(OldMSISDN, NewMSISDN, null);
+        }
+        
+        /// <remarks/>
+        public void ReplacePhoneNumberPortInAsync(string OldMSISDN, string NewMSISDN, object userState) {
+            if ((this.ReplacePhoneNumberPortInOperationCompleted == null)) {
+                this.ReplacePhoneNumberPortInOperationCompleted = new System.Threading.SendOrPostCallback(this.OnReplacePhoneNumberPortInOperationCompleted);
+            }
+            this.InvokeAsync("ReplacePhoneNumberPortIn", new object[] {
+                        OldMSISDN,
+                        NewMSISDN}, this.ReplacePhoneNumberPortInOperationCompleted, userState);
+        }
+        
+        private void OnReplacePhoneNumberPortInOperationCompleted(object arg) {
+            if ((this.ReplacePhoneNumberPortInCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.ReplacePhoneNumberPortInCompleted(this, new ReplacePhoneNumberPortInCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         public new void CancelAsync(object userState) {
             base.CancelAsync(userState);
         }
@@ -8424,53 +8297,29 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class RefillCounterDetails {
+    public partial class collectionData {
         
-        private string response_codeField;
+        private string keyField;
         
-        private string response_descriptionField;
-        
-        private string new_counterservicekeyField;
-        
-        private string new_valueField;
+        private string[] valuesField;
         
         /// <remarks/>
-        public string response_code {
+        public string key {
             get {
-                return this.response_codeField;
+                return this.keyField;
             }
             set {
-                this.response_codeField = value;
+                this.keyField = value;
             }
         }
         
         /// <remarks/>
-        public string response_description {
+        public string[] values {
             get {
-                return this.response_descriptionField;
+                return this.valuesField;
             }
             set {
-                this.response_descriptionField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string new_counterservicekey {
-            get {
-                return this.new_counterservicekeyField;
-            }
-            set {
-                this.new_counterservicekeyField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string new_value {
-            get {
-                return this.new_valueField;
-            }
-            set {
-                this.new_valueField = value;
+                this.valuesField = value;
             }
         }
     }
@@ -9718,6 +9567,63 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
             }
             set {
                 this.schedulestatusField = value;
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class RefillCounterDetails {
+        
+        private string response_codeField;
+        
+        private string response_descriptionField;
+        
+        private string new_counterservicekeyField;
+        
+        private string new_valueField;
+        
+        /// <remarks/>
+        public string response_code {
+            get {
+                return this.response_codeField;
+            }
+            set {
+                this.response_codeField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string response_description {
+            get {
+                return this.response_descriptionField;
+            }
+            set {
+                this.response_descriptionField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string new_counterservicekey {
+            get {
+                return this.new_counterservicekeyField;
+            }
+            set {
+                this.new_counterservicekeyField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string new_value {
+            get {
+                return this.new_valueField;
+            }
+            set {
+                this.new_valueField = value;
             }
         }
     }
@@ -12091,39 +11997,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class collectionData {
-        
-        private string keyField;
-        
-        private string[] valuesField;
-        
-        /// <remarks/>
-        public string key {
-            get {
-                return this.keyField;
-            }
-            set {
-                this.keyField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string[] values {
-            get {
-                return this.valuesField;
-            }
-            set {
-                this.valuesField = value;
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
-    [System.SerializableAttribute()]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public enum Operators {
         
@@ -12474,118 +12347,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         Adjustment,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    public delegate void RefillCounterByMSISDNAndValueCompletedEventHandler(object sender, RefillCounterByMSISDNAndValueCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class RefillCounterByMSISDNAndValueCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal RefillCounterByMSISDNAndValueCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-        
-        /// <remarks/>
-        public RefillCounterDetails refillCounterDetails {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((RefillCounterDetails)(this.results[1]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    public delegate void MigrateCustomerCompletedEventHandler(object sender, MigrateCustomerCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class MigrateCustomerCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal MigrateCustomerCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    public delegate void CompletePortInCompletedEventHandler(object sender, CompletePortInCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class CompletePortInCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal CompletePortInCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    public delegate void ReplacePhoneNumberPortInCompletedEventHandler(object sender, ReplacePhoneNumberPortInCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class ReplacePhoneNumberPortInCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal ReplacePhoneNumberPortInCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
     }
     
     /// <remarks/>
@@ -13613,32 +13374,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private object[] results;
         
         internal TransferFromCounterToMainDifferentAccountCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    public delegate void TransferFromCounterToCounterDifferentAccountCompletedEventHandler(object sender, TransferFromCounterToCounterDifferentAccountCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class TransferFromCounterToCounterDifferentAccountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal TransferFromCounterToCounterDifferentAccountCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }
@@ -15848,40 +15583,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    public delegate void ChargeEventWithAmountV2CompletedEventHandler(object sender, ChargeEventWithAmountV2CompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class ChargeEventWithAmountV2CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal ChargeEventWithAmountV2CompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-        
-        /// <remarks/>
-        public string chargeReference {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((string)(this.results[1]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetSubscriptionDataByICCIDCompletedEventHandler(object sender, GetSubscriptionDataByICCIDCompletedEventArgs e);
     
     /// <remarks/>
@@ -16078,6 +15779,92 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void RefillCounterByMSISDNAndValueCompletedEventHandler(object sender, RefillCounterByMSISDNAndValueCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class RefillCounterByMSISDNAndValueCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal RefillCounterByMSISDNAndValueCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public RefillCounterDetails refillCounterDetails {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((RefillCounterDetails)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void MigrateCustomerCompletedEventHandler(object sender, MigrateCustomerCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class MigrateCustomerCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal MigrateCustomerCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void CompletePortInCompletedEventHandler(object sender, CompletePortInCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class CompletePortInCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal CompletePortInCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void SendSMPPSMSCompletedEventHandler(object sender, SendSMPPSMSCompletedEventArgs e);
     
     /// <remarks/>
@@ -16227,32 +16014,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private object[] results;
         
         internal ChargeReservedEventCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    public delegate void CreateDeviationCompletedEventHandler(object sender, CreateDeviationCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class CreateDeviationCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal CreateDeviationCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }
@@ -18963,6 +18724,32 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private object[] results;
         
         internal ReplacePhoneNumberCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void ReplacePhoneNumberPortInCompletedEventHandler(object sender, ReplacePhoneNumberPortInCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class ReplacePhoneNumberPortInCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal ReplacePhoneNumberPortInCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }
