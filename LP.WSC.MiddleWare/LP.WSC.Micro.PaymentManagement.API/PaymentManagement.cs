@@ -274,26 +274,27 @@ namespace LP.WSC.Micro.PaymentManagement.API
 
                     if (servicepayment != null)
                     {
+
+                        servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
+
+                        RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp)
+                            rechargeaccountbalance.ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
+
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment)
+                        {
+                            servicepayment.IsConfirmed = true;
+                            servicepayment.IsServiceDelivered = true;
+                            List<OneTimeRechargeByCardLog> recharges = db.OneTimeRechargeByCardLog.Where(r => r.ServicePaymentId == servicepayment.ID).ToList();
+                            foreach (var recharge in recharges)
+                            {
+                                recharge.Status = 3;
+                            }
+                        }
+
                         PlanTransactionHistory PlanTransactionHistory = db.PlanTransactionHistory.FirstOrDefault(x => x.PaymentTransactionsID == servicepayment.PaymentTransactionId);
                         using (POPlanServices POPlanServices = new POPlanServices())
                         {
-                            servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
-
-                            RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
-                            if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp)
-                                rechargeaccountbalance.ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
-
-                            if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment)
-                            {
-                                servicepayment.IsConfirmed = true;
-                                servicepayment.IsServiceDelivered = true;
-                                List<OneTimeRechargeByCardLog> recharges = db.OneTimeRechargeByCardLog.Where(r => r.ServicePaymentId == servicepayment.ID).ToList();
-                                foreach (var recharge in recharges)
-                                {
-                                    recharge.Status = 3;
-                                }
-                            }
-
                             planservices.NotifyOnlinePaymentSREProcessStartAsync(servicepayment.MSISDN, servicepayment.ServiceId, PlanTransactionHistory?.PlanID?.ToIntegerList(), out resultCode);
                             if (PlanTransactionHistory != null)
                             {
