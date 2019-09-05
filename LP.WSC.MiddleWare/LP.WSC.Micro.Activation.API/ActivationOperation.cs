@@ -105,82 +105,90 @@ namespace LP.WSC.Micro.Activation.API
 
         public DataContract.Activations.booleanResult SIM(bool IsESIM, string IMSI)
         {
+            int ValidateSimCardResponse=0;
             DataContract.Activations.booleanResult tokenResult = new DataContract.Activations.booleanResult();
-            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            int regId =Convert.ToInt32(ClientContext.Instance["RegId"]);
+
             if (regId != 0)
             {
 
                 using (WSCEntities db = new WSCEntities())
                 {
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
-                    Booked_Numbers UserBookedNumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 1 && x.BookingExpiryDate > DateTime.Now);
-                    if (UserBookedNumber != null) { 
-                    using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                    Booked_Numbers UserBookedNumber = UserRegistration.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || (x.ReservationStatus == 3 && x.BookingStatus == 0)) && x.BookingExpiryDate > DateTime.Now);
+                    if (UserBookedNumber != null)
                     {
-                        var Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = UserRegistration.ProductCode });
-
-                        if (Result.ResponseCode == 0)
+                        using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                         {
-
-
-                            List<ESimDetails> usereSimDetails = db.ESimDetails.Where(x => x.RegID == regId).ToList();
-                            usereSimDetails.ForEach(x => x.IsValid = false);
-                            if (IsESIM == true && IMSI == null)
+                            if (!IsESIM)
                             {
-                                ESimDetails eSimDetails = (new ESimDetails
+                                var  Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = UserRegistration.ProductCode });
+                                ValidateSimCardResponse = Result.ResponseCode;
+                            }
+
+
+                            if (ValidateSimCardResponse==0 )
+                            {
+
+
+                                List<ESimDetails> usereSimDetails = db.ESimDetails.Where(x => x.RegID == regId).ToList();
+                                usereSimDetails.ForEach(x => x.IsValid = false);
+                                if (IsESIM == true && IMSI == null)
                                 {
-                                    RegID = regId,
-                                    //IMSI = IMSI,
-                                    IsValid = true,
-                                    IsESIM = IsESIM,
-                                    BookedNumberID= UserBookedNumber.ID
-                                });
-                                db.ESimDetails.Add(eSimDetails);
-                                db.SaveChanges();
+                                    ESimDetails eSimDetails = (new ESimDetails
+                                    {
+                                        RegID = regId,
+                                        //IMSI = IMSI,
+                                        IsValid = true,
+                                        IsESIM = IsESIM,
+                                        BookedNumberID = UserBookedNumber.ID
+                                    });
+                                    db.ESimDetails.Add(eSimDetails);
+                                    db.SaveChanges();
+                                }
+                                else
+                                {
+                                    ESimDetails eSimDetails = (new ESimDetails
+                                    {
+                                        RegID = regId,
+                                        IMSI = IMSI,
+                                        IsValid = true,
+                                        IsESIM = IsESIM,
+                                        BookedNumberID = UserBookedNumber.ID
+                                    });
+                                    db.ESimDetails.Add(eSimDetails);
+                                    db.SaveChanges();
+                                }
+                                tokenResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             }
                             else
                             {
-                                ESimDetails eSimDetails = (new ESimDetails
+                                switch (ValidateSimCardResponse)
                                 {
-                                    RegID = regId,
-                                    IMSI = IMSI,
-                                    IsValid = true,
-                                    IsESIM = IsESIM,
-                                    BookedNumberID = UserBookedNumber.ID
-                                });
-                                db.ESimDetails.Add(eSimDetails);
-                                db.SaveChanges();
-                            }
-                            tokenResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                        }
-                        else
-                        {
-                            switch (Result.ResponseCode)
-                            {
-                                case 1:
-                                    tokenResult.Response = (new ValidationMsg())[ResponseCode.EmptySIM].Result;
-                                    return tokenResult;
-                                case 2:
-                                    tokenResult.Response = (new ValidationMsg())[ResponseCode.SIMIsNotAssociated].Result;
-                                    return tokenResult;
-                                case 3:
-                                    tokenResult.Response = (new ValidationMsg())[ResponseCode.InValidSIMFormat].Result;
-                                    return tokenResult;
-                                case 4:
-                                    tokenResult.Response = (new ValidationMsg())[ResponseCode.SIMIsActive].Result;
-                                    return tokenResult;
-                                case 5:
-                                    tokenResult.Response = (new ValidationMsg())[ResponseCode.SIMNotAllocatedForSelfActivation].Result;
-                                    return tokenResult;
-                                default:
-                                    tokenResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                                    return tokenResult;
+                                    case 1:
+                                        tokenResult.Response = (new ValidationMsg())[ResponseCode.EmptySIM].Result;
+                                        return tokenResult;
+                                    case 2:
+                                        tokenResult.Response = (new ValidationMsg())[ResponseCode.SIMIsNotAssociated].Result;
+                                        return tokenResult;
+                                    case 3:
+                                        tokenResult.Response = (new ValidationMsg())[ResponseCode.InValidSIMFormat].Result;
+                                        return tokenResult;
+                                    case 4:
+                                        tokenResult.Response = (new ValidationMsg())[ResponseCode.SIMIsActive].Result;
+                                        return tokenResult;
+                                    case 5:
+                                        tokenResult.Response = (new ValidationMsg())[ResponseCode.SIMNotAllocatedForSelfActivation].Result;
+                                        return tokenResult;
+                                    default:
+                                        tokenResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                        return tokenResult;
 
+                                }
                             }
                         }
-                    }
 
-                    return tokenResult;
+                        return tokenResult;
                     }
                     else
                     {
@@ -241,7 +249,7 @@ namespace LP.WSC.Micro.Activation.API
             AbsherDetails AbsherDetail = null;
             ESimDetails EsimDetail = null;
             List<FulfillmentPreRequisites> ListOfFulfillmentPreRequisites = new List<FulfillmentPreRequisites>();
-            int DeliveryOperation =0;
+            int DeliveryOperation = 0;
             POPlanServices POPlanServices = new POPlanServices();
             ResultCode resultCode = new ResultCode();
             ConfirmationResponse ConfirmationResult = null;
@@ -280,7 +288,7 @@ namespace LP.WSC.Micro.Activation.API
                         ConfirmationResult = new ConfirmationResponse();
                         ConfirmationResult.TotalAmountVatIncluded = 0;
                     }
-                    
+
                     var creditCardInfoclient = new RestClient(_creditCardInfoAPIURL);
                     var creditCardInforequest = new RestRequest(Method.GET);
                     creditCardInforequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
@@ -324,14 +332,14 @@ namespace LP.WSC.Micro.Activation.API
                             }
                         }
 
-                        bool ifUserHadServicePaymentId = db.UserSelectedPlan.Any(x => x.RegId == regId && x.ServicePayment != null);
+                        var ifUserHadServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.ServicePaymentId != null);
 
-                        if (ifUserHadServicePaymentId)
+                        if (ifUserHadServicePaymentId != null)
                         {
                             userServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.ServicePayment != null).ServicePaymentId ?? 0;
                             isPlansPaid = db.ServicePayment.Any(x => x.ID == userServicePaymentId && /*x.PaymentStatus == 4*/ x.IsConfirmed == true);
                         }
-                         ListOfFulfillmentPreRequisites = db.FulfillmentPreRequisites.Select(x => x).ToList<FulfillmentPreRequisites>();
+                        ListOfFulfillmentPreRequisites = db.FulfillmentPreRequisites.Select(x => x).ToList<FulfillmentPreRequisites>();
                         Registration user = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
 
                         List<Booked_Numbers> userbookedNumber = user.Booked_Numbers.Where(x => x.RegId == user.ID).ToList<Booked_Numbers>();
@@ -343,8 +351,9 @@ namespace LP.WSC.Micro.Activation.API
                         AbsherDetail = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now);
                     }
 
-                    }
-                using (WSCEntities db = new WSCEntities()) { 
+                }
+                using (WSCEntities db = new WSCEntities())
+                {
 
                     List<ActivationModules> _activationModules = db.ActivationModules.Select(x => x).ToList();
                     List<ProcessFulfuilments> processFulfuilments = db.ProcessFulfuilments.Select(x => x).ToList();
@@ -353,7 +362,7 @@ namespace LP.WSC.Micro.Activation.API
                     else { isfulfilledForSim = true; }
                     if (AbsherDetail == null) { AbsherDetail = new AbsherDetails(); }
                     else { isfulfilledForAbsher = true; }
-                  
+
                     foreach (var _activationModule in _activationModules)
                     {
                         LP.WSC.Micro.DataContract.Activations.modules _modules = new LP.WSC.Micro.DataContract.Activations.modules();
@@ -367,203 +376,202 @@ namespace LP.WSC.Micro.Activation.API
                         {
                             bool IfRequiredFulfuilment = _activationModuleFulfuilments.Any(x => x.ProcessFulfuilmentID == _processFulfuilments.ID && x.ActivationModuleID == _modules.ID);
                             if (IfRequiredFulfuilment)
-                            { 
-                           
-                            LP.WSC.Micro.DataContract.Activations.Fulfuilments _fulfuilments = new LP.WSC.Micro.DataContract.Activations.Fulfuilments();
-                            _fulfuilments.Id = _processFulfuilments.ID;
-                            _fulfuilments.Key = _processFulfuilments.Key;
-                            _fulfuilments.Mandatory = _activationModuleFulfuilments.FirstOrDefault(x=>x.ProcessFulfuilmentID == _processFulfuilments.ID && x.ActivationModuleID == _modules.ID).IsMandotry;
-
-                            if (IncludeCustomerData)
                             {
-                                if (_fulfuilments.Id == (int)eFulfilment.Sim)
+
+                                LP.WSC.Micro.DataContract.Activations.Fulfuilments _fulfuilments = new LP.WSC.Micro.DataContract.Activations.Fulfuilments();
+                                _fulfuilments.Id = _processFulfuilments.ID;
+                                _fulfuilments.Key = _processFulfuilments.Key;
+                                _fulfuilments.Mandatory = _activationModuleFulfuilments.FirstOrDefault(x => x.ProcessFulfuilmentID == _processFulfuilments.ID && x.ActivationModuleID == _modules.ID).IsMandotry;
+
+                                if (IncludeCustomerData)
                                 {
-                                    if (_fulfuilments.Mandatory)
-
+                                    if (_fulfuilments.Id == (int)eFulfilment.Sim)
                                     {
-                                        mandatoryCounter = +1;
+                                        if (_fulfuilments.Mandatory)
 
-                                       isfulfilledForSim= _modules.IsFulfilled ;
+                                        {
+                                            mandatoryCounter = +1;
+
+                                            _modules.IsFulfilled = isfulfilledForSim;
+
+                                        }
+                                        _fulfuilments.IsFulfilled = isfulfilledForSim;
+                                        _fulfuilments.Data =
+
+                                         new data
+                                         {
+                                             IsESimSelected = EsimDetail.IsESIM ?? false,
+                                             IMSI = string.IsNullOrEmpty(EsimDetail.IMSI) ? "" : EsimDetail.IMSI
+
+                                         };
+
+
+                                        if (isfulfilledForSim) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                        else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
+
 
                                     }
-                                    _fulfuilments.IsFulfilled = isfulfilledForSim;
-                                    _fulfuilments.Data =
-
-                                     new data
-                                     {
-                                         IsESimSelected = EsimDetail.IsESIM ?? false,
-                                         IMSI = string.IsNullOrEmpty(EsimDetail.IMSI) ? "" : EsimDetail.IMSI
-
-                                     };
-
-
-                                    if (isfulfilledForSim) _fulfuilments.ModuleState = (int)eModuleState.Completed;
-                                    else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
-
-
-                                }
-                                else if (_fulfuilments.Id == (int)eFulfilment.Payment)
-                                {
-                                    if (_fulfuilments.Mandatory)
-
+                                    else if (_fulfuilments.Id == (int)eFulfilment.Payment)
                                     {
-                                        mandatoryCounter = +1;
-                                        isPlansPaid= _modules.IsFulfilled ;
-                                        
-                                    }
-                                    _fulfuilments.IsFulfilled = isPlansPaid;
-                                    _fulfuilments.Data =
+                                        if (_fulfuilments.Mandatory)
 
-                                    new data
-                                    {
-                                        TotalCost = ConfirmationResult.TotalAmountVatIncluded,
-                                        CardNumber = string.IsNullOrEmpty(CreditCardInfo.CARDNO) ? "" : CreditCardInfo.CARDNO,
-                                        CardExpiry = CreditCardInfo.ExpiryDate ?? "",
-                                        IsPaid = isPlansPaid/*db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == flowStatusFlagsIsPlanPaid.ToLower())?.Value)*/
-                                    };
+                                        {
+                                            mandatoryCounter = +1;
+                                            _modules.IsFulfilled = isPlansPaid;
 
-                                    if (isPlansPaid) _fulfuilments.ModuleState = (int)eModuleState.Completed;
-                                    else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
+                                        }
+                                        _fulfuilments.IsFulfilled = isPlansPaid;
+                                        _fulfuilments.Data =
 
+                                        new data
+                                        {
+                                            TotalCost = ConfirmationResult.TotalAmountVatIncluded,
+                                            CardNumber = string.IsNullOrEmpty(CreditCardInfo.CARDNO) ? "" : CreditCardInfo.CARDNO,
+                                            CardExpiry = CreditCardInfo.ExpiryDate ?? "",
+                                            IsPaid = isPlansPaid/*db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == flowStatusFlagsIsPlanPaid.ToLower())?.Value)*/
+                                        };
 
-                                }
-                                else if (_fulfuilments.Id == (int)eFulfilment.Absher)
-                                {
-                                    if (_fulfuilments.Mandatory)
+                                        if (isPlansPaid) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                        else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
 
-                                    {
-                                        mandatoryCounter = +1;
-                                        isfulfilledForAbsher=_modules.IsFulfilled ;
-
-                                       
 
                                     }
-                                    _fulfuilments.IsFulfilled = isfulfilledForAbsher;
-                                    _fulfuilments.Data =
-
-                                    new data
+                                    else if (_fulfuilments.Id == (int)eFulfilment.Absher)
                                     {
-                                        Token = string.IsNullOrEmpty(AbsherDetail.Token) ? "" : AbsherDetail.Token,
-                                        ExpiryDate = (AbsherDetail.ExpiryTime).ToWSCFormat() ?? "",
-                                        IsValid = isValidToken,
+                                        if (_fulfuilments.Mandatory)
+
+                                        {
+                                            mandatoryCounter = +1;
+                                            _modules.IsFulfilled = isfulfilledForAbsher;
 
 
-                                    };
 
-                                    if (isfulfilledForAbsher) _fulfuilments.ModuleState = (int)eModuleState.Completed;
-                                    else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
+                                        }
+                                        _fulfuilments.IsFulfilled = isfulfilledForAbsher;
+                                        _fulfuilments.Data =
+
+                                        new data
+                                        {
+                                            Token = string.IsNullOrEmpty(AbsherDetail.Token) ? "" : AbsherDetail.Token,
+                                            ExpiryDate = (AbsherDetail.ExpiryTime).ToWSCFormat() ?? "",
+                                            IsValid = isValidToken,
 
 
-                                }
+                                        };
 
-                                else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery /*&& _activationModule.Name == "Full digital"*/)
-                                {
+                                        if (isfulfilledForAbsher) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                        else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
 
-                                    if (_fulfuilments.Mandatory)
-
-                                    {
-                                        mandatoryCounter = +1;
-                                        //f (isfulfilledForAbsher) _modules.IsFulfilled = true;
-
-                                        _modules.IsFulfilled = false;
 
                                     }
 
-                                    _fulfuilments.Data = new data
+                                    else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery /*&& _activationModule.Name == "Full digital"*/)
                                     {
-                                        Operation = DeliveryOperation
-                                    };
 
-                                    _fulfuilments.ModuleState = (int)eModuleState.Disabled;
+                                        if (_fulfuilments.Mandatory)
 
-                                }
-                                else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery /*&& _activationModule.Name == "Full digital"*/)
-                                {
-                                    
-                                    if (_fulfuilments.Mandatory)
+                                        {
+                                            mandatoryCounter = +1;
 
-                                    {
-                                        mandatoryCounter = +1;
-                                        //if (isfulfilledForAbsher) _modules.IsFulfilled = true;
 
-                                        _modules.IsFulfilled = false;
                                         }
 
-                                    _fulfuilments.IsFulfilled = isfulfilledForAbsher;
+                                        if (DeliveryOperation == 3) _modules.IsFulfilled = true;
+                                        else _modules.IsFulfilled = false;
+                                        _fulfuilments.Data = new data
+                                        {
+                                            Operation = DeliveryOperation
+                                        };
 
-                                        
-                                    _fulfuilments.Data = new data
+                                        _fulfuilments.ModuleState = (int)eModuleState.Disabled;
+
+                                    }
+                                    else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery)
                                     {
-                                        Operation = DeliveryOperation
+
+                                        if (_fulfuilments.Mandatory)
+
+                                        {
+                                            mandatoryCounter = +1;
+
+                                        }
+
+                                        if (DeliveryOperation == 3) _modules.IsFulfilled = true;
+                                        else _modules.IsFulfilled = false;
+
+
+                                        _fulfuilments.Data = new data
+                                        {
+                                            Operation = DeliveryOperation
+                                        };
+
+                                        _fulfuilments.ModuleState = (int)eModuleState.Disabled;
+
+
+                                    }
+
+                                }
+                                else
+                                {
+                                    _fulfuilments.Data = new data();
+
+                                    if (_fulfuilments.Id == (int)eFulfilment.Sim)
+                                    {
+                                        if (isfulfilledForSim) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                        else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
+                                    }
+
+                                    else if (_fulfuilments.Id == (int)eFulfilment.Payment)
+                                    {
+                                        if (isPlansPaid) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                        else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
+                                    }
+
+                                    else if (_fulfuilments.Id == (int)eFulfilment.Payment)
+                                    {
+                                        if (isPlansPaid) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                        else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
+                                    }
+                                    else if (_fulfuilments.Id == (int)eFulfilment.Absher)
+                                    {
+                                        if (isfulfilledForAbsher) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                        else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
+                                    }
+                                    else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery)
+                                    {
+                                        _fulfuilments.ModuleState = (int)eModuleState.Enabled;
+                                    }
+                                    else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery)
+                                    {
+                                        _fulfuilments.ModuleState = (int)eModuleState.Enabled;
+                                    }
+
+                                    if (_fulfuilments.Mandatory)
+                                    {
+                                        mandatoryCounter = +1;
+
+                                        isfulfilledForSim = _modules.IsFulfilled;
+
+
+                                    };
+                                    if (_fulfuilments.Mandatory)
+                                    {
+                                        mandatoryCounter = +1;
+                                        isPlansPaid = _modules.IsFulfilled;
+
                                     };
 
-                                    _fulfuilments.ModuleState = (int)eModuleState.Disabled;
-                                    
+                                    if (_fulfuilments.Mandatory)
 
+                                    {
+                                        mandatoryCounter = +1;
+                                        isfulfilledForAbsher = _modules.IsFulfilled;
+                                    };
                                 }
 
-                            }
-                            else
-                            {
-                                _fulfuilments.Data = new data();
-
-                                if (_fulfuilments.Id == (int)eFulfilment.Sim)
-                                {
-                                    if (isfulfilledForSim) _fulfuilments.ModuleState = (int)eModuleState.Completed;
-                                    else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
-                                }
-
-                                else if (_fulfuilments.Id == (int)eFulfilment.Payment)
-                                {
-                                    if (isPlansPaid) _fulfuilments.ModuleState = (int)eModuleState.Completed;
-                                    else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
-                                }
-
-                                else if (_fulfuilments.Id == (int)eFulfilment.Payment)
-                                {
-                                    if (isPlansPaid) _fulfuilments.ModuleState = (int)eModuleState.Completed;
-                                    else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
-                                }
-                                else if (_fulfuilments.Id == (int)eFulfilment.Absher)
-                                {
-                                    if (isfulfilledForAbsher) _fulfuilments.ModuleState = (int)eModuleState.Completed;
-                                    else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
-                                }
-                                else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery)
-                                {
-                                    _fulfuilments.ModuleState = (int)eModuleState.Enabled;
-                                }
-                                else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery)
-                                {
-                                    _fulfuilments.ModuleState = (int)eModuleState.Enabled;
-                                }
-
-                                if (_fulfuilments.Mandatory)
-                                {
-                                    mandatoryCounter = +1;
-
-                                     isfulfilledForSim= _modules.IsFulfilled ;
-
-
-                                };
-                                if (_fulfuilments.Mandatory)
-                                {
-                                    mandatoryCounter = +1;
-                                     isPlansPaid =_modules.IsFulfilled ;
-
-                                };
-
-                                if (_fulfuilments.Mandatory)
-
-                                {
-                                    mandatoryCounter = +1;
-                                    isfulfilledForAbsher= _modules.IsFulfilled ;
-                                };
+                                listOfFulfuilments.Add(_fulfuilments);
                             }
 
-                            listOfFulfuilments.Add(_fulfuilments);
-                            }
-                            
                         }
                         if (mandatoryCounter == 0) _modules.IsFulfilled = true;
                         _modules.Fulfilments = listOfFulfuilments;
@@ -593,15 +601,15 @@ namespace LP.WSC.Micro.Activation.API
                                             Fulfillment.ModuleState = _preRequisite.InitialStateId ?? 0;
                                         }
                                     }
-                                   
+
                                 }
                             }
                         }
                         listOfFulfuilments = new List<Fulfuilments>();
                         mandatoryCounter = 0;
                     }
-                 
-                    }
+
+                }
                 modules.Modules = listOfModules;
                 modules.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return modules;
@@ -612,7 +620,7 @@ namespace LP.WSC.Micro.Activation.API
                 return modules;
             }
         }
-    
+
         public SelfActivationResponse Activation()
         {
             decimal paymentAmount = 0;
@@ -628,85 +636,93 @@ namespace LP.WSC.Micro.Activation.API
             using (WSCEntities db = new WSCEntities())
             {
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
-                Booked_Numbers UserCommitNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 0 && x.BookingExpiryDate>=DateTime.Now );
+                Booked_Numbers UserCommitNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3 && x.BookingStatus == 0) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
                 CustomerEligibililty customerEligibililtyDetails = user.CustomerEligibililty;
-                if (customerEligibililtyDetails != null) { 
-                if (UserCommitNumber != null)
+                if (customerEligibililtyDetails != null)
                 {
-                    string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now).Token ?? "";
-                    if (absherToken != "")
+                    if (UserCommitNumber != null)
                     {
-                        ESimDetails _eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true  );
-                        if (_eSimDetails != null)
+                        string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now).Token ?? "";
+                        if (absherToken != "")
                         {
-                            userIMSI = _eSimDetails.IMSI;
-                            isESIM = _eSimDetails.IsESIM ?? false;
+                            ESimDetails _eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
+                            if (_eSimDetails != null)
+                            {
+                                userIMSI = _eSimDetails.IMSI;
+                                isESIM = _eSimDetails.IsESIM ?? false;
                                 //if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == flowStatusFlagsIsPlanPaid.ToLower())?.Value))
                                 //{
                                 var ifUserHadServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.ServicePaymentId != null);
 
-                            // int userPlans = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.ServicePayment != null).ServicePaymentId??0;
-                            if (ifUserHadServicePaymentId !=null)
-                            {
-                                userServicePaymentId = ifUserHadServicePaymentId.ServicePaymentId??0;
-                                isPlansPaid = db.ServicePayment.Any(x => x.ID == userServicePaymentId && /*x.PaymentStatus == 4*/ x.IsConfirmed == true && x.RegId == user.ID);
-                                // bool usePlansAmount = db.ServicePayment.Any(x => x.ID == userServicePaymentId && x.PaymentStatus==4);
-                                if (isPlansPaid)
+                                // int userPlans = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.ServicePayment != null).ServicePaymentId??0;
+                                if (ifUserHadServicePaymentId != null)
                                 {
-                                    using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                                    userServicePaymentId = ifUserHadServicePaymentId.ServicePaymentId ?? 0;
+                                    isPlansPaid = db.ServicePayment.Any(x => x.ID == userServicePaymentId && /*x.PaymentStatus == 4*/ x.IsConfirmed == true && x.RegId == user.ID);
+                                    // bool usePlansAmount = db.ServicePayment.Any(x => x.ID == userServicePaymentId && x.PaymentStatus==4);
+                                    if (isPlansPaid)
                                     {
+                                        using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                                        {
                                             ActivationService.EngineLanguage language;
                                             string lang = HttpClientContext.Get("Lang").ToLower();
                                             if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
                                             else language = ActivationService.EngineLanguage.Local;
-                                            var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest { Email = user.Email, IDNumber = customerEligibililtyDetails.IDNumber, IDTypeCode = customerEligibililtyDetails.IDType, CountryCode = customerEligibililtyDetails.NationalityID, MSISDN = UserCommitNumber.BookedNumber, IAMToken = absherToken, IsESIMActivation = isESIM, Brand = ActivationService.BrandsEnum.Virgin, Address = customerEligibililtyDetails.CityID, RatePlan = "PrePaid", IsDefaultSubscription = true , Language = language, KitID = userIMSI ?? null, MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn { ContactNumber=UserCommitNumber.MNPContactNumber,MSISDN= UserCommitNumber.BookedNumber,OperatorID= UserCommitNumber.OperatorId??0,IsPortIn=true } : new ActivationService.MNPPortIn() });
-                                        if (Results.IsSuccess == true)
-                                        {
-                                            selfActivation.SMDP_URL = Results.ExtensionData.ToString();
+                                            var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest { Email = user.Email, IDNumber = customerEligibililtyDetails.IDNumber, IDTypeCode = customerEligibililtyDetails.IDType, CountryCode = customerEligibililtyDetails.NationalityID, MSISDN = UserCommitNumber.BookedNumber, IAMToken = absherToken, IsESIMActivation = isESIM, Brand = ActivationService.BrandsEnum.Virgin, CityID = Convert.ToInt32(customerEligibililtyDetails.CityID), Address = string.Empty, RatePlan = "PrePaid", IsDefaultSubscription = true, Language = language, KitID = userIMSI ?? null, MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn { ContactNumber = UserCommitNumber.MNPContactNumber, MSISDN = UserCommitNumber.BookedNumber, OperatorID = UserCommitNumber.OperatorId ?? 0, IsPortIn = true } : new ActivationService.MNPPortIn() });
+                                            if (Results.IsSuccess == true)
+                                            {
+                                                if (isESIM)
+                                                {
+                                                    selfActivation.SMDP_URL = Results.ESIMData.SMDP_URL;
+                                                }
+                                                else
+                                                {
+                                                    selfActivation.SMDP_URL = string.Empty;
+                                                }
+                                            }
+                                            else
+                                            {
+                                                selfActivation.Response.ErrorMessage = Results.ResponseMessage;
+                                                return selfActivation;
+                                            }
                                         }
-                                        else
-                                        {
-                                            selfActivation.Response.ErrorMessage = Results.ResponseMessage;
-                                            return selfActivation;
-                                        }
+
+                                        selfActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                        return selfActivation;
+                                    }
+                                    else
+                                    {
+                                        selfActivation.Response = (new ValidationMsg())[ResponseCode.PlansNotPaid].Result;
+                                        return selfActivation;
                                     }
 
-                                    selfActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                    return selfActivation;
                                 }
                                 else
                                 {
                                     selfActivation.Response = (new ValidationMsg())[ResponseCode.PlansNotPaid].Result;
                                     return selfActivation;
+
                                 }
+                                //}
 
                             }
                             else
                             {
-                                selfActivation.Response = (new ValidationMsg())[ResponseCode.PlansNotPaid].Result;
+                                selfActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveIMSI].Result;
                                 return selfActivation;
-
                             }
-                            //}
-
                         }
                         else
                         {
-                            selfActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveIMSI].Result;
+                            selfActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
                             return selfActivation;
                         }
                     }
                     else
                     {
-                        selfActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                        selfActivation.Response = (new ValidationMsg())[ResponseCode.NoAvailablePhoneNumbersFound].Result;
                         return selfActivation;
                     }
-                }
-                else
-                {
-                    selfActivation.Response = (new ValidationMsg())[ResponseCode.NoAvailablePhoneNumbersFound].Result;
-                    return selfActivation;
-                }
                 }
                 else
                 {

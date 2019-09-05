@@ -716,8 +716,9 @@ namespace LP.WSC.Micro.Family
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                 string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 int FatherRegidInt = int.Parse(FatherRegid);
-                var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
-                var RegidByEmail = db.Registration.FirstOrDefault(x => x.Email == Email);
+                List<Registration> UserRegistrations = db.Registration.Where(x => x.ID == FatherRegidInt || x.Email == Email).ToList<Registration>();
+                var FatherRegistration = UserRegistrations.FirstOrDefault(x => x.ID == FatherRegidInt );
+                var RegidByEmail = UserRegistrations.FirstOrDefault(x => x.Email == Email);
                 if (RegidByEmail == null)
                 {
                     responseCode = 7;

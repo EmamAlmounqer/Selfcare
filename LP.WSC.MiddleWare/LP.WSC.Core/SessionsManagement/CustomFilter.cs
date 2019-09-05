@@ -138,7 +138,14 @@ namespace LP.WSC.Core.SessionsManagement
         public override void OnActionExecuted(HttpActionExecutedContext filterContext)
         {
             var MethodName = filterContext.Request.RequestUri.Segments[filterContext.Request.RequestUri.Segments.Length - 1];
-            var ControllerName = filterContext.Request.RequestUri.Segments[filterContext.Request.RequestUri.Segments.Length - 3];
+            var ControllerName = string.Empty;
+            try
+            {
+                 ControllerName = filterContext.Request.RequestUri.Segments[filterContext.Request.RequestUri.Segments.Length - 3];
+            }
+            catch
+            { }
+
             AfterCall(MethodName, ControllerName);
             //ClientContext.ClearSession(HttpClientContext.Get("APISessionId")?.ToString());
             //CallContext.FreeNamedDataSlot("apisessionid");
@@ -169,9 +176,9 @@ namespace LP.WSC.Core.SessionsManagement
 
 
 
-         
 
-                var MethodName = operationName;
+
+            var MethodName = operationName;
 
             VMKSAAuthentication auth = null;
 
@@ -266,7 +273,7 @@ namespace LP.WSC.Core.SessionsManagement
                 if (MethodName.ToLower() != "getplansandpricingtable" && MethodName.ToLower() != "senddirectlink" && MethodName.ToLower() != "automaticrechargefromcard" && MethodName.ToLower() != "rechargefromothercard")
                     HttpClientContext.Add("APISessionId", "Unauthorized");
                 return new object();
-               
+
             }
             else
             {
@@ -528,7 +535,7 @@ namespace LP.WSC.Core.SessionsManagement
                             uniqueDeviceId = HttpClientContext.Get("uniqueDeviceId");
                         }
                     }
-                    
+
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("iscreditcardskipped")) || operationName != "FlowStatusFlag")
                     {

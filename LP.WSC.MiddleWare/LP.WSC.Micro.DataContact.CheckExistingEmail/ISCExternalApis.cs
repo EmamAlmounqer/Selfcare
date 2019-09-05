@@ -184,5 +184,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         booleanResult ExtendNumberReservation(string MSISDN, string Email, int ExtensionPeriodinDays);
 
+        [OperationContract]
+        BookedNumberResponse GetAllUserBookedNumbers(string Email);
     }
 }

@@ -7034,6 +7034,9 @@ namespace LP.WSC.Micro.Activation.API.ActivationService {
         private LP.WSC.Micro.Activation.API.ActivationService.BrandsEnum BrandField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CityIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CountryCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7101,6 +7104,19 @@ namespace LP.WSC.Micro.Activation.API.ActivationService {
                 if ((this.BrandField.Equals(value) != true)) {
                     this.BrandField = value;
                     this.RaisePropertyChanged("Brand");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CityID {
+            get {
+                return this.CityIDField;
+            }
+            set {
+                if ((this.CityIDField.Equals(value) != true)) {
+                    this.CityIDField = value;
+                    this.RaisePropertyChanged("CityID");
                 }
             }
         }
@@ -8918,10 +8934,10 @@ namespace LP.WSC.Micro.Activation.API.ActivationService {
         System.Threading.Tasks.Task<string> WriteToLocalFolderAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSI", ReplyAction="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSIResponse")]
-        LP.WSC.Micro.Activation.API.ActivationService.IdTypeContract[] GetAllowedIDTypesByIMSI(string IMSI, LP.WSC.Micro.Activation.API.ActivationService.EngineLanguage language, LP.WSC.Micro.Activation.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.Activation.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation);
+        LP.WSC.Micro.Activation.API.ActivationService.IdTypeContract[] GetAllowedIDTypesByIMSI(string IMSI, LP.WSC.Micro.Activation.API.ActivationService.EngineLanguage language, LP.WSC.Micro.Activation.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.Activation.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation, string productCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSI", ReplyAction="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSIResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.Activation.API.ActivationService.IdTypeContract[]> GetAllowedIDTypesByIMSIAsync(string IMSI, LP.WSC.Micro.Activation.API.ActivationService.EngineLanguage language, LP.WSC.Micro.Activation.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.Activation.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation);
+        System.Threading.Tasks.Task<LP.WSC.Micro.Activation.API.ActivationService.IdTypeContract[]> GetAllowedIDTypesByIMSIAsync(string IMSI, LP.WSC.Micro.Activation.API.ActivationService.EngineLanguage language, LP.WSC.Micro.Activation.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.Activation.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation, string productCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionType", ReplyAction="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionTypeRespo" +
             "nse")]
@@ -10580,12 +10596,12 @@ namespace LP.WSC.Micro.Activation.API.ActivationService {
             return base.Channel.WriteToLocalFolderAsync();
         }
         
-        public LP.WSC.Micro.Activation.API.ActivationService.IdTypeContract[] GetAllowedIDTypesByIMSI(string IMSI, LP.WSC.Micro.Activation.API.ActivationService.EngineLanguage language, LP.WSC.Micro.Activation.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.Activation.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation) {
-            return base.Channel.GetAllowedIDTypesByIMSI(IMSI, language, brand, propositionType, hasActivateOnlyDigitalRight, isEsimActivation);
+        public LP.WSC.Micro.Activation.API.ActivationService.IdTypeContract[] GetAllowedIDTypesByIMSI(string IMSI, LP.WSC.Micro.Activation.API.ActivationService.EngineLanguage language, LP.WSC.Micro.Activation.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.Activation.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation, string productCode) {
+            return base.Channel.GetAllowedIDTypesByIMSI(IMSI, language, brand, propositionType, hasActivateOnlyDigitalRight, isEsimActivation, productCode);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.Activation.API.ActivationService.IdTypeContract[]> GetAllowedIDTypesByIMSIAsync(string IMSI, LP.WSC.Micro.Activation.API.ActivationService.EngineLanguage language, LP.WSC.Micro.Activation.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.Activation.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation) {
-            return base.Channel.GetAllowedIDTypesByIMSIAsync(IMSI, language, brand, propositionType, hasActivateOnlyDigitalRight, isEsimActivation);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.Activation.API.ActivationService.IdTypeContract[]> GetAllowedIDTypesByIMSIAsync(string IMSI, LP.WSC.Micro.Activation.API.ActivationService.EngineLanguage language, LP.WSC.Micro.Activation.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.Activation.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation, string productCode) {
+            return base.Channel.GetAllowedIDTypesByIMSIAsync(IMSI, language, brand, propositionType, hasActivateOnlyDigitalRight, isEsimActivation, productCode);
         }
         
         public LP.WSC.Micro.Activation.API.ActivationService.ProductCategoryDC[] GetAvailableProductsBySubscriptionType(LP.WSC.Micro.Activation.API.ActivationService.ProductSellingBySubscriptionTypeRequest request) {

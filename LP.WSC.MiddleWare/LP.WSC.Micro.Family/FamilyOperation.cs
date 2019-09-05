@@ -623,7 +623,7 @@ namespace LP.WSC.Micro.Family
                                     client.UpdateDeviceAsync(new Core.TraccarProxy.Device { uniqueId = bookedNumberId.DeviceIdentifier, name = TagName });
                                 }
                             }
-                            var assesRecord = db.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberId.ID && x.RegID == FatherRegidInt);//if for the child the tage name save in the Accessmo on the booked number table
+                            var assesRecord = bookedNumberId.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberId.ID && x.RegID == FatherRegidInt);//if for the child the tage name save in the Accessmo on the booked number table
                             if (assesRecord != null)
                             {
                                 assesRecord.TagName = TagName;
@@ -989,8 +989,8 @@ namespace LP.WSC.Micro.Family
                             // Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
                             if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) || (number.ReservationStatus == (int)ReservationType.commit && number.IsDealerReg == true) && (number.Registration.Email.Equals(UserEmail.Email, StringComparison.CurrentCultureIgnoreCase) || number.RegId == regId))
                             {
-                                if (number.IsMNP == false) responseCode = NumberBookingAPIs.UnReserveNumber(msisdn.BookedNumber);
-                                if (responseCode == 0 || number.IsMNP==true)
+                                /*if (number.IsMNP == false)*/ responseCode = NumberBookingAPIs.UnReserveNumber(msisdn.BookedNumber);
+                                if (responseCode == 0 /*|| number.IsMNP==true*/)
                                 {
                                     try
                                     {

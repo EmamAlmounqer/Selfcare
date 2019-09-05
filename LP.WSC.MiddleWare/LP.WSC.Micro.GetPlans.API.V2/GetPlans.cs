@@ -475,6 +475,9 @@ namespace LP.WSC.Micro.GetPlans.API
             PurchasablePlan AvailablePlans = null;
             bool IfCanBoost = false;
             bool ifhadSubscriptionId;
+            List<DataAccess.PlanType> plantypes = null;
+
+
             List<PromotionBenefit> scheduledPromotions = new List<PromotionBenefit>();
             try
             {
@@ -532,7 +535,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             CurrentPlansResponseobj.PlanVanity = (int)VanityLevelId.Free;
                         }
-                        var plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET /*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM*/).ToList();
+                        plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET /*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM*/).ToList();
                         IsPlanPaused = currents.IsHibernateRequested ? currents.IsHibernateRequested : currents.NextRenewalDetails.IsPaused;
                         if (currents.FUPDetails != null)
                         {
@@ -612,10 +615,14 @@ namespace LP.WSC.Micro.GetPlans.API
                                     orignalSize = ConvertMillisecondsToMinutes(subscription.InitialBalance);
                                 }
 
-                                if (subscription.ServiceChargingType == eServiceChargingType.RenewableBundle || subscription.ServiceChargingType == eServiceChargingType.PAYG || subscription.ServiceChargingType==eServiceChargingType.Promotion) 
+                                if (subscription.ServiceChargingType == eServiceChargingType.RenewableBundle || subscription.ServiceChargingType == eServiceChargingType.PAYG ) 
                                 {
                                     IsChangeBase = true;
                                     IsChangeBaseList.Add(subscription.CurrentServiceID);
+                                }
+                                if(subscription.ServiceChargingType == eServiceChargingType.Promotion)
+                                {
+                                    IsChangeBase = false;
                                 }
                                 //ifhadSubscriptionId = ServiceChargingTypeList.Any(s => s == subscription.ServiceChargingType.ToString().ToLower());
                                 CurrentPlansObj.Add(new SubscribedPlan
@@ -831,9 +838,55 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         CurrentPlansResponseobj.NextRenewalPackagePrice = CurrentPlansResponseobj.PackagePrice;
                     }
+                    CurrentPlansResponseobj.SubscriptionPlans = SubscriptionPlansList;
+                    //check if the next renew has a free plan , that match a current month promo plan
+                    if (planPrice.Promotions != null && planPrice.Promotions.Any(p=>p.FreeServiceId != 0))
+                    {
+                        
+                        //listing the free plans promo
+                        var objFreePlanPromos = planPrice.Promotions.Where(p => p.FreeServiceId != 0).ToList();
+                        ResultCode resultCode4 = null;
+                        var freePlansServices = client.GetServices(new ServiceRequest() { ServiceIds = objFreePlanPromos.Select(p=>p.FreeServiceId).ToList() }, out resultCode4);
+
+                      foreach(var freePlanPromo in objFreePlanPromos) {
+                            // objFreePlanPromos.ForEach(freePlanPromo => {
+                            //Get the object of the free plan
+                           // var plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET /*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM*/).ToList();
+                            var freePlanService = freePlansServices.First(p => p.Id == freePlanPromo.FreeServiceId);
+                           var orignalUnit = GetSizeType(freePlanService.InitialValue).Type;
+                            //List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => freePlanService.Contains(p.ID)).ToList();
+                            //check if the current plans has the same promo
+                            //TODO : sha7ror, update the string below to enum.toString compare
+                            var sameTypePlanPromo = CurrentPlansResponseobj.SubscriptionPlans.Where(p => p.CurrentPlans.Any(s => s.ChargingType == "Promotion" /*&& s.Type == freePlanService.ServiceType.ToString()*/)).FirstOrDefault();
+                            var purchasablePlan = sameTypePlanPromo.CurrentPlans.Select(x=>x.Validity).FirstOrDefault();
+                            
+                            if (sameTypePlanPromo != null)
+                            {
+                               
+                                //Fill from freePlanService
+                                sameTypePlanPromo.NextRenew = new PurchasablePlan()
+                                {
+
+                                Name = freePlanService.Name,
+                                Price = (float)freePlanService.Cost,
+                                Type = (int)freePlanService.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).Name.ToString() : freePlanService.ServiceType.ToString(),//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;*/
+                                Validity = freePlanService.DurationInDays == -1 ? Validity : purchasablePlan = freePlanService.DurationInDays.ToString(),
+                                Value =  freePlanService.InitialValue ,
+                                Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(freePlanService.Unit) : orignalUnit,
+                                IsChangeBase = false,
+                                VATPercentage = freePlanService.VATPercentage,
+                                PriceVATExc = freePlanService.CostVATExc,
+                                ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), freePlanService.ChargingType),
+                              
+                                //NextPlansList.Add(sameTypePlanPromo);
+                                ZoneID = freePlanService.ZoneId??0,
+                            };
+                            }
+                        };
+                    }
                 }
 
-                CurrentPlansResponseobj.SubscriptionPlans = SubscriptionPlansList;
+                
 
                 if (AggregateFreePlanPromotionWithNextRenew)
                 {

@@ -111,7 +111,12 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                                     //}
                                     //UpdatePromoCode(number.PromotionID ?? 0);
                                     db.SaveChanges();
+
+                                    string CRMNUmberCancellation = ConfigurationManager.AppSettings["CRMNUmberCancellation"];
+                                    if (user.CustomerID != null)
+                                        CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMNUmberCancellation, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN: " + number.BookedNumber + " IsMNP: " + number.IsMNP });
                                 }
+
 
                                 catch (Exception ex)
                                 {
@@ -119,14 +124,16 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                                     responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
                                     number.ReservationStatus = (int)ReservationType.initial;
                                     db.SaveChanges();
+
                                 }
-                            }
-                            else
-                            {
-                                number.ReservationStatus = (int)ReservationType.cancel;
-                                number.CancelReservationTime = DateTime.Now;
-                                db.SaveChanges();
-                            }
+                            }                       
+
+                        }
+                        else
+                        {
+                            number.ReservationStatus = (int)ReservationType.cancel;
+                            number.CancelReservationTime = DateTime.Now;
+                            db.SaveChanges();
 
                             string CRMNUmberCancellation = ConfigurationManager.AppSettings["CRMNUmberCancellation"];
                             if (user.CustomerID != null)

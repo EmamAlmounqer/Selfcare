@@ -1193,6 +1193,23 @@ namespace LP.WSC.Micro.ExternalApis
             return response;
         }
 
+        public BookedNumberResponse GetAllUserBookedNumbers(string Email)
+        {
+            BookedNumberResponse Response = new BookedNumberResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int result = -1;
+            Response.ListResult = ExternalApisObj.GetAllUserBookedNumbers(Email, out result);
+            if (result == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
     }
 }
 

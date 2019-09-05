@@ -1683,8 +1683,11 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.IsMnp:
-                                
-                                flowStatusFlags.Add(item.FlagsName, false);
+                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now || x.ReservationStatus == (int)ReservationType.commit) && x.IsMNP == true))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                               
                                 break;
                             case (int)FlowStatusFlags.IsVip:
                                   flowStatusFlags.Add(item.FlagsName, false);
@@ -1861,7 +1864,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.HasPendingMNPApproval:
                                 if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now && x.IsMNP == true))
                                     flowStatusFlags.Add(item.FlagsName, true);
-                                 else
+                                else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 

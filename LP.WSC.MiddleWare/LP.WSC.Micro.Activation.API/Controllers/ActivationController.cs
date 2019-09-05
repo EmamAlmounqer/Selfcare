@@ -89,6 +89,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
+
         [Route("token")]
         [HttpPost]
         public booleanResult token(string Token, DateTime ExpiryDate)
@@ -166,6 +167,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
+
         [Route("token")]
         [HttpGet]
         public TokenResponse token()
@@ -243,7 +245,6 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
-
 
         [APIResponse(-7119, "Empty SIM.")]
         [APIResponse(-7120, "SIM Is Not Associated.")]
@@ -325,6 +326,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
+
         [Route("SIM")]
         [HttpGet]
         public SIMResponse SIM()
@@ -400,6 +402,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
+
         [Route("")]
         [HttpPost]
         public SelfActivationResponse Activation()

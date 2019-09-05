@@ -18,8 +18,8 @@ namespace LP.WSC.DataAccess
         public PromoCode()
         {
             this.PromotionHistory = new HashSet<PromotionHistory>();
-            this.Registration = new HashSet<Registration>();
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
+            this.Registration = new HashSet<Registration>();
         }
     
         public int ID { get; set; }
@@ -33,8 +33,8 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PromotionHistory> PromotionHistory { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Registration> Registration { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Registration> Registration { get; set; }
     }
 }
