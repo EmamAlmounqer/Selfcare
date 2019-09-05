@@ -22,17 +22,17 @@ namespace LP.WSC.Micro.PaymentHistoryV2
             GetSpendingTransactionResponse obj = new GetSpendingTransactionResponse();
             obj.SpendingTransactions = new List<GetSpendingTransactions>();
             obj.SpendingAvarage = 1.05f;
-            obj.SpendingTransactions.Add(new GetSpendingTransactions(){Amount=25.00,SpendingEventDatetime="2016-05-17 11:51:57",SpendingEventType="credit_card"});
+            obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 25.00, SpendingEventDatetime = "2016-05-17 11:51:57", SpendingEventType = "credit_card" });
             obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 15.00, SpendingEventDatetime = "2016-05-17 01:40:21", SpendingEventType = "credit_card" });
 
-             obj.SpendingTransactions.Add(new GetSpendingTransactions(){Amount=20.00,SpendingEventDatetime="2016-05-18 02:38:11",SpendingEventType="voucher"});
-            obj.SpendingTransactions.Add(new GetSpendingTransactions(){Amount=35.00,SpendingEventDatetime="2016-05-18 08:40:40",SpendingEventType="voucher"});
+            obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 20.00, SpendingEventDatetime = "2016-05-18 02:38:11", SpendingEventType = "voucher" });
+            obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 35.00, SpendingEventDatetime = "2016-05-18 08:40:40", SpendingEventType = "voucher" });
 
-                  obj.SpendingTransactions.Add(new GetSpendingTransactions(){Amount=20.00,SpendingEventDatetime="2016-05-25 02:40:51",SpendingEventType="voucher"});
-            obj.SpendingTransactions.Add(new GetSpendingTransactions(){Amount=10.00,SpendingEventDatetime="2016-05-25 07:14:28",SpendingEventType="credit_card"});
+            obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 20.00, SpendingEventDatetime = "2016-05-25 02:40:51", SpendingEventType = "voucher" });
+            obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 10.00, SpendingEventDatetime = "2016-05-25 07:14:28", SpendingEventType = "credit_card" });
 
             //obj.SpendingTransaction.Add(new DataContract.PaymentHistory.GetOutMoney { adjustmentTypeField = "credit_card", amountField = 100.00, currencyField = "AED", eventDateTimeField = "2016-05-17 11:51:57" });
-          return obj;
+            return obj;
         }
 
         /// <summary>
@@ -42,11 +42,11 @@ namespace LP.WSC.Micro.PaymentHistoryV2
         /// <param name="fromDate">from date</param>
         /// <param name="toDate">to date</param>
         /// <returns></returns>
-        public Core.wsPaymentGateWay.PaymentTransaction[] _PaymentHistory(List<int> creditCardIDs,DateTime fromDate,DateTime toDate)
+        public Core.wsPaymentGateWay.PaymentTransaction[] _PaymentHistory(List<int> creditCardIDs, DateTime fromDate, DateTime toDate)
         {
             var paymentgateway = new PaymentGateWayAPIs();
-            Core.wsPaymentGateWay.PaymentTransaction[] PaymentHistory = paymentgateway.GetPaymentTransactionsAllStatuses(creditCardIDs.ToArray(), fromDate, toDate);
-          return PaymentHistory.Where(p => p.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed && p.PaymentService!= Core.wsPaymentGateWay.Services.PLAN_SUBSCRIPTION).ToArray();
+            Core.wsPaymentGateWay.PaymentTransaction[] PaymentHistory = paymentgateway.GetPaymentTransactionsAllStatuses(creditCardIDs.ToArray(), null, fromDate, toDate);
+            return PaymentHistory.Where(p => p.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed && p.PaymentService != Core.wsPaymentGateWay.Services.PLAN_SUBSCRIPTION).ToArray();
         }
     }
 }

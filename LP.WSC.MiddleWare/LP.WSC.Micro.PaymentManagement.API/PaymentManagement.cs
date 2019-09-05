@@ -12,6 +12,7 @@ using LP.WSC.Core.wsPaymentGateWay;
 using LP.Core.Utilities.Logging;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.Micro.RechargeAccountBalance;
 
 
 namespace LP.WSC.Micro.PaymentManagement.API
@@ -277,6 +278,10 @@ namespace LP.WSC.Micro.PaymentManagement.API
                         using (POPlanServices POPlanServices = new POPlanServices())
                         {
                             servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
+
+                            RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
+                            if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp)
+                                rechargeaccountbalance.ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
 
                             if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment)
                             {

@@ -308,3 +308,4 @@ C:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\Zlib.Portab
 C:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.csprojResolveAssemblyReference.cache
 C:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.dll
 C:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.pdb
+D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\jose-jwt.dll

@@ -167,6 +167,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         private int CARD_IDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CallBackURLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string HtmlAnswerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -215,6 +218,19 @@ namespace LP.WSC.Core.wsPaymentGateWay {
                 if ((this.CARD_IDField.Equals(value) != true)) {
                     this.CARD_IDField = value;
                     this.RaisePropertyChanged("CARD_ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CallBackURL {
+            get {
+                return this.CallBackURLField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CallBackURLField, value) != true)) {
+                    this.CallBackURLField = value;
+                    this.RaisePropertyChanged("CallBackURL");
                 }
             }
         }
@@ -849,6 +865,12 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         DEVICE_PRICE = 38,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DST_Payment_Verification = 39,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DST_OneTimeRecharge = 40,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1180,6 +1202,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AcquirerResponseCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal AmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1216,6 +1241,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         private int IDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsInstalmentPaymentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string OrderIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1226,6 +1254,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> PaymentMethodIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Processor_Response_CodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ResponseField;
@@ -1249,6 +1280,19 @@ namespace LP.WSC.Core.wsPaymentGateWay {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AcquirerResponseCode {
+            get {
+                return this.AcquirerResponseCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AcquirerResponseCodeField, value) != true)) {
+                    this.AcquirerResponseCodeField = value;
+                    this.RaisePropertyChanged("AcquirerResponseCode");
+                }
             }
         }
         
@@ -1409,6 +1453,19 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsInstalmentPayment {
+            get {
+                return this.IsInstalmentPaymentField;
+            }
+            set {
+                if ((this.IsInstalmentPaymentField.Equals(value) != true)) {
+                    this.IsInstalmentPaymentField = value;
+                    this.RaisePropertyChanged("IsInstalmentPayment");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string OrderID {
             get {
                 return this.OrderIDField;
@@ -1456,6 +1513,19 @@ namespace LP.WSC.Core.wsPaymentGateWay {
                 if ((this.PaymentMethodIDField.Equals(value) != true)) {
                     this.PaymentMethodIDField = value;
                     this.RaisePropertyChanged("PaymentMethodID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Processor_Response_Code {
+            get {
+                return this.Processor_Response_CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Processor_Response_CodeField, value) != true)) {
+                    this.Processor_Response_CodeField = value;
+                    this.RaisePropertyChanged("Processor_Response_Code");
                 }
             }
         }
@@ -1642,6 +1712,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AcquirerResponseCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string AliasField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1663,6 +1736,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         private string FailReasonField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsInstalmentPaymentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string OrderDescriptionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1676,6 +1752,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.wsPaymentGateWay.PaymentStatus PaymentStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Processor_Response_CodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime TransactionDateTimeField;
@@ -1693,6 +1772,19 @@ namespace LP.WSC.Core.wsPaymentGateWay {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AcquirerResponseCode {
+            get {
+                return this.AcquirerResponseCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AcquirerResponseCodeField, value) != true)) {
+                    this.AcquirerResponseCodeField = value;
+                    this.RaisePropertyChanged("AcquirerResponseCode");
+                }
             }
         }
         
@@ -1788,6 +1880,19 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsInstalmentPayment {
+            get {
+                return this.IsInstalmentPaymentField;
+            }
+            set {
+                if ((this.IsInstalmentPaymentField.Equals(value) != true)) {
+                    this.IsInstalmentPaymentField = value;
+                    this.RaisePropertyChanged("IsInstalmentPayment");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string OrderDescription {
             get {
                 return this.OrderDescriptionField;
@@ -1848,6 +1953,19 @@ namespace LP.WSC.Core.wsPaymentGateWay {
                 if ((this.PaymentStatusField.Equals(value) != true)) {
                     this.PaymentStatusField = value;
                     this.RaisePropertyChanged("PaymentStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Processor_Response_Code {
+            get {
+                return this.Processor_Response_CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Processor_Response_CodeField, value) != true)) {
+                    this.Processor_Response_CodeField = value;
+                    this.RaisePropertyChanged("Processor_Response_Code");
                 }
             }
         }
@@ -2018,6 +2136,12 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         DEVICE_PRICE = 38,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DST_Payment_Verification = 39,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DST_OneTimeRecharge = 40,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -2109,6 +2233,557 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         POD_PAYMENT = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        COD_PAYMENT = 10,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="InstalmentDetails", Namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class InstalmentDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BankingSystemField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.wsPaymentGateWay.Bin[] BinsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ConfirmationMessageEnField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CountryCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string FormulaField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.wsPaymentGateWay.InstalmentPlan[] InstalmentPlansField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IssuerCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IssuerNameEnField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProcessingFeesMessageEnField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TermsAndConditionEnField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string BankingSystem {
+            get {
+                return this.BankingSystemField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BankingSystemField, value) != true)) {
+                    this.BankingSystemField = value;
+                    this.RaisePropertyChanged("BankingSystem");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.wsPaymentGateWay.Bin[] Bins {
+            get {
+                return this.BinsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BinsField, value) != true)) {
+                    this.BinsField = value;
+                    this.RaisePropertyChanged("Bins");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ConfirmationMessageEn {
+            get {
+                return this.ConfirmationMessageEnField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ConfirmationMessageEnField, value) != true)) {
+                    this.ConfirmationMessageEnField = value;
+                    this.RaisePropertyChanged("ConfirmationMessageEn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CountryCode {
+            get {
+                return this.CountryCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CountryCodeField, value) != true)) {
+                    this.CountryCodeField = value;
+                    this.RaisePropertyChanged("CountryCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Formula {
+            get {
+                return this.FormulaField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FormulaField, value) != true)) {
+                    this.FormulaField = value;
+                    this.RaisePropertyChanged("Formula");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.wsPaymentGateWay.InstalmentPlan[] InstalmentPlans {
+            get {
+                return this.InstalmentPlansField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.InstalmentPlansField, value) != true)) {
+                    this.InstalmentPlansField = value;
+                    this.RaisePropertyChanged("InstalmentPlans");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IssuerCode {
+            get {
+                return this.IssuerCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IssuerCodeField, value) != true)) {
+                    this.IssuerCodeField = value;
+                    this.RaisePropertyChanged("IssuerCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IssuerNameEn {
+            get {
+                return this.IssuerNameEnField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IssuerNameEnField, value) != true)) {
+                    this.IssuerNameEnField = value;
+                    this.RaisePropertyChanged("IssuerNameEn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ProcessingFeesMessageEn {
+            get {
+                return this.ProcessingFeesMessageEnField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProcessingFeesMessageEnField, value) != true)) {
+                    this.ProcessingFeesMessageEnField = value;
+                    this.RaisePropertyChanged("ProcessingFeesMessageEn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TermsAndConditionEn {
+            get {
+                return this.TermsAndConditionEnField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TermsAndConditionEnField, value) != true)) {
+                    this.TermsAndConditionEnField = value;
+                    this.RaisePropertyChanged("TermsAndConditionEn");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Bin", Namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class Bin : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BINField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CardBrandCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CountryCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CurrencyCodeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string BIN {
+            get {
+                return this.BINField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BINField, value) != true)) {
+                    this.BINField = value;
+                    this.RaisePropertyChanged("BIN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CardBrandCode {
+            get {
+                return this.CardBrandCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CardBrandCodeField, value) != true)) {
+                    this.CardBrandCodeField = value;
+                    this.RaisePropertyChanged("CardBrandCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CountryCode {
+            get {
+                return this.CountryCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CountryCodeField, value) != true)) {
+                    this.CountryCodeField = value;
+                    this.RaisePropertyChanged("CountryCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CurrencyCode {
+            get {
+                return this.CurrencyCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CurrencyCodeField, value) != true)) {
+                    this.CurrencyCodeField = value;
+                    this.RaisePropertyChanged("CurrencyCode");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="InstalmentPlan", Namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class InstalmentPlan : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AmountPerMonthField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CurrencyCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal FeeDisplayValueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal FeesAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string FeesTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int NumberOfInstallmentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PlanCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal ProcessingFeesAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProcessingFeesTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal AmountPerMonth {
+            get {
+                return this.AmountPerMonthField;
+            }
+            set {
+                if ((this.AmountPerMonthField.Equals(value) != true)) {
+                    this.AmountPerMonthField = value;
+                    this.RaisePropertyChanged("AmountPerMonth");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CurrencyCode {
+            get {
+                return this.CurrencyCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CurrencyCodeField, value) != true)) {
+                    this.CurrencyCodeField = value;
+                    this.RaisePropertyChanged("CurrencyCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal FeeDisplayValue {
+            get {
+                return this.FeeDisplayValueField;
+            }
+            set {
+                if ((this.FeeDisplayValueField.Equals(value) != true)) {
+                    this.FeeDisplayValueField = value;
+                    this.RaisePropertyChanged("FeeDisplayValue");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal FeesAmount {
+            get {
+                return this.FeesAmountField;
+            }
+            set {
+                if ((this.FeesAmountField.Equals(value) != true)) {
+                    this.FeesAmountField = value;
+                    this.RaisePropertyChanged("FeesAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string FeesType {
+            get {
+                return this.FeesTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FeesTypeField, value) != true)) {
+                    this.FeesTypeField = value;
+                    this.RaisePropertyChanged("FeesType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int NumberOfInstallment {
+            get {
+                return this.NumberOfInstallmentField;
+            }
+            set {
+                if ((this.NumberOfInstallmentField.Equals(value) != true)) {
+                    this.NumberOfInstallmentField = value;
+                    this.RaisePropertyChanged("NumberOfInstallment");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PlanCode {
+            get {
+                return this.PlanCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlanCodeField, value) != true)) {
+                    this.PlanCodeField = value;
+                    this.RaisePropertyChanged("PlanCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal ProcessingFeesAmount {
+            get {
+                return this.ProcessingFeesAmountField;
+            }
+            set {
+                if ((this.ProcessingFeesAmountField.Equals(value) != true)) {
+                    this.ProcessingFeesAmountField = value;
+                    this.RaisePropertyChanged("ProcessingFeesAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ProcessingFeesType {
+            get {
+                return this.ProcessingFeesTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProcessingFeesTypeField, value) != true)) {
+                    this.ProcessingFeesTypeField = value;
+                    this.RaisePropertyChanged("ProcessingFeesType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Requestor", Namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class Requestor : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CallbackQueueNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CallbackURLField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RequestorUsernameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CallbackQueueName {
+            get {
+                return this.CallbackQueueNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CallbackQueueNameField, value) != true)) {
+                    this.CallbackQueueNameField = value;
+                    this.RaisePropertyChanged("CallbackQueueName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CallbackURL {
+            get {
+                return this.CallbackURLField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CallbackURLField, value) != true)) {
+                    this.CallbackURLField = value;
+                    this.RaisePropertyChanged("CallbackURL");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ID {
+            get {
+                return this.IDField;
+            }
+            set {
+                if ((this.IDField.Equals(value) != true)) {
+                    this.IDField = value;
+                    this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RequestorUsername {
+            get {
+                return this.RequestorUsernameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RequestorUsernameField, value) != true)) {
+                    this.RequestorUsernameField = value;
+                    this.RaisePropertyChanged("RequestorUsername");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -2134,28 +2809,28 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardAsync(string alias, string com, string Email, int paymentTransActionId, string ECI, string subscribername, string device, string ownertelno, string ownertown, string UserIP, string CardNo, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLine", ReplyAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLineResponse")]
-        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOnLine(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid);
+        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOnLine(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool bypassCheckFraud);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLine", ReplyAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLineResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOnLineAsync(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid);
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOnLineAsync(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool bypassCheckFraud);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLineV2", ReplyAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLineV2Response")]
-        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOnLineV2(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool skipSpendingLimit);
+        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOnLineV2(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool skipSpendingLimit, bool bypassCheckFraud);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLineV2", ReplyAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLineV2Response")]
-        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOnLineV2Async(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool skipSpendingLimit);
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOnLineV2Async(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool skipSpendingLimit, bool bypassCheckFraud);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOffline", ReplyAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardOfflineResponse")]
-        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOffline(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid);
+        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOffline(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool bypassCheckFraud);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOffline", ReplyAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardOfflineResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOfflineAsync(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid);
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOfflineAsync(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool bypassCheckFraud);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOfflineV2", ReplyAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardOfflineV2Response")]
-        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOfflineV2(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool skipSpendingLimit);
+        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOfflineV2(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool skipSpendingLimit, bool bypassCheckFraud);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOfflineV2", ReplyAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardOfflineV2Response")]
-        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOfflineV2Async(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool skipSpendingLimit);
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOfflineV2Async(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool skipSpendingLimit, bool bypassCheckFraud);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCard", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardResponse")]
         LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardResult RegisterCreditCard(string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string uid);
@@ -2180,6 +2855,12 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithVerification", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithVerificationResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardWithVerificationResponse> RegisterCreditCardWithVerificationAsync(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN, string uid, string channel, string callbackData);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithVerificationV2", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithVerificationV2Response")]
+        LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardWithVerificationResponse RegisterCreditCardWithVerificationV2(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN, string uid, string channel, string callbackData, string returnURL);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithVerificationV2", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithVerificationV2Response")]
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardWithVerificationResponse> RegisterCreditCardWithVerificationV2Async(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN, string uid, string channel, string callbackData, string returnURL);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/UnRegisterOldCreditCard", ReplyAction="http://tempuri.org/IPaymentAPIs/UnRegisterOldCreditCardResponse")]
         bool UnRegisterOldCreditCard(int invalidCreditCardId, int newCreditCardId);
@@ -2360,16 +3041,56 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[]> GetPending3DSecurePaymentTransactionAsync(int cardID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPayment", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentResponse")]
-        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RegisterCreditCardWithPayment(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel);
+        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RegisterCreditCardWithPayment(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel, bool bypassCheckFraud);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPayment", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RegisterCreditCardWithPaymentAsync(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel);
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RegisterCreditCardWithPaymentAsync(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel, bool bypassCheckFraud);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentV2", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentV2Response")]
-        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RegisterCreditCardWithPaymentV2(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel, bool skipSpendingLimit);
+        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RegisterCreditCardWithPaymentV2(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel, bool skipSpendingLimit, bool bypassCheckFraud);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentV2", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentV2Response")]
-        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RegisterCreditCardWithPaymentV2Async(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel, bool skipSpendingLimit);
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RegisterCreditCardWithPaymentV2Async(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel, bool skipSpendingLimit, bool bypassCheckFraud);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentV3", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentV3Response")]
+        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RegisterCreditCardWithPaymentV3(
+                    string ALIAS, 
+                    string ownertelno, 
+                    string ownertown, 
+                    string HolderName, 
+                    string ExpiryDate, 
+                    string cvc, 
+                    string emailAddresss, 
+                    string userIp, 
+                    string serviceName_MSISDN, 
+                    LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, 
+                    string uid, 
+                    string channel, 
+                    bool skipSpendingLimit, 
+                    bool bypassCheckFraud, 
+                    bool instalmentpayment, 
+                    string issuerCode, 
+                    string instalmentPlanCode);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentV3", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentV3Response")]
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RegisterCreditCardWithPaymentV3Async(
+                    string ALIAS, 
+                    string ownertelno, 
+                    string ownertown, 
+                    string HolderName, 
+                    string ExpiryDate, 
+                    string cvc, 
+                    string emailAddresss, 
+                    string userIp, 
+                    string serviceName_MSISDN, 
+                    LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, 
+                    string uid, 
+                    string channel, 
+                    bool skipSpendingLimit, 
+                    bool bypassCheckFraud, 
+                    bool instalmentpayment, 
+                    string issuerCode, 
+                    string instalmentPlanCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RefundPayment", ReplyAction="http://tempuri.org/IPaymentAPIs/RefundPaymentResponse")]
         LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RefundPayment(int paymentTransActionId, decimal amount, string reason, string userName);
@@ -2430,6 +3151,24 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/CheckPaymentStatus", ReplyAction="http://tempuri.org/IPaymentAPIs/CheckPaymentStatusResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction> CheckPaymentStatusAsync(int paymentTransactionID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/CancelToken", ReplyAction="http://tempuri.org/IPaymentAPIs/CancelTokenResponse")]
+        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse CancelToken(string tokenName);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/CancelToken", ReplyAction="http://tempuri.org/IPaymentAPIs/CancelTokenResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> CancelTokenAsync(string tokenName);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetInstalmentDetailsByCardPin", ReplyAction="http://tempuri.org/IPaymentAPIs/GetInstalmentDetailsByCardPinResponse")]
+        LP.WSC.Core.wsPaymentGateWay.InstalmentDetails GetInstalmentDetailsByCardPin(string cardPin, decimal amount);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetInstalmentDetailsByCardPin", ReplyAction="http://tempuri.org/IPaymentAPIs/GetInstalmentDetailsByCardPinResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.InstalmentDetails> GetInstalmentDetailsByCardPinAsync(string cardPin, decimal amount);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetRequestor", ReplyAction="http://tempuri.org/IPaymentAPIs/GetRequestorResponse")]
+        LP.WSC.Core.wsPaymentGateWay.Requestor GetRequestor(int requestorId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetRequestor", ReplyAction="http://tempuri.org/IPaymentAPIs/GetRequestorResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.Requestor> GetRequestorAsync(int requestorId);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -2483,36 +3222,36 @@ namespace LP.WSC.Core.wsPaymentGateWay {
             return base.Channel.PayByCreditCardAsync(alias, com, Email, paymentTransActionId, ECI, subscribername, device, ownertelno, ownertown, UserIP, CardNo, items, uid);
         }
         
-        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOnLine(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid) {
-            return base.Channel.PayByCreditCardOnLine(cardid, cvc, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items, uid);
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOnLine(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool bypassCheckFraud) {
+            return base.Channel.PayByCreditCardOnLine(cardid, cvc, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items, uid, bypassCheckFraud);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOnLineAsync(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid) {
-            return base.Channel.PayByCreditCardOnLineAsync(cardid, cvc, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items, uid);
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOnLineAsync(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool bypassCheckFraud) {
+            return base.Channel.PayByCreditCardOnLineAsync(cardid, cvc, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items, uid, bypassCheckFraud);
         }
         
-        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOnLineV2(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool skipSpendingLimit) {
-            return base.Channel.PayByCreditCardOnLineV2(cardid, cvc, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items, uid, skipSpendingLimit);
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOnLineV2(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool skipSpendingLimit, bool bypassCheckFraud) {
+            return base.Channel.PayByCreditCardOnLineV2(cardid, cvc, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items, uid, skipSpendingLimit, bypassCheckFraud);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOnLineV2Async(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool skipSpendingLimit) {
-            return base.Channel.PayByCreditCardOnLineV2Async(cardid, cvc, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items, uid, skipSpendingLimit);
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOnLineV2Async(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool skipSpendingLimit, bool bypassCheckFraud) {
+            return base.Channel.PayByCreditCardOnLineV2Async(cardid, cvc, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items, uid, skipSpendingLimit, bypassCheckFraud);
         }
         
-        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOffline(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid) {
-            return base.Channel.PayByCreditCardOffline(creditId, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items, uid);
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOffline(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool bypassCheckFraud) {
+            return base.Channel.PayByCreditCardOffline(creditId, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items, uid, bypassCheckFraud);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOfflineAsync(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid) {
-            return base.Channel.PayByCreditCardOfflineAsync(creditId, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items, uid);
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOfflineAsync(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool bypassCheckFraud) {
+            return base.Channel.PayByCreditCardOfflineAsync(creditId, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items, uid, bypassCheckFraud);
         }
         
-        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOfflineV2(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool skipSpendingLimit) {
-            return base.Channel.PayByCreditCardOfflineV2(creditId, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items, uid, skipSpendingLimit);
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOfflineV2(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool skipSpendingLimit, bool bypassCheckFraud) {
+            return base.Channel.PayByCreditCardOfflineV2(creditId, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items, uid, skipSpendingLimit, bypassCheckFraud);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOfflineV2Async(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool skipSpendingLimit) {
-            return base.Channel.PayByCreditCardOfflineV2Async(creditId, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items, uid, skipSpendingLimit);
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOfflineV2Async(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, bool skipSpendingLimit, bool bypassCheckFraud) {
+            return base.Channel.PayByCreditCardOfflineV2Async(creditId, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items, uid, skipSpendingLimit, bypassCheckFraud);
         }
         
         public LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardResult RegisterCreditCard(string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string uid) {
@@ -2545,6 +3284,14 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardWithVerificationResponse> RegisterCreditCardWithVerificationAsync(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN, string uid, string channel, string callbackData) {
             return base.Channel.RegisterCreditCardWithVerificationAsync(invalidCreditCardID, ALIAS, CARDNO, CardType, HolderName, ExpiryDate, emailAddresss, userIp, serviceName_MSISDN, uid, channel, callbackData);
+        }
+        
+        public LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardWithVerificationResponse RegisterCreditCardWithVerificationV2(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN, string uid, string channel, string callbackData, string returnURL) {
+            return base.Channel.RegisterCreditCardWithVerificationV2(invalidCreditCardID, ALIAS, CARDNO, CardType, HolderName, ExpiryDate, emailAddresss, userIp, serviceName_MSISDN, uid, channel, callbackData, returnURL);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardWithVerificationResponse> RegisterCreditCardWithVerificationV2Async(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN, string uid, string channel, string callbackData, string returnURL) {
+            return base.Channel.RegisterCreditCardWithVerificationV2Async(invalidCreditCardID, ALIAS, CARDNO, CardType, HolderName, ExpiryDate, emailAddresss, userIp, serviceName_MSISDN, uid, channel, callbackData, returnURL);
         }
         
         public bool UnRegisterOldCreditCard(int invalidCreditCardId, int newCreditCardId) {
@@ -2779,20 +3526,62 @@ namespace LP.WSC.Core.wsPaymentGateWay {
             return base.Channel.GetPending3DSecurePaymentTransactionAsync(cardID);
         }
         
-        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RegisterCreditCardWithPayment(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel) {
-            return base.Channel.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid, channel);
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RegisterCreditCardWithPayment(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel, bool bypassCheckFraud) {
+            return base.Channel.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid, channel, bypassCheckFraud);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RegisterCreditCardWithPaymentAsync(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel) {
-            return base.Channel.RegisterCreditCardWithPaymentAsync(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid, channel);
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RegisterCreditCardWithPaymentAsync(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel, bool bypassCheckFraud) {
+            return base.Channel.RegisterCreditCardWithPaymentAsync(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid, channel, bypassCheckFraud);
         }
         
-        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RegisterCreditCardWithPaymentV2(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel, bool skipSpendingLimit) {
-            return base.Channel.RegisterCreditCardWithPaymentV2(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid, channel, skipSpendingLimit);
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RegisterCreditCardWithPaymentV2(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel, bool skipSpendingLimit, bool bypassCheckFraud) {
+            return base.Channel.RegisterCreditCardWithPaymentV2(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid, channel, skipSpendingLimit, bypassCheckFraud);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RegisterCreditCardWithPaymentV2Async(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel, bool skipSpendingLimit) {
-            return base.Channel.RegisterCreditCardWithPaymentV2Async(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid, channel, skipSpendingLimit);
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RegisterCreditCardWithPaymentV2Async(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel, bool skipSpendingLimit, bool bypassCheckFraud) {
+            return base.Channel.RegisterCreditCardWithPaymentV2Async(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid, channel, skipSpendingLimit, bypassCheckFraud);
+        }
+        
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RegisterCreditCardWithPaymentV3(
+                    string ALIAS, 
+                    string ownertelno, 
+                    string ownertown, 
+                    string HolderName, 
+                    string ExpiryDate, 
+                    string cvc, 
+                    string emailAddresss, 
+                    string userIp, 
+                    string serviceName_MSISDN, 
+                    LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, 
+                    string uid, 
+                    string channel, 
+                    bool skipSpendingLimit, 
+                    bool bypassCheckFraud, 
+                    bool instalmentpayment, 
+                    string issuerCode, 
+                    string instalmentPlanCode) {
+            return base.Channel.RegisterCreditCardWithPaymentV3(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid, channel, skipSpendingLimit, bypassCheckFraud, instalmentpayment, issuerCode, instalmentPlanCode);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RegisterCreditCardWithPaymentV3Async(
+                    string ALIAS, 
+                    string ownertelno, 
+                    string ownertown, 
+                    string HolderName, 
+                    string ExpiryDate, 
+                    string cvc, 
+                    string emailAddresss, 
+                    string userIp, 
+                    string serviceName_MSISDN, 
+                    LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, 
+                    string uid, 
+                    string channel, 
+                    bool skipSpendingLimit, 
+                    bool bypassCheckFraud, 
+                    bool instalmentpayment, 
+                    string issuerCode, 
+                    string instalmentPlanCode) {
+            return base.Channel.RegisterCreditCardWithPaymentV3Async(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid, channel, skipSpendingLimit, bypassCheckFraud, instalmentpayment, issuerCode, instalmentPlanCode);
         }
         
         public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RefundPayment(int paymentTransActionId, decimal amount, string reason, string userName) {
@@ -2873,6 +3662,30 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction> CheckPaymentStatusAsync(int paymentTransactionID) {
             return base.Channel.CheckPaymentStatusAsync(paymentTransactionID);
+        }
+        
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse CancelToken(string tokenName) {
+            return base.Channel.CancelToken(tokenName);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> CancelTokenAsync(string tokenName) {
+            return base.Channel.CancelTokenAsync(tokenName);
+        }
+        
+        public LP.WSC.Core.wsPaymentGateWay.InstalmentDetails GetInstalmentDetailsByCardPin(string cardPin, decimal amount) {
+            return base.Channel.GetInstalmentDetailsByCardPin(cardPin, amount);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.InstalmentDetails> GetInstalmentDetailsByCardPinAsync(string cardPin, decimal amount) {
+            return base.Channel.GetInstalmentDetailsByCardPinAsync(cardPin, amount);
+        }
+        
+        public LP.WSC.Core.wsPaymentGateWay.Requestor GetRequestor(int requestorId) {
+            return base.Channel.GetRequestor(requestorId);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.Requestor> GetRequestorAsync(int requestorId) {
+            return base.Channel.GetRequestorAsync(requestorId);
         }
     }
 }
