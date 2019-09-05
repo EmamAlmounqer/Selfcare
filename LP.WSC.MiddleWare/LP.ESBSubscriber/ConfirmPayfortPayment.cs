@@ -39,6 +39,8 @@ namespace LP.ESBSubscriber
                     break;
                 case (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge:
                 case (int)LP.WSC.Core.Utilites.Services.TopUp:
+                    if (bool.Parse(System.Configuration.ConfigurationManager.AppSettings["DelayForRecharge"]))
+                        System.Threading.Thread.Sleep(int.Parse(System.Configuration.ConfigurationManager.AppSettings["DelayForRechargeTime"]));
                     result = rechargeaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode);
                     break;
                 case (int)LP.WSC.Core.Utilites.Services.CancellationDeliveryFees:
