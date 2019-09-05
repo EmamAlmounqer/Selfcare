@@ -18,7 +18,13 @@ namespace LP.WSC.Micro.DataContract.Activations
         public List<modules> Modules { get; set; }
 
     }
-
+    [Serializable]
+    [DataContract]
+    public class ListOfCustomerData : ReturnResponse
+    {
+       
+    }
+    
     [Serializable]
     [DataContract]
     public class modules : ReturnResponse

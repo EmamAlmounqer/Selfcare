@@ -413,11 +413,13 @@ namespace LP.WSC.Micro.Activation.API.Controllers
             {
                 try
                 {
-                    returnParam.SMDP_URL = "LPA:1$sm-v4-041-a-gtm.pr.go-esim.com$2A345E6074974A9424030221626847";
-                    returnParam.Response.Code = 8;
-                    //returnParam.Response.Code = 8;
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "Activation");
+                    using (ActivationOperation activationOperation = new ActivationOperation())
+                    {
+                        returnParam = activationOperation.Activation();
+                        //returnParam.Response.Code = 8;
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "Activation");
+                    }
                     //return returnParam;
 
                 }

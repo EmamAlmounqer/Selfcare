@@ -83,8 +83,8 @@ namespace LP.WSC.Micro.PAYGManagement.API
                             {
                                 if (!serviceStatus)
                                 {
-                                    int AddServesResults = NobillCustomerDetails.AddCustomerService(BookedNumber, INServiceName);
-                                    if (AddServesResults == 0)
+                                    int AddServiceResults = NobillCustomerDetails.AddCustomerService(BookedNumber, INServiceName);
+                                    if (AddServiceResults == 0)
                                     {
                                         boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         HttpClientContext.Add("ResponseCode", "Enabled");
@@ -106,8 +106,8 @@ namespace LP.WSC.Micro.PAYGManagement.API
                             {
                                 if (serviceStatus)
                                 {
-                                    int DeleteServesResults = NobillCustomerDetails.RemoveCustomerService(BookedNumber, INServiceName);
-                                    if (DeleteServesResults == 0)
+                                    int DeleteServiceResults = NobillCustomerDetails.RemoveCustomerService(BookedNumber, INServiceName);
+                                    if (DeleteServiceResults == 0)
                                     {
                                         boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         HttpClientContext.Add("ResponseCode", "Disabled");
