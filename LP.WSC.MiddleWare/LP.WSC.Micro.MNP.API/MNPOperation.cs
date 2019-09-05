@@ -116,7 +116,15 @@ namespace LP.WSC.Micro.MNP.API
                 Booked_Numbers MNPStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus==1||x.ReservationStatus==3 )&& x.IsMNP==true);
                 if (MNPStatus != null)
                 {
-                    Result.MNPStatus = MNPStatus.MNPStatusID;
+                    //Result.MNPStatus = MNPStatus.MNPStatusID;
+                    //switch (Result.MNPStatus) {
+
+                    //    case 2:
+                    //        HttpClientContext.Add("ResponseCode", "rejected");
+                    //    case 3:
+
+                    //}
+                        
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;
                 }
