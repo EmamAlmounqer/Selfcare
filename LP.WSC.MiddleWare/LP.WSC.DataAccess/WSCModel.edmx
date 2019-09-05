@@ -230,6 +230,7 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="IsMNP" Type="bit" Nullable="false" />
           <Property Name="MNPStatusID" Type="int" Nullable="false" />
           <Property Name="MNPStatusUpdateTime" Type="datetime" />
+          <Property Name="MNPContactNumber" Type="nvarchar" MaxLength="15" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -1053,11 +1054,6 @@ warning 6002: The table/view 'VMWSC.dbo.NobillRechargeConfiguration' does not ha
           <Property Name="Adjustment Type" Type="nvarchar" MaxLength="250" />
           <Property Name="Process" Type="nvarchar" MaxLength="250" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.NobillReservationExport' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="NobillReservationExport">
-          <Property Name="MSISDN" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <EntityType Name="NotificationChannels">
           <Key>
             <PropertyRef Name="ID" />
@@ -1174,12 +1170,6 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="operation" Type="varchar" MaxLength="50" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="OperationTypeDelivery">
-          <Property Name="id" Type="int" />
-          <Property Name="Operation" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <EntityType Name="PaymentBatchTransactions">
           <Key>
             <PropertyRef Name="Id" />
@@ -8101,6 +8091,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="IsMNP" Type="Boolean" Nullable="false" />
           <Property Name="MNPStatusID" Type="Int32" Nullable="false" />
           <Property Name="MNPStatusUpdateTime" Type="DateTime" Precision="3" />
+          <Property Name="MNPContactNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_Booked_Numbers_Booked_Numbers">
           <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
@@ -10792,6 +10783,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="Booked_Numbers">
             <EntityTypeMapping TypeName="WSCModel.Booked_Numbers">
               <MappingFragment StoreEntitySet="Booked_Numbers">
+                <ScalarProperty Name="MNPContactNumber" ColumnName="MNPContactNumber" />
                 <ScalarProperty Name="MNPStatusUpdateTime" ColumnName="MNPStatusUpdateTime" />
                 <ScalarProperty Name="MNPStatusID" ColumnName="MNPStatusID" />
                 <ScalarProperty Name="IsMNP" ColumnName="IsMNP" />

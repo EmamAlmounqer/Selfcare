@@ -25,7 +25,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.PayByCreditCardOnLine(cardId, CVV, com, paymenttransactionid, subscribername, device, email, ownertelno, ownertown, userip, listpaymenttypeItems, uId);
+                    var response = client.PayByCreditCardOnLine(cardId, CVV, com, paymenttransactionid, subscribername, device, email, ownertelno, ownertown, userip, listpaymenttypeItems, uId, false);
                     if (response == null)
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("Payment-PayByCreditCardOnLine", "msisdn=" + msisdn + ",paymenttransactionid=" + paymenttransactionid, "email=" + email);
@@ -58,7 +58,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.PayByCreditCardOffline(cardid, com, paymenttransactionid, name, device, email, msisdn, town, userip, listpaymenttypeItems, uId);
+                    var response = client.PayByCreditCardOffline(cardid, com, paymenttransactionid, name, device, email, msisdn, town, userip, listpaymenttypeItems, uId, false);
                     if (!response.Status.Equals("9", StringComparison.OrdinalIgnoreCase))
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("Payment-PaymentOffline", "email=" + email + ",Status=" + response.Status);
@@ -227,7 +227,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
 
-                    PaymentClientResponse response = client.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid, channel);
+                    PaymentClientResponse response = client.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid, channel, false);
                     //  if (response.STATUS != "9" && response.STATUS != "2")
                     //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
                     return response;
