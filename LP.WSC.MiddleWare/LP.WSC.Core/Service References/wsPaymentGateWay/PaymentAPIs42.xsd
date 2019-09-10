@@ -6,6 +6,7 @@
       <xs:extension base="tns:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="ALIAS" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Acquirer_Response_Code" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="CARDNO" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="CardType" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="CheckPaymentDate" nillable="true" type="xs:dateTime" />
@@ -14,6 +15,7 @@
           <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="HolderName" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="ID" type="xs:int" />
+          <xs:element minOccurs="0" name="Processor_Response_Code" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="RegId" type="xs:int" />
         </xs:sequence>
       </xs:extension>
@@ -339,6 +341,7 @@
     <xs:complexContent mixed="false">
       <xs:extension base="tns:ReturnResponse">
         <xs:sequence>
+          <xs:element minOccurs="0" name="Acquirer_Response_Code" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="Brand" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="CARD_ID" type="xs:int" />
           <xs:element minOccurs="0" name="CallBackURL" nillable="true" type="xs:string" />
@@ -350,6 +353,7 @@
           <xs:element minOccurs="0" name="PAYID" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="PAYPAL_REDIRECT_URL" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="PaymentTransactionsId" type="xs:int" />
+          <xs:element minOccurs="0" name="Processor_Response_Code" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
         </xs:sequence>
       </xs:extension>
@@ -367,12 +371,14 @@
     <xs:complexContent mixed="false">
       <xs:extension base="tns:ReturnResponse">
         <xs:sequence>
+          <xs:element minOccurs="0" name="Acquirer_Response_Code" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="CreditCardId" type="xs:int" />
           <xs:element minOccurs="0" name="HTML_ANSWER" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="IsserviceDelivery" type="xs:boolean" />
           <xs:element minOccurs="0" name="NCERRORPLUS" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="Note" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="PaymentTransactionsID" type="xs:int" />
+          <xs:element minOccurs="0" name="Processor_Response_Code" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="STATUS" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="orderID" nillable="true" type="xs:string" />
         </xs:sequence>

@@ -647,7 +647,7 @@ namespace LP.WSC.Micro.Login.API
                 if (socialMediaType == SocialMediaType.Apple && SocialLoginResult.email == null)
                 {
                     //registration = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.Registration;
-                    SocialLoginResult.email = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.Registration?.Email;
+                    SocialLoginResult.email = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.RegistrationLoginProviderDetails.FirstOrDefault()?.Email;
                 }
                 else
                 {

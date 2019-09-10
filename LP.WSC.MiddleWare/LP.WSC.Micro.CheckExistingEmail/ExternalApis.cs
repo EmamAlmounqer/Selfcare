@@ -454,7 +454,7 @@ namespace LP.WSC.Micro.ExternalApis
             bool IsUserHasActiveNumber;
             decimal _simPrice;
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
-            List<Booked_Numbers> AllBookedNumberId = new List<Booked_Numbers>(); 
+            List<Booked_Numbers> AllBookedNumberId = new List<Booked_Numbers>();
             List<Access> accesses = new List<Access>();
             SREServices.PlanPrice price = new SREServices.PlanPrice();
             Dictionary<string, string> _PromoDetails = new Dictionary<string, string>();
@@ -470,7 +470,7 @@ namespace LP.WSC.Micro.ExternalApis
                 numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
                 accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now)).ToList();
                 IsUserHasActiveNumber = context.Booked_Numbers.Any(x => x.RegId == UserReg.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                List<ESimDetails> _esimDetails = context.ESimDetails.Where(x => x.RegID == UserReg.ID ).ToList<ESimDetails>();
+                List<ESimDetails> _esimDetails = context.ESimDetails.Where(x => x.RegID == UserReg.ID).ToList<ESimDetails>();
                 POPlanServices clientPoplan = new POPlanServices();
                 Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                 List<Core.ExternalProductAPIs.Product> products = clientPoplan.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
@@ -565,7 +565,7 @@ namespace LP.WSC.Micro.ExternalApis
                         PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
                         IsMNP = number.IsMNP,
                         IsEsim = _esimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true && x.IsValid == true),
-                        OperatorId = number.OperatorId??0
+                        OperatorId = number.OperatorId ?? 0
 
 
 
@@ -4771,7 +4771,7 @@ namespace LP.WSC.Micro.ExternalApis
                     MSISDN = COUNTRY_CODE + MSISDN;
                 }
 
-                var bookedNumber = user.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).ToList();
+                var bookedNumber = user.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && (z.ReservationStatus == (int)ReservationType.commit || z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).ToList();
                 int responseCode = -1;
 
                 if (bookedNumber == null || bookedNumber.Count < 1)
