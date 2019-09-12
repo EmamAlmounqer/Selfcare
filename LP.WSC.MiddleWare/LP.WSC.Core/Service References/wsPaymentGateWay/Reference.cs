@@ -161,6 +161,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
     public partial class PaymentClientResponse : LP.WSC.Core.wsPaymentGateWay.ReturnResponse {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Acquirer_Response_CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string BrandField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -194,7 +197,23 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         private int PaymentTransactionsIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Processor_Response_CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string StatusField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Acquirer_Response_Code {
+            get {
+                return this.Acquirer_Response_CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Acquirer_Response_CodeField, value) != true)) {
+                    this.Acquirer_Response_CodeField = value;
+                    this.RaisePropertyChanged("Acquirer_Response_Code");
+                }
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string Brand {
@@ -340,6 +359,19 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Processor_Response_Code {
+            get {
+                return this.Processor_Response_CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Processor_Response_CodeField, value) != true)) {
+                    this.Processor_Response_CodeField = value;
+                    this.RaisePropertyChanged("Processor_Response_Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string Status {
             get {
                 return this.StatusField;
@@ -360,6 +392,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
     public partial class RegisterCreditCardWithVerificationResponse : LP.WSC.Core.wsPaymentGateWay.ReturnResponse {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Acquirer_Response_CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int CreditCardIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -378,10 +413,26 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         private int PaymentTransactionsIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Processor_Response_CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string STATUSField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string orderIDField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Acquirer_Response_Code {
+            get {
+                return this.Acquirer_Response_CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Acquirer_Response_CodeField, value) != true)) {
+                    this.Acquirer_Response_CodeField = value;
+                    this.RaisePropertyChanged("Acquirer_Response_Code");
+                }
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public int CreditCardId {
@@ -462,6 +513,19 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Processor_Response_Code {
+            get {
+                return this.Processor_Response_CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Processor_Response_CodeField, value) != true)) {
+                    this.Processor_Response_CodeField = value;
+                    this.RaisePropertyChanged("Processor_Response_Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string STATUS {
             get {
                 return this.STATUSField;
@@ -498,6 +562,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         private string ALIASField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Acquirer_Response_CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CARDNOField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -522,6 +589,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         private int IDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Processor_Response_CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int RegIdField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -533,6 +603,19 @@ namespace LP.WSC.Core.wsPaymentGateWay {
                 if ((object.ReferenceEquals(this.ALIASField, value) != true)) {
                     this.ALIASField = value;
                     this.RaisePropertyChanged("ALIAS");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Acquirer_Response_Code {
+            get {
+                return this.Acquirer_Response_CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Acquirer_Response_CodeField, value) != true)) {
+                    this.Acquirer_Response_CodeField = value;
+                    this.RaisePropertyChanged("Acquirer_Response_Code");
                 }
             }
         }
@@ -637,6 +720,19 @@ namespace LP.WSC.Core.wsPaymentGateWay {
                 if ((this.IDField.Equals(value) != true)) {
                     this.IDField = value;
                     this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Processor_Response_Code {
+            get {
+                return this.Processor_Response_CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Processor_Response_CodeField, value) != true)) {
+                    this.Processor_Response_CodeField = value;
+                    this.RaisePropertyChanged("Processor_Response_Code");
                 }
             }
         }

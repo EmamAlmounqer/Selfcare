@@ -1695,7 +1695,7 @@ namespace LP.WSC.Core.Utilites
                             //        flowStatusFlags.Add(item.FlagsName, true);
                             //    else
                             //        flowStatusFlags.Add(item.FlagsName, false);
-
+                                
                                 break;
                             case (int)FlowStatusFlags.IsVip:
                                   flowStatusFlags.Add(item.FlagsName, false);
@@ -1869,12 +1869,12 @@ namespace LP.WSC.Core.Utilites
                             //    flowStatusFlags.Add(item.FlagsName, Dislable_3ds);
                             //    break;
 
-                            //case (int)FlowStatusFlags.HasPendingMNPApproval:
-                            //    if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now && x.IsMNP == true))
-                            //        flowStatusFlags.Add(item.FlagsName, true);
-                            //    else
-                            //        flowStatusFlags.Add(item.FlagsName, false);
-                            //    break;
+                            case (int)FlowStatusFlags.HasPendingMNPApproval:
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now /*&& x.IsMNP == true*/))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                 else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
 
                             case (int)FlowStatusFlags.IsEligible:
                                 if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
@@ -4168,7 +4168,7 @@ namespace LP.WSC.Core.Utilites
             return source.GroupBy(keySelector).Select(x => x.FirstOrDefault());
         }
 
-      
+
 
 
     }
