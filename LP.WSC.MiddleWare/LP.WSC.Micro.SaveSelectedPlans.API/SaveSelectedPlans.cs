@@ -748,7 +748,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         Price = vanity.Price,
                         PriceWithoutPlan = vanity.PriceWithoutPlan,
                         SimPrice = vanity.PriceWithoutPlan - vanity.Price,
-                       // IsMNP=number.IsMNP
+                        IsMNP=number.IsMNP
                     };
 
                     if (vanity.PromotionID != 0)

@@ -101,8 +101,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
         public decimal PriceWithoutPlan { set; get; }
 
-        //[DataMember]
-        //public bool IsMNP { set; get; }
+        [DataMember]
+        public bool IsMNP { set; get; }
 
     }
 
