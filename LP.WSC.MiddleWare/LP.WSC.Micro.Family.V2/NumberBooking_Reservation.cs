@@ -756,8 +756,9 @@ namespace LP.WSC.Micro.Family.V2
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                 string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 int FatherRegidInt = int.Parse(FatherRegid);
-                var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
-                var RegidByEmail = db.Registration.FirstOrDefault(x => x.Email == Email);
+                List<Registration> UserRegistrations = db.Registration.Where(x => x.ID == FatherRegidInt || x.Email == Email).ToList<Registration>();
+                var FatherRegistration = UserRegistrations.FirstOrDefault(x => x.ID == FatherRegidInt);
+                var RegidByEmail = UserRegistrations.FirstOrDefault(x => x.Email == Email);
                 if (RegidByEmail == null)
                 {
                     responseCode = 7;
@@ -771,7 +772,7 @@ namespace LP.WSC.Micro.Family.V2
                 else
                 {
                     regId = RegidByEmail.ID;
-                    SubAccountReservedNumbers = db.Booked_Numbers.Where(x => x.RegId == regId).ToList<Booked_Numbers>();
+                    SubAccountReservedNumbers = db.Booked_Numbers.Include("Access").Where(x => x.RegId == regId ).ToList<Booked_Numbers>();
                     CheckForActiveNumberIfTheEmailForChild = SubAccountReservedNumbers.Any(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.ProductCode == ((int)DataContract.FamilydProcesses.FamilyNewEmail).ToString());
                 }
                 if( SubAccountReservedNumbers != null)
@@ -830,7 +831,7 @@ namespace LP.WSC.Micro.Family.V2
                 }
                 }
                 // List<Booked_Numbers> CheckIfDelaerReg = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0 && x.IsDealerReg == true ).ToList();
-                if (AllMainAccountSubNumbers != null /*|| AllMainAccountSubNumbers.Count > 0*/)
+                if (AllMainAccountSubNumbers != null )
                 {
                     List<int> CheckIfDelaerRegHaveAccessPinding = AllMainAccountSubNumbers.Where(z => z.RegID == FatherRegidInt).Select(b => b.BookedNumberID).ToList();
                      numbersWitheAccess = db.Booked_Numbers.Where(y => ((CheckIfDelaerRegHaveAccessPinding.Contains(y.ID) || y.RegId == FatherRegidInt) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 0 && y.IsDealerReg == true)).ToList();

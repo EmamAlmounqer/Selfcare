@@ -172,7 +172,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3
                     Email = number.Email,
                     productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
                     productCode = number.ProductCode,
-                    IsMNP = false
+                    IsMNP = number.IsMNP
 
                 };
 
@@ -275,7 +275,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3
                     Email = number.Email,
                     productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
                     productCode = number.ProductCode,
-                    IsMNP = false
+                    IsMNP = number.IsMNP
 
                     //TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
                 };
@@ -664,28 +664,17 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V3
                     if (number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && number.BookingStatus == 1)
                     {
                        
-                        if(number.IsMNP==true)
-                        {
-                            status = LP.WSC.Core.Utilites.ReservationType.MNPActivated ;
-                        }
-                        else
-                        {
+                       
+                       
                             status = LP.WSC.Core.Utilites.ReservationType.Activated;
-                        }
+                        
                     }
                     else
                     {
-                        if (number.IsMNP == true)
-                        {
-
+                        
+                       
                             status = (LP.WSC.Core.Utilites.ReservationType)number.ReservationStatus;
-
-
-                        }
-                        else
-                        {
-                            status = (LP.WSC.Core.Utilites.ReservationType)number.ReservationStatus;
-                        }
+                        
                            
                     }
                     var GetSubscriptionDataObj = number.BookingStatus == 1 ? new GetSubscriptionDataResponse

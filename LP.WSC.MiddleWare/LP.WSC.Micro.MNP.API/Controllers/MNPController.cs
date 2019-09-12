@@ -244,8 +244,7 @@ namespace LP.WSC.Micro.MNP.API.Controllers
                 }
             }
         }
-
-
+        
         [APIResponse(-7118, "Invalid OTP.")]
         [Route("SubmitFormAndVerify")]
         [HttpPost]

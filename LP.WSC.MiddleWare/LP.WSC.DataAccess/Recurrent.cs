@@ -30,8 +30,8 @@ namespace LP.WSC.DataAccess
         public Nullable<int> RegId { get; set; }
     
         public virtual CreditCardRegistration CreditCardRegistration { get; set; }
-        public virtual Registration Registration { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<RecurrentTransaction> RecurrentTransaction { get; set; }
+        public virtual Registration Registration { get; set; }
     }
 }

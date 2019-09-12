@@ -416,12 +416,12 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         {
                             if (paymentHistory.Count > 1)
                             {
-                                if (!(paymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet) && paymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard)))
-                                {
-                                    GroupingKey = null;
-                                }
+                                //if (!(paymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet) && paymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard)))
+                                //{
+                                //    GroupingKey = UIGroupingKey..ToString();
+                                //}
                                 if (item.PaymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet))
-                                    Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Math.Abs(Convert.ToDouble(item.PaymentHistory.FirstOrDefault(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet).PaidAmount)) * -1, Datetime = transaction.Datetime, PaymentMethod = Core.Utilites.ePaymentMethod.Balance.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = GroupingKey });
+                                    Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Math.Abs(Convert.ToDouble(item.PaymentHistory.FirstOrDefault(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet).PaidAmount)) * -1, Datetime = transaction.Datetime, PaymentMethod = Core.Utilites.ePaymentMethod.Balance.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = transaction.TransactionGroupingKey });
                                 //if (item.PaymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard))
                                 //    Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Math.Abs(Convert.ToDouble(item.PaymentHistory.FirstOrDefault(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard).PaidAmount)) * -1, Datetime = transaction.Datetime, PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = GroupingKey });
                             }

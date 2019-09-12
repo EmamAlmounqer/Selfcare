@@ -1024,6 +1024,7 @@
         <xs:element xmlns:q81="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="propositionType" type="q81:PropositionType" />
         <xs:element minOccurs="0" name="hasActivateOnlyDigitalRight" type="xs:boolean" />
         <xs:element minOccurs="0" name="isEsimActivation" type="xs:boolean" />
+        <xs:element minOccurs="0" name="productCode" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

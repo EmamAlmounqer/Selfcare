@@ -12,6 +12,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using System.Configuration;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.MNP.API
 {
@@ -112,10 +113,14 @@ namespace LP.WSC.Micro.MNP.API
             MNPStatusResponse Result = new MNPStatusResponse();
             using (WSCEntities db = new WSCEntities())
             {
-                Booked_Numbers MNPStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus==1||x.ReservationStatus==3)&& x.IsMNP==true);
+                Booked_Numbers MNPStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus==1||x.ReservationStatus==3 )&& x.IsMNP==true);
                 if (MNPStatus != null)
                 {
                     Result.MNPStatus = MNPStatus.MNPStatusID;
+                   
+                    
+                   
+
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;
                 }
@@ -130,38 +135,61 @@ namespace LP.WSC.Micro.MNP.API
 
         public SubmitFormAndVerifyResponse SubmitFormAndVerify(string MNPNumber, string ContactNumber, int OperatorId, string OTP)
         {
+            string bookingCode = BookingCodeGenerator.GetBookingCode(MNPNumber.Substring(MNPNumber.Length - 7, 7));
             DateTime  InitialexpiryDate = Intervalfun(InitialReservePeriod);
             SubmitFormAndVerifyResponse Result = new SubmitFormAndVerifyResponse();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
-               
+                
                 if (MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12)
                 {
+                    POPlanServices client = new POPlanServices();
+                    List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+
+                    productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters {  });
+                   
                     using (WSCEntities db = new WSCEntities())
                     {
-                        var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
-                        if ( ValidateOTP || OTP == TestingOTP)
+                       
+                        Booked_Numbers CheckIfMNPNumberExist = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MNPNumber && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                        if (CheckIfMNPNumberExist == null)
                         {
-                            Booked_Numbers MNPBookedNumber = new Booked_Numbers
+                            var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
+                            if (ValidateOTP || OTP == TestingOTP )
                             {
-                                RegId = regId,
-                                BookedNumber = MNPNumber,
-                                OperatorId= OperatorId,
-                                IsMNP=true,
-                                ReservationStatus= (int)ReservationType.initial,
-                                BookingExpiryDate = InitialexpiryDate,
-                                UserIP = (string)HttpClientContext.Get("UserIP"),
-                                ProductCode = "1",
-                                VanityLevelId = 0,
-                                MNPContactNumber = ContactNumber
+                                Booked_Numbers MNPBookedNumber = new Booked_Numbers
+                                {
+                                    RegId = regId,
+                                    BookedNumber = MNPNumber,
+                                    OperatorId = OperatorId,
+                                    IsMNP = true,
+                                    ReservationStatus = (int)ReservationType.initial,
+                                    BookingExpiryDate = InitialexpiryDate,
+                                    UserIP = (string)HttpClientContext.Get("UserIP"),
+                                    ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
+                                    VanityLevelId = 0,
+                                    MNPContactNumber = ContactNumber,
+                                    ReservationTime = DateTime.Now,
+                                    BookingStatus=0,
+                                    MNPStatusID=(int)eMNPStatus.Pending,
+                                    IsPrimary=true,
+                                    NumberBookingCode = bookingCode
 
 
-                            };
+                                };
+                                db.Booked_Numbers.Add(MNPBookedNumber);
+                                db.SaveChanges();
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                                return Result;
+                            }
                         }
                         else
                         {
-                            Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                            Result.Response = (new ValidationMsg())[ResponseCode.MsisdnAlreadyRegistered].Result;
                             return Result;
                         }
                     }

@@ -161,7 +161,6 @@ namespace LP.WSC.Micro.CheckEligibility.API
                             try
                             {
                                 ActivationService.EligibilityServiceResponse checkEligibility = new ActivationService.EligibilityServiceResponse();
-
                                 checkEligibility = client.CheckEligibilityService(new ActivationService.EligibilityServiceRequest { IDNumber = IDNumber, IDType = IDType, NationalityCode = NationalityID, SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid });
                                 Result.IsEligible = checkEligibility.IsEligible;
                                 UserRegistration.CustomerEligibililty.IsEligibile = checkEligibility.IsEligible;

@@ -166,50 +166,64 @@ namespace LP.WSC.Micro.Extras
 
         internal static SummaryResult Summary()
         {
+            int regId = 0;
             int bookedNumberID = 0;
             SummaryResult summary = new SummaryResult();
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 HttpClientContext.Add("ResponseCode", "9");
             }
-
-            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-           
-            summary.Extras = new List<Extra>();
-            using (WSCEntities db = new WSCEntities())
+            try {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                }
+            catch
             {
-                decimal valueBaseAddOnsPrice = 0;
-                if(db.Booked_Numbers.Any(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus == 0))
-                 bookedNumberID  = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus == 0).ID;
-                List<UserSelectedAddOns> objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && (p.BookedNumberId == null || p.BookedNumberId == bookedNumberID)).OrderByDescending(p => p.CreationDate).ToList();
-                
-                if (objSingupAddOns != null && objSingupAddOns.Count > 0)
-                {
-                    foreach (UserSelectedAddOns _objSingupAddOns in objSingupAddOns)
-                    {
-
-                        decimal rechargeValue = 0m;
-                        _objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = (p.AddOn.Price == 0 && decimal.TryParse(p.Value, out rechargeValue) ? rechargeValue : p.AddOn.Price), Ispaid = (p.ServesPaymentId == 0) ? false : checkPaymentStatus(p.ServesPaymentId ?? 0) }));
-
-
-                        var priceBaseAddOnsPrice = 0; //objSingupAddOns.UserSelec0edAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);
-                        int ServesPaymentID = _objSingupAddOns.UserSelectedAddOnsDetails.FirstOrDefault(p => p.UserSelectedAddOnID == _objSingupAddOns.ID).ServesPaymentId ?? 0;
-                        if (!checkPaymentStatus(ServesPaymentID))
-                        {
-                            valueBaseAddOnsPrice = +_objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
-                        }
-                        summary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
-                        summary.VATAmount = summary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
-                        summary.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    }
-                }
-
-                else
-                {
-                    summary.Response = (new ValidationMsg())[ResponseCode.NoSelectedExtras].Result;
-                }
-
+                summary.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
             }
+
+            if (regId != 0)
+            { 
+                summary.Extras = new List<Extra>();
+                using (WSCEntities db = new WSCEntities())
+                {
+                    decimal valueBaseAddOnsPrice = 0;
+                    if (db.Booked_Numbers.Any(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus == 0))
+                        bookedNumberID = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus == 0).ID;
+                    List<UserSelectedAddOns> objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && (p.BookedNumberId == null || p.BookedNumberId == bookedNumberID)).OrderByDescending(p => p.CreationDate).ToList();
+
+                    if (objSingupAddOns != null && objSingupAddOns.Count > 0)
+                    {
+                        foreach (UserSelectedAddOns _objSingupAddOns in objSingupAddOns)
+                        {
+
+                            decimal rechargeValue = 0m;
+                            _objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = (p.AddOn.Price == 0 && decimal.TryParse(p.Value, out rechargeValue) ? rechargeValue : p.AddOn.Price), Ispaid = (p.ServesPaymentId == 0) ? false : checkPaymentStatus(p.ServesPaymentId ?? 0) }));
+
+
+                            var priceBaseAddOnsPrice = 0; //objSingupAddOns.UserSelec0edAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);
+                            int ServesPaymentID = _objSingupAddOns.UserSelectedAddOnsDetails.FirstOrDefault(p => p.UserSelectedAddOnID == _objSingupAddOns.ID).ServesPaymentId ?? 0;
+                            if (!checkPaymentStatus(ServesPaymentID))
+                            {
+                                valueBaseAddOnsPrice = +_objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
+                            }
+                            summary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
+                            summary.VATAmount = summary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
+                            summary.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        }
+                    }
+
+                    else
+                    {
+                        summary.Response = (new ValidationMsg())[ResponseCode.NoSelectedExtras].Result;
+                    }
+
+                }
+            }
+            else
+            {
+                summary.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            }
+
 
 
 
