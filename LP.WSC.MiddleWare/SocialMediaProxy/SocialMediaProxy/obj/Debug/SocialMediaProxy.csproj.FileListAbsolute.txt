@@ -236,8 +236,6 @@ D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\SocialMedia
 D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\Documentation.xml
 D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\AspNet.ScriptManager.bootstrap.dll
 D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\AspNet.ScriptManager.jQuery.dll
-D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\aspsnippets.facebookapi.dll
-D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\ASPSnippets.GoogleAPI.dll
 D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\EntityFramework.dll
 D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\EntityFramework.SqlServer.dll
 D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\Facebook.dll

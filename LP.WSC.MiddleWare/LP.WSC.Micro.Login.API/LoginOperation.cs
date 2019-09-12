@@ -143,28 +143,35 @@ namespace LP.WSC.Micro.Login.API
             string NewSessionId = HttpClientContext.Get("APISessionId");//  ClientContext.Instance["APISessionId"]  HttpContext.Current.Items["APISessionId"].ToString(); HttpClientContext.Get("APISessionId")
             using (WSCEntities db = new WSCEntities())
             {
-               
+
                 var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
                 if (string.IsNullOrWhiteSpace(Password))
-                { 
-                if (user != null)
                 {
-                    hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
-                }
+                    if (!isSocial)
+                    {
+                        if (user != null)
+                        {
+                            hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
+                        }
 
-                //add this code for checking, if the email  had commited or initial numbers
+                        //add this code for checking, if the email  had commited or initial numbers
 
-                if (hadbookednumber == false)
-                {
+                        if (hadbookednumber == false)
+                        {
 
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email /*&& x.RegId == user.ID*/);
+                            var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email /*&& x.RegId == user.ID*/);
 
-                    if (bookednumber == null)
+                            if (bookednumber == null)
+                            {
+                                hadbookednumber = true;
+                            }
+
+                        }
+                    }
+                    else
                     {
                         hadbookednumber = true;
                     }
-
-                }
                 }
                 else
                 {
@@ -655,7 +662,8 @@ namespace LP.WSC.Micro.Login.API
                 if (socialMediaType == SocialMediaType.Apple && SocialLoginResult.email == null)
                 {
                     //registration = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.Registration;
-                    SocialLoginResult.email = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.Registration?.Email;
+                    //SocialLoginResult.email = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.Registration?.Email;
+                    SocialLoginResult.email = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.RegistrationLoginProviderDetails.FirstOrDefault()?.Email;
                 }
                 else
                 {
