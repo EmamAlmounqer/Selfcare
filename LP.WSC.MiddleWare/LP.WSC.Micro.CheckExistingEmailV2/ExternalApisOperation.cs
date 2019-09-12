@@ -1208,6 +1208,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                 if (UpdateBookedNumberStatus != null)
                 {
                     UpdateBookedNumberStatus.MNPStatusID = statusId;
+                    UpdateBookedNumberStatus.MNPStatusUpdateTime = DateTime.Now;
                     db.SaveChanges();
                     switch (statusId)
                     {

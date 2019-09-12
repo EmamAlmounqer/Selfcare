@@ -143,7 +143,10 @@ namespace LP.WSC.Micro.Login.API
             string NewSessionId = HttpClientContext.Get("APISessionId");//  ClientContext.Instance["APISessionId"]  HttpContext.Current.Items["APISessionId"].ToString(); HttpClientContext.Get("APISessionId")
             using (WSCEntities db = new WSCEntities())
             {
+               
                 var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
+                if (string.IsNullOrWhiteSpace(Password))
+                { 
                 if (user != null)
                 {
                     hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
@@ -161,6 +164,11 @@ namespace LP.WSC.Micro.Login.API
                         hadbookednumber = true;
                     }
 
+                }
+                }
+                else
+                {
+                    hadbookednumber = true;
                 }
                 if (user != null && (!user.IsActive || (user.AccountStatus != null && (user.AccountStatus == (int)AccountStatus.Terminated))))
                 {
