@@ -336,6 +336,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
 
         public booleanResult SetFlowStatusFlag(string flagCode, bool value)
         {
+            string ChannelID = (string)HttpClientContext.Get("ChannelID");
             using (WSCEntities db = new WSCEntities())
             {
                 if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
@@ -385,16 +386,37 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                                 CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMPaymentMethod, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "Credit Card" });
                             else
                                 CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMPaymentMethod, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "Pay At Store" });
+                            
+                            string Web_QR_Email = CommonUtilites.GenerateQRCode(user.Email);
 
+                            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ChannelID", Value = ChannelID });
+                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Web_QR_Email", Value = Web_QR_Email });
+
+                            HttpClientContext.Add("WebQREmail", param);
+
+                            HttpClientContext.Add("ResponseCode", "Web_QR_Email");
+                            HttpClientContext.Add("uniqueDeviceId", user.Email);
                         }
 
                         if (flagCode.ToLower() == "isstorepickup" || flagCode.ToLower() == "isstorepickup_family" || flagCode.ToLower() == "isstorepickup_iot")
                         {
-                            Registration user = db.Registration.FirstOrDefault(r => r.ID == regId && r.IsActive);
-
+                            Registration user = db.Registration.Include("Booked_Numbers").FirstOrDefault(r => r.ID == regId && r.IsActive);
+                            Booked_Numbers UserBookedNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.ReservationStatus == 1 );
                             string CRMPickUpAtStore = ConfigurationManager.AppSettings["CRMPickUpAtStore"];
                             CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMPickUpAtStore, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = value.ToString() });
+
+                            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Email", Value = user.Email });
+                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = UserBookedNumber.BookedNumber });
+
+                            HttpClientContext.Add("BuyInStore", param);
+
+                            HttpClientContext.Add("ResponseCode", "BuyInStore");
+                            HttpClientContext.Add("uniqueDeviceId", user.Email);
                         }
+
+                       
 
                         return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
                     }

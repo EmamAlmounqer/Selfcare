@@ -47,6 +47,9 @@ namespace LP.WSC.Core.POPlanServices {
         private bool SkipSpendLimitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SourceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int SubscriptionIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -168,6 +171,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.SkipSpendLimitField.Equals(value) != true)) {
                     this.SkipSpendLimitField = value;
                     this.RaisePropertyChanged("SkipSpendLimit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Source {
+            get {
+                return this.SourceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SourceField, value) != true)) {
+                    this.SourceField = value;
+                    this.RaisePropertyChanged("Source");
                 }
             }
         }
@@ -2359,6 +2375,9 @@ namespace LP.WSC.Core.POPlanServices {
         private int SubscriptionServiceIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long UsedBalanceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal VATPercentageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2747,6 +2766,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.SubscriptionServiceIdField.Equals(value) != true)) {
                     this.SubscriptionServiceIdField = value;
                     this.RaisePropertyChanged("SubscriptionServiceId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long UsedBalance {
+            get {
+                return this.UsedBalanceField;
+            }
+            set {
+                if ((this.UsedBalanceField.Equals(value) != true)) {
+                    this.UsedBalanceField = value;
+                    this.RaisePropertyChanged("UsedBalance");
                 }
             }
         }

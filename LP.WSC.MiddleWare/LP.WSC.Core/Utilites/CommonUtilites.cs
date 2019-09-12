@@ -32,6 +32,11 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.PlanServices;
 using LP.WSC.Core.POPlanServices;
+using Gma.QrCodeNet.Encoding;
+using Gma.QrCodeNet.Encoding.Windows.Render;
+using System.Drawing.Imaging;
+using System.Drawing;
+
 namespace LP.WSC.Core.Utilites
 {
     public class CommonUtilites
@@ -76,6 +81,8 @@ namespace LP.WSC.Core.Utilites
         // private string SENDER_EMAIL = ConfigurationManager.AppSettings.Get("EMAIL_SENDER_Address");
         private string SubjectArabic = ConfigurationManager.AppSettings.Get("EMAIL_SUBJECT_AR");
         private string SubjectEnglish = ConfigurationManager.AppSettings.Get("EMAIL_SUBJECT_EN");
+        private static int ImageWidth = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageWidth"));
+        private static int ImageHeight = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageHeight"));
         //private string UPCOMING = DeliveryCommunicator.del CallDeliveryAPIs.DeliverBookingStatus.UPCOMING.ToString().ToLower();
         #endregion =============== Members ================
 
@@ -1638,6 +1645,7 @@ namespace LP.WSC.Core.Utilites
                                 if (tripInfo != null && tripInfo.status != null)
                                 {
                                     if ((tripInfo.status.ToUpper() == "UPCOMING") && !(number.Any(x => x.BookingStatus == 1)))
+
                                         flowStatusFlags.Add(item.FlagsName, true);
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
@@ -1682,12 +1690,12 @@ namespace LP.WSC.Core.Utilites
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
-                            case (int)FlowStatusFlags.IsMnp:
-                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now || x.ReservationStatus == (int)ReservationType.commit) && x.IsMNP == true))
-                                    flowStatusFlags.Add(item.FlagsName, true);
-                                else
-                                    flowStatusFlags.Add(item.FlagsName, false);
-                               
+                            //case (int)FlowStatusFlags.IsMnp:
+                            //    if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now || x.ReservationStatus == (int)ReservationType.commit) && x.IsMNP == true))
+                            //        flowStatusFlags.Add(item.FlagsName, true);
+                            //    else
+                            //        flowStatusFlags.Add(item.FlagsName, false);
+
                                 break;
                             case (int)FlowStatusFlags.IsVip:
                                   flowStatusFlags.Add(item.FlagsName, false);
@@ -1861,12 +1869,12 @@ namespace LP.WSC.Core.Utilites
                             //    flowStatusFlags.Add(item.FlagsName, Dislable_3ds);
                             //    break;
 
-                            case (int)FlowStatusFlags.HasPendingMNPApproval:
-                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now && x.IsMNP == true))
-                                    flowStatusFlags.Add(item.FlagsName, true);
-                                else
-                                    flowStatusFlags.Add(item.FlagsName, false);
-                                break;
+                            //case (int)FlowStatusFlags.HasPendingMNPApproval:
+                            //    if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now && x.IsMNP == true))
+                            //        flowStatusFlags.Add(item.FlagsName, true);
+                            //    else
+                            //        flowStatusFlags.Add(item.FlagsName, false);
+                            //    break;
 
                             case (int)FlowStatusFlags.IsEligible:
                                 if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
@@ -1893,6 +1901,7 @@ namespace LP.WSC.Core.Utilites
                 return flowStatusFlags;
             }
         }
+
 
         public static Dictionary<string, bool> GetFamilyFlowStatusFlags(int RegId, /*out ReadCustomerResponse Response,*/ bool isLogin = false)
         {
@@ -2313,7 +2322,21 @@ namespace LP.WSC.Core.Utilites
                 return flowStatusFlags;
             }
         }
-
+        public static string GenerateQRCode(string email)
+        {
+            QrEncoder qrEncoder = new QrEncoder(ErrorCorrectionLevel.H);
+            QrCode qrCode = qrEncoder.Encode(email.Trim());
+            GraphicsRenderer renderer = new GraphicsRenderer(new FixedModuleSize(20, QuietZoneModules.Two), Brushes.Black, Brushes.White);
+            using (MemoryStream memoryStream = new MemoryStream())
+            {
+                renderer.WriteToStream(qrCode.Matrix, ImageFormat.Png, memoryStream);
+                var image = new Bitmap(Image.FromStream(memoryStream), new Size(new Point(ImageWidth, ImageHeight)));
+                ImageConverter converter = new ImageConverter();
+                string base64String = Convert.ToBase64String((byte[])converter.ConvertTo(image, typeof(byte[])), Base64FormattingOptions.None);
+                memoryStream.Flush();
+                return "data:image/png;base64," + base64String;
+            }
+        }
         [DataContract]
         public enum VerificationStatus
         {
@@ -4144,6 +4167,8 @@ namespace LP.WSC.Core.Utilites
         {
             return source.GroupBy(keySelector).Select(x => x.FirstOrDefault());
         }
+
+      
 
 
     }

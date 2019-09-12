@@ -393,15 +393,16 @@ namespace LP.WSC.Micro.Register.API
                                 if (bookednumber == null || bookednumber.Count == 0)
                                 {
 
-                                    //List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == exisitingReg.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
-                                    //if (canceledNumbers != null && canceledNumbers.Count > 0)
-                                    //{
-                                    //    foreach (Booked_Numbers canceledNumber in canceledNumbers)
-                                    //    {
-                                    //        canceledNumber.Email = string.Empty;
-                                    //    }
-                                    //}
+                                    List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == exisitingReg.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
+                                    if (canceledNumbers != null && canceledNumbers.Count > 0)
+                                    {
+                                        foreach (Booked_Numbers canceledNumber in canceledNumbers)
+                                        {
+                                            canceledNumber.Email = string.Empty;
+                                        }
+                                    }
                                     exisitingReg.Email = string.Empty;
+                                    exisitingReg.DeviceId = string.Empty;
                                     db.SaveChanges();
 
 

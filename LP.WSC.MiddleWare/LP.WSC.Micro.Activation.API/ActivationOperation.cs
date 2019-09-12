@@ -27,10 +27,13 @@ namespace LP.WSC.Micro.Activation.API
         private static string _creditCardInfoAPIURL = ConfigurationManager.AppSettings["CreditCardInfoAPIURL"];
         private static int ExpectedTimeOfDelivery = Convert.ToInt32(ConfigurationManager.AppSettings["ExpectedTimeOfDeliveryInMin"]);
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private static double ExpectedExpiryTimeOfAbsherInMin = Convert.ToDouble(ConfigurationManager.AppSettings["ExpectedExpiryTimeOfAbsherInMin"]);
 
 
-        public DataContract.Activations.booleanResult token(string Token, DateTime ExpiryDate)
+        public DataContract.Activations.booleanResult token(string Token, string CreationDate)
         {
+            DateTime ExpiryDate = Convert.ToDateTime(CreationDate);
+            ExpiryDate = ExpiryDate.AddSeconds(ExpectedExpiryTimeOfAbsherInMin);
             DataContract.Activations.booleanResult tokenResult = new DataContract.Activations.booleanResult();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
@@ -354,8 +357,8 @@ namespace LP.WSC.Micro.Activation.API
                 }
                 using (WSCEntities db = new WSCEntities())
                 {
-
                     List<ActivationModules> _activationModules = db.ActivationModules.Select(x => x).ToList();
+                    _activationModules = _activationModules.Where(x => x.IsActive == true).ToList();
                     List<ProcessFulfuilments> processFulfuilments = db.ProcessFulfuilments.Select(x => x).ToList();
                     List<ActivationModuleFulfuilments> _activationModuleFulfuilments = db.ActivationModuleFulfuilments.Select(x => x).ToList<ActivationModuleFulfuilments>();
                     if (EsimDetail == null) { EsimDetail = new ESimDetails(); isValidToken = false; }
@@ -377,7 +380,6 @@ namespace LP.WSC.Micro.Activation.API
                             bool IfRequiredFulfuilment = _activationModuleFulfuilments.Any(x => x.ProcessFulfuilmentID == _processFulfuilments.ID && x.ActivationModuleID == _modules.ID);
                             if (IfRequiredFulfuilment)
                             {
-
                                 LP.WSC.Micro.DataContract.Activations.Fulfuilments _fulfuilments = new LP.WSC.Micro.DataContract.Activations.Fulfuilments();
                                 _fulfuilments.Id = _processFulfuilments.ID;
                                 _fulfuilments.Key = _processFulfuilments.Key;
@@ -388,41 +390,31 @@ namespace LP.WSC.Micro.Activation.API
                                     if (_fulfuilments.Id == (int)eFulfilment.Sim)
                                     {
                                         if (_fulfuilments.Mandatory)
-
                                         {
                                             mandatoryCounter = +1;
-
                                             _modules.IsFulfilled = isfulfilledForSim;
-
                                         }
                                         _fulfuilments.IsFulfilled = isfulfilledForSim;
                                         _fulfuilments.Data =
-
                                          new data
                                          {
                                              IsESimSelected = EsimDetail.IsESIM ?? false,
                                              IMSI = string.IsNullOrEmpty(EsimDetail.IMSI) ? "" : EsimDetail.IMSI
-
                                          };
-
-
+                                        
                                         if (isfulfilledForSim) _fulfuilments.ModuleState = (int)eModuleState.Completed;
                                         else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
-
-
+                                        
                                     }
                                     else if (_fulfuilments.Id == (int)eFulfilment.Payment)
                                     {
                                         if (_fulfuilments.Mandatory)
-
                                         {
                                             mandatoryCounter = +1;
-                                            _modules.IsFulfilled = isPlansPaid;
-
+                                           _modules.IsFulfilled = isPlansPaid;
                                         }
                                         _fulfuilments.IsFulfilled = isPlansPaid;
                                         _fulfuilments.Data =
-
                                         new data
                                         {
                                             TotalCost = ConfirmationResult.TotalAmountVatIncluded,
@@ -430,86 +422,56 @@ namespace LP.WSC.Micro.Activation.API
                                             CardExpiry = CreditCardInfo.ExpiryDate ?? "",
                                             IsPaid = isPlansPaid/*db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == flowStatusFlagsIsPlanPaid.ToLower())?.Value)*/
                                         };
-
                                         if (isPlansPaid) _fulfuilments.ModuleState = (int)eModuleState.Completed;
                                         else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
-
-
                                     }
                                     else if (_fulfuilments.Id == (int)eFulfilment.Absher)
                                     {
                                         if (_fulfuilments.Mandatory)
-
                                         {
                                             mandatoryCounter = +1;
                                             _modules.IsFulfilled = isfulfilledForAbsher;
 
-
-
                                         }
                                         _fulfuilments.IsFulfilled = isfulfilledForAbsher;
                                         _fulfuilments.Data =
-
                                         new data
                                         {
                                             Token = string.IsNullOrEmpty(AbsherDetail.Token) ? "" : AbsherDetail.Token,
                                             ExpiryDate = (AbsherDetail.ExpiryTime).ToWSCFormat() ?? "",
                                             IsValid = isValidToken,
-
-
                                         };
-
                                         if (isfulfilledForAbsher) _fulfuilments.ModuleState = (int)eModuleState.Completed;
                                         else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
-
-
                                     }
 
-                                    else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery /*&& _activationModule.Name == "Full digital"*/)
+                                    else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery )
                                     {
-
-                                        if (_fulfuilments.Mandatory)
-
-                                        {
-                                            mandatoryCounter = +1;
-
-
-                                        }
-
+                                        if (_fulfuilments.Mandatory) mandatoryCounter = +1;
+                                      
                                         if (DeliveryOperation == 3) _modules.IsFulfilled = true;
                                         else _modules.IsFulfilled = false;
                                         _fulfuilments.Data = new data
                                         {
                                             Operation = DeliveryOperation
                                         };
-
                                         _fulfuilments.ModuleState = (int)eModuleState.Disabled;
-
                                     }
                                     else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery)
                                     {
 
-                                        if (_fulfuilments.Mandatory)
-
-                                        {
-                                            mandatoryCounter = +1;
-
-                                        }
-
+                                        if (_fulfuilments.Mandatory) mandatoryCounter = +1;
+                                                                               
                                         if (DeliveryOperation == 3) _modules.IsFulfilled = true;
                                         else _modules.IsFulfilled = false;
-
-
                                         _fulfuilments.Data = new data
                                         {
                                             Operation = DeliveryOperation
                                         };
-
                                         _fulfuilments.ModuleState = (int)eModuleState.Disabled;
 
 
                                     }
-
                                 }
                                 else
                                 {

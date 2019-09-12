@@ -436,7 +436,7 @@ namespace LP.WSC.Micro.Register.API.Controllers
 
                 }
                 if (returnParam.Code == 8)
-                    return SendResponse(returnParam, HttpStatusCode.OK);
+                return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
                     faildresponse = new WebAPIResponse();

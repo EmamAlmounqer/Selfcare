@@ -24,7 +24,7 @@ namespace LP.WSC.Core.SessionsManagement
 
         private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
 
-        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "ResetPasswordOTP,Reservation,Set,CommitReservation,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF,RechargeFromOtherCard,RechargeOnlinePayment,RandomConfirmation,Verification,RechargeByVoucher,PAYGData,RegisterByMSISDN,OTP";
+        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "ResetPasswordOTP,Reservation,Set,CommitReservation,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF,RechargeFromOtherCard,RechargeOnlinePayment,RandomConfirmation,Verification,RechargeByVoucher,PAYGData,RegisterByMSISDN,OTP,FlowStatusFlag";
 
         public override void OnActionExecuting(System.Web.Http.Controllers.HttpActionContext filterContext)
         {
@@ -357,7 +357,7 @@ namespace LP.WSC.Core.SessionsManagement
 
             return new object();
         }
-
+         
         public void AfterCall(string operationName, string ControllerName/*, object returnValue*/)
         {
             PostEventData postEventData = new PostEventData();
@@ -452,6 +452,11 @@ namespace LP.WSC.Core.SessionsManagement
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("PDF")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("PDF"));
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("WebQREmail")))
+                        postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("WebQREmail"));
+
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("BuyInStore")))
+                        postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("BuyInStore"));
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("Attachment_Filename")))
                         postEventData.EventParam.Add(new EventParam() { Name = "Attachment_Filename", Value = HttpClientContext.Get("Attachment_Filename") });
@@ -537,7 +542,7 @@ namespace LP.WSC.Core.SessionsManagement
                     }
 
 
-                    if (!string.IsNullOrEmpty(HttpClientContext.Get("iscreditcardskipped")) || operationName != "FlowStatusFlag")
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("iscreditcardskipped")) || operationName != "")
                     {
                         if (!string.IsNullOrEmpty(HttpClientContext.Get("SCHEDULETIME")))
                         {

@@ -59,6 +59,8 @@ namespace LP.WSC.Micro.DataContract.MNP
         Activated = 3,
         [EnumMember]
         Cancel = 4,
+        [EnumMember]
+        Accepted = 5,
 
     }
 

@@ -24,7 +24,7 @@ namespace LP.WSC.Core.SessionsManagement
         private string[] inputParameterNames;
         private string[] outputParameterNames;
         private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"]?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
-private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,SetPassword,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,NotifyNobillTrigger,HandleSRETrigger";        
+        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,SetPassword,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,NotifyNobillTrigger,HandleSRETrigger,MNPStatus";        
         public ParameterInspection(string[] inputParameterNames, string[] outputParameterNames)
         {
             this.inputParameterNames = inputParameterNames;
@@ -52,7 +52,7 @@ private string NotificationAPIs = System.Configuration.ConfigurationManager.AppS
                  items = strList.Find(item => item == operationName);
                  if (!string.IsNullOrEmpty(items))
                  {
-                         ResponseCode = ((ReturnResponse)returnValue).Response.Code.ToString();
+                        if(items!= "MNPStatus") ResponseCode = ((ReturnResponse)returnValue).Response.Code.ToString();
                                    
                      if (!string.IsNullOrEmpty(HttpClientContext.Get("BookedNumber")))
                          postEventData.EventParam.Add(new EventParam() { Name = "BookedNumber", Value = HttpClientContext.Get("BookedNumber") });
