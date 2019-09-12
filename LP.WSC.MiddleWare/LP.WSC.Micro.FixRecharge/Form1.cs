@@ -41,6 +41,10 @@ namespace LP.WSC.Micro.FixRecharge
                 ws = wb.Worksheets[sheet];
 
                 int rowsCounter = 2;
+
+                string fixedInNobill = "";
+                string fixedInSC = "";
+
                 while (rowsCounter < 103) //the last row in sheet is 102
                 {
                     paymentTransactionID = ws.Cells[rowsCounter, transactionIDColumn].Value2.ToString();
@@ -48,13 +52,14 @@ namespace LP.WSC.Micro.FixRecharge
 
                     if (status.ToLower().Equals("not fixed"))
                     {
-                        //rechargeAccountBalance.ConfirmOneTimeRecharge(int.Parse(paymentTransactionID), string.Empty, ePaymentStatus.COMPLETED, out responseCode);
-                        if (responseCode != 1) //Failure
+                        rechargeAccountBalance.ConfirmOneTimeRecharge(int.Parse(paymentTransactionID), string.Empty, ePaymentStatus.COMPLETED, out responseCode);
+                        if (responseCode != 0) //Failure
                         {
                             MessageBox.Show("The last paymentTransactionID: " + paymentTransactionID, "Error");
                         }
                         else
                         {
+                            fixedInNobill += " --" + paymentTransactionID + "-- ";
                             //code
                         }
                     }
@@ -62,10 +67,11 @@ namespace LP.WSC.Micro.FixRecharge
                     {
                         try
                         {
-                            //using (ExternalApis.SCExternalApis client = new ExternalApis.SCExternalApis())
-                            //{
-                            //    client.UpdateServiceStatusAsync(new ExternalApis.ServiceStatusObj { status = ExternalApis.ServiceStatus.Success, transactionID = int.Parse(paymentTransactionID) });
-                            //}
+                            using (ExternalApis.SCExternalApis client = new ExternalApis.SCExternalApis())
+                            {
+                                ExternalApis.booleanResult result = client.UpdateServiceStatus(new ExternalApis.ServiceStatusObj { status = ExternalApis.ServiceStatus.Success, transactionID = int.Parse(paymentTransactionID) });
+                                fixedInNobill += " --" + paymentTransactionID + "-- ";
+                            }
                         }
                         catch (Exception ex)
                         {
@@ -79,7 +85,7 @@ namespace LP.WSC.Micro.FixRecharge
             }
             catch (Exception ex)
             {
-                MessageBox.Show("The last paymentTransactionID: "+paymentTransactionID, "Error");
+                MessageBox.Show("The last paymentTransactionID: " + paymentTransactionID, "Error");
             }
         }
     }

@@ -120,7 +120,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation
                     TimeSpan TimeOfDay = DateTime.Now.TimeOfDay;
                     bool IsDeliveryWorkingHours = db.Courier.Any(p => p.IsEnabled && (p.CourierWorkingTime.Any(x => x.WorkingStartTime <= TimeOfDay && x.WorkingEndTime >= TimeOfDay)));
 
-                    if (deliveryRequest == null || ((deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.AutoCanceled || deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.Canceled  ||  deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.Initial) && deliveryRequest.RequestDateTime.AddSeconds(Convert.ToInt32(NoDeliveryFoundWaitInSec)) < DateTime.Now))
+                    if (deliveryRequest == null || ((deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.AutoCanceled || deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Canceled  ||  deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial) && deliveryRequest.RequestDateTime.AddSeconds(Convert.ToInt32(NoDeliveryFoundWaitInSec)) < DateTime.Now))
                     {
                         if (!IsDeliveryWorkingHours)
                         {
@@ -132,7 +132,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation
                         }
                         return GetDeliverSIMTripTrackingobj;
                     }
-                   else if (deliveryRequest == null || (deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.WaitingToAssignToDelivery && deliveryRequest.RequestDateTime.AddSeconds(Convert.ToInt32(NoDeliveryFoundWaitInSec)*2) < DateTime.Now))
+                   else if (deliveryRequest == null || (deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery && deliveryRequest.RequestDateTime.AddSeconds(Convert.ToInt32(NoDeliveryFoundWaitInSec) *2) < DateTime.Now))
                     {
                         if (!IsDeliveryWorkingHours)
                         {
@@ -144,29 +144,29 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation
                         }
                         return GetDeliverSIMTripTrackingobj;
                     }
-                    else if (deliveryRequest != null&& deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.Initial && deliveryRequest.CourierID == 0 && string.IsNullOrEmpty(deliveryRequest.CareemBookingID)&& deliveryRequest.CustomerCancelationReason!= "NotOperatingInThisArea")
+                    else if (deliveryRequest != null&& deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial && deliveryRequest.CourierID == 0 && string.IsNullOrEmpty(deliveryRequest.CareemBookingID)&& deliveryRequest.CustomerCancelationReason!= "NotOperatingInThisArea")
                     {
                         GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDriverAvailable.ToString();
                         return GetDeliverSIMTripTrackingobj;
                     }
                     if (deliveryRequest != null)
                     {
-                         if (deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.Initial && deliveryRequest.CustomerCancelationReason == UIRequestStatus.NotOperatingInThisArea.ToString())
+                         if (deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial && deliveryRequest.CustomerCancelationReason == UIRequestStatus.NotOperatingInThisArea.ToString())
                         {
                             GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NotOperatingInThisArea.ToString();
                             return GetDeliverSIMTripTrackingobj;
                         }
-                        else if (deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.AutoCanceled || deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.Initial)
+                        else if (deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.AutoCanceled || deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial)
                         {
                             GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDriverAvailable.ToString();
                             return GetDeliverSIMTripTrackingobj;
                         }
-                        else if (deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.WaitingToAssignToDelivery /*&&!string.IsNullOrEmpty(deliveryRequest.CareemBookingID)*/)
+                        else if (deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery /*&&!string.IsNullOrEmpty(deliveryRequest.CareemBookingID)*/)
                         {
                             GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.Requesting.ToString();
                             return GetDeliverSIMTripTrackingobj;
                         }
-                        else if (deliveryRequest != null && deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.Initial && string.IsNullOrEmpty(deliveryRequest.CareemBookingID))
+                        else if (deliveryRequest != null && deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial && string.IsNullOrEmpty(deliveryRequest.CareemBookingID))
                         {
                             if (!IsDeliveryWorkingHours)
                             {
@@ -218,17 +218,17 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation
 
                         };
                         responsecode = TrackInformationResponseobj.code;
-                        if (deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.Confirmed && GetDeliverSIMTripTrackingobj.Status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower()&& deliveryRequest.RequestDateTime.AddSeconds(Convert.ToInt32(NoDeliveryFoundWaitInSec)) > DateTime.Now)
+                        if (deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed && GetDeliverSIMTripTrackingobj.Status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower()&& deliveryRequest.RequestDateTime.AddSeconds(Convert.ToInt32(NoDeliveryFoundWaitInSec)) > DateTime.Now)
                         {
                             GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.CanceledByDriver.ToString();
                             return GetDeliverSIMTripTrackingobj;
                         }
-                        else if (TrackInformationResponseobj != null &&  ( (TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.Confirmed)||TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.REJECTED_DUE_TO_CAPACITY.ToString().ToLower() || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.REJECTED_DUE_TO_BLACK_OUT.ToString().ToLower() || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.REJECTED_DUE_TO_NO_DRIVERS.ToString().ToLower()) && deliveryRequest.RequestDateTime.AddSeconds(Convert.ToInt32(NoDeliveryFoundWaitInSec)) > DateTime.Now)
+                        else if (TrackInformationResponseobj != null &&  ( (TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed)|| TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.REJECTED_DUE_TO_CAPACITY.ToString().ToLower() || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.REJECTED_DUE_TO_BLACK_OUT.ToString().ToLower() || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.REJECTED_DUE_TO_NO_DRIVERS.ToString().ToLower()) && deliveryRequest.RequestDateTime.AddSeconds(Convert.ToInt32(NoDeliveryFoundWaitInSec)) > DateTime.Now)
                         {
                             GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDriverAvailable.ToString();
                             return GetDeliverSIMTripTrackingobj;
                         }
-                        if (TrackInformationResponseobj != null && (TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && ( deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.Confirmed || deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.OldData)) && deliveryRequest.RequestDateTime.AddSeconds(Convert.ToInt32(NoDeliveryFoundWaitInSec)) < DateTime.Now)
+                        if (TrackInformationResponseobj != null && (TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && ( deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed || deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.OldData)) && deliveryRequest.RequestDateTime.AddSeconds(Convert.ToInt32(NoDeliveryFoundWaitInSec)) < DateTime.Now)
                         {
                             if (!IsDeliveryWorkingHours)
                             {
@@ -240,7 +240,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation
                             }
                             return GetDeliverSIMTripTrackingobj;
                         }
-                        else if (DeliveryTracking!=null && DeliveryTracking.TripEndedDate.HasValue && TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower()|| TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING.ToString().ToLower()) && DeliveryTracking.TripEndedDate.Value.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now)
+                        else if (DeliveryTracking != null && DeliveryTracking.TripEndedDate.HasValue && TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower()|| TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING.ToString().ToLower()) && DeliveryTracking.TripEndedDate.Value.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now)
                         {
                             if (!IsDeliveryWorkingHours)
                             {
@@ -252,7 +252,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation
                             }
                             return GetDeliverSIMTripTrackingobj;
                         }
-                        else if (TrackInformationResponseobj != null && ((TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower()) && (deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.Confirmed || deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.OldData)))
+                        else if (TrackInformationResponseobj != null && ((TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower()) && (deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed || deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.OldData)))
                         {
                             if (!IsDeliveryWorkingHours)
                             {
@@ -325,7 +325,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation
                 {
                     if (string.IsNullOrWhiteSpace(deliveryBookingID))
                     {
-                        deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regid&& (p.RequestStatus== (int)DeliveryRequestStatus.Confirmed|| p.RequestStatus == (int)DeliveryRequestStatus.WaitingToAssignToDelivery)&&!string.IsNullOrEmpty(p.CareemBookingID));
+                        deliveryRequest = db.DeliveryRequest.OrderByDescending((object p) => p.RequestDateTime).FirstOrDefault((object p) => p.RegID == regid&& (p.RequestStatus== (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed|| p.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery)&&!string.IsNullOrEmpty(p.CareemBookingID));
                         if (deliveryRequest != null)
                         {
                             deliveryBookingID = deliveryRequest.CareemBookingID; 

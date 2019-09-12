@@ -155,8 +155,6 @@ D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\S
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\SocialMediaProxy.pdb
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\AspNet.ScriptManager.bootstrap.dll
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\AspNet.ScriptManager.jQuery.dll
-D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\aspsnippets.facebookapi.dll
-D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\ASPSnippets.GoogleAPI.dll
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\EntityFramework.dll
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\EntityFramework.SqlServer.dll
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\Facebook.dll

@@ -18,5 +18,6 @@ namespace LP.WSC.DataAccess
         public string Code { get; set; }
         public string Name { get; set; }
         public string ProcessName { get; set; }
+        public bool IsActive { get; set; }
     }
 }
