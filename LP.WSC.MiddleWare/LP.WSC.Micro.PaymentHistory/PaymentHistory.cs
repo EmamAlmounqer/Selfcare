@@ -16,27 +16,34 @@ namespace LP.WSC.Micro.PaymentHistory
         {
             GetPaymentTransactionsHistoryResponse obj = new GetPaymentTransactionsHistoryResponse();
             obj.PaymentTransactionsHistory = new List<PaymentTransactionHistory>();
-            List<PaymentTransactionDetail> PaymentTransactionDetails=new List<PaymentTransactionDetail>();
-            PaymentTransactionDetails.Add(new PaymentTransactionDetail(){Unit="GB",Value=2});
-            List<PaymentTransactionBreakDown> PaymentTransactionBreakDowns=new  List<PaymentTransactionBreakDown>();
+            List<PaymentTransactionDetail> PaymentTransactionDetails = new List<PaymentTransactionDetail>();
+            PaymentTransactionDetails.Add(new PaymentTransactionDetail() { Unit = "GB", Value = 2 });
+            List<PaymentTransactionBreakDown> PaymentTransactionBreakDowns = new List<PaymentTransactionBreakDown>();
 
             obj.SpendingAvarage = 59.76f;
-            PaymentTransactionBreakDowns.Add(new PaymentTransactionBreakDown(){
-                Amount=100.00,PaymentMethod="CreditCard"});
+            PaymentTransactionBreakDowns.Add(new PaymentTransactionBreakDown()
+            {
+                Amount = 100.00,
+                PaymentMethod = "CreditCard"
+            });
             obj.PaymentTransactionsHistory.Add(
-                new PaymentTransactionHistory{
-                Total=100,
-                PaymentTransactionDate="2016-07-17 11:51:57",
-                PaymentTransactionName="CreditCardRecharge"
-                ,PaymentTransactionBreakDowns=PaymentTransactionBreakDowns
-                ,PaymentTransactionDetails=PaymentTransactionDetails
-                ,});
+                new PaymentTransactionHistory
+                {
+                    Total = 100,
+                    PaymentTransactionDate = "2016-07-17 11:51:57",
+                    PaymentTransactionName = "CreditCardRecharge"
+                ,
+                    PaymentTransactionBreakDowns = PaymentTransactionBreakDowns
+                ,
+                    PaymentTransactionDetails = PaymentTransactionDetails
+                ,
+                });
 
 
-PaymentTransactionBreakDowns=new List<PaymentTransactionBreakDown>();
-PaymentTransactionBreakDowns.Add(new PaymentTransactionBreakDown() { Amount = 50, PaymentMethod = "Voucher" });
-PaymentTransactionDetails = new List<PaymentTransactionDetail>();
-PaymentTransactionDetails=null;
+            PaymentTransactionBreakDowns = new List<PaymentTransactionBreakDown>();
+            PaymentTransactionBreakDowns.Add(new PaymentTransactionBreakDown() { Amount = 50, PaymentMethod = "Voucher" });
+            PaymentTransactionDetails = new List<PaymentTransactionDetail>();
+            PaymentTransactionDetails = null;
             obj.PaymentTransactionsHistory.Add(
                 new PaymentTransactionHistory
                 {
@@ -151,7 +158,7 @@ PaymentTransactionDetails=null;
                     PaymentTransactionBreakDowns = PaymentTransactionBreakDowns,
                     PaymentTransactionDetails = PaymentTransactionDetails
                 });
-         
+
 
             return obj;
         }
@@ -160,24 +167,24 @@ PaymentTransactionDetails=null;
             GetSpendingTransactionResponse obj = new GetSpendingTransactionResponse();
             obj.SpendingTransactions = new List<GetSpendingTransactions>();
             obj.SpendingAvarage = 1.05f;
-            obj.SpendingTransactions.Add(new GetSpendingTransactions(){Amount=25.00,SpendingEventDatetime="2016-05-17 11:51:57",SpendingEventType="credit_card"});
+            obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 25.00, SpendingEventDatetime = "2016-05-17 11:51:57", SpendingEventType = "credit_card" });
             obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 15.00, SpendingEventDatetime = "2016-05-17 01:40:21", SpendingEventType = "credit_card" });
 
-             obj.SpendingTransactions.Add(new GetSpendingTransactions(){Amount=20.00,SpendingEventDatetime="2016-05-18 02:38:11",SpendingEventType="voucher"});
-            obj.SpendingTransactions.Add(new GetSpendingTransactions(){Amount=35.00,SpendingEventDatetime="2016-05-18 08:40:40",SpendingEventType="voucher"});
+            obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 20.00, SpendingEventDatetime = "2016-05-18 02:38:11", SpendingEventType = "voucher" });
+            obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 35.00, SpendingEventDatetime = "2016-05-18 08:40:40", SpendingEventType = "voucher" });
 
-                  obj.SpendingTransactions.Add(new GetSpendingTransactions(){Amount=20.00,SpendingEventDatetime="2016-05-25 02:40:51",SpendingEventType="voucher"});
-            obj.SpendingTransactions.Add(new GetSpendingTransactions(){Amount=10.00,SpendingEventDatetime="2016-05-25 07:14:28",SpendingEventType="credit_card"});
+            obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 20.00, SpendingEventDatetime = "2016-05-25 02:40:51", SpendingEventType = "voucher" });
+            obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 10.00, SpendingEventDatetime = "2016-05-25 07:14:28", SpendingEventType = "credit_card" });
 
             //obj.SpendingTransaction.Add(new DataContract.PaymentHistory.GetOutMoney { adjustmentTypeField = "credit_card", amountField = 100.00, currencyField = "AED", eventDateTimeField = "2016-05-17 11:51:57" });
-          return obj;
+            return obj;
         }
 
-        public Core.wsPaymentGateWay.PaymentTransaction[] _PaymentHistory(List<int> creditCardIDs,DateTime fromDate,DateTime toDate)
+        public Core.wsPaymentGateWay.PaymentTransaction[] _PaymentHistory(List<int> creditCardIDs, DateTime fromDate, DateTime toDate)
         {
             var paymentgateway = new PaymentGateWayAPIs();
-            Core.wsPaymentGateWay.PaymentTransaction[] PaymentHistory = paymentgateway.GetPaymentTransactionsAllStatuses(creditCardIDs.ToArray(), fromDate, toDate);
-          return PaymentHistory.Where(p => p.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed).ToArray();
+            Core.wsPaymentGateWay.PaymentTransaction[] PaymentHistory = paymentgateway.GetPaymentTransactionsAllStatuses(creditCardIDs.ToArray(), null, fromDate, toDate);
+            return PaymentHistory.Where(p => p.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed).ToArray();
         }
     }
 }

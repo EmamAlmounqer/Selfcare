@@ -20,6 +20,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public double Remaining { get; set; }
         [DataMember]
+        public double Used { get; set; }
+        [DataMember]
         public string RemainingUnit { get; set; }
         [DataMember]
         public string ExpiryDate { get; set; }

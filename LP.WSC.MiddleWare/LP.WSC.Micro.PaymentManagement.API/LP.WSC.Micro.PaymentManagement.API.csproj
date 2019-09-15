@@ -54,6 +54,9 @@
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
+    <Reference Include="Gma.QrCodeNet.Encoding, Version=0.4.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\QrCode.Net.0.4.0.0\lib\net45\Gma.QrCodeNet.Encoding.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.AI.Web">
       <HintPath>..\..\..\..\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.PasswordManagement\bin\Microsoft.AI.Web.dll</HintPath>
     </Reference>
@@ -157,6 +160,10 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.PaymentManagement\LP.WSC.Micro.DataContract.PaymentManagement.csproj">
       <Project>{810f1d69-2065-464a-aff1-dfeda1455ae9}</Project>
       <Name>LP.WSC.Micro.DataContract.PaymentManagement</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.RechargeAccountBalance\LP.WSC.Micro.RechargeAccountBalance.csproj">
+      <Project>{572cc5dd-2895-48c1-98ee-e3749bce14b7}</Project>
+      <Name>LP.WSC.Micro.RechargeAccountBalance</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>

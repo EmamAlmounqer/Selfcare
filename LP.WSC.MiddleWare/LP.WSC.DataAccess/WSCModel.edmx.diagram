@@ -107,7 +107,6 @@
         <EntityTypeShape EntityType="WSCModel.RecurrentTransaction" Width="1.5" PointX="20.25" PointY="61.25" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.RedemptionChannel" Width="1.5" PointX="20.75" PointY="16.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.RedemptionLog" Width="1.5" PointX="16.75" PointY="20.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="WSCModel.Registration" Width="1.5" PointX="7.5" PointY="68.5" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.RegistrationLoginProvider" Width="1.5" PointX="9.75" PointY="78.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.RegistrationLoginProviderDetails" Width="1.5" PointX="12" PointY="79.5" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.RegistrationStatus" Width="1.5" PointX="9.75" PointY="85" IsExpanded="true" />
@@ -167,23 +166,16 @@
         <EntityTypeShape EntityType="WSCModel.RegLogDetails" Width="1.5" PointX="26.75" PointY="3.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.Temp_ActiveSIMCAS_BL" Width="1.5" PointX="26.75" PointY="7.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.WSCAPISession_19April" Width="1.5" PointX="26.75" PointY="10.75" IsExpanded="true" />
-        <AssociationConnector Association="WSCModel.FK_AccountStatementHistory_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_AddOn_AddOn" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_AddOnDetails_AddOn" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_BoostersHistory_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_MonitoredProcess_BusinessProcess" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_ChangeNumberLog_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_ConnectedUsers_ConnectedUsers" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_CourierWorkingTime_Courier" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_CreditCardRegistration_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_Recurrent_CreditCardRegistration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_SubscribeBilling_CreditCardRegistration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_PostPaidBillPayments_CRM_LogTransaction" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_SubscribeBillingTransaction_CRM_LogTransaction" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_CustomerFlowStatusFlags_Registration" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_CustomerIdUpdate_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_DeliveryRequest_DeliveryRequest" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_DeliveryRequest_ServicePayment" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_DeliveryRequestTracking_DeliveryRequest" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_DeliveryTrackingStatus_DeliveryRequest" ManuallyRouted="false" />
@@ -193,7 +185,6 @@
         <AssociationConnector Association="WSCModel.FK_IncreaseCreditLimitByCardLog_TransactionStatus" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_RegistrationLoginProvider_LoginProvider" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_tblLookUps_tblLookUps" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_MNPChangeNumberLog_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_MonitoredProcess_MonitoringType" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_MonitoredProcessBlocking_MonitoredProcess" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_NotificationTypesChannels_NotificationChannels" ManuallyRouted="false" />
@@ -202,7 +193,6 @@
         <AssociationConnector Association="WSCModel.FK_Notification_Not_Type" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_Notifications_UserDevices" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_NotificationTypesChannels_NotificationTypes" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_NPSLogs_Registration1" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_NPSLogs_SCChannels" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_OneTimeRechargeByCardLog_RechargServicestatus" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_OneTimeRechargeByCardLog_ServicePayment" ManuallyRouted="false" />
@@ -216,28 +206,14 @@
         <AssociationConnector Association="WSCModel.FK_RecurrentTransaction_PaymentTransactions" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_ServiceDeliveredLog_PaymentTransactions" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_SubscribBillingTransaction_PaymentTransactions" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_PlanTransactionHistory_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_PayPostPaidBillLog_RechargServicestatus" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_PromoCodes_PromoDiscount" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_PromotionHistory_PromoCode" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Registration_PromoCode" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoDiscount" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_PromotionHistory_PromoDiscount" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_RedemptionType_RedemptionType" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Recurrent_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_RecurrentTransaction_Recurrent" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_RecurrentTransaction_TransactionStatus" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Not_DevicesRegId_Registration_ID" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_RegistrationLoginProvider_Registration" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_RegistrationStatus_Registration" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_RegistrationUserProfile_Registration" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_SocialQueueHistory_Registration" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_SubscribeBilling_Registration" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_UpdateEmailRequest_Registration" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_UserNotificationPermissions_Registration1" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_UserSignature_Registration" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Verification_Registration" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_VerifyEmail_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_Details_RegistrationLoginProvider" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_ScUsersAccessInfo_SCChannels" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_WSCAPIUsers_SCChannels" ManuallyRouted="false" />
@@ -253,30 +229,11 @@
         <AssociationConnector Association="WSCModel.FK_WSCAPIRoles_WSCAPIUsers" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.CourierProvince" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.AccessTypeOptions" ManuallyRouted="false" />
-        <EntityTypeShape EntityType="WSCModel.Booked_Numbers" Width="1.5" PointX="18.75" PointY="76.5" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_BookingStatus" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_City" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_IDType" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Nationality" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PromoCode" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Registration" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ReservationStatus" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Salutation" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ServicePayment" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_LostSIMsLogs_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_MNPStaging_Booked_Numbers1" />
-        <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
         <EntityTypeShape EntityType="WSCModel.UserSelectedAddOns" Width="1.5" PointX="9.75" PointY="136.625" />
         <EntityTypeShape EntityType="WSCModel.UserSelectedPlan" Width="1.5" PointX="12.75" PointY="117.875" />
-        <AssociationConnector Association="WSCModel.FK_UserSelectedAddOns_Registration" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedPlan_ServicePayment" />
         <EntityTypeShape EntityType="WSCModel.DWH_Events" Width="1.5" PointX="27.375" PointY="13.75" />
         <EntityTypeShape EntityType="WSCModel.RegistrationHomeScreenNotification" Width="1.5" PointX="9.75" PointY="140.125" />
-        <AssociationConnector Association="WSCModel.FK_RegistrationHomeScreenNotification_Registration" />
         <AssociationConnector Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" />
         <EntityTypeShape EntityType="WSCModel.HomeScreenNotification" Width="1.5" PointX="27.375" PointY="13.75" />
         <EntityTypeShape EntityType="WSCModel.UserSelectedAddOnsDetails" Width="1.5" PointX="12" PointY="137" />
@@ -286,24 +243,70 @@
         <EntityTypeShape EntityType="WSCModel.MethodTrace" Width="1.5" PointX="17.375" PointY="28.75" />
         <EntityTypeShape EntityType="WSCModel.Access" Width="1.5" PointX="24" PointY="75" />
         <AssociationConnector Association="WSCModel.FK_Access_AccessType" />
-        <AssociationConnector Association="WSCModel.FK_Access_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_Access_Registration" />
         <EntityTypeShape EntityType="WSCModel.ActivationNumbers_BK" Width="1.5" PointX="28.375" PointY="27.75" />
-        <EntityTypeShape EntityType="WSCModel.VanityLevels" Width="1.5" PointX="7.5" PointY="101.25" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_VanityLevels" />
-        <AssociationConnector Association="WSCModel.FK_VanityLevelPromotions_VanityLevels" />
-        <EntityTypeShape EntityType="WSCModel.AbsherDetails" Width="1.5" PointX="27.375" PointY="21.75" />
-        <EntityTypeShape EntityType="WSCModel.ActivationModules" Width="1.5" PointX="3.375" PointY="28.75" />
-        <EntityTypeShape EntityType="WSCModel.ESimDetails" Width="1.5" PointX="5.375" PointY="28.75" />
-        <EntityTypeShape EntityType="WSCModel.ProcessFulfuilments" Width="1.5" PointX="28.375" PointY="24.75" />
-        <EntityTypeShape EntityType="WSCModel.sysdiagrams" Width="1.5" PointX="29.375" PointY="0.75" />
-        <EntityTypeShape EntityType="WSCModel.reg_bkp_today" Width="1.5" PointX="29.375" PointY="3.75" />
-        <EntityTypeShape EntityType="WSCModel.VanityLevelPromotions_bkp_11_7" Width="1.5" PointX="29.375" PointY="10.75" />
-        <AssociationConnector Association="WSCModel.FK_VanityLevels_VanityLevels" />
         <EntityTypeShape EntityType="WSCModel.NumberSwap" Width="1.5" PointX="24.375" PointY="24.75" />
         <EntityTypeShape EntityType="WSCModel.HomeDeliveryStatus" Width="1.5" PointX="19.375" PointY="28.75" />
-        <EntityTypeShape EntityType="WSCModel.FulfillmentPreRequisites" Width="1.5" PointX="29.375" PointY="14.75" />
-        <EntityTypeShape EntityType="WSCModel.ActivationModuleFulfuilments" Width="1.5" PointX="21.375" PointY="27.75" />
+        <EntityTypeShape EntityType="WSCModel.Booked_Numbers" Width="1.5" PointX="12.75" PointY="60.375" />
+        <AssociationConnector Association="WSCModel.FK_Access_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_BookingStatus" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_City" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_IDType" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Nationality" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PaymentTransactions" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PromoCode" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ReservationStatus" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Salutation" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_LostSIMsLogs_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_MNPStaging_Booked_Numbers1" />
+        <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
+        <EntityTypeShape EntityType="WSCModel.Registration" Width="1.5" PointX="7.5" PointY="59.875" />
+        <AssociationConnector Association="WSCModel.FK_Access_Registration" />
+        <AssociationConnector Association="WSCModel.FK_AccountStatementHistory_Registration" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Registration" />
+        <AssociationConnector Association="WSCModel.FK_BoostersHistory_Registration" />
+        <AssociationConnector Association="WSCModel.FK_ChangeNumberLog_Registration" />
+        <AssociationConnector Association="WSCModel.FK_CreditCardRegistration_Registration" />
+        <AssociationConnector Association="WSCModel.FK_CustomerFlowStatusFlags_Registration" />
+        <AssociationConnector Association="WSCModel.FK_CustomerIdUpdate_Registration" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Registration" />
+        <AssociationConnector Association="WSCModel.FK_MNPChangeNumberLog_Registration" />
+        <AssociationConnector Association="WSCModel.FK_NPSLogs_Registration1" />
+        <AssociationConnector Association="WSCModel.FK_PlanTransactionHistory_Registration" />
+        <AssociationConnector Association="WSCModel.FK_Registration_PromoCode" />
+        <AssociationConnector Association="WSCModel.FK_Recurrent_Registration" />
+        <AssociationConnector Association="WSCModel.FK_Not_DevicesRegId_Registration_ID" />
+        <AssociationConnector Association="WSCModel.FK_RegistrationHomeScreenNotification_Registration" />
+        <AssociationConnector Association="WSCModel.FK_RegistrationLoginProvider_Registration" />
+        <AssociationConnector Association="WSCModel.FK_RegistrationStatus_Registration" />
+        <AssociationConnector Association="WSCModel.FK_RegistrationUserProfile_Registration" />
+        <AssociationConnector Association="WSCModel.FK_SocialQueueHistory_Registration" />
+        <AssociationConnector Association="WSCModel.FK_SubscribeBilling_Registration" />
+        <AssociationConnector Association="WSCModel.FK_UpdateEmailRequest_Registration" />
+        <AssociationConnector Association="WSCModel.FK_UserNotificationPermissions_Registration1" />
+        <AssociationConnector Association="WSCModel.FK_UserSelectedAddOns_Registration" />
+        <AssociationConnector Association="WSCModel.FK_UserSignature_Registration" />
+        <AssociationConnector Association="WSCModel.FK_Verification_Registration" />
+        <AssociationConnector Association="WSCModel.FK_VerifyEmail_Registration" />
+        <EntityTypeShape EntityType="WSCModel.VanityLevels" Width="1.5" PointX="7.5" PointY="93.25" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_VanityLevels" />
+        <AssociationConnector Association="WSCModel.FK_VanityLevelPromotions_VanityLevels" />
+        <EntityTypeShape EntityType="WSCModel.AbsherDetails" Width="1.5" PointX="21.375" PointY="27.75" />
+        <EntityTypeShape EntityType="WSCModel.ActivationModuleFulfuilments" Width="1.5" PointX="3.375" PointY="28.75" />
+        <EntityTypeShape EntityType="WSCModel.ActivationModules" Width="1.5" PointX="5.375" PointY="28.75" />
+        <EntityTypeShape EntityType="WSCModel.CustomerEligibililty" Width="1.5" PointX="27.375" PointY="22" />
+        <EntityTypeShape EntityType="WSCModel.ESimDetails" Width="1.5" PointX="29.375" PointY="0.75" />
+        <EntityTypeShape EntityType="WSCModel.FulfillmentPreRequisites" Width="1.5" PointX="29.375" PointY="3.75" />
+        <EntityTypeShape EntityType="WSCModel.ProcessFulfuilments" Width="1.5" PointX="29.375" PointY="6.75" />
+        <EntityTypeShape EntityType="WSCModel.sysdiagrams" Width="1.5" PointX="29.375" PointY="9.75" />
+        <EntityTypeShape EntityType="WSCModel.reg_bkp_today" Width="1.5" PointX="29.375" PointY="12.75" />
+        <EntityTypeShape EntityType="WSCModel.VanityLevelPromotions_bkp_11_7" Width="1.5" PointX="29.375" PointY="19.75" />
+        <AssociationConnector Association="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" />
+        <AssociationConnector Association="WSCModel.FK_Registration_CustomerEligibililty" />
+        <AssociationConnector Association="WSCModel.FK_VanityLevels_VanityLevels" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

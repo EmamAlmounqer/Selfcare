@@ -16,7 +16,7 @@ namespace LP.WSC.Micro.MNP.API.Controllers
     {
         [Route("OTP")]
         [HttpGet]
-        public MNPResponse OTP()
+        public MNPResponse OTP(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
@@ -27,34 +27,14 @@ namespace LP.WSC.Micro.MNP.API.Controllers
             {
                 try
                 {
+                    using (MNPOperation _mNPOperation = new MNPOperation())
+                    {
 
+                        returnParam = _mNPOperation.GetMNPOTP(MSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "MNPOTP");
 
-                    //using (CheckEligibilitOperation activationOperation = new CheckEligibilitOperation())
-                    //{
-                    //    returnParam = activationOperation.GetToken();
-                    //returnParam = new GetTypeResponse
-                    //{
-                    //    Types = new List<ListOfTypes>
-                    //    {
-                    //       new ListOfTypes
-                    //       {
-                    //           Id=1,
-                    //           Type="test"
-                    //       },
-                    //       new ListOfTypes
-                    //       {
-                    //           Id=2,
-                    //           Type="test2"
-                    //       }
-
-                    //    }
-                    //};
-
-                    returnParam.Response.Code = 8;
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "MNPOTP");
-
-
+                    }
 
                 }
                 catch (FaultException ex)
@@ -124,31 +104,14 @@ namespace LP.WSC.Micro.MNP.API.Controllers
             {
                 try
                 {
-
-
-                    returnParam = new OperatorsInfoResponse
+                    using (MNPOperation _mNPOperation = new MNPOperation())
                     {
-                        Operators = new List<ListOfOperators>
-                        {
-                           new ListOfOperators
-                           {
-                               Id=1,
-                               Operator="Zain"
-                           },
-                           new ListOfOperators
-                           {
-                               Id=2,
-                               Operator="Orange"
-                           }
 
-                        }
-                    };
+                        returnParam = _mNPOperation.GetOperatorsInfo();
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "MNPOperators");
 
-                    returnParam.Response.Code = 8;
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "MNPOperators");
-
-
+                    }
 
                 }
                 catch (FaultException ex)
@@ -219,17 +182,13 @@ namespace LP.WSC.Micro.MNP.API.Controllers
                 {
 
 
-                    //using (ActivationOperation activationOperation = new ActivationOperation())
-                    //{
-                    returnParam = new MNPStatusResponse
+                    using (MNPOperation _mNPOperation = new MNPOperation())
                     {
-                        MNPStatus = (int)eMNPStatus.pending
-                    };
-                    returnParam.Response.Code = 8;
+                    returnParam = _mNPOperation.CheckStatus(MSISDN);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "CheckStatus");
 
-                    //}
+                    }
 
                 }
                 catch (FaultException ex)
@@ -285,16 +244,16 @@ namespace LP.WSC.Micro.MNP.API.Controllers
                 }
             }
         }
-
-
+        
         [APIResponse(-7118, "Invalid OTP.")]
         [Route("SubmitFormAndVerify")]
         [HttpPost]
-        public MNPStatusResponse SubmitFormAndVerify(string MNPNumber, string ContactNumber, int OperatorId, string OTP)
+        public SubmitFormAndVerifyResponse SubmitFormAndVerify(string MNPNumber, string ContactNumber, int OperatorId, string OTP)
         {
+           
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MNPNumber", MNPNumber }, { "ContactId", ContactNumber }, { "OperatorId", OperatorId } , { "OTP", OTP } };
-            MNPStatusResponse returnParam = new MNPStatusResponse();
+            SubmitFormAndVerifyResponse returnParam = new SubmitFormAndVerifyResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -302,17 +261,14 @@ namespace LP.WSC.Micro.MNP.API.Controllers
                 {
 
 
-                    //using (ActivationOperation activationOperation = new ActivationOperation())
-                    //{
-                    //returnParam = new MNPStatusResponse
-                    //{
-                    //    MNPStatus = (int)eMNPStatus.pending
-                    //};
-                    returnParam.Response.Code = 8;
+                    using (MNPOperation _mNPOperation = new MNPOperation())
+                    {
+                        returnParam = _mNPOperation.SubmitFormAndVerify(MNPNumber, ContactNumber, OperatorId, OTP);
+
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "SubmitFormAndVerify");
 
-                    //}
+                    }
 
                 }
                 catch (FaultException ex)

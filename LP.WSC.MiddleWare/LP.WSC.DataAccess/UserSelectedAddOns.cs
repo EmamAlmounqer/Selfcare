@@ -28,8 +28,8 @@ namespace LP.WSC.DataAccess
         public Nullable<int> ServicePaymentId { get; set; }
         public Nullable<int> BookedNumberId { get; set; }
     
-        public virtual Registration Registration { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserSelectedAddOnsDetails> UserSelectedAddOnsDetails { get; set; }
+        public virtual Registration Registration { get; set; }
     }
 }

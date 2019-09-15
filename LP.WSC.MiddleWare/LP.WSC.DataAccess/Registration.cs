@@ -17,7 +17,9 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Registration()
         {
+            this.Access = new HashSet<Access>();
             this.AccountStatementHistory = new HashSet<AccountStatementHistory>();
+            this.Booked_Numbers = new HashSet<Booked_Numbers>();
             this.BoostersHistory = new HashSet<BoostersHistory>();
             this.ChangeNumberLog = new HashSet<ChangeNumberLog>();
             this.CreditCardRegistration = new HashSet<CreditCardRegistration>();
@@ -37,12 +39,10 @@ namespace LP.WSC.DataAccess
             this.SubscribeBilling = new HashSet<SubscribeBilling>();
             this.UpdateEmailRequest = new HashSet<UpdateEmailRequest>();
             this.UserNotificationPermissions = new HashSet<UserNotificationPermissions>();
+            this.UserSelectedAddOns = new HashSet<UserSelectedAddOns>();
             this.UserSignature = new HashSet<UserSignature>();
             this.Verification = new HashSet<Verification>();
             this.VerifyEmail = new HashSet<VerifyEmail>();
-            this.Booked_Numbers = new HashSet<Booked_Numbers>();
-            this.UserSelectedAddOns = new HashSet<UserSelectedAddOns>();
-            this.Access = new HashSet<Access>();
         }
     
         public int ID { get; set; }
@@ -72,9 +72,14 @@ namespace LP.WSC.DataAccess
         public string ProductCode { get; set; }
         public string TrackingToken { get; set; }
         public bool IsDealerReg { get; set; }
+        public Nullable<int> CustomerEligibililtyID { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Access> Access { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AccountStatementHistory> AccountStatementHistory { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<BoostersHistory> BoostersHistory { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -115,16 +120,13 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserNotificationPermissions> UserNotificationPermissions { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<UserSelectedAddOns> UserSelectedAddOns { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserSignature> UserSignature { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Verification> Verification { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<VerifyEmail> VerifyEmail { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<UserSelectedAddOns> UserSelectedAddOns { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Access> Access { get; set; }
+        public virtual CustomerEligibililty CustomerEligibililty { get; set; }
     }
 }

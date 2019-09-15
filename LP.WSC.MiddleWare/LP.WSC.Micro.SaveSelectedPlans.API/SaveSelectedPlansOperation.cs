@@ -365,7 +365,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             try
             {
                 ConfirmationResponse response = Confirmation();
-                _cartItemsCountResponse.CartItemsCount += response.isPlanPaid ? 1 : 0;
+                _cartItemsCountResponse.CartItemsCount += response.isPlanPaid ? 0 : 1;
                 _cartItemsCountResponse.CartItemsCount += response.Extras.Where(e => e.Ispaid = false).Count();
             }
             catch

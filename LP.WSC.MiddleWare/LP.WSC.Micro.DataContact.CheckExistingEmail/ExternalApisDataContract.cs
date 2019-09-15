@@ -201,6 +201,12 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public int EventId { set; get; }
         [DataMember]
         public Dictionary<string,string> PromoDetails { set; get; }
+        [DataMember]
+        public bool IsMNP { set; get; }
+        [DataMember]
+        public bool IsEsim { set; get; }
+        [DataMember]
+        public int OperatorId { set; get; }
 
 
     }
@@ -1317,6 +1323,20 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     }
 
+    [Serializable]
+    [DataContract]
+    public enum eMNPStatus
+    {
+        [EnumMember]
+        Pending = 1,
+        [EnumMember]
+        Rejected = 2,
+        [EnumMember]
+        Activated = 3,
+        [EnumMember]
+        Cancel = 4,
+
+    }
 
 
 }

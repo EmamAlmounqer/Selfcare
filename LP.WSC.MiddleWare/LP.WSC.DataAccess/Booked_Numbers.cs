@@ -17,12 +17,12 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Booked_Numbers()
         {
+            this.Access = new HashSet<Access>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
             this.LostSIMsLogs = new HashSet<LostSIMsLogs>();
             this.MNPStaging = new HashSet<MNPStaging>();
             this.ShipmentDetails = new HashSet<ShipmentDetails>();
             this.Threshold = new HashSet<Threshold>();
-            this.Access = new HashSet<Access>();
         }
     
         public int ID { get; set; }
@@ -68,19 +68,24 @@ namespace LP.WSC.DataAccess
         public string ProductCode { get; set; }
         public string DeviceIdentifier { get; set; }
         public bool IsDealerReg { get; set; }
+        public bool IsMNP { get; set; }
+        public int MNPStatusID { get; set; }
+        public Nullable<System.DateTime> MNPStatusUpdateTime { get; set; }
+        public string MNPContactNumber { get; set; }
     
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Access> Access { get; set; }
         public virtual Booked_Numbers Booked_Numbers1 { get; set; }
         public virtual Booked_Numbers Booked_Numbers2 { get; set; }
         public virtual BookingStatus BookingStatus1 { get; set; }
         public virtual City City1 { get; set; }
         public virtual IDType IDType1 { get; set; }
         public virtual Nationality Nationality1 { get; set; }
+        public virtual ServicePayment ServicePayment { get; set; }
         public virtual PromoCode PromoCode { get; set; }
         public virtual Province Province1 { get; set; }
-        public virtual Registration Registration { get; set; }
         public virtual ReservationStatus ReservationStatus1 { get; set; }
         public virtual Salutation Salutation1 { get; set; }
-        public virtual ServicePayment ServicePayment { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -91,8 +96,7 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<ShipmentDetails> ShipmentDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Threshold> Threshold { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Access> Access { get; set; }
+        public virtual Registration Registration { get; set; }
         public virtual VanityLevels VanityLevels { get; set; }
     }
 }

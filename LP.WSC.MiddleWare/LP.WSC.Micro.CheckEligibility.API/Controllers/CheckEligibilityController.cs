@@ -35,7 +35,7 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetType");
                     }
-                   
+
 
                 }
                 catch (FaultException ex)
@@ -108,8 +108,8 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
                     using (CheckEligibilitOperation checkEligibilitOperation = new CheckEligibilitOperation())
                     {
                         returnParam = checkEligibilitOperation.GetNationalities(IdType);
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "GetNationalities");
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "GetNationalities");
 
                     }
 
@@ -248,10 +248,10 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
 
         [Route("CheckEligibility")]
         [HttpPost]
-        public CheckEligibilityResponse CheckEligibility(string IDNumber,int IDType ,int NationalityID , int CityId)
+        public CheckEligibilityResponse CheckEligibility(string IDNumber, string IDType, string NationalityID, string CityId)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "IDNumber", IDNumber }, { "IDType", IDType }, { "NationalityID", NationalityID } , { "CityId", CityId } };
+            var param = new Dictionary<string, object> { { "IDNumber", IDNumber }, { "IDType", IDType }, { "NationalityID", NationalityID }, { "CityId", CityId } };
             CheckEligibilityResponse returnParam = new CheckEligibilityResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -260,17 +260,13 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
                 {
 
 
-                    //using (ActivationOperation activationOperation = new ActivationOperation())
-                    //{
-                    returnParam = new CheckEligibilityResponse
+                    using (CheckEligibilitOperation activationOperation = new CheckEligibilitOperation())
                     {
-                        IsEligible = true
-                    };
-                    returnParam.Response.Code = 8;
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "CheckEligibility");
+                        returnParam = activationOperation.CheckEligibility(IDNumber, IDType, NationalityID, CityId);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "CheckEligibility");
 
-                    //}
+                    }
 
                 }
                 catch (FaultException ex)
@@ -327,7 +323,7 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
             }
         }
 
-     
+
 
     }
 }

@@ -127,7 +127,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<RecurrentTransaction> RecurrentTransaction { get; set; }
         public virtual DbSet<RedemptionChannel> RedemptionChannel { get; set; }
         public virtual DbSet<RedemptionLog> RedemptionLog { get; set; }
-        public virtual DbSet<Registration> Registration { get; set; }
         public virtual DbSet<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
         public virtual DbSet<RegistrationLoginProvider> RegistrationLoginProvider { get; set; }
         public virtual DbSet<RegistrationLoginProviderDetails> RegistrationLoginProviderDetails { get; set; }
@@ -188,7 +187,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
         public virtual DbSet<WSCAPISession_19April> WSCAPISession_19April { get; set; }
-        public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
         public virtual DbSet<UserSelectedAddOns> UserSelectedAddOns { get; set; }
         public virtual DbSet<UserSelectedPlan> UserSelectedPlan { get; set; }
         public virtual DbSet<DWH_Events> DWH_Events { get; set; }
@@ -198,17 +196,20 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<MethodTrace> MethodTrace { get; set; }
         public virtual DbSet<Access> Access { get; set; }
         public virtual DbSet<ActivationNumbers_BK> ActivationNumbers_BK { get; set; }
+        public virtual DbSet<NumberSwap> NumberSwap { get; set; }
+        public virtual DbSet<HomeDeliveryStatus> HomeDeliveryStatus { get; set; }
+        public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
+        public virtual DbSet<Registration> Registration { get; set; }
         public virtual DbSet<VanityLevels> VanityLevels { get; set; }
         public virtual DbSet<AbsherDetails> AbsherDetails { get; set; }
+        public virtual DbSet<ActivationModuleFulfuilments> ActivationModuleFulfuilments { get; set; }
         public virtual DbSet<ActivationModules> ActivationModules { get; set; }
+        public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
         public virtual DbSet<ESimDetails> ESimDetails { get; set; }
+        public virtual DbSet<FulfillmentPreRequisites> FulfillmentPreRequisites { get; set; }
         public virtual DbSet<ProcessFulfuilments> ProcessFulfuilments { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<reg_bkp_today> reg_bkp_today { get; set; }
         public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
-        public virtual DbSet<NumberSwap> NumberSwap { get; set; }
-        public virtual DbSet<HomeDeliveryStatus> HomeDeliveryStatus { get; set; }
-        public virtual DbSet<FulfillmentPreRequisites> FulfillmentPreRequisites { get; set; }
-        public virtual DbSet<ActivationModuleFulfuilments> ActivationModuleFulfuilments { get; set; }
     }
 }

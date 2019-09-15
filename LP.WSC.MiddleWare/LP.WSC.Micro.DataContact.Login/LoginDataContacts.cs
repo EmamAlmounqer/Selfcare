@@ -16,7 +16,9 @@ namespace LP.WSC.Micro.DataContact.Login
         [EnumMember]
         Google_Android = 3,
         [EnumMember]
-        Google_Web = 4
+        Google_Web = 4,
+        [EnumMember]
+        Apple = 5
     }
     [Serializable]
     [DataContract]

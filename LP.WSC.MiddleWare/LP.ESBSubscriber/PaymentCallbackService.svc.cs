@@ -16,7 +16,7 @@ namespace LP.ESBSubscriber
         {
 
             int response;
-             LP.WSC.Core.Utilites.ePaymentStatus WSCPaymentStatus;
+            LP.WSC.Core.Utilites.ePaymentStatus WSCPaymentStatus;
             ePaymentStatus paymentstatus;
             paymentstatus = status == PaymentManagement.DataContracts.ePaymentStatus.COMPLETED ? ePaymentStatus.COMPLETED : ePaymentStatus.DECLINED;
 
@@ -34,10 +34,14 @@ namespace LP.ESBSubscriber
                 callbackData = "-99";
             }
             bool result;
- 
+
             try
             {
-                result = confirmPayfortPayment._ConfirmPayfortPayment(paymentTransactionID,callbackData, orderNumber, WSCPaymentStatus,callbackData, out response);
+
+                var incomingProperties = OperationContext.Current.IncomingMessageProperties;
+                BrokeredMessageProperty property = (BrokeredMessageProperty)incomingProperties[BrokeredMessageProperty.Name];
+                result = confirmPayfortPayment._ConfirmPayfortPayment(paymentTransactionID, callbackData, orderNumber, WSCPaymentStatus, callbackData, property.DeliveryCount, out response);
+
             }
             catch (Exception ex)
             {
@@ -54,7 +58,7 @@ namespace LP.ESBSubscriber
         }
 
 
-        
+
 
     }
 

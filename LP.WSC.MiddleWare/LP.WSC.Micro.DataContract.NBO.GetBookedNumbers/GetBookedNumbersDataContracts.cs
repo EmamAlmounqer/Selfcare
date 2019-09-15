@@ -364,6 +364,16 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
             ListResult = new List<BookedNumberV3>();
         }
     }
+    public class GetMyNumbersResponseV2 : ReturnResponse
+    {
+        [DataMember]
+        public List<BookedNumberV2> ListResult { set; get; }
+        public GetMyNumbersResponseV2()
+            : base()
+        {
+            ListResult = new List<BookedNumberV2>();
+        }
+    }
     //[Serializable]
     //[DataContract]
     //public class GetMyNumbersResponse : ReturnResponse
@@ -414,6 +424,8 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
             ListResult = new List<BookedNumberOldV3>();
         }
     }
+
+
 
     [Serializable]
     [DataContract]
@@ -466,6 +478,35 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
         Regular = 1,
         [EnumMember]
         Family = 2,
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum eUINumberStatus
+    {
+        [EnumMember]
+        Initial = 1,
+        [EnumMember]
+        commit = 2,
+        [EnumMember]
+        cancel = 3,
+        [EnumMember]
+        AUTO_CANCELED = 4,
+        [EnumMember]
+        ACTIVATED = 5,
+        [EnumMember]
+        FROZEN = 6,
+        [EnumMember]
+        DEACTIVATED = 7,
+        [EnumMember]
+        TERMINATED = 8,
+        [EnumMember]
+        INITIAL_N_CHANGE = 9,
+        [EnumMember]
+        INITIAL_MNP = 10,
+        [EnumMember]
+        LOST_SIM = 11,
 
     }
 }

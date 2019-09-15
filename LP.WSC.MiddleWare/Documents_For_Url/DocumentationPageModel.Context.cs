@@ -26,5 +26,10 @@ namespace Documents_For_Url
         }
     
         public virtual DbSet<DocumentationPage> DocumentationPages { get; set; }
+
+        internal void SaveChanges()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

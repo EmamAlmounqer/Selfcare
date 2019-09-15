@@ -80,6 +80,9 @@
     <Reference Include="Facebook">
       <HintPath>..\External\Facebook.dll</HintPath>
     </Reference>
+    <Reference Include="Gma.QrCodeNet.Encoding, Version=0.4.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\QrCode.Net.0.4.0.0\lib\net45\Gma.QrCodeNet.Encoding.dll</HintPath>
+    </Reference>
     <Reference Include="Mandrill, Version=2.2.12.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Mandrill.2.2.12.0\lib\net45\Mandrill.dll</HintPath>
       <Private>True</Private>
@@ -109,6 +112,7 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.IdentityModel.Tokens.Jwt">
       <HintPath>..\External\System.IdentityModel.Tokens.Jwt.dll</HintPath>
     </Reference>
@@ -148,8 +152,8 @@
   <ItemGroup>
     <Compile Include="ApiControllerMaster.cs" />
     <Compile Include="App_Start\SwaggerConfig.cs" />
-    <Compile Include="CRMIntegration\CRMContract.cs" />
-    <Compile Include="CRMIntegration\CRMWrapper.cs" />
+    <Compile Include="Service References\TraccarProxy\CRMIntegration\CRMContract.cs" />
+    <Compile Include="Service References\TraccarProxy\CRMIntegration\CRMWrapper.cs" />
     <Compile Include="DMSIntegration\DMSContract.cs" />
     <Compile Include="DMSIntegration\DMSWrapper.cs" />
     <Compile Include="General\BaseSwaggerConfig.cs" />
@@ -981,6 +985,9 @@
     <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.InstalmentDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -994,6 +1001,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardWithVerificationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.Requestor.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.VoucherClientResponse.datasource">

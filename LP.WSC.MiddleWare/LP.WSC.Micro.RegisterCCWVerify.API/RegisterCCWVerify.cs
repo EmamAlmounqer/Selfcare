@@ -21,6 +21,11 @@ using Newtonsoft.Json;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
 using LP.WSC.Micro.DataContract.Extras;
 using System.Threading.Tasks;
+using Gma.QrCodeNet.Encoding;
+using Gma.QrCodeNet.Encoding.Windows.Render;
+using System.IO;
+using System.Drawing;
+using System.Drawing.Imaging;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.API
 {
@@ -40,6 +45,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         private static int BusinessSettingsIDforTheGoldPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheGoldPlanIDs"]);
         private static int BusinessSettingsIDforTheSilverPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheSilverPlanIDs"]);
         private int ExtendBookingExpiryDate = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ExtendBookingExpiryDate"));
+        private int ImageWidth = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageWidth"));
+        private int ImageHeight = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageHeight"));
+
 
         /// <summary>
         /// RegisterCCWVerificationPayFort 
@@ -645,6 +653,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
                         }
                         HttpClientContext.Add("ResponseCode", responseCode.ToString());
+                        //Generat QR Code For Email 
+
+
                         responseCode = 0;
                         return Response.response.IsSuccess;
                     }
@@ -1155,5 +1166,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             }
         }
 
+       
     }
 }

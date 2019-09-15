@@ -52,7 +52,7 @@ namespace LP.WSC.Micro.Register.API
                     AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
                     if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
                     {
-                        // if the user regist with email have  no number commited or initial the api will delet the email fro the crm and registed Again for the new user and delete the email for the old user
+                        // if the user regist with email have  no number commited or initial the api will delet the email from the crm and regist Again for the new user and delete the email for the old user
                         var registration = db.Registration.FirstOrDefault(x => x.Email == Email);
                         if (registration != null)
                         {
@@ -393,15 +393,16 @@ namespace LP.WSC.Micro.Register.API
                                 if (bookednumber == null || bookednumber.Count == 0)
                                 {
 
-                                    //List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == exisitingReg.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
-                                    //if (canceledNumbers != null && canceledNumbers.Count > 0)
-                                    //{
-                                    //    foreach (Booked_Numbers canceledNumber in canceledNumbers)
-                                    //    {
-                                    //        canceledNumber.Email = string.Empty;
-                                    //    }
-                                    //}
+                                    List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == exisitingReg.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
+                                    if (canceledNumbers != null && canceledNumbers.Count > 0)
+                                    {
+                                        foreach (Booked_Numbers canceledNumber in canceledNumbers)
+                                        {
+                                            canceledNumber.Email = string.Empty;
+                                        }
+                                    }
                                     exisitingReg.Email = string.Empty;
+                                    exisitingReg.DeviceId = string.Empty;
                                     db.SaveChanges();
 
 

@@ -89,12 +89,13 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
+
         [Route("token")]
         [HttpPost]
-        public booleanResult token(string Token, DateTime ExpiryDate)
+        public booleanResult token(string Token, String CreationDate)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "Token", Token }, { "ExpiryData", ExpiryDate } };
+            var param = new Dictionary<string, object> { { "Token", Token }, { "ExpiryData", CreationDate } };
 
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
@@ -105,7 +106,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
 
                     using (ActivationOperation activationOperation = new ActivationOperation())
                     {
-                        returnParam = activationOperation.token(Token, ExpiryDate);
+                        returnParam = activationOperation.token(Token, CreationDate);
 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "token");
@@ -166,6 +167,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
+
         [Route("token")]
         [HttpGet]
         public TokenResponse token()
@@ -243,7 +245,6 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
-
 
         [APIResponse(-7119, "Empty SIM.")]
         [APIResponse(-7120, "SIM Is Not Associated.")]
@@ -325,6 +326,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
+
         [Route("SIM")]
         [HttpGet]
         public SIMResponse SIM()
@@ -400,6 +402,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
+
         [Route("")]
         [HttpPost]
         public SelfActivationResponse Activation()
@@ -413,11 +416,13 @@ namespace LP.WSC.Micro.Activation.API.Controllers
             {
                 try
                 {
-                    returnParam.SMDP_URL = "LPA:1$sm-v4-041-a-gtm.pr.go-esim.com$2A345E6074974A9424030221626847";
-                    returnParam.Response.Code = 8;
-                    //returnParam.Response.Code = 8;
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "Activation");
+                    using (ActivationOperation activationOperation = new ActivationOperation())
+                    {
+                        returnParam = activationOperation.Activation();
+                        //returnParam.Response.Code = 8;
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "Activation");
+                    }
                     //return returnParam;
 
                 }

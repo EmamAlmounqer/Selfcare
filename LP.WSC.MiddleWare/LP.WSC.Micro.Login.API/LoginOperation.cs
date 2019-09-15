@@ -137,30 +137,45 @@ namespace LP.WSC.Micro.Login.API
             Response.Result.Status = StatusCode.Valid;
             Access Access = null;
             int scheduledaction = 0;
-            bool hadbookednumber=false;
+            bool hadbookednumber = false;
             UserProfileData = null;
             string OwnerEmail;
             string NewSessionId = HttpClientContext.Get("APISessionId");//  ClientContext.Instance["APISessionId"]  HttpContext.Current.Items["APISessionId"].ToString(); HttpClientContext.Get("APISessionId")
             using (WSCEntities db = new WSCEntities())
             {
+
                 var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
-                if (user != null)
+                if (string.IsNullOrWhiteSpace(Password))
                 {
-                    hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
-                }
-               
-                //add this code for checking, if the email  had commited or initial numbers
-                
-                if (hadbookednumber == false)
-                {
+                    if (!isSocial)
+                    {
+                        if (user != null)
+                        {
+                            hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
+                        }
 
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email /*&& x.RegId == user.ID*/);
+                        //add this code for checking, if the email  had commited or initial numbers
 
-                    if (bookednumber == null)
+                        if (hadbookednumber == false)
+                        {
+
+                            var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email /*&& x.RegId == user.ID*/);
+
+                            if (bookednumber == null)
+                            {
+                                hadbookednumber = true;
+                            }
+
+                        }
+                    }
+                    else
                     {
                         hadbookednumber = true;
                     }
-
+                }
+                else
+                {
+                    hadbookednumber = true;
                 }
                 if (user != null && (!user.IsActive || (user.AccountStatus != null && (user.AccountStatus == (int)AccountStatus.Terminated))))
                 {
@@ -200,7 +215,7 @@ namespace LP.WSC.Micro.Login.API
                         //owner Email 
 
                         var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && (x.ReservationStatus == 3 || x.ReservationStatus == 1) && x.IsPrimary == true);
-                        if(bookedNumberId!=null) Access = db.Access.FirstOrDefault(z => /*z.RegID == user.ID && */z.BookedNumberID == bookedNumberId.ID);
+                        if (bookedNumberId != null) Access = db.Access.FirstOrDefault(z => /*z.RegID == user.ID && */z.BookedNumberID == bookedNumberId.ID);
 
                         if (Access == null)
                         {
@@ -208,8 +223,8 @@ namespace LP.WSC.Micro.Login.API
                         }
                         else
                         {
-                          Registration RegidForOwner = db.Registration.FirstOrDefault(z => z.ID == Access.RegID);
-                          OwnerEmail = RegidForOwner.Email;
+                            Registration RegidForOwner = db.Registration.FirstOrDefault(z => z.ID == Access.RegID);
+                            OwnerEmail = RegidForOwner.Email;
 
                         }
                         UserProfileData = new UserProfileData()
@@ -415,7 +430,7 @@ namespace LP.WSC.Micro.Login.API
                 }
             }
             Response.Email = null;
-           
+
             return Response;
         }
 
@@ -456,7 +471,7 @@ namespace LP.WSC.Micro.Login.API
             }
             logindata.ValidationResponse = CheckUserData(Email, Password, Lang, out userdata, SkipPassword, isSocial);
             if (string.IsNullOrEmpty(userdata?.EmailAddress))
-                userdata = new UserProfileData { EmailAddress = Email , OwnerEmail= Email };
+                userdata = new UserProfileData { EmailAddress = Email, OwnerEmail = Email };
             if (logindata.ValidationResponse.loginStatus == LoginStatus.Faild)
             {
                 logindata.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
@@ -618,6 +633,10 @@ namespace LP.WSC.Micro.Login.API
                     case SocialMediaType.Google_Web:
                         var web_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Google_Web);
                         SocialLoginResult = Google.GetGoogleUserInfo(token, web_Provider.ApplicationId);
+                        break;
+                    case SocialMediaType.Apple:
+                        var Apple_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Apple);
+                        SocialLoginResult = Apple.GetUserInfo(token, Apple_Provider.ApplicationId, Apple_Provider.SecretId);
 
                         break;
                     default:
@@ -632,10 +651,27 @@ namespace LP.WSC.Micro.Login.API
                         LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-google");
                     else if (socialMediaType == SocialMediaType.Google_Android)
                         LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-Google_Android");
+                    else if (socialMediaType == SocialMediaType.Apple)
+                        LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-Apple");
                     logindata.Response = validationMsg[ResponseCode.SocailLoginFailedintegrated].Result;
                     return logindata;
                 }
+
+                //Registration registration = null;
+
+                if (socialMediaType == SocialMediaType.Apple && SocialLoginResult.email == null)
+                {
+                    //registration = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.Registration;
+                    //SocialLoginResult.email = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.Registration?.Email;
+                    SocialLoginResult.email = db.RegistrationLoginProvider.Where(p => p.UserId == SocialLoginResult.userId).FirstOrDefault()?.RegistrationLoginProviderDetails.FirstOrDefault()?.Email;
+                }
+                else
+                {
+                    //registration = db.Registration.FirstOrDefault(x => x.Email == SocialLoginResult.email.Trim() && x.TerminationDate != null && !x.IsActive);
+                }
+
                 Registration registration = db.Registration.FirstOrDefault(x => x.Email == SocialLoginResult.email.Trim() && x.TerminationDate != null && !x.IsActive);
+
                 if (string.IsNullOrEmpty(SocialLoginResult.email))
                 {
                     logindata.Response = validationMsg[ResponseCode.SocailLoginEmailNotFound].Result;
