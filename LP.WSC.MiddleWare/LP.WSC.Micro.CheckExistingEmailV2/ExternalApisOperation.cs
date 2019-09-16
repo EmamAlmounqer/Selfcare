@@ -1282,6 +1282,15 @@ namespace LP.WSC.Micro.ExternalApis.V2
             return Response;
         }
 
+        public booleanResult ReBookExpiredNumber(string email, string expiredNumber, int extensionPeriodinDays)
+        {
+            booleanResult response = new booleanResult();
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            response = externalApi.ReBookExpiredNumber(email, expiredNumber, extensionPeriodinDays);
+
+            return response;
+        }
     }
 }
 

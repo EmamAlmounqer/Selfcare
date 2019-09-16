@@ -53,6 +53,7 @@ namespace LP.WSC.Micro.ExternalApis
         private string _URLForVerificationVVIP = System.Configuration.ConfigurationManager.AppSettings["URLForVerificationVVIP"];
         private static string _verficationCodeForVVIPExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeForVVIPExpiryPeriod"].ToString();
         private static decimal VATAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
+        private static int DefultExtensionPeriodinDays= Convert.ToInt32(ConfigurationManager.AppSettings["DefultExtensionPeriodinDays"]);
 
 
 
@@ -418,7 +419,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 }
                                 else
                                 {
-                                    if (db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID && x.Booked_Numbers.IsDealerReg == false ) != null)
+                                    if (db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID && x.Booked_Numbers.IsDealerReg == false) != null)
                                     {
                                         int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID; //geting the save payment id by the child MSISDN 
                                         servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.FamilyPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
@@ -454,7 +455,7 @@ namespace LP.WSC.Micro.ExternalApis
             bool IsUserHasActiveNumber;
             decimal _simPrice;
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
-            List<Booked_Numbers> AllBookedNumberId = new List<Booked_Numbers>(); 
+            List<Booked_Numbers> AllBookedNumberId = new List<Booked_Numbers>();
             List<Access> accesses = new List<Access>();
             SREServices.PlanPrice price = new SREServices.PlanPrice();
             Dictionary<string, string> _PromoDetails = new Dictionary<string, string>();
@@ -5003,6 +5004,122 @@ namespace LP.WSC.Micro.ExternalApis
                 result = 0;
                 return response;
             }
+        }
+
+        public booleanResult ReBookExpiredNumber(string email, string expiredMSISDN, int extensionPeriodinDays)
+        {
+            int responseCode = -1;
+            if (extensionPeriodinDays == 0)
+            {
+                extensionPeriodinDays = DefultExtensionPeriodinDays;
+            }
+            using (WSCEntities context = new WSCEntities())
+            {
+                DataContact.ExternalApis.booleanResult Result = new DataContact.ExternalApis.booleanResult();
+                Registration UserReg = context.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                if (UserReg == null)
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+                    return Result;
+                }
+                else
+                {
+                    if (!expiredMSISDN.StartsWith(COUNTRY_CODE))
+                    {
+                        expiredMSISDN = COUNTRY_CODE + expiredMSISDN;
+                    }
+                    List<Booked_Numbers> UserBookedNumber = UserReg.Booked_Numbers.Select(x => x).ToList<Booked_Numbers>();
+                    if (UserBookedNumber.Any(x => x.ReservationStatus == 3 && x.BookingStatus == 1))
+                    {
+                        if (UserBookedNumber.Any(x => x.BookedNumber == expiredMSISDN))
+                        {
+                            NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(expiredMSISDN);
+
+                            if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
+                            {
+                                responseCode = NumberBookingAPIs.ReserveVanityNumber(expiredMSISDN, numberResponse.Number.Category);
+                                if (responseCode != 0)
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyReserved].Result;
+                                    return Result;
+                                }
+                                else
+                                {
+                                    Booked_Numbers ModifyBookNumberRecord = UserBookedNumber.OrderByDescending(x=>x).FirstOrDefault(x => x.BookedNumber == expiredMSISDN);
+                                    bool CheckPayment = context.UserSelectedPlan.Any(x => x.BookedNumberId == ModifyBookNumberRecord.ID && x.ServicePaymentId != null);
+
+                                    if(CheckPayment) ModifyBookNumberRecord.ReservationStatus = (int)ReservationType.commit;
+                                    else ModifyBookNumberRecord.ReservationStatus = (int)ReservationType.initial;
+                                    ModifyBookNumberRecord.BookingExpiryDate= DateTime.Now.AddDays(extensionPeriodinDays);
+                                    context.SaveChanges();
+                                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Result;
+                                }
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyReserved].Result;
+                                return Result;
+                            }
+
+                        }
+                        else
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                            return Result;
+                        }
+                    }
+                    else
+                    {
+                        if(!UserBookedNumber.Any(x => x.ReservationStatus == 3 || x.ReservationStatus == 1))
+                        {
+                            if (UserBookedNumber.Any(x => x.BookedNumber == expiredMSISDN))
+                            {
+                                NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(expiredMSISDN);
+
+                                if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
+                                {
+                                    responseCode = NumberBookingAPIs.ReserveVanityNumber(expiredMSISDN, numberResponse.Number.Category);
+                                    if (responseCode != 0)
+                                    {
+                                        Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyReserved].Result;
+                                        return Result;
+                                    }
+                                    else
+                                    {
+                                        Booked_Numbers ModifyBookNumberRecord = UserBookedNumber.OrderByDescending(x => x).FirstOrDefault(x => x.BookedNumber == expiredMSISDN);
+                                        bool CheckPayment = context.UserSelectedPlan.Any(x => x.BookedNumberId == ModifyBookNumberRecord.ID && x.ServicePaymentId != null);
+
+                                        if (CheckPayment) ModifyBookNumberRecord.ReservationStatus = (int)ReservationType.commit;
+                                        else ModifyBookNumberRecord.ReservationStatus = (int)ReservationType.initial;
+                                        ModifyBookNumberRecord.BookingExpiryDate = DateTime.Now.AddDays(extensionPeriodinDays);
+                                        context.SaveChanges();
+                                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                        return Result;
+                                    }
+                                }
+                                else
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyReserved].Result;
+                                    return Result;
+                                }
+
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                                return Result;
+                            }
+                        }
+                        else
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.youhavependingreservations].Result;
+                            return Result;
+                        }
+                    }
+                }
+            }
+
         }
     }
 }

@@ -186,5 +186,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         BookedNumberResponse GetAllUserBookedNumbers(string Email);
+
+        [OperationContract]
+        booleanResult ReBookExpiredNumber(string email, string expiredNumber, int extensionPeriodinDays);
     }
 }
