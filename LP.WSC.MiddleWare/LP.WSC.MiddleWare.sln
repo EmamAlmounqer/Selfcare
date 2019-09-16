@@ -982,7 +982,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MNP.V1", "MNP.V1", "{5C4875
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MNP.V2", "MNP.V2", "{92256F4B-16BF-4320-BD8C-2A1314D2D050}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.MNP.API", "LP.WSC.Micro.MNP.V2.API\LP.WSC.Micro.MNP.API.csproj", "{00EFE0FD-31BD-4AEC-BD7A-ED59FC421ED6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.MNP.V2.API", "LP.WSC.Micro.MNP.V2.API\LP.WSC.Micro.MNP.V2.API.csproj", "{00EFE0FD-31BD-4AEC-BD7A-ED59FC421ED6}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.FixRecharge", "LP.WSC.Micro.FixRecharge\LP.WSC.Micro.FixRecharge.csproj", "{E410E54B-2D40-4E7A-A4A9-B0E3AD7BD840}"
 EndProject
@@ -4911,7 +4911,8 @@ Global
 		{E410E54B-2D40-4E7A-A4A9-B0E3AD7BD840} = {D387B333-9B17-4340-9C6C-EBA7372BC615}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
+		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
 		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
 	EndGlobalSection
 EndGlobal

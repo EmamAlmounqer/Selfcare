@@ -14,7 +14,7 @@ using LP.WSC.DataAccess;
 using System.Configuration;
 using LP.WSC.Core.POPlanServices;
 
-namespace LP.WSC.Micro.MNP.API
+namespace LP.WSC.Micro.MNP.V2.API
 {
     public class MNPOperation : OperationBase
     {
@@ -22,175 +22,212 @@ namespace LP.WSC.Micro.MNP.API
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
         private static string TestingOTP = ConfigurationManager.AppSettings["TestingOTP"].ToString();
-        
-        public MNPResponse GetMNPOTP(string MSISDN )
-        {
-            string verficationCode = string.Empty;
-            MNPResponse MNPResult = new MNPResponse();
-          if( MSISDN.StartsWith(COUNTRY_CODE) && MSISDN.Length == 12)
-            {
-                using (WSCEntities db = new WSCEntities())
-                {
-                    VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1 );
-                    if (ExistVerification != null)
-                        verficationCode = ExistVerification.Code;
-                    else
-                    {
-                        verficationCode = CommonUtilites.GeneratePin();
-                        //ADD RECORD TO VERFICATION TABLE
-                        VerificationOTP verficationTbl = (new VerificationOTP
-                        {
-                            MSISDN = MSISDN,
-                            Code = verficationCode,
-                            CodeDateTime = DateTime.Now,
-                            ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                            Status = 1
-                        });
-                        db.VerificationOTP.Add(verficationTbl);
-                        db.SaveChanges();
-                    }
 
-                }
-                HttpClientContext.Add("ResponseCode", "MNPOTP");
-                HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                HttpClientContext.Add("VerficationCode", verficationCode);
-                HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));
+        //public MNPResponse GetMNPOTP(string MSISDN)
+        //{
+        //    string verficationCode = string.Empty;
+        //    MNPResponse MNPResult = new MNPResponse();
+        //    if (MSISDN.StartsWith(COUNTRY_CODE) && MSISDN.Length == 12)
+        //    {
+        //        using (WSCEntities db = new WSCEntities())
+        //        {
+        //            VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1);
+        //            if (ExistVerification != null)
+        //                verficationCode = ExistVerification.Code;
+        //            else
+        //            {
+        //                verficationCode = CommonUtilites.GeneratePin();
+        //                //ADD RECORD TO VERFICATION TABLE
+        //                VerificationOTP verficationTbl = (new VerificationOTP
+        //                {
+        //                    MSISDN = MSISDN,
+        //                    Code = verficationCode,
+        //                    CodeDateTime = DateTime.Now,
+        //                    ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+        //                    Status = 1
+        //                });
+        //                db.VerificationOTP.Add(verficationTbl);
+        //                db.SaveChanges();
+        //            }
 
-                MNPResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                return MNPResult;
-            }
+        //        }
+        //        HttpClientContext.Add("ResponseCode", "MNPOTP");
+        //        HttpClientContext.Add("uniqueDeviceId", MSISDN);
+        //        HttpClientContext.Add("VerficationCode", verficationCode);
+        //        HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));
 
-            MNPResult.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-            return MNPResult;
-           
+        //        MNPResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //        return MNPResult;
+        //    }
+
+        //    MNPResult.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+        //    return MNPResult;
 
 
-        }
 
-        public OperatorsInfoResponse GetOperatorsInfo()
-        {
-            using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
-            {
-                OperatorsInfoResponse Result = new OperatorsInfoResponse();
-                List<ListOfOperators> ListOfOperators = new List<ListOfOperators>();
-                string lang = HttpClientContext.Get("Lang").ToLower();
-                var Results = client.GetServiceProviders();
-                if (lang == "ar")
-                {
-                    foreach (var result in Results)
-                    {
-                        ListOfOperators Operator = new ListOfOperators()
-                        {
-                            Id = result.ID,
-                            Operator = result.NameAr
-                        };
-                        ListOfOperators.Add(Operator);
-                    }
-                }
-                else
-                {
-                    foreach (var result in Results)
-                    {
-                        ListOfOperators Operator = new ListOfOperators()
-                        {
-                            Id = result.ID,
-                            Operator = result.NameEn
-                        };
-                        ListOfOperators.Add(Operator);
+        //}
 
-                    }
-                }
-                Result.Operators = ListOfOperators;
-                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                return Result;
+        //public OperatorsInfoResponse GetOperatorsInfo()
+        //{
+        //    using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+        //    {
+        //        OperatorsInfoResponse Result = new OperatorsInfoResponse();
+        //        List<ListOfOperators> ListOfOperators = new List<ListOfOperators>();
+        //        string lang = HttpClientContext.Get("Lang").ToLower();
+        //        var Results = client.GetServiceProviders();
+        //        if (lang == "ar")
+        //        {
+        //            foreach (var result in Results)
+        //            {
+        //                ListOfOperators Operator = new ListOfOperators()
+        //                {
+        //                    Id = result.ID,
+        //                    Operator = result.NameAr
+        //                };
+        //                ListOfOperators.Add(Operator);
+        //            }
+        //        }
+        //        else
+        //        {
+        //            foreach (var result in Results)
+        //            {
+        //                ListOfOperators Operator = new ListOfOperators()
+        //                {
+        //                    Id = result.ID,
+        //                    Operator = result.NameEn
+        //                };
+        //                ListOfOperators.Add(Operator);
 
-            }
-         
-        }
+        //            }
+        //        }
+        //        Result.Operators = ListOfOperators;
+        //        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //        return Result;
 
-        public MNPStatusResponse CheckStatus(string MSISDN)
-        {
-            MNPStatusResponse Result = new MNPStatusResponse();
-            using (WSCEntities db = new WSCEntities())
-            {
-                Booked_Numbers MNPStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus==1||x.ReservationStatus==3 )&& x.IsMNP==true);
-                if (MNPStatus != null)
-                {
-                    Result.MNPStatus = MNPStatus.MNPStatusID;
-                   
-                    
-                   
+        //    }
 
-                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return Result;
-                }
-                else
-                {
-                    Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                    return Result;
-                }
-                
-            }
-        }
+        //}
+
+        //public MNPStatusResponse CheckStatus(string MSISDN)
+        //{
+        //    MNPStatusResponse Result = new MNPStatusResponse();
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        Booked_Numbers MNPStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.IsMNP == true);
+        //        if (MNPStatus != null)
+        //        {
+        //            Result.MNPStatus = MNPStatus.MNPStatusID;
+
+
+
+
+        //            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //            return Result;
+        //        }
+        //        else
+        //        {
+        //            Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+        //            return Result;
+        //        }
+
+        //    }
+        //}
 
         public SubmitFormAndVerifyResponse SubmitFormAndVerify(string Email, string process, string MNPNumber, string ContactNumber, int OperatorId, string OTP)
         {
             string bookingCode = BookingCodeGenerator.GetBookingCode(MNPNumber.Substring(MNPNumber.Length - 7, 7));
-            DateTime  InitialexpiryDate = Intervalfun(InitialReservePeriod);
+            DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
             SubmitFormAndVerifyResponse Result = new SubmitFormAndVerifyResponse();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
-                
                 if (MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12)
                 {
-                    POPlanServices client = new POPlanServices();
-                    List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-
-                    productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters {  });
-                   
                     using (WSCEntities db = new WSCEntities())
                     {
-                       
-                        Booked_Numbers CheckIfMNPNumberExist = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MNPNumber && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
-                        if (CheckIfMNPNumberExist == null)
+                        Registration UserRegistration = db.Registration.FirstOrDefault(x => x.Email == Email);
+                        if (UserRegistration != null)
                         {
-                            var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
-                            if (ValidateOTP || OTP == TestingOTP )
+                            if (process.ToLower() == "family")
                             {
-                                Booked_Numbers MNPBookedNumber = new Booked_Numbers
+                                if (UserRegistration.ID == regId)
                                 {
-                                    RegId = regId,
-                                    BookedNumber = MNPNumber,
-                                    OperatorId = OperatorId,
-                                    IsMNP = true,
-                                    ReservationStatus = (int)ReservationType.initial,
-                                    BookingExpiryDate = InitialexpiryDate,
-                                    UserIP = (string)HttpClientContext.Get("UserIP"),
-                                    ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
-                                    VanityLevelId = 0,
-                                    MNPContactNumber = ContactNumber,
-                                    ReservationTime = DateTime.Now,
-                                    BookingStatus=0,
-                                    MNPStatusID=(int)eMNPStatus.Pending,
-                                    IsPrimary=true,
-                                    NumberBookingCode = bookingCode
-
-
-                                };
-                                db.Booked_Numbers.Add(MNPBookedNumber);
-                                db.SaveChanges();
+                                    process = "family_same_email_onboarding";
+                                }
+                                else
+                                {
+                                    process = "family_new_email_onboarding";
+                                }
                             }
                             else
                             {
-                                Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
-                                return Result;
+                                process = "iot_onboarding";
+                            }
+
+                            POPlanServices client = new POPlanServices();
+                            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+                            Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
+
+                            dicSelectorConfig["OnBoardingSubflowName"] = process;
+                            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+                            bool IfUserHasBookedNumber = UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == 1 || x.ReservationStatus == 3);
+                            if (!IfUserHasBookedNumber)
+                            {
+                                Booked_Numbers CheckIfMNPNumberExist = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MNPNumber && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                                if (CheckIfMNPNumberExist == null)
+                                {
+                                    var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
+                                    if (ValidateOTP || OTP == TestingOTP)
+                                    {
+                                        Booked_Numbers MNPBookedNumber = new Booked_Numbers
+                                        {
+                                            RegId = UserRegistration.ID,
+                                            BookedNumber = MNPNumber,
+                                            OperatorId = OperatorId,
+                                            IsMNP = true,
+                                            ReservationStatus = (int)ReservationType.initial,
+                                            BookingExpiryDate = InitialexpiryDate,
+                                            UserIP = (string)HttpClientContext.Get("UserIP"),
+                                            ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
+                                            VanityLevelId = 0,
+                                            MNPContactNumber = ContactNumber,
+                                            ReservationTime = DateTime.Now,
+                                            BookingStatus = 0,
+                                            MNPStatusID = (int)eMNPStatus.Pending,
+                                            IsPrimary = true,
+                                            NumberBookingCode = bookingCode,
+                                           
+                                        };
+                                        db.Booked_Numbers.Add(MNPBookedNumber);
+                                        Access MNPAccessDetails = new Access
+                                        {
+                                            RegID = regId,
+                                            BookedNumberID = MNPBookedNumber.ID,
+                                            AccessTypeID = 1
+                                        };
+                                        db.Access.Add(MNPAccessDetails);
+                                        db.SaveChanges();
+                                    }
+                                    else
+                                    {
+                                        Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                                        return Result;
+                                    }
+                                }
+                                else
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.MsisdnAlreadyRegistered].Result;
+                                    return Result;
+                                }
+                            }
+                            else
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.UserHasAlreadyBookedANumber].Result;
                             }
                         }
                         else
                         {
-                            Result.Response = (new ValidationMsg())[ResponseCode.MsisdnAlreadyRegistered].Result;
-                            return Result;
+                            Result.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                         }
                     }
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -202,9 +239,10 @@ namespace LP.WSC.Micro.MNP.API
                     return Result;
                 }
             }
-            else { 
-            Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-            return Result;
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
             }
         }
 

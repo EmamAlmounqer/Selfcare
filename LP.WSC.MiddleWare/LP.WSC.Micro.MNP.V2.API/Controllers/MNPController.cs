@@ -2,14 +2,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
-using System.Net.Http;
 using System.Web.Http;
 using System.ServiceModel;
 using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.DataContract.MNP;
 
-namespace LP.WSC.Micro.MNP.API.Controllers
+namespace LP.WSC.Micro.MNP.V2.API.Controllers
 {
     [RoutePrefix("")]
     public class MNPController : ApiControllerMaster
@@ -246,9 +245,9 @@ namespace LP.WSC.Micro.MNP.API.Controllers
         //    }
 
         [APIResponse(-7118, "Invalid OTP.")]
-        [Route("SubmitFormAndVerify")]
+        [Route("FamilySubmitFormAndVerify")]
         [HttpPost]
-        public SubmitFormAndVerifyResponse SubmitFormAndVerify(string Email , string process, string MNPNumber, string ContactNumber, int OperatorId, string OTP)
+        public SubmitFormAndVerifyResponse FamilySubmitFormAndVerify(string Email , string process, string MNPNumber, string ContactNumber, int OperatorId, string OTP)
         {
            
             var outParam = new Dictionary<string, object>();
@@ -266,7 +265,7 @@ namespace LP.WSC.Micro.MNP.API.Controllers
                         returnParam = _mNPOperation.SubmitFormAndVerify(Email, process, MNPNumber, ContactNumber, OperatorId, OTP);
 
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "SubmitFormAndVerify");
+                    audit.NotifyOutputParameters(outParam, "", "FamilySubmitFormAndVerify");
 
                     }
 

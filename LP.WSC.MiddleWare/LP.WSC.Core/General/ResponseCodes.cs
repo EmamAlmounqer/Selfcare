@@ -2304,6 +2304,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7123")]
         SIMNotAllocatedForSelfActivation,
 
+        [Description("This User Has Already Booked A Number. ")]
+        [WSCEnumAttribute("-7124")]
+        UserHasAlreadyBookedANumber,
+
     }
 
     public class ValidationMsg
