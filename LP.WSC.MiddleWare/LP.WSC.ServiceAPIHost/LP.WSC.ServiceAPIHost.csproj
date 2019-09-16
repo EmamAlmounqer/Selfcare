@@ -26,6 +26,7 @@
     <SccLocalPath>SAK</SccLocalPath>
     <SccAuxPath>SAK</SccAuxPath>
     <SccProvider>SAK</SccProvider>
+    <Use64BitIISExpress />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -212,10 +213,6 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.GetCountryRates\LP.WSC.Micro.DataContract.GetCountryRates.csproj">
       <Project>{c845f7d9-1d3b-4b9c-aab1-ec3ca8dfcb01}</Project>
       <Name>LP.WSC.Micro.DataContract.GetCountryRates</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.DataContact.Login\LP.WSC.Micro.DataContact.Login.csproj">
-      <Project>{b89608e3-128c-4d33-8566-d0de24065c43}</Project>
-      <Name>LP.WSC.Micro.DataContact.Login</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.NBO.CommitReservationWithoutCheck\LP.WSC.Micro.DataContact.NBO.CommitReservationWithoutCheck.csproj">
       <Project>{6ddb6013-57d3-4277-a260-d66d27c4833d}</Project>
