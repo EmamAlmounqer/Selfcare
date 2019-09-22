@@ -133,7 +133,7 @@ namespace LP.WSC.Micro.MNP.API
             }
         }
 
-        public SubmitFormAndVerifyResponse SubmitFormAndVerify(string MNPNumber, string ContactNumber, int OperatorId, string OTP)
+        public SubmitFormAndVerifyResponse SubmitFormAndVerify(string Email, string process, string MNPNumber, string ContactNumber, int OperatorId, string OTP)
         {
             string bookingCode = BookingCodeGenerator.GetBookingCode(MNPNumber.Substring(MNPNumber.Length - 7, 7));
             DateTime  InitialexpiryDate = Intervalfun(InitialReservePeriod);

@@ -3287,9 +3287,11 @@ namespace LP.WSC.Core.Utilites
         HasPendingMNPApproval = 42,
         [EnumMember]
         HasPendingIoTReservation = 43,
-       
+        [EnumMember]
+        PayInStore = 44,
 
-        
+
+
 
 
 

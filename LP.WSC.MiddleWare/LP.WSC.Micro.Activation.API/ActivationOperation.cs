@@ -123,7 +123,7 @@ namespace LP.WSC.Micro.Activation.API
                     {
                         using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                         {
-                            if (!IsESIM)
+                            if (!IsESIM && IMSI!=null)
                             {
                                 var  Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = UserRegistration.ProductCode });
                                 ValidateSimCardResponse = Result.ResponseCode;
@@ -149,7 +149,7 @@ namespace LP.WSC.Micro.Activation.API
                                     db.ESimDetails.Add(eSimDetails);
                                     db.SaveChanges();
                                 }
-                                else
+                                else if(IsESIM == false && IMSI != null)
                                 {
                                     ESimDetails eSimDetails = (new ESimDetails
                                     {
@@ -160,6 +160,11 @@ namespace LP.WSC.Micro.Activation.API
                                         BookedNumberID = UserBookedNumber.ID
                                     });
                                     db.ESimDetails.Add(eSimDetails);
+                                    db.SaveChanges();
+                                }
+                                else if(IsESIM == false && IMSI == null){
+
+                                    usereSimDetails.ForEach(x => x.IsValid = false);
                                     db.SaveChanges();
                                 }
                                 tokenResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -447,10 +452,13 @@ namespace LP.WSC.Micro.Activation.API
 
                                     else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery )
                                     {
-                                        if (_fulfuilments.Mandatory) mandatoryCounter = +1;
+                                        if (_fulfuilments.Mandatory) { mandatoryCounter = +1;
+
+                                            if (DeliveryOperation == 3) _modules.IsFulfilled = true;
+                                            else _modules.IsFulfilled = false;
+                                        }
                                       
-                                        if (DeliveryOperation == 3) _modules.IsFulfilled = true;
-                                        else _modules.IsFulfilled = false;
+                                       
                                         _fulfuilments.Data = new data
                                         {
                                             Operation = DeliveryOperation
@@ -460,10 +468,13 @@ namespace LP.WSC.Micro.Activation.API
                                     else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery)
                                     {
 
-                                        if (_fulfuilments.Mandatory) mandatoryCounter = +1;
-                                                                               
-                                        if (DeliveryOperation == 3) _modules.IsFulfilled = true;
-                                        else _modules.IsFulfilled = false;
+                                        if (_fulfuilments.Mandatory)
+                                        {
+                                            mandatoryCounter = +1;
+
+                                            if (DeliveryOperation == 3) _modules.IsFulfilled = true;
+                                            else _modules.IsFulfilled = false;
+                                        }
                                         _fulfuilments.Data = new data
                                         {
                                             Operation = DeliveryOperation

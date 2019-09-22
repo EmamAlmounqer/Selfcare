@@ -734,7 +734,8 @@ namespace LP.WSC.Micro.Family
                             // Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
                             if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) || (number.ReservationStatus == (int)ReservationType.commit && number.IsDealerReg == true) && (number.Registration.Email.Equals(UserEmail.Email, StringComparison.CurrentCultureIgnoreCase) || number.RegId == regId))
                                 {
-                                    responseCode = NumberBookingAPIs.UnReserveNumber(msisdn);
+                                if (!userEmail.Any(x => x.IsMNP)) responseCode = NumberBookingAPIs.UnReserveNumber(msisdn);
+                                else responseCode = 0;
                                     if (responseCode == 0)
                                     {
                                         try

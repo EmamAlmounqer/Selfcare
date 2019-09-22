@@ -564,9 +564,9 @@ namespace LP.WSC.Micro.ExternalApis
                         EventId = vanitydetails.EventID,
                         PromoId = vanitydetails.PromotionID,
                         PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
-                        IsMNP = number.IsMNP,
-                        IsEsim = _esimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true && x.IsValid == true),
-                        OperatorId = number.OperatorId ?? 0
+                        //IsMNP = number.IsMNP,
+                        //IsEsim = _esimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true && x.IsValid == true),
+                        //OperatorId = number.OperatorId ?? 0
 
 
 

@@ -2308,6 +2308,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7124")]
         UserHasAlreadyBookedANumber,
 
+        [Description("Invalid Process Name. ")]
+        [WSCEnumAttribute("-7125")]
+        InvalidProcessName,
+
     }
 
     public class ValidationMsg

@@ -195,18 +195,90 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public decimal DevicePrice { set; get; }
         [DataMember]
         public bool IsDealerReg { set; get; }
+        //[DataMember]
+        //public int PromoId { set; get; }
+        //[DataMember]
+        //public int EventId { set; get; }
+        //[DataMember]
+        //public Dictionary<string,string> PromoDetails { set; get; }
+        //[DataMember]
+        //public bool IsMNP { set; get; }
+        //[DataMember]
+        //public bool IsEsim { set; get; }
+        //[DataMember]
+        //public int OperatorId { set; get; }
+        [DataMember]
+        public string CancelReservationTime { set; get; }
+       
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class BookedNumberV2
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public string BookingCode { set; get; }
+        [DataMember]
+        public string ReservationDate { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public string StatusDesc { set; get; }
+        [DataMember]
+        public LP.WSC.Core.Utilites.ReservationType StatusID { set; get; }
+        [DataMember]
+        public string PromoCode { set; get; }
+        [DataMember]
+        public int? VanityID { set; get; }
+        [DataMember]
+        public decimal VanityPrice { set; get; }
+        [DataMember]
+        public string VanityDesc { set; get; }
+        [DataMember]
+        public string VanityCommitmentPeriod { set; get; }
+        [DataMember]
+        public string VanityNobillCS { set; get; }
+        [DataMember]
+        public decimal SimPrice { set; get; }
+        [DataMember]
+        public string Email { set; get; }
+        [DataMember]
+        public string ProductCode { set; get; }
+        [DataMember]
+        public string CRMAccountNo { set; get; }
+        [DataMember]
+        public decimal? TopupAmount { set; get; }
+        [DataMember]
+        public string PaymentTransactionID { set; get; }
+        [DataMember]
+        public List<PromotionalPlan> PromotionalPlans { set; get; }
+        [DataMember]
+        public bool IsPrimary { set; get; }
+        [DataMember]
+        public string TagName { set; get; }
+        [DataMember]
+        public decimal DevicePrice { set; get; }
+        [DataMember]
+        public bool IsDealerReg { set; get; }
         [DataMember]
         public int PromoId { set; get; }
         [DataMember]
         public int EventId { set; get; }
         [DataMember]
-        public Dictionary<string,string> PromoDetails { set; get; }
+        public Dictionary<string, string> PromoDetails { set; get; }
+        //[DataMember]
+        //public bool IsMNP { set; get; }
+        //[DataMember]
+        //public bool IsEsim { set; get; }
+        //[DataMember]
+        //public int OperatorId { set; get; }
         [DataMember]
-        public bool IsMNP { set; get; }
-        [DataMember]
-        public bool IsEsim { set; get; }
-        [DataMember]
-        public int OperatorId { set; get; }
+        public string CancelReservationTime { set; get; }
+
 
 
     }
@@ -263,6 +335,14 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public List<BookedNumber> ListResult { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class BookedNumberResponseV2 : ReturnResponse
+    {
+        [DataMember]
+        public List<BookedNumberV2> ListResult { set; get; }
     }
 
     [Serializable]

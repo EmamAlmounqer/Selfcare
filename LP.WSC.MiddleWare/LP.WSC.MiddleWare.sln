@@ -986,6 +986,14 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.MNP.V2.API", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.FixRecharge", "LP.WSC.Micro.FixRecharge\LP.WSC.Micro.FixRecharge.csproj", "{E410E54B-2D40-4E7A-A4A9-B0E3AD7BD840}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Unregister Customer", "Unregister Customer", "{8655AFAD-A283-4F2B-BF54-A1FFD5552032}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DataContact.UnregisterCustomer", "LP.WSC.Micro.DataContact.UnregisterCustomer\LP.WSC.Micro.DataContact.UnregisterCustomer.csproj", "{C73D13F7-66CF-42A4-875C-5D7C60B3009A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.GetPlans.API.V4", "LP.WSC.Micro.GetPlans.API.V4\LP.WSC.Micro.GetPlans.API.V4.csproj", "{AD0CF8CC-9963-4580-9675-65D2F16B0F66}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.UnregisterCustomer.API", "LP.WSC.Micro.UnregisterCustomer.API\LP.WSC.Micro.UnregisterCustomer.API.csproj", "{7C945500-12A3-4350-9871-1750C01C0C6B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -4440,6 +4448,42 @@ Global
 		{E410E54B-2D40-4E7A-A4A9-B0E3AD7BD840}.Release|x64.Build.0 = Release|Any CPU
 		{E410E54B-2D40-4E7A-A4A9-B0E3AD7BD840}.Release|x86.ActiveCfg = Release|Any CPU
 		{E410E54B-2D40-4E7A-A4A9-B0E3AD7BD840}.Release|x86.Build.0 = Release|Any CPU
+		{C73D13F7-66CF-42A4-875C-5D7C60B3009A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C73D13F7-66CF-42A4-875C-5D7C60B3009A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C73D13F7-66CF-42A4-875C-5D7C60B3009A}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{C73D13F7-66CF-42A4-875C-5D7C60B3009A}.Debug|x64.Build.0 = Debug|Any CPU
+		{C73D13F7-66CF-42A4-875C-5D7C60B3009A}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{C73D13F7-66CF-42A4-875C-5D7C60B3009A}.Debug|x86.Build.0 = Debug|Any CPU
+		{C73D13F7-66CF-42A4-875C-5D7C60B3009A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C73D13F7-66CF-42A4-875C-5D7C60B3009A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C73D13F7-66CF-42A4-875C-5D7C60B3009A}.Release|x64.ActiveCfg = Release|Any CPU
+		{C73D13F7-66CF-42A4-875C-5D7C60B3009A}.Release|x64.Build.0 = Release|Any CPU
+		{C73D13F7-66CF-42A4-875C-5D7C60B3009A}.Release|x86.ActiveCfg = Release|Any CPU
+		{C73D13F7-66CF-42A4-875C-5D7C60B3009A}.Release|x86.Build.0 = Release|Any CPU
+		{AD0CF8CC-9963-4580-9675-65D2F16B0F66}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AD0CF8CC-9963-4580-9675-65D2F16B0F66}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AD0CF8CC-9963-4580-9675-65D2F16B0F66}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{AD0CF8CC-9963-4580-9675-65D2F16B0F66}.Debug|x64.Build.0 = Debug|Any CPU
+		{AD0CF8CC-9963-4580-9675-65D2F16B0F66}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{AD0CF8CC-9963-4580-9675-65D2F16B0F66}.Debug|x86.Build.0 = Debug|Any CPU
+		{AD0CF8CC-9963-4580-9675-65D2F16B0F66}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AD0CF8CC-9963-4580-9675-65D2F16B0F66}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AD0CF8CC-9963-4580-9675-65D2F16B0F66}.Release|x64.ActiveCfg = Release|Any CPU
+		{AD0CF8CC-9963-4580-9675-65D2F16B0F66}.Release|x64.Build.0 = Release|Any CPU
+		{AD0CF8CC-9963-4580-9675-65D2F16B0F66}.Release|x86.ActiveCfg = Release|Any CPU
+		{AD0CF8CC-9963-4580-9675-65D2F16B0F66}.Release|x86.Build.0 = Release|Any CPU
+		{7C945500-12A3-4350-9871-1750C01C0C6B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7C945500-12A3-4350-9871-1750C01C0C6B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7C945500-12A3-4350-9871-1750C01C0C6B}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{7C945500-12A3-4350-9871-1750C01C0C6B}.Debug|x64.Build.0 = Debug|Any CPU
+		{7C945500-12A3-4350-9871-1750C01C0C6B}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{7C945500-12A3-4350-9871-1750C01C0C6B}.Debug|x86.Build.0 = Debug|Any CPU
+		{7C945500-12A3-4350-9871-1750C01C0C6B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7C945500-12A3-4350-9871-1750C01C0C6B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7C945500-12A3-4350-9871-1750C01C0C6B}.Release|x64.ActiveCfg = Release|Any CPU
+		{7C945500-12A3-4350-9871-1750C01C0C6B}.Release|x64.Build.0 = Release|Any CPU
+		{7C945500-12A3-4350-9871-1750C01C0C6B}.Release|x86.ActiveCfg = Release|Any CPU
+		{7C945500-12A3-4350-9871-1750C01C0C6B}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -4909,10 +4953,14 @@ Global
 		{92256F4B-16BF-4320-BD8C-2A1314D2D050} = {3AC019F8-9000-4A1B-A985-67FEE61E0F9A}
 		{00EFE0FD-31BD-4AEC-BD7A-ED59FC421ED6} = {92256F4B-16BF-4320-BD8C-2A1314D2D050}
 		{E410E54B-2D40-4E7A-A4A9-B0E3AD7BD840} = {D387B333-9B17-4340-9C6C-EBA7372BC615}
+		{8655AFAD-A283-4F2B-BF54-A1FFD5552032} = {B5C59720-98F9-436B-93BA-A329712CBE34}
+		{C73D13F7-66CF-42A4-875C-5D7C60B3009A} = {8655AFAD-A283-4F2B-BF54-A1FFD5552032}
+		{AD0CF8CC-9963-4580-9675-65D2F16B0F66} = {20ED8A66-FB02-4CC7-9ECB-05B3D178C1B2}
+		{7C945500-12A3-4350-9871-1750C01C0C6B} = {8655AFAD-A283-4F2B-BF54-A1FFD5552032}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
 	EndGlobalSection
 EndGlobal

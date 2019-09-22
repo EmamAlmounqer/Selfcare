@@ -154,11 +154,11 @@ namespace LP.WSC.Micro.DataContract.Activations
     public enum eFulfilment
     {
         [EnumMember]
-        Sim = 1,
+        Absher = 1,
         [EnumMember]
         Payment = 2,
         [EnumMember]
-        Absher = 3,
+        Sim = 3,
         [EnumMember]
         ActivationDelivery = 4,
         [EnumMember]

@@ -133,8 +133,10 @@ namespace LP.WSC.Micro.MNP.V2.API
         //    }
         //}
 
-        public SubmitFormAndVerifyResponse SubmitFormAndVerify(string Email, string process, string MNPNumber, string ContactNumber, int OperatorId, string OTP)
+        public SubmitFormAndVerifyResponse FamilySubmitFormAndVerify(string Email, string process, string MNPNumber, string ContactNumber, int OperatorId, string OTP)
         {
+            bool IfUserHasBookedNumber = false;
+            Registration UserRegistration = new Registration();
             string bookingCode = BookingCodeGenerator.GetBookingCode(MNPNumber.Substring(MNPNumber.Length - 7, 7));
             DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
             SubmitFormAndVerifyResponse Result = new SubmitFormAndVerifyResponse();
@@ -145,33 +147,41 @@ namespace LP.WSC.Micro.MNP.V2.API
                 {
                     using (WSCEntities db = new WSCEntities())
                     {
-                        Registration UserRegistration = db.Registration.FirstOrDefault(x => x.Email == Email);
+                        if (Email != null)
+                        {
+                            UserRegistration = db.Registration.FirstOrDefault(x => x.Email == Email);
+                        }
+                        else
+                        {
+                            UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
+                        }
+
                         if (UserRegistration != null)
                         {
-                            if (process.ToLower() == "family")
+                            if (process.ToLower() == "normal")
                             {
-                                if (UserRegistration.ID == regId)
-                                {
-                                    process = "family_same_email_onboarding";
-                                }
-                                else
-                                {
-                                    process = "family_new_email_onboarding";
-                                }
+
+                                process = "family_same_email_onboarding";
+
+
+                            }
+                            else if (process.ToLower() == "family")
+                            {
+                                process = "family_new_email_onboarding";
                             }
                             else
                             {
-                                process = "iot_onboarding";
+                                Result.Response = (new ValidationMsg())[ResponseCode.InvalidProcessName].Result;
+                                return Result;
                             }
 
                             POPlanServices client = new POPlanServices();
                             List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
                             Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
-
                             dicSelectorConfig["OnBoardingSubflowName"] = process;
                             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
-                            bool IfUserHasBookedNumber = UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == 1 || x.ReservationStatus == 3);
-                            if (!IfUserHasBookedNumber)
+                            if (process == "family_new_email_onboarding") IfUserHasBookedNumber = UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == 1 || x.ReservationStatus == 3);
+                            if (!IfUserHasBookedNumber || Email == null)
                             {
                                 Booked_Numbers CheckIfMNPNumberExist = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MNPNumber && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                                 if (CheckIfMNPNumberExist == null)
@@ -182,6 +192,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                         Booked_Numbers MNPBookedNumber = new Booked_Numbers
                                         {
                                             RegId = UserRegistration.ID,
+                                            //Email = UserRegistration.Email ?? null,
                                             BookedNumber = MNPNumber,
                                             OperatorId = OperatorId,
                                             IsMNP = true,
@@ -196,17 +207,23 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             MNPStatusID = (int)eMNPStatus.Pending,
                                             IsPrimary = true,
                                             NumberBookingCode = bookingCode,
-                                           
+
                                         };
+                                        if (UserRegistration.Email != null && UserRegistration.Email!="") MNPBookedNumber.Email = UserRegistration.Email;
                                         db.Booked_Numbers.Add(MNPBookedNumber);
-                                        Access MNPAccessDetails = new Access
+                                        if (process == "family_new_email_onboarding")
                                         {
-                                            RegID = regId,
-                                            BookedNumberID = MNPBookedNumber.ID,
-                                            AccessTypeID = 1
-                                        };
-                                        db.Access.Add(MNPAccessDetails);
+                                            Access MNPAccessDetails = new Access
+                                            {
+                                                RegID = regId,
+                                                //BookedNumberID = MNPBookedNumber.ID,
+                                                AccessTypeID = 1
+                                            };
+                                            MNPAccessDetails.Booked_Numbers = MNPBookedNumber;
+                                            db.Access.Add(MNPAccessDetails);
+                                        }
                                         db.SaveChanges();
+                                       
                                     }
                                     else
                                     {
@@ -230,8 +247,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                             Result.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                         }
                     }
-                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return Result;
+                   
                 }
                 else
                 {
@@ -244,6 +260,8 @@ namespace LP.WSC.Micro.MNP.V2.API
                 Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Result;
             }
+            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Result;
         }
 
         public DateTime Intervalfun(string resarvationPeriod)

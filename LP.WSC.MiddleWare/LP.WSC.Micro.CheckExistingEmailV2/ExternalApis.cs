@@ -55,11 +55,6 @@ namespace LP.WSC.Micro.ExternalApis.V2
         private static decimal VATAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
         private static int DefultExtensionPeriodinDays = Convert.ToInt32(ConfigurationManager.AppSettings["DefultExtensionPeriodinDays"]);
 
-
-
-
-
-
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
 
@@ -450,7 +445,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
             }
         }
 
-        public List<DataContact.ExternalApis.BookedNumber> GetUserBookedNumbers(string Email, out int result)
+        public List<DataContact.ExternalApis.BookedNumberV2> GetUserBookedNumbersV2(string Email, out int result)
         {
             bool IsUserHasActiveNumber;
             decimal _simPrice;
@@ -465,18 +460,18 @@ namespace LP.WSC.Micro.ExternalApis.V2
                 var UserReg = context.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
                 if (UserReg == null)
                 {
-                    return new List<DataContact.ExternalApis.BookedNumber>();
+                    return new List<DataContact.ExternalApis.BookedNumberV2>();
                 }
 
                 numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
                 accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now)).ToList();
                 IsUserHasActiveNumber = context.Booked_Numbers.Any(x => x.RegId == UserReg.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                List<ESimDetails> _esimDetails = context.ESimDetails.Where(x => x.RegID == UserReg.ID).ToList<ESimDetails>();
+                //List<ESimDetails> _esimDetails = context.ESimDetails.Where(x => x.RegID == UserReg.ID).ToList<ESimDetails>();
                 POPlanServices clientPoplan = new POPlanServices();
                 Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                 List<Core.ExternalProductAPIs.Product> products = clientPoplan.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
 
-                List<DataContact.ExternalApis.BookedNumber> response = new List<DataContact.ExternalApis.BookedNumber>();
+                List<DataContact.ExternalApis.BookedNumberV2> response = new List<DataContact.ExternalApis.BookedNumberV2>();
                 foreach (var number in numbers)
                 {
 
@@ -537,7 +532,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                         }
                     }
 
-                    DataContact.ExternalApis.BookedNumber bookedNumber = new DataContact.ExternalApis.BookedNumber()
+                    DataContact.ExternalApis.BookedNumberV2 bookedNumber = new DataContact.ExternalApis.BookedNumberV2()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
                         BookingCode = number.NumberBookingCode,
@@ -564,9 +559,9 @@ namespace LP.WSC.Micro.ExternalApis.V2
                         EventId = vanitydetails.EventID,
                         PromoId = vanitydetails.PromotionID,
                         PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
-                        IsMNP = number.IsMNP,
-                        IsEsim = _esimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true && x.IsValid == true),
-                        OperatorId = number.OperatorId ?? 0
+                        //IsMNP = number.IsMNP,
+                        //IsEsim = _esimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true && x.IsValid == true),
+                        //OperatorId = number.OperatorId ?? 0
 
 
 
@@ -612,7 +607,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                     {
                         _simPrice = 0;
                     }
-                    DataContact.ExternalApis.BookedNumber bookedNumber = new DataContact.ExternalApis.BookedNumber()
+                    DataContact.ExternalApis.BookedNumberV2 bookedNumber = new DataContact.ExternalApis.BookedNumberV2()
                     {
                         MSISDN = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.BookedNumber : "",
                         BookingCode = access.Booked_Numbers.NumberBookingCode,
@@ -635,13 +630,13 @@ namespace LP.WSC.Micro.ExternalApis.V2
                         IsPrimary = false,
                         TagName = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.TagName : "",
                         DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0),
-                        EventId = vanitydetails.EventID,
-                        PromoId = vanitydetails.PromotionID,
-                        PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
-                        IsDealerReg = access.Booked_Numbers.IsDealerReg,
-                        IsMNP = access.Booked_Numbers.IsMNP,
-                        IsEsim = _esimDetails.Any(x => x.BookedNumberID == access.Booked_Numbers.ID && x.IsESIM == true && x.IsValid == true),
-                        OperatorId = access.Booked_Numbers.OperatorId ?? 0
+                        //EventId = vanitydetails.EventID,
+                        //PromoId = vanitydetails.PromotionID,
+                        //PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
+                        //IsDealerReg = access.Booked_Numbers.IsDealerReg,
+                        //IsMNP = access.Booked_Numbers.IsMNP,
+                        //IsEsim = _esimDetails.Any(x => x.BookedNumberID == access.Booked_Numbers.ID && x.IsESIM == true && x.IsValid == true),
+                        //OperatorId = access.Booked_Numbers.OperatorId ?? 0
                     };
                     response.Add(bookedNumber);
                 }
@@ -651,6 +646,173 @@ namespace LP.WSC.Micro.ExternalApis.V2
             }
         }
 
+        public List<DataContact.ExternalApis.BookedNumber> GetUserBookedNumbers(string Email, out int result)
+        {
+            
+                decimal _simPrice;
+                List<Booked_Numbers> numbers = new List<Booked_Numbers>();
+                List<Access> accesses = new List<Access>();
+                SREServices.PlanPrice price = new SREServices.PlanPrice();
+                result = 0;
+                using (WSCEntities context = new WSCEntities())
+                {
+                    var UserReg = context.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
+                    if (UserReg == null)
+                    {
+                        return new List<DataContact.ExternalApis.BookedNumber>();
+                    }
+
+                    numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
+                    accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now)).ToList();
+
+                    POPlanServices clientPoplan = new POPlanServices();
+                    Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                    List<Core.ExternalProductAPIs.Product> products = clientPoplan.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
+
+                    List<DataContact.ExternalApis.BookedNumber> response = new List<DataContact.ExternalApis.BookedNumber>();
+                    foreach (var number in numbers)
+                    {
+
+                        int productId = int.Parse(number.ProductCode);
+                        if (productId == 0)
+                        {
+                            productId = int.Parse(number.ProductCode);
+                        }
+
+                        Core.ExternalProductAPIs.Product product = products.FirstOrDefault(x => x.ProductCode == productId);
+
+                        int SavedPlanResponseCode = 0;
+                        SavedPlanResponse SavedPlanResponse = GetSavesdPlan(number.BookedNumber, out SavedPlanResponseCode);
+
+                        if (SavedPlanResponseCode == 0 && SavedPlanResponse.Plan != null)
+                        {
+                            if (SavedPlanResponse.Plan != null)
+                            {
+                                int[] savedPlansIds = Array.ConvertAll<string, int>(SavedPlanResponse.Plan.Ids.Split(',').ToArray(), int.Parse);
+                                if (savedPlansIds != null)
+                                {
+                                    using (SREServices.PlanServiceClient client = new SREServices.PlanServiceClient())
+                                    {
+                                        price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
+                                    }
+                                }
+                            }
+                        }
+
+                        VanityLevels vanitydetails = new VanityLevels();
+                        if (number.VanityLevelId.HasValue)
+                            vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
+                        LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), number.ReservationStatus.ToString());
+                        string reservationDate = string.Empty;
+                        reservationDate = number.ReservationTime.ToWSCFormat();
+                        if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanitydetails.Price == 0 && price.NetCost == 0)
+                        {
+                            _simPrice = vanitydetails.PriceWithoutPlan;
+                        }
+                        else
+                        {
+                            _simPrice = 0;
+                        }
+                        DataContact.ExternalApis.BookedNumber bookedNumber = new DataContact.ExternalApis.BookedNumber()
+                        {
+                            MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
+                            BookingCode = number.NumberBookingCode,
+                            ExpiryDate = number.BookingExpiryDate.ToWSCFormat(),
+                            ReservationDate = reservationDate,
+                            StatusDesc = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
+                            StatusID = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
+                            PromoCode = number?.PromoCode?.Code,
+                            VanityID = number.VanityLevelId,
+                            VanityDesc = vanitydetails.Description,
+                            VanityPrice = vanitydetails.Price,
+                            SimPrice = _simPrice,
+                            VanityNobillCS = vanitydetails.NOBILL_CS_Name,
+                            VanityCommitmentPeriod = vanitydetails.CommitmentPeriod,
+                            Email = UserReg.Email,
+                            CRMAccountNo = number.CRMAccountID,
+                            ProductCode = number.ProductCode,
+                            PromotionalPlans = vanitydetails.VanityLevelPromotions.Select(x => new PromotionalPlan { Name = x.Name, Type = x.Type, Unit = x.Unit, Value = x.Value }).ToList(),
+                            IsPrimary = number.IsPrimary,
+                            PaymentTransactionID = number.ServicePayment?.PAYID,
+                            TagName = number.TagName,
+                            DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0),
+                            IsDealerReg = number.IsDealerReg
+
+
+                        };
+                        response.Add(bookedNumber);
+                    }
+
+                    foreach (var access in accesses)
+                    {
+
+                        int SavedPlanResponseCode = 0;
+                        SavedPlanResponse SavedPlanResponse = GetSavesdPlan(access.Booked_Numbers.BookedNumber, out SavedPlanResponseCode);
+
+                        if (SavedPlanResponseCode == 0 && SavedPlanResponse.Plan != null)
+                        {
+                            int[] savedPlansIds = Array.ConvertAll<string, int>(SavedPlanResponse.Plan.Ids.Split(',').ToArray(), int.Parse);
+                            if (savedPlansIds != null)
+                            {
+                                using (SREServices.PlanServiceClient client = new SREServices.PlanServiceClient())
+                                {
+                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
+                                }
+                            }
+                        }
+                        int productId = int.Parse(access.Booked_Numbers.ProductCode);
+                        if (productId == 0)
+                        {
+                            productId = int.Parse(access.Booked_Numbers.ProductCode);
+                        }
+                        Core.ExternalProductAPIs.Product product = products.FirstOrDefault(x => x.ProductCode == productId);
+                        VanityLevels vanitydetails = new VanityLevels();
+                        if (access.Booked_Numbers.VanityLevelId.HasValue)
+                            vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == access.Booked_Numbers.VanityLevelId).FirstOrDefault();
+                        LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), access.Booked_Numbers.ReservationStatus.ToString());
+                        string reservationDate = string.Empty;
+                        reservationDate = access.Booked_Numbers.ReservationTime.ToWSCFormat();
+                        if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanitydetails.Price == 0 && price.NetCost == 0)
+                        {
+                            _simPrice = vanitydetails.PriceWithoutPlan;
+                        }
+                        else
+                        {
+                            _simPrice = 0;
+                        }
+                        DataContact.ExternalApis.BookedNumber bookedNumber = new DataContact.ExternalApis.BookedNumber()
+                        {
+                            MSISDN = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.BookedNumber : "",
+                            BookingCode = access.Booked_Numbers.NumberBookingCode,
+                            ExpiryDate = access.Booked_Numbers.BookingExpiryDate.ToWSCFormat(),
+                            ReservationDate = reservationDate,
+                            StatusDesc = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
+                            StatusID = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
+                            PromoCode = access.Booked_Numbers?.PromoCode?.Code,
+                            VanityID = access.Booked_Numbers.VanityLevelId,
+                            VanityDesc = vanitydetails.Description,
+                            VanityPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
+                            SimPrice = _simPrice,
+                            VanityNobillCS = vanitydetails.NOBILL_CS_Name,
+                            Email = access.Booked_Numbers.Registration.Email,
+                            CRMAccountNo = access.Booked_Numbers.CRMAccountID?.ToString(),
+                            ProductCode = access.Booked_Numbers.ProductCode,
+                            PromotionalPlans = vanitydetails.VanityLevelPromotions.Select(x => new PromotionalPlan { Name = x.Name, Type = x.Type, Unit = x.Unit, Value = x.Value }).ToList(),
+                            PaymentTransactionID = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.ServicePayment?.PAYID : "",
+                            TopupAmount = 0,
+                            IsPrimary = false,
+                            TagName = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.TagName : "",
+                            DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0)
+                        };
+                        response.Add(bookedNumber);
+                    }
+
+                    result = 0;
+                    return response;
+                }
+            
+        }
+       
         public List<int> GetSubscriptionId(string Id)
         {
             List<PlanServices.Service> AvailableService = null;
@@ -847,7 +1009,6 @@ namespace LP.WSC.Micro.ExternalApis.V2
                 }
             }
         }
-
 
         public CheckOperation checkRequestedOperation(string email, out int responseCode)
         {
@@ -1301,7 +1462,6 @@ namespace LP.WSC.Micro.ExternalApis.V2
             return response;
         }
 
-
         public bool VerifiEmailAddress(string email)
         {
 
@@ -1643,8 +1803,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                 }
             }
         }
-
-
+        
         public List<CreditCardIDAndMSISDN> GetMSISDNsByCreditCardIDs(List<int> CreditCardIDs)
         {
             List<CreditCardIDAndMSISDN> list = new List<CreditCardIDAndMSISDN>();
@@ -1745,8 +1904,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                 }
             }
         }
-
-
+        
         public bool UpdatePromoCode(int promoCodeId)
         {
             if (promoCodeId != 0)
@@ -1814,8 +1972,6 @@ namespace LP.WSC.Micro.ExternalApis.V2
                 }
             }
         }
-
-
 
         private Promotion GetPromotionEquation(PromoDiscount promoDiscount)
         {
@@ -1994,10 +2150,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                 return true;
             }
         }
-
-
-
-
+        
         public List<TerminationResult> TerminationAccounts(List<AccountDetails> accounts)
         {
             List<TerminationResult> Results = new List<TerminationResult>();
@@ -2057,8 +2210,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                 return Results;
             }
         }
-
-
+        
         public GetOngoingDeliveryResponse GetOngoingDeliveryData()
         {
             GetOngoingDeliveryResponse response = new GetOngoingDeliveryResponse();
@@ -2090,9 +2242,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                 return response;
             }
         }
-
-
-
+        
         public string RegisterWithContact(string email, string password, string lang, string contactNumber, string productCode, out int responseCode)
         {
             string CustomerId = string.Empty;
@@ -2535,8 +2685,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
             });
             return usageHistory;
         }
-
-
+        
         public PaymentHistoryLogs GetPaymentTransactionsHistory(string email, DateTime fromDate, DateTime toDate, out ResponseCode responseCode)
         {
             responseCode = ResponseCode.Success;
@@ -2688,8 +2837,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
-
-
+        
         public void GetCustomerAge(string email, out int age, out ResponseCode responseCode)
         {
             using (WSCEntities db = new WSCEntities())
@@ -2873,7 +3021,6 @@ namespace LP.WSC.Micro.ExternalApis.V2
                 }
             }
         }
-
 
         public bool ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, string autoResumePlanDate, out ResponseCode responseCode)
         {
@@ -3245,8 +3392,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                 }
             }
         }
-
-
+        
         private bool AddToQueue(string email, DateTime scheduleDate)
         {
             try
@@ -3266,8 +3412,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                 return false;
             }
         }
-
-
+        
         /// <summary>
         ///  Update Online Payment Status
         /// </summary>
@@ -3628,9 +3773,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
             }
             return false;
         }
-
-
-
+        
         public DataContact.ExternalApis.booleanResult SendVerificationCode(string email)
         {
             int regId = 0;
@@ -3708,9 +3851,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
             booleanResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return booleanResult;
         }
-
-
-
+        
         public SendVerificationCodeForVVIPCustomerResponse SendVerificationCodeForVVIPCustomer(string email)
         {
             int regId = 0;
@@ -3778,6 +3919,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
             result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return result;
         }
+
         public DataContact.ExternalApis.booleanResult VVIPSignUp(string msisdn, string email)
         {
             using (WSCEntities db = new WSCEntities())
@@ -3794,6 +3936,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
 
             }
         }
+
         public DataContact.ExternalApis.booleanResult UpdateProduct(string productCode, string email)
         {
             using (WSCEntities db = new WSCEntities())
@@ -4055,9 +4198,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
 
 
         }
-
-
-
+        
         public booleanResult ValidateAndRegisterFamily(ValidateAndRegisterFMRequest request, out int responseCode)
         {
             bool DoesntHaveRegistrationRecord = false;
@@ -4324,9 +4465,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
 
             }
         }
-
-
-
+        
         public Booked_Numbers GetRandomNumberForFamily(string email, out int responseCode)
         {
             Booked_Numbers RandomNumbersResponseobj = new Booked_Numbers();
@@ -4742,7 +4881,8 @@ namespace LP.WSC.Micro.ExternalApis.V2
                                 db.SaveChanges();
                             }
                         }
-                    }
+                       
+                }
                 }
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Result;
@@ -4805,7 +4945,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
             }
         }
 
-        public List<DataContact.ExternalApis.BookedNumber> GetAllUserBookedNumbers(string Email, out int result)
+        public List<DataContact.ExternalApis.BookedNumberV2> GetAllUserBookedNumbers(string Email, out int result)
         {
             bool IsUserHasActiveNumber;
             decimal _simPrice;
@@ -4820,18 +4960,18 @@ namespace LP.WSC.Micro.ExternalApis.V2
                 var UserReg = context.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
                 if (UserReg == null)
                 {
-                    return new List<DataContact.ExternalApis.BookedNumber>();
+                    return new List<DataContact.ExternalApis.BookedNumberV2>();
                 }
 
                 numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3 || x.ReservationStatus == 4 || x.ReservationStatus == 5)).ToList<Booked_Numbers>();
                 accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial || x.Booked_Numbers.ReservationStatus == 4 || x.Booked_Numbers.ReservationStatus == 5)/* && x.Booked_Numbers.BookingExpiryDate > DateTime.Now*/)).ToList();
                 IsUserHasActiveNumber = context.Booked_Numbers.Any(x => x.RegId == UserReg.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                List<ESimDetails> _esimDetails = context.ESimDetails.Where(x => x.RegID == UserReg.ID).ToList<ESimDetails>();
+                //List<ESimDetails> _esimDetails = context.ESimDetails.Where(x => x.RegID == UserReg.ID).ToList<ESimDetails>();
                 POPlanServices clientPoplan = new POPlanServices();
                 Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                 List<Core.ExternalProductAPIs.Product> products = clientPoplan.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
 
-                List<DataContact.ExternalApis.BookedNumber> response = new List<DataContact.ExternalApis.BookedNumber>();
+                List<DataContact.ExternalApis.BookedNumberV2> response = new List<DataContact.ExternalApis.BookedNumberV2>();
                 foreach (var number in numbers)
                 {
 
@@ -4892,7 +5032,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                         }
                     }
 
-                    DataContact.ExternalApis.BookedNumber bookedNumber = new DataContact.ExternalApis.BookedNumber()
+                    DataContact.ExternalApis.BookedNumberV2 bookedNumber = new DataContact.ExternalApis.BookedNumberV2()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
                         BookingCode = number.NumberBookingCode,
@@ -4919,9 +5059,11 @@ namespace LP.WSC.Micro.ExternalApis.V2
                         EventId = vanitydetails.EventID,
                         PromoId = vanitydetails.PromotionID,
                         PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
-                        IsMNP = number.IsMNP,
-                        IsEsim = _esimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true && x.IsValid == true),
-                        OperatorId = number.OperatorId ?? 0
+                        //IsMNP = number.IsMNP,
+                        //IsEsim = _esimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true && x.IsValid == true),
+                        //OperatorId = number.OperatorId ?? 0,
+                        CancelReservationTime = number.CancelReservationTime.ToWSCFormat()
+                      
 
 
 
@@ -4967,7 +5109,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                     {
                         _simPrice = 0;
                     }
-                    DataContact.ExternalApis.BookedNumber bookedNumber = new DataContact.ExternalApis.BookedNumber()
+                    DataContact.ExternalApis.BookedNumberV2 bookedNumber = new DataContact.ExternalApis.BookedNumberV2()
                     {
                         MSISDN = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.BookedNumber : "",
                         BookingCode = access.Booked_Numbers.NumberBookingCode,
@@ -4994,9 +5136,10 @@ namespace LP.WSC.Micro.ExternalApis.V2
                         PromoId = vanitydetails.PromotionID,
                         PromoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
                         IsDealerReg = access.Booked_Numbers.IsDealerReg,
-                        IsMNP = access.Booked_Numbers.IsMNP,
-                        IsEsim = _esimDetails.Any(x => x.BookedNumberID == access.Booked_Numbers.ID && x.IsESIM == true && x.IsValid == true),
-                        OperatorId = access.Booked_Numbers.OperatorId ?? 0
+                        //IsMNP = access.Booked_Numbers.IsMNP,
+                        //IsEsim = _esimDetails.Any(x => x.BookedNumberID == access.Booked_Numbers.ID && x.IsESIM == true && x.IsValid == true),
+                        //OperatorId = access.Booked_Numbers.OperatorId ?? 0,
+                        CancelReservationTime = access.Booked_Numbers.CancelReservationTime.ToWSCFormat()
                     };
                     response.Add(bookedNumber);
                 }
@@ -5005,18 +5148,25 @@ namespace LP.WSC.Micro.ExternalApis.V2
                 return response;
             }
         }
-
-        public booleanResult ReBookExpiredNumber(string email, string expiredMSISDN, int extensionPeriodinDays)
+       
+        public booleanResult ReBookExpiredNumber(string expiredMSISDN, string email, int extensionPeriodinDays)
         {
+            DataContact.ExternalApis.booleanResult Result = new DataContact.ExternalApis.booleanResult();
             Booked_Numbers ModifyBookNumberRecord = new Booked_Numbers();
             int responseCode = -1;
             if (extensionPeriodinDays == 0)
             {
                 extensionPeriodinDays = DefultExtensionPeriodinDays;
             }
+            RegexUtilities regUtil = new RegexUtilities();
+            if (!regUtil.IsValidEmail(email))
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                return Result;
+            }
             using (WSCEntities context = new WSCEntities())
             {
-                DataContact.ExternalApis.booleanResult Result = new DataContact.ExternalApis.booleanResult();
+             
                 Registration UserReg = context.Registration.Include("Booked_Numbers").FirstOrDefault(x => x.Email == email && x.IsActive);
                 if (UserReg == null)
                 {
@@ -5046,13 +5196,16 @@ namespace LP.WSC.Micro.ExternalApis.V2
                                 }
                                 else
                                 {
+                                   // bool CheckPaymentFromServicePayment = false;
                                     ModifyBookNumberRecord = UserBookedNumbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == expiredMSISDN);
                                    //Booked_Numbers ModifyBookNumberRecord = context.Booked_Numbers.OrderByDescending(x=>x.ReservationTime).FirstOrDefault(x => x.BookedNumber == expiredMSISDN && x.RegId==UserReg.ID);
                                     bool CheckPayment = context.UserSelectedPlan.Any(x => x.BookedNumberId == ModifyBookNumberRecord.ID && x.ServicePaymentId != null);
-
+                                    //if (CheckPayment!=null) CheckPaymentFromServicePayment = context.ServicePayment.Any(x => x.ID == CheckPayment.ServicePaymentId && x.IsConfirmed == true && x.IsServiceDelivered == true);
                                     if (CheckPayment) ModifyBookNumberRecord.ReservationStatus = (int)ReservationType.commit;
                                     else ModifyBookNumberRecord.ReservationStatus = (int)ReservationType.initial;
                                     ModifyBookNumberRecord.BookingExpiryDate = DateTime.Now.AddDays(extensionPeriodinDays);
+                                    if (ModifyBookNumberRecord.CancelReservationTime != null) {ModifyBookNumberRecord.CancelReservationTime = null;}
+
                                     context.SaveChanges();
                                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                     return Result;
@@ -5096,6 +5249,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                                         if (CheckPayment) ModifyBookNumberRecord.ReservationStatus = (int)ReservationType.commit;
                                         else ModifyBookNumberRecord.ReservationStatus = (int)ReservationType.initial;
                                         ModifyBookNumberRecord.BookingExpiryDate = DateTime.Now.AddDays(extensionPeriodinDays);
+                                        if (ModifyBookNumberRecord.CancelReservationTime != null) {ModifyBookNumberRecord.CancelReservationTime = null;}
                                         context.SaveChanges();
                                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         return Result;
