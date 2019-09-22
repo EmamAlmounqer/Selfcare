@@ -180,10 +180,45 @@ namespace LP.WSC.Micro.DataContract.Activations
         SIMDelivered = 3,
         [EnumMember]
         NoDelivery = 4,
-      
-
-
-
     }
 
+    [Serializable]
+    [DataContract]
+    public class IsFulfilledAndData
+    {
+        [DataMember]
+        public bool IsFulfilled { get; set; }
+        [DataMember]
+        public data Data { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum eDeliveryRequestStatus
+    {
+        [EnumMember]
+        Initial = 1,
+        [EnumMember]
+        WaitingToAssignToDelivery = 2,
+        [EnumMember]
+        Confirmed = 3,
+        [EnumMember]
+        Canceled = 4,
+        [EnumMember]
+        AutoCanceled = 5,
+        [EnumMember]
+        OldData = 6
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum eBookingStatus
+    {
+        [EnumMember]
+        NumberNotChanged = 0,
+        [EnumMember]
+        NumberChanged = 1,
+        [EnumMember]
+        NumberRecovery = 2
+    }
 }
