@@ -590,6 +590,24 @@
   <wsdl:message name="IActivationService_CheckEligibilityService_OutputMessage">
     <wsdl:part name="parameters" element="tns:CheckEligibilityServiceResponse" />
   </wsdl:message>
+  <wsdl:message name="IActivationService_CheckEligibilityServiceByMSISDN_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckEligibilityServiceByMSISDN" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_CheckEligibilityServiceByMSISDN_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckEligibilityServiceByMSISDNResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_ValidateCity_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateCity" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_ValidateCity_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateCityResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_UpdateCity_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateCity" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_UpdateCity_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateCityResponse" />
+  </wsdl:message>
   <wsdl:portType name="IActivationService">
     <wsdl:operation name="Activate">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/Activate" message="tns:IActivationService_Activate_InputMessage" />
@@ -966,6 +984,18 @@
     <wsdl:operation name="CheckEligibilityService">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/CheckEligibilityService" message="tns:IActivationService_CheckEligibilityService_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/CheckEligibilityServiceResponse" message="tns:IActivationService_CheckEligibilityService_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckEligibilityServiceByMSISDN">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDN" message="tns:IActivationService_CheckEligibilityServiceByMSISDN_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDNResponse" message="tns:IActivationService_CheckEligibilityServiceByMSISDN_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidateCity">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/ValidateCity" message="tns:IActivationService_ValidateCity_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/ValidateCityResponse" message="tns:IActivationService_ValidateCity_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCity">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/UpdateCity" message="tns:IActivationService_UpdateCity_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/UpdateCityResponse" message="tns:IActivationService_UpdateCity_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IActivationService" type="tns:IActivationService">
@@ -1810,6 +1840,33 @@
     </wsdl:operation>
     <wsdl:operation name="CheckEligibilityService">
       <soap12:operation soapAction="http://tempuri.org/IActivationService/CheckEligibilityService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckEligibilityServiceByMSISDN">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDN" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateCity">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ValidateCity" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCity">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/UpdateCity" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
