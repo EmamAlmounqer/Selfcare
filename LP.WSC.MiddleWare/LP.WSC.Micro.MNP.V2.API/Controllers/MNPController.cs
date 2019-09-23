@@ -263,7 +263,7 @@ namespace LP.WSC.Micro.MNP.V2.API.Controllers
                     using (MNPOperation _mNPOperation = new MNPOperation())
                     {
 
-                        returnParam = _mNPOperation.FamilySubmitFormAndVerify(Email??null, process, MNPNumber, ContactNumber, OperatorId, OTP);
+                        returnParam = _mNPOperation.FamilySubmitFormAndVerify(Email ?? null, process, MNPNumber, ContactNumber, OperatorId, OTP);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "FamilySubmitFormAndVerify");
 

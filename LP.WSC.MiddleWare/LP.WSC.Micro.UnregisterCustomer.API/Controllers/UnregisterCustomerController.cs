@@ -15,26 +15,26 @@ namespace LP.WSC.Micro.UnregisterCustomer.API.Controllers
 {
     [AspNetCompatibilityRequirements(RequirementsMode = AspNetCompatibilityRequirementsMode.Required)]
     [RoutePrefix("")]
-    public class UnregisterCustomerController : ApiControllerMaster
+    public class UnRegisterCustomerController : ApiControllerMaster
     {
         private ValidationMsg validationMsg = new ValidationMsg();
-        [Route("UnregisterCustomer")]
+        [Route("Customer")]
         [HttpPost]
-        public UnregisterCustomerResponse UnregisterCustomer(string deviceID,string password)
+        public UnRegisterCustomerResponse UnregisterCustomer(string deviceID,string password)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
             param.Add("deviceID", deviceID);
             param.Add("password", password);
-            UnregisterCustomerResponse returnParam = new UnregisterCustomerResponse();
+            UnRegisterCustomerResponse returnParam = new UnRegisterCustomerResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
                 {
-                    UnregisterCustomerOperation wscOperation = new UnregisterCustomerOperation();
+                    UnRegisterCustomerOperation wscOperation = new UnRegisterCustomerOperation();
 
-                    returnParam = wscOperation.UnregisterCustomer(deviceID,password);
+                    returnParam = wscOperation.UnRegisterCustomer(deviceID,password);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "UnregisterCustomer");
                     //return returnParam;

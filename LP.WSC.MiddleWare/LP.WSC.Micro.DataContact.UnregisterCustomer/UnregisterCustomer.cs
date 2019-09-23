@@ -11,7 +11,7 @@ namespace LP.WSC.Micro.DataContact.UnregisterCustomer
     [Serializable]
     [DataContract]
    
-    public class UnregisterCustomerResponse : ReturnResponse
+    public class UnRegisterCustomerResponse : ReturnResponse
     {
     }
 }
