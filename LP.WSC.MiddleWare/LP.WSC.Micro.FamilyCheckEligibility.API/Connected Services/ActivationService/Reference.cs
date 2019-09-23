@@ -7983,6 +7983,9 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CityIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string IDNumberField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -8004,6 +8007,19 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CityId {
+            get {
+                return this.CityIdField;
+            }
+            set {
+                if ((this.CityIdField.Equals(value) != true)) {
+                    this.CityIdField = value;
+                    this.RaisePropertyChanged("CityId");
+                }
             }
         }
         
@@ -8087,6 +8103,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService {
     [System.Runtime.Serialization.DataContractAttribute(Name="EligibilityServiceResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
         "ionEngineDataContracts")]
     [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CheckEligibilityServiceByMSISDNResponse))]
     public partial class EligibilityServiceResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -8146,6 +8163,156 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService {
                 if ((object.ReferenceEquals(this.ResponseMessageField, value) != true)) {
                     this.ResponseMessageField = value;
                     this.RaisePropertyChanged("ResponseMessage");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CheckEligibilityServiceByMSISDNResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class CheckEligibilityServiceByMSISDNResponse : LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.EligibilityServiceResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CityIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IDNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IDTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NationalityCodeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CityId {
+            get {
+                return this.CityIdField;
+            }
+            set {
+                if ((this.CityIdField.Equals(value) != true)) {
+                    this.CityIdField = value;
+                    this.RaisePropertyChanged("CityId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IDNumber {
+            get {
+                return this.IDNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IDNumberField, value) != true)) {
+                    this.IDNumberField = value;
+                    this.RaisePropertyChanged("IDNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IDType {
+            get {
+                return this.IDTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IDTypeField, value) != true)) {
+                    this.IDTypeField = value;
+                    this.RaisePropertyChanged("IDType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string NationalityCode {
+            get {
+                return this.NationalityCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NationalityCodeField, value) != true)) {
+                    this.NationalityCodeField = value;
+                    this.RaisePropertyChanged("NationalityCode");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CheckEligibilityServiceByMSISDNRequest", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class CheckEligibilityServiceByMSISDNRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NobillAccountNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ActivationSubscriptionType SubscriptionTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string NobillAccountNumber {
+            get {
+                return this.NobillAccountNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NobillAccountNumberField, value) != true)) {
+                    this.NobillAccountNumberField = value;
+                    this.RaisePropertyChanged("NobillAccountNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.ActivationSubscriptionType SubscriptionType {
+            get {
+                return this.SubscriptionTypeField;
+            }
+            set {
+                if ((this.SubscriptionTypeField.Equals(value) != true)) {
+                    this.SubscriptionTypeField = value;
+                    this.RaisePropertyChanged("SubscriptionType");
                 }
             }
         }
@@ -8883,6 +9050,8 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.EsimReservationRequest))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.EligibilityServiceRequest))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.EligibilityServiceResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CheckEligibilityServiceByMSISDNRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CheckEligibilityServiceByMSISDNResponse))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.NEPostEventData))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.EventParam[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.EventParam))]
@@ -9105,6 +9274,24 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckEligibilityService", ReplyAction="http://tempuri.org/IActivationService/CheckEligibilityServiceResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.EligibilityServiceResponse> CheckEligibilityServiceAsync(LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.EligibilityServiceRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDN", ReplyAction="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDNResponse")]
+        LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityServiceByMSISDN(LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CheckEligibilityServiceByMSISDNRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDN", ReplyAction="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDNResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CheckEligibilityServiceByMSISDNResponse> CheckEligibilityServiceByMSISDNAsync(LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CheckEligibilityServiceByMSISDNRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateCity", ReplyAction="http://tempuri.org/IActivationService/ValidateCityResponse")]
+        bool ValidateCity(string MSISDN, string NobillAccountNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateCity", ReplyAction="http://tempuri.org/IActivationService/ValidateCityResponse")]
+        System.Threading.Tasks.Task<bool> ValidateCityAsync(string MSISDN, string NobillAccountNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateCity", ReplyAction="http://tempuri.org/IActivationService/UpdateCityResponse")]
+        bool UpdateCity(string MSISDN, string NobillAccountNumber, int CityId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateCity", ReplyAction="http://tempuri.org/IActivationService/UpdateCityResponse")]
+        System.Threading.Tasks.Task<bool> UpdateCityAsync(string MSISDN, string NobillAccountNumber, int CityId);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -10829,6 +11016,30 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.EligibilityServiceResponse> CheckEligibilityServiceAsync(LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.EligibilityServiceRequest request) {
             return base.Channel.CheckEligibilityServiceAsync(request);
+        }
+        
+        public LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityServiceByMSISDN(LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CheckEligibilityServiceByMSISDNRequest request) {
+            return base.Channel.CheckEligibilityServiceByMSISDN(request);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CheckEligibilityServiceByMSISDNResponse> CheckEligibilityServiceByMSISDNAsync(LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.CheckEligibilityServiceByMSISDNRequest request) {
+            return base.Channel.CheckEligibilityServiceByMSISDNAsync(request);
+        }
+        
+        public bool ValidateCity(string MSISDN, string NobillAccountNumber) {
+            return base.Channel.ValidateCity(MSISDN, NobillAccountNumber);
+        }
+        
+        public System.Threading.Tasks.Task<bool> ValidateCityAsync(string MSISDN, string NobillAccountNumber) {
+            return base.Channel.ValidateCityAsync(MSISDN, NobillAccountNumber);
+        }
+        
+        public bool UpdateCity(string MSISDN, string NobillAccountNumber, int CityId) {
+            return base.Channel.UpdateCity(MSISDN, NobillAccountNumber, CityId);
+        }
+        
+        public System.Threading.Tasks.Task<bool> UpdateCityAsync(string MSISDN, string NobillAccountNumber, int CityId) {
+            return base.Channel.UpdateCityAsync(MSISDN, NobillAccountNumber, CityId);
         }
     }
 }

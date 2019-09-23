@@ -132,6 +132,7 @@
   <xs:element name="EsimReservationRequest" nillable="true" type="tns:EsimReservationRequest" />
   <xs:complexType name="EligibilityServiceRequest">
     <xs:sequence>
+      <xs:element minOccurs="0" name="CityId" type="xs:int" />
       <xs:element minOccurs="0" name="IDNumber" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="IDType" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="NationalityCode" nillable="true" type="xs:string" />
@@ -148,4 +149,25 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="EligibilityServiceResponse" nillable="true" type="tns:EligibilityServiceResponse" />
+  <xs:complexType name="CheckEligibilityServiceByMSISDNRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NobillAccountNumber" nillable="true" type="xs:string" />
+      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="SubscriptionType" type="q9:ActivationSubscriptionType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CheckEligibilityServiceByMSISDNRequest" nillable="true" type="tns:CheckEligibilityServiceByMSISDNRequest" />
+  <xs:complexType name="CheckEligibilityServiceByMSISDNResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:EligibilityServiceResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CityId" type="xs:int" />
+          <xs:element minOccurs="0" name="IDNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="IDType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="NationalityCode" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CheckEligibilityServiceByMSISDNResponse" nillable="true" type="tns:CheckEligibilityServiceByMSISDNResponse" />
 </xs:schema>

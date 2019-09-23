@@ -37,35 +37,24 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
             {
                 string accountNumber = subscribtionDetails.account_number;
 
-                // GetCustomerDetails(accountNumber)
-
-                if (true) //customerDetailsResponse != null
+                using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                 {
-                    //Api that returns idNumber, idType, nationalityID and cityID
-
-                    if (true) //apiResponse != null
+                    var checkEligibilityServiceRequest = new ActivationService.CheckEligibilityServiceByMSISDNRequest
                     {
-                        string idNumber = string.Empty;  //Set IDNumber
-                        string idType = string.Empty;  //Set IDType
-                        string nationalityID = string.Empty; //Set NationalityID
+                        MSISDN = msisdn,
+                        NobillAccountNumber = accountNumber,
+                        SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid
+                    };
+                    var checkEligibilityServiceResponse = client.CheckEligibilityServiceByMSISDN(checkEligibilityServiceRequest);
 
-                        using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
-                        {
-                            var eligibilityServiceRequest = new ActivationService.EligibilityServiceRequest
-                            {
-                                IDNumber = idNumber,
-                                IDType = idType,
-                                NationalityCode = nationalityID,
-                                SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid
-                            };
+                    if (checkEligibilityServiceResponse != null)
+                    {
+                        familyCheckEligibilityResponse.IsEligible = checkEligibilityServiceResponse.IsEligible; ;
+                        familyCheckEligibilityResponse.Response.Code = int.Parse(checkEligibilityServiceResponse.ResponseCode);
+                        familyCheckEligibilityResponse.Response.SuccessMessage = checkEligibilityServiceResponse.ResponseMessage;
+                        familyCheckEligibilityResponse.Response.IsSuccess = true;
 
-                            var checkEligibility = client.CheckEligibilityService(eligibilityServiceRequest);
-
-                            familyCheckEligibilityResponse.IsEligible = checkEligibility.IsEligible;
-                            familyCheckEligibilityResponse.Response.Code = int.Parse(checkEligibility.ResponseCode);
-                            familyCheckEligibilityResponse.Response.IsSuccess = true;
-                        }
-
+                        return familyCheckEligibilityResponse;
                     }
                 }
             }
