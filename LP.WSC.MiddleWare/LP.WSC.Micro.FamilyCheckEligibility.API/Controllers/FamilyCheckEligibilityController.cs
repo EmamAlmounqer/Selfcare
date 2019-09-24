@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API.Controllers
         public FamilyCheckEligibilityResponse FamilyCheckEligibility(string msisdn)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { { "Msisdn", msisdn }  };
 
             FamilyCheckEligibilityResponse returnParam = new FamilyCheckEligibilityResponse();
             WebAPIResponse faildresponse;
