@@ -326,13 +326,13 @@ namespace LP.WSC.Micro.MNP.API.Controllers
         }
 
         [APIResponse(-7118, "Invalid OTP.")]
-        [Route("SubmitFormAndVerify")]
+        [Route("SubmitFormAndVerifyV2")]
         [HttpPost]
-        public SubmitFormAndVerifyResponse SubmitFormAndVerify(string Email, string process, string MNPNumber, string ContactNumber, int OperatorId, string OTP)
+        public SubmitFormAndVerifyResponse SubmitFormAndVerifyV2(string Email, string process, string MNPNumber, string ContactNumber, int OperatorId, string OTP)
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "Email", Email } ,{ "process", process },{ "MNPNumber", MNPNumber }, { "ContactId", ContactNumber }, { "OperatorId", OperatorId }, { "OTP", OTP } };
+            var param = new Dictionary<string, object> { { "Email", Email }, { "process", process }, { "MNPNumber", MNPNumber }, { "ContactId", ContactNumber }, { "OperatorId", OperatorId }, { "OTP", OTP } };
             SubmitFormAndVerifyResponse returnParam = new SubmitFormAndVerifyResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -343,10 +343,10 @@ namespace LP.WSC.Micro.MNP.API.Controllers
 
                     using (MNPOperation _mNPOperation = new MNPOperation())
                     {
-                        returnParam = _mNPOperation.SubmitFormAndVerify(Email??null, process,  MNPNumber, ContactNumber, OperatorId, OTP);
 
+                        returnParam = _mNPOperation.SubmitFormAndVerifyV2(Email ?? null, process, MNPNumber, ContactNumber, OperatorId, OTP);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "SubmitFormAndVerify");
+                        audit.NotifyOutputParameters(outParam, "", "SubmitFormAndVerifyV2");
 
                     }
 

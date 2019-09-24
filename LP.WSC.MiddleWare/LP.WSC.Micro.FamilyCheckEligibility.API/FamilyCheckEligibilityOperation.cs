@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
             SubscribtionData subscribtionDetails = null;
             int result = NobillCustomerDetails.GetSubscribtionData(msisdn, out subscribtionDetails);
 
-            if (subscribtionDetails != null)
+            if (result == 0)
             {
                 string accountNumber = subscribtionDetails.account_number;
 
@@ -50,17 +50,14 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                     if (checkEligibilityServiceResponse != null)
                     {
                         familyCheckEligibilityResponse.IsEligible = checkEligibilityServiceResponse.IsEligible; ;
-                        familyCheckEligibilityResponse.Response.Code = int.Parse(checkEligibilityServiceResponse.ResponseCode);
-                        familyCheckEligibilityResponse.Response.SuccessMessage = checkEligibilityServiceResponse.ResponseMessage;
-                        familyCheckEligibilityResponse.Response.IsSuccess = true;
-
+                        familyCheckEligibilityResponse.Response=(new ValidationMsg())[ResponseCode.Success].Result;
                         return familyCheckEligibilityResponse;
                     }
                 }
             }
 
-            familyCheckEligibilityResponse.Response.Code = -8;
-            familyCheckEligibilityResponse.Response.IsSuccess = false;
+
+            familyCheckEligibilityResponse.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
 
             return familyCheckEligibilityResponse;
         }
