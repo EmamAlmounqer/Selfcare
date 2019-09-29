@@ -14,6 +14,7 @@ using Newtonsoft.Json;
 
 namespace LP.WSC.Micro.ExternalApis
 {
+
     public class SCExternalApis : ISCExternalApis
     {
         private static string _autoRechargeServiceURL = ConfigurationManager.AppSettings["AutoRechargeServiceURL"];
@@ -362,6 +363,56 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
                     returnParam = opration.GetUserBookedNumbers(Email);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "GetUserBookedNumbers");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public BookedNumberResponseV2 GetUserBookedNumbersV2(string Email)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {
+            { "Email", Email }};
+            BookedNumberResponseV2 returnParam = new BookedNumberResponseV2();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    ExternalApisOperation opration = new ExternalApisOperation();
+                    returnParam = opration.GetUserBookedNumbersV2(Email);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetUserBookedNumbers");
                     return returnParam;
@@ -3505,12 +3556,12 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        public BookedNumberResponse GetAllUserBookedNumbers(string Email)
+        public BookedNumberResponseV2 GetAllUserBookedNumbers(string Email)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
             { "Email", Email }};
-            BookedNumberResponse returnParam = new BookedNumberResponse();
+            BookedNumberResponseV2 returnParam = new BookedNumberResponseV2();
 
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -3555,7 +3606,57 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        public booleanResult ReBookExpiredNumber(string email, string expiredNumber, int extensionPeriodinDays)
+        //public BookedNumberResponseV2 GetAllUserBookedNumbersV2(string Email)
+        //{
+        //    var outParam = new Dictionary<string, object>();
+        //    var param = new Dictionary<string, object> {
+        //    { "Email", Email }};
+        //    BookedNumberResponseV2 returnParam = new BookedNumberResponseV2();
+
+        //    using (Audit audit = new Audit(param, () => returnParam))
+        //    {
+        //        try
+        //        {
+        //            ExternalApisOperation opration = new ExternalApisOperation();
+        //            returnParam = opration.GetAllUserBookedNumbersV2(Email);
+        //            outParam.Add("returnParam", returnParam);
+        //            audit.NotifyOutputParameters(outParam, "", "GetUserBookedNumbers");
+        //            return returnParam;
+        //        }
+        //        catch (FaultException ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+        //            return returnParam;
+        //        }
+        //        catch (SessionTimeOutException stoe)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+        //            return returnParam;
+        //        }
+        //        catch (UnAuthorizedException e)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(e, null);
+        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+        //            return returnParam;
+        //        }
+        //        catch (LoginIdExpireException)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+        //            return returnParam;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+        //            return returnParam;
+        //        }
+        //    }
+        //}
+
+        public booleanResult ReBookExpiredNumber(string expiredNumber, string email, int extensionPeriodinDays)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
@@ -3567,7 +3668,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.ReBookExpiredNumber(email, expiredNumber, extensionPeriodinDays);
+                    returnParam = opration.ReBookExpiredNumber(expiredNumber, email, extensionPeriodinDays);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "ReBookExpiredNumber");
                     return returnParam;

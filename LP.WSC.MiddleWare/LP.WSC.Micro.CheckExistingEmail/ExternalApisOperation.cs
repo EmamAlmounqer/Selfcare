@@ -95,6 +95,23 @@ namespace LP.WSC.Micro.ExternalApis
             return Response;
         }
 
+        public BookedNumberResponseV2 GetUserBookedNumbersV2(string Email)
+        {
+            BookedNumberResponseV2 Response = new BookedNumberResponseV2();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int result = -1;
+            Response.ListResult = ExternalApisObj.GetUserBookedNumbersV2(Email, out result);
+            if (result == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
         public UpdateEmailRequestResponse UpdateEmailRequest(string NewEmail, string OldEmail)
         {
             UpdateEmailRequestResponse Response = new UpdateEmailRequestResponse();
@@ -885,7 +902,7 @@ namespace LP.WSC.Micro.ExternalApis
                             LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}day.AutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-                            
+
                             //return Result;
                         }
 
@@ -894,7 +911,7 @@ namespace LP.WSC.Micro.ExternalApis
                             LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}day.WithoutAutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-                           
+
                         }
 
                         LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", bookedNumber.Email);
@@ -1138,7 +1155,7 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidCreditCard].Result;
             }
-          
+
             else if (responseCode == -5)
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
@@ -1147,7 +1164,7 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NoActivation].Result;
             }
-           
+
             else
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
@@ -1186,16 +1203,16 @@ namespace LP.WSC.Micro.ExternalApis
         //                    break;
         //            }
         //            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                
+
         //        }
         //        else
         //        {
-     
+
         //            Results.Response= (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
         //        }
 
         //}
-          
+
         //    return Results;
         //}
 
@@ -1208,6 +1225,7 @@ namespace LP.WSC.Micro.ExternalApis
         //        if (UpdateBookedNumberStatus != null)
         //        {
         //            UpdateBookedNumberStatus.MNPStatusID = statusId;
+        //            UpdateBookedNumberStatus.MNPStatusUpdateTime = DateTime.Now;
         //            db.SaveChanges();
         //            switch (statusId)
         //            {
@@ -1249,7 +1267,7 @@ namespace LP.WSC.Micro.ExternalApis
             var responseCode = new ResponseCode();
             var externalApi = new ExternalApis();
             response = externalApi.CancelInitialReservation(MSISDN, Email);
-           
+
             return response;
         }
 
@@ -1260,13 +1278,13 @@ namespace LP.WSC.Micro.ExternalApis
             var externalApi = new ExternalApis();
             response = externalApi.ExtendNumberReservation(MSISDN, Email, ExtensionPeriodinDays);
 
-            
+
             return response;
         }
 
-        public BookedNumberResponse GetAllUserBookedNumbers(string Email)
+        public BookedNumberResponseV2 GetAllUserBookedNumbers(string Email)
         {
-            BookedNumberResponse Response = new BookedNumberResponse();
+            BookedNumberResponseV2 Response = new BookedNumberResponseV2();
             ExternalApis ExternalApisObj = new ExternalApis();
             int result = -1;
             Response.ListResult = ExternalApisObj.GetAllUserBookedNumbers(Email, out result);
@@ -1281,16 +1299,32 @@ namespace LP.WSC.Micro.ExternalApis
             return Response;
         }
 
-        public booleanResult ReBookExpiredNumber(string email, string expiredNumber, int extensionPeriodinDays)
+        //public BookedNumberResponseV2 GetAllUserBookedNumbersV2(string Email)
+        //{
+        //    BookedNumberResponseV2 Response = new BookedNumberResponseV2();
+        //    ExternalApis ExternalApisObj = new ExternalApis();
+        //    int result = -1;
+        //    Response.ListResult = ExternalApisObj.GetAllUserBookedNumbersV2(Email, out result);
+        //    if (result == 0)
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //    }
+        //    else
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+        //    }
+        //    return Response;
+        //}
+
+        public booleanResult ReBookExpiredNumber(string expiredNumber, string email, int extensionPeriodinDays)
         {
             booleanResult response = new booleanResult();
             var responseCode = new ResponseCode();
             var externalApi = new ExternalApis();
-            response = externalApi.ReBookExpiredNumber(email, expiredNumber, extensionPeriodinDays);
+            response = externalApi.ReBookExpiredNumber(expiredNumber, email, extensionPeriodinDays);
 
             return response;
         }
-
     }
 }
 

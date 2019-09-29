@@ -108,9 +108,9 @@ namespace LP.WSC.Micro.Activation.API
 
         public DataContract.Activations.booleanResult SIM(bool IsESIM, string IMSI)
         {
-            int ValidateSimCardResponse=0;
+            int ValidateSimCardResponse = 0;
             DataContract.Activations.booleanResult tokenResult = new DataContract.Activations.booleanResult();
-            int regId =Convert.ToInt32(ClientContext.Instance["RegId"]);
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
 
             if (regId != 0)
             {
@@ -123,14 +123,14 @@ namespace LP.WSC.Micro.Activation.API
                     {
                         using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                         {
-                            if (!IsESIM && IMSI!=null)
+                            if (!IsESIM && IMSI != null)
                             {
-                                var  Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = UserRegistration.ProductCode });
+                                var Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = UserRegistration.ProductCode });
                                 ValidateSimCardResponse = Result.ResponseCode;
                             }
 
 
-                            if (ValidateSimCardResponse==0 )
+                            if (ValidateSimCardResponse == 0)
                             {
 
 
@@ -149,7 +149,7 @@ namespace LP.WSC.Micro.Activation.API
                                     db.ESimDetails.Add(eSimDetails);
                                     db.SaveChanges();
                                 }
-                                else if(IsESIM == false && IMSI != null)
+                                else if (IsESIM == false && IMSI != null)
                                 {
                                     ESimDetails eSimDetails = (new ESimDetails
                                     {
@@ -162,7 +162,8 @@ namespace LP.WSC.Micro.Activation.API
                                     db.ESimDetails.Add(eSimDetails);
                                     db.SaveChanges();
                                 }
-                                else if(IsESIM == false && IMSI == null){
+                                else if (IsESIM == false && IMSI == null)
+                                {
 
                                     usereSimDetails.ForEach(x => x.IsValid = false);
                                     db.SaveChanges();
@@ -324,7 +325,7 @@ namespace LP.WSC.Micro.Activation.API
                         using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
                         {
                             if (delivery != null && delivery.RequestDateTime.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now)
-                                delivery = null;
+                                //delivery = null;
                             if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID))
                             {
                                 try
@@ -406,17 +407,17 @@ namespace LP.WSC.Micro.Activation.API
                                              IsESimSelected = EsimDetail.IsESIM ?? false,
                                              IMSI = string.IsNullOrEmpty(EsimDetail.IMSI) ? "" : EsimDetail.IMSI
                                          };
-                                        
+
                                         if (isfulfilledForSim) _fulfuilments.ModuleState = (int)eModuleState.Completed;
                                         else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
-                                        
+
                                     }
                                     else if (_fulfuilments.Id == (int)eFulfilment.Payment)
                                     {
                                         if (_fulfuilments.Mandatory)
                                         {
                                             mandatoryCounter = +1;
-                                           _modules.IsFulfilled = isPlansPaid;
+                                            _modules.IsFulfilled = isPlansPaid;
                                         }
                                         _fulfuilments.IsFulfilled = isPlansPaid;
                                         _fulfuilments.Data =
@@ -450,20 +451,35 @@ namespace LP.WSC.Micro.Activation.API
                                         else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
                                     }
 
-                                    else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery )
+                                    else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery)
                                     {
-                                        if (_fulfuilments.Mandatory) { mandatoryCounter = +1;
+                                        if (_fulfuilments.Mandatory)
+                                        {
+                                            mandatoryCounter = +1;
+                                            if (DeliveryOperation == 3)
+                                            {
+                                                _modules.IsFulfilled = true; _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                            }
 
-                                            if (DeliveryOperation == 3) _modules.IsFulfilled = true;
                                             else _modules.IsFulfilled = false;
                                         }
-                                      
-                                       
+                                        if (DeliveryOperation == 3)
+                                        {
+                                            
+                                            _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                            _fulfuilments.IsFulfilled = true;
+                                        }
+                                        else
+                                        {
+                                            _fulfuilments.ModuleState = (int)eModuleState.Disabled;
+                                        }
                                         _fulfuilments.Data = new data
                                         {
                                             Operation = DeliveryOperation
                                         };
-                                        _fulfuilments.ModuleState = (int)eModuleState.Disabled;
+                                        
+
+
                                     }
                                     else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery)
                                     {
@@ -475,11 +491,21 @@ namespace LP.WSC.Micro.Activation.API
                                             if (DeliveryOperation == 3) _modules.IsFulfilled = true;
                                             else _modules.IsFulfilled = false;
                                         }
+
+                                        if (DeliveryOperation == 3)
+                                        {
+                                            _fulfuilments.IsFulfilled = true;
+                                            _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                        }
+                                        else
+                                        {
+                                            _fulfuilments.ModuleState = (int)eModuleState.Disabled;
+                                        }
                                         _fulfuilments.Data = new data
                                         {
                                             Operation = DeliveryOperation
                                         };
-                                        _fulfuilments.ModuleState = (int)eModuleState.Disabled;
+                                        
 
 
                                     }
@@ -565,8 +591,8 @@ namespace LP.WSC.Micro.Activation.API
 
                                         if (preRequisites.ModuleState == _preRequisite.PreRequisitesStateId && PreRequisiteCounter == 0)
                                         {
+                                            if(Fulfillment.ModuleState!= (int)eModuleState.Completed) Fulfillment.ModuleState = _preRequisite.ActionStateId ?? 0;
 
-                                            Fulfillment.ModuleState = _preRequisite.ActionStateId ?? 0;
                                         }
                                         else
                                         {

@@ -22,6 +22,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         private int CounterID = Convert.ToInt16(System.Configuration.ConfigurationManager.AppSettings["ThresholdCounterID"]);
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
         private int MinimumRechargeBalance = Convert.ToInt16(System.Configuration.ConfigurationManager.AppSettings["MinimumRechargeBalance"]);
+        private string period = System.Configuration.ConfigurationManager.AppSettings["period"];
         /// <summary>
         /// Get Auto Recharge Details
         /// </summary>
@@ -43,7 +44,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 if (Booked_Numbers != null)
                 {
-                    Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1);
+                    Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1 );
                     if (objThreshold != null)
                     {
 
@@ -136,7 +137,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
                         if (ExpiredCreditCard == 3)
                         {
-                            Threshold CheckThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1 );
+                            Threshold CheckThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1);
                             if (CheckThreshold == null)
                             {
                                 if (Amount == 0)
@@ -331,7 +332,20 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         db.Threshold.Add(objThreshold);
                         db.SaveChanges();
 
-                        //Schedule auto recharge
+                        using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())
+                        {
+                            DateTime FromDateNew = DateTime.Now;
+                            var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
+                            DateTime FirstDataOftheNextMonth = firstDayOfMonth.AddMonths(1);
+                            int periodInt = Int32.Parse(period);
+                            bool scheduleResponse = client.ScheduleRecharge(objThreshold.Id, FirstDataOftheNextMonth);
+                        }
+                        //using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())
+                        //{
+                        //    int periodInt = Int32.Parse(period);
+                        //    bool scheduleResponse = client.ScheduleRecharge(objThreshold.Id, DateTime.Now.AddMinutes(periodInt)); //make the period configured based on the recharge type 
+                        //                                                                                                      //TODO: log the response in the request context.
+                        //}
 
                     }
                     else
@@ -369,6 +383,21 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         db.Threshold.Add(objThreshold);
                         db.SaveChanges();
 
+                        using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())
+                        {
+                            DateTime FromDateNew = DateTime.Now;
+                            var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
+                            DateTime FromDate = firstDayOfMonth.AddMonths(-1);
+                            DateTime FirstDataOftheNextMonth = firstDayOfMonth.AddMonths(1);
+                            int periodInt = Int32.Parse(period);
+                            bool scheduleResponse = client.ScheduleRecharge(objThreshold.Id, FirstDataOftheNextMonth);
+                        }
+                        //using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())
+                        //{
+                        //    int periodInt = Int32.Parse(period);
+                        //    bool scheduleResponse = client.ScheduleRecharge(objThreshold.Id, DateTime.Now.AddMinutes(periodInt)); //make the period configured based on the recharge type 
+                        //                                                                                                      //TODO: log the response in the request context.
+                        //}
                         if (checkMSISDNIfActive == null) // if the number is not active he will take ontime recharge
                         {
                             AutoRechargeDetails _oneTime = new AutoRechargeDetails();

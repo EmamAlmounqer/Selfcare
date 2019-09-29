@@ -340,7 +340,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
 
                         returnParam = opration.SetScheduledRecharge(MSISDN, amount);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "SetAutoRechargeDetails");
+                        audit.NotifyOutputParameters(outParam, "", "ScheduleRecharge");
                         // return returnParam;
                     }
                 }
@@ -416,7 +416,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
 
                         returnParam = opration.OneTime(MSISDN, amount);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "SetAutoRechargeDetails");
+                        audit.NotifyOutputParameters(outParam, "", "OneTime");
                         // return returnParam;
                     }
                 }

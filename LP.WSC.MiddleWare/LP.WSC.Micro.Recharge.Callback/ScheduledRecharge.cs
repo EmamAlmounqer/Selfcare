@@ -17,7 +17,7 @@ namespace LP.WSC.Micro.Recharge.Callback
 
         public void ScheduleRecharge(int thresholdID)
         {
-
+            int FatherCreditCardId = 0;
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "thresholdID", thresholdID } };
             LP.WSC.Micro.DataContact.RechargeAccountBalance.booleanResult returnParam = new LP.WSC.Micro.DataContact.RechargeAccountBalance.booleanResult();
@@ -29,23 +29,32 @@ namespace LP.WSC.Micro.Recharge.Callback
                     {
                         var objThreshold = db.Threshold.FirstOrDefault(x => x.Id == thresholdID);
 
-                        var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == objThreshold.BookedNumberID && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                        Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == objThreshold.BookedNumberID && x.ReservationStatus == 3 && x.BookingStatus == 1);
                         if (bookedNumber == null)
                         {
                             return;
                         }
                         if (objThreshold.IsActive != null && objThreshold.IsActive == 1)
                         {
-                            if (ConfigurationManager.AppSettings["ScheduleNextMonth"]?.ToString().ToLower() == true.ToString())
-                            {
+                            //if (ConfigurationManager.AppSettings["ScheduleNextMonth"]?.ToString().ToLower() == true.ToString())
+                            //{
                                 using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())
                                 {
                                     int periodInt = Int32.Parse(period);
                                     bool scheduleResponse = client.ScheduleRecharge(thresholdID, DateTime.Now.AddMonths(periodInt)); //make the period configured based on the recharge type 
-                                                                                                                                     //TODO: log the response in the request context.
-                                } 
+                                                                                                                                      //TODO: log the response in the request context.
+                                }
+                            //}
+
+                            int FatheRegId = bookedNumber.Access.Select(x => x.RegID).FirstOrDefault();
+                            FatherCreditCardId = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatheRegId && x.IsActive).CreditID;
+                            if (FatherCreditCardId != 0)
+                            {
+                                objThreshold.CardId = FatherCreditCardId;
+                                db.SaveChanges();
                             }
-                            if (objThreshold.CardId != null && objThreshold.CardId.Value > 0)
+
+                            if ((objThreshold.CardId != null && objThreshold.CardId.Value > 0) || FatherCreditCardId != 0)
                             {
 
 

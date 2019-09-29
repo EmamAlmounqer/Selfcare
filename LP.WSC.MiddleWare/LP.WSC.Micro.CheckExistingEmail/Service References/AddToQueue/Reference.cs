@@ -8,6 +8,8 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
+using System;
+
 namespace LP.WSC.Micro.ExternalApis.AddToQueue {
     
     
@@ -69,6 +71,11 @@ namespace LP.WSC.Micro.ExternalApis.AddToQueue {
         
         public System.Threading.Tasks.Task<bool> AddScheduleAccountTerminationAsync(string email, System.DateTime scheduleDate) {
             return base.Channel.AddScheduleAccountTerminationAsync(email, scheduleDate);
+        }
+
+        internal bool ScheduleRecharge(int id, DateTime firstDataOftheNextMonth)
+        {
+            throw new NotImplementedException();
         }
     }
 }

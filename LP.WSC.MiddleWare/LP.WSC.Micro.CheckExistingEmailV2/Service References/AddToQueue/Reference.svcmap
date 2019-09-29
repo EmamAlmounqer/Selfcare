@@ -19,13 +19,13 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://localhost/LP.WSC.Micro.esbAddToQueue/esbAddToQueue.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.4.1.39/SCAPI/esbAddToQueue/V1/esbAddToQueue.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="esbAddToQueue.disco" MetadataType="Disco" ID="0c127964-0fce-4f45-9ed9-4eb7053553e1" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.esbAddToQueue/esbAddToQueue.svc?disco" />
-    <MetadataFile FileName="SCesbAddToQueue.wsdl" MetadataType="Wsdl" ID="12befb5c-d29c-48d1-84d2-322de9ffe4f6" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.esbAddToQueue/esbAddToQueue.svc?wsdl" />
-    <MetadataFile FileName="esbAddToQueue.xsd" MetadataType="Schema" ID="f2f2a453-5421-493d-96d8-e7a49af2634f" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.esbAddToQueue/esbAddToQueue.svc?xsd=xsd0" />
-    <MetadataFile FileName="esbAddToQueue1.xsd" MetadataType="Schema" ID="92f44107-d77c-4837-a1a4-d5db705c34c7" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.esbAddToQueue/esbAddToQueue.svc?xsd=xsd1" />
+    <MetadataFile FileName="SCesbAddToQueue1.wsdl" MetadataType="Wsdl" ID="315ec3ba-aabe-42fd-8e81-e6ce1640abf7" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/esbAddToQueue/V1/esbAddToQueue.svc?wsdl" />
+    <MetadataFile FileName="esbAddToQueue2.xsd" MetadataType="Schema" ID="aac80306-2e13-4fc4-9de5-a21c90cc0dfc" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/esbAddToQueue/V1/esbAddToQueue.svc?xsd=xsd1" />
+    <MetadataFile FileName="esbAddToQueue1.disco" MetadataType="Disco" ID="21cbe0ff-9617-4410-99b9-521f30878e20" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/esbAddToQueue/V1/esbAddToQueue.svc?disco" />
+    <MetadataFile FileName="esbAddToQueue21.xsd" MetadataType="Schema" ID="599a41ca-ecc9-4d05-a0ff-77cd96d25c35" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/esbAddToQueue/V1/esbAddToQueue.svc?xsd=xsd0" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

@@ -54,7 +54,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
         private static string _verficationCodeForVVIPExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeForVVIPExpiryPeriod"].ToString();
         private static decimal VATAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
         private static int DefultExtensionPeriodinDays = Convert.ToInt32(ConfigurationManager.AppSettings["DefultExtensionPeriodinDays"]);
-
+        private string period = System.Configuration.ConfigurationManager.AppSettings["period"];
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
 
@@ -408,9 +408,10 @@ namespace LP.WSC.Micro.ExternalApis.V2
                             else
                             {
                                 ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);//geting the save payment id by the main MSISDN
-                                if (servicePayment != null)
+                                if (servicePayment != null && saveplan!=null)
                                 {
-                                    SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                                    if(saveplan.ServicePaymentId == servicePayment.PaymentTransactionId) SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                                    
                                 }
                                 else
                                 {
@@ -466,7 +467,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                 numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
                 accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now)).ToList();
                 IsUserHasActiveNumber = context.Booked_Numbers.Any(x => x.RegId == UserReg.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                //List<ESimDetails> _esimDetails = context.ESimDetails.Where(x => x.RegID == UserReg.ID).ToList<ESimDetails>();
+               // List<ESimDetails> _esimDetails = context.ESimDetails.Where(x => x.RegID == UserReg.ID).ToList<ESimDetails>();
                 POPlanServices clientPoplan = new POPlanServices();
                 Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                 List<Core.ExternalProductAPIs.Product> products = clientPoplan.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
@@ -1286,6 +1287,7 @@ namespace LP.WSC.Micro.ExternalApis.V2
                             {
                                 threshold.CardId = userCreditCard.CreditID;
                             }
+                            
                         }
                         else if (db.UserCreditCard.Any(x => x.RegID == number.RegId && x.IsActive && x.PaymentType == 1))
                         {
@@ -1296,7 +1298,15 @@ namespace LP.WSC.Micro.ExternalApis.V2
                                 threshold.CardId = userCreditCard.CreditID;
                             }
                         }
-
+                        using (AddToQueue.CSesbAddToQueueClient client = new AddToQueue.CSesbAddToQueueClient())
+                        {
+                            DateTime FromDateNew = DateTime.Now;
+                            var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
+                            DateTime FromDate = firstDayOfMonth.AddMonths(-1);
+                            DateTime FirstDataOftheNextMonth = FromDate.AddMonths(1);
+                            int periodInt = Int32.Parse(period);
+                            bool scheduleResponse = client.ScheduleRecharge(threshold.Id, FirstDataOftheNextMonth);
+                        }
                     }
                     db.SaveChanges();
                     responseCode = 0;

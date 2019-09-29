@@ -80,13 +80,19 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Connected Services\esbAddToQueue\esbAddToQueue.disco" />
     <None Include="Connected Services\esbAddToQueue\configuration91.svcinfo" />
     <None Include="Connected Services\esbAddToQueue\configuration.svcinfo" />
+    <None Include="Connected Services\esbAddToQueue\esbAddToQueue2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\esbAddToQueue\esbAddToQueue21.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\esbAddToQueue\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\esbAddToQueue\esbAddToQueue1.disco" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -105,13 +111,7 @@
     <Folder Include="App_Data\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Connected Services\esbAddToQueue\esbAddToQueue.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\esbAddToQueue\esbAddToQueue1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\esbAddToQueue\SCesbAddToQueue.wsdl" />
+    <None Include="Connected Services\esbAddToQueue\SCesbAddToQueue1.wsdl" />
     <None Include="packages.config" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
