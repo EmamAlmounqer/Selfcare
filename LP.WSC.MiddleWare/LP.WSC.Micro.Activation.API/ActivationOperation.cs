@@ -28,8 +28,7 @@ namespace LP.WSC.Micro.Activation.API
         private static int ExpectedTimeOfDelivery = Convert.ToInt32(ConfigurationManager.AppSettings["ExpectedTimeOfDeliveryInMin"]);
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static double ExpectedExpiryTimeOfAbsherInMin = Convert.ToDouble(ConfigurationManager.AppSettings["ExpectedExpiryTimeOfAbsherInMin"]);
-
-
+        
         public DataContract.Activations.booleanResult token(string Token, string CreationDate)
         {
             DateTime ExpiryDate = Convert.ToDateTime(CreationDate);
@@ -108,8 +107,11 @@ namespace LP.WSC.Micro.Activation.API
 
         public DataContract.Activations.booleanResult SIM(bool IsESIM, string IMSI)
         {
+            ActivationService.ValidateSimCardResponse Result = new ActivationService.ValidateSimCardResponse();
+            ResultCode resultCode = null;
+            List<Service> AvailableService = null;
             int ValidateSimCardResponse = 0;
-            DataContract.Activations.booleanResult tokenResult = new DataContract.Activations.booleanResult();
+            DataContract.Activations.booleanResult SIMResult = new DataContract.Activations.booleanResult();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
 
             if (regId != 0)
@@ -117,103 +119,133 @@ namespace LP.WSC.Micro.Activation.API
 
                 using (WSCEntities db = new WSCEntities())
                 {
+                    UserSelectedPlan UserPlan = new UserSelectedPlan();
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
                     Booked_Numbers UserBookedNumber = UserRegistration.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || (x.ReservationStatus == 3 && x.BookingStatus == 0)) && x.BookingExpiryDate > DateTime.Now);
-                    if (UserBookedNumber != null)
+                    if (UserBookedNumber == null) UserBookedNumber.ID = 0;
+                    //if (UserBookedNumber != null)
+                    //{
+                    using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                     {
-                        using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                        if (!IsESIM && IMSI != null)
                         {
-                            if (!IsESIM && IMSI != null)
+                            Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = UserRegistration.ProductCode });
+                            ValidateSimCardResponse = Result.ResponseCode;
+                          
+                        }
+                        
+                        if (ValidateSimCardResponse == 0 && Result.IsValid)
+                        {
+                            List<ESimDetails> usereSimDetails = db.ESimDetails.Where(x => x.RegID == regId).ToList();
+                            usereSimDetails.ForEach(x => x.IsValid = false);
+                            if (IsESIM == true && IMSI == null)
                             {
-                                var Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = UserRegistration.ProductCode });
-                                ValidateSimCardResponse = Result.ResponseCode;
+                                ESimDetails eSimDetails = (new ESimDetails
+                                {
+                                    RegID = regId,
+                                    //IMSI = IMSI,
+                                    IsValid = true,
+                                    IsESIM = IsESIM,
+                                    BookedNumberID = UserBookedNumber.ID
+                                });
+                                db.ESimDetails.Add(eSimDetails);
+                                db.SaveChanges();
                             }
+                            else if (IsESIM == false && IMSI != null)
+                            {
+                                ESimDetails eSimDetails = (new ESimDetails
+                                {
+                                    RegID = regId,
+                                    IMSI = IMSI,
+                                    IsValid = true,
+                                    IsESIM = IsESIM,
+                                    BookedNumberID = UserBookedNumber.ID
+                                });
+                                if (UserBookedNumber.ID != 0) UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == UserBookedNumber.ID && x.RegId == regId);
+                                else UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                                if (UserPlan != null)
+                                {
+                                    if (UserPlan.SubscriptionTypeIDs == "1,2")
+                                    {
+                                        
+                                        UserPlan.RegId = regId;
+                                        UserPlan.CreationDate = DateTime.Now;
+                                        UserPlan.SubscriptionTypeIDs = "";//wait for ValidateSimCard to return the Supscribtion IDs
+                                        UserPlan.PromotionId = 0; // wait for ValidateSimCard to return the PromotionId ID
 
+                                    }
+                                    else
+                                    {
+                                        SIMResult.Response = (new ValidationMsg())[ResponseCode.PendingPlans].Result;
+                                        return SIMResult;
+                                    }
 
-                            if (ValidateSimCardResponse == 0)
+                                }
+                                else
+                                {
+                                    UserPlan = new UserSelectedPlan();
+                                    UserPlan.RegId = regId;
+                                    UserPlan.CreationDate = DateTime.Now;
+                                    UserPlan.SubscriptionTypeIDs = "";
+                                    UserPlan.PromotionId = 0;
+                                    db.UserSelectedPlan.Add(UserPlan);
+                                }
+
+                                db.ESimDetails.Add(eSimDetails);
+                                db.SaveChanges();
+                            }
+                            else if (IsESIM == false && IMSI == null)
                             {
 
-
-                                List<ESimDetails> usereSimDetails = db.ESimDetails.Where(x => x.RegID == regId).ToList();
                                 usereSimDetails.ForEach(x => x.IsValid = false);
-                                if (IsESIM == true && IMSI == null)
-                                {
-                                    ESimDetails eSimDetails = (new ESimDetails
-                                    {
-                                        RegID = regId,
-                                        //IMSI = IMSI,
-                                        IsValid = true,
-                                        IsESIM = IsESIM,
-                                        BookedNumberID = UserBookedNumber.ID
-                                    });
-                                    db.ESimDetails.Add(eSimDetails);
-                                    db.SaveChanges();
-                                }
-                                else if (IsESIM == false && IMSI != null)
-                                {
-                                    ESimDetails eSimDetails = (new ESimDetails
-                                    {
-                                        RegID = regId,
-                                        IMSI = IMSI,
-                                        IsValid = true,
-                                        IsESIM = IsESIM,
-                                        BookedNumberID = UserBookedNumber.ID
-                                    });
-                                    db.ESimDetails.Add(eSimDetails);
-                                    db.SaveChanges();
-                                }
-                                else if (IsESIM == false && IMSI == null)
-                                {
-
-                                    usereSimDetails.ForEach(x => x.IsValid = false);
-                                    db.SaveChanges();
-                                }
-                                tokenResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                db.SaveChanges();
                             }
-                            else
+                            SIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        }
+                        else
+                        {
+                            switch (ValidateSimCardResponse)
                             {
-                                switch (ValidateSimCardResponse)
-                                {
-                                    case 1:
-                                        tokenResult.Response = (new ValidationMsg())[ResponseCode.EmptySIM].Result;
-                                        return tokenResult;
-                                    case 2:
-                                        tokenResult.Response = (new ValidationMsg())[ResponseCode.SIMIsNotAssociated].Result;
-                                        return tokenResult;
-                                    case 3:
-                                        tokenResult.Response = (new ValidationMsg())[ResponseCode.InValidSIMFormat].Result;
-                                        return tokenResult;
-                                    case 4:
-                                        tokenResult.Response = (new ValidationMsg())[ResponseCode.SIMIsActive].Result;
-                                        return tokenResult;
-                                    case 5:
-                                        tokenResult.Response = (new ValidationMsg())[ResponseCode.SIMNotAllocatedForSelfActivation].Result;
-                                        return tokenResult;
-                                    default:
-                                        tokenResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                                        return tokenResult;
+                                case 1:
+                                    SIMResult.Response = (new ValidationMsg())[ResponseCode.EmptySIM].Result;
+                                    return SIMResult;
+                                case 2:
+                                    SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMIsNotAssociated].Result;
+                                    return SIMResult;
+                                case 3:
+                                    SIMResult.Response = (new ValidationMsg())[ResponseCode.InValidSIMFormat].Result;
+                                    return SIMResult;
+                                case 4:
+                                    SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMIsActive].Result;
+                                    return SIMResult;
+                                case 5:
+                                    SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMNotAllocatedForSelfActivation].Result;
+                                    return SIMResult;
+                                default:
+                                    SIMResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                    return SIMResult;
 
-                                }
                             }
                         }
+                    }
 
-                        return tokenResult;
-                    }
-                    else
-                    {
-                        tokenResult.Response = (new ValidationMsg())[ResponseCode.ThisUserIsNotInQueueOrDoesnotReservedAnyNumber].Result;
-                        return tokenResult;
-                    }
+                    return SIMResult;
                 }
+                //else
+                //{
+                //    SIMResult.Response = (new ValidationMsg())[ResponseCode.ThisUserIsNotInQueueOrDoesnotReservedAnyNumber].Result;
+                //    return SIMResult;
+                //}
             }
+
 
             else
             {
-                tokenResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return tokenResult;
+                SIMResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return SIMResult;
             }
         }
-
+        
         public SIMResponse GetSIM()
         {
             SIMResponse GetSIMResult = new SIMResponse();
@@ -252,7 +284,7 @@ namespace LP.WSC.Micro.Activation.API
             }
 
         }
-
+        
         public ModulesResponse Modules(bool IncludeCustomerData)
         {
             AbsherDetails AbsherDetail = null;
@@ -326,19 +358,19 @@ namespace LP.WSC.Micro.Activation.API
                         {
                             if (delivery != null && delivery.RequestDateTime.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now)
                                 //delivery = null;
-                            if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID))
-                            {
-                                try
+                                if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID))
                                 {
-                                    IsTripEnded = Client.IsTripEnded(delivery.CareemBookingID, regId);
-                                    tripInfo = Client.GetTripInformation(delivery.CareemBookingID, regId);
+                                    try
+                                    {
+                                        IsTripEnded = Client.IsTripEnded(delivery.CareemBookingID, regId);
+                                        tripInfo = Client.GetTripInformation(delivery.CareemBookingID, regId);
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        delivery = null;
+                                        LP.WSC.Core.Logs.Logs.Error(ex, null);
+                                    }
                                 }
-                                catch (Exception ex)
-                                {
-                                    delivery = null;
-                                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                                }
-                            }
                         }
 
                         var ifUserHadServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.ServicePaymentId != null);
@@ -465,9 +497,14 @@ namespace LP.WSC.Micro.Activation.API
                                         }
                                         if (DeliveryOperation == 3)
                                         {
-                                            
+
                                             _fulfuilments.ModuleState = (int)eModuleState.Completed;
                                             _fulfuilments.IsFulfilled = true;
+                                        }
+                                        else if (DeliveryOperation == 2)
+                                        {
+                                            _fulfuilments.IsFulfilled = false;
+                                            _fulfuilments.ModuleState = (int)eModuleState.InProgress;
                                         }
                                         else
                                         {
@@ -475,9 +512,9 @@ namespace LP.WSC.Micro.Activation.API
                                         }
                                         _fulfuilments.Data = new data
                                         {
-                                            Operation = DeliveryOperation
+                                            Operation = (int)Core.Utilites.OperationType.ActivationSIM
                                         };
-                                        
+
 
 
                                     }
@@ -497,15 +534,20 @@ namespace LP.WSC.Micro.Activation.API
                                             _fulfuilments.IsFulfilled = true;
                                             _fulfuilments.ModuleState = (int)eModuleState.Completed;
                                         }
+                                        else if (DeliveryOperation == 2)
+                                        {
+                                            _fulfuilments.IsFulfilled = false;
+                                            _fulfuilments.ModuleState = (int)eModuleState.InProgress;
+                                        }
                                         else
                                         {
                                             _fulfuilments.ModuleState = (int)eModuleState.Disabled;
                                         }
                                         _fulfuilments.Data = new data
                                         {
-                                            Operation = DeliveryOperation
+                                            Operation = (int)Core.Utilites.OperationType.SIMOnly
                                         };
-                                        
+
 
 
                                     }
@@ -591,13 +633,13 @@ namespace LP.WSC.Micro.Activation.API
 
                                         if (preRequisites.ModuleState == _preRequisite.PreRequisitesStateId && PreRequisiteCounter == 0)
                                         {
-                                            if(Fulfillment.ModuleState!= (int)eModuleState.Completed) Fulfillment.ModuleState = _preRequisite.ActionStateId ?? 0;
+                                            if (Fulfillment.ModuleState != (int)eModuleState.Completed) Fulfillment.ModuleState = _preRequisite.ActionStateId ?? 0;
 
                                         }
                                         else
                                         {
                                             PreRequisiteCounter += 1;
-                                            Fulfillment.ModuleState = _preRequisite.InitialStateId ?? 0;
+                                            if (Fulfillment.ModuleState != (int)eModuleState.Completed) Fulfillment.ModuleState = _preRequisite.InitialStateId ?? 0;
                                         }
                                     }
 

@@ -21,6 +21,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
     {
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private string InitialReservePeriodBeforConfirmation = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriodBeforConfirmation"];
+        private string InitialReserveAfterAccountCreation= System.Configuration.ConfigurationManager.AppSettings["InitialReserveAfterAccountCreation"];
         private string InitialReserveUsingdeviceIdPeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReserveUsingdeviceIdPeriod"];
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string ReservationCustomerNumber = System.Configuration.ConfigurationManager.AppSettings["RESERVATION_CUSTOMERNO"];
@@ -384,9 +385,9 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             {
                 if (IsRandomOrResserveWitheNumber == "ReservRandomNumber") { InitialexpiryDate = Intervalfun(InitialReservePeriodBeforConfirmation); }
                 else {
-                    //if(registration.Email!=null && registration.Password!=null) InitialexpiryDate = Intervalfun(InitialReservePeriodBeforConfirmation);
+                    if(registration.Email!=null && registration.Password!=null) InitialexpiryDate = Intervalfun(InitialReserveAfterAccountCreation);
 
-                   /* else*/ InitialexpiryDate = Intervalfun(InitialReservePeriod);
+                    else InitialexpiryDate = Intervalfun(InitialReservePeriod);
                 }
                 HttpClientContext.Add("InitialReservePeriod", InitialReservePeriod);
                 HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);

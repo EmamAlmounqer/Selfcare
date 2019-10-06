@@ -164,7 +164,7 @@ namespace LP.WSC.Micro.VerificationDetails.API
             using (WSCEntities db = new WSCEntities())
             {
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                Booked_Numbers booked_numbers = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == MSISDN);
+                Booked_Numbers booked_numbers = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == MSISDN && (p.ReservationStatus==3 || p.ReservationStatus==1));
                 if (booked_numbers != null)
                 {
                     booked_numbers.TagName = tagName;

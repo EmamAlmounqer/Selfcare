@@ -126,6 +126,15 @@ namespace LP.WSC.Micro.DataContract.Activations
 
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class UserCityResponse : ReturnResponse
+    {
+        [DataMember]
+        public string CityId { get; set; }
+
+    }
     [Serializable]
     [DataContract]
     public class SelfActivationResponse : ReturnResponse

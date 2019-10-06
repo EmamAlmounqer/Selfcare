@@ -56,6 +56,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                 //int FatherRegidInt = int.Parse(FatherRegid);
                 var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
                 if (user != null) {
+
                     IfHaveBookedNumber = db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.BookingStatus == 1));
                 }
                

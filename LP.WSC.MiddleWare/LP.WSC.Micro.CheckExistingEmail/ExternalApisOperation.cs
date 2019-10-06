@@ -1177,8 +1177,8 @@ namespace LP.WSC.Micro.ExternalApis
         //    booleanResult Results = new booleanResult();
         //    using (WSCEntities db = new WSCEntities())
         //    {
-        //        Booked_Numbers UpdateBookedNumberStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.IsMNP==true);
-        //        if(UpdateBookedNumberStatus!=null)
+        //        Booked_Numbers UpdateBookedNumberStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.IsMNP == true);
+        //        if (UpdateBookedNumberStatus != null)
         //        {
         //            UpdateBookedNumberStatus.MNPStatusID = statusId;
         //            db.SaveChanges();
@@ -1208,58 +1208,58 @@ namespace LP.WSC.Micro.ExternalApis
         //        else
         //        {
 
-        //            Results.Response= (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+        //            Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
         //        }
 
-        //}
+        //    }
 
         //    return Results;
         //}
 
-        //public void MNPStatus(string MSISDN, int statusId)
-        //{
-        //    booleanResult Results = new booleanResult();
-        //    using (WSCEntities db = new WSCEntities())
-        //    {
-        //        Booked_Numbers UpdateBookedNumberStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.IsMNP == true);
-        //        if (UpdateBookedNumberStatus != null)
-        //        {
-        //            UpdateBookedNumberStatus.MNPStatusID = statusId;
-        //            UpdateBookedNumberStatus.MNPStatusUpdateTime = DateTime.Now;
-        //            db.SaveChanges();
-        //            switch (statusId)
-        //            {
+        public void MNPStatus(string MSISDN, int statusId)
+        {
+            booleanResult Results = new booleanResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers UpdateBookedNumberStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.IsMNP == true);
+                if (UpdateBookedNumberStatus != null)
+                {
+                    UpdateBookedNumberStatus.MNPStatusID = statusId;
+                    UpdateBookedNumberStatus.MNPStatusUpdateTime = DateTime.Now;
+                    db.SaveChanges();
+                    switch (statusId)
+                    {
 
-        //                case 2:
-        //                    HttpClientContext.Add("ResponseCode", "Rejected");
-        //                    HttpClientContext.Add("uniqueDeviceId", MSISDN);
-        //                    break;
-        //                case 3:
-        //                    HttpClientContext.Add("ResponseCode", "Activated");
-        //                    HttpClientContext.Add("uniqueDeviceId", MSISDN);
-        //                    break;
-        //                case 5:
-        //                    HttpClientContext.Add("ResponseCode", "Accepted");
-        //                    HttpClientContext.Add("uniqueDeviceId", MSISDN);
-        //                    break;
-        //                default:
-        //                    HttpClientContext.Add("ResponseCode", "Pending");
-        //                    HttpClientContext.Add("uniqueDeviceId", MSISDN);
-        //                    break;
-        //            }
-        //           // Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        case 2:
+                            HttpClientContext.Add("ResponseCode", "Rejected");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
+                        case 3:
+                            HttpClientContext.Add("ResponseCode", "Activated");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
+                        case 5:
+                            HttpClientContext.Add("ResponseCode", "Accepted");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
+                        default:
+                            HttpClientContext.Add("ResponseCode", "Pending");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
+                    }
+                    // Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-        //        }
-        //        //else
-        //        //{
+                }
+                //else
+                //{
 
-        //        //   // Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-        //        //}
+                //   // Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                //}
 
-        //    }
+            }
 
-        //   // return Results;
-        //}
+            // return Results;
+        }
 
         public booleanResult CancelInitialReservation(string MSISDN, string Email)
         {

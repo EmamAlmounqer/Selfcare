@@ -353,6 +353,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string Ids { set; get; }
         [DataMember]
         public bool? IsDiscounted { set; get; }
+        [DataMember]
+        public int PromotionId { set; get; }
     }
 
     [Serializable]

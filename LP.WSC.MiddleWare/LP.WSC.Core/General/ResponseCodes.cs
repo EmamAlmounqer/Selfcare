@@ -2312,6 +2312,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7125")]
         InvalidProcessName,
 
+        [Description("You Have Pending Plans. ")]
+        [WSCEnumAttribute("-7125")]
+        PendingPlans,
+
     }
 
     public class ValidationMsg

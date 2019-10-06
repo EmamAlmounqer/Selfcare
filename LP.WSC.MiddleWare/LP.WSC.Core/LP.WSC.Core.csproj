@@ -152,8 +152,8 @@
   <ItemGroup>
     <Compile Include="ApiControllerMaster.cs" />
     <Compile Include="App_Start\SwaggerConfig.cs" />
-    <Compile Include="Service References\TraccarProxy\CRMIntegration\CRMContract.cs" />
-    <Compile Include="Service References\TraccarProxy\CRMIntegration\CRMWrapper.cs" />
+    <Compile Include="CRMIntegration\CRMContract.cs" />
+    <Compile Include="CRMIntegration\CRMWrapper.cs" />
     <Compile Include="DMSIntegration\DMSContract.cs" />
     <Compile Include="DMSIntegration\DMSWrapper.cs" />
     <Compile Include="General\BaseSwaggerConfig.cs" />

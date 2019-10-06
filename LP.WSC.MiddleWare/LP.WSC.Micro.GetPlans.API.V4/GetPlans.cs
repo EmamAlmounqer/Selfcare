@@ -651,7 +651,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                     ZoneID = subscription.ZoneID ?? 0,
                                     CountryCode = subscription.CountryCode,
                                     PausedRenewal = subscription.PausedRenewal,
-                                    Used = subscription.UsedBalance
+                                    Used = subscription.UsedBalance,
+                                    ServiceStatus = subscription.ServiceStatus.ToString()
 
                                 }
                                 );

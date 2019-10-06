@@ -598,8 +598,6 @@ namespace LP.WSC.Micro.Customer.API.Controllers
         /// <param name="request"></param>
         /// <returns></returns>
 
-
-
     }
 
 

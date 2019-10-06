@@ -172,12 +172,6 @@ namespace LP.WSC.Core.SessionsManagement
             if (operationName == null)
                 return null;
 
-
-
-
-
-
-
             var MethodName = operationName;
 
             VMKSAAuthentication auth = null;

@@ -7,18 +7,18 @@ using LP.WSC.Core.General;
 using System.Runtime.Serialization;
 namespace LP.WSC.Micro.Family.DataContract
 {
-  
-        [Serializable]
-        [DataContract]
-        public enum MonitoredProcesses
-        {
-            [EnumMember]
-            resetPassword = 1,
-            [EnumMember]
-            changePassword = 2,
-            [EnumMember]
-            login = 3
-        }
+
+    [Serializable]
+    [DataContract]
+    public enum MonitoredProcesses
+    {
+        [EnumMember]
+        resetPassword = 1,
+        [EnumMember]
+        changePassword = 2,
+        [EnumMember]
+        login = 3
+    }
 
     public class booleanResult : ReturnResponse
     {
@@ -176,21 +176,21 @@ namespace LP.WSC.Micro.Family.DataContract
     {
     }
 
-        [Serializable]
-        [DataContract]
-        public enum PromoDiscountType
-        {
-            [EnumMember]
-            AmountDiscount = 1,
-            [EnumMember]
-            PercentDiscount = 2,
-            [EnumMember]
-            Booster = 3,
-            [EnumMember]
-            RefererCode = 4,
-            [EnumMember]
-            Recurring = 5
-        }
+    [Serializable]
+    [DataContract]
+    public enum PromoDiscountType
+    {
+        [EnumMember]
+        AmountDiscount = 1,
+        [EnumMember]
+        PercentDiscount = 2,
+        [EnumMember]
+        Booster = 3,
+        [EnumMember]
+        RefererCode = 4,
+        [EnumMember]
+        Recurring = 5
+    }
 
     [Serializable]
     [DataContract]
@@ -215,6 +215,9 @@ namespace LP.WSC.Micro.Family.DataContract
         [DataMember]
         public double Price { set; get; }
     }
+
+   
+
 
 }
 

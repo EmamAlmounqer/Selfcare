@@ -1865,9 +1865,9 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
-                            //case (int)FlowStatusFlags.dislable_3ds:
-                            //    flowStatusFlags.Add(item.FlagsName, Dislable_3ds);
-                            //    break;
+                            case (int)FlowStatusFlags.disable_online_payment:
+                                flowStatusFlags.Add(item.FlagsName, Dislable_3ds);
+                                break;
 
                             case (int)FlowStatusFlags.HasPendingMNPApproval:
                                 if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now /*&& x.IsMNP == true*/))
@@ -2195,7 +2195,7 @@ namespace LP.WSC.Core.Utilites
                             //        flowStatusFlags.Add(item.FlagsName, false);
                             //    break;
 
-                            case (int)FlowStatusFlags.dislable_3ds:
+                            case (int)FlowStatusFlags.disable_online_payment:
                                 flowStatusFlags.Add(item.FlagsName, Dislable_3ds);
                                 break;
 
@@ -3278,7 +3278,7 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         IoTPaymentCompleted = 35,
         [EnumMember]
-        dislable_3ds = 39,
+        disable_online_payment = 39,
         [EnumMember]
         HasPendingInitialReservation = 40,
         [EnumMember]
@@ -3803,11 +3803,11 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         ActivationSIM = 5,
         [EnumMember]
-        LostSIMAndReactivate = 6,
+        LostSIMAndReactivate = 8,
         [EnumMember]
         CustomerHasSIM = 7,
         [EnumMember]
-        SIMOnly = 8,
+        SIMOnly = 6,
     }
 
     [Serializable]

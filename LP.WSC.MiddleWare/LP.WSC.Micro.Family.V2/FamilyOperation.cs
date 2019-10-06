@@ -542,15 +542,15 @@ namespace LP.WSC.Micro.Family.V2
 
                         }
                         result.Response = validationMsg[ResponseCode.Success].Result;
-                       //NotificationWrapper ChangNumber = new NotificationWrapper();
-                       // ChangNumber.ChangeNumber(new Core.NotificationIntegration.NotificationContract.ChangeNumberRequest()
-                       // {
+                        //NotificationWrapper ChangNumber = new NotificationWrapper();
+                        // ChangNumber.ChangeNumber(new Core.NotificationIntegration.NotificationContract.ChangeNumberRequest()
+                        // {
 
-                       //   oldmsisdn= OldMSISDN,
-                       //   newmsisdn= MSISDN,
-                       //   WaitResponse=false
+                        //   oldmsisdn= OldMSISDN,
+                        //   newmsisdn= MSISDN,
+                        //   WaitResponse=false
 
-                       // });
+                        // });
 
                     }
 
@@ -833,6 +833,8 @@ namespace LP.WSC.Micro.Family.V2
             }
             return result;
         }
+
+        
 
     }
 }

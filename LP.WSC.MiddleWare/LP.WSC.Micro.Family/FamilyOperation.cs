@@ -675,7 +675,7 @@ namespace LP.WSC.Micro.Family
                
                 List<string> UsersEmails = userEmail.Select(x => x.Email).ToList<string>();
                 List<int> UserRegIds= userEmail.Select(x => x.RegId??0).ToList<int>();
-                UsersRegistrationDetails = db.Registration.Where(x => UsersEmails.Contains(x.Email) &&   UserRegIds.Contains(x.ID)).ToList<Registration>();
+                UsersRegistrationDetails = db.Registration.Where(x => UsersEmails.Contains(x.Email) && UserRegIds.Contains(x.ID)).ToList<Registration>();
                 string msisdn1;
                 foreach (string msisdn in MSISDN)
                 {
