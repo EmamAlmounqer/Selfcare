@@ -230,6 +230,11 @@ namespace LP.WSC.Micro.DataContract.Customer
         public string deviceIdentifier { get; set; }
         [DataMember]
         public int Status { set; get; }
+        [DataMember]
+        public string PUKCode { set; get; }
+        [DataMember]
+        public int VanityLevelId { set; get; }
+
     }
 
     [Serializable]

@@ -2312,9 +2312,17 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7125")]
         InvalidProcessName,
 
-        [Description("You Have Pending Plans. ")]
-        [WSCEnumAttribute("-7125")]
+        [Description("User has Pending Plans. ")]
+        [WSCEnumAttribute("-7126")]
         PendingPlans,
+
+        [Description("The Number For This Account Is Not Paid. ")]
+        [WSCEnumAttribute("-7127")]
+        NumberNotPaid,
+
+        [Description("IMSI Is already Used. ")]
+        [WSCEnumAttribute("-7128")]
+        IMSIUsed,
 
     }
 

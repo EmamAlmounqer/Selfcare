@@ -25,8 +25,6 @@ namespace LP.WSC.Micro.Family.Cart.V2
             {
                 try
                 {
-
-
                     Cart CartObj = new Cart();
                     string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                     string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
@@ -63,12 +61,9 @@ namespace LP.WSC.Micro.Family.Cart.V2
                     Response.SimCards = details;
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-
-
                 }
                 catch (Exception ex)
                 {
-
                     Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     return Response;
                 }
@@ -88,7 +83,7 @@ namespace LP.WSC.Micro.Family.Cart.V2
                 {
                     Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
                     List<int> UserSubAccount = UserRegistrationDetails.Access.Select(x => x.BookedNumberID).ToList();
-                    List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.Where(x => x.RegId == regId || UserSubAccount.Contains(x.ID) && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0))).ToList();
+                    List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0))).ToList();
 
                     List<string> productcodes = new List<string>();
                     Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
@@ -109,17 +104,21 @@ namespace LP.WSC.Micro.Family.Cart.V2
                     }
 
                     List<Booked_Numbers> listOfNumberDetailsFilteredbasedonTheProcess = UserBookedNumbers.Where(x => productcodes.Contains(x.ProductCode)).ToList();
-                    List<int> BookedNumberIds = listOfNumberDetailsFilteredbasedonTheProcess.Select(x => x.ID).ToList();
-                    List<ESimDetails> _EismDetails = db.ESimDetails.Where(x => BookedNumberIds.Contains(x.BookedNumberID ?? 0) && x.IsValid == true).ToList();
+
+
                     if (listOfNumberDetailsFilteredbasedonTheProcess != null)
-                    {    //it will Add when the logic of multiple delivery done 
-                        //List<DeliveryRequest> deliveryDetails = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).Where(p => BookedNumberIds.Contains(p.NumberBookingID) && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID)).ToList();
+                    {
+                        List<int> BookedNumberIds = listOfNumberDetailsFilteredbasedonTheProcess.Select(x => x.ID).ToList();
+                        List<int> DeliveryRequestId = listOfNumberDetailsFilteredbasedonTheProcess.Select(x => x.DeliveryRequestId ?? 0).ToList();
+                        List<ESimDetails> _EismDetails = db.ESimDetails.Where(x => BookedNumberIds.Contains(x.BookedNumberID ?? 0) && x.IsValid == true).ToList();
+                        List<DeliveryRequest> deliveryDetails = db.DeliveryRequest.Where(x => DeliveryRequestId.Contains(x.ID)).ToList();
                         foreach (Booked_Numbers number in listOfNumberDetailsFilteredbasedonTheProcess)
                         {
                             ESimDetails SimDetails = _EismDetails.FirstOrDefault(x => x.BookedNumberID == number.ID);
+                            DeliveryRequest deliveryDetail = deliveryDetails.FirstOrDefault(x => x.ID == number.DeliveryRequestId);
                             FamilyBookedNumber BookedNumber = new FamilyBookedNumber();
                             BookedNumber.MSISDN = number.BookedNumber;
-                            BookedNumber.Status = number.ReservationStatus ?? 0;
+                            BookedNumber.Status = GetStatus(number);
                             if (SimDetails != null)
                             {
                                 BookedNumber.IMSI = SimDetails.IMSI ?? "";
@@ -132,8 +131,8 @@ namespace LP.WSC.Micro.Family.Cart.V2
                                 BookedNumber.IsEsim = false;
                                 BookedNumber.IsSimAttached = false;
                             }
-                           
-                            BookedNumber.IsDelivered = false;
+                            if (deliveryDetail != null && deliveryDetail.DeliveryStatusId == 3) BookedNumber.IsDelivered = true;
+                            else BookedNumber.IsDelivered = false;
                             Results.ListResult.Add(BookedNumber);
                         }
                         Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -155,26 +154,38 @@ namespace LP.WSC.Micro.Family.Cart.V2
             }
         }
 
-        //public bool DeliveryStatus(DeliveryRequest delivery) {
+        public int GetStatus(Booked_Numbers booked_numbers)
+        {
+            int StatusResult = 1;
+            string msisdn = booked_numbers.BookedNumber;
 
-        //    using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
-        //    {
-        //        if (delivery != null && delivery.RequestDateTime.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now)
-        //            //delivery = null;
-        //            if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID))
-        //            {
-        //                try
-        //                {
-        //                    IsTripEnded = Client.IsTripEnded(delivery.CareemBookingID, regId);
-        //                    tripInfo = Client.GetTripInformation(delivery.CareemBookingID, regId);
-        //                }
-        //                catch (Exception ex)
-        //                {
-        //                    delivery = null;
-        //                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-        //                }
-        //            }
-        //    }
-        //}
+
+            if (booked_numbers.ReservationStatus == (int)ReservationType.initial)
+            {
+                StatusResult = (int)NumberBookingStatus.Initial;
+            }
+            if (booked_numbers.ReservationStatus == (int)ReservationType.commit)
+            {
+                StatusResult = (int)NumberBookingStatus.Committed;
+            }
+            if (booked_numbers.ReservationStatus == (int)ReservationType.cancel)
+            {
+                StatusResult = (int)NumberBookingStatus.Canceled;
+            }
+            if (booked_numbers.ReservationStatus == (int)ReservationType.autoCancel)
+            {
+                StatusResult = (int)NumberBookingStatus.AutoCanceled;
+            }
+            if (booked_numbers.ReservationStatus == (int)ReservationType.MNPInitial)
+            {
+                StatusResult = (int)NumberBookingStatus.InitialMNP;
+            }
+            if (booked_numbers.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
+            {
+                StatusResult = (int)NumberBookingStatus.InitialNChange;
+            }
+           
+            return StatusResult;
+        }
     }
 }

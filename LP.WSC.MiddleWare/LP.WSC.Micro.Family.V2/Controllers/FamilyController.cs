@@ -17,7 +17,7 @@ namespace LP.WSC.Micro.Family.V2.Controllers
     [RoutePrefix("")]
     public class FamilyController : ApiControllerMaster
     {
-        public int IoTDevicesPricing = Convert.ToInt32(ConfigurationManager.AppSettings.Get("IoTDevicesPricing") );
+        public int IoTDevicesPricing = Convert.ToInt32(ConfigurationManager.AppSettings.Get("IoTDevicesPricing"));
         //[Route("Register")]
         //[HttpPost]
         //public booleanResult Register(string Email)
@@ -165,7 +165,7 @@ namespace LP.WSC.Micro.Family.V2.Controllers
                 {
                     using (FamilyOperation opration = new FamilyOperation())
                     {
-                        returnParam = opration.Reservation(MSISDN,Email, process);
+                        returnParam = opration.Reservation(MSISDN, Email, process);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "FamilyReservation");
                         //   // return returnParam;
@@ -521,11 +521,11 @@ namespace LP.WSC.Micro.Family.V2.Controllers
         public List<IOTDvice> GetIoTDevicesPricingList()
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> {  };
+            var param = new Dictionary<string, object> { };
             List<IOTDvice> returnParam = new List<IOTDvice>();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
-            {
+
                 try
                 {
                     using (FamilyOperation opration = new FamilyOperation())
@@ -551,7 +551,7 @@ namespace LP.WSC.Micro.Family.V2.Controllers
 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "Reservation");
-                        
+
                         return returnParam;
                         ////   var statusCode = returnParam == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
                         //   return SendResponse(returnParam, HttpStatusCode.OK);
@@ -599,20 +599,20 @@ namespace LP.WSC.Micro.Family.V2.Controllers
                     //LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                //if (returnParam.Response.Code == 8)
-                //    return SendResponse(returnParam, HttpStatusCode.OK);
-                //else
-                //{
-                //    faildresponse = new WebAPIResponse();
-                //    faildresponse.ErrorCode = returnParam.Response.Code;
-                //    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                //    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-                    return returnParam;
-                //}
-            }
+            //if (returnParam.Response.Code == 8)
+            //    return SendResponse(returnParam, HttpStatusCode.OK);
+            //else
+            //{
+            //    faildresponse = new WebAPIResponse();
+            //    faildresponse.ErrorCode = returnParam.Response.Code;
+            //    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+            //    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+            return returnParam;
+            //}
         }
-
-      
-
     }
+
+
+
 }
+

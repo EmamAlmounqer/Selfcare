@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
-  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" />
-  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
   <xs:complexType name="ActivationRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="ActivationPlanCode" nillable="true" type="xs:string" />
@@ -649,13 +649,15 @@
       <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Language" type="q24:EngineLanguage" />
       <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="MNPPortIn" nillable="true" type="q25:MNPPortIn" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ParentCRMAccountId" nillable="true" type="xs:string" />
+      <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Process" type="q26:SelfActivationProcess" />
       <xs:element minOccurs="0" name="RatePlan" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ActivateByIAMTokenRequest" nillable="true" type="tns:ActivateByIAMTokenRequest" />
   <xs:complexType name="ActivateByIAMTokenResponse">
     <xs:sequence>
-      <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="ESIMData" nillable="true" type="q26:ESIMData" />
+      <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="ESIMData" nillable="true" type="q27:ESIMData" />
       <xs:element minOccurs="0" name="IsSuccess" type="xs:boolean" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ResponseMessage" nillable="true" type="xs:string" />
@@ -664,7 +666,7 @@
   <xs:element name="ActivateByIAMTokenResponse" nillable="true" type="tns:ActivateByIAMTokenResponse" />
   <xs:complexType name="ValidateSimCardRequest">
     <xs:sequence>
-      <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q27:BrandsEnum" />
+      <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q28:BrandsEnum" />
       <xs:element minOccurs="0" name="ProductCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="SIM" nillable="true" type="xs:string" />
     </xs:sequence>
@@ -673,8 +675,66 @@
   <xs:complexType name="ValidateSimCardResponse">
     <xs:sequence>
       <xs:element minOccurs="0" name="IsValid" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Promotion" nillable="true" type="tns:PromotionDetails" />
       <xs:element minOccurs="0" name="ResponseCode" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ValidateSimCardResponse" nillable="true" type="tns:ValidateSimCardResponse" />
+  <xs:complexType name="PromotionDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PromotionID" type="xs:int" />
+      <xs:element xmlns:q29="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Services" nillable="true" type="q29:ArrayOfint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PromotionDetails" nillable="true" type="tns:PromotionDetails" />
+  <xs:complexType name="ShopSimAssociationRequest">
+    <xs:sequence>
+      <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="Brand" type="q30:BrandsEnum" />
+      <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FromKitId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ToKitId" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ShopSimAssociationRequest" nillable="true" type="tns:ShopSimAssociationRequest" />
+  <xs:complexType name="PagedResultOfShopAssociatedSIMsCHzowRbZ">
+    <xs:annotation>
+      <xs:appinfo>
+        <GenericType Name="PagedResultOf{0}{#}" Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" xmlns="http://schemas.microsoft.com/2003/10/Serialization/">
+          <GenericParameter Name="ShopAssociatedSIMs" Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
+        </GenericType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:PagedResultBase">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Results" nillable="true" type="tns:ArrayOfShopAssociatedSIMs" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PagedResultOfShopAssociatedSIMsCHzowRbZ" nillable="true" type="tns:PagedResultOfShopAssociatedSIMsCHzowRbZ" />
+  <xs:complexType name="PagedResultBase">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CurrentPage" type="xs:int" />
+      <xs:element minOccurs="0" name="PageCount" type="xs:int" />
+      <xs:element minOccurs="0" name="PageSize" type="xs:int" />
+      <xs:element minOccurs="0" name="RowCount" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PagedResultBase" nillable="true" type="tns:PagedResultBase" />
+  <xs:complexType name="ArrayOfShopAssociatedSIMs">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ShopAssociatedSIMs" nillable="true" type="tns:ShopAssociatedSIMs" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfShopAssociatedSIMs" nillable="true" type="tns:ArrayOfShopAssociatedSIMs" />
+  <xs:complexType name="ShopAssociatedSIMs">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="brand" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="iMSI" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="id" type="xs:int" />
+      <xs:element minOccurs="0" name="timeStamp" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ShopAssociatedSIMs" nillable="true" type="tns:ShopAssociatedSIMs" />
 </xs:schema>

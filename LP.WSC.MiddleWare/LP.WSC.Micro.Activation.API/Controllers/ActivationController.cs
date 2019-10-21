@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                         returnParam = activationOperation.Modules(IncludeCustomerData);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "modules");
-                       
+
                     }
 
                 }
@@ -250,7 +250,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
         [APIResponse(-7120, "SIM Is Not Associated.")]
         [APIResponse(-7121, "In Valid SIM Format.")]
         [APIResponse(-7122, "SIM Is Active.")]
-        [APIResponse(-7122, "SIM Not Allocated For SelfActivation.")]
+        [APIResponse(-7123, "SIM Not Allocated For SelfActivation.")]
         [Route("SIM")]
         [HttpPost]
         public booleanResult SIM(bool IsESIM, string IMSI)
@@ -479,10 +479,6 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
-
-
-
-        
 
     }
 }

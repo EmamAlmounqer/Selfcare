@@ -13,7 +13,8 @@ using CallDeliveryAPIs.CarryDataContracts;
 using LP.WSC.Core.TaxInvoiceSystem;
 using LP.WSC.Core.TaxInvoiceSystemIntegration;
 using LP.WSC.Core.POPlanServices;
-
+using RestSharp;
+using LP.WSC.Micro.DataContract.Cart;
 
 namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
 {
@@ -29,6 +30,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
         private int NumberOfCancelDeliveryWithoutFee = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberOfCancelDeliveryWithoutFee"] ?? "5");
         private string InvoiceDescription = System.Configuration.ConfigurationManager.AppSettings["InvoiceDescription"];
         private static int defaultProductID = Convert.ToInt32(ConfigurationManager.AppSettings["defaultProductID"] ?? "0");
+        private static string SCAPIPendingReservationtURL= ConfigurationManager.AppSettings["SCAPIPendingReservationtURL"];
 
         public ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, int regId, string email, bool customerHasSIM, out string Response_Code)
         {
@@ -257,7 +259,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     }
                     if (!string.IsNullOrEmpty(BookingsResponseobj.booking_id))
                     {
-                      Client.BookingCancellation(BookingsResponseobj.booking_id, regId, "exception occurred");
+                        Client.BookingCancellation(BookingsResponseobj.booking_id, regId, "exception occurred");
                         Response_Code = "-2";
                         return ConfirmDeliveryResponseobj;
                     }
@@ -466,9 +468,36 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                         RequestStatus = (int)requestStatus,
                         DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Requested,
                     };
-
                     db.DeliveryRequest.Add(SaveDeliveryRequest);
                     db.SaveChanges();
+//---------------------------------------------------------------------------------------------------------------------------------------------
+                    List<string> ListOfMSISDN = new List<string>();
+                    FamilyPendingReservationRsponse Results;
+                    //call pendingResirvation Api to get the Number That not Deliverd 
+                    var PendingReservationClient = new RestClient(SCAPIPendingReservationtURL);
+                    var PendingReservationRequest = new RestRequest(Method.GET);
+                    PendingReservationRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                    PendingReservationRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                    PendingReservationRequest.AddHeader("Content-Type", "application/json");
+                    PendingReservationRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                    PendingReservationRequest.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                    PendingReservationRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                    PendingReservationRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                    IRestResponse PendingReservationResponse = PendingReservationClient.Execute(PendingReservationRequest);
+                    if (PendingReservationResponse.IsSuccessful)
+                    {
+                        Results = Newtonsoft.Json.JsonConvert.DeserializeObject<FamilyPendingReservationRsponse>(PendingReservationResponse.Content);
+                        if(Results.ListResult.Count!=0) ListOfMSISDN = Results.ListResult.Where(x => x.IsEsim == false && x.IsDelivered == false).Select(x => x.MSISDN).ToList();
+
+                        if(ListOfMSISDN.Count!=0)
+                        {
+                           List<Booked_Numbers>  BookedNumbersDetails = db.Booked_Numbers.Where(x => ListOfMSISDN.Contains(x.BookedNumber) && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial)).ToList();
+                            BookedNumbersDetails.ForEach(x => x.DeliveryRequestId = SaveDeliveryRequest.ID);
+                            db.SaveChanges();
+                        }
+
+                    }
+//------------------------------------------------------------------------------------------------------------------------------------------------
                 }
                 else
                 {

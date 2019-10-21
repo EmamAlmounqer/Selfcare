@@ -141,7 +141,6 @@ namespace LP.WSC.Micro.MNP.API
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
-                
                 if (MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12)
                 {
                     POPlanServices client = new POPlanServices();
@@ -151,7 +150,6 @@ namespace LP.WSC.Micro.MNP.API
                    
                     using (WSCEntities db = new WSCEntities())
                     {
-                       
                         Booked_Numbers CheckIfMNPNumberExist = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MNPNumber && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                         if (CheckIfMNPNumberExist == null)
                         {
@@ -176,10 +174,11 @@ namespace LP.WSC.Micro.MNP.API
                                     IsPrimary=true,
                                     NumberBookingCode = bookingCode
 
-
                                 };
+
                                 db.Booked_Numbers.Add(MNPBookedNumber);
                                 db.SaveChanges();
+                              
                             }
                             else
                             {
@@ -202,7 +201,8 @@ namespace LP.WSC.Micro.MNP.API
                     return Result;
                 }
             }
-            else { 
+            else
+            { 
             Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
             return Result;
             }

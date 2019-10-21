@@ -65,12 +65,10 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
                     {
                         DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
                     }
-
                     IRestResponse response = null;
                     RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
                     RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CartAPIURL"], Method.GET);
                     request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-
                     request.AddHeader("Channelid", ChannelID);
                     request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
                     request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
@@ -132,9 +130,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
                                 lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER, ExtraDetails = sim.MSISDN });
                             amount += NumberCostVatIncluded;
 
-
                         }
-
                     }
 
                     if (string.IsNullOrEmpty(emailAddresss))

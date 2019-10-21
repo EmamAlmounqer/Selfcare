@@ -601,7 +601,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     {
                         if (booked_numbers.ReservationStatus == (int)ReservationType.initial)
                         {
-                            bookedNumber = GetUserInitialBookedNumbers((int)booked_numbers.RegId);
+                            bookedNumber = GetUserInitialBookedNumbers  ((int)booked_numbers.RegId);
                             responseCode = 0;
                             return true;
                         }

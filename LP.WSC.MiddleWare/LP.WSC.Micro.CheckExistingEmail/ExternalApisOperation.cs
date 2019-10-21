@@ -55,8 +55,7 @@ namespace LP.WSC.Micro.ExternalApis
 
             return Response;
         }
-
-
+        
         public SavedPlanResponse GetSavesdPlan(string MSISDN)
         {
             SavedPlanResponse Response = new SavedPlanResponse();
@@ -1247,18 +1246,19 @@ namespace LP.WSC.Micro.ExternalApis
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             break;
                     }
-                    // Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-
+                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    
                 }
-                //else
-                //{
+                else
+                {
 
-                //   // Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                //}
+                    Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                   
+                }
 
             }
 
-            // return Results;
+            
         }
 
         public booleanResult CancelInitialReservation(string MSISDN, string Email)

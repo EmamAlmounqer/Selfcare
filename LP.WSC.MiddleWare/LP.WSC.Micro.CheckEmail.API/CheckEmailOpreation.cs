@@ -275,7 +275,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                         if (CRMResp != null && !string.IsNullOrEmpty(CRMResp.ContactID))
                         {
                             status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
-                            email = CRMResp.EmailAddress;
+                            email = CRMResp?.EmailAddress;
                             if (sendOTP)
                             {
                                 VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1/* && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.SendOTPCodeToMSISDN*/);

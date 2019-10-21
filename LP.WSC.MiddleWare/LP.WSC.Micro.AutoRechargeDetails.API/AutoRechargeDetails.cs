@@ -337,7 +337,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             DateTime FromDateNew = DateTime.Now;
                             var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
                             DateTime FirstDataOftheNextMonth = firstDayOfMonth.AddMonths(1);
-                            int periodInt = Int32.Parse(period);
+                            //int periodInt = Int32.Parse(period);
                             bool scheduleResponse = client.ScheduleRecharge(objThreshold.Id, FirstDataOftheNextMonth);
                         }
                         //using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())

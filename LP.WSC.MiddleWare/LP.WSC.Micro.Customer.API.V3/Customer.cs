@@ -14,6 +14,7 @@ using LP.WSC.Core.CASService;
 using LP.WSC.NobillCommunicator;
 using System.ServiceModel.Web;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
 
 namespace LP.WSC.Micro.Customer.API
 {
@@ -115,6 +116,8 @@ namespace LP.WSC.Micro.Customer.API
                         NumberwithFamilyDetails numberwithfamilyDetails = new NumberwithFamilyDetails();
                         //numberwithfamilyDetails.RelatedNumber = numbers;
                         numberwithfamilyDetails.MSISDN = number.BookedNumber;
+                        numberwithfamilyDetails.PUKCode = ViewPUKcode(number.BookedNumber);
+                        numberwithfamilyDetails.VanityLevelId = number.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId;
                         if (registration.ID == number.RegId)
                         {
                             numberwithfamilyDetails.Name = number.TagName;
@@ -403,6 +406,20 @@ namespace LP.WSC.Micro.Customer.API
 
             }
             return service;
+        }
+
+        public string ViewPUKcode(string msisdn)
+        {
+            string ViewPUKcode = null;
+            msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
+            SIMData SIMDataDetails = null;
+            int result = -1;
+            result = NobillCustomerDetails.GetSimeData(msisdn, out SIMDataDetails);
+            if (result == 0)
+            {
+                ViewPUKcode = SIMDataDetails.puk1;
+            }
+            return ViewPUKcode;
         }
     }
 }

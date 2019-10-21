@@ -160,8 +160,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             Response.isPlanPaid = isPlanPaid;
             if (Response.NumberDetails == null)
             {
-                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-                return Response;
+                Response.NumberDetails = new BookedNumber();
+                //Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                //return Response;
             }
             if (Response != null && responseCode == 0)
             {
@@ -169,13 +170,16 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price)) * multiplier)) / multiplier;
                 Response.VATAmount = Math.Ceiling(((Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                 Response.TotalAmountVatIncluded = Math.Ceiling((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
+               if (Response.NumberDetails.MSISDN == null)
+                {
+                    Response.NumberDetails = null;
+                }
 
+                 //Response.NumberDetails.Price = Response.NumberDetails.Price;
+                 //Response.NumberDetails.SimPrice = (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : 0);
+                 // Get Extras
 
-                //Response.NumberDetails.Price = Response.NumberDetails.Price;
-                //Response.NumberDetails.SimPrice = (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : 0);
-                // Get Extras
-
-                var summary = GetSummary();
+                 var summary = GetSummary();
                 if (summary != null)
                 {
                     Response.Extras = summary.Extras;
@@ -375,6 +379,80 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             _cartItemsCountResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return _cartItemsCountResponse;
         }
+
+
+        //public ConfirmationResponse ConfirmationByMSISDN_Internal(string MSISDN)
+        //{
+
+        //    decimal multiplier = (decimal)Math.Pow(10, 2);
+
+        //    ConfirmationResponse Response = new ConfirmationResponse();
+        //    WSCEntities db = new WSCEntities();
+        //    Booked_Numbers BookedNumberDetails=db.Booked_Numbers.FirstOrDefault(x=>x.BookedNumber == MSISDN && (x.ReservationStatus==1 || (x.ReservationStatus==3 && x.BookingStatus==0)))
+        //    SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
+        //    int responseCode = -1;
+        //    bool isPlansPaid;
+        //    Response.SavedPlans = SaveSelectedPlansObj.GetSavedPlansByMSISDN(RegID, out responseCode);
+
+        //    BookedNumber details = new BookedNumber();
+        //    List<SubscriptionType> Promotions = new List<SubscriptionType>();
+        //    bool isPlanPaid = false;
+        //    Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetailsByMSISDN(RegID, out Promotions, out isPlanPaid).FirstOrDefault();
+        //    Response.Promotions = Promotions;
+        //    Response.isPlanPaid = isPlanPaid;
+        //    if (Response.NumberDetails == null)
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+        //        return Response;
+        //    }
+        //    if (Response != null && responseCode == 0)
+        //    {
+        //        decimal planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
+        //        Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price)) * multiplier)) / multiplier;
+        //        Response.VATAmount = Math.Ceiling(((Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+        //        Response.TotalAmountVatIncluded = Math.Ceiling((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
+
+
+        //        //Response.NumberDetails.Price = Response.NumberDetails.Price;
+        //        //Response.NumberDetails.SimPrice = (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : 0);
+        //        // Get Extras
+
+        //        var summary = GetSummary();
+        //        if (summary != null)
+        //        {
+        //            Response.Extras = summary.Extras;
+        //            if (summary.CostVATex + summary.VATAmount > 0)
+        //            {
+        //                Response.TotalAmountVatExcluded += summary.CostVATex;
+        //                Response.VATAmount += Math.Ceiling((summary.VATAmount * multiplier)) / multiplier;
+        //                Response.TotalAmountVatIncluded += Math.Ceiling((summary.TotalCost * multiplier)) / multiplier;
+        //            }
+        //        }
+
+
+        //        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //        return Response;
+        //    }
+        //    else if (responseCode == -1)
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.Nosavedplanforthisuser].Result;
+        //        return Response;
+        //    }
+        //    if (responseCode == 3)
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
+        //        return Response;
+        //    }
+        //    else
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+        //        return Response;
+        //    }
+
+
+        //}
+
+
 
     }
 }

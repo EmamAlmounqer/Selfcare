@@ -44,7 +44,7 @@ namespace LP.WSC.Micro.DataContract.Cart
         [DataMember]
         public string DeviceToken { set; get; }
         [DataMember]
-        public double SimPrice { set; get; }
+        public decimal SimPrice { set; get; }
     }
 
 

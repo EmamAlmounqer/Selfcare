@@ -12,7 +12,7 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class reg_bkp_today
+    public partial class Registrations_bkp_5_July
     {
         public int ID { get; set; }
         public string Email { get; set; }

@@ -25,6 +25,9 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
         {
             FamilyCheckEligibilityResponse familyCheckEligibilityResponse = new FamilyCheckEligibilityResponse();
             int MainAccountRegid = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            string lang = HttpClientContext.Get("Lang").ToLower();
+            LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.EngineLanguage language;
+
             if (MainAccountRegid != 0)
             {
                 WSCEntities db = new WSCEntities();
@@ -42,19 +45,24 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
                         {
                             try
                             {
+                                if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
+                                else language = ActivationService.EngineLanguage.Local;
                                 var checkEligibilityServiceRequest = new ActivationService.CheckEligibilityServiceByMSISDNRequest
                                 {
                                     MSISDN = MainAccountMSISD.BookedNumber,
                                     NobillAccountNumber = accountNumber,
-                                    SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid
+                                    SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid,
+                                    Language = language
                                 };
-                                var CheckEligibilityResponse = client.CheckEligibilityServiceByMSISDN(checkEligibilityServiceRequest);
+                                ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityResponse = client.CheckEligibilityServiceByMSISDN(checkEligibilityServiceRequest);
 
                                 familyCheckEligibilityResponse.IsEligible = CheckEligibilityResponse.IsEligible;
                                 familyCheckEligibilityResponse.NationalityId = CheckEligibilityResponse.NationalityCode;
                                 familyCheckEligibilityResponse.IDType = CheckEligibilityResponse.IDType;
                                 familyCheckEligibilityResponse.IDNumber = CheckEligibilityResponse.IDNumber;
-                                familyCheckEligibilityResponse.CityId = CheckEligibilityResponse.CityId;
+                                familyCheckEligibilityResponse.CityId = CheckEligibilityResponse.CityID;
+                                familyCheckEligibilityResponse.CityDescription = CheckEligibilityResponse.City;
+                                familyCheckEligibilityResponse.NationalityDescription = CheckEligibilityResponse.Nationality;
                                 
                                 familyCheckEligibilityResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return familyCheckEligibilityResponse;

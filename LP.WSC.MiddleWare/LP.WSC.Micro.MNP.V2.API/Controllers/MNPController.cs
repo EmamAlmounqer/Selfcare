@@ -185,7 +185,7 @@ namespace LP.WSC.Micro.MNP.V2.API.Controllers
                     {
                         returnParam = _mNPOperation.CheckStatus(MSISDN);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "CheckStatus");
+                        audit.NotifyOutputParameters(outParam,  "CheckStatus");
 
                     }
 
@@ -245,7 +245,7 @@ namespace LP.WSC.Micro.MNP.V2.API.Controllers
         }
 
         [APIResponse(-7118, "Invalid OTP.")]
-        [Route("SubmitFormAndVerifyV2")]
+        [Route("SubmitFormAndVerify")]
         [HttpPost]
         public SubmitFormAndVerifyResponse SubmitFormAndVerify(string Email, string process, string MNPNumber, string ContactNumber, int OperatorId, string OTP)
         {

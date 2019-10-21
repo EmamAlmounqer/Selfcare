@@ -103,28 +103,6 @@ namespace LP.WSC.Micro.Family.Cart.V2.Controllers
                 try
                 {
 
-                    //returnParam.ListResult = new List<FamilyBookedNumber>()
-                    //{
-                    //    new FamilyBookedNumber
-                    //    {
-                    //        MSISDN="966573991509",
-                    //        IsEsim=false,
-                    //        IMSI="1007391396",
-                    //        IsDelivered=false,
-                    //        IsSimAttached=true,
-
-                    //    },
-                    //    new FamilyBookedNumber
-                    //    {
-                    //        MSISDN="966573991627",
-                    //        IsEsim=true,
-                    //        IMSI="",
-                    //        IsDelivered=false,
-                    //        IsSimAttached=false,
-                    //    }
-                    //};
-                    //returnParam.Response.Code = 8;
-                    //return returnParam;
                     using (CartOperation opration = new CartOperation())
                     {
                         returnParam = opration.FamilyPendingReservation(process);

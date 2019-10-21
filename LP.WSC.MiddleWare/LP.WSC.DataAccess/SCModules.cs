@@ -17,15 +17,12 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public SCModules()
         {
-            this.ScUsersAccessInfo = new HashSet<ScUsersAccessInfo>();
             this.WSCAPIRoles = new HashSet<WSCAPIRoles>();
         }
     
         public string ID { get; set; }
         public string ModuleName { get; set; }
     
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<ScUsersAccessInfo> ScUsersAccessInfo { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<WSCAPIRoles> WSCAPIRoles { get; set; }
     }

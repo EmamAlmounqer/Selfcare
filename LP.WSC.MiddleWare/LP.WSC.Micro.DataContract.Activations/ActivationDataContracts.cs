@@ -132,7 +132,7 @@ namespace LP.WSC.Micro.DataContract.Activations
     public class UserCityResponse : ReturnResponse
     {
         [DataMember]
-        public string CityId { get; set; }
+        public bool ValidateCity { get; set; }
 
     }
     [Serializable]

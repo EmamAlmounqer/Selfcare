@@ -18,10 +18,10 @@
       <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
       <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices" />
       <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/System" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/DataAccess.Models" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClasses" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/DataAccess.Models" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClasses" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core" />
       <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" />
       <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/Integration" />
     </xsd:schema>
@@ -608,6 +608,18 @@
   <wsdl:message name="IActivationService_UpdateCity_OutputMessage">
     <wsdl:part name="parameters" element="tns:UpdateCityResponse" />
   </wsdl:message>
+  <wsdl:message name="IActivationService_AssociateScannedSim_InputMessage">
+    <wsdl:part name="parameters" element="tns:AssociateScannedSim" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_AssociateScannedSim_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AssociateScannedSimResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetAssociatedShops_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAssociatedShops" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetAssociatedShops_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAssociatedShopsResponse" />
+  </wsdl:message>
   <wsdl:portType name="IActivationService">
     <wsdl:operation name="Activate">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/Activate" message="tns:IActivationService_Activate_InputMessage" />
@@ -996,6 +1008,14 @@
     <wsdl:operation name="UpdateCity">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/UpdateCity" message="tns:IActivationService_UpdateCity_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/UpdateCityResponse" message="tns:IActivationService_UpdateCity_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AssociateScannedSim">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/AssociateScannedSim" message="tns:IActivationService_AssociateScannedSim_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/AssociateScannedSimResponse" message="tns:IActivationService_AssociateScannedSim_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAssociatedShops">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetAssociatedShops" message="tns:IActivationService_GetAssociatedShops_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetAssociatedShopsResponse" message="tns:IActivationService_GetAssociatedShops_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IActivationService" type="tns:IActivationService">
@@ -1867,6 +1887,24 @@
     </wsdl:operation>
     <wsdl:operation name="UpdateCity">
       <soap12:operation soapAction="http://tempuri.org/IActivationService/UpdateCity" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssociateScannedSim">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/AssociateScannedSim" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAssociatedShops">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetAssociatedShops" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
