@@ -620,7 +620,7 @@ namespace LP.WSC.Micro.ExternalApis
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
-            { "MSISDN", MSISDN }};
+            { "MSISDN", MSISDN } ,{"token",token } , {"deviceIdentifier",deviceIdentifier } };
             booleanResult returnParam = new booleanResult();
 
             using (Audit audit = new Audit(param, () => returnParam))

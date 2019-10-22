@@ -17,7 +17,6 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [DataMember]
         public Promotion Promotion { set; get; }
     }
-
     [Serializable]
     [DataContract]
     public class ValidatePromoCode : ReturnResponse
@@ -25,7 +24,6 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [DataMember]
         public Promotion Promotion { set; get; }
     }
-
     [Serializable]
     [DataContract]
     public class Promotion
@@ -37,6 +35,46 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [DataMember]
         public string Unit { get; set; }
     }
+
+
+    [Serializable]
+    [DataContract]
+    public class ValidateAndReservePromoCodeResponseV5 : ReturnResponse
+    {
+        [DataMember]
+        public PromotionV5 Promotion { set; get; }
+    }
+    [Serializable]
+    [DataContract]
+    public class ValidatePromoCodeV5 : ReturnResponse
+    {
+        [DataMember]
+        public PromotionV5 Promotion { set; get; }
+    }
+    [Serializable]
+    [DataContract]
+    public class PromotionV5
+    {
+        [DataMember]
+        public int ID { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public string Category { get; set; }
+        [DataMember]
+        public decimal Value { get; set; }
+        [DataMember]
+        public string SchedulingType { get; set; }
+        [DataMember]
+        public Plan Plan { get; set; }
+        [DataMember]
+        public bool ShowId { get; set; }
+        [DataMember]
+        public string StartDate { get; set; }
+        [DataMember]
+        public string EndDate { get; set; }
+    }
+
     [Serializable]
     [DataContract]
     public enum PromotionType
@@ -47,10 +85,7 @@ namespace LP.WSC.Micro.DataContract.Promotion
         AmountDiscount = 2,
         [EnumMember]
         FreePlan = 3,
-
     }
-
-
     [Serializable]
     [DataContract]
     public enum PlanPromotionType
@@ -61,8 +96,6 @@ namespace LP.WSC.Micro.DataContract.Promotion
         FreePlan = 2,
 
     }
-
-
     [Serializable]
     [DataContract]
     public enum PromoDiscountType
@@ -76,6 +109,47 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [EnumMember]
         RefererCode = 4,
         [EnumMember]
-        Recurring = 5
+        Recurring = 5,
+        [EnumMember]
+        Zomato = 6,
+       [EnumMember]
+        CashBack = 7,
+    }
+
+
+    public class Plan
+    {
+        [DataMember]
+        public int ID { get; set; }
+        [DataMember]
+        public decimal Price { get; set; }
+        [DataMember]
+        public int SubscriptionID { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        public int Category { get; set; }
+    }
+
+
+    public class SizeType
+    {
+        public string Type { set; get; }
+        public double Size { set; get; }
+    }
+
+
+    public enum EligibilityType
+    {
+        SignUp=1,
+        AfterSales=2,
+        ALL=3
     }
 }

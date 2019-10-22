@@ -912,8 +912,7 @@ namespace LP.WSC.Micro.Family
                 return Result;
             }
         }
-
-
+        
         public booleanResult RemoveAllMSISDN(List<Booked_Numbers> MSISDN,int FatherRegidInt)
         {
             

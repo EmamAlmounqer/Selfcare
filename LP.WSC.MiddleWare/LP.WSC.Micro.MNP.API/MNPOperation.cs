@@ -143,6 +143,7 @@ namespace LP.WSC.Micro.MNP.API
             {
                 if (MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12)
                 {
+                    
                     POPlanServices client = new POPlanServices();
                     List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
 
@@ -154,7 +155,7 @@ namespace LP.WSC.Micro.MNP.API
                         if (CheckIfMNPNumberExist == null)
                         {
                             var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
-                            if (ValidateOTP || OTP == TestingOTP )
+                            if ( ValidateOTP || OTP == TestingOTP )
                             {
                                 Booked_Numbers MNPBookedNumber = new Booked_Numbers
                                 {

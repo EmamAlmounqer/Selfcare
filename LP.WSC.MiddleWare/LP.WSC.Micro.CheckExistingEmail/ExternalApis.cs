@@ -235,8 +235,8 @@ namespace LP.WSC.Micro.ExternalApis
                             {
                                 Ids = saveplan.SubscriptionTypeIDs,
                                 IsDiscounted = saveplan.IsDiscounted,
-                                PromotionId = saveplan.PromotionId??0
-                             
+                                PromotionId = saveplan.PromotionId ?? 0
+
                             };
                             SavedPlanResponseObj.IsProductB = saveplan.IsProductB;
                             if (bookednumbers.PromotionID != null)
@@ -365,7 +365,7 @@ namespace LP.WSC.Micro.ExternalApis
                             {
                                 Ids = savebundle.BundleID,
                                 IsDiscounted = savebundle.IsDiscounted
-                                 
+
                             };
 
                         }
@@ -453,10 +453,10 @@ namespace LP.WSC.Micro.ExternalApis
 
         public List<DataContact.ExternalApis.BookedNumberV2> GetUserBookedNumbersV2(string Email, out int result)
         {
-            string _vanityNobillCS=null;
-            int _eventId=0;
-            int _promoId=0;
-            Dictionary<string, string>  _promoDetails = new Dictionary<string, string>();
+            string _vanityNobillCS = null;
+            int _eventId = 0;
+            int _promoId = 0;
+            Dictionary<string, string> _promoDetails = new Dictionary<string, string>();
             bool IsUserHasActiveNumber;
             decimal _simPrice;
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
@@ -583,14 +583,14 @@ namespace LP.WSC.Micro.ExternalApis
                         IsMNP = number.IsMNP,
                         IsEsim = _esimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true && x.IsValid == true),
                         OperatorId = number.OperatorId ?? 0
-                        
+
                     };
                     response.Add(bookedNumber);
                 }
 
                 foreach (var access in accesses)
                 {
-                   
+
 
                     int SavedPlanResponseCode = 0;
                     SavedPlanResponse SavedPlanResponse = GetSavesdPlan(access.Booked_Numbers.BookedNumber, out SavedPlanResponseCode);
@@ -1266,7 +1266,7 @@ namespace LP.WSC.Micro.ExternalApis
                 var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.MNPInitial));
                 if (number != null)
                 {
-                    if (token != null && deviceIdentifier != null)
+                    if ((token != null && token != string.Empty) && (deviceIdentifier != string.Empty && deviceIdentifier != null))
                     {
                         number.Registration.TrackingToken = token;
                         number.DeviceIdentifier = deviceIdentifier;

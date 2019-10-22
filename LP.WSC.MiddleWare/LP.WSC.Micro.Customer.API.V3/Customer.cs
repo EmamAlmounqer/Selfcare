@@ -23,6 +23,7 @@ namespace LP.WSC.Micro.Customer.API
     {
         private decimal MGMInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MGMInitialValue"]);
         private decimal RecurringInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["RecurringInitialValue"]);
+
         public void SaveVATDetails(string companyName, string companyAddress, string taxRegistrationNumber, int regId, out ResponseCode responseCode)
         {
 
@@ -349,6 +350,7 @@ namespace LP.WSC.Micro.Customer.API
                 responseCode = ResponseCode.Success;
             }
         }
+
         public Product GetCustomerSavedProduct(int regID, out ResponseCode responseCode)
         {
             Product ProductResult = new Product();
@@ -381,7 +383,12 @@ namespace LP.WSC.Micro.Customer.API
                             };
                             foreach (var item in product.ProductPaymentMethods)
                             {
-                                ProductResult.ProductPaymentMethods.Add(new ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
+                                ProductResult.ProductPaymentMethods.Add(new ProductPaymentMethod
+                                {
+                                    Id = (int)item.PaymentMethodId,
+                                    Name = item.PaymentMethodId.ToString(),
+                                    Priority = item.Priority
+                                });
                             }
                         }
                     }
@@ -391,7 +398,6 @@ namespace LP.WSC.Micro.Customer.API
             return ProductResult;
 
         }
-
 
         private Service GetPlanById(int id)
         {

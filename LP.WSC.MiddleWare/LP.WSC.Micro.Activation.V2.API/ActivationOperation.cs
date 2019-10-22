@@ -811,7 +811,14 @@ namespace LP.WSC.Micro.Activation.V2.API
                             userIMSI = _eSimDetails.IMSI;
                             isESIM = _eSimDetails.IsESIM ?? false;
 
-                            if (UserCommitNumber.ProductCode == "3") Process = ActivationService.SelfActivationProcess.IOT;
+                           
+                            POPlanServices POPlanclient = new POPlanServices();
+
+                            Core.ExternalProductAPIs.Product product = POPlanclient.GetProductById(Convert.ToInt32(UserCommitNumber.ProductCode));
+
+                            string ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
+
+                            if (ProductCategory == "IoT") Process = ActivationService.SelfActivationProcess.IOT;
                             else Process = ActivationService.SelfActivationProcess.Family;
 
                             if (UserCommitNumber.ReservationStatus == (int)ReservationType.commit)

@@ -36,7 +36,7 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [OperationContract]
         ValidatePromoCode RedeemPromoCode(string promoCode);
     }
-    [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/Promotion/V1")]
+    [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/Promotion/V2")]
     public interface IPromotionV2
     {
         [OperationContract()]
@@ -54,6 +54,39 @@ namespace LP.WSC.Micro.DataContract.Promotion
         ResponseFormat = WebMessageFormat.Json,
         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "RedeemPromoCode?promoCode={promoCode}")]
         ValidatePromoCode RedeemPromoCode(string promoCode);
+
+    }
+
+
+
+    [ServiceContract]
+    public interface ISCPromotionV5
+    {
+        [OperationContract]
+        ValidateAndReservePromoCodeResponseV5 ValidateAndReservePromoCode(string promoCode, string idNumber, string MSISDN = null);
+        [OperationContract]
+        ValidatePromoCodeV5 ValidatePromoCode(string promoCode, string MSISDN = null);
+        [OperationContract]
+        ValidatePromoCodeV5 RedeemPromoCode(string promoCode, string MSISDN = null);
+    }
+    [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/Promotion/V2")]
+    public interface IPromotionV5
+    {
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "ValidateAndReservePromoCode?promoCode={promoCode}&idNumber={idNumber}&MSISDN={MSISDN}")]
+        ValidateAndReservePromoCodeResponseV5 ValidateAndReservePromoCode(string promoCode, string idNumber, string MSISDN = null);
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "ValidatePromoCode?promoCode={promoCode}&MSISDN={MSISDN}")]
+        ValidatePromoCodeV5 ValidatePromoCode(string promoCode, string MSISDN = null);
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "RedeemPromoCode?promoCode={promoCode}&MSISDN={MSISDN}")]
+        ValidatePromoCodeV5 RedeemPromoCode(string promoCode, string MSISDN = null);
 
     }
 }

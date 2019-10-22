@@ -103,7 +103,8 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                                     //isNumberReserved = true;
                                     number.ReservationStatus = (int)ReservationType.cancel;
                                     number.CancelReservationTime = DateTime.Now;
-                                    ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
+                                    
+                                   // ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
                                     //if (MNPNumber != null)
                                     //{
                                     //    MNPNumber.ReservationStatus = (int)ReservationType.cancel;
