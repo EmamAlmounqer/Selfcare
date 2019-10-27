@@ -29,7 +29,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public Region Region { get; set; }
         [DataMember]
         public bool isBooster { get; set; }
-
+        [DataMember]
+        public string ServiceStatus { get; set; }
         public SubscribedPlan()
         {
             Region = new Region();

@@ -261,6 +261,12 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.CheckEligibility.API.ActivationService.VirginKitStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.CheckEligibility.API.ActivationService.CheckEligibilityServiceByMSISDNResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.CheckEligibility.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\ActivationService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>

@@ -175,8 +175,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         booleanResult CancelDelarRegistertion(string MSISDN);
 
-        //[OperationContract]
-        //void MNPStatus(string MSISDN, int statusId);
+        [OperationContract]
+        void MNPStatus(string MSISDN, int statusId);
 
         [OperationContract]
         booleanResult CancelInitialReservation(string MSISDN, string Email);
@@ -185,6 +185,15 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         booleanResult ExtendNumberReservation(string MSISDN, string Email, int ExtensionPeriodinDays);
 
         [OperationContract]
-        BookedNumberResponse GetAllUserBookedNumbers(string Email);
+        BookedNumberResponseV2 GetAllUserBookedNumbers(string Email);
+
+        [OperationContract]
+        booleanResult ReBookExpiredNumber(string expiredNumber, string email, int extensionPeriodinDays);
+
+        //[OperationContract]
+        //BookedNumberResponseV2 GetAllUserBookedNumbersV2(string Email);
+
+        [OperationContract]
+        BookedNumberResponseV2 GetUserBookedNumbersV2(string Email);
     }
 }

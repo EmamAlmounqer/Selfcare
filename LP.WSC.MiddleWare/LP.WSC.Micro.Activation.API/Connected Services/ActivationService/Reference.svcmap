@@ -19,26 +19,26 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="ActivationService.xsd" MetadataType="Schema" ID="27f990fe-ac5a-44a3-8ae8-a8e5ee2f6d30" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd12" />
-    <MetadataFile FileName="ActivationService1.xsd" MetadataType="Schema" ID="22e234ed-7854-4c2a-9136-2d6e2d12d8de" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd6" />
-    <MetadataFile FileName="ActivationService2.xsd" MetadataType="Schema" ID="b0bfb95f-6fbd-4fea-b498-b856c8e26a18" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd2" />
-    <MetadataFile FileName="ActivationService3.xsd" MetadataType="Schema" ID="8d2b35b7-64f0-45f4-bbbe-67bfee9f9286" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd9" />
-    <MetadataFile FileName="ActivationService4.xsd" MetadataType="Schema" ID="3c15b84a-52af-40ba-884b-63238c2c7ac2" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd5" />
-    <MetadataFile FileName="ActivationService5.xsd" MetadataType="Schema" ID="e06e6096-38ae-4bdb-9a95-e4a1e07d1452" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd1" />
-    <MetadataFile FileName="ActivationService6.xsd" MetadataType="Schema" ID="52c80b98-cf8a-441b-bf08-cdeae4ed4519" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd13" />
-    <MetadataFile FileName="ActivationService7.xsd" MetadataType="Schema" ID="415cb155-391e-45dc-8491-b29614797ba0" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd8" />
-    <MetadataFile FileName="ActivationService8.xsd" MetadataType="Schema" ID="62ae884d-3b42-45c4-a619-a2e5f83cc341" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd4" />
-    <MetadataFile FileName="ActivationService9.xsd" MetadataType="Schema" ID="85a7ed80-83ae-4b24-b448-8840ae65caa0" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd0" />
-    <MetadataFile FileName="ActivationService10.xsd" MetadataType="Schema" ID="acf05a2a-9be9-4821-9580-ef217d958c1c" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd14" />
-    <MetadataFile FileName="ActivationService11.xsd" MetadataType="Schema" ID="fc2e162b-8396-45ce-a7ed-7705cebeb572" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd10" />
-    <MetadataFile FileName="ActivationService.disco" MetadataType="Disco" ID="24d20927-f0e1-4211-aadb-20b93449f897" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?disco" />
-    <MetadataFile FileName="ActivationService12.xsd" MetadataType="Schema" ID="99764ee4-2231-4573-857e-9cce71c9cbfd" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd7" />
-    <MetadataFile FileName="ActivationService13.xsd" MetadataType="Schema" ID="0785f03a-40b2-4ba3-9e6b-930a60194f47" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd3" />
-    <MetadataFile FileName="ActivationService.wsdl" MetadataType="Wsdl" ID="21517bd9-a46c-454a-9205-e3fa35188445" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?wsdl" />
-    <MetadataFile FileName="ActivationService14.xsd" MetadataType="Schema" ID="375cd2e3-f78c-487a-b480-af425be46d4a" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd11" />
+    <MetadataFile FileName="ActivationService.xsd" MetadataType="Schema" ID="a832f8f7-069b-4f6d-a7ac-f9b7749dcc67" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd12" />
+    <MetadataFile FileName="ActivationService1.xsd" MetadataType="Schema" ID="f8261474-ae95-45de-af34-402a6b57630f" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd6" />
+    <MetadataFile FileName="ActivationService2.xsd" MetadataType="Schema" ID="7c69d990-dcfb-4440-922e-162fbfee360b" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd2" />
+    <MetadataFile FileName="ActivationService3.xsd" MetadataType="Schema" ID="500e65f9-7f61-470e-903b-eba54c383dd3" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd9" />
+    <MetadataFile FileName="ActivationService4.xsd" MetadataType="Schema" ID="cdd14e0b-86e9-45da-a771-cd90b90545c6" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd5" />
+    <MetadataFile FileName="ActivationService5.xsd" MetadataType="Schema" ID="399e9abe-d331-4fda-ad35-6c81cd2f00f4" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd1" />
+    <MetadataFile FileName="ActivationService6.xsd" MetadataType="Schema" ID="0c6eb8ba-bc15-4d52-8884-4510b93e8033" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd13" />
+    <MetadataFile FileName="ActivationService7.xsd" MetadataType="Schema" ID="82329779-434d-4b04-8ccc-34d0653d53e9" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd8" />
+    <MetadataFile FileName="ActivationService8.xsd" MetadataType="Schema" ID="1b069b31-7992-4e22-8644-9b254a449a0e" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd4" />
+    <MetadataFile FileName="ActivationService9.xsd" MetadataType="Schema" ID="d916f974-a0cb-4e2b-8645-4fea9f0ea2e6" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd0" />
+    <MetadataFile FileName="ActivationService10.xsd" MetadataType="Schema" ID="6fe69f83-1f99-4b42-9533-1241c49a8e40" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd14" />
+    <MetadataFile FileName="ActivationService11.xsd" MetadataType="Schema" ID="965b78bc-fda7-46a1-a02f-8b6c4cb73f40" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd10" />
+    <MetadataFile FileName="ActivationService.disco" MetadataType="Disco" ID="a7837190-399c-4947-966d-1d3458c3f1ea" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?disco" />
+    <MetadataFile FileName="ActivationService12.xsd" MetadataType="Schema" ID="47c792a5-5ccf-4a91-9fcf-b46852cf610d" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd7" />
+    <MetadataFile FileName="ActivationService13.xsd" MetadataType="Schema" ID="e396c561-9803-4b85-92b2-817d6b770388" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd3" />
+    <MetadataFile FileName="ActivationService.wsdl" MetadataType="Wsdl" ID="f995c3f8-2b3d-4a5c-be01-95677b51d318" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?wsdl" />
+    <MetadataFile FileName="ActivationService14.xsd" MetadataType="Schema" ID="fbff24ff-f133-496e-a383-c65cef1931ea" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd11" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

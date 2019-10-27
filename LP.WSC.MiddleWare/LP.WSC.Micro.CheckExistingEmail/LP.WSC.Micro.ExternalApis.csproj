@@ -102,16 +102,15 @@
     <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.activateOrderResult.datasource" />
     <Content Include="packages.config" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
-    <None Include="Service References\AddToQueue\esbAddToQueue.xsd">
+    <None Include="Service References\AddToQueue\esbAddToQueue2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\AddToQueue\esbAddToQueue1.xsd">
+    <None Include="Service References\AddToQueue\esbAddToQueue21.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\AddToQueue\SCesbAddToQueue.wsdl" />
+    <None Include="Service References\AddToQueue\SCesbAddToQueue1.wsdl" />
     <None Include="Service References\DeliveryCommunicator\configuration91.svcinfo" />
     <None Include="Service References\DeliveryCommunicator\configuration.svcinfo" />
-    <None Include="Service References\AddToQueue\esbAddToQueue.disco" />
     <None Include="Service References\AddToQueue\configuration91.svcinfo" />
     <None Include="Service References\AddToQueue\configuration.svcinfo" />
     <None Include="Service References\AddToQueue\Reference.svcmap">
@@ -140,6 +139,7 @@
     <None Include="Properties\PublishProfiles\ExternalApis.pubxml" />
     <None Include="Service References\PlanServices\configuration91.svcinfo" />
     <None Include="Service References\PlanServices\configuration.svcinfo" />
+    <None Include="Service References\AddToQueue\esbAddToQueue1.disco" />
     <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApis.PlanServices.CalculatePlanRecommendationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>

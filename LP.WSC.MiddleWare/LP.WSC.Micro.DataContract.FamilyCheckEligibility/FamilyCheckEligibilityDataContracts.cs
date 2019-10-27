@@ -69,6 +69,26 @@ namespace LP.WSC.Micro.DataContract.FamilyCheckEligibility
     {
         [DataMember]
         public bool IsEligible { set; get; }
+
+        [DataMember]
+        public string IDType { set; get; }
+
+        [DataMember]
+        public string CityId { set; get; }
+
+        [DataMember]
+        public string CityDescription { set; get; }
+
+        [DataMember]
+        public string NationalityId { set; get; }
+
+        [DataMember]
+        public string NationalityDescription { set; get; }
+
+        [DataMember]
+        public string IDNumber { set; get; }
+
+
     }
 
    

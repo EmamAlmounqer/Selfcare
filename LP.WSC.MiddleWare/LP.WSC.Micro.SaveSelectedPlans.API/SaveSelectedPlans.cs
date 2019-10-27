@@ -278,7 +278,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     {
                         DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
                         ResultCode priceResultCode;
-                        planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCode(RegID) } }, out priceResultCode);
+                        planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCode(RegID),MSISDN= bookednumber?.BookedNumber } ,Promotion=new PromotionRequest {PromotionId = userSelectedPlan.PromotionId??0 } }, out priceResultCode);
                         // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
 
                         if (priceResultCode.ErrorCode == "000")
@@ -358,6 +358,126 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             }
 
         }
+
+        //public List<SavedPlan> GetSavedPlansByMSISDN(int RegID, out int responseCode)
+        //{
+        //    List<int> planID;
+        //    var userSelectedPlan = new UserSelectedPlan();
+        //    string SRegID = RegID.ToString();
+        //    var UserSelectedBundle = new UserSelectedBundle();
+        //    //isPlansPaid = false;
+        //    SubscriptionType SubscriptionTypeobj = new SubscriptionType();
+        //    SavedPlan result = new SavedPlan();
+        //    result.Promotion = null;
+        //    PlanPrice planprice = null;
+        //    List<SavedPlan> SavedPlans = new List<SavedPlan>();
+        //    string deviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
+        //    if (RegID == 0 && string.IsNullOrWhiteSpace(deviceId))
+        //    {
+        //        responseCode = 3;
+        //        return new List<SavedPlan>();
+        //    }
+
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        Registration registration = db.Registration.FirstOrDefault(x => x.ID == RegID);
+        //        if (registration != null && !string.IsNullOrEmpty(registration.ProductCode))
+        //            result.ProductCode = registration.ProductCode;
+        //        userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID);
+        //        UserSelectedBundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == SRegID);
+        //        //isPlansPaid = db.ServicePayment.Any(x => x.ID == userSelectedPlan.ServicePaymentId && x.PaymentStatus ==  (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed && x.IsConfirmed == true);
+
+        //        var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+        //        if (bookednumber != null && bookednumber.PromotionID != null)
+        //            result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
+        //        if (userSelectedPlan != null)
+        //        {
+        //            result.Plans = GetAvailable(userSelectedPlan.SubscriptionTypeIDs, out planID);
+
+        //            using (POPlanServices Client = new POPlanServices())
+        //            {
+        //                DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
+        //                ResultCode priceResultCode;
+        //                planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCode(RegID), MSISDN = bookednumber.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, out priceResultCode);
+        //                // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
+
+        //                if (priceResultCode.ErrorCode == "000")
+        //                {
+        //                    result.DiscountedPrice = (float)planprice.NetCost;
+        //                    result.DiscountPercentage = (float)planprice.DiscountPercent;
+        //                    result.DiscountValue = (float)planprice.DiscountAmount;
+        //                    result.OriginalPrice = (float)planprice.NetCost;
+        //                    result.OriginalPriceVATExc = planprice.NetCostVATExc;
+        //                    result.VATPercentage = planprice.VATPercentage;
+        //                    result.DiscountedPriceVATExc = planprice.NetCostVATExc;
+
+
+        //                    if (planprice.Promotions != null && planprice.Promotions.Count > 0)
+        //                    {
+        //                        result.PlanPromotions = new List<Promotions>();
+        //                        planprice.Promotions.ForEach(p =>
+        //                        {
+        //                            if (p.PromotionDTO != null)
+
+        //                            {
+        //                                result.PlanPromotions.Add(new Promotions() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-") });
+        //                            }
+        //                        });
+        //                    }
+
+        //                }
+
+        //            }
+        //            result.ID = "0";
+        //            result.IsBundle = false;
+        //            SavedPlans.Add(result);
+        //            responseCode = 0;
+        //            return SavedPlans;
+
+
+        //        }
+        //        else if (UserSelectedBundle != null)
+        //        {
+        //            var savebundle = GetPreDefinedBundles(null, UserSelectedBundle.IsDiscounted);
+        //            var selectedBundle = savebundle.FirstOrDefault(x => x.ID == int.Parse(UserSelectedBundle.BundleID));
+        //            result.Plans = new List<SubscriptionType>();
+        //            string response = string.Empty;
+        //            foreach (var item in selectedBundle.Plan)
+        //            {
+        //                var AvailablePlans = GetAvailablePlans(Plan_Type, out response).AvailablePlans.First(p => p.Name == item.Name);
+        //                SubscriptionTypeobj = new SubscriptionType();
+        //                SubscriptionTypeobj.Name = item.Name;
+        //                SubscriptionTypeobj.Type = item.Type;
+        //                SubscriptionTypeobj.Value = item.Value;
+        //                SubscriptionTypeobj.Unit = item.Unit;
+        //                SubscriptionTypeobj.Validity = "N/A";
+        //                SubscriptionTypeobj.Price = AvailablePlans.Price;
+        //                SubscriptionTypeobj.ID = AvailablePlans.ID;
+        //                result.Plans.Add(SubscriptionTypeobj);
+        //            }
+        //            result.OriginalPrice = float.Parse(selectedBundle.OriginalPrice.ToString());
+        //            result.DiscountValue = float.Parse(selectedBundle.DiscountValue.ToString());
+        //            result.DiscountPercentage = float.Parse(selectedBundle.DiscountPercentage.ToString());
+        //            result.DiscountedPrice = float.Parse(selectedBundle.DiscountedPrice.ToString());
+        //            result.ID = selectedBundle.ID.ToString();
+        //            result.IsBundle = true;
+
+        //            if (bookednumber != null && bookednumber.PromotionID != null)
+        //                result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
+        //            SavedPlans.Add(result);
+        //            responseCode = 0;
+        //            return SavedPlans;
+        //        }
+
+        //        else
+        //        {
+        //            responseCode = 0;
+        //            SavedPlans.Add(result);
+        //            return SavedPlans;
+        //        }
+        //    }
+
+        //}
         #region-----------------AvailablePlans----------------------
         /// <summary>
         /// Get Available
@@ -749,6 +869,99 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         PriceWithoutPlan = vanity.PriceWithoutPlan,
                         SimPrice = vanity.PriceWithoutPlan - vanity.Price,
                         IsMNP=number.IsMNP
+                    };
+
+                    if (vanity.PromotionID != 0)
+                    {
+                        using (POPlanServices planServices = new POPlanServices())
+                        {
+                            ResultCode code = new ResultCode();
+                            List<Service> services = planServices.GetServices(new ServiceRequest { ProductCode = 1, Promotion = new PromotionRequest { PromotionId = vanity.PromotionID, PromotionDetails = new Dictionary<string, string> { { "VanityLevelID", vanity.Id.ToString() } }, } }, out code);
+                            if (services != null && services.Count > 0)
+                            {
+                                string validty = services[0].Promotions[0].RenewablePackage.TotalRenewals.ToString() + " " + (services[0].DurationInDays == 30 ? "Month" : "Day");
+                                foreach (Service service in services)
+                                {
+
+                                    SubscriptionType promotion = new SubscriptionType();
+                                    string unit = "";
+                                    int value = ConverterByUnit(service.Unit, service.InitialValue, out unit);
+                                    promotion.ID = service.Id;
+                                    promotion.Price = float.Parse(service.Cost.ToString());
+                                    promotion.SubscriptionID = service.Id;
+                                    promotion.Validity = validty;
+                                    promotion.IsChangeBase = false;
+                                    promotion.Name = service.Name;
+                                    promotion.Type = service.ServiceType.ToString().Replace("_", "-");
+                                    promotion.Unit = unit;
+                                    promotion.Value = value;
+                                    promotion.ChargingType = service.ChargingType.ToString();
+
+                                    plans.Add(promotion);
+                                    //}
+                                }
+                            }
+                        }
+                    }
+
+                    //foreach (VanityLevelPromotions promo in vanity.VanityLevelPromotions)
+                    //{
+                    //    SubscriptionType plan = new SubscriptionType();
+                    //    plan.ID = promo.ID;
+                    //    plan.Name = promo.Name;
+                    //    plan.Price = float.Parse(promo.Price.ToString());
+                    //    plan.Type = promo.Type;
+                    //    plan.Unit = promo.Unit;
+                    //    plan.Validity = promo.Validity;
+                    //    plan.Value = double.Parse(promo.Value);
+                    //    plan.ChargingType = promo.ChargingType;
+                    //    plan.SubscriptionID = promo.SubscriptionID;
+                    //    plans.Add(plan);
+                    //}
+
+                    response.Add(bookedNumber);
+                    //};
+
+                }
+
+            }
+            promotions = plans;
+            return response;
+        }
+
+        public List<BookedNumber> GetNumberDetailsByMSISDN(int RegId, out List<SubscriptionType> promotions, out bool isPlanPaid)
+        {
+            List<Booked_Numbers> numbers = new List<Booked_Numbers>();
+            List<BookedNumber> response = new List<BookedNumber>();
+
+            VanityLevels vanity = new VanityLevels();
+
+            List<SubscriptionType> plans = new List<SubscriptionType>();
+
+            using (WSCEntities context = new WSCEntities())
+            {
+                //POPlanServices.ResultCode resultCode = new POPlanServices.ResultCode();
+                numbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit) && (x.BookingExpiryDate > DateTime.Now || x.BookingExpiryDate == null)).ToList<Booked_Numbers>();
+                if (context.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) /*|| Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(numbers.FirstOrDefault()?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value)*/)
+                    isPlanPaid = true;
+                else
+                    isPlanPaid = false;
+
+                //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
+
+
+                foreach (Booked_Numbers number in numbers)
+                {
+                    vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
+                    BookedNumber bookedNumber = new BookedNumber()
+                    {
+                        MSISDN = number.BookedNumber,
+                        VanityLevelID = vanity.VanityID,
+                        Cateogry = vanity.VanitLevel,
+                        Price = vanity.Price,
+                        PriceWithoutPlan = vanity.PriceWithoutPlan,
+                        SimPrice = vanity.PriceWithoutPlan - vanity.Price,
+                        IsMNP = number.IsMNP
                     };
 
                     if (vanity.PromotionID != 0)

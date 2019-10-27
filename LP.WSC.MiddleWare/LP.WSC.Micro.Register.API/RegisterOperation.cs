@@ -106,7 +106,7 @@ namespace LP.WSC.Micro.Register.API
                     productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
                     string prodactcode = productList.FirstOrDefault().ProductCode.ToString();
 
-                    reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email.Trim() == "");
+                    reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID &&  p.Email.Trim() == "" );
                     if (reg == null)
                     {
                         reg = new Registration()

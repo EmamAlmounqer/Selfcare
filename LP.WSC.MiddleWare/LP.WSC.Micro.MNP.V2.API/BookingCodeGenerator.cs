@@ -6,7 +6,7 @@ using System.Web;
 
 using System.Text;
 
-namespace LP.WSC.Micro.MNP.API
+namespace LP.WSC.Micro.MNP.V2.API
 {
     public static class BookingCodeGenerator
     {

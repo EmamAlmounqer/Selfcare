@@ -17,10 +17,10 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API.Controllers
     {
         [Route("FamilyCheckEligibility")]
         [HttpPost]
-        public FamilyCheckEligibilityResponse FamilyCheckEligibility(string msisdn)
+        public FamilyCheckEligibilityResponse FamilyCheckEligibility()
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> {   };
 
             FamilyCheckEligibilityResponse returnParam = new FamilyCheckEligibilityResponse();
             WebAPIResponse faildresponse;
@@ -30,7 +30,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API.Controllers
                 {
                     using (FamilyCheckEligibilityOperation familyCheckEligibilityOperation = new FamilyCheckEligibilityOperation())
                     {
-                        returnParam = familyCheckEligibilityOperation.FamilyCheckEligibility(msisdn);
+                        returnParam = familyCheckEligibilityOperation.FamilyCheckEligibility();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "FamilyCheckEligibility");
                     }

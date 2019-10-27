@@ -329,6 +329,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2.Controllers
 
             var param = new Dictionary<string, object>();
             param.Add("CVV", CVV);
+            param.Add("process", process);
             var outParam = new Dictionary<string, object>();
 
             Core.General.ResponseResult returnParam = new ResponseResult();

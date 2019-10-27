@@ -80,12 +80,12 @@ namespace LP.WSC.Micro.Family.Cart
                         if (userAddonDetails != null && threshold != null)
                         {
                             bookedNumber.IsMonthlyTopup = true;
-                            bookedNumber.Allowance = Convert.ToInt32(userAddonDetails.Value);
+                            bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails.Value);
                         }
                         else if (userAddonDetails != null)
                         {
                             bookedNumber.IsMonthlyTopup = false;
-                            bookedNumber.Allowance = Convert.ToInt32(userAddonDetails.Value);
+                            bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails.Value);
                         }
                         else
                         {

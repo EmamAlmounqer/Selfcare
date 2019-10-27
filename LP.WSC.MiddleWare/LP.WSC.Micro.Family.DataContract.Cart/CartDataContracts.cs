@@ -43,6 +43,8 @@ namespace LP.WSC.Micro.DataContract.Cart
         public decimal DevicePrice { set; get; }
         [DataMember]
         public string DeviceToken { set; get; }
+        [DataMember]
+        public decimal SimPrice { set; get; }
     }
 
 
@@ -102,4 +104,36 @@ namespace LP.WSC.Micro.DataContract.Cart
     //    public decimal PriceWithoutPlan { set; get; }
 
     //}
+
+    [Serializable]
+    [DataContract]
+    public class FamilyPendingReservationRsponse : ReturnResponse
+    {
+        [DataMember]
+        public List<FamilyBookedNumber> ListResult { set; get; }
+        public FamilyPendingReservationRsponse()
+            : base()
+        {
+            ListResult = new List<FamilyBookedNumber>();
+        }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class FamilyBookedNumber
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public int Status { set; get; }
+        [DataMember]
+        public string IMSI { set; get; }
+        [DataMember]
+        public bool IsEsim { set; get; }
+        [DataMember]
+        public bool IsSimAttached { set; get; }
+        [DataMember]
+        public bool IsDelivered { set; get; }
+
+    }
 }

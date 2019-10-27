@@ -24,6 +24,5 @@ namespace LP.WSC.DataAccess
         public Nullable<bool> CountableForBlocking { get; set; }
     
         public virtual SCChannels SCChannels { get; set; }
-        public virtual SCModules SCModules { get; set; }
     }
 }

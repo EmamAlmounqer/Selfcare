@@ -16,6 +16,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
         private string InitialReserveUsingdeviceIdPeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReserveUsingdeviceIdPeriod"];
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
+        private string InitialReserveAfterAccountCreation = System.Configuration.ConfigurationManager.AppSettings["InitialReserveAfterAccountCreation"];
         public ReservationResponse Reservation(string MSISDN, string lang)
         {
             ReservationResponse Result = new ReservationResponse();
@@ -282,6 +283,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
         {
             NumberBooking numberBookingObj = new NumberBooking();
             string SessionId = (string)HttpClientContext.Get("APISessionId");
+
             DateTime InitialexpiryDate = numberBookingObj.Intervalfun(InitialReservePeriod);
             booleanResult Result = new booleanResult();
             //try
@@ -291,6 +293,9 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 string Regid = context.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionId && x.APIKey == "RegId").APIValue;
                 int RegidInt = int.Parse(Regid);
                 var bookedNumber = context.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegId == RegidInt && x.ReservationStatus == 1);
+                string userEmail = bookedNumber.Registration.Email;
+                string UsePassword = bookedNumber.Registration.Password;
+                if(userEmail !=null && UsePassword!=null) InitialexpiryDate = numberBookingObj.Intervalfun(InitialReserveAfterAccountCreation);
                 if (bookedNumber != null)
                 {
                     bookedNumber.BookingExpiryDate = InitialexpiryDate;

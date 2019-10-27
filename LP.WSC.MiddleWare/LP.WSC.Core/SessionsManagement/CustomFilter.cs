@@ -172,12 +172,6 @@ namespace LP.WSC.Core.SessionsManagement
             if (operationName == null)
                 return null;
 
-
-
-
-
-
-
             var MethodName = operationName;
 
             VMKSAAuthentication auth = null;
@@ -455,7 +449,7 @@ namespace LP.WSC.Core.SessionsManagement
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("WebQREmail")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("WebQREmail"));
 
-                    if (!string.IsNullOrEmpty(HttpClientContext.Get("BuyInStore")))
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("PayInStore")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("BuyInStore"));
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("Attachment_Filename")))

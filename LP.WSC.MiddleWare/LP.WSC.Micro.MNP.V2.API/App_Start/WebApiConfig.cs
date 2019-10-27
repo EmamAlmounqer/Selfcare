@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
 
-namespace LP.WSC.Micro.MNP.API
+namespace LP.WSC.Micro.MNP.V2.API
 {
     public static class WebApiConfig
     {

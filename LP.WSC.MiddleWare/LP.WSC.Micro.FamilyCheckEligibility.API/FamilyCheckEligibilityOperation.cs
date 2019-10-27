@@ -13,7 +13,7 @@ using LP.WSC.DataAccess;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System.Configuration;
-
+using LP.WSC.Core.Utilites;
 
 namespace LP.WSC.Micro.FamilyCheckEligibility.API
 {
@@ -21,59 +21,78 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
     {
         string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
 
-        public FamilyCheckEligibilityResponse FamilyCheckEligibility(string msisdn)
+        public FamilyCheckEligibilityResponse FamilyCheckEligibility()
         {
             FamilyCheckEligibilityResponse familyCheckEligibilityResponse = new FamilyCheckEligibilityResponse();
+            int MainAccountRegid = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            string lang = HttpClientContext.Get("Lang").ToLower();
+            LP.WSC.Micro.FamilyCheckEligibility.API.ActivationService.EngineLanguage language;
 
-            if (!msisdn.StartsWith(COUNTRY_CODE))
+            if (MainAccountRegid != 0)
             {
-                msisdn = COUNTRY_CODE + msisdn;
-            }
-
-            SubscribtionData subscribtionDetails = null;
-            int result = NobillCustomerDetails.GetSubscribtionData(msisdn, out subscribtionDetails);
-
-            if (subscribtionDetails != null)
-            {
-                string accountNumber = subscribtionDetails.account_number;
-
-                // GetCustomerDetails(accountNumber)
-
-                if (true) //customerDetailsResponse != null
+                WSCEntities db = new WSCEntities();
+                Booked_Numbers MainAccountMSISD = db.Booked_Numbers.FirstOrDefault(x => x.RegId == MainAccountRegid && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 );
+                if (MainAccountMSISD != null)
                 {
-                    //Api that returns idNumber, idType, nationalityID and cityID
+                    SubscribtionData subscribtionDetails = null;
+                    int result = NobillCustomerDetails.GetSubscribtionData(MainAccountMSISD.BookedNumber, out subscribtionDetails);
 
-                    if (true) //apiResponse != null
+                    if (result == 0)
                     {
-                        string idNumber = string.Empty;  //Set IDNumber
-                        string idType = string.Empty;  //Set IDType
-                        string nationalityID = string.Empty; //Set NationalityID
+                        string accountNumber = subscribtionDetails.account_number;
 
                         using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                         {
-                            var eligibilityServiceRequest = new ActivationService.EligibilityServiceRequest
+                            try
                             {
-                                IDNumber = idNumber,
-                                IDType = idType,
-                                NationalityCode = nationalityID,
-                                SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid
-                            };
+                                if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
+                                else language = ActivationService.EngineLanguage.Local;
+                                var checkEligibilityServiceRequest = new ActivationService.CheckEligibilityServiceByMSISDNRequest
+                                {
+                                    MSISDN = MainAccountMSISD.BookedNumber,
+                                    NobillAccountNumber = accountNumber,
+                                    SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid,
+                                    Language = language
+                                };
+                                ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityResponse = client.CheckEligibilityServiceByMSISDN(checkEligibilityServiceRequest);
 
-                            var checkEligibility = client.CheckEligibilityService(eligibilityServiceRequest);
-
-                            familyCheckEligibilityResponse.IsEligible = checkEligibility.IsEligible;
-                            familyCheckEligibilityResponse.Response.Code = int.Parse(checkEligibility.ResponseCode);
-                            familyCheckEligibilityResponse.Response.IsSuccess = true;
+                                familyCheckEligibilityResponse.IsEligible = CheckEligibilityResponse.IsEligible;
+                                familyCheckEligibilityResponse.NationalityId = CheckEligibilityResponse.NationalityCode;
+                                familyCheckEligibilityResponse.IDType = CheckEligibilityResponse.IDType;
+                                familyCheckEligibilityResponse.IDNumber = CheckEligibilityResponse.IDNumber;
+                                familyCheckEligibilityResponse.CityId = CheckEligibilityResponse.CityID;
+                                familyCheckEligibilityResponse.CityDescription = CheckEligibilityResponse.City;
+                                familyCheckEligibilityResponse.NationalityDescription = CheckEligibilityResponse.Nationality;
+                                
+                                familyCheckEligibilityResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return familyCheckEligibilityResponse;
+                            }
+                            catch (Exception ex)
+                            {
+                                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                                familyCheckEligibilityResponse.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                return familyCheckEligibilityResponse;
+                            }
                         }
-
                     }
+
+
+                    familyCheckEligibilityResponse.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return familyCheckEligibilityResponse;
+                }
+                else
+                {
+                    familyCheckEligibilityResponse.Response = (new ValidationMsg())[ResponseCode.NoActivation].Result;
+                    return familyCheckEligibilityResponse;
                 }
             }
+            else
+            {
+                familyCheckEligibilityResponse.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return familyCheckEligibilityResponse;
+            }
 
-            familyCheckEligibilityResponse.Response.Code = -8;
-            familyCheckEligibilityResponse.Response.IsSuccess = false;
-
-            return familyCheckEligibilityResponse;
         }
+
     }
 }

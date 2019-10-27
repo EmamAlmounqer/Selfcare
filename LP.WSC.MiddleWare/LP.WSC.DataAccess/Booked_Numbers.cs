@@ -68,10 +68,11 @@ namespace LP.WSC.DataAccess
         public string ProductCode { get; set; }
         public string DeviceIdentifier { get; set; }
         public bool IsDealerReg { get; set; }
-        public bool IsMNP { get; set; }
-        public int MNPStatusID { get; set; }
-        public Nullable<System.DateTime> MNPStatusUpdateTime { get; set; }
         public string MNPContactNumber { get; set; }
+        public Nullable<System.DateTime> MNPStatusUpdateTime { get; set; }
+        public int MNPStatusID { get; set; }
+        public bool IsMNP { get; set; }
+        public Nullable<int> DeliveryRequestId { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }
@@ -84,8 +85,10 @@ namespace LP.WSC.DataAccess
         public virtual ServicePayment ServicePayment { get; set; }
         public virtual PromoCode PromoCode { get; set; }
         public virtual Province Province1 { get; set; }
+        public virtual Registration Registration { get; set; }
         public virtual ReservationStatus ReservationStatus1 { get; set; }
         public virtual Salutation Salutation1 { get; set; }
+        public virtual VanityLevels VanityLevels { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -96,7 +99,5 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<ShipmentDetails> ShipmentDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Threshold> Threshold { get; set; }
-        public virtual Registration Registration { get; set; }
-        public virtual VanityLevels VanityLevels { get; set; }
     }
 }

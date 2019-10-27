@@ -27,24 +27,24 @@ namespace LP.WSC.Micro.CheckEligibility.API
                 else language = ActivationService.EngineLanguage.Local;
 
                 var Results = client.GetNationalityListByIDType(language, IdType);
-                    foreach (var result in Results)
+                foreach (var result in Results)
+                {
+                    ListOfNationalities ListOfNationalitie = new ListOfNationalities()
                     {
-                        ListOfNationalities ListOfNationalitie = new ListOfNationalities()
-                        {
-                            Id = result.Code,
-                            Nationality = result.Name
-                        };
-                        ListOfNationalities.Add(ListOfNationalitie);
+                        Id = result.Code,
+                        Nationality = result.Name
+                    };
+                    ListOfNationalities.Add(ListOfNationalitie);
 
 
-                    }
+                }
 
             }
             Result.Nationalities = ListOfNationalities;
             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return Result;
         }
-   
+
 
         public CitiesResponse GetCities()
         {
@@ -116,7 +116,7 @@ namespace LP.WSC.Micro.CheckEligibility.API
 
                 }
 
-            }   
+            }
 
             Result.Types = ListOfTypes;
             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -146,7 +146,7 @@ namespace LP.WSC.Micro.CheckEligibility.API
                                 CityID = CityId
 
                             };
-                           
+
                         }
                         else
                         {
@@ -155,7 +155,7 @@ namespace LP.WSC.Micro.CheckEligibility.API
                             UserRegistration.CustomerEligibililty.NationalityID = NationalityID;
                             UserRegistration.CustomerEligibililty.CityID = CityId;
                         }
-                        
+
                         using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                         {
                             try
@@ -179,7 +179,7 @@ namespace LP.WSC.Micro.CheckEligibility.API
                             }
                         }
 
-                        
+
                     }
                     else
                     {

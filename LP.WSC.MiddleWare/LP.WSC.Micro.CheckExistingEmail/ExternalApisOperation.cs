@@ -55,8 +55,7 @@ namespace LP.WSC.Micro.ExternalApis
 
             return Response;
         }
-
-
+        
         public SavedPlanResponse GetSavesdPlan(string MSISDN)
         {
             SavedPlanResponse Response = new SavedPlanResponse();
@@ -84,6 +83,23 @@ namespace LP.WSC.Micro.ExternalApis
             ExternalApis ExternalApisObj = new ExternalApis();
             int result = -1;
             Response.ListResult = ExternalApisObj.GetUserBookedNumbers(Email, out result);
+            if (result == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+        public BookedNumberResponseV2 GetUserBookedNumbersV2(string Email)
+        {
+            BookedNumberResponseV2 Response = new BookedNumberResponseV2();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int result = -1;
+            Response.ListResult = ExternalApisObj.GetUserBookedNumbersV2(Email, out result);
             if (result == 0)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -885,7 +901,7 @@ namespace LP.WSC.Micro.ExternalApis
                             LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}day.AutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-                            
+
                             //return Result;
                         }
 
@@ -894,7 +910,7 @@ namespace LP.WSC.Micro.ExternalApis
                             LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}day.WithoutAutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-                           
+
                         }
 
                         LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", bookedNumber.Email);
@@ -1138,7 +1154,7 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidCreditCard].Result;
             }
-          
+
             else if (responseCode == -5)
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
@@ -1147,7 +1163,7 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NoActivation].Result;
             }
-           
+
             else
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
@@ -1160,8 +1176,8 @@ namespace LP.WSC.Micro.ExternalApis
         //    booleanResult Results = new booleanResult();
         //    using (WSCEntities db = new WSCEntities())
         //    {
-        //        Booked_Numbers UpdateBookedNumberStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.IsMNP==true);
-        //        if(UpdateBookedNumberStatus!=null)
+        //        Booked_Numbers UpdateBookedNumberStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.IsMNP == true);
+        //        if (UpdateBookedNumberStatus != null)
         //        {
         //            UpdateBookedNumberStatus.MNPStatusID = statusId;
         //            db.SaveChanges();
@@ -1186,62 +1202,64 @@ namespace LP.WSC.Micro.ExternalApis
         //                    break;
         //            }
         //            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                
+
         //        }
         //        else
         //        {
-     
-        //            Results.Response= (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+
+        //            Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
         //        }
-
-        //}
-          
-        //    return Results;
-        //}
-
-        //public void MNPStatus(string MSISDN, int statusId)
-        //{
-        //    booleanResult Results = new booleanResult();
-        //    using (WSCEntities db = new WSCEntities())
-        //    {
-        //        Booked_Numbers UpdateBookedNumberStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.IsMNP == true);
-        //        if (UpdateBookedNumberStatus != null)
-        //        {
-        //            UpdateBookedNumberStatus.MNPStatusID = statusId;
-        //            db.SaveChanges();
-        //            switch (statusId)
-        //            {
-
-        //                case 2:
-        //                    HttpClientContext.Add("ResponseCode", "Rejected");
-        //                    HttpClientContext.Add("uniqueDeviceId", MSISDN);
-        //                    break;
-        //                case 3:
-        //                    HttpClientContext.Add("ResponseCode", "Activated");
-        //                    HttpClientContext.Add("uniqueDeviceId", MSISDN);
-        //                    break;
-        //                case 5:
-        //                    HttpClientContext.Add("ResponseCode", "Accepted");
-        //                    HttpClientContext.Add("uniqueDeviceId", MSISDN);
-        //                    break;
-        //                default:
-        //                    HttpClientContext.Add("ResponseCode", "Pending");
-        //                    HttpClientContext.Add("uniqueDeviceId", MSISDN);
-        //                    break;
-        //            }
-        //           // Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-
-        //        }
-        //        //else
-        //        //{
-
-        //        //   // Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-        //        //}
 
         //    }
 
-        //   // return Results;
+        //    return Results;
         //}
+
+        public void MNPStatus(string MSISDN, int statusId)
+        {
+            booleanResult Results = new booleanResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers UpdateBookedNumberStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.IsMNP == true);
+                if (UpdateBookedNumberStatus != null)
+                {
+                    UpdateBookedNumberStatus.MNPStatusID = statusId;
+                    UpdateBookedNumberStatus.MNPStatusUpdateTime = DateTime.Now;
+                    db.SaveChanges();
+                    switch (statusId)
+                    {
+
+                        case 2:
+                            HttpClientContext.Add("ResponseCode", "Rejected");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
+                        case 3:
+                            HttpClientContext.Add("ResponseCode", "Activated");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
+                        case 5:
+                            HttpClientContext.Add("ResponseCode", "Accepted");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
+                        default:
+                            HttpClientContext.Add("ResponseCode", "Pending");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
+                    }
+                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    
+                }
+                else
+                {
+
+                    Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                   
+                }
+
+            }
+
+            
+        }
 
         public booleanResult CancelInitialReservation(string MSISDN, string Email)
         {
@@ -1249,7 +1267,7 @@ namespace LP.WSC.Micro.ExternalApis
             var responseCode = new ResponseCode();
             var externalApi = new ExternalApis();
             response = externalApi.CancelInitialReservation(MSISDN, Email);
-           
+
             return response;
         }
 
@@ -1260,13 +1278,13 @@ namespace LP.WSC.Micro.ExternalApis
             var externalApi = new ExternalApis();
             response = externalApi.ExtendNumberReservation(MSISDN, Email, ExtensionPeriodinDays);
 
-            
+
             return response;
         }
 
-        public BookedNumberResponse GetAllUserBookedNumbers(string Email)
+        public BookedNumberResponseV2 GetAllUserBookedNumbers(string Email)
         {
-            BookedNumberResponse Response = new BookedNumberResponse();
+            BookedNumberResponseV2 Response = new BookedNumberResponseV2();
             ExternalApis ExternalApisObj = new ExternalApis();
             int result = -1;
             Response.ListResult = ExternalApisObj.GetAllUserBookedNumbers(Email, out result);
@@ -1281,6 +1299,32 @@ namespace LP.WSC.Micro.ExternalApis
             return Response;
         }
 
+        //public BookedNumberResponseV2 GetAllUserBookedNumbersV2(string Email)
+        //{
+        //    BookedNumberResponseV2 Response = new BookedNumberResponseV2();
+        //    ExternalApis ExternalApisObj = new ExternalApis();
+        //    int result = -1;
+        //    Response.ListResult = ExternalApisObj.GetAllUserBookedNumbersV2(Email, out result);
+        //    if (result == 0)
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //    }
+        //    else
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+        //    }
+        //    return Response;
+        //}
+
+        public booleanResult ReBookExpiredNumber(string expiredNumber, string email, int extensionPeriodinDays)
+        {
+            booleanResult response = new booleanResult();
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            response = externalApi.ReBookExpiredNumber(expiredNumber, email, extensionPeriodinDays);
+
+            return response;
+        }
     }
 }
 

@@ -25,6 +25,7 @@ namespace LP.WSC.Micro.Family.V2
     public class NumberBooking_Reservation
     {
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
+        private string InitialReservePeriodBeforConfirm = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriodBeforConfirm"];
         private string InitialReserveUsingdeviceIdPeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReserveUsingdeviceIdPeriod"];
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string ReservationCustomerNumber = System.Configuration.ConfigurationManager.AppSettings["RESERVATION_CUSTOMERNO"];
@@ -484,19 +485,7 @@ namespace LP.WSC.Micro.Family.V2
                 }
             }
 
-            if (!isUserHaveEmail)
-            {
-                InitialexpiryDate = Intervalfun(InitialReserveUsingdeviceIdPeriod);
-                HttpClientContext.Add("InitialReservePeriod", InitialReserveUsingdeviceIdPeriod);
-                HttpClientContext.Add("ResponseCode", "9");
-            }
-            else
-            {
-                InitialexpiryDate = Intervalfun(InitialReservePeriod);
-                HttpClientContext.Add("InitialReservePeriod", InitialReservePeriod);
-                HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
-
-            }
+            
             string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
             string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
             if (process.ToLower() == "family")
@@ -513,6 +502,22 @@ namespace LP.WSC.Micro.Family.V2
             else
             {
                 process = "iot_onboarding";
+            }
+
+            if (!isUserHaveEmail)
+            {
+                InitialexpiryDate = Intervalfun(InitialReserveUsingdeviceIdPeriod);
+                HttpClientContext.Add("InitialReservePeriod", InitialReserveUsingdeviceIdPeriod);
+                HttpClientContext.Add("ResponseCode", "9");
+            }
+            else
+            {
+
+                if (IsRandomNumber && process!= "iot_onboarding") InitialexpiryDate = Intervalfun(InitialReservePeriodBeforConfirm);
+                else InitialexpiryDate = Intervalfun(InitialReservePeriod);
+                HttpClientContext.Add("InitialReservePeriod", InitialReservePeriod);
+                HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
+
             }
             HttpClientContext.Add("BookedNumber", MSISDN);
             POPlanServices client = new POPlanServices();

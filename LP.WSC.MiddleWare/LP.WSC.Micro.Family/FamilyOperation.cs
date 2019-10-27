@@ -675,7 +675,7 @@ namespace LP.WSC.Micro.Family
                
                 List<string> UsersEmails = userEmail.Select(x => x.Email).ToList<string>();
                 List<int> UserRegIds= userEmail.Select(x => x.RegId??0).ToList<int>();
-                UsersRegistrationDetails = db.Registration.Where(x => UsersEmails.Contains(x.Email) &&   UserRegIds.Contains(x.ID)).ToList<Registration>();
+                UsersRegistrationDetails = db.Registration.Where(x => UsersEmails.Contains(x.Email) && UserRegIds.Contains(x.ID)).ToList<Registration>();
                 string msisdn1;
                 foreach (string msisdn in MSISDN)
                 {
@@ -734,7 +734,8 @@ namespace LP.WSC.Micro.Family
                             // Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
                             if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) || (number.ReservationStatus == (int)ReservationType.commit && number.IsDealerReg == true) && (number.Registration.Email.Equals(UserEmail.Email, StringComparison.CurrentCultureIgnoreCase) || number.RegId == regId))
                                 {
-                                    responseCode = NumberBookingAPIs.UnReserveNumber(msisdn);
+                                if (!userEmail.Any(x => x.IsMNP)) responseCode = NumberBookingAPIs.UnReserveNumber(msisdn);
+                                else responseCode = 0;
                                     if (responseCode == 0)
                                     {
                                         try
@@ -911,8 +912,7 @@ namespace LP.WSC.Micro.Family
                 return Result;
             }
         }
-
-
+        
         public booleanResult RemoveAllMSISDN(List<Booked_Numbers> MSISDN,int FatherRegidInt)
         {
             
