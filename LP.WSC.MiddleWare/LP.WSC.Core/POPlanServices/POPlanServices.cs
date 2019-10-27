@@ -8,6 +8,7 @@ using System.Linq;
 using System.ServiceModel;
 using System.Text;
 using System.Threading.Tasks;
+using LP.WSC.Core.PlanServices;
 
 namespace LP.WSC.Core.POPlanServices
 {
@@ -355,6 +356,11 @@ namespace LP.WSC.Core.POPlanServices
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
             }
             return planPrice;
+        }
+
+        public void Subscribe(PlanServices.SubscribeRequest subscribeRequest, out object resultCode)
+        {
+            throw new NotImplementedException();
         }
 
         public void ChangeNextPlans(string MSISDN, List<int> serviceIds, DateTime? changeDate, int productCode, int packageTypeId, out ResultCode resultCode)

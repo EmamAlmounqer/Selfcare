@@ -364,7 +364,7 @@ namespace LP.WSC.Micro.Register.API
                     //    result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
                     //    return result;
                     //}
-                    //reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email.Trim() == "");
+                    //reg = db.Registration.FirstOrDefault(p => p.DeviceId ==                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              && p.Email.Trim() == "");
                     //if (reg == null)
                     //{
                     if (!MSISDN.StartsWith(COUNTRY_CODE))

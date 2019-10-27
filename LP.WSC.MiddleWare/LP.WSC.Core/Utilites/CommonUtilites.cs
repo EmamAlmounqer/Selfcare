@@ -1695,7 +1695,7 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
-
+                                
                                 break;
                             case (int)FlowStatusFlags.IsVip:
                                   flowStatusFlags.Add(item.FlagsName, false);
@@ -3289,9 +3289,9 @@ namespace LP.WSC.Core.Utilites
         HasPendingIoTReservation = 43,
         [EnumMember]
         PayInStore = 44,
+       
 
-
-
+        
 
 
 
@@ -3803,11 +3803,12 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         ActivationSIM = 5,
         [EnumMember]
-        LostSIMAndReactivate = 8,
+        SIMOnly = 6,
         [EnumMember]
         CustomerHasSIM = 7,
         [EnumMember]
-        SIMOnly = 6,
+        LostSIMAndReactivate = 8,
+
     }
 
     [Serializable]

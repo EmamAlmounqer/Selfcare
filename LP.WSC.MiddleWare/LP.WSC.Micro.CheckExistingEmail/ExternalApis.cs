@@ -2101,7 +2101,7 @@ namespace LP.WSC.Micro.ExternalApis
                     DeliveryInfo.DriverArrivingETA = item.DriverArrivingETA.HasValue ? item.DriverArrivingETA.ToString() : string.Empty;
                     DeliveryInfo.DeliveryRequestType = item.OperationType != null ? Enum.GetName(typeof(Core.Utilites.OperationType), item.OperationType.HasValue ? item.OperationType.Value : (int)Core.Utilites.OperationType.ActivationSIM) : string.Empty;
                     DeliveryInfo.CourierPartner = item.CourierID != null ? Enum.GetName(typeof(CourierType), item.CourierID.HasValue ? item.CourierID.Value : (int)CourierType.Carry) : string.Empty;
-                    DataAccess.DeliveryTrackingStatus DeliveryTrackingStatus = db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == item.CareemBookingID);
+                    DataAccess.DeliveryRequestTracking DeliveryTrackingStatus = item.DeliveryRequestTracking.OrderByDescending(p => p.DateTime).FirstOrDefault();//db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == item.CareemBookingID);
                     if (DeliveryTrackingStatus != null)
                     {
                         DeliveryInfo.CurrentDeliveryStatus = DeliveryTrackingStatus.Status;

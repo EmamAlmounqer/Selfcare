@@ -83,7 +83,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
                         responseCode = (int)ResponseCode.InvalidMSISDN;
                         return new SubmitFamilyTransactionOnlinePaymentResult();
                     }
-                    
+
 
                     var cartResponse = JsonConvert.DeserializeObject<CartSummary>(response.Content);
 
@@ -212,6 +212,13 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
                         paymentonetimeresults.Response.ErrorMessage = paymentresponse.NCERROR;
                         db.SaveChanges();
                         responseCode = (int)ResponseCode.Thecardisalreadyinuse;
+                        return paymentonetimeresults;
+                    }
+                    else if (string.IsNullOrWhiteSpace(paymentresponse?.Acquirer_Response_Code))
+                    {
+                        paymentonetimeresults.Response.ErrorMessage = paymentresponse.Acquirer_Response_Code;
+                        db.SaveChanges();
+                        responseCode = paymentgateway.AcurierPaymnetResponseCode(paymentresponse.Acquirer_Response_Code);
                         return paymentonetimeresults;
                     }
                     else

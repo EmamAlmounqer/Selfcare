@@ -49,7 +49,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
             if (!customerHasSIM)
             {
 
-                if (operation != (int)Core.Utilites.OperationType.ActivationSIM && operation != (int)Core.Utilites.OperationType.VerificationOnly && operation != (int)Core.Utilites.OperationType.LostSIM)
+                if (operation != (int)Core.Utilites.OperationType.ActivationSIM && operation != (int)Core.Utilites.OperationType.VerificationOnly && operation != (int)Core.Utilites.OperationType.LostSIM && operation != (int)Core.Utilites.OperationType.SIMOnly)
                 {
                     LP.WSC.Core.Logs.Logs.CourierErrorLogs("ConfirmDeliverSIMNow", "Invalid operation Type.", null);
                     Response_Code = "-3";
@@ -143,7 +143,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     {
                         int product_id = defaultProductID == 0 ? ProductsResponseobj.products.OrderBy(x => x.display_order).FirstOrDefault().product_id : defaultProductID;
                         TimeResponseobj = Client.GetETAInformation(latitude, longitude, product_id, regId);
-                        if (string.IsNullOrEmpty(TimeResponseobj.code))
+                        if (string.IsNullOrEmpty(TimeResponseobj?.code))
                         {
                             if (TimeSpan.FromSeconds(TimeResponseobj.times[0].eta).TotalMinutes > Convert.ToInt32(DeliveryETA))
                             {

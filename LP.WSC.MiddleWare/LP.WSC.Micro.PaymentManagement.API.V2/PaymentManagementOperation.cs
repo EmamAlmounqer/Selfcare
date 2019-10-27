@@ -63,11 +63,11 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
                     result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
                 else if (resultCode == -6)
                     result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
-                else if (resultCode == -7)
+                else if (resultCode == -10)
                     result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
                 else if (resultCode == -12)
                     result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
-                else if (resultCode == -8)
+                else if (resultCode == -30)
                     result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
                 else if (resultCode == -9)
                     result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
@@ -79,6 +79,12 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
                     result.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
                 else if (resultCode == -14)
                     result.Response = (new ValidationMsg())[ResponseCode.CustomerNotAllowedToSubscribeServiec].Result;
+                else if (resultCode == -40)
+                    result.Response = (new ValidationMsg())[ResponseCode.WrongCardInfo].Result;
+                else if (resultCode == -50)
+                    result.Response = (new ValidationMsg())[ResponseCode.CardExpired].Result;
+                else if (resultCode == -60)
+                    result.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
                 else
                     result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             }
