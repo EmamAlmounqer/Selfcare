@@ -235,7 +235,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
 
                         };
                         responsecode = TrackInformationResponseobj.code;
-                        if (deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed && GetDeliverSIMTripTrackingobj.Status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && deliveryRequest.RequestDateTime.AddSeconds(Convert.ToInt32(NoDeliveryFoundWaitInSec)) > DateTime.Now)
+                        if (deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed && GetDeliverSIMTripTrackingobj.Status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() /*&& deliveryRequest.RequestDateTime.AddSeconds(Convert.ToInt32(NoDeliveryFoundWaitInSec)) > DateTime.Now*/)
                         {
                             GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.CanceledByDriver.ToString();
                             return GetDeliverSIMTripTrackingobj;

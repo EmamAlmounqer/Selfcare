@@ -375,9 +375,6 @@
     <Compile Include="MethodTrace.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="MethodTrace_20191013.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="MNPChangeNumberLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -527,9 +524,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="RegistrationStatus.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Registrations_bkp_5_July.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="RegistrationUserProfile.cs">

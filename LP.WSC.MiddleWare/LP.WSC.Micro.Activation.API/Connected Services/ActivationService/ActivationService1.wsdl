@@ -9,21 +9,21 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/System" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/DataAccess.Models" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClasses" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" />
-      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/Integration" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/System" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/DataAccess.Models" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClasses" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" />
+      <xsd:import schemaLocation="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc?xsd=xsd14" namespace="http://schemas.datacontract.org/2004/07/Integration" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IActivationService_Activate_InputMessage">
@@ -1915,9 +1915,9 @@
   </wsdl:binding>
   <wsdl:service name="ActivationService">
     <wsdl:port name="WSHttpBinding_IActivationService" binding="tns:WSHttpBinding_IActivationService">
-      <soap12:address location="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc" />
+      <soap12:address location="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc" />
       <wsa10:EndpointReference>
-        <wsa10:Address>http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc</wsa10:Address>
+        <wsa10:Address>http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc</wsa10:Address>
       </wsa10:EndpointReference>
     </wsdl:port>
   </wsdl:service>

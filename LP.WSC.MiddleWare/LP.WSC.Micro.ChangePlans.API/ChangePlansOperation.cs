@@ -393,13 +393,15 @@ namespace LP.WSC.Micro.ChangePlans.API
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                 using (WSCEntities db = new WSCEntities())
                 {
-                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId);
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId && p.ReservationStatus==3 && p.BookingStatus==1);
                     regId = Convert.ToInt32(number.RegId);
                     if (number == null)
                     {
                         result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                         return result;
                     }
+                   
+                  
                 }
                 booleanResult _IsUpgradePlan = new booleanResult();
                 _IsUpgradePlan = changePlans.IsUpgradePlan(MSISDN, DistinationPlanIds, out PIsUpgradePlanresult, out IsUpgradePlancode);

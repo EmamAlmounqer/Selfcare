@@ -51,6 +51,15 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [DataMember]
         public PromotionV5 Promotion { set; get; }
     }
+
+    public class RedeemPromoCodeResults : ReturnResponse
+    {
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public string Value { set; get; }
+    }
+
     [Serializable]
     [DataContract]
     public class PromotionV5
@@ -151,5 +160,20 @@ namespace LP.WSC.Micro.DataContract.Promotion
         SignUp=1,
         AfterSales=2,
         ALL=3
+    }
+
+    [Serializable]
+    [DataContract]
+    public class booleanResult : ReturnResponse
+    {
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetPromoResult : ReturnResponse
+    {
+        [DataMember]
+        public string PromoCode { get; set; }
     }
 }

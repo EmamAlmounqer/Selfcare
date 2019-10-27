@@ -49,5 +49,7 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<VanityLevelPromotions> VanityLevelPromotions { get; set; }
+        public virtual VanityLevels VanityLevels1 { get; set; }
+        public virtual VanityLevels VanityLevels2 { get; set; }
     }
 }

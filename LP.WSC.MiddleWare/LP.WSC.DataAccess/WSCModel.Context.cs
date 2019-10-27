@@ -100,7 +100,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<LostSIMsLogs> LostSIMsLogs { get; set; }
         public virtual DbSet<MessagesTemplates> MessagesTemplates { get; set; }
         public virtual DbSet<MethodTrace> MethodTrace { get; set; }
-        public virtual DbSet<MethodTrace_20191013> MethodTrace_20191013 { get; set; }
         public virtual DbSet<MNPChangeNumberLog> MNPChangeNumberLog { get; set; }
         public virtual DbSet<MNPStaging> MNPStaging { get; set; }
         public virtual DbSet<MNPStatuses> MNPStatuses { get; set; }
@@ -206,7 +205,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<NumberSwap> NumberSwap { get; set; }
         public virtual DbSet<PromoCode_Backup_25jan> PromoCode_Backup_25jan { get; set; }
         public virtual DbSet<Province_BackUp> Province_BackUp { get; set; }
-        public virtual DbSet<Registrations_bkp_5_July> Registrations_bkp_5_July { get; set; }
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
         public virtual DbSet<WSCAPISession_19April> WSCAPISession_19April { get; set; }

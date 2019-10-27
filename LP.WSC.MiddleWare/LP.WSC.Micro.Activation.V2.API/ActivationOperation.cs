@@ -805,7 +805,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.ExpiryTime >= DateTime.Now)?.Token ?? "";
                     if (absherToken != "")
                     {
-                        ESimDetails _eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == UserCommitNumber.RegId && x.IsValid == true);
+                        ESimDetails _eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == UserCommitNumber.RegId && x.IsValid == true &&x.BookedNumberID== UserCommitNumber.ID);
                         if (_eSimDetails != null)
                         {
                             userIMSI = _eSimDetails.IMSI;
@@ -848,7 +848,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                                             ContactNumber = UserCommitNumber.MNPContactNumber,
                                             MSISDN = UserCommitNumber.BookedNumber,
                                             OperatorID = UserCommitNumber.OperatorId ?? 0,
-                                            IsPortIn = true
+                                            IsPortIn = false
                                         } : new ActivationService.MNPPortIn()
                                     });
                                     if (Results.IsSuccess == true)

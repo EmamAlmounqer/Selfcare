@@ -183,6 +183,7 @@ namespace LP.WSC.Micro.Activation.API
                                             UserPlan.CreationDate = DateTime.Now;
                                             UserPlan.SubscriptionTypeIDs = strListOfPlanIds;//wait for ValidateSimCard to return the Supscribtion IDs
                                             UserPlan.PromotionId = Result.Promotion.PromotionID; // wait for ValidateSimCard to return the PromotionId ID
+                                            UserPlan.IsPlanPaid = true;
                                         }
                                         else
                                         {
@@ -199,6 +200,7 @@ namespace LP.WSC.Micro.Activation.API
                                         UserPlan.SubscriptionTypeIDs = strListOfPlanIds;
                                         UserPlan.PromotionId = Result.Promotion.PromotionID;
                                         UserPlan.BookedNumberId = UserBookedNumber.ID;
+                                        UserPlan.IsPlanPaid = true;
                                         db.UserSelectedPlan.Add(UserPlan);
                                     }
                                 }
@@ -760,7 +762,7 @@ namespace LP.WSC.Micro.Activation.API
                                                 IsDefaultSubscription = true,
                                                 Language = language,
                                                 KitID = userIMSI ?? null,
-                                                MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn { ContactNumber = UserCommitNumber.MNPContactNumber, MSISDN = UserCommitNumber.BookedNumber, OperatorID = UserCommitNumber.OperatorId ?? 0, IsPortIn = true } : new ActivationService.MNPPortIn()
+                                                MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn { ContactNumber = UserCommitNumber.MNPContactNumber, MSISDN = UserCommitNumber.BookedNumber, OperatorID = UserCommitNumber.OperatorId ?? 0, IsPortIn = false } : new ActivationService.MNPPortIn()
                                             });
                                             if (Results.IsSuccess == true)
                                             {

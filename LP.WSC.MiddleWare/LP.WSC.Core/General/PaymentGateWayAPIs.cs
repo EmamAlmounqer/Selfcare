@@ -407,6 +407,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
                     var response = client.GetPaymentTransactionById(paymenttransactionid);
+                  
                     //if (response != null && string.IsNullOrEmpty(response.CardNumber))
                     //{
                     //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionById", "paymenttransactionid=" + paymenttransactionid);

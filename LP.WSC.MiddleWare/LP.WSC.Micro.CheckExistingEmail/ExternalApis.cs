@@ -235,7 +235,7 @@ namespace LP.WSC.Micro.ExternalApis
                             {
                                 Ids = saveplan.SubscriptionTypeIDs,
                                 IsDiscounted = saveplan.IsDiscounted,
-                                PromotionId = saveplan.PromotionId ?? 0
+                                PromotionId = saveplan?.PromotionId ?? 0
 
                             };
                             SavedPlanResponseObj.IsProductB = saveplan.IsProductB;
@@ -314,7 +314,7 @@ namespace LP.WSC.Micro.ExternalApis
                                         {
                                             Ids = subscriptionIds,
                                             IsDiscounted = DiscountFlag,
-                                            PromotionId = saveplan.PromotionId ?? 0
+                                            PromotionId = saveplan?.PromotionId ?? 0
                                         };
                                         // SavedPlanResponseObj.IsProductB = saveplan.IsProductB;
                                         if (bookednumbers.PromotionID != null)
@@ -582,7 +582,10 @@ namespace LP.WSC.Micro.ExternalApis
                         PromoDetails = _promoDetails,//new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
                         IsMNP = number.IsMNP,
                         IsEsim = _esimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true && x.IsValid == true),
-                        OperatorId = number.OperatorId ?? 0
+                        OperatorId = number.OperatorId ?? 0,
+                        IMSI = _esimDetails.FirstOrDefault(x => x.RegID == number.RegId && x.BookedNumberID == number.ID)?.IMSI,
+                        IsNumberPaid = number.ServicePaymentId == null ? false : true,
+                        IsPlanPaid = SavedPlanResponse.PaymentTransactionId == null ? false : true,
 
                     };
                     response.Add(bookedNumber);
@@ -666,7 +669,10 @@ namespace LP.WSC.Micro.ExternalApis
                         IsDealerReg = access.Booked_Numbers.IsDealerReg,
                         IsMNP = access.Booked_Numbers.IsMNP,
                         IsEsim = _esimDetails.Any(x => x.BookedNumberID == access.Booked_Numbers.ID && x.IsESIM == true && x.IsValid == true),
-                        OperatorId = access.Booked_Numbers.OperatorId ?? 0
+                        OperatorId = access.Booked_Numbers.OperatorId ?? 0,
+                        IMSI = _esimDetails.FirstOrDefault(x => x.RegID == access.Booked_Numbers.RegId && x.BookedNumberID == access.Booked_Numbers.ID)?.IMSI,
+                        IsNumberPaid = access.Booked_Numbers.ServicePaymentId == null ? false : true,
+                        IsPlanPaid = SavedPlanResponse.PaymentTransactionId == null ? false : true,
                     };
                     response.Add(bookedNumber);
                 }
@@ -1266,7 +1272,7 @@ namespace LP.WSC.Micro.ExternalApis
                 var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.MNPInitial));
                 if (number != null)
                 {
-                    if ((token != null && token != string.Empty) && (deviceIdentifier != string.Empty && deviceIdentifier != null))
+                    if ((token != null && token != string.Empty && token !="") && (deviceIdentifier != string.Empty && deviceIdentifier != null && deviceIdentifier!=""))
                     {
                         number.Registration.TrackingToken = token;
                         number.DeviceIdentifier = deviceIdentifier;

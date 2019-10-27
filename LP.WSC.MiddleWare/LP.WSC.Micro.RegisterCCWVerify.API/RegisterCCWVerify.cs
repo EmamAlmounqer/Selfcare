@@ -522,7 +522,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                             paymentgateway.ReplaceCreditCard(oldCreditCard.CreditID, cardid.ID);
                                             if (userselectedplan != null && servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment)
                                             {
-                                                userselectedplan.ServicePaymentId = servicePayment.ID;
+                                                if(userselectedplan.IsPlanPaid==false) userselectedplan.ServicePaymentId = servicePayment.ID;
+                                                bookednumber.ServicePaymentId = servicePayment.ID;
                                                 db.SaveChanges();
                                             }
                                             responseCode = 10;
