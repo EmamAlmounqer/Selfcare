@@ -15,6 +15,7 @@ using VMSA.Common.AuditLog;
 
 namespace LP.WSC.Micro.ChangePlans.API.Controllers
 {
+
     [RoutePrefix("")]
     public class ChangePlansController : ApiControllerMaster
     {
@@ -34,7 +35,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                 try
                 {
                     using (ChangePlansOperation subscribePlansOperation = new ChangePlansOperation())
-                    {
+                    { 
 
                         boolResult = subscribePlansOperation.ChangePlan(MSISDN, newID);
                         outParam.Add("boolResult", boolResult);

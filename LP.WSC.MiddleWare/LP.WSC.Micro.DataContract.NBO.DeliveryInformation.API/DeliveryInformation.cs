@@ -184,7 +184,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             return GetDeliverSIMTripTrackingobj;
                         }
 
-
+                         
                         DeliveryTracking = db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == deliveryBookingID && p.TripEndedDate != null && (p.Status.ToLower() == TRIP_ENDED || p.Status == TRIP_STARTED || p.Status.ToLower() == DRIVER_HERE));
                     }
                     System.Diagnostics.Stopwatch sw_GetTrackInformation = System.Diagnostics.Stopwatch.StartNew();
@@ -257,18 +257,18 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             }
                             return GetDeliverSIMTripTrackingobj;
                         }
-                        else if (DeliveryTracking != null && DeliveryTracking.TripEndedDate.HasValue && TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower() || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING.ToString().ToLower()) && DeliveryTracking.TripEndedDate.Value.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now)
-                        {
-                            if (!IsDeliveryWorkingHours)
-                            {
-                                GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.OutsideDeliveryTime.ToString();
-                            }
-                            else
-                            {
-                                GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDeliveryFound.ToString();
-                            }
-                            return GetDeliverSIMTripTrackingobj;
-                        }
+                        //else if (DeliveryTracking != null && DeliveryTracking.TripEndedDate.HasValue && TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower() || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING.ToString().ToLower()) && DeliveryTracking.TripEndedDate.Value.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now)
+                        //{
+                        //    if (!IsDeliveryWorkingHours)
+                        //    {
+                        //        GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.OutsideDeliveryTime.ToString();
+                        //    }
+                        //    else
+                        //    {
+                        //        GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDeliveryFound.ToString();
+                        //    }
+                        //    return GetDeliverSIMTripTrackingobj;
+                        //}
                         else if (TrackInformationResponseobj != null && ((TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower()) && (deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed || deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.OldData)))
                         {
                             if (!IsDeliveryWorkingHours)
@@ -281,18 +281,18 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             }
                             return GetDeliverSIMTripTrackingobj;
                         }
-                        else if (deliveryRequest != null && deliveryRequest.RequestDateTime.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now)
-                        {
-                            if (!IsDeliveryWorkingHours)
-                            {
-                                GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.OutsideDeliveryTime.ToString();
-                            }
-                            else
-                            {
-                                GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDeliveryFound.ToString();
-                            }
-                            return GetDeliverSIMTripTrackingobj;
-                        }
+                        //else if (deliveryRequest != null && deliveryRequest.RequestDateTime.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now)
+                        //{
+                        //    if (!IsDeliveryWorkingHours)
+                        //    {
+                        //        GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.OutsideDeliveryTime.ToString();
+                        //    }
+                        //    else
+                        //    {
+                        //        GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDeliveryFound.ToString();
+                        //    }
+                        //    return GetDeliverSIMTripTrackingobj;
+                        //}
                         else
                         {
                             GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.DeliveryInProgress.ToString();
@@ -300,7 +300,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             if ((deliveryRequest.CourierID == (int)CourierType.Careem && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED || TrackInformationResponseobj.status.ToLower() == TRIP_STARTED)) || (deliveryRequest.CourierID == (int)CourierType.Carry && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED || TrackInformationResponseobj.status.ToLower() == DRIVER_HERE)))
                             {
                                 GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.DriverArrived.ToString();
-                                notification.CallNotification("SIMTripTracking/UpdateDeliveryRequest", Email, new PostEventData() , "DeliveryDriverArrived").GetAwaiter().GetResult();
+                                notification.CallNotification("SIMTripTracking/UpdateDeliveryRequest", Email, new PostEventData(), "DeliveryDriverArrived").GetAwaiter().GetResult();
                             }
                             if (TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower() || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower() || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_STARTED.ToString().ToLower())
                             {

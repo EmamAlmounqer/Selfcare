@@ -26,14 +26,14 @@ namespace LP.WSC.Micro.CheckEmail.API
         private bool _SREWrapperFlag = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SREWrapperFlag"] ?? "false");
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
-        private static List<string> _lstDigitalSubsriptionTypes= ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
 
 
         APIResponse APIResultResponse = null;
         public CheckEmailResponse CheckEmail(string email)
         {
             bool IfHaveBookedNumber = true;
-            List <Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
+            List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
             string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") /*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
             CheckEmailResponse checkemailresp = new CheckEmailResponse()
             {
@@ -55,10 +55,11 @@ namespace LP.WSC.Micro.CheckEmail.API
                 //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 //int FatherRegidInt = int.Parse(FatherRegid);
                 var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
-                if (user != null) {
+                if (user != null)
+                {
                     IfHaveBookedNumber = db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.BookingStatus == 1));
                 }
-               
+
 
                 if (user != null)
                 {
@@ -78,12 +79,12 @@ namespace LP.WSC.Micro.CheckEmail.API
                     {
                         status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                     }
-                    else if (!string.IsNullOrEmpty(user.Password) )
+                    else if (!string.IsNullOrEmpty(user.Password))
                     //|| db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)))
                     {
                         status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
                     }
-                   
+
                     //else if (!string.IsNullOrEmpty(user.Password))
                     //{
                     //    if (user != null && user.TerminationDate != null && user.IsActive == false)
@@ -114,7 +115,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                                 }
                             }
                         }
-                       
+
                         else
                         {
                             status = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
@@ -134,14 +135,23 @@ namespace LP.WSC.Micro.CheckEmail.API
                     {
                         status = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
                     }
-                    else if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                    else if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
                     {
-                        status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                        if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                        {
+                            status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                        }
+                        else
+                        {
+                            status = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                        }
                     }
                     else
                     {
-                        status = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                        status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                     }
+
+
                 }
             }
 
@@ -152,30 +162,33 @@ namespace LP.WSC.Micro.CheckEmail.API
 
         private void VerifiEmailAddress(string email)
         {
-            var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
-            var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
-            WebResponse webResponse = null;
-            APIResultResponse = new APIResponse();
-            try
+            if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
             {
-                webResponse = myRequest.GetResponse();
+                var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
+                var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+                WebResponse webResponse = null;
+                APIResultResponse = new APIResponse();
+                try
+                {
+                    webResponse = myRequest.GetResponse();
 
-                using (var reader = new StreamReader(webResponse.GetResponseStream()))
-                {
-                    dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
-                    APIResultResponse.result = result["result"];
+                    using (var reader = new StreamReader(webResponse.GetResponseStream()))
+                    {
+                        dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
+                        APIResultResponse.result = result["result"];
+                    }
                 }
-            }
-            catch (Exception exception)
-            {
-                LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
-                LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + APIURl, "Email : " + email);
-            }
-            finally
-            {
-                if (webResponse != null)
+                catch (Exception exception)
                 {
-                    webResponse.Dispose();
+                    LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + APIURl, "Email : " + email);
+                }
+                finally
+                {
+                    if (webResponse != null)
+                    {
+                        webResponse.Dispose();
+                    }
                 }
             }
         }
@@ -258,11 +271,11 @@ namespace LP.WSC.Micro.CheckEmail.API
 
                     //Core.ActvationService.ActivationDetailsResponse response = client.GetActivationDetails(MSISDN);
                     string subscriptionType = string.Empty;
-                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN,out subscriptionType);
+                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
                     if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                     {
                         //Validate the subscription type before proceed with registrtion
-                        if(!_lstDigitalSubsriptionTypes.Any(s=>s==subscriptionType))
+                        if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                         {
                             checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotDigital].Result;
                             return checkmsisdnresp;

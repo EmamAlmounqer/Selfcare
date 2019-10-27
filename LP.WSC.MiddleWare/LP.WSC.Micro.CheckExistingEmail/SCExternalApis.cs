@@ -1684,6 +1684,7 @@ namespace LP.WSC.Micro.ExternalApis
         //        {
         //            LP.WSC.Core.Logs.Logs.Error(e, null);
         //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+
         //            return returnParam;
         //        }
         //        catch (LoginIdExpireException)

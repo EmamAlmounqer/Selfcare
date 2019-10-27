@@ -47,10 +47,13 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 {
                     VerifiEmailAddress(newEmail);
                 }
-                if (!_acceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
                 {
-                    responseCode = ResponseCode.InvalidEmail;
-                    return false;
+                    if (!_acceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                    {
+                        responseCode = ResponseCode.InvalidEmail;
+                        return false;
+                    }
                 }
                 if (currentEmail.Equals(newEmail, StringComparison.CurrentCultureIgnoreCase))
                 {
@@ -186,14 +189,14 @@ namespace LP.WSC.Micro.UpdateEmail.API
             RegexUtilities regUtil = new RegexUtilities();
             string verficationCode = string.Empty;
             Core.Integration.CAS_ServicesIntegration CAS = new Core.Integration.CAS_ServicesIntegration();
-           // string notificationResponse = null;
+            // string notificationResponse = null;
             POPlanServices client = new POPlanServices();
             Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
             List<Core.ExternalProductAPIs.Product> products = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
             string AccountNumber = null;
             using (WSCEntities db = new WSCEntities())
             {
-                Registration user = db.Registration.OrderByDescending(p => p.DateTime).FirstOrDefault(p => p.Email == currentEmail && p.ID == RegId );
+                Registration user = db.Registration.OrderByDescending(p => p.DateTime).FirstOrDefault(p => p.Email == currentEmail && p.ID == RegId);
                 DataAccess.UpdateEmailRequest updateEmailRequest = user.UpdateEmailRequest.OrderByDescending(p => p.ID).FirstOrDefault(p => p.Code == code && p.CodeExpiryDate > DateTime.Now && p.Registration.IsActive);
                 List<Booked_Numbers> bookednumber = user.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
                 Verification verification = user.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.UpdateEamil);
@@ -232,10 +235,13 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 {
                     VerifiEmailAddress(updateEmailRequest.NewEmail);
                 }
-                if (!_acceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
                 {
-                    responseCode = ResponseCode.InvalidEmail;
-                    return false;
+                    if (!_acceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                    {
+                        responseCode = ResponseCode.InvalidEmail;
+                        return false;
+                    }
                 }
 
                 else if (db.Registration.Any(p => p.Email.Equals(updateEmailRequest.NewEmail, StringComparison.CurrentCultureIgnoreCase) && (p.IsActive || p.AccountStatus == (int)AccountStatus.Active)))
@@ -390,8 +396,8 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         #region ---------Update email in SRE----------
 
 
-                         client.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = ActiveNumber.BookedNumber, Email = updateEmailRequest.NewEmail }, out resultCode);
-                       
+                        client.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = ActiveNumber.BookedNumber, Email = updateEmailRequest.NewEmail }, out resultCode);
+
                         #endregion ---------Update email in SRE----------
                         #region ---------Update email in CRM----------
                         if (user.AccountNumber != null)
@@ -403,17 +409,17 @@ namespace LP.WSC.Micro.UpdateEmail.API
                             AccountNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID).CRMAccountID;
                         }
 
-                       
+
 
                         if (!productcategory.Contains("Family"))
                         {
-                            
-                             CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = updateEmailRequest.NewEmail, Action_Level = 1 });
+
+                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = updateEmailRequest.NewEmail, Action_Level = 1 });
                         }
                         else
                         {
-                            
-                             CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = updateEmailRequest.NewEmail, accountno = AccountNumber, Action_Level = 2 });
+
+                            CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = updateEmailRequest.NewEmail, accountno = AccountNumber, Action_Level = 2 });
                         }
 
                         #endregion ---------Update email in CRM----------
@@ -427,7 +433,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                             WaitResponse = true
                         }
                        );
-                        
+
                         #endregion ---------Update email in NE----------
 
                     }
@@ -448,7 +454,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 #endregion ---------Update email in SC,SRE,CRM,CAS,Notification-Engine----------
 
 
-              
+
 
 
 
@@ -460,30 +466,33 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
         private void VerifiEmailAddress(string email)
         {
-            var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
-            var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
-            WebResponse webResponse = null;
-            APIResultResponse = new DataContract.UpdateEmail.APIResponse();
-            try
+            if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
             {
-                webResponse = myRequest.GetResponse();
+                var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
+                var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+                WebResponse webResponse = null;
+                APIResultResponse = new DataContract.UpdateEmail.APIResponse();
+                try
+                {
+                    webResponse = myRequest.GetResponse();
 
-                using (var reader = new StreamReader(webResponse.GetResponseStream()))
-                {
-                    dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
-                    APIResultResponse.result = result["result"];
+                    using (var reader = new StreamReader(webResponse.GetResponseStream()))
+                    {
+                        dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
+                        APIResultResponse.result = result["result"];
+                    }
                 }
-            }
-            catch (Exception exception)
-            {
-                LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
-                LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + APIURl, "Email : " + email);
-            }
-            finally
-            {
-                if (webResponse != null)
+                catch (Exception exception)
                 {
-                    webResponse.Dispose();
+                    LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + APIURl, "Email : " + email);
+                }
+                finally
+                {
+                    if (webResponse != null)
+                    {
+                        webResponse.Dispose();
+                    }
                 }
             }
         }

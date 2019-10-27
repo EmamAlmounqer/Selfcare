@@ -813,6 +813,48 @@ namespace LP.WSC.Core.General
         }
 
 
+        public int AcurierPaymnetResponseCode(string Acurier_Response_Code)
+        {
+            switch (Acurier_Response_Code)
+            {
+                case "0":
+                    return 0; //Success
+                case "14":
+                    return -40; //Wrong Card Info
+                case "51":
+                    return -10; //Insufficient funds
+                case "54":
+                    return -50; //Card expired
+                case "57":
+                    return -60; //Bank doesn't allow online transactions
+                case "96":
+                    return -70; //Please Try Agin Later
+                case "1":
+                case "3":
+                case "4":
+                case "5":
+                case "12":
+                case "13":
+                case "15":
+                case "30":
+                case "41":
+                case "42":
+                case "43":
+                case "58":
+                case "61":
+                case "62":
+                case "65":
+                case "81":
+                case "91":
+                case "92":
+                    return -30; //Contact Your Bank
+                default:
+                    return -70; //Failure
+
+            };
+        }
+
+
     }
     public enum eCardBy
     {

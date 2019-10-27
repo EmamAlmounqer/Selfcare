@@ -779,6 +779,16 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7104")]
         YourCreditCardAlreadyRegistered,
 
+        [Description("Wrong Card Info")]
+        [WSCEnumAttribute("-7105")]
+        WrongCardInfo,
+        [Description("Card Expired")]
+        [WSCEnumAttribute("-7106")]
+        CardExpired,
+        [Description("Bank doesnt allow online transactions.")]
+        [WSCEnumAttribute("-7107")]
+        BankDoesntAllowOnlineTransactions,
+
 
         #endregion CreditManagement
 

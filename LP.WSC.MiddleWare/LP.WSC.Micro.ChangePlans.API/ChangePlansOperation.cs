@@ -173,7 +173,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                 result = changePlans.PlanUpgradeCost(MSISDN, DistinationPlanIds.Trim(), regId, out resultCode, out code);
                 if (code == 0)
                 {
-                    result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    result.Response = (new ValidationMsg())[ResponseCode.Success].0;
                 }
 
                 else if (resultCode.ErrorCode == "001")

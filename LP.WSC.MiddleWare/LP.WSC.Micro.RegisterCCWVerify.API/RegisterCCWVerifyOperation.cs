@@ -94,15 +94,21 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else if (responseCode == -2)
                 Result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardIsNotEligibile].Result;
-            else if (responseCode == -3)
+            else if (responseCode == -30)
                 Result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
-            else if (responseCode == -1)
+            else if (responseCode == -10)
                 Result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
             else if (responseCode == -8)
                 Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+            else if (responseCode == -40)
+                Result.Response = (new ValidationMsg())[ResponseCode.WrongCardInfo].Result;
+            else if (responseCode == -50)
+                Result.Response = (new ValidationMsg())[ResponseCode.CardExpired].Result;
+            else if (responseCode == -60)
+                Result.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
             else
                 Result.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
-               
+
 
 
 

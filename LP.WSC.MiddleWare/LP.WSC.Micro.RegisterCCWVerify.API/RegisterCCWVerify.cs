@@ -667,25 +667,32 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 }
                 else
                 {
-                    if (Convert.ToInt32(status) == (int)ePaymentResponse.InsufficientFunds || Convert.ToInt32(status) == 3029)
+                    if (!string.IsNullOrWhiteSpace(Response?.Acquirer_Response_Code))
                     {
-                        responseCode = -1;
-                        HttpClientContext.Add("ResponseCode", "InsufficientFunds");
-                        return false;
-                    }
-                    else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
-                    {
-                        responseCode = -8;
-                        HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
+                        responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(Response.Acquirer_Response_Code);
                         return false;
                     }
                     else
                     {
-                        responseCode = -3;
-                        return Response.response.IsSuccess;
+                        if (Convert.ToInt32(status) == (int)ePaymentResponse.InsufficientFunds || Convert.ToInt32(status) == 3029)
+                        {
+                            responseCode = -10;
+                            HttpClientContext.Add("ResponseCode", "InsufficientFunds");
+                            return false;
+                        }
+                        else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                        {
+                            responseCode = -8;
+                            HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
+                            return false;
+                        }
+                        else
+                        {
+                            responseCode = -30;
+                            return Response.response.IsSuccess;
+                        }
                     }
                 }
-
             }
         }
         /// <summary>
@@ -1141,18 +1148,18 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 Core.POPlanServices.ResultCode resultCode;
                 using (POPlanServices PO = new POPlanServices())
                 {
-                    Booked_Numbers bookedNumbers = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId ); 
+                    Booked_Numbers bookedNumbers = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
                     UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive);
                     PO.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = bookedNumbers?.BookedNumber, RemoveCreditCard = true }, out resultCode);
                     if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                     {
                         if (userCreditCard != null)
                         {
-                            if(db.Threshold.Any(x=>x.RegId == regId && x.CardId == userCreditCard.CreditID && x.IsActive == 1))
+                            if (db.Threshold.Any(x => x.RegId == regId && x.CardId == userCreditCard.CreditID && x.IsActive == 1))
                             {
-                                db.Threshold.Where(x => x.RegId == regId && x.CardId ==  userCreditCard.CreditID && x.IsActive == 1).ToList().ForEach(x=> { x.IsActive = 0 ; x.LastUpdate = DateTime.Now; });
+                                db.Threshold.Where(x => x.RegId == regId && x.CardId == userCreditCard.CreditID && x.IsActive == 1).ToList().ForEach(x => { x.IsActive = 0; x.LastUpdate = DateTime.Now; });
                             }
-                           
+
                             userCreditCard.IsActive = false;
                             db.SaveChanges();
                         }
@@ -1166,6 +1173,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             }
         }
 
-       
+
     }
 }

@@ -296,7 +296,18 @@ namespace LP.WSC.Micro.GetPlans.API
                 if (bookedNumber != null)
                 {
                     POPlanServices client = new POPlanServices();
-                    client.RetryRenewal(MSISDN);
+                    Core.POPlanServices.ResultCode result;
+                    CustomerSubscriptionInfo info = client.GetCustomerSubscriptionInfo(MSISDN, out result);
+
+                    if (info.NextRenewalDetails.CurrentPlansStatus == eSubscriptionStatus.Hibernated)
+                    {
+                        client.Subscribe(new Core.POPlanServices.SubscribeRequest { CustomerInfo = new SRECustomerInfo { MSISDN = MSISDN }, ServiceIds = info.CustomerServices.Where(p=>p.ServiceChargingType == eServiceChargingType.RenewableBundle || p.ServiceChargingType == eServiceChargingType.PAYG).Select(p=>p.FutureServiceID).ToList(), ProcessAction = eProcessAction.Resume }, out result);
+                    }
+                    else
+                    {
+                        client.RetryRenewal(MSISDN);
+                    }
+                    
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Response;
                 }

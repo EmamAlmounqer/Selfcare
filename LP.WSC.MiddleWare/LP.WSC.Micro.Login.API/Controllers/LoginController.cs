@@ -92,8 +92,8 @@ namespace LP.WSC.Micro.Login.API.Controllers
                     return returnParam;
                 }
                 else if (returnParam.Response.Code == 8)
-               
-                return SendResponse(returnParam, HttpStatusCode.OK);
+
+                    return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
                     faildresponse = new WebAPIResponse();
@@ -552,7 +552,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
         }
         [Route("LoginByMsisdn")]
         [HttpPost]
-        public LoginData LoginMsisdn( string MSISDN, string Password, string Lang)
+        public LoginData LoginMsisdn(string MSISDN, string Password, string Lang)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "Password", (string.IsNullOrWhiteSpace(Password) ? null : CommonSecurity.EncryptPassword(Password)) } };

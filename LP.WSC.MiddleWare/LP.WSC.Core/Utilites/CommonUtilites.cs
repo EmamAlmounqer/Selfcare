@@ -3801,11 +3801,12 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         ActivationSIM = 5,
         [EnumMember]
-        LostSIMAndReactivate = 6,
+        SIMOnly = 6,
         [EnumMember]
         CustomerHasSIM = 7,
         [EnumMember]
-        SIMOnly = 8,
+        LostSIMAndReactivate = 8,
+
     }
 
     [Serializable]

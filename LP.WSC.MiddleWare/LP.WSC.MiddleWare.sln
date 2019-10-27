@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.29009.5
+# Visual Studio 14
+VisualStudioVersion = 14.0.23107.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.DataAccess", "LP.WSC.DataAccess\LP.WSC.DataAccess.csproj", "{96215213-995D-4B4E-A81D-F3D983A5CAB0}"
 EndProject
@@ -991,6 +991,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DataContract.FamilyCheckEligibility", "LP.WSC.Micro.DataContract.FamilyCheckEligibility\LP.WSC.Micro.DataContract.FamilyCheckEligibility.csproj", "{950B86E5-E75C-4F71-9464-098CA413C0E9}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.FamilyCheckEligibility.API", "LP.WSC.Micro.FamilyCheckEligibility.API\LP.WSC.Micro.FamilyCheckEligibility.API.csproj", "{7ECC9C8C-1BBD-4F9F-A8BC-1330F64D8077}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "v5", "v5", "{0533A478-FF46-4C53-9EE2-5DE2E1CC656C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.Login.API.V2", "LP.WSC.Micro.Login.API.V2\LP.WSC.Micro.Login.API.V2.csproj", "{3055D6FD-C953-4E9E-AE27-D87CA00AC775}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -4470,6 +4474,18 @@ Global
 		{7ECC9C8C-1BBD-4F9F-A8BC-1330F64D8077}.Release|x64.Build.0 = Release|Any CPU
 		{7ECC9C8C-1BBD-4F9F-A8BC-1330F64D8077}.Release|x86.ActiveCfg = Release|Any CPU
 		{7ECC9C8C-1BBD-4F9F-A8BC-1330F64D8077}.Release|x86.Build.0 = Release|Any CPU
+		{3055D6FD-C953-4E9E-AE27-D87CA00AC775}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3055D6FD-C953-4E9E-AE27-D87CA00AC775}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3055D6FD-C953-4E9E-AE27-D87CA00AC775}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{3055D6FD-C953-4E9E-AE27-D87CA00AC775}.Debug|x64.Build.0 = Debug|Any CPU
+		{3055D6FD-C953-4E9E-AE27-D87CA00AC775}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{3055D6FD-C953-4E9E-AE27-D87CA00AC775}.Debug|x86.Build.0 = Debug|Any CPU
+		{3055D6FD-C953-4E9E-AE27-D87CA00AC775}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3055D6FD-C953-4E9E-AE27-D87CA00AC775}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3055D6FD-C953-4E9E-AE27-D87CA00AC775}.Release|x64.ActiveCfg = Release|Any CPU
+		{3055D6FD-C953-4E9E-AE27-D87CA00AC775}.Release|x64.Build.0 = Release|Any CPU
+		{3055D6FD-C953-4E9E-AE27-D87CA00AC775}.Release|x86.ActiveCfg = Release|Any CPU
+		{3055D6FD-C953-4E9E-AE27-D87CA00AC775}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -4942,9 +4958,11 @@ Global
 		{F5F3B448-5F0B-4395-AC8D-83667A903C2C} = {276102ED-691E-44A9-BA19-CD9C7890A597}
 		{950B86E5-E75C-4F71-9464-098CA413C0E9} = {F5F3B448-5F0B-4395-AC8D-83667A903C2C}
 		{7ECC9C8C-1BBD-4F9F-A8BC-1330F64D8077} = {F5F3B448-5F0B-4395-AC8D-83667A903C2C}
+		{0533A478-FF46-4C53-9EE2-5DE2E1CC656C} = {7375C670-9BD2-432B-9094-08F55867B4F3}
+		{3055D6FD-C953-4E9E-AE27-D87CA00AC775} = {0533A478-FF46-4C53-9EE2-5DE2E1CC656C}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 	EndGlobalSection
 EndGlobal

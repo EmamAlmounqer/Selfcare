@@ -1182,6 +1182,17 @@ namespace LP.WSC.Micro.Login.API
                     db.Registration.Add(user);
                     db.SaveChanges();
                 }
+                else
+                {
+                    //Clear User Falgs 
+                    List<CustomerFlowStatusFlags> customerFlowStatusFlags = db.CustomerFlowStatusFlags.Where(x => x.RegId == user.ID).ToList();
+                    if (customerFlowStatusFlags.Count > 0)
+                    {
+                        db.CustomerFlowStatusFlags.RemoveRange(customerFlowStatusFlags);
+                        db.SaveChanges();
+                    }
+
+                }
                 ClientContext.Instance.Add("RegId", user.ID.ToString());
                 ClientContext.Instance.Add("ChannelID", ChannelID);
                 ClientContext.Instance.Add("IsConnected", "True");

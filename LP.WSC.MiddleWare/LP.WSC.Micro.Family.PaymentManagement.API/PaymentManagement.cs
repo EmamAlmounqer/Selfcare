@@ -203,6 +203,13 @@ namespace LP.WSC.Micro.PaymentManagement.API
                         responseCode = (int)ResponseCode.Thecardisalreadyinuse;
                         return paymentonetimeresults;
                     }
+                    else if (string.IsNullOrWhiteSpace(paymentresponse?.Acquirer_Response_Code))
+                    {
+                        paymentonetimeresults.Response.ErrorMessage = paymentresponse.Acquirer_Response_Code;
+                        db.SaveChanges();
+                        responseCode = paymentgateway.AcurierPaymnetResponseCode(paymentresponse.Acquirer_Response_Code);
+                        return paymentonetimeresults;
+                    }
                     else
                     {
                         paymentonetimeresults.Response.ErrorMessage = paymentresponse.NCERROR;
@@ -275,7 +282,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
             else
             {
                 if (Convert.ToInt32(status) == (int)ePaymentResponse.InsufficientFunds)
-                    responseCode = -1;
+                    responseCode = -10;
                 else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
                     responseCode = -8;
                 else

@@ -225,11 +225,18 @@ namespace LP.WSC.Micro.PaymentManagement.API
                                 return paymentonetimeresults;
 
                             }
+                            else if (string.IsNullOrWhiteSpace(paymentresponse?.Acquirer_Response_Code))
+                            {
+                                paymentonetimeresults.Response.ErrorMessage = paymentresponse.Acquirer_Response_Code;
+                                db.SaveChanges();
+                                responseCode = paymentgateway.AcurierPaymnetResponseCode(paymentresponse.Acquirer_Response_Code);
+                                return paymentonetimeresults;
+                            }
                             else
                             {
                                 servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentError;
                                 db.SaveChanges();
-                                responseCode = -8;
+                                responseCode = -30;
                                 return paymentonetimeresults;
                             }
                         }
@@ -242,7 +249,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                     catch (Exception ex)
                     {
                         LPLogger.Error(ex.Message);
-                        responseCode = -10;
+                        responseCode = -70;
                         return paymentonetimeresults;
                     }
                 }
@@ -326,13 +333,21 @@ namespace LP.WSC.Micro.PaymentManagement.API
             }
             else
             {
-                if (Convert.ToInt32(status) == (int)ePaymentResponse.InsufficientFunds)
-                    responseCode = -1;
-                else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
-                    responseCode = -8;
+                if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
+                {
+                    responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(result.Acquirer_Response_Code);
+                    return false;
+                }
                 else
-                    responseCode = -2;
-                return false;
+                {
+                    if (Convert.ToInt32(status) == (int)ePaymentResponse.InsufficientFunds)
+                        responseCode = -10;
+                    else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                        responseCode = -8;
+                    else
+                        responseCode = -2;
+                    return false;
+                }
 
             }
         }

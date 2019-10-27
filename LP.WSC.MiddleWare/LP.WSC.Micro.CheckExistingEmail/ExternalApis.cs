@@ -418,7 +418,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 }
                                 else
                                 {
-                                    if (db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID && x.Booked_Numbers.IsDealerReg == false ) != null)
+                                    if (db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID && x.Booked_Numbers.IsDealerReg == false) != null)
                                     {
                                         int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID; //geting the save payment id by the child MSISDN 
                                         servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.FamilyPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
@@ -454,7 +454,7 @@ namespace LP.WSC.Micro.ExternalApis
             bool IsUserHasActiveNumber;
             decimal _simPrice;
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
-            List<Booked_Numbers> AllBookedNumberId = new List<Booked_Numbers>(); 
+            List<Booked_Numbers> AllBookedNumberId = new List<Booked_Numbers>();
             List<Access> accesses = new List<Access>();
             SREServices.PlanPrice price = new SREServices.PlanPrice();
             Dictionary<string, string> _PromoDetails = new Dictionary<string, string>();
@@ -1900,7 +1900,7 @@ namespace LP.WSC.Micro.ExternalApis
                     DeliveryInfo.DriverArrivingETA = item.DriverArrivingETA.HasValue ? item.DriverArrivingETA.ToString() : string.Empty;
                     DeliveryInfo.DeliveryRequestType = item.OperationType != null ? Enum.GetName(typeof(Core.Utilites.OperationType), item.OperationType.HasValue ? item.OperationType.Value : (int)Core.Utilites.OperationType.ActivationSIM) : string.Empty;
                     DeliveryInfo.CourierPartner = item.CourierID != null ? Enum.GetName(typeof(CourierType), item.CourierID.HasValue ? item.CourierID.Value : (int)CourierType.Carry) : string.Empty;
-                    DataAccess.DeliveryTrackingStatus DeliveryTrackingStatus = db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == item.CareemBookingID);
+                    DataAccess.DeliveryRequestTracking DeliveryTrackingStatus = item.DeliveryRequestTracking.OrderByDescending(p => p.DateTime).FirstOrDefault();//db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == item.CareemBookingID);
                     if (DeliveryTrackingStatus != null)
                     {
                         DeliveryInfo.CurrentDeliveryStatus = DeliveryTrackingStatus.Status;
