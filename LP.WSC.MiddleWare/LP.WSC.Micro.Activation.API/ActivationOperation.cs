@@ -44,7 +44,8 @@ namespace LP.WSC.Micro.Activation.API
                     {
                         RegID = regId,
                         Token = Token,
-                        ExpiryTime = ExpiryDate
+                        ExpiryTime = ExpiryDate,
+                        IsValid = true
                     });
                     db.AbsherDetails.Add(AbsherDetail);
                     db.SaveChanges();
@@ -72,7 +73,7 @@ namespace LP.WSC.Micro.Activation.API
             {
                 using (WSCEntities db = new WSCEntities())
                 {
-                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now);
+                    var AbsherDetails = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid);
                     if (AbsherDetails != null)
                     {
                         GettokenResult.Token = AbsherDetails.Token;
@@ -251,7 +252,7 @@ namespace LP.WSC.Micro.Activation.API
             }
 
         }
-        
+
         public SIMResponse GetSIM()
         {
             SIMResponse GetSIMResult = new SIMResponse();
@@ -395,7 +396,7 @@ namespace LP.WSC.Micro.Activation.API
                         else if (!IsTripEnded && delivery != null && !(userbookedNumber.Any(x => x.BookingStatus == 1))) DeliveryOperation = (int)eDelivery.DeliveryInProgress;
                         else DeliveryOperation = (int)eDelivery.NoDelivery;
                         EsimDetail = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
-                        AbsherDetail = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now);
+                        AbsherDetail = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid);
                     }
 
                 }
@@ -701,7 +702,7 @@ namespace LP.WSC.Micro.Activation.API
                 {
                     if (UserCommitNumber != null)
                     {
-                        string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now)?.Token ?? "";
+                        string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid)?.Token ?? "";
 
                         if (absherToken != "")
                         {
@@ -776,6 +777,13 @@ namespace LP.WSC.Micro.Activation.API
                                             else
                                             {
                                                 selfActivation.Response.ErrorMessage = Results.ResponseMessage;
+
+                                                if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
+                                                {
+                                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
+                                                    db.SaveChanges();
+                                                }
+
                                                 return selfActivation;
                                             }
                                         }
@@ -880,7 +888,7 @@ namespace LP.WSC.Micro.Activation.API
                     List<ActivationModuleFulfuilments> _activationModuleFulfuilments = db.ActivationModuleFulfuilments.ToList();
 
                     EsimDetail = db.ESimDetails.FirstOrDefault(details => details.RegID == regId && details.IsValid == true);
-                    AbsherDetail = db.AbsherDetails.FirstOrDefault(details => details.RegID == regId && details.ExpiryTime >= DateTime.Now);
+                    AbsherDetail = db.AbsherDetails.FirstOrDefault(details => details.RegID == regId && details.ExpiryTime >= DateTime.Now && details.IsValid);
                     if (EsimDetail == null) { EsimDetail = new ESimDetails(); isValidToken = false; }
                     else { isfulfilledForSim = true; }
                     if (AbsherDetail == null) { AbsherDetail = new AbsherDetails(); }

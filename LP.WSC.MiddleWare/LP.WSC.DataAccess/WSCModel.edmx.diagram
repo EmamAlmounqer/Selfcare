@@ -306,6 +306,7 @@
         <AssociationConnector Association="WSCModel.FK_WSCAPIRoles_WSCAPIUsers" />
         <AssociationConnector Association="WSCModel.CourierProvince" />
         <AssociationConnector Association="WSCModel.AccessTypeOptions" />
+        <AssociationConnector Association="WSCModel.FK_VanityLevels_VanityLevels" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
