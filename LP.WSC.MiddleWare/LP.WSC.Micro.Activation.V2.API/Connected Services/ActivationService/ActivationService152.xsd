@@ -660,6 +660,7 @@
       <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="ESIMData" nillable="true" type="q27:ESIMData" />
       <xs:element minOccurs="0" name="IsSuccess" type="xs:boolean" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ResponseCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ResponseMessage" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>

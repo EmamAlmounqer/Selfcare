@@ -26,15 +26,12 @@ namespace LP.WSC.Micro.Activation.API.Controllers
             {
                 try
                 {
-
                     using (ActivationOperation activationOperation = new ActivationOperation())
                     {
                         returnParam = activationOperation.Modules(IncludeCustomerData);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "modules");
-
                     }
-
                 }
                 catch (FaultException ex)
                 {

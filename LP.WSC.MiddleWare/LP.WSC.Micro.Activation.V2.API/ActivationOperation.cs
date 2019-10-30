@@ -802,7 +802,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                 if (UserCommitNumber != null)
                 {
 
-                    string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.ExpiryTime >= DateTime.Now)?.Token ?? "";
+                    string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.ExpiryTime >= DateTime.Now && x.IsValid)?.Token ?? "";
                     if (absherToken != "")
                     {
                         ESimDetails _eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == UserCommitNumber.RegId && x.IsValid == true &&x.BookedNumberID== UserCommitNumber.ID);
@@ -811,7 +811,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                             userIMSI = _eSimDetails.IMSI;
                             isESIM = _eSimDetails.IsESIM ?? false;
 
-                           
+
                             POPlanServices POPlanclient = new POPlanServices();
 
                             Core.ExternalProductAPIs.Product product = POPlanclient.GetProductById(Convert.ToInt32(UserCommitNumber.ProductCode));
@@ -865,6 +865,13 @@ namespace LP.WSC.Micro.Activation.V2.API
                                     else
                                     {
                                         selfActivation.Response.ErrorMessage = Results.ResponseMessage;
+
+                                        if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
+                                        {
+                                            db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.Token == absherToken).IsValid = false;
+                                            db.SaveChanges();
+                                        }
+
                                         return selfActivation;
                                     }
                                 }
