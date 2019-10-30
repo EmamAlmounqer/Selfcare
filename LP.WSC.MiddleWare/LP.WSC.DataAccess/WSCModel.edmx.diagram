@@ -183,7 +183,6 @@
         <EntityTypeShape EntityType="WSCModel.connected" Width="1.5" PointX="28.75" PointY="8.75" />
         <EntityTypeShape EntityType="WSCModel.NobillRechargeConfiguration" Width="1.5" PointX="28.75" PointY="11.75" />
         <EntityTypeShape EntityType="WSCModel.NumberSwap" Width="1.5" PointX="28.75" PointY="14.75" />
-        <EntityTypeShape EntityType="WSCModel.PromoCode_Backup_25jan" Width="1.5" PointX="28.75" PointY="20.75" />
         <EntityTypeShape EntityType="WSCModel.Province_BackUp" Width="1.5" PointX="28.75" PointY="23.75" />
         <EntityTypeShape EntityType="WSCModel.RegLogDetails" Width="1.5" PointX="0.75" PointY="29.75" />
         <EntityTypeShape EntityType="WSCModel.Temp_ActiveSIMCAS_BL" Width="1.5" PointX="2.75" PointY="29.75" />
@@ -305,6 +304,13 @@
         <AssociationConnector Association="WSCModel.CourierProvince" />
         <AssociationConnector Association="WSCModel.AccessTypeOptions" />
         <AssociationConnector Association="WSCModel.FK_VanityLevels_VanityLevels" />
+        <EntityTypeShape EntityType="WSCModel.PromoEligibilityType" Width="1.5" PointX="5.375" PointY="23.875" />
+        <EntityTypeShape EntityType="WSCModel.PromoForLater" Width="1.5" PointX="25.375" PointY="29.75" />
+        <EntityTypeShape EntityType="WSCModel.sysdiagrams" Width="1.5" PointX="29.375" PointY="26.75" />
+        <EntityTypeShape EntityType="WSCModel.reg_bkp_today" Width="1.5" PointX="27.375" PointY="29.75" />
+        <EntityTypeShape EntityType="WSCModel.VanityLevelPromotions_bkp_11_7" Width="1.5" PointX="29.375" PointY="29.75" />
+        <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoEligibilityType" />
+        <EntityTypeShape EntityType="WSCModel.RedeemedPromotion" Width="1.5" PointX="29.375" PointY="20.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

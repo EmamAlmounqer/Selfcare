@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.Activation.API
 
         public DataContract.Activations.booleanResult token(string Token, string CreationDate)
         {
-            DateTime ExpiryDate = Convert.ToDateTime(CreationDate);
+            DateTime ExpiryDate = Convert.ToDateTime(CreationDate).ToUniversalTime();
             ExpiryDate = ExpiryDate.AddSeconds(ExpectedExpiryTimeOfAbsherInMin);
             DataContract.Activations.booleanResult tokenResult = new DataContract.Activations.booleanResult();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
@@ -183,7 +183,7 @@ namespace LP.WSC.Micro.Activation.API
                                             UserPlan.CreationDate = DateTime.Now;
                                             UserPlan.SubscriptionTypeIDs = strListOfPlanIds;//wait for ValidateSimCard to return the Supscribtion IDs
                                             UserPlan.PromotionId = Result.Promotion.PromotionID; // wait for ValidateSimCard to return the PromotionId ID
-                                            UserPlan.IsPlanPaid = true;
+                                            //UserPlan.IsPlanPaid = true;
                                         }
                                         else
                                         {
@@ -200,7 +200,7 @@ namespace LP.WSC.Micro.Activation.API
                                         UserPlan.SubscriptionTypeIDs = strListOfPlanIds;
                                         UserPlan.PromotionId = Result.Promotion.PromotionID;
                                         UserPlan.BookedNumberId = UserBookedNumber.ID;
-                                        UserPlan.IsPlanPaid = true;
+                                        //UserPlan.IsPlanPaid = true;
                                         db.UserSelectedPlan.Add(UserPlan);
                                     }
                                 }

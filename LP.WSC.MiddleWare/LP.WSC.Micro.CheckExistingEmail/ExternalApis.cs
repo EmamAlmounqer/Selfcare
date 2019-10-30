@@ -583,9 +583,9 @@ namespace LP.WSC.Micro.ExternalApis
                         IsMNP = number.IsMNP,
                         IsEsim = _esimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true && x.IsValid == true),
                         OperatorId = number.OperatorId ?? 0,
-                        IMSI = _esimDetails.FirstOrDefault(x => x.RegID == number.RegId && x.BookedNumberID == number.ID)?.IMSI,
-                        IsNumberPaid = number.ServicePaymentId == null ? false : true,
-                        IsPlanPaid = SavedPlanResponse.PaymentTransactionId == null ? false : true,
+                        //IMSI = _esimDetails.FirstOrDefault(x => x.RegID == number.RegId && x.BookedNumberID == number.ID)?.IMSI,
+                        //IsNumberPaid = number.ServicePaymentId == null ? false : true,
+                        //IsPlanPaid = SavedPlanResponse.PaymentTransactionId == null ? false : true,
 
                     };
                     response.Add(bookedNumber);
@@ -670,9 +670,9 @@ namespace LP.WSC.Micro.ExternalApis
                         IsMNP = access.Booked_Numbers.IsMNP,
                         IsEsim = _esimDetails.Any(x => x.BookedNumberID == access.Booked_Numbers.ID && x.IsESIM == true && x.IsValid == true),
                         OperatorId = access.Booked_Numbers.OperatorId ?? 0,
-                        IMSI = _esimDetails.FirstOrDefault(x => x.RegID == access.Booked_Numbers.RegId && x.BookedNumberID == access.Booked_Numbers.ID)?.IMSI,
-                        IsNumberPaid = access.Booked_Numbers.ServicePaymentId == null ? false : true,
-                        IsPlanPaid = SavedPlanResponse.PaymentTransactionId == null ? false : true,
+                        //IMSI = _esimDetails.FirstOrDefault(x => x.RegID == access.Booked_Numbers.RegId && x.BookedNumberID == access.Booked_Numbers.ID)?.IMSI,
+                        //IsNumberPaid = access.Booked_Numbers.ServicePaymentId == null ? false : true,
+                        //IsPlanPaid = SavedPlanResponse.PaymentTransactionId == null ? false : true,
                     };
                     response.Add(bookedNumber);
                 }
@@ -2893,8 +2893,10 @@ namespace LP.WSC.Micro.ExternalApis
                     var result = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = registration.CustomerID });
                     if (result?.Data != null && !string.IsNullOrEmpty(result.Data.birthdate))
                     {
+                        DateTime birthdate = Convert.ToDateTime(result.Data.birthdate);
+                        //string test = result.Data.birthdate.ToString();
                         //String input = result.Data.birthdate.Replace("T", "");
-                        DateTime birthdate = DateTime.ParseExact(result.Data.birthdate, "dd/MM/yyyy HH:mm:ss.S", null);
+                        //DateTime birthdate = DateTime.ParseExact(test, "dd/MM/yyyy HH:mm:ss.S", null);
                         var today = DateTime.Today;
                         age = today.Year - birthdate.Year;
                         responseCode = ResponseCode.Success;

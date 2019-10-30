@@ -22,16 +22,20 @@ namespace LP.WSC.Micro.MNP.API
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
         private static string TestingOTP = ConfigurationManager.AppSettings["TestingOTP"].ToString();
-        
-        public MNPResponse GetMNPOTP(string MSISDN )
+
+        public MNPResponse GetMNPOTP(string MSISDN)
         {
             string verficationCode = string.Empty;
             MNPResponse MNPResult = new MNPResponse();
-          if( MSISDN.StartsWith(COUNTRY_CODE) && MSISDN.Length == 12)
+            if ((MSISDN.StartsWith(COUNTRY_CODE) && MSISDN.Length == 12) || (MSISDN.StartsWith("05") && MSISDN.Length == 10))
             {
+                if (!MSISDN.StartsWith(COUNTRY_CODE))
+                {
+                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                }
                 using (WSCEntities db = new WSCEntities())
                 {
-                    VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1 );
+                    VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1);
                     if (ExistVerification != null)
                         verficationCode = ExistVerification.Code;
                     else
@@ -62,7 +66,7 @@ namespace LP.WSC.Micro.MNP.API
 
             MNPResult.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
             return MNPResult;
-           
+
 
 
         }
@@ -105,7 +109,7 @@ namespace LP.WSC.Micro.MNP.API
                 return Result;
 
             }
-         
+
         }
 
         public MNPStatusResponse CheckStatus(string MSISDN)
@@ -113,13 +117,13 @@ namespace LP.WSC.Micro.MNP.API
             MNPStatusResponse Result = new MNPStatusResponse();
             using (WSCEntities db = new WSCEntities())
             {
-                Booked_Numbers MNPStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus==1||x.ReservationStatus==3 )&& x.IsMNP==true);
+                Booked_Numbers MNPStatus = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.IsMNP == true);
                 if (MNPStatus != null)
                 {
                     Result.MNPStatus = MNPStatus.MNPStatusID;
-                   
-                    
-                   
+
+
+
 
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;
@@ -129,33 +133,36 @@ namespace LP.WSC.Micro.MNP.API
                     Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                     return Result;
                 }
-                
+
             }
         }
 
-        public SubmitFormAndVerifyResponse SubmitFormAndVerify( string MNPNumber, string ContactNumber, int OperatorId, string OTP)
+        public SubmitFormAndVerifyResponse SubmitFormAndVerify(string MNPNumber, string ContactNumber, int OperatorId, string OTP)
         {
             string bookingCode = BookingCodeGenerator.GetBookingCode(MNPNumber.Substring(MNPNumber.Length - 7, 7));
-            DateTime  InitialexpiryDate = Intervalfun(InitialReservePeriod);
+            DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
             SubmitFormAndVerifyResponse Result = new SubmitFormAndVerifyResponse();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
-                if (MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12)
+                if ((MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12) || (MNPNumber.StartsWith("05") && MNPNumber.Length == 10))
                 {
-                    
+                    if (!MNPNumber.StartsWith(COUNTRY_CODE))
+                    {
+                        MNPNumber = CommonUtilites.AddCountryCodeToMSISDN(MNPNumber);
+                    }
                     POPlanServices client = new POPlanServices();
                     List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
 
-                    productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters {  });
-                   
+                    productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { });
+
                     using (WSCEntities db = new WSCEntities())
                     {
                         Booked_Numbers CheckIfMNPNumberExist = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MNPNumber && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                         if (CheckIfMNPNumberExist == null)
                         {
                             var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
-                            if ( ValidateOTP || OTP == TestingOTP )
+                            if (ValidateOTP || OTP == TestingOTP)
                             {
                                 Booked_Numbers MNPBookedNumber = new Booked_Numbers
                                 {
@@ -170,16 +177,16 @@ namespace LP.WSC.Micro.MNP.API
                                     VanityLevelId = 0,
                                     MNPContactNumber = ContactNumber,
                                     ReservationTime = DateTime.Now,
-                                    BookingStatus=0,
-                                    MNPStatusID=(int)eMNPStatus.Pending,
-                                    IsPrimary=true,
+                                    BookingStatus = 0,
+                                    MNPStatusID = (int)eMNPStatus.Pending,
+                                    IsPrimary = true,
                                     NumberBookingCode = bookingCode
 
                                 };
 
                                 db.Booked_Numbers.Add(MNPBookedNumber);
                                 db.SaveChanges();
-                              
+
                             }
                             else
                             {
@@ -203,9 +210,9 @@ namespace LP.WSC.Micro.MNP.API
                 }
             }
             else
-            { 
-            Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-            return Result;
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
             }
         }
 
@@ -241,8 +248,12 @@ namespace LP.WSC.Micro.MNP.API
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
-                if (MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12)
+                if ((MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12) || (MNPNumber.StartsWith("05") && MNPNumber.Length == 10))
                 {
+                    if (!MNPNumber.StartsWith(COUNTRY_CODE))
+                    {
+                        MNPNumber = CommonUtilites.AddCountryCodeToMSISDN(MNPNumber);
+                    }
                     using (WSCEntities db = new WSCEntities())
                     {
                         if (Email != null)

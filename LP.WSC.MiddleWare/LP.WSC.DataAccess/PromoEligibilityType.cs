@@ -12,13 +12,18 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class PromoCode_Backup_25jan
+    public partial class PromoEligibilityType
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public PromoEligibilityType()
+        {
+            this.PromoDiscount = new HashSet<PromoDiscount>();
+        }
+    
         public int ID { get; set; }
-        public string Code { get; set; }
-        public int PromoDiscountID { get; set; }
-        public int MaxNumberOfUses { get; set; }
-        public System.DateTime ExpiryDate { get; set; }
-        public int Status { get; set; }
+        public string EligibilityType { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<PromoDiscount> PromoDiscount { get; set; }
     }
 }

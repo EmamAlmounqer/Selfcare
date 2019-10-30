@@ -22,6 +22,7 @@ namespace LP.WSC.DataAccess
     
         public int ID { get; set; }
         public string DiscountType { get; set; }
+        public string AllowedChannels { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PromoDiscount> PromoDiscount { get; set; }

@@ -28,14 +28,14 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
             {
                 try
                 {
-                    //using (PromotionOperation opration = new PromotionOperation())
-                    //{
-                        // returnParam = opration.RedeemPromoCode(MSISDN, Code);
-                        returnParam.Response.Code = 8;
+                    using (PromotionOperation opration = new PromotionOperation())
+                    {
+                        returnParam = opration.RedeemPromoCode(MSISDN, Code);
+                        //returnParam.Response.Code = 8;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RedeemPromoCode");
                         //return returnParam;
-                    //}
+                    }
                 }
                 catch (FaultException ex)
                 {
@@ -168,27 +168,24 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
 
         [HttpGet]
         [Route("Check")]
-        public RedeemPromoCodeResults Check( string MSISDN, string Code)
+        public ValidatePromoCodeV5 Check( string MSISDN, string Code)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "PromoCode", Code }, { "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "PromoPlanId", Code }, { "MSISDN", MSISDN } };
 
-            RedeemPromoCodeResults returnParam = new RedeemPromoCodeResults();
+            ValidatePromoCodeV5 returnParam = new ValidatePromoCodeV5();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
                 {
-                    //using (PromotionOperation opration = new PromotionOperation())
-                    //{
-                        // returnParam = opration.ValidatePromoCode(MSISDN, Code);
-                        returnParam.Type = "DATA";
-                        returnParam.Value = "2147483648";
-                        returnParam.Response.Code = 8;
+                    using (PromotionOperation opration = new PromotionOperation())
+                    {
+                        returnParam = opration.ValidatePromoCode(MSISDN, Code);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CheckPromoCode");
-                        //return returnParam;
-                    //}
+
+                    }
                 }
                 catch (FaultException ex)
                 {
@@ -334,14 +331,14 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
             {
                 try
                 {
-                    //using (PromotionOperation opration = new PromotionOperation())
-                    //{
-                        //returnParam = opration.ValidatePromoCode(MSISDN );
+                    using (PromotionOperation opration = new PromotionOperation())
+                    {
+                        returnParam = opration.Code(MSISDN,Code);
                         returnParam.Response.Code = 8;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SetPromoCode");
-                        //return returnParam;
-                    //}
+                        
+                    }
                 }
                 catch (FaultException ex)
                 {

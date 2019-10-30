@@ -32,8 +32,7 @@ namespace LP.WSC.Micro.DataContract.Promotion
         public string Type { set; get; }
         [DataMember]
         public decimal Value { set; get; }
-        [DataMember]
-        public string Unit { get; set; }
+       
     }
 
 
@@ -52,36 +51,36 @@ namespace LP.WSC.Micro.DataContract.Promotion
         public PromotionV5 Promotion { set; get; }
     }
 
-    public class RedeemPromoCodeResults : ReturnResponse
+    public class CheckPromoCodeResults : ReturnResponse
     {
         [DataMember]
         public string Type { set; get; }
         [DataMember]
-        public string Value { set; get; }
+        public int Value { set; get; }
     }
 
     [Serializable]
     [DataContract]
     public class PromotionV5
     {
-        [DataMember]
-        public int ID { get; set; }
+        //[DataMember]
+        //public int ID { get; set; }
         [DataMember]
         public string Type { get; set; }
-        [DataMember]
-        public string Category { get; set; }
+        //[DataMember]
+        //public string Category { get; set; }
         [DataMember]
         public decimal Value { get; set; }
-        [DataMember]
-        public string SchedulingType { get; set; }
-        [DataMember]
-        public Plan Plan { get; set; }
-        [DataMember]
-        public bool ShowId { get; set; }
-        [DataMember]
-        public string StartDate { get; set; }
-        [DataMember]
-        public string EndDate { get; set; }
+        //[DataMember]
+        //public string SchedulingType { get; set; }
+        //[DataMember]
+        //public Plan Plan { get; set; }
+        //[DataMember]
+        //public bool ShowId { get; set; }
+        //[DataMember]
+        //public string StartDate { get; set; }
+        //[DataMember]
+        //public string EndDate { get; set; }
     }
 
     [Serializable]

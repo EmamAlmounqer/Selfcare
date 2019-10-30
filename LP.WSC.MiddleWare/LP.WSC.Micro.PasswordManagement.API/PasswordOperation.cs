@@ -661,9 +661,8 @@ namespace LP.WSC.Micro.PasswordManagement.API
                 ResponseResult Response = new ResponseResult();
                 var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus == 3);
                 var user = db.Registration.FirstOrDefault(y => y.ID == user1.RegId);
-                //if (string.IsNullOrEmpty(user.Password) && string.IsNullOrEmpty(user.Email))
-                //{
                 regId = user.ID;
+
                 Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP);
                 if (ExistVerification != null)
                     verficationCode = ExistVerification.Code;

@@ -27,11 +27,19 @@ namespace LP.WSC.DataAccess
         public Nullable<int> PricingEquationID { get; set; }
         public string PlanID { get; set; }
         public string PromotionPackID { get; set; }
+        public string Description { get; set; }
+        public Nullable<bool> ShowNationalID { get; set; }
+        public Nullable<int> EligibilityTypeID { get; set; }
+        public Nullable<int> NationalID { get; set; }
+        public Nullable<int> Passport { get; set; }
+        public Nullable<int> GCC { get; set; }
+        public string PluginCode { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PromoCode> PromoCode { get; set; }
         public virtual PromoDiscountType PromoDiscountType { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PromotionHistory> PromotionHistory { get; set; }
+        public virtual PromoEligibilityType PromoEligibilityType { get; set; }
     }
 }
