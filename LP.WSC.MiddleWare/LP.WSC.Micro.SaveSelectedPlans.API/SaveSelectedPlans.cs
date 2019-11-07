@@ -268,8 +268,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 //isPlansPaid = db.ServicePayment.Any(x => x.ID == userSelectedPlan.ServicePaymentId && x.PaymentStatus ==  (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed && x.IsConfirmed == true);
 
                 var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                if (bookednumber != null && bookednumber.PromotionID != null)
-                    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
+                //if (bookednumber != null && bookednumber.PromotionID != null)
+                //    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
                 if (userSelectedPlan != null)
                 {
                     result.Plans = GetAvailable(userSelectedPlan.SubscriptionTypeIDs, out planID);
@@ -342,8 +342,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     result.ID = selectedBundle.ID.ToString();
                     result.IsBundle = true;
 
-                    if (bookednumber != null && bookednumber.PromotionID != null)
-                        result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
+                    //if (bookednumber != null && bookednumber.PromotionID != null)
+                    //    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
                     SavedPlans.Add(result);
                     responseCode = 0;
                     return SavedPlans;
@@ -674,50 +674,50 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         /// </summary>
         /// <param name="equationId"></param>
         /// <returns></returns>
-        private DataContract.SaveSelectedPlansV3.Promotion GetPromotionEquation(PromoDiscount promoDiscount, int regId)
-        {
+        //private DataContract.SaveSelectedPlansV3.Promotion GetPromotionEquation(PromoDiscount promoDiscount, int regId)
+        //{
 
-            PromotionBenefit promotionBenefit = null;
-            ResultCode resultCode;
-            Service service;
-            DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
-            switch (promoDiscount.DiscountTypeID)
-            {
-                case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.RefererCode:
-                    service = GetPlanById(Convert.ToInt32(promoDiscount.PlanID));
-                    promotion.Type = promoDiscount.Name;
-                    promotion.Value = service.InitialValue;
-                    promotion.Unit = service.Unit.ToString();
-                    break;
-                case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.Recurring:
-                    service = GetPlanById(Convert.ToInt32(promoDiscount.PlanID));
-                    promotion.Type = promoDiscount.Name;
-                    promotion.Value = service.InitialValue;
-                    promotion.Unit = service.Unit.ToString();
-                    break;
-                case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.AmountDiscount:
+        //    PromotionBenefit promotionBenefit = null;
+        //    ResultCode resultCode;
+        //    Service service;
+        //    DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
+        //    switch (promoDiscount.DiscountTypeID)
+        //    {
+        //        case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.RefererCode:
+        //            service = GetPlanById(Convert.ToInt32(promoDiscount.PlanID));
+        //            promotion.Type = promoDiscount.Name;
+        //            promotion.Value = service.InitialValue;
+        //            promotion.Unit = service.Unit.ToString();
+        //            break;
+        //        case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.Recurring:
+        //            service = GetPlanById(Convert.ToInt32(promoDiscount.PlanID));
+        //            promotion.Type = promoDiscount.Name;
+        //            promotion.Value = service.InitialValue;
+        //            promotion.Unit = service.Unit.ToString();
+        //            break;
+        //        case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.AmountDiscount:
 
-                    using (POPlanServices client = new POPlanServices())
-                    {
-                        promotionBenefit = client.CheckAbilityForPromotion(client.GetProductCode(regId), (int)promoDiscount.PricingEquationID, null, null, out resultCode);
-                        if (promotionBenefit != null)
-                        {
-                            if (resultCode.ErrorCode == "000")
-                            {
-                                promotion.Type = promoDiscount.PromoDiscountType.DiscountType;
-                                promotion.Value = Convert.ToInt32(promotionBenefit.DiscountAmount);
-                            }
-                        }
-                        else
-                        {
-                            LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPromotionEquation", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
-                        }
-                    }
-                    break;
+        //            using (POPlanServices client = new POPlanServices())
+        //            {
+        //                promotionBenefit = client.CheckAbilityForPromotion(client.GetProductCode(regId), (int)promoDiscount.PricingEquationID, null, null, out resultCode);
+        //                if (promotionBenefit != null)
+        //                {
+        //                    if (resultCode.ErrorCode == "000")
+        //                    {
+        //                        promotion.Type = promoDiscount.PromoDiscountType.DiscountType;
+        //                        promotion.Value = Convert.ToInt32(promotionBenefit.DiscountAmount);
+        //                    }
+        //                }
+        //                else
+        //                {
+        //                    LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPromotionEquation", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+        //                }
+        //            }
+        //            break;
 
-            }
-            return promotion;
-        }
+        //    }
+        //    return promotion;
+        //}
         /// <summary>
         /// Validate The Selected Plan With The Number Vanity
         /// </summary>

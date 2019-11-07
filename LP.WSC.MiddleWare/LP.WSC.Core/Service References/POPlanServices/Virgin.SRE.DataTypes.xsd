@@ -120,6 +120,7 @@
       <xs:enumeration value="NotifyBeforeRenew" />
       <xs:enumeration value="NotifyBeforeExpiry" />
       <xs:enumeration value="ManageSubscription" />
+      <xs:enumeration value="RedeemPromotion" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eProcessAction" nillable="true" type="tns:eProcessAction" />
@@ -426,41 +427,12 @@
   <xs:element name="CustomerService" nillable="true" type="tns:CustomerService" />
   <xs:simpleType name="eMeasurementUnit">
     <xs:restriction base="xs:string">
-      <xs:enumeration value="BYTES">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="MilliSeconds">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="SMSs">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="Seconds">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="Minutes">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
+      <xs:enumeration value="NoUnit" />
+      <xs:enumeration value="BYTES" />
+      <xs:enumeration value="MilliSeconds" />
+      <xs:enumeration value="SMSs" />
+      <xs:enumeration value="Seconds" />
+      <xs:enumeration value="Minutes" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eMeasurementUnit" nillable="true" type="tns:eMeasurementUnit" />
@@ -611,6 +583,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="SERVICE_CHARGE">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">14</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
@@ -745,6 +724,13 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ServiceCharge">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">7</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>

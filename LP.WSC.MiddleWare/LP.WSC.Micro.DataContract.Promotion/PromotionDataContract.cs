@@ -48,7 +48,9 @@ namespace LP.WSC.Micro.DataContract.Promotion
     public class ValidatePromoCodeV5 : ReturnResponse
     {
         [DataMember]
-        public PromotionV5 Promotion { set; get; }
+        public string Type { set; get; }
+        [DataMember]
+        public int Value { set; get; }
     }
 
     public class CheckPromoCodeResults : ReturnResponse

@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
     {
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private string InitialReservePeriodBeforConfirmation = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriodBeforConfirmation"];
-        private string InitialReserveAfterAccountCreation= System.Configuration.ConfigurationManager.AppSettings["InitialReserveAfterAccountCreation"];
+        private string InitialReserveAfterAccountCreation = System.Configuration.ConfigurationManager.AppSettings["InitialReserveAfterAccountCreation"];
         private string InitialReserveUsingdeviceIdPeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReserveUsingdeviceIdPeriod"];
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string ReservationCustomerNumber = System.Configuration.ConfigurationManager.AppSettings["RESERVATION_CUSTOMERNO"];
@@ -35,6 +35,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
         private static int BusinessSettingsIDforTheGoldPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheGoldPlanIDs"]);
         private static int BusinessSettingsIDforTheSilverPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheSilverPlanIDs"]);
         private static bool SavePlanFlag = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SavePlanFlag"]);
+        private string CommitexpiryDateWithPromo = System.Configuration.ConfigurationManager.AppSettings["commitexpiryDateWithPromo"];
 
         public bool InitialReservation(string Email, string MSISDN, string lang, out string _bookingCode, out string reservationDate, out int responseCode)
         {
@@ -384,8 +385,9 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             else
             {
                 if (IsRandomOrResserveWitheNumber == "ReservRandomNumber") { InitialexpiryDate = Intervalfun(InitialReservePeriodBeforConfirmation); }
-                else {
-                    if(registration.Email!=null && registration.Password!=null) InitialexpiryDate = Intervalfun(InitialReserveAfterAccountCreation);
+                else
+                {
+                    if (registration.Email != null && registration.Password != null) InitialexpiryDate = Intervalfun(InitialReserveAfterAccountCreation);
 
                     else InitialexpiryDate = Intervalfun(InitialReservePeriod);
                 }
@@ -422,11 +424,20 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             //{
             //    //ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
             //}
-            var SavedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID && x.BookedNumberId == 0);
+            var SavedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
+
             if (SavedPlan != null)
             {
+
                 SavedPlan.BookedNumberId = booked_numbers.ID;
+                if (SavedPlan.IsPlanPaid)
+                {
+                    DateTime commitexpiryDateWithPromo = Intervalfun(CommitexpiryDateWithPromo);
+                    booked_numbers.BookingExpiryDate = commitexpiryDateWithPromo;
+                    
+                }
                 db.SaveChanges();
+
             }
 
             _bookingCode = booked_numbers.NumberBookingCode;
@@ -601,7 +612,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     {
                         if (booked_numbers.ReservationStatus == (int)ReservationType.initial)
                         {
-                            bookedNumber = GetUserInitialBookedNumbers  ((int)booked_numbers.RegId);
+                            bookedNumber = GetUserInitialBookedNumbers((int)booked_numbers.RegId);
                             responseCode = 0;
                             return true;
                         }

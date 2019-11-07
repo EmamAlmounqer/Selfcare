@@ -471,9 +471,6 @@
     <Compile Include="PromoCode.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="PromoDiscount.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="PromoDiscountType.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

@@ -110,7 +110,6 @@
         <EntityTypeShape EntityType="WSCModel.Prepaid20150409" Width="1.5" PointX="2.75" PointY="23.75" />
         <EntityTypeShape EntityType="WSCModel.ProcessFulfuilments" Width="1.5" PointX="22.75" PointY="23.75" />
         <EntityTypeShape EntityType="WSCModel.PromoCode" Width="1.5" PointX="5.25" PointY="57.375" />
-        <EntityTypeShape EntityType="WSCModel.PromoDiscount" Width="1.5" PointX="3" PointY="57.5" />
         <EntityTypeShape EntityType="WSCModel.PromoDiscountType" Width="1.5" PointX="0.75" PointY="58.125" />
         <EntityTypeShape EntityType="WSCModel.PromoStatus" Width="1.5" PointX="24.75" PointY="0.75" />
         <EntityTypeShape EntityType="WSCModel.PromotionHistory" Width="1.5" PointX="13.5" PointY="57.75" />
@@ -262,11 +261,8 @@
         <AssociationConnector Association="WSCModel.FK_SubscribBillingTransaction_PaymentTransactions" />
         <AssociationConnector Association="WSCModel.FK_PlanTransactionHistory_Registration" />
         <AssociationConnector Association="WSCModel.FK_PayPostPaidBillLog_RechargServicestatus" />
-        <AssociationConnector Association="WSCModel.FK_PromoCodes_PromoDiscount" />
         <AssociationConnector Association="WSCModel.FK_PromotionHistory_PromoCode" />
         <AssociationConnector Association="WSCModel.FK_Registration_PromoCode" />
-        <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoDiscount" />
-        <AssociationConnector Association="WSCModel.FK_PromotionHistory_PromoDiscount" />
         <AssociationConnector Association="WSCModel.FK_RedemptionType_RedemptionType" />
         <AssociationConnector Association="WSCModel.FK_Recurrent_Registration" />
         <AssociationConnector Association="WSCModel.FK_RecurrentTransaction_Recurrent" />
@@ -309,7 +305,6 @@
         <EntityTypeShape EntityType="WSCModel.sysdiagrams" Width="1.5" PointX="29.375" PointY="26.75" />
         <EntityTypeShape EntityType="WSCModel.reg_bkp_today" Width="1.5" PointX="27.375" PointY="29.75" />
         <EntityTypeShape EntityType="WSCModel.VanityLevelPromotions_bkp_11_7" Width="1.5" PointX="29.375" PointY="29.75" />
-        <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoEligibilityType" />
         <EntityTypeShape EntityType="WSCModel.RedeemedPromotion" Width="1.5" PointX="29.375" PointY="20.75" />
       </Diagram>
     </edmx:Diagrams>

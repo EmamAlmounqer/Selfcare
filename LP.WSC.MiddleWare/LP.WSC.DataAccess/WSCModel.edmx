@@ -1319,29 +1319,11 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="PromoDiscountID" Type="int" Nullable="false" />
+          <Property Name="PromoID" Type="int" Nullable="false" />
           <Property Name="MaxNumberOfUses" Type="int" Nullable="false" />
           <Property Name="ExpiryDate" Type="datetime" Nullable="false" />
           <Property Name="Status" Type="int" Nullable="false" />
           <Property Name="PluginCode" Type="nvarchar" MaxLength="50" Nullable="false" />
-        </EntityType>
-        <EntityType Name="PromoDiscount">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="Description" Type="nvarchar" MaxLength="250" />
-          <Property Name="DiscountTypeID" Type="int" Nullable="false" />
-          <Property Name="PricingEquationID" Type="int" />
-          <Property Name="PlanID" Type="nvarchar" MaxLength="50" />
-          <Property Name="PromotionPackID" Type="nvarchar" MaxLength="100" />
-          <Property Name="ShowNationalID" Type="bit" />
-          <Property Name="EligibilityTypeID" Type="int" />
-          <Property Name="NationalID" Type="int" />
-          <Property Name="Passport" Type="int" />
-          <Property Name="GCC" Type="int" />
-          <Property Name="PluginCode" Type="nvarchar" MaxLength="100" />
         </EntityType>
         <EntityType Name="PromoDiscountType">
           <Key>
@@ -2950,42 +2932,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_PromoCodes_PromoDiscount">
-          <End Role="PromoDiscount" Type="Self.PromoDiscount" Multiplicity="1" />
-          <End Role="PromoCode" Type="Self.PromoCode" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoDiscount">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PromoCode">
-              <PropertyRef Name="PromoDiscountID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_PromoDiscount_PromoDiscount">
-          <End Role="PromoDiscountType" Type="Self.PromoDiscountType" Multiplicity="1" />
-          <End Role="PromoDiscount" Type="Self.PromoDiscount" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoDiscountType">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PromoDiscount">
-              <PropertyRef Name="DiscountTypeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_PromoDiscount_PromoEligibilityType">
-          <End Role="PromoEligibilityType" Type="Self.PromoEligibilityType" Multiplicity="0..1" />
-          <End Role="PromoDiscount" Type="Self.PromoDiscount" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoEligibilityType">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PromoDiscount">
-              <PropertyRef Name="EligibilityTypeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_Recurrent_CreditCardRegistration">
           <End Role="CreditCardRegistration" Type="Self.CreditCardRegistration" Multiplicity="0..1" />
           <End Role="Recurrent" Type="Self.Recurrent" Multiplicity="*" />
@@ -3645,7 +3591,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="Prepaid20150409" EntityType="Self.Prepaid20150409" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ProcessFulfuilments" EntityType="Self.ProcessFulfuilments" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoCode" EntityType="Self.PromoCode" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="PromoDiscount" EntityType="Self.PromoDiscount" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoDiscountType" EntityType="Self.PromoDiscountType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoEligibilityType" EntityType="Self.PromoEligibilityType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoForLater" EntityType="Self.PromoForLater" Schema="dbo" store:Type="Tables" />
@@ -4096,18 +4041,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="CRM_LogTransaction" EntitySet="CRM_LogTransaction" />
             <End Role="PostPaidBillPayments" EntitySet="PostPaidBillPayments" />
           </AssociationSet>
-          <AssociationSet Name="FK_PromoCodes_PromoDiscount" Association="Self.FK_PromoCodes_PromoDiscount">
-            <End Role="PromoDiscount" EntitySet="PromoDiscount" />
-            <End Role="PromoCode" EntitySet="PromoCode" />
-          </AssociationSet>
-          <AssociationSet Name="FK_PromoDiscount_PromoDiscount" Association="Self.FK_PromoDiscount_PromoDiscount">
-            <End Role="PromoDiscountType" EntitySet="PromoDiscountType" />
-            <End Role="PromoDiscount" EntitySet="PromoDiscount" />
-          </AssociationSet>
-          <AssociationSet Name="FK_PromoDiscount_PromoEligibilityType" Association="Self.FK_PromoDiscount_PromoEligibilityType">
-            <End Role="PromoEligibilityType" EntitySet="PromoEligibilityType" />
-            <End Role="PromoDiscount" EntitySet="PromoDiscount" />
-          </AssociationSet>
           <AssociationSet Name="FK_Recurrent_CreditCardRegistration" Association="Self.FK_Recurrent_CreditCardRegistration">
             <End Role="CreditCardRegistration" EntitySet="CreditCardRegistration" />
             <End Role="Recurrent" EntitySet="Recurrent" />
@@ -4403,7 +4336,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="Prepaid20150409" EntityType="WSCModel.Prepaid20150409" />
           <EntitySet Name="ProcessFulfuilments" EntityType="WSCModel.ProcessFulfuilments" />
           <EntitySet Name="PromoCode" EntityType="WSCModel.PromoCode" />
-          <EntitySet Name="PromoDiscount" EntityType="WSCModel.PromoDiscount" />
           <EntitySet Name="PromoDiscountType" EntityType="WSCModel.PromoDiscountType" />
           <EntitySet Name="PromoStatus" EntityType="WSCModel.PromoStatus" />
           <EntitySet Name="PromotionHistory" EntityType="WSCModel.PromotionHistory" />
@@ -4780,10 +4712,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="TransactionStatus" EntitySet="TransactionStatus" />
             <End Role="PostPaidBillPayments" EntitySet="PostPaidBillPayments" />
           </AssociationSet>
-          <AssociationSet Name="FK_PromoCodes_PromoDiscount" Association="WSCModel.FK_PromoCodes_PromoDiscount">
-            <End Role="PromoDiscount" EntitySet="PromoDiscount" />
-            <End Role="PromoCode" EntitySet="PromoCode" />
-          </AssociationSet>
           <AssociationSet Name="FK_PromotionHistory_PromoCode" Association="WSCModel.FK_PromotionHistory_PromoCode">
             <End Role="PromoCode" EntitySet="PromoCode" />
             <End Role="PromotionHistory" EntitySet="PromotionHistory" />
@@ -4791,14 +4719,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_Registration_PromoCode" Association="WSCModel.FK_Registration_PromoCode">
             <End Role="PromoCode" EntitySet="PromoCode" />
             <End Role="Registration" EntitySet="Registration" />
-          </AssociationSet>
-          <AssociationSet Name="FK_PromoDiscount_PromoDiscount" Association="WSCModel.FK_PromoDiscount_PromoDiscount">
-            <End Role="PromoDiscountType" EntitySet="PromoDiscountType" />
-            <End Role="PromoDiscount" EntitySet="PromoDiscount" />
-          </AssociationSet>
-          <AssociationSet Name="FK_PromotionHistory_PromoDiscount" Association="WSCModel.FK_PromotionHistory_PromoDiscount">
-            <End Role="PromoDiscount" EntitySet="PromoDiscount" />
-            <End Role="PromotionHistory" EntitySet="PromotionHistory" />
           </AssociationSet>
           <AssociationSet Name="FK_RedemptionType_RedemptionType" Association="WSCModel.FK_RedemptionType_RedemptionType">
             <End Role="PromotionType" EntitySet="PromotionType" />
@@ -4953,10 +4873,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="sysdiagrams" EntityType="WSCModel.sysdiagrams" />
           <EntitySet Name="reg_bkp_today" EntityType="WSCModel.reg_bkp_today" />
           <EntitySet Name="VanityLevelPromotions_bkp_11_7" EntityType="WSCModel.VanityLevelPromotions_bkp_11_7" />
-          <AssociationSet Name="FK_PromoDiscount_PromoEligibilityType" Association="WSCModel.FK_PromoDiscount_PromoEligibilityType">
-            <End Role="PromoEligibilityType" EntitySet="PromoEligibilityType" />
-            <End Role="PromoDiscount" EntitySet="PromoDiscount" />
-          </AssociationSet>
           <EntitySet Name="RedeemedPromotion" EntityType="WSCModel.RedeemedPromotion" />
         </EntityContainer>
         <EntityType Name="AbsherDetails">
@@ -6271,37 +6187,14 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="PromoDiscountID" Type="Int32" Nullable="false" />
           <Property Name="MaxNumberOfUses" Type="Int32" Nullable="false" />
           <Property Name="ExpiryDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="Status" Type="Int32" Nullable="false" />
           <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_PromoCode" FromRole="PromoCode" ToRole="Booked_Numbers" />
-          <NavigationProperty Name="PromoDiscount" Relationship="WSCModel.FK_PromoCodes_PromoDiscount" FromRole="PromoCode" ToRole="PromoDiscount" />
           <NavigationProperty Name="PromotionHistory" Relationship="WSCModel.FK_PromotionHistory_PromoCode" FromRole="PromoCode" ToRole="PromotionHistory" />
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_Registration_PromoCode" FromRole="PromoCode" ToRole="Registration" />
           <Property Name="PluginCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="PromoDiscount">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="DiscountTypeID" Type="Int32" Nullable="false" />
-          <Property Name="PricingEquationID" Type="Int32" />
-          <Property Name="PlanID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="PromotionPackID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="PromoCode" Relationship="WSCModel.FK_PromoCodes_PromoDiscount" FromRole="PromoDiscount" ToRole="PromoCode" />
-          <NavigationProperty Name="PromoDiscountType" Relationship="WSCModel.FK_PromoDiscount_PromoDiscount" FromRole="PromoDiscount" ToRole="PromoDiscountType" />
-          <NavigationProperty Name="PromotionHistory" Relationship="WSCModel.FK_PromotionHistory_PromoDiscount" FromRole="PromoDiscount" ToRole="PromotionHistory" />
-          <Property Name="Description" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="ShowNationalID" Type="Boolean" />
-          <Property Name="EligibilityTypeID" Type="Int32" />
-          <Property Name="NationalID" Type="Int32" />
-          <Property Name="Passport" Type="Int32" />
-          <Property Name="GCC" Type="Int32" />
-          <Property Name="PluginCode" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="PromoEligibilityType" Relationship="WSCModel.FK_PromoDiscount_PromoEligibilityType" FromRole="PromoDiscount" ToRole="PromoEligibilityType" />
+          <Property Name="PromoID" Type="Int32" Nullable="false" />
         </EntityType>
         <EntityType Name="PromoDiscountType">
           <Key>
@@ -6309,7 +6202,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="DiscountType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="PromoDiscount" Relationship="WSCModel.FK_PromoDiscount_PromoDiscount" FromRole="PromoDiscountType" ToRole="PromoDiscount" />
           <Property Name="AllowedChannels" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="PromoStatus">
@@ -6329,7 +6221,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="RegID" Type="Int32" />
           <Property Name="CreationDate" Type="DateTime" Precision="3" />
           <NavigationProperty Name="PromoCode" Relationship="WSCModel.FK_PromotionHistory_PromoCode" FromRole="PromotionHistory" ToRole="PromoCode" />
-          <NavigationProperty Name="PromoDiscount" Relationship="WSCModel.FK_PromotionHistory_PromoDiscount" FromRole="PromotionHistory" ToRole="PromoDiscount" />
         </EntityType>
         <EntityType Name="PromotionType">
           <Key>
@@ -8228,18 +8119,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_PromoCodes_PromoDiscount">
-          <End Type="WSCModel.PromoDiscount" Role="PromoDiscount" Multiplicity="1" />
-          <End Type="WSCModel.PromoCode" Role="PromoCode" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoDiscount">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PromoCode">
-              <PropertyRef Name="PromoDiscountID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_PromotionHistory_PromoCode">
           <End Type="WSCModel.PromoCode" Role="PromoCode" Multiplicity="0..1" />
           <End Type="WSCModel.PromotionHistory" Role="PromotionHistory" Multiplicity="*" />
@@ -8261,30 +8140,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Principal>
             <Dependent Role="Registration">
               <PropertyRef Name="RefererCode" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_PromoDiscount_PromoDiscount">
-          <End Type="WSCModel.PromoDiscountType" Role="PromoDiscountType" Multiplicity="1" />
-          <End Type="WSCModel.PromoDiscount" Role="PromoDiscount" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoDiscountType">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PromoDiscount">
-              <PropertyRef Name="DiscountTypeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_PromotionHistory_PromoDiscount">
-          <End Type="WSCModel.PromoDiscount" Role="PromoDiscount" Multiplicity="0..1" />
-          <End Type="WSCModel.PromotionHistory" Role="PromotionHistory" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoDiscount">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PromotionHistory">
-              <PropertyRef Name="PromoDiscountID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -8722,7 +8577,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="EligibilityType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="PromoDiscount" Relationship="WSCModel.FK_PromoDiscount_PromoEligibilityType" FromRole="PromoEligibilityType" ToRole="PromoDiscount" />
         </EntityType>
         <EntityType Name="PromoForLater">
           <Key>
@@ -8806,18 +8660,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Value" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="ChargingType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
-        <Association Name="FK_PromoDiscount_PromoEligibilityType">
-          <End Type="WSCModel.PromoEligibilityType" Role="PromoEligibilityType" Multiplicity="0..1" />
-          <End Type="WSCModel.PromoDiscount" Role="PromoDiscount" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoEligibilityType">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PromoDiscount">
-              <PropertyRef Name="EligibilityTypeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <EntityType Name="RedeemedPromotion">
           <Key>
             <PropertyRef Name="ID" />
@@ -10132,31 +9974,12 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="PromoCode">
             <EntityTypeMapping TypeName="WSCModel.PromoCode">
               <MappingFragment StoreEntitySet="PromoCode">
+                <ScalarProperty Name="PromoID" ColumnName="PromoID" />
                 <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
                 <ScalarProperty Name="Status" ColumnName="Status" />
                 <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
                 <ScalarProperty Name="MaxNumberOfUses" ColumnName="MaxNumberOfUses" />
-                <ScalarProperty Name="PromoDiscountID" ColumnName="PromoDiscountID" />
                 <ScalarProperty Name="Code" ColumnName="Code" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="PromoDiscount">
-            <EntityTypeMapping TypeName="WSCModel.PromoDiscount">
-              <MappingFragment StoreEntitySet="PromoDiscount">
-                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
-                <ScalarProperty Name="GCC" ColumnName="GCC" />
-                <ScalarProperty Name="Passport" ColumnName="Passport" />
-                <ScalarProperty Name="NationalID" ColumnName="NationalID" />
-                <ScalarProperty Name="EligibilityTypeID" ColumnName="EligibilityTypeID" />
-                <ScalarProperty Name="ShowNationalID" ColumnName="ShowNationalID" />
-                <ScalarProperty Name="Description" ColumnName="Description" />
-                <ScalarProperty Name="PromotionPackID" ColumnName="PromotionPackID" />
-                <ScalarProperty Name="PlanID" ColumnName="PlanID" />
-                <ScalarProperty Name="PricingEquationID" ColumnName="PricingEquationID" />
-                <ScalarProperty Name="DiscountTypeID" ColumnName="DiscountTypeID" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

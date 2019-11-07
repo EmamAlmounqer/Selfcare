@@ -69,15 +69,15 @@ namespace LP.WSC.Micro.Family
                     var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookingNumber.ID);
                     if (access != null || bookingNumber.RegId == FatherRegidInt)
                     {
-                        var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.PromotionID != null);
-                        if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.RefererCode)
-                        {
-                            HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                        }
-                        else if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.Recurring)
-                        {
-                            HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                        }
+                        //var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.PromotionID != null);
+                        //if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.RefererCode)
+                        //{
+                        //    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+                        //}
+                        //else if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.Recurring)
+                        //{
+                        //    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+                        //}
                         //if (bookednumbersisactive != null)
                         //{
                         //    HttpClientContext.Add("BookedNumber", bookednumbersisactive.BookedNumber);

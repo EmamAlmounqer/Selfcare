@@ -19,26 +19,26 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.125.9.102/CAS.Family.UAT/Services/ActivationService.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="ActivationService.wsdl" MetadataType="Wsdl" ID="c7466254-3c1d-46a1-a5ac-1ae03518d9f3" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?wsdl" />
-    <MetadataFile FileName="ActivationService.xsd" MetadataType="Schema" ID="2c06a50f-e11f-4bcb-aba9-6ffc505b088e" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?xsd=xsd7" />
-    <MetadataFile FileName="ActivationService1.xsd" MetadataType="Schema" ID="c21b25ca-1467-42e0-aa1f-1897377c758c" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?xsd=xsd12" />
-    <MetadataFile FileName="ActivationService2.xsd" MetadataType="Schema" ID="7cb7b221-b378-42a7-9efb-debc7a961aca" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?xsd=xsd2" />
-    <MetadataFile FileName="ActivationService3.xsd" MetadataType="Schema" ID="4ddf59f5-8203-4c63-a8c7-c8450df6d41b" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?xsd=xsd6" />
-    <MetadataFile FileName="ActivationService4.xsd" MetadataType="Schema" ID="44b48060-fc27-4e2d-b717-0d09473f73dc" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?xsd=xsd3" />
-    <MetadataFile FileName="ActivationService.disco" MetadataType="Disco" ID="b0276c6f-0191-473c-8625-1a40261c7997" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?disco" />
-    <MetadataFile FileName="ActivationService5.xsd" MetadataType="Schema" ID="689e5ef5-6c8b-4d88-89f8-f1908f6aec3b" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?xsd=xsd11" />
-    <MetadataFile FileName="ActivationService6.xsd" MetadataType="Schema" ID="a238900e-6060-4a52-bc98-64bf0b7eb965" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?xsd=xsd1" />
-    <MetadataFile FileName="ActivationService7.xsd" MetadataType="Schema" ID="6be14ce3-564f-4d2c-a119-06459922dd1b" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?xsd=xsd5" />
-    <MetadataFile FileName="ActivationService8.xsd" MetadataType="Schema" ID="bf15adc1-b805-45c1-8a23-f6f9ae0cfbd9" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?xsd=xsd9" />
-    <MetadataFile FileName="ActivationService9.xsd" MetadataType="Schema" ID="714c984b-6c13-49e6-9cce-e0f8b957d550" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?xsd=xsd14" />
-    <MetadataFile FileName="ActivationService10.xsd" MetadataType="Schema" ID="31a77197-cdcf-4b4f-99ec-281e5563033c" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?xsd=xsd0" />
-    <MetadataFile FileName="ActivationService11.xsd" MetadataType="Schema" ID="001ea82e-7986-47eb-9578-8c2bf2d9ec0e" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?xsd=xsd4" />
-    <MetadataFile FileName="ActivationService12.xsd" MetadataType="Schema" ID="ca53ab25-4edf-4372-8f90-b5b90a579b18" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?xsd=xsd8" />
-    <MetadataFile FileName="ActivationService13.xsd" MetadataType="Schema" ID="df11ae74-3d4a-40ae-a53c-8f42fdc0bda9" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?xsd=xsd10" />
-    <MetadataFile FileName="ActivationService14.xsd" MetadataType="Schema" ID="0ee833f3-7852-46f7-ab8f-0f6f53e1a594" SourceId="1" SourceUrl="http://10.125.9.102/CAS.DigitalOffice.Pre.Prod/Services/ActivationService.svc?xsd=xsd13" />
+    <MetadataFile FileName="ActivationService15.xsd" MetadataType="Schema" ID="803ea1a6-b54a-4a24-9fd0-e308567c110f" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd12" />
+    <MetadataFile FileName="ActivationService151.xsd" MetadataType="Schema" ID="df0794f5-3235-4dec-b77a-071a285e7b9c" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd6" />
+    <MetadataFile FileName="ActivationService152.xsd" MetadataType="Schema" ID="7eeb2a25-2390-4729-8f26-e9d178dd1f23" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd2" />
+    <MetadataFile FileName="ActivationService153.xsd" MetadataType="Schema" ID="7c5fbeac-77a5-43ba-b9d9-9b91fbe438ea" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd9" />
+    <MetadataFile FileName="ActivationService154.xsd" MetadataType="Schema" ID="5eadc319-cfdf-4154-b266-fa48c2aea36e" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd5" />
+    <MetadataFile FileName="ActivationService155.xsd" MetadataType="Schema" ID="c5c791f6-4b6e-4fa2-8505-c18118b85ee0" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd1" />
+    <MetadataFile FileName="ActivationService156.xsd" MetadataType="Schema" ID="9ae584d5-a54b-456f-bc2c-d877922f2092" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd13" />
+    <MetadataFile FileName="ActivationService157.xsd" MetadataType="Schema" ID="c7a359f9-33b8-444d-9a70-d6a65492cd13" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd8" />
+    <MetadataFile FileName="ActivationService158.xsd" MetadataType="Schema" ID="cb69856c-eaf0-4d82-b367-2b0b7fbc467f" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd4" />
+    <MetadataFile FileName="ActivationService159.xsd" MetadataType="Schema" ID="1a9f8378-330d-4505-a9a1-2aa46eedf370" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd0" />
+    <MetadataFile FileName="ActivationService1510.xsd" MetadataType="Schema" ID="3ed690e9-0356-4de9-8f32-a6d870978086" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd14" />
+    <MetadataFile FileName="ActivationService1511.xsd" MetadataType="Schema" ID="17cd523a-8cdc-4f53-84a4-a9a9bfd5f45b" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd10" />
+    <MetadataFile FileName="ActivationService1.disco" MetadataType="Disco" ID="b9dc2315-a21e-40d9-bd8d-164ce7f9d426" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?disco" />
+    <MetadataFile FileName="ActivationService1512.xsd" MetadataType="Schema" ID="a159c264-a280-400c-89d7-85687d4a445d" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd7" />
+    <MetadataFile FileName="ActivationService1513.xsd" MetadataType="Schema" ID="e0c2cd9d-f3b7-4c7f-85c9-6a54d91753bd" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd3" />
+    <MetadataFile FileName="ActivationService1.wsdl" MetadataType="Wsdl" ID="3b6c4a15-c0f6-4d07-996f-bea47b282bf6" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?wsdl" />
+    <MetadataFile FileName="ActivationService1514.xsd" MetadataType="Schema" ID="97009fef-240f-4b3f-ae80-d3a39539aea1" SourceId="1" SourceUrl="http://10.125.9.102/CAS.Family.UAT/services/ActivationService.svc?xsd=xsd11" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

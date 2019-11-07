@@ -657,6 +657,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ManageSubscription = 34,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RedeemPromotion = 35,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -2938,6 +2941,9 @@ namespace LP.WSC.Core.POPlanServices {
     public enum eMeasurementUnit : int {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
+        NoUnit = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
         BYTES = 1,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
@@ -3021,6 +3027,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VOICE_ON_NET = 13,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SERVICE_CHARGE = 14,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -3817,6 +3826,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         RenewablePromotion = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ServiceCharge = 7,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]

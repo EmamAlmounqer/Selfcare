@@ -2694,7 +2694,7 @@ namespace LP.WSC.Core.Utilites
                             Code = refererCode,
                             MaxNumberOfUses = MaxNumberOfUses,
                             ExpiryDate = DateTime.Now.AddYears(ExpiryDateYear),
-                            PromoDiscountID = PromoDiscountID,
+                            //PromoDiscountID = PromoDiscountID,
                             Status = 1,
                         });
                         db.SaveChanges();

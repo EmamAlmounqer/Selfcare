@@ -863,42 +863,42 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             break;
                         }
                     }
-                    if (bookednumber != null && bookednumber.PromotionID != null && (!IsSocial || (IsSocial && bookednumber.PromoCode.PromoDiscount.DiscountTypeID != (int)DataContact.RegisterCCWVerify.PromoDiscountType.AmountDiscount)))
-                    {
-                        PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.Code == bookednumber.PromoCode.Code && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
-                        planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList(), Promotion = new PromotionRequest { PromotionId = (int)promocode?.PromoDiscount?.PricingEquationID }, CustomerInfo = new SRECustomerInfo() { MSISDN = bookednumber.BookedNumber, ProductCode = POPlanServices.GetProductCode(regId), Email = email, UID = crmAccountNumber }, paymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard }, out resultCode);
-                    }
-                    else
-                    {
+                    //if (bookednumber != null && bookednumber.PromotionID != null && (!IsSocial || (IsSocial && bookednumber.PromoCode.PromoDiscount.DiscountTypeID != (int)DataContact.RegisterCCWVerify.PromoDiscountType.AmountDiscount)))
+                    //{
+                    //    PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.Code == bookednumber.PromoCode.Code && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                    //    planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList(), Promotion = new PromotionRequest { PromotionId = (int)promocode?.PromoDiscount?.PricingEquationID }, CustomerInfo = new SRECustomerInfo() { MSISDN = bookednumber.BookedNumber, ProductCode = POPlanServices.GetProductCode(regId), Email = email, UID = crmAccountNumber }, paymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard }, out resultCode);
+                    //}
+                    //else
+                    //{
                         planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList(), CustomerInfo = new SRECustomerInfo() { MSISDN = bookednumber.BookedNumber, ProductCode = POPlanServices.GetProductCode(regId), Email = email, UID = crmAccountNumber }, paymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard }, out resultCode);
-                    }
+                    //}
                 }
             }
             return planPrice.NetCost;
         }
-        private Core.PlanServices.Promotion GetPromotionEquation(PromoDiscount promoDiscount, int regId)
-        {
-            Core.POPlanServices.ResultCode resultCode;
-            PromotionBenefit promotionBenefit;
-            Core.PlanServices.Promotion promotion = new Core.PlanServices.Promotion();
-            using (POPlanServices client = new POPlanServices())
-            {
-                promotionBenefit = client.CheckAbilityForPromotion(client.GetProductCode(regId), (int)promoDiscount.PricingEquationID, string.Empty, new List<int>(), out resultCode);
-                if (promotionBenefit != null)
-                {
-                    if (resultCode.ErrorCode == "000")
-                    {
-                        promotion.Type = promoDiscount.PromoDiscountType.DiscountType;
-                        promotion.Value = Convert.ToInt32(promotionBenefit.DiscountAmount);
-                    }
-                }
-                else
-                {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPromotionEquation", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
-                }
-            }
-            return promotion;
-        }
+        //private Core.PlanServices.Promotion GetPromotionEquation(PromoDiscount promoDiscount, int regId)
+        //{
+        //    Core.POPlanServices.ResultCode resultCode;
+        //    PromotionBenefit promotionBenefit;
+        //    Core.PlanServices.Promotion promotion = new Core.PlanServices.Promotion();
+        //    using (POPlanServices client = new POPlanServices())
+        //    {
+        //        promotionBenefit = client.CheckAbilityForPromotion(client.GetProductCode(regId), (int)promoDiscount.PricingEquationID, string.Empty, new List<int>(), out resultCode);
+        //        if (promotionBenefit != null)
+        //        {
+        //            if (resultCode.ErrorCode == "000")
+        //            {
+        //                promotion.Type = promoDiscount.PromoDiscountType.DiscountType;
+        //                promotion.Value = Convert.ToInt32(promotionBenefit.DiscountAmount);
+        //            }
+        //        }
+        //        else
+        //        {
+        //            LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPromotionEquation", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+        //        }
+        //    }
+        //    return promotion;
+        //}
         /// <summary>
         /// if the user start from dealer App
         /// </summary>
@@ -917,7 +917,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         if (userselectedplan != null && servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment)
                         {
-                            userselectedplan.ServicePaymentId = servicePayment.ID;
+                           /* if(userselectedplan.IsPlanPaid==false)*/ userselectedplan.ServicePaymentId = servicePayment.ID;
+                            
                             db.SaveChanges();
                         }
                         Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));

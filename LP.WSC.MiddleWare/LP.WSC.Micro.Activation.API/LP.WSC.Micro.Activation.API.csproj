@@ -124,55 +124,55 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Connected Services\ActivationService\ActivationService.wsdl" />
-    <None Include="Connected Services\ActivationService\ActivationService.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService1.wsdl" />
+    <None Include="Connected Services\ActivationService\ActivationService15.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService1.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService151.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService10.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService1510.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService11.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService1511.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService12.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService1512.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService13.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService1513.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService14.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService1514.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService2.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService152.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService3.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService153.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService4.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService154.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService5.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService155.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService6.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService156.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService7.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService157.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService8.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService158.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\ActivationService\ActivationService9.xsd">
+    <None Include="Connected Services\ActivationService\ActivationService159.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\ActivationService\configuration91.svcinfo" />
     <None Include="Connected Services\ActivationService\configuration.svcinfo" />
-    <None Include="Connected Services\ActivationService\ActivationService.disco" />
+    <None Include="Connected Services\ActivationService\ActivationService1.disco" />
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Activation.API.ActivationService.ActivateByIAMTokenResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -341,7 +341,7 @@
     <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Activation.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Activation.API.ActivationService.NotifyCustomerActionResponse.datasource">
+    <Content Include="Connected Services\ActivationService\LP.WSC.Micro.Activation.API.ActivationService.ActivationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Connected Services\ActivationService\Reference.svcmap">

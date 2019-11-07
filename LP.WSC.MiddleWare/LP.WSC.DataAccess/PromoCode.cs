@@ -24,15 +24,14 @@ namespace LP.WSC.DataAccess
     
         public int ID { get; set; }
         public string Code { get; set; }
-        public int PromoDiscountID { get; set; }
         public int MaxNumberOfUses { get; set; }
         public System.DateTime ExpiryDate { get; set; }
         public int Status { get; set; }
         public string PluginCode { get; set; }
+        public int PromoID { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
-        public virtual PromoDiscount PromoDiscount { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<PromotionHistory> PromotionHistory { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

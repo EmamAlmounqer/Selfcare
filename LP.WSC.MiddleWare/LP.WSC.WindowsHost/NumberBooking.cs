@@ -246,10 +246,11 @@ namespace LP.WSC.WindowsHost
                             number.ReservationStatus = (int)ReservationType.autoCancel;
                             number.CancelReservationTime = DateTime.Now;
                             //UpdatePromoCode(number.PromotionID ?? 0);
-                            if (number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2")
-                            {
-                                CancelUserSelectedPlan(number.Registration);
-                            }
+                            //that was Commited becuse the Change that Happend On the App Flow Select plan first 
+                            //if (number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2")
+                            //{
+                            //    CancelUserSelectedPlan(number.Registration);
+                            //}
                             context.SaveChanges();
                             using (VMKSAWSCWindowsHost.NotificationIntegration notification = new VMKSAWSCWindowsHost.NotificationIntegration())
                             {

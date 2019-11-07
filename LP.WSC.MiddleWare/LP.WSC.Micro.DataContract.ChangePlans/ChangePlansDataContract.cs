@@ -54,4 +54,12 @@ namespace LP.WSC.Micro.DataContract.ChangePlans
         [DataMember]
         public decimal WalletNeededBalance { set; get; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class RenewNow : ReturnResponse
+    {
+
+
+    }
 }
