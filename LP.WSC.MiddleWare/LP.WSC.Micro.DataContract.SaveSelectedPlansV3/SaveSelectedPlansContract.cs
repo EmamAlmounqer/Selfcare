@@ -307,11 +307,5 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         
     }
 
-    [Serializable]
-    [DataContract]
-    public class RenewNow : ReturnResponse
-    {
-       
-
-    }
+   
 }
