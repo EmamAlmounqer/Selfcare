@@ -634,6 +634,8 @@ namespace LP.WSC.Micro.Activation.API
                         if (mandatoryCounter == 0) _modules.IsFulfilled = true;
                         else
                         {
+                            if (_modules.ID == 1)
+                                modules.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             _modules.IsFulfilled = !(listOfFulfuilments.Any(x => x.IsFulfilled == false && x.Mandatory == true));
 
                         }

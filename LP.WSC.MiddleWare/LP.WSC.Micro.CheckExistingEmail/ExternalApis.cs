@@ -2092,7 +2092,7 @@ namespace LP.WSC.Micro.ExternalApis
                 foreach (DataAccess.DeliveryRequest item in AllUserDelivery)
                 {
                     GetDeiveryInfo DeliveryInfo = new GetDeiveryInfo();
-                    DeliveryInfo.NavigationInstruction = item.NavigationInstructions;
+                    DeliveryInfo.NavigationInstruction = item.NavigationInstructions + " -  https://www.google.com/maps/@" + item.Latitude + "," + item.Longitude;
                     DeliveryInfo.CourierId = item.CareemBookingID;
                     DeliveryInfo.CustomerCancellationReason = item.CustomerCancelationReason;
                     DeliveryInfo.CustomerCancellationTime = item.CustomerCancelationTime.HasValue ? item.CustomerCancelationTime.ToString() : string.Empty;
@@ -2105,21 +2105,29 @@ namespace LP.WSC.Micro.ExternalApis
                     DeliveryInfo.DriverCancellationTime = item.DriverCancelationTime.HasValue ? item.DriverCancelationTime.ToString() : string.Empty;
                     DeliveryInfo.DriverName = item.DriverName;
                     DeliveryInfo.DeriverAssignTime = item.DriverAssignDateTime.HasValue ? item.DriverAssignDateTime.ToString() : string.Empty;
-                    DeliveryInfo.DriverComingTime = item.DriverComingDateTime.HasValue ? item.DriverComingDateTime.ToString() : string.Empty;
-                    DeliveryInfo.DriverHereTime = item.DriverHereDateTime.HasValue ? item.DriverHereDateTime.ToString() : string.Empty;
+                    //DeliveryInfo.DriverComingTime = item.DriverComingDateTime.HasValue ? item.DriverComingDateTime.ToString() : string.Empty;
+                    //DeliveryInfo.DriverHereTime = item.DriverHereDateTime.HasValue ? item.DriverHereDateTime.ToString() : string.Empty;
                     DeliveryInfo.DriverURL = item.DriverImageURL;
                     DeliveryInfo.RequestDatetime = item.RequestDateTime.ToString();
                     DeliveryInfo.PlateNumber = item.VehiclePlateNumber;
-                    DeliveryInfo.DriverArrivingETA = item.DriverArrivingETA.HasValue ? item.DriverArrivingETA.ToString() : string.Empty;
+                    //DeliveryInfo.DriverArrivingETA = item.DriverArrivingETA.HasValue ? item.DriverArrivingETA.ToString() : string.Empty;
                     DeliveryInfo.DeliveryRequestType = item.OperationType != null ? Enum.GetName(typeof(Core.Utilites.OperationType), item.OperationType.HasValue ? item.OperationType.Value : (int)Core.Utilites.OperationType.ActivationSIM) : string.Empty;
-                    DeliveryInfo.CourierPartner = item.CourierID != null ? Enum.GetName(typeof(CourierType), item.CourierID.HasValue ? item.CourierID.Value : (int)CourierType.Carry) : string.Empty;
-                    DataAccess.DeliveryRequestTracking DeliveryTrackingStatus = item.DeliveryRequestTracking.OrderByDescending(p => p.DateTime).FirstOrDefault();//db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == item.CareemBookingID);
+                    DeliveryInfo.CourierPartner = item.CourierID != null ? Enum.GetName(typeof(CourierType), item.CourierID.HasValue ? item.CourierID.Value : (int)CourierType.Carry) : string.Empty == "Carry" ? "Shipa" : item.CourierID != null ? Enum.GetName(typeof(CourierType), item.CourierID.HasValue ? item.CourierID.Value : (int)CourierType.Carry) : string.Empty;
+
+                    List<DataAccess.DeliveryRequestTracking> statuses = item.DeliveryRequestTracking.ToList();
+                    //DeliveryInfo.DeriverAssignTime = statuses.FirstOrDefault(p => p.Status == "DRIVER_HERE")?.DateTime.ToString() ?? string.Empty;
+                    DeliveryInfo.DriverComingTime = statuses.FirstOrDefault(p => p.Status == "DRIVER_COMING")?.DateTime.ToString() ?? string.Empty;
+                    DeliveryInfo.DriverHereTime = statuses.FirstOrDefault(p => p.Status == "DRIVER_HERE")?.DateTime.ToString() ?? string.Empty;
+
+
+                    DataAccess.DeliveryRequestTracking DeliveryTrackingStatus = statuses.OrderByDescending(p => p.DateTime).FirstOrDefault();//db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == item.CareemBookingID);
                     if (DeliveryTrackingStatus != null)
                     {
                         DeliveryInfo.CurrentDeliveryStatus = DeliveryTrackingStatus.Status;
                         DeliveryInfo.CurrentDriverETA = DeliveryTrackingStatus.ETA;
                         DeliveryInfo.DriverLongitude = DeliveryTrackingStatus.Longitude;
                         DeliveryInfo.DriverLatitude = DeliveryTrackingStatus.Latitude;
+                        DeliveryInfo.DriverArrivingETA = DateTime.Now.AddMinutes(double.Parse(DeliveryTrackingStatus.ETA)).ToString();
                     }
                     getDeiveryInfoResponse.GetDeiveryInfo.Add(DeliveryInfo);
                 }
