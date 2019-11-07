@@ -8,19 +8,19 @@ using System.Threading.Tasks;
 
 namespace CallDeliveryAPIs
 {
-  public class _Province
+    public class _Province
     {
         private string key_Province = System.Configuration.ConfigurationManager.AppSettings["key_Province"];
         private string URL_Province = System.Configuration.ConfigurationManager.AppSettings["URL_Province"];
 
 
-     
-public int GetProvinceID(string lat, string lng)
+
+        public int GetProvinceID(string lat, string lng)
         {
             using (DeliveryServiceEntities db = new DeliveryServiceEntities())
             {
                 ProvinceObject oProvinceObject = new ProvinceObject();
-                var url =URL_Province+"latlng="+lat+","+lng+"&"+"key="+key_Province;
+                var url = URL_Province + "latlng=" + lat + "," + lng + "&" + "key=" + key_Province;
                 Task<string> response = Task.Run(async () =>
                 {
                     string msg = await GetRequest(url);
@@ -30,6 +30,7 @@ public int GetProvinceID(string lat, string lng)
                 if (oProvinceObject.status.ToUpper() == "OK")
                 {
                     string shortname = string.Empty;
+                    string localityname = string.Empty;
                     foreach (var item in oProvinceObject.results)
                     {
 
@@ -37,8 +38,11 @@ public int GetProvinceID(string lat, string lng)
                         if (address == null)
                         {
                             var address_components = item.address_components.FirstOrDefault(z => z.types.Contains("administrative_area_level_1"));
+                            var locality_components = item.address_components.FirstOrDefault(z => z.types.Contains("locality"));
                             if (address_components != null)
                                 shortname = address_components.short_name;
+                            if (locality_components != null)
+                                localityname = locality_components.short_name;
                             break;
                         }
 
@@ -52,6 +56,14 @@ public int GetProvinceID(string lat, string lng)
                     if (Province_id != null)
                     {
                         return Province_id.Id;
+                    }
+                    else
+                    {
+                        Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == localityname.ToLower());
+                        if (Province_id != null)
+                        {
+                            return Province_id.Id;
+                        }
                     }
                 }
                 return -1;
