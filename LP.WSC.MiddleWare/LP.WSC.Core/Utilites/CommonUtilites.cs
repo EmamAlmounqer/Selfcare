@@ -1859,7 +1859,7 @@ namespace LP.WSC.Core.Utilites
                             //    break;
 
                             case (int)FlowStatusFlags.HasPendingInitialReservation:
-                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now))
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now && x.IsMNP==false))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1870,7 +1870,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingMNPApproval:
-                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now /*&& x.IsMNP == true*/))
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now && x.IsMNP == true))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                  else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1880,6 +1880,13 @@ namespace LP.WSC.Core.Utilites
                                 if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+                            case (int)FlowStatusFlags.hasSim:
+                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
@@ -2687,7 +2694,7 @@ namespace LP.WSC.Core.Utilites
                             Code = refererCode,
                             MaxNumberOfUses = MaxNumberOfUses,
                             ExpiryDate = DateTime.Now.AddYears(ExpiryDateYear),
-                            PromoDiscountID = PromoDiscountID,
+                            //PromoDiscountID = PromoDiscountID,
                             Status = 1,
                         });
                         db.SaveChanges();
@@ -3289,9 +3296,11 @@ namespace LP.WSC.Core.Utilites
         HasPendingIoTReservation = 43,
         [EnumMember]
         PayInStore = 44,
-       
+        [EnumMember]
+        hasSim = 45,
 
-        
+
+
 
 
 
@@ -4106,7 +4115,10 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         PercentDiscount = 2,
         [EnumMember]
-        FreePlan = 3
+        FreePlan = 3,
+        [EnumMember]
+        CashBack = 4
+            
     }
 
     public static class SREPaymentActions

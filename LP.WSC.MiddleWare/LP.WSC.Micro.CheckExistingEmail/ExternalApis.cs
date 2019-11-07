@@ -23,6 +23,7 @@ using RestSharp;
 using LP.WSC.Core.POPlanServices;
 using System.Web.Http;
 using LP.WSC.Core.NotificationIntegration;
+using LP.WSC.Core.ExternalProductAPIs;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -235,14 +236,14 @@ namespace LP.WSC.Micro.ExternalApis
                             {
                                 Ids = saveplan.SubscriptionTypeIDs,
                                 IsDiscounted = saveplan.IsDiscounted,
-                                PromotionId = saveplan.PromotionId ?? 0
+                                PromotionId = saveplan?.PromotionId ?? 0
 
                             };
                             SavedPlanResponseObj.IsProductB = saveplan.IsProductB;
                             if (bookednumbers.PromotionID != null)
                             {
                                 SavedPlanResponseObj.Promotion = new List<Promotion>();
-                                SavedPlanResponseObj.Promotion.Add(GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount));
+                                // SavedPlanResponseObj.Promotion.Add(GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount));
                                 promoCode = bookednumbers;
                             }
                             if (!string.IsNullOrEmpty(bookednumbers?.Registration.ProductCode))
@@ -289,8 +290,17 @@ namespace LP.WSC.Micro.ExternalApis
                         }
                         else
                         {
+                            int RenewalPolicyServiceTypesCounter = 0;
                             ResultCode resultCode = null;
                             bool DiscountFlag = false;
+                            ExternalProductAPIsClient ProductClinet = new ExternalProductAPIsClient();
+                            Core.ExternalProductAPIs.Product ProductDtails = ProductClinet.GetProductDetailsByCode(int.Parse(bookednumbers.ProductCode));
+                            List<RenewalPolicy> ListOfRenewalPolicy = ProductDtails.RenewalPolicy;
+                            foreach (var _listOfRenewalPolicy in ListOfRenewalPolicy)
+                            {
+                                RenewalPolicyServiceTypesCounter = _listOfRenewalPolicy.RenewalPolicyServiceTypes.Count();
+
+                            }
                             using (POPlanServices client1 = new POPlanServices())
                             {
                                 if (!string.IsNullOrEmpty(MSISDN))
@@ -298,15 +308,16 @@ namespace LP.WSC.Micro.ExternalApis
                                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                                     AvailableService = client1.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null, ProductCode = int.Parse(bookednumbers.ProductCode) }, out resultCode);
 
-                                    if (AvailableService.Count > 2) //many services allowed, will go with PAYG
+                                    if (AvailableService.Count > 3) //many services allowed, will go with PAYG
                                     {
                                         AvailableService = AvailableService.Where(p => p.ChargingType == eServiceChargingType.PAYG).ToList();
                                         if (AvailableService.Count == 0)
                                         {
                                             AvailableService = client1.GetServices(new ServiceRequest { ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.PAYG } }, out resultCode);
+
                                         }
                                     }
-                                    if (AvailableService.Count == 2)
+                                    if (RenewalPolicyServiceTypesCounter == AvailableService.Count)
                                     {
                                         List<int> subscriptionId = AvailableService.Select(x => x.Id).ToList<int>();
                                         string subscriptionIds = string.Join<int>(",", subscriptionId);
@@ -314,13 +325,13 @@ namespace LP.WSC.Micro.ExternalApis
                                         {
                                             Ids = subscriptionIds,
                                             IsDiscounted = DiscountFlag,
-                                            PromotionId = saveplan.PromotionId ?? 0
+                                            PromotionId = saveplan?.PromotionId ?? 0
                                         };
                                         // SavedPlanResponseObj.IsProductB = saveplan.IsProductB;
                                         if (bookednumbers.PromotionID != null)
                                         {
                                             SavedPlanResponseObj.Promotion = new List<Promotion>();
-                                            SavedPlanResponseObj.Promotion.Add(GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount));
+                                            //SavedPlanResponseObj.Promotion.Add(GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount));
                                             promoCode = bookednumbers;
                                         }
                                         if (!string.IsNullOrEmpty(bookednumbers?.Registration?.ProductCode))
@@ -477,6 +488,7 @@ namespace LP.WSC.Micro.ExternalApis
                 accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now)).ToList();
                 IsUserHasActiveNumber = context.Booked_Numbers.Any(x => x.RegId == UserReg.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 List<ESimDetails> _esimDetails = context.ESimDetails.Where(x => x.RegID == UserReg.ID).ToList<ESimDetails>();
+                
                 POPlanServices clientPoplan = new POPlanServices();
                 Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                 List<Core.ExternalProductAPIs.Product> products = clientPoplan.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
@@ -582,7 +594,10 @@ namespace LP.WSC.Micro.ExternalApis
                         PromoDetails = _promoDetails,//new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } },
                         IsMNP = number.IsMNP,
                         IsEsim = _esimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true && x.IsValid == true),
-                        OperatorId = number.OperatorId ?? 0
+                        OperatorId = number.OperatorId ?? 0,
+                        IMSI = _esimDetails.FirstOrDefault(x => x.RegID == number.RegId && (x.BookedNumberID == number.ID || x.BookedNumberID == 0))?.IMSI,
+                        IsNumberPaid = number.ServicePaymentId == null ? false : true,
+                        IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false
 
                     };
                     response.Add(bookedNumber);
@@ -666,7 +681,10 @@ namespace LP.WSC.Micro.ExternalApis
                         IsDealerReg = access.Booked_Numbers.IsDealerReg,
                         IsMNP = access.Booked_Numbers.IsMNP,
                         IsEsim = _esimDetails.Any(x => x.BookedNumberID == access.Booked_Numbers.ID && x.IsESIM == true && x.IsValid == true),
-                        OperatorId = access.Booked_Numbers.OperatorId ?? 0
+                        OperatorId = access.Booked_Numbers.OperatorId ?? 0,
+                        IMSI = _esimDetails.FirstOrDefault(x => x.RegID == access.Booked_Numbers.RegId && x.BookedNumberID == access.Booked_Numbers.ID)?.IMSI,
+                        IsNumberPaid = access.Booked_Numbers.ServicePaymentId == null ? false : true,
+                        IsPlanPaid = SavedPlanResponse.PaymentTransactionId == null ? false : true,
                     };
                     response.Add(bookedNumber);
                 }
@@ -1266,7 +1284,7 @@ namespace LP.WSC.Micro.ExternalApis
                 var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.MNPInitial));
                 if (number != null)
                 {
-                    if ((token != null && token != string.Empty) && (deviceIdentifier != string.Empty && deviceIdentifier != null))
+                    if ((token != null && token != string.Empty && token != "") && (deviceIdentifier != string.Empty && deviceIdentifier != null && deviceIdentifier != ""))
                     {
                         number.Registration.TrackingToken = token;
                         number.DeviceIdentifier = deviceIdentifier;
@@ -2011,52 +2029,52 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        private Promotion GetPromotionEquation(PromoDiscount promoDiscount)
-        {
-            PlanServices.PromotionEquation promotionequation = null;
-            Promotion promotion = new Promotion();
-            switch (promoDiscount.DiscountTypeID)
-            {
-                case (int)DataContact.ExternalApis.PromoDiscountType.RefererCode:
-                    promotion.Type = promoDiscount.Name;
-                    promotion.Value = Convert.ToInt32(promoDiscount.PromotionPackID);
-                    break;
-                case (int)DataContact.ExternalApis.PromoDiscountType.Recurring:
-                    promotion.Type = promoDiscount.Name;
-                    promotion.Value = Convert.ToInt32(promoDiscount.PromotionPackID);
-                    break;
-                case (int)DataContact.ExternalApis.PromoDiscountType.AmountDiscount:
-                    using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
-                    {
-                        var resultCode = client.GetPromotionEquation((int)promoDiscount.PricingEquationID, out promotionequation);
-                        if (promotionequation != null)
-                        {
-                            if (resultCode.ErrorCode == "000")
-                            {
-                                switch (promotionequation.Type.ToLower())
-                                {
-                                    case "percentage":
-                                        promotion.Type = DataContact.ExternalApis.PromotionType.DiscountEquation.ToString();
-                                        break;
-                                    case "fixedamount":
-                                        promotion.Type = DataContact.ExternalApis.PromotionType.DiscountEquation.ToString();
-                                        break;
-                                    default:
-                                        promotion.Type = DataContact.ExternalApis.PromotionType.FreePlan.ToString();
-                                        break;
-                                }
-                                promotion.Value = (int)promoDiscount.PricingEquationID;
-                            }
-                        }
-                        else
-                        {
-                            LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPromotionEquation", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
-                        }
-                    }
-                    break;
-            }
-            return promotion;
-        }
+        //private Promotion GetPromotionEquation(PromoDiscount promoDiscount)
+        //{
+        //    PlanServices.PromotionEquation promotionequation = null;
+        //    Promotion promotion = new Promotion();
+        //    switch (promoDiscount.DiscountTypeID)
+        //    {
+        //        case (int)DataContact.ExternalApis.PromoDiscountType.RefererCode:
+        //            promotion.Type = promoDiscount.Name;
+        //            promotion.Value = Convert.ToInt32(promoDiscount.PromotionPackID);
+        //            break;
+        //        case (int)DataContact.ExternalApis.PromoDiscountType.Recurring:
+        //            promotion.Type = promoDiscount.Name;
+        //            promotion.Value = Convert.ToInt32(promoDiscount.PromotionPackID);
+        //            break;
+        //        case (int)DataContact.ExternalApis.PromoDiscountType.AmountDiscount:
+        //            using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
+        //            {
+        //                var resultCode = client.GetPromotionEquation((int)promoDiscount.PricingEquationID, out promotionequation);
+        //                if (promotionequation != null)
+        //                {
+        //                    if (resultCode.ErrorCode == "000")
+        //                    {
+        //                        switch (promotionequation.Type.ToLower())
+        //                        {
+        //                            case "percentage":
+        //                                promotion.Type = DataContact.ExternalApis.PromotionType.DiscountEquation.ToString();
+        //                                break;
+        //                            case "fixedamount":
+        //                                promotion.Type = DataContact.ExternalApis.PromotionType.DiscountEquation.ToString();
+        //                                break;
+        //                            default:
+        //                                promotion.Type = DataContact.ExternalApis.PromotionType.FreePlan.ToString();
+        //                                break;
+        //                        }
+        //                        promotion.Value = (int)promoDiscount.PricingEquationID;
+        //                    }
+        //                }
+        //                else
+        //                {
+        //                    LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPromotionEquation", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+        //                }
+        //            }
+        //            break;
+        //    }
+        //    return promotion;
+        //}
 
         public GetDeiveryInfoResponse GetDeiveryInfomation(string email, out int responseCode)
         {
@@ -2895,8 +2913,10 @@ namespace LP.WSC.Micro.ExternalApis
                     var result = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = registration.CustomerID });
                     if (result?.Data != null && !string.IsNullOrEmpty(result.Data.birthdate))
                     {
+                        DateTime birthdate = Convert.ToDateTime(result.Data.birthdate);
+                        //string test = result.Data.birthdate.ToString();
                         //String input = result.Data.birthdate.Replace("T", "");
-                        DateTime birthdate = DateTime.ParseExact(result.Data.birthdate, "dd/MM/yyyy HH:mm:ss.S", null);
+                        //DateTime birthdate = DateTime.ParseExact(test, "dd/MM/yyyy HH:mm:ss.S", null);
                         var today = DateTime.Today;
                         age = today.Year - birthdate.Year;
                         responseCode = ResponseCode.Success;

@@ -8,6 +8,7 @@ using LP.WSC.Core.SessionsManagement;
 using VMSA.Common.ErrorHandling;
 using LP.WSC.Micro.DataContract.Promotion;
 using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
 
 namespace LP.WSC.Micro.Promotion.API.v2
 {
@@ -17,108 +18,197 @@ namespace LP.WSC.Micro.Promotion.API.v2
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
         private Promotion PromotionObj = new Promotion();
 
-        public ValidateAndReservePromoCodeResponseV5 ValidateAndReservePromoCode(string promoCode, string idNumber, string MSISDN)
+        //public ValidateAndReservePromoCodeResponseV5 ValidateAndReservePromoCode(string promoCode, string idNumber, string MSISDN)
+        //{
+        //    ValidateAndReservePromoCodeResponseV5 Response = new ValidateAndReservePromoCodeResponseV5();
+        //    string Email = string.Empty;
+        //    int code = 0;
+        //    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+        //    {
+        //        int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]); 
+        //        int blockDurationInMin = 0;
+        //        if (Core.Utilites.CommonUtilites.CheckIsBlocked(RegID, Core.Utilites.BusinessProcess.ValidateAndReservePromoCode, out blockDurationInMin))
+        //        {
+        //            Response.Response = (new ValidationMsg())[ResponseCode.Blocked].Result;
+        //            return Response;
+        //        }
+        //        string DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+        //        Response.Promotion = PromotionObj.ValidateAndReservePromoCode(promoCode, idNumber, DeviceID, RegID, out code);
+
+        //        if (code == 0)
+        //        {
+        //            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //            return Response;
+        //        }
+        //        else if (code == -1)
+        //        {
+        //            Response.Response = (new ValidationMsg())[ResponseCode.NoReservedNumber].Result;
+        //            return Response;
+        //        }
+        //        else if (code == -2 || code == -3)
+        //        {
+        //            Response.Response = (new ValidationMsg())[ResponseCode.PromoCodeNotExistOrExpired].Result;
+        //            return Response;
+        //        }
+        //        //else if (code == -3)
+        //        //{
+        //        //    Response.Response = (new ValidationMsg())[ResponseCode.PromoCodeAlreadyReserved].Result;
+        //        //    return Response;
+        //        //}
+        //        else if (code == -4)
+        //        {
+        //            Response.Response = (new ValidationMsg())[ResponseCode.Youalreadyusedthispromocode].Result;
+        //            return Response;
+        //        }
+        //        else if (code == -5)
+        //        {
+        //            Response.Response = (new ValidationMsg())[ResponseCode.Youhavetobeover21yearsoldtosignup].Result;
+        //            return Response;
+        //        }
+        //        else if (code == -6)
+        //        {
+        //            Response.Response = (new ValidationMsg())[ResponseCode.YouneedavalidEmiratesIDtovalidatethepromocode].Result;
+        //            return Response;
+        //        }
+        //        else
+        //        {
+        //            Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+        //            return Response;
+        //        }
+        //    }
+        //    else
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+        //        return Response;
+        //    }
+
+        //}
+
+        public booleanResult RedeemPromoCode(string MSISDN, string promoCode)
         {
-            ValidateAndReservePromoCodeResponseV5 Response = new ValidateAndReservePromoCodeResponseV5();
-            string Email = string.Empty;
-            int code = 0;
+            booleanResult Response = new booleanResult();
+            Promotion promotion = new Promotion();
+            ResponseCode responseCode;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
-                int RegID = CommonUtilites.GetChildRegID(MSISDN, null, Convert.ToInt32(ClientContext.Instance["RegId"]));
-                int blockDurationInMin = 0;
-                if (Core.Utilites.CommonUtilites.CheckIsBlocked(RegID, Core.Utilites.BusinessProcess.ValidateAndReservePromoCode, out blockDurationInMin))
-                {
-                    Response.Response = (new ValidationMsg())[ResponseCode.Blocked].Result;
-                    return Response;
-                }
-                string DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
-                Response.Promotion = PromotionObj.ValidateAndReservePromoCode(promoCode, idNumber, DeviceID,RegID, out code);
+                int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                Response = promotion.RedeemPromoCode(promoCode, RegID);
+                // Response.Response = (new ValidationMsg())[responseCode].Result;
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+        public ValidatePromoCodeV5 ValidatePromoCode(string MSISDN, string promoCode)
+        {
+            ValidatePromoCodeV5 Response = new ValidatePromoCodeV5();
+            Promotion promotion = new Promotion();
+            ResponseCode responseCode;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                Response = promotion.ValidatePromoCode(promoCode, RegID, out responseCode);
+                Response.Response = (new ValidationMsg())[responseCode].Result;
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
 
-                if (code == 0)
+        public GetPromoResult Code(string MSISDN)
+        {
+            PromoCode PromoDetails = null;
+            GetPromoResult Result = new GetPromoResult();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            }
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.IsPrimary == true);
+                if (BookedNumberDetails != null)
                 {
-                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return Response;
-                }
-                else if (code == -1)
-                {
-                    Response.Response = (new ValidationMsg())[ResponseCode.NoReservedNumber].Result;
-                    return Response;
-                }
-                else if (code == -2 || code == -3)
-                {
-                    Response.Response = (new ValidationMsg())[ResponseCode.PromoCodeNotExistOrExpired].Result;
-                    return Response;
-                }
-                //else if (code == -3)
-                //{
-                //    Response.Response = (new ValidationMsg())[ResponseCode.PromoCodeAlreadyReserved].Result;
-                //    return Response;
-                //}
-                else if (code == -4)
-                {
-                    Response.Response = (new ValidationMsg())[ResponseCode.Youalreadyusedthispromocode].Result;
-                    return Response;
-                }
-                else if (code == -5)
-                {
-                    Response.Response = (new ValidationMsg())[ResponseCode.Youhavetobeover21yearsoldtosignup].Result;
-                    return Response;
-                }
-                else if (code == -6)
-                {
-                    Response.Response = (new ValidationMsg())[ResponseCode.YouneedavalidEmiratesIDtovalidatethepromocode].Result;
-                    return Response;
+                    PromoForLater UserPromoDetails = db.PromoForLater.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.RegID == BookedNumberDetails.RegId);
+                    if (UserPromoDetails != null) PromoDetails = db.PromoCode.FirstOrDefault(x => x.PromoID == UserPromoDetails.PromoCodeID);
+
+                    if (UserPromoDetails != null && PromoDetails != null)
+                    {
+                        Result.PromoCode = PromoDetails.Code;
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Result;
+                    }
+                    else
+                    {
+                        Result.PromoCode = "";
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Result;
+                    }
                 }
                 else
                 {
-                    Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                    return Response;
+                    Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
+                    return Result;
                 }
-            }
-            else
-            {
-                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return Response;
+
             }
 
         }
 
-        public ValidatePromoCodeV5 RedeemPromoCode(string promoCode, string MSISDN)
+        public booleanResult Code(string MSISDN, string Code)
         {
-            ValidatePromoCodeV5 Response = new ValidatePromoCodeV5();
-            Promotion promotion = new Promotion();
-            ResponseCode responseCode;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            booleanResult Result = new booleanResult();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (!MSISDN.StartsWith(COUNTRY_CODE))
             {
-                int RegID = CommonUtilites.GetChildRegID(MSISDN, null, Convert.ToInt32(ClientContext.Instance["RegId"]));
-                Response.Promotion = promotion.RedeemPromoCode(promoCode, RegID, out responseCode);
-                Response.Response = (new ValidationMsg())[responseCode].Result;
-                return Response;
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             }
-            else
+
+            using (WSCEntities db = new WSCEntities())
             {
-                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return Response;
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.IsPrimary == true);
+                PromoCode PromoDetails = db.PromoCode.FirstOrDefault(x => x.Code == Code);
+
+                if (BookedNumberDetails != null && PromoDetails != null)
+                {
+                    bool IfHadpromo = db.PromoForLater.Any(x => x.RegID == BookedNumberDetails.RegId && x.BookedNumberID == BookedNumberDetails.ID && x.PromoCodeID == PromoDetails.PromoID);
+                    if (!IfHadpromo)
+                    {
+                        PromoForLater UserPromoDetails = new PromoForLater()
+                        {
+                            BookedNumberID = BookedNumberDetails?.ID ?? 0,
+                            PromoCodeID = PromoDetails.PromoID,
+                            RegID = BookedNumberDetails?.RegId ?? 0
+
+                        };
+                        db.PromoForLater.Add(UserPromoDetails);
+                        db.SaveChanges();
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Result;
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.PromoUsed].Result;
+                        return Result;
+                    }
+                }
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
+                    return Result;
+                }
+
             }
+
         }
-        public ValidatePromoCodeV5 ValidatePromoCode(string promoCode, string MSISDN)
-        {
-            ValidatePromoCodeV5 Response = new ValidatePromoCodeV5();
-            Promotion promotion = new Promotion();
-            ResponseCode responseCode;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            {
-                int RegID = CommonUtilites.GetChildRegID(MSISDN, null, Convert.ToInt32(ClientContext.Instance["RegId"]));
-                Response.Promotion = promotion.ValidatePromoCode(promoCode, RegID, out responseCode);
-                Response.Response = (new ValidationMsg())[responseCode].Result;
-                return Response;
-            }
-            else
-            {
-                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return Response;
-            }
-        }
+
 
     }
 }

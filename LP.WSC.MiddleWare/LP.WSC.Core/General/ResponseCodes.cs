@@ -2094,7 +2094,7 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-447")]
         Youhavetobeover21yearsoldtosignup,
 
-        [Description("You need a valid Emirates ID to validate the promo code.")]
+        [Description("You need a valid Saudi ID to validate the promo code.")]
         [WSCEnumAttribute("-448")]
         YouneedavalidEmiratesIDtovalidatethepromocode,
 
@@ -2333,6 +2333,14 @@ namespace LP.WSC.Core.General
         [Description("IMSI Is already Used. ")]
         [WSCEnumAttribute("-7128")]
         IMSIUsed,
+
+        [Description("No Promo Code Set For User. ")]
+        [WSCEnumAttribute("-7129")]
+        NoPromoCode,
+
+        [Description("User Use The Promo Already. ")]
+        [WSCEnumAttribute("-7130")]
+        PromoUsed,
 
     }
 

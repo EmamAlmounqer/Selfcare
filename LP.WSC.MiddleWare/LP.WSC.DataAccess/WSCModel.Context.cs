@@ -100,7 +100,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<LostSIMsLogs> LostSIMsLogs { get; set; }
         public virtual DbSet<MessagesTemplates> MessagesTemplates { get; set; }
         public virtual DbSet<MethodTrace> MethodTrace { get; set; }
-        public virtual DbSet<MethodTrace_20191013> MethodTrace_20191013 { get; set; }
         public virtual DbSet<MNPChangeNumberLog> MNPChangeNumberLog { get; set; }
         public virtual DbSet<MNPStaging> MNPStaging { get; set; }
         public virtual DbSet<MNPStatuses> MNPStatuses { get; set; }
@@ -131,7 +130,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Prepaid20150409> Prepaid20150409 { get; set; }
         public virtual DbSet<ProcessFulfuilments> ProcessFulfuilments { get; set; }
         public virtual DbSet<PromoCode> PromoCode { get; set; }
-        public virtual DbSet<PromoDiscount> PromoDiscount { get; set; }
         public virtual DbSet<PromoDiscountType> PromoDiscountType { get; set; }
         public virtual DbSet<PromoStatus> PromoStatus { get; set; }
         public virtual DbSet<PromotionHistory> PromotionHistory { get; set; }
@@ -204,11 +202,15 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<connected> connected { get; set; }
         public virtual DbSet<NobillRechargeConfiguration> NobillRechargeConfiguration { get; set; }
         public virtual DbSet<NumberSwap> NumberSwap { get; set; }
-        public virtual DbSet<PromoCode_Backup_25jan> PromoCode_Backup_25jan { get; set; }
         public virtual DbSet<Province_BackUp> Province_BackUp { get; set; }
-        public virtual DbSet<Registrations_bkp_5_July> Registrations_bkp_5_July { get; set; }
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
         public virtual DbSet<WSCAPISession_19April> WSCAPISession_19April { get; set; }
+        public virtual DbSet<PromoEligibilityType> PromoEligibilityType { get; set; }
+        public virtual DbSet<PromoForLater> PromoForLater { get; set; }
+        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
+        public virtual DbSet<reg_bkp_today> reg_bkp_today { get; set; }
+        public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
+        public virtual DbSet<RedeemedPromotion> RedeemedPromotion { get; set; }
     }
 }

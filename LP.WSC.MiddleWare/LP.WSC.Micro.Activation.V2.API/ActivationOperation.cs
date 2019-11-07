@@ -805,7 +805,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.ExpiryTime >= DateTime.Now && x.IsValid)?.Token ?? "";
                     if (absherToken != "")
                     {
-                        ESimDetails _eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == UserCommitNumber.RegId && x.IsValid == true);
+                        ESimDetails _eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == UserCommitNumber.RegId && x.IsValid == true && x.BookedNumberID == UserCommitNumber.ID);
                         if (_eSimDetails != null)
                         {
                             userIMSI = _eSimDetails.IMSI;
@@ -848,7 +848,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                                             ContactNumber = UserCommitNumber.MNPContactNumber,
                                             MSISDN = UserCommitNumber.BookedNumber,
                                             OperatorID = UserCommitNumber.OperatorId ?? 0,
-                                            IsPortIn = true
+                                            IsPortIn = false
                                         } : new ActivationService.MNPPortIn()
                                     });
                                     if (Results.IsSuccess == true)
@@ -864,7 +864,11 @@ namespace LP.WSC.Micro.Activation.V2.API
                                     }
                                     else
                                     {
-                                        selfActivation.Response.ErrorMessage = Results.ResponseMessage;
+                                        selfActivation.Response.ErrorMessage = Results?.ResponseMessage ?? "";
+                                        selfActivation.Response.IsSuccess = false;
+                                        selfActivation.Response.SuccessMessage = "";
+                                        selfActivation.Response.Code = 0;
+                                        LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + Results.ResponseMessage + "ResponseCode=" + Results.ResponseCode, null);
 
                                         if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
                                         {
@@ -1234,8 +1238,29 @@ namespace LP.WSC.Micro.Activation.V2.API
                 else
                 {
 
-                    UserCityResult.Response = (new ValidationMsg())[ResponseCode.NoActivation].Result;
-                    return UserCityResult;
+                    Registration UserRegistrationDetail = db.Registration.FirstOrDefault(x => x.ID == regId);
+                    if (UserRegistrationDetail.CustomerEligibililtyID != null)
+                    {
+                        if (UserRegistrationDetail?.CustomerEligibililty.ID != 0)
+                        {
+                            UserCityResult.ValidateCity = true;
+                            UserCityResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return UserCityResult;
+                        }
+                        else
+                        {
+                            UserCityResult.ValidateCity = false;
+                            UserCityResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return UserCityResult;
+                        }
+                    }
+                    else
+                    {
+                        UserCityResult.ValidateCity = false;
+                        UserCityResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return UserCityResult;
+                    }
+
                 }
             }
             else

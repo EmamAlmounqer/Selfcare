@@ -465,6 +465,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PluginCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.Dictionary<string, string> PromotionDetailsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -477,6 +480,19 @@ namespace LP.WSC.Core.POPlanServices {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PluginCode {
+            get {
+                return this.PluginCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PluginCodeField, value) != true)) {
+                    this.PluginCodeField = value;
+                    this.RaisePropertyChanged("PluginCode");
+                }
             }
         }
         
@@ -623,6 +639,27 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         SubscribeRenewablePromotion = 28,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerMigration = 29,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotifyBundleLowBalance = 30,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotifyBundleExhaust = 31,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotifyBeforeRenew = 32,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotifyBeforeExpiry = 33,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ManageSubscription = 34,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RedeemPromotion = 35,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1262,6 +1299,9 @@ namespace LP.WSC.Core.POPlanServices {
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PluginCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PriorityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1399,6 +1439,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.NameField, value) != true)) {
                     this.NameField = value;
                     this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PluginCode {
+            get {
+                return this.PluginCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PluginCodeField, value) != true)) {
+                    this.PluginCodeField = value;
+                    this.RaisePropertyChanged("PluginCode");
                 }
             }
         }
@@ -2288,6 +2341,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool CanBeRefundedBySupportField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int CounterIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2330,6 +2386,9 @@ namespace LP.WSC.Core.POPlanServices {
         private bool IsSocialField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsUnlimitedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime LastRenewalDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2337,6 +2396,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool PausedRenewalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal PlanRefundAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PromotionIdField;
@@ -2378,6 +2440,9 @@ namespace LP.WSC.Core.POPlanServices {
         private long UsedBalanceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal UsedPrecentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal VATPercentageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2390,6 +2455,19 @@ namespace LP.WSC.Core.POPlanServices {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool CanBeRefundedBySupport {
+            get {
+                return this.CanBeRefundedBySupportField;
+            }
+            set {
+                if ((this.CanBeRefundedBySupportField.Equals(value) != true)) {
+                    this.CanBeRefundedBySupportField = value;
+                    this.RaisePropertyChanged("CanBeRefundedBySupport");
+                }
             }
         }
         
@@ -2576,6 +2654,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsUnlimited {
+            get {
+                return this.IsUnlimitedField;
+            }
+            set {
+                if ((this.IsUnlimitedField.Equals(value) != true)) {
+                    this.IsUnlimitedField = value;
+                    this.RaisePropertyChanged("IsUnlimited");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime LastRenewalDate {
             get {
                 return this.LastRenewalDateField;
@@ -2610,6 +2701,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.PausedRenewalField.Equals(value) != true)) {
                     this.PausedRenewalField = value;
                     this.RaisePropertyChanged("PausedRenewal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal PlanRefundAmount {
+            get {
+                return this.PlanRefundAmountField;
+            }
+            set {
+                if ((this.PlanRefundAmountField.Equals(value) != true)) {
+                    this.PlanRefundAmountField = value;
+                    this.RaisePropertyChanged("PlanRefundAmount");
                 }
             }
         }
@@ -2784,6 +2888,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal UsedPrecent {
+            get {
+                return this.UsedPrecentField;
+            }
+            set {
+                if ((this.UsedPrecentField.Equals(value) != true)) {
+                    this.UsedPrecentField = value;
+                    this.RaisePropertyChanged("UsedPrecent");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal VATPercentage {
             get {
                 return this.VATPercentageField;
@@ -2822,6 +2939,9 @@ namespace LP.WSC.Core.POPlanServices {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="eMeasurementUnit", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     public enum eMeasurementUnit : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NoUnit = 0,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         BYTES = 1,
@@ -2907,6 +3027,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VOICE_ON_NET = 13,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SERVICE_CHARGE = 14,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -3225,7 +3348,13 @@ namespace LP.WSC.Core.POPlanServices {
         private LP.WSC.Core.POPlanServices.eMeasurementUnit UnitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool UnlimitedPresentationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal VATPercentageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> VisibilityRoleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> ZoneIdField;
@@ -3562,6 +3691,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool UnlimitedPresentation {
+            get {
+                return this.UnlimitedPresentationField;
+            }
+            set {
+                if ((this.UnlimitedPresentationField.Equals(value) != true)) {
+                    this.UnlimitedPresentationField = value;
+                    this.RaisePropertyChanged("UnlimitedPresentation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal VATPercentage {
             get {
                 return this.VATPercentageField;
@@ -3570,6 +3712,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.VATPercentageField.Equals(value) != true)) {
                     this.VATPercentageField = value;
                     this.RaisePropertyChanged("VATPercentage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> VisibilityRole {
+            get {
+                return this.VisibilityRoleField;
+            }
+            set {
+                if ((this.VisibilityRoleField.Equals(value) != true)) {
+                    this.VisibilityRoleField = value;
+                    this.RaisePropertyChanged("VisibilityRole");
                 }
             }
         }
@@ -3671,6 +3826,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         RenewablePromotion = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ServiceCharge = 7,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -4677,6 +4835,20 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityForPromotion", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityForPromotionResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PromotionBenefit> CheckAbilityForPromotionAsync(int ProductCode, int PromotionId, string MSISDN, System.Collections.Generic.List<int> ServiceIds);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/EvaluatePromotion", ReplyAction="http://tempuri.org/IPlanService/EvaluatePromotionResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/EvaluatePromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.PromotionBenefit EvaluatePromotion(int ProductCode, int PromotionId, string pluginCode, string MSISDN, System.Collections.Generic.List<int> ServiceIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/EvaluatePromotion", ReplyAction="http://tempuri.org/IPlanService/EvaluatePromotionResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PromotionBenefit> EvaluatePromotionAsync(int ProductCode, int PromotionId, string pluginCode, string MSISDN, System.Collections.Generic.List<int> ServiceIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RedeemPromotion", ReplyAction="http://tempuri.org/IPlanService/RedeemPromotionResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/RedeemPromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.PromotionBenefit RedeemPromotion(int ProductCode, int PromotionId, string pluginCode, string MSISDN, System.Collections.Generic.List<int> ServiceIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RedeemPromotion", ReplyAction="http://tempuri.org/IPlanService/RedeemPromotionResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PromotionBenefit> RedeemPromotionAsync(int ProductCode, int PromotionId, string pluginCode, string MSISDN, System.Collections.Generic.List<int> ServiceIds);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/TerminateSubscription", ReplyAction="http://tempuri.org/IPlanService/TerminateSubscriptionResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/TerminateSubscriptionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
         void TerminateSubscription(string MSISDN);
@@ -4756,6 +4928,13 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ManageSubscription", ReplyAction="http://tempuri.org/IPlanService/ManageSubscriptionResponse")]
         System.Threading.Tasks.Task ManageSubscriptionAsync(LP.WSC.Core.POPlanServices.ManageSubscriptionRequest manageSubscriptionRequest);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanSubscribeToBasePlan", ReplyAction="http://tempuri.org/IPlanService/CanSubscribeToBasePlanResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CanSubscribeToBasePlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CanSubscribeToBasePlan(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanSubscribeToBasePlan", ReplyAction="http://tempuri.org/IPlanService/CanSubscribeToBasePlanResponse")]
+        System.Threading.Tasks.Task<bool> CanSubscribeToBasePlanAsync(string msisdn);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -4985,6 +5164,22 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.CheckAbilityForPromotionAsync(ProductCode, PromotionId, MSISDN, ServiceIds);
         }
         
+        public LP.WSC.Core.POPlanServices.PromotionBenefit EvaluatePromotion(int ProductCode, int PromotionId, string pluginCode, string MSISDN, System.Collections.Generic.List<int> ServiceIds) {
+            return base.Channel.EvaluatePromotion(ProductCode, PromotionId, pluginCode, MSISDN, ServiceIds);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PromotionBenefit> EvaluatePromotionAsync(int ProductCode, int PromotionId, string pluginCode, string MSISDN, System.Collections.Generic.List<int> ServiceIds) {
+            return base.Channel.EvaluatePromotionAsync(ProductCode, PromotionId, pluginCode, MSISDN, ServiceIds);
+        }
+        
+        public LP.WSC.Core.POPlanServices.PromotionBenefit RedeemPromotion(int ProductCode, int PromotionId, string pluginCode, string MSISDN, System.Collections.Generic.List<int> ServiceIds) {
+            return base.Channel.RedeemPromotion(ProductCode, PromotionId, pluginCode, MSISDN, ServiceIds);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PromotionBenefit> RedeemPromotionAsync(int ProductCode, int PromotionId, string pluginCode, string MSISDN, System.Collections.Generic.List<int> ServiceIds) {
+            return base.Channel.RedeemPromotionAsync(ProductCode, PromotionId, pluginCode, MSISDN, ServiceIds);
+        }
+        
         public void TerminateSubscription(string MSISDN) {
             base.Channel.TerminateSubscription(MSISDN);
         }
@@ -5071,6 +5266,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task ManageSubscriptionAsync(LP.WSC.Core.POPlanServices.ManageSubscriptionRequest manageSubscriptionRequest) {
             return base.Channel.ManageSubscriptionAsync(manageSubscriptionRequest);
+        }
+        
+        public bool CanSubscribeToBasePlan(string msisdn) {
+            return base.Channel.CanSubscribeToBasePlan(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CanSubscribeToBasePlanAsync(string msisdn) {
+            return base.Channel.CanSubscribeToBasePlanAsync(msisdn);
         }
     }
 }

@@ -15,14 +15,14 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
     [RoutePrefix("")]
     public class PromotionController : ApiControllerMaster
     {
-        [HttpGet]
-        [Route("RedeemPromoCode")]
-        public ValidatePromoCodeV5 RedeemPromoCode(string promoCode, string MSISDN)
+        [HttpPost]
+        [Route("Redeem")]
+        public booleanResult RedeemPromoCode(string MSISDN, string Code)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "PromoCode", promoCode }, { "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "PromoCode", Code }, { "MSISDN", MSISDN } };
 
-            ValidatePromoCodeV5 returnParam = new ValidatePromoCodeV5();
+            booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -30,7 +30,8 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                        returnParam = opration.RedeemPromoCode(promoCode, MSISDN);
+                        returnParam = opration.RedeemPromoCode(MSISDN, Code);
+                        //returnParam.Response.Code = 8;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RedeemPromoCode");
                         //return returnParam;
@@ -90,24 +91,99 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
             }
         }
 
-        [HttpPost]
-        [Route("ValidateAndReserve")]
-        public ValidateAndReservePromoCodeResponseV5 ValidateAndReservePromoCode(string promoCode, string idNumber, string MSISDN)
+        [HttpGet]
+        [Route("Check")]
+        public ValidatePromoCodeV5 Check(string MSISDN, string Code)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "PromoCode", promoCode }, { "idNumber", idNumber }, { "MSISDN", MSISDN } };
-            WebAPIResponse faildresponse;
-            ValidateAndReservePromoCodeResponseV5 returnParam = new ValidateAndReservePromoCodeResponseV5();
+            var param = new Dictionary<string, object> { { "Code", Code }, { "MSISDN", MSISDN } };
 
+            ValidatePromoCodeV5 returnParam = new ValidatePromoCodeV5();
+            WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                        returnParam = opration.ValidateAndReservePromoCode(promoCode, idNumber, MSISDN);
+                        returnParam = opration.ValidatePromoCode(MSISDN, Code);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "ValidateAndReservePromoCode");
+                        audit.NotifyOutputParameters(outParam, "", "CheckPromoCode");
+
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+        [HttpGet]
+        [Route("Code")]
+        public GetPromoResult Code(string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+
+            GetPromoResult returnParam = new GetPromoResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (PromotionOperation opration = new PromotionOperation())
+                    {
+                        returnParam = opration.Code(MSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "GetPromoCode");
                         //return returnParam;
                     }
                 }
@@ -166,11 +242,86 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
         }
 
         [HttpPost]
-        [Route("Validate")]
-        public ValidatePromoCodeV5 ValidatePromoCode(string promoCode, string MSISDN)
+        [Route("Code")]
+        public booleanResult Code(string MSISDN, string Code)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "PromoCode", promoCode }, { "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "Code", Code } };
+
+            booleanResult returnParam = new booleanResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (PromotionOperation opration = new PromotionOperation())
+                    {
+                        returnParam = opration.Code(MSISDN, Code);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "SetPromoCode");
+
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+        [HttpGet]
+        [Route("ValidateSavedPromo")]
+        public ValidatePromoCodeV5 ValidateSavedPromo()
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { };
 
             ValidatePromoCodeV5 returnParam = new ValidatePromoCodeV5();
             WebAPIResponse faildresponse;
@@ -180,10 +331,13 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                        returnParam = opration.ValidatePromoCode(promoCode, MSISDN);
+                        //returnParam = opration.ValidatePromoCode(MSISDN, Code);
+                        returnParam.Type = "FreePlan";
+                        returnParam.Value = 120;
+                        returnParam.Response.Code = 8;
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "ValidatePromoCode");
-                        //return returnParam;
+                        audit.NotifyOutputParameters(outParam, "", "validateSavedPromo");
+
                     }
                 }
                 catch (FaultException ex)

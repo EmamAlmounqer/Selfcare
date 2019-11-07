@@ -1106,7 +1106,85 @@ namespace LP.WSC.Core.POPlanServices
             return false;
         }
 
+        public PromotionBenefit EvalutePromotion(int ProductCode, int PromotionId, string pluginCode, string MSISDN, List<int> ServiceIds, out ResultCode resultCode)
+        {
+            PromotionBenefit _promotionBenefit = new PromotionBenefit();
+            resultCode = _resultCode;
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    _promotionBenefit = client.EvaluatePromotion(ProductCode, PromotionId, pluginCode, MSISDN, ServiceIds);
+                    return _promotionBenefit;
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+            }
+            return _promotionBenefit;
+        }
 
+
+        public PromotionBenefit RedeemPromotion(int ProductCode, int PromotionId, string pluginCode, string MSISDN, List<int> ServiceIds, out ResultCode resultCode)
+        {
+            PromotionBenefit _promotionBenefit = new PromotionBenefit();
+            resultCode = _resultCode;
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    _promotionBenefit = client.RedeemPromotion(ProductCode, PromotionId, pluginCode, MSISDN, ServiceIds);
+                    return _promotionBenefit;
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+            }
+            return _promotionBenefit;
+        }
+        public int AddCustomerPromotion(string MSISDN, string AccountNumber, string Email, LP.WSC.Core.POPlanServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefit, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            int _addCustomerPromotion = 0;
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    _addCustomerPromotion = client.AddCustomerPromotion(MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit);
+                    return _addCustomerPromotion;
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+            }
+            return _addCustomerPromotion;
+        }
     }
 
 }
+
+

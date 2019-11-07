@@ -278,6 +278,12 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public int OperatorId { set; get; }
         [DataMember]
         public string CancelReservationTime { set; get; }
+        [DataMember]
+        public string IMSI { set; get; }
+        [DataMember]
+        public bool IsPlanPaid { set; get; }
+        [DataMember]
+        public bool IsNumberPaid { set; get; }
 
 
 

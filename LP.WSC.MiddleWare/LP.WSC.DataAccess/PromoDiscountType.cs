@@ -14,16 +14,8 @@ namespace LP.WSC.DataAccess
     
     public partial class PromoDiscountType
     {
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public PromoDiscountType()
-        {
-            this.PromoDiscount = new HashSet<PromoDiscount>();
-        }
-    
         public int ID { get; set; }
         public string DiscountType { get; set; }
-    
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<PromoDiscount> PromoDiscount { get; set; }
+        public string AllowedChannels { get; set; }
     }
 }

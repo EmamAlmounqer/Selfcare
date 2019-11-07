@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.Activation.API
 
         public DataContract.Activations.booleanResult token(string Token, string CreationDate)
         {
-            DateTime ExpiryDate = Convert.ToDateTime(CreationDate);
+            DateTime ExpiryDate = Convert.ToDateTime(CreationDate).ToUniversalTime();
             ExpiryDate = ExpiryDate.AddSeconds(ExpectedExpiryTimeOfAbsherInMin);
             DataContract.Activations.booleanResult tokenResult = new DataContract.Activations.booleanResult();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
@@ -178,12 +178,13 @@ namespace LP.WSC.Micro.Activation.API
                                     else UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                                     if (UserPlan != null)
                                     {
-                                        if (UserPlan.SubscriptionTypeIDs == "1,2")
+                                        if (UserPlan.SubscriptionTypeIDs == "1,2" || UserPlan.PromotionId != null)
                                         {
                                             UserPlan.RegId = regId;
                                             UserPlan.CreationDate = DateTime.Now;
                                             UserPlan.SubscriptionTypeIDs = strListOfPlanIds;//wait for ValidateSimCard to return the Supscribtion IDs
                                             UserPlan.PromotionId = Result.Promotion.PromotionID; // wait for ValidateSimCard to return the PromotionId ID
+                                            UserPlan.IsPlanPaid = true;
                                         }
                                         else
                                         {
@@ -200,6 +201,7 @@ namespace LP.WSC.Micro.Activation.API
                                         UserPlan.SubscriptionTypeIDs = strListOfPlanIds;
                                         UserPlan.PromotionId = Result.Promotion.PromotionID;
                                         UserPlan.BookedNumberId = UserBookedNumber.ID;
+                                        UserPlan.IsPlanPaid = true;
                                         db.UserSelectedPlan.Add(UserPlan);
                                     }
                                 }
@@ -739,6 +741,7 @@ namespace LP.WSC.Micro.Activation.API
                                     // bool usePlansAmount = db.ServicePayment.Any(x => x.ID == userServicePaymentId && x.PaymentStatus==4);
                                     if (isPlansPaid)
                                     {
+
                                         using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                                         {
                                             ActivationService.EngineLanguage language;
@@ -763,7 +766,7 @@ namespace LP.WSC.Micro.Activation.API
                                                 IsDefaultSubscription = true,
                                                 Language = language,
                                                 KitID = userIMSI ?? null,
-                                                MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn { ContactNumber = UserCommitNumber.MNPContactNumber, MSISDN = UserCommitNumber.BookedNumber, OperatorID = UserCommitNumber.OperatorId ?? 0, IsPortIn = true } : new ActivationService.MNPPortIn()
+                                                MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn { ContactNumber = UserCommitNumber.MNPContactNumber, MSISDN = UserCommitNumber.BookedNumber, OperatorID = UserCommitNumber.OperatorId ?? 0, IsPortIn = false } : new ActivationService.MNPPortIn()
                                             });
                                             if (Results.IsSuccess == true)
                                             {
@@ -778,8 +781,11 @@ namespace LP.WSC.Micro.Activation.API
                                             }
                                             else
                                             {
-                                                selfActivation.Response.ErrorMessage = Results.ResponseMessage;
-
+                                                selfActivation.Response.ErrorMessage = Results?.ResponseMessage??"";
+                                                selfActivation.Response.IsSuccess = false;
+                                                selfActivation.Response.SuccessMessage = "";
+                                                selfActivation.Response.Code = 0;
+                                                LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + Results.ResponseMessage +""+ "ResponseCode=" + Results.ResponseCode, null);
                                                 if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
                                                 {
                                                     db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
@@ -833,7 +839,7 @@ namespace LP.WSC.Micro.Activation.API
                     return selfActivation;
                 }
             }
-            return selfActivation;
+
         }
 
         public ModulesResponse NewModules(bool IncludeCustomerData)

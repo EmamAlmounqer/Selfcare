@@ -12,16 +12,11 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class MethodTrace_20191013
+    public partial class PromoForLater
     {
         public int ID { get; set; }
-        public string Name { get; set; }
-        public string ConversationID { get; set; }
-        public string Headers { get; set; }
-        public string Request { get; set; }
-        public string Response { get; set; }
-        public string Application { get; set; }
-        public int TimeElapsed { get; set; }
-        public System.DateTime Timestamp { get; set; }
+        public int PromoCodeID { get; set; }
+        public int RegID { get; set; }
+        public Nullable<int> BookedNumberID { get; set; }
     }
 }

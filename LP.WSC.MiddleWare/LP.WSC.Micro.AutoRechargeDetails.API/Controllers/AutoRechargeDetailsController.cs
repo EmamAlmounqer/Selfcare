@@ -321,7 +321,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                 }
             }
         }
-        [Route("ScheduleRecharge")]0
+        [Route("ScheduleRecharge")]
         [HttpPost]
         public SetAutoRechargeDetailsResponse ScheduleAutoRechargeDetails(string MSISDN, decimal amount)
         {

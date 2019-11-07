@@ -252,6 +252,9 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public string Type { set; get; }
         [DataMember]
         public string Value { set; get; }
+        [DataMember]
+        public bool IsPromoCode { set; get; }
+
 
     }
 
@@ -302,5 +305,13 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [DataMember]
         public int CartItemsCount { set; get; }
         
+    }
+
+    [Serializable]
+    [DataContract]
+    public class RenewNow : ReturnResponse
+    {
+       
+
     }
 }

@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
@@ -114,11 +114,19 @@
       <xs:enumeration value="AddPromotion" />
       <xs:enumeration value="ActivateChangedPlanWithRefund" />
       <xs:enumeration value="SubscribeRenewablePromotion" />
+      <xs:enumeration value="CustomerMigration" />
+      <xs:enumeration value="NotifyBundleLowBalance" />
+      <xs:enumeration value="NotifyBundleExhaust" />
+      <xs:enumeration value="NotifyBeforeRenew" />
+      <xs:enumeration value="NotifyBeforeExpiry" />
+      <xs:enumeration value="ManageSubscription" />
+      <xs:enumeration value="RedeemPromotion" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eProcessAction" nillable="true" type="tns:eProcessAction" />
   <xs:complexType name="PromotionRequest">
     <xs:sequence>
+      <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
       <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PromotionDetails" nillable="true" type="q2:ArrayOfKeyValueOfstringstring" />
       <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
     </xs:sequence>
@@ -208,6 +216,7 @@
       <xs:element minOccurs="0" name="IsAllowed" type="xs:boolean" />
       <xs:element minOccurs="0" name="LastRenewalFreeServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Priority" type="xs:int" />
       <xs:element minOccurs="0" name="PromotionDTO" nillable="true" type="tns:PromotionDTO" />
       <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
@@ -377,6 +386,7 @@
   <xs:element name="ArrayOfCustomerService" nillable="true" type="tns:ArrayOfCustomerService" />
   <xs:complexType name="CustomerService">
     <xs:sequence>
+      <xs:element minOccurs="0" name="CanBeRefundedBySupport" type="xs:boolean" />
       <xs:element minOccurs="0" name="CounterID" type="xs:int" />
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
@@ -391,9 +401,11 @@
       <xs:element minOccurs="0" name="IsBooster" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsNextRenewalPlanSameCurrentPlan" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsSocial" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsUnlimited" type="xs:boolean" />
       <xs:element minOccurs="0" name="LastRenewalDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="MeasurementUnit" type="tns:eMeasurementUnit" />
       <xs:element minOccurs="0" name="PausedRenewal" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PlanRefundAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
       <xs:element minOccurs="0" name="RemainingBalance" type="xs:long" />
       <xs:element minOccurs="0" name="RenewalDate" nillable="true" type="xs:dateTime" />
@@ -407,6 +419,7 @@
       <xs:element minOccurs="0" name="SubscriptionId" type="xs:int" />
       <xs:element minOccurs="0" name="SubscriptionServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="UsedBalance" type="xs:long" />
+      <xs:element minOccurs="0" name="UsedPrecent" type="xs:decimal" />
       <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
       <xs:element minOccurs="0" name="ZoneID" nillable="true" type="xs:int" />
     </xs:sequence>
@@ -414,41 +427,12 @@
   <xs:element name="CustomerService" nillable="true" type="tns:CustomerService" />
   <xs:simpleType name="eMeasurementUnit">
     <xs:restriction base="xs:string">
-      <xs:enumeration value="BYTES">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="MilliSeconds">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="SMSs">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="Seconds">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="Minutes">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
+      <xs:enumeration value="NoUnit" />
+      <xs:enumeration value="BYTES" />
+      <xs:enumeration value="MilliSeconds" />
+      <xs:enumeration value="SMSs" />
+      <xs:enumeration value="Seconds" />
+      <xs:enumeration value="Minutes" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eMeasurementUnit" nillable="true" type="tns:eMeasurementUnit" />
@@ -599,6 +583,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="SERVICE_CHARGE">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">14</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
@@ -674,7 +665,9 @@
       <xs:element minOccurs="0" name="ServiceType" type="tns:eServiceType" />
       <xs:element minOccurs="0" name="USSDCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Unit" type="tns:eMeasurementUnit" />
+      <xs:element minOccurs="0" name="UnlimitedPresentation" type="xs:boolean" />
       <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
+      <xs:element minOccurs="0" name="VisibilityRole" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="ZoneId" nillable="true" type="xs:int" />
       <xs:element xmlns:q9="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ZoneIds" nillable="true" type="q9:ArrayOfint" />
       <xs:element minOccurs="0" name="ZoneName" nillable="true" type="xs:string" />
@@ -731,6 +724,13 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ServiceCharge">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">7</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
