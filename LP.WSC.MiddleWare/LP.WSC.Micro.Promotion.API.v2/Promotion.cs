@@ -62,7 +62,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
             PromotionV5 promotion = new PromotionV5();
             using (WSCEntities db = new WSCEntities())
             {
-                bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary==true);
+                bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
                 if (bookednumber != null)
                 {
                     promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
@@ -145,9 +145,16 @@ namespace LP.WSC.Micro.Promotion.API.v2
             using (WSCEntities db = new WSCEntities())
             {
                 promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                if (db.PromoForLater.Count(z => z.IsPaid == true && z.PromoCodeID == promocode.PromoID) < promocode.MaxNumberOfUses)
+                {
+                    responseCode = ResponseCode.PromoNotValidAnyMore;
+
+                    return promotion;
+                }
+
                 if (promocode != null && promocode.PluginCode != null)
                 {
-                    bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)&& x.IsPrimary==true);
+                    bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
                     if (bookednumber != null)
                     {
                         using (POPlanServices client = new POPlanServices())
@@ -189,7 +196,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
         }
 
 
-       
+
 
 
 

@@ -18,5 +18,6 @@ namespace LP.WSC.DataAccess
         public int PromoCodeID { get; set; }
         public int RegID { get; set; }
         public Nullable<int> BookedNumberID { get; set; }
+        public Nullable<bool> IsPaid { get; set; }
     }
 }

@@ -106,7 +106,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                        returnParam = opration.ValidatePromoCode(MSISDN, Code);
+                        returnParam = opration.GetSavedPromoDetails(MSISDN, Code);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CheckPromoCode");
 
@@ -317,8 +317,8 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
         }
 
         [HttpGet]
-        [Route("ValidateSavedPromo")]
-        public ValidatePromoCodeV5 ValidateSavedPromo()
+        [Route("GetSavedPromoDetails")]
+        public ValidatePromoCodeV5 GetSavedPromoDetails()
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
@@ -331,12 +331,12 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                        //returnParam = opration.ValidatePromoCode(MSISDN, Code);
+                      //    returnParam = opration.GetSavedPromoDetails();
                         returnParam.Type = "FreePlan";
                         returnParam.Value = 120;
                         returnParam.Response.Code = 8;
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "validateSavedPromo");
+                        audit.NotifyOutputParameters(outParam, "", "GetSavedPromoDetails");
 
                     }
                 }
