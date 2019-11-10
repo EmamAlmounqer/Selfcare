@@ -522,8 +522,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                             paymentgateway.ReplaceCreditCard(oldCreditCard.CreditID, cardid.ID);
                                             if (userselectedplan != null && servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment)
                                             {
-                                                if(userselectedplan.IsPlanPaid==false) userselectedplan.ServicePaymentId = servicePayment.ID;
+                                                if (userselectedplan.IsPlanPaid == false) userselectedplan.ServicePaymentId = servicePayment.ID;
                                                 bookednumber.ServicePaymentId = servicePayment.ID;
+
+                                                int RegId = int.Parse(ClientContext.Instance["RegId"]);
+                                                int PromoCodeId = int.Parse(ClientContext.Instance["PromoCodeId"]);
+
+                                                var promoForLater = db.PromoForLater.FirstOrDefault(z => z.PromoCodeID == PromoCodeId && z.RegID == RegId);
+                                                promoForLater.IsPaid = true;
                                                 db.SaveChanges();
                                             }
                                             responseCode = 10;
@@ -870,7 +876,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     //}
                     //else
                     //{
-                        planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList(), CustomerInfo = new SRECustomerInfo() { MSISDN = bookednumber.BookedNumber, ProductCode = POPlanServices.GetProductCode(regId), Email = email, UID = crmAccountNumber }, paymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard }, out resultCode);
+                    planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList(), CustomerInfo = new SRECustomerInfo() { MSISDN = bookednumber.BookedNumber, ProductCode = POPlanServices.GetProductCode(regId), Email = email, UID = crmAccountNumber }, paymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard }, out resultCode);
                     //}
                 }
             }
@@ -917,8 +923,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         if (userselectedplan != null && servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment)
                         {
-                           /* if(userselectedplan.IsPlanPaid==false)*/ userselectedplan.ServicePaymentId = servicePayment.ID;
-                            
+                            /* if(userselectedplan.IsPlanPaid==false)*/
+                            userselectedplan.ServicePaymentId = servicePayment.ID;
+
                             db.SaveChanges();
                         }
                         Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));

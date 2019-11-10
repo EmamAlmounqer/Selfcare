@@ -1,10 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContact.RegisterCCWVerify;
+using LP.WSC.Micro.DataContract.Promotion;
+using Newtonsoft.Json;
+using RestSharp;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.API
 {
@@ -91,7 +95,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             response = RegisterCCWVerifyObj.ConfirmUIPaymentAsync(orderId, status, Convert.ToInt32(ClientContext.Instance["RegId"]), out responseCode);
             Result.result = response;
             if (responseCode == 0)
+            {
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
             else if (responseCode == -2)
                 Result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardIsNotEligibile].Result;
             else if (responseCode == -30)
@@ -162,8 +168,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
         public CheckCCEligibilityResult CheckCCEligibility(string ALIAS, string fortResponse)
         {
-            ResponseCode responseCode;
             CheckCCEligibilityResult CheckCCEligibilityResult = new CheckCCEligibilityResult();
+            ResponseCode responseCode;
+         
+
             RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
