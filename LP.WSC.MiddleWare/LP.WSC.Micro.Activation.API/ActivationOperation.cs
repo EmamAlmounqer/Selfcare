@@ -28,7 +28,8 @@ namespace LP.WSC.Micro.Activation.API
         private static int ExpectedTimeOfDelivery = Convert.ToInt32(ConfigurationManager.AppSettings["ExpectedTimeOfDeliveryInMin"]);
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static double ExpectedExpiryTimeOfAbsherInMin = Convert.ToDouble(ConfigurationManager.AppSettings["ExpectedExpiryTimeOfAbsherInMin"]);
-
+        private static bool _enabledChannel_HomeDelivery = Convert.ToBoolean(ConfigurationManager.AppSettings["EnabledChannel_HomeDelivery"]);
+        private static bool _enabledChannel_FullD = Convert.ToBoolean(ConfigurationManager.AppSettings["EnabledChannel_FullD"]);
         public DataContract.Activations.booleanResult token(string Token, string CreationDate)
         {
             DateTime ExpiryDate = Convert.ToDateTime(CreationDate).ToUniversalTime();
@@ -406,7 +407,18 @@ namespace LP.WSC.Micro.Activation.API
                 {
                     //List<bool> ListOfMandatory = new List<bool>();
                     List<ActivationModules> _activationModules = db.ActivationModules.Select(x => x).ToList();
+                    // ActivationModules EnabeldChannel_HomeDelivery = _activationModules.FirstOrDefault(x => x.Code == "HomeDelivery" && x.IsActive != _enabledChannel_HomeDelivery);
+                    //ActivationModules EnabledChannel_FullD = _activationModules.FirstOrDefault(x => x.Code == "FullD" && x.IsActive != _enabledChannel_FullD);
                     _activationModules = _activationModules.Where(x => x.IsActive == true).ToList();
+                    //if (EnabeldChannel_HomeDelivery != null)
+                    //{
+                    //    _activationModules.Insert(1, EnabeldChannel_HomeDelivery);
+                    //}
+                    //if (EnabledChannel_FullD != null)
+                    //{
+                    //    _activationModules.Insert(0, EnabledChannel_FullD);
+                    //    //_activationModules.Add(EnabledChannel_FullD);
+                    //}
                     List<ProcessFulfuilments> processFulfuilments = db.ProcessFulfuilments.Select(x => x).ToList();
                     List<ActivationModuleFulfuilments> _activationModuleFulfuilments = db.ActivationModuleFulfuilments.Select(x => x).ToList<ActivationModuleFulfuilments>();
                     if (EsimDetail == null) { EsimDetail = new ESimDetails(); isValidToken = false; }
@@ -781,11 +793,11 @@ namespace LP.WSC.Micro.Activation.API
                                             }
                                             else
                                             {
-                                                selfActivation.Response.ErrorMessage = Results?.ResponseMessage??"";
+                                                selfActivation.Response.ErrorMessage = Results?.ResponseMessage ?? "";
                                                 selfActivation.Response.IsSuccess = false;
                                                 selfActivation.Response.SuccessMessage = "";
-                                                selfActivation.Response.Code = 0;
-                                                LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + Results.ResponseMessage +""+ "ResponseCode=" + Results.ResponseCode, null);
+                                                selfActivation.Response.Code = Convert.ToInt16(Results.ResponseCode);
+                                                LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + Results.ResponseMessage + "" + "ResponseCode=" + Results.ResponseCode, null);
                                                 if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
                                                 {
                                                     db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;

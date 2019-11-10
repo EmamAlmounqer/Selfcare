@@ -488,7 +488,7 @@ namespace LP.WSC.Micro.ExternalApis
                 accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now)).ToList();
                 IsUserHasActiveNumber = context.Booked_Numbers.Any(x => x.RegId == UserReg.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 List<ESimDetails> _esimDetails = context.ESimDetails.Where(x => x.RegID == UserReg.ID).ToList<ESimDetails>();
-                
+
                 POPlanServices clientPoplan = new POPlanServices();
                 Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                 List<Core.ExternalProductAPIs.Product> products = clientPoplan.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
@@ -2092,7 +2092,7 @@ namespace LP.WSC.Micro.ExternalApis
                 foreach (DataAccess.DeliveryRequest item in AllUserDelivery)
                 {
                     GetDeiveryInfo DeliveryInfo = new GetDeiveryInfo();
-                    DeliveryInfo.NavigationInstruction = item.NavigationInstructions + " -  https://www.google.com/maps/@" + item.Latitude + "," + item.Longitude;
+                    DeliveryInfo.NavigationInstruction = item.NavigationInstructions + " -  https://www.google.com/maps/place/" + item.Latitude + "," + item.Longitude;
                     DeliveryInfo.CourierId = item.CareemBookingID;
                     DeliveryInfo.CustomerCancellationReason = item.CustomerCancelationReason;
                     DeliveryInfo.CustomerCancellationTime = item.CustomerCancelationTime.HasValue ? item.CustomerCancelationTime.ToString() : string.Empty;
@@ -2100,7 +2100,7 @@ namespace LP.WSC.Micro.ExternalApis
                     DeliveryInfo.CustomerLongitude = item.Longitude;
                     DeliveryInfo.CustomerName = item.CustomerName;
                     DeliveryInfo.CustomerMobileNumber = item.MobileNumber;
-                    DeliveryInfo.TripEndDate = item.TripEndedDateTime.HasValue ? item.TripEndedDateTime.ToString() : string.Empty;
+                    //DeliveryInfo.TripEndDate = item.TripEndedDateTime.HasValue ? item.TripEndedDateTime.ToString() : string.Empty;
                     DeliveryInfo.DriverCancellationReason = item.DriverCancelationReason;
                     DeliveryInfo.DriverCancellationTime = item.DriverCancelationTime.HasValue ? item.DriverCancelationTime.ToString() : string.Empty;
                     DeliveryInfo.DriverName = item.DriverName;
@@ -2112,12 +2112,13 @@ namespace LP.WSC.Micro.ExternalApis
                     DeliveryInfo.PlateNumber = item.VehiclePlateNumber;
                     //DeliveryInfo.DriverArrivingETA = item.DriverArrivingETA.HasValue ? item.DriverArrivingETA.ToString() : string.Empty;
                     DeliveryInfo.DeliveryRequestType = item.OperationType != null ? Enum.GetName(typeof(Core.Utilites.OperationType), item.OperationType.HasValue ? item.OperationType.Value : (int)Core.Utilites.OperationType.ActivationSIM) : string.Empty;
-                    DeliveryInfo.CourierPartner = item.CourierID != null ? Enum.GetName(typeof(CourierType), item.CourierID.HasValue ? item.CourierID.Value : (int)CourierType.Carry) : string.Empty == "Carry" ? "Shipa" : item.CourierID != null ? Enum.GetName(typeof(CourierType), item.CourierID.HasValue ? item.CourierID.Value : (int)CourierType.Carry) : string.Empty;
+                    DeliveryInfo.CourierPartner = (item.CourierID != null ? Enum.GetName(typeof(CourierType), item.CourierID.HasValue ? item.CourierID.Value : (int)CourierType.Carry) : string.Empty) == "Carry" ? "Shipa" : item.CourierID != null ? Enum.GetName(typeof(CourierType), item.CourierID.HasValue ? item.CourierID.Value : (int)CourierType.Carry) : string.Empty;
 
                     List<DataAccess.DeliveryRequestTracking> statuses = item.DeliveryRequestTracking.ToList();
                     //DeliveryInfo.DeriverAssignTime = statuses.FirstOrDefault(p => p.Status == "DRIVER_HERE")?.DateTime.ToString() ?? string.Empty;
                     DeliveryInfo.DriverComingTime = statuses.FirstOrDefault(p => p.Status == "DRIVER_COMING")?.DateTime.ToString() ?? string.Empty;
                     DeliveryInfo.DriverHereTime = statuses.FirstOrDefault(p => p.Status == "DRIVER_HERE")?.DateTime.ToString() ?? string.Empty;
+                    DeliveryInfo.TripEndDate = statuses.FirstOrDefault(p => p.Status == "TRIP_ENDED")?.DateTime.ToString() ?? string.Empty;
 
 
                     DataAccess.DeliveryRequestTracking DeliveryTrackingStatus = statuses.OrderByDescending(p => p.DateTime).FirstOrDefault();//db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == item.CareemBookingID);
@@ -2127,8 +2128,14 @@ namespace LP.WSC.Micro.ExternalApis
                         DeliveryInfo.CurrentDriverETA = DeliveryTrackingStatus.ETA;
                         DeliveryInfo.DriverLongitude = DeliveryTrackingStatus.Longitude;
                         DeliveryInfo.DriverLatitude = DeliveryTrackingStatus.Latitude;
-                        DeliveryInfo.DriverArrivingETA = DateTime.Now.AddMinutes(double.Parse(DeliveryTrackingStatus.ETA)).ToString();
+                        DeliveryInfo.DriverArrivingETA = double.Parse(DeliveryTrackingStatus.ETA) != -1 ? DateTime.Now.AddSeconds(double.Parse(DeliveryTrackingStatus.ETA)).ToString() : string.Empty;
                     }
+
+                    if (!string.IsNullOrWhiteSpace(item.CustomerCancelationReason))
+                        DeliveryInfo.CurrentDeliveryStatus = "CANCELED_BY_CUSTOMER";
+                    else if (DeliveryInfo.CurrentDeliveryStatus == "CANCELED")
+                        DeliveryInfo.CurrentDeliveryStatus = "CANCELED_BY_DRIVER";
+
                     getDeiveryInfoResponse.GetDeiveryInfo.Add(DeliveryInfo);
                 }
                 responseCode = 0;
