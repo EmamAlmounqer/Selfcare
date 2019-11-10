@@ -1183,6 +1183,32 @@ namespace LP.WSC.Core.POPlanServices
             }
             return _addCustomerPromotion;
         }
+
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> EarlyRenew( string MSISDN, int TransactionId, int SubscriptionId, string PayID , out ResultCode resultCode)
+        {
+            System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> _earlyRenew = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory>();
+            resultCode = _resultCode;
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    _earlyRenew = client.EarlyRenew(MSISDN, TransactionId, SubscriptionId, PayID);
+                    return _earlyRenew;
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+            }
+            return _earlyRenew;
+        }
     }
 
 }

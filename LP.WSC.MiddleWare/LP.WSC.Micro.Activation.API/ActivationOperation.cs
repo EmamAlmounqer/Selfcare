@@ -784,7 +784,7 @@ namespace LP.WSC.Micro.Activation.API
                                                 selfActivation.Response.ErrorMessage = Results?.ResponseMessage??"";
                                                 selfActivation.Response.IsSuccess = false;
                                                 selfActivation.Response.SuccessMessage = "";
-                                                selfActivation.Response.Code = 0;
+                                                selfActivation.Response.Code = Convert.ToInt16(Results.ResponseCode); 
                                                 LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + Results.ResponseMessage +""+ "ResponseCode=" + Results.ResponseCode, null);
                                                 if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
                                                 {

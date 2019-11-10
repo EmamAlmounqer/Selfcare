@@ -35,12 +35,12 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                 try
                 {
                     using (ChangePlansOperation subscribePlansOperation = new ChangePlansOperation())
-                    { 
+                    {
 
                         boolResult = subscribePlansOperation.ChangePlan(MSISDN, newID);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "ChangePlan");
-                       // return boolResult;
+                        // return boolResult;
                     }
 
                 }
@@ -63,7 +63,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                     faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
-               
+
                 catch (UnAuthorizedException e)
                 {
                     boolResult.Response = (new ValidationMsg())[e._ResponseCode].Result;
@@ -99,9 +99,9 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return boolResult;
                 }
-                
 
-               
+
+
             }
         }
 
@@ -386,14 +386,13 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
             {
                 try
                 {
-                    //using (SaveSelectedPlansOperation opration = new SaveSelectedPlansOperation())
-                    //{
-                        // returnParam = opration.CartItemsCount();
-                        returnParam.Response.Code = 8;
+                    using (ChangePlansOperation opration = new ChangePlansOperation())
+                    {
+                        returnParam = opration.ReNewNow(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RenewNow");
                         //return returnParam;
-                    //}
+                    }
                 }
                 catch (FaultException ex)
                 {

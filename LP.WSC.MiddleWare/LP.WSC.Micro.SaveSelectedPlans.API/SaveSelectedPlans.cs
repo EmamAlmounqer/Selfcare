@@ -48,7 +48,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             //    responseCode = 7;
             //    return saveSelectedPlanResponse;
             //}
-            promoWithSocialCheckResult = ValidateTheSelectedSocialPlanWithPromo(selectedSubscriptionTypeIDs, RegID);
+            //promoWithSocialCheckResult = ValidateTheSelectedSocialPlanWithPromo(selectedSubscriptionTypeIDs, RegID);
             //if (promoWithSocialCheckResult != true)
             //{
             //    responseCode = 8;
@@ -774,51 +774,51 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         /// <param name="userselectedplan"></param>
         /// <param name="regId"></param>
         /// <returns></returns>
-        private bool ValidateTheSelectedSocialPlanWithPromo(string userselectedplan, int regId)
-        {
-            bool result = true;
-            using (WSCEntities db = new WSCEntities())
-            {
-                List<Service> availableServices;
-                ResultCode resultCode = new ResultCode();
-                List<int> planIds = new List<int>();
-                Booked_Numbers bookednumber = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.BookingExpiryDate >= DateTime.Now);
-                if (userselectedplan != null)
-                {
-                    using (POPlanServices client = new POPlanServices())
-                    {
-                        if (bookednumber != null && bookednumber.PromotionID != null && bookednumber.PromoCode.PromoDiscount.DiscountTypeID == (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.AmountDiscount)
-                        {
-                            availableServices = client.GetServices(new ServiceRequest { ProductCode = client.GetProductCode(regId) }, out resultCode);
-                            if (resultCode.ErrorCode == "000")
-                            {
-                                planIds = userselectedplan.ToIntegerList();
-                                bool IsSocial = false;
-                                foreach (int planId in planIds)
-                                {
-                                    Service service = availableServices.FirstOrDefault(p => p.Id == planId);
-                                    if (service != null && service.ServiceType == eServiceType.DATA_SOCIAL)
-                                    {
-                                        IsSocial = true;
-                                        break;
-                                    }
-                                }
-                                if (IsSocial)
-                                {
-                                    bookednumber.PromotionID = null;
-                                    bookednumber.IDNumber = null;
-                                    db.SaveChanges();
-                                    result = false;
-                                }
-                            }
+        //private bool ValidateTheSelectedSocialPlanWithPromo(string userselectedplan, int regId)
+        //{
+        //    bool result = true;
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        List<Service> availableServices;
+        //        ResultCode resultCode = new ResultCode();
+        //        List<int> planIds = new List<int>();
+        //        Booked_Numbers bookednumber = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.BookingExpiryDate >= DateTime.Now);
+        //        if (userselectedplan != null)
+        //        {
+        //            using (POPlanServices client = new POPlanServices())
+        //            {
+        //                if (bookednumber != null && bookednumber.PromotionID != null && bookednumber.PromoCode.PromoDiscount.DiscountTypeID == (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.AmountDiscount)
+        //                {
+        //                    availableServices = client.GetServices(new ServiceRequest { ProductCode = client.GetProductCode(regId) }, out resultCode);
+        //                    if (resultCode.ErrorCode == "000")
+        //                    {
+        //                        planIds = userselectedplan.ToIntegerList();
+        //                        bool IsSocial = false;
+        //                        foreach (int planId in planIds)
+        //                        {
+        //                            Service service = availableServices.FirstOrDefault(p => p.Id == planId);
+        //                            if (service != null && service.ServiceType == eServiceType.DATA_SOCIAL)
+        //                            {
+        //                                IsSocial = true;
+        //                                break;
+        //                            }
+        //                        }
+        //                        if (IsSocial)
+        //                        {
+        //                            bookednumber.PromotionID = null;
+        //                            bookednumber.IDNumber = null;
+        //                            db.SaveChanges();
+        //                            result = false;
+        //                        }
+        //                    }
 
-                        }
-                    }
-                }
-            }
-            return result;
+        //                }
+        //            }
+        //        }
+        //    }
+        //    return result;
 
-        }
+        //}
 
         private Service GetPlanById(int id)
         {
