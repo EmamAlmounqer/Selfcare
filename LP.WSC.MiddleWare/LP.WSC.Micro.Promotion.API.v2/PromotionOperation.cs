@@ -102,15 +102,15 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 return Response;
             }
         }
-        public ValidatePromoCodeV5 GetSavedPromoDetails(string MSISDN = "", string promoCode = "")
+        public ValidatePromoCodeV5 ValidatePromoCode(string MSISDN = "", string promoCode = "")
         {
             ValidatePromoCodeV5 Response = new ValidatePromoCodeV5();
             Promotion promotion = new Promotion();
             ResponseCode responseCode;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null && ClientContext.Instance["MSISDN"] != null)
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null )
             {
-                MSISDN = ClientContext.Instance["MSISDN"];
-                promoCode = ClientContext.Instance["PromoCode"];
+               
+                //promoCode = ClientContext.Instance["PromoCode"];
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 Response = promotion.ValidatePromoCode(promoCode, RegID, out responseCode);
                 Response.Response = (new ValidationMsg())[responseCode].Result;
@@ -146,7 +146,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     if (UserPromoDetails != null && PromoDetails != null)
                     {
                         Result.PromoCode = PromoDetails.Code;
-                        if (db.PromoForLater.Count(z => z.IsPaid == true && z.PromoCodeID == PromoDetails.PromoID) < PromoDetails.MaxNumberOfUses)
+                        if (db.PromoForLater.Count(z => z.IsPaid == true && z.PromoCodeID == PromoDetails.PromoID) >= PromoDetails.MaxNumberOfUses && PromoDetails.MaxNumberOfUses!=0)
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         else
                             Result.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
@@ -185,7 +185,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                 if (BookedNumberDetails != null && PromoDetails != null)
                 {
-                    if (db.PromoForLater.Count(z => z.IsPaid == true && z.PromoCodeID == PromoDetails.PromoID) < PromoDetails.MaxNumberOfUses)
+                    if (db.PromoForLater.Count(z => z.IsPaid == true && z.PromoCodeID == PromoDetails.PromoID) >= PromoDetails.MaxNumberOfUses && PromoDetails.MaxNumberOfUses!=0)
                     {
 
                         Result.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
@@ -204,7 +204,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         };
                         db.PromoForLater.Add(UserPromoDetails);
                         db.SaveChanges();
-                        ClientContext.Instance.Add("PromoCode", Code);
+                        //ClientContext.Instance.Add("PromoCode", Code);
                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return Result;
                     }

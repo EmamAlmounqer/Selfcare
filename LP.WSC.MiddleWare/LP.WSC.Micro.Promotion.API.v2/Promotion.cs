@@ -145,7 +145,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
             using (WSCEntities db = new WSCEntities())
             {
                 promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
-                if (db.PromoForLater.Count(z => z.IsPaid == true && z.PromoCodeID == promocode.PromoID) < promocode.MaxNumberOfUses)
+                if (db.PromoForLater.Count(z => z.IsPaid == true && z.PromoCodeID == promocode.PromoID) >= promocode.MaxNumberOfUses && promocode.MaxNumberOfUses!=0)
                 {
                     responseCode = ResponseCode.PromoNotValidAnyMore;
 

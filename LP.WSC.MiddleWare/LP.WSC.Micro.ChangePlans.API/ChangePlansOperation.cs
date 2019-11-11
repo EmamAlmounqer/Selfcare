@@ -556,14 +556,19 @@ namespace LP.WSC.Micro.ChangePlans.API
                 using (POPlanServices Client = new POPlanServices())
                 {
                     ObjEarlyRenew = Client.EarlyRenew(MSISDN, 0, 0, null, out resultCode);
-                    if (ObjEarlyRenew != null && ObjEarlyRenew.Count != 0)
+                    
+                    if (resultCode.ErrorCode == "000" )
                     {
                         result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return result;
                     }
                     else
                     {
-                        result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+
+                        result.Response.ErrorMessage = resultCode.MessageDetails;
+                        result.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
+                        result.Response.IsSuccess = false;
+                        LP.WSC.Core.Logs.Logs.IntegrationError("ReNewNow", "ErrorMessage=" +" "+ resultCode.MessageDetails + " " + "ResponseCode=" +" "+ resultCode.ErrorCode, null);
                         return result;
                     }
                 }

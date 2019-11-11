@@ -1121,13 +1121,13 @@ namespace LP.WSC.Core.POPlanServices
             catch (FaultException<ResultCode> ex)
             {
                 resultCode = ex.Detail;
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-EvalutePromotion", "", ex);
             }
             catch (Exception ex)
             {
                 resultCode.ErrorCode = "-999";
                 resultCode.MessageDetails = "Renewal-GeneralError";
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-EvalutePromotion", "", ex);
             }
             return _promotionBenefit;
         }
@@ -1148,13 +1148,13 @@ namespace LP.WSC.Core.POPlanServices
             catch (FaultException<ResultCode> ex)
             {
                 resultCode = ex.Detail;
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-RedeemPromotion", "", ex);
             }
             catch (Exception ex)
             {
                 resultCode.ErrorCode = "-999";
                 resultCode.MessageDetails = "Renewal-GeneralError";
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-RedeemPromotion", "", ex);
             }
             return _promotionBenefit;
         }
@@ -1173,13 +1173,13 @@ namespace LP.WSC.Core.POPlanServices
             catch (FaultException<ResultCode> ex)
             {
                 resultCode = ex.Detail;
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-AddCustomerPromotion", "", ex);
             }
             catch (Exception ex)
             {
                 resultCode.ErrorCode = "-999";
                 resultCode.MessageDetails = "Renewal-GeneralError";
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-AddCustomerPromotion", "", ex);
             }
             return _addCustomerPromotion;
         }
@@ -1199,13 +1199,13 @@ namespace LP.WSC.Core.POPlanServices
             catch (FaultException<ResultCode> ex)
             {
                 resultCode = ex.Detail;
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-EarlyRenew", "", ex);
             }
             catch (Exception ex)
             {
                 resultCode.ErrorCode = "-999";
                 resultCode.MessageDetails = "Renewal-GeneralError";
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-EarlyRenew", "", ex);
             }
             return _earlyRenew;
         }

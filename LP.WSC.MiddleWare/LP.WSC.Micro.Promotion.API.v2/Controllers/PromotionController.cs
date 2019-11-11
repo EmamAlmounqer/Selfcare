@@ -106,7 +106,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                        returnParam = opration.GetSavedPromoDetails(MSISDN, Code);
+                        returnParam = opration.ValidatePromoCode(MSISDN, Code);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CheckPromoCode");
 
@@ -331,7 +331,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                      //    returnParam = opration.GetSavedPromoDetails();
+                       // returnParam = opration.ValidatePromoCode();
                         returnParam.Type = "FreePlan";
                         returnParam.Value = 120;
                         returnParam.Response.Code = 8;
