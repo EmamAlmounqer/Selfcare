@@ -17,7 +17,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
     {
         [HttpPost]
         [Route("Redeem")]
-        public booleanResult RedeemPromoCode(string MSISDN, string Code)
+        public booleanResult RedeemPromoCode(string Code, string MSISDN = null)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "PromoCode", Code }, { "MSISDN", MSISDN } };
@@ -93,7 +93,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
 
         [HttpGet]
         [Route("Check")]
-        public ValidatePromoCodeV5 Check(string MSISDN, string Code)
+        public ValidatePromoCodeV5 Check(string Code, string MSISDN = null)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "Code", Code }, { "MSISDN", MSISDN } };
@@ -168,7 +168,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
 
         [HttpGet]
         [Route("Code")]
-        public GetPromoResult Code(string MSISDN)
+        public GetPromoResult Code(string MSISDN = null)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
@@ -181,7 +181,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                        returnParam = opration.Code(MSISDN);
+                        returnParam = opration.GetPromoCode(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetPromoCode");
                         //return returnParam;
@@ -243,7 +243,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
 
         [HttpPost]
         [Route("Code")]
-        public booleanResult Code(string MSISDN, string Code)
+        public booleanResult Code(string Code, string MSISDN = null)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "Code", Code } };
@@ -256,7 +256,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                        returnParam = opration.Code(MSISDN, Code);
+                        returnParam = opration.Code(MSISDN: MSISDN, Code: Code);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SetPromoCode");
 
@@ -331,7 +331,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                       // returnParam = opration.ValidatePromoCode();
+                        returnParam = opration.ValidatePromoCode();
                         returnParam.Type = "FreePlan";
                         returnParam.Value = 120;
                         returnParam.Response.Code = 8;

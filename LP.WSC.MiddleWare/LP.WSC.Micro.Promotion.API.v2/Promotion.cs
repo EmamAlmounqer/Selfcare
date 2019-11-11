@@ -57,71 +57,81 @@ namespace LP.WSC.Micro.Promotion.API.v2
             PromotionBenefit AddPromoresult = new PromotionBenefit();
             PromoCode promocode = null;
             Booked_Numbers bookednumber = null;
-            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+            Core.POPlanServices.ResultCode resultCode = null;
             booleanResult Results = new booleanResult();
             PromotionV5 promotion = new PromotionV5();
+
+            int bookednumberId = 0;
+
             using (WSCEntities db = new WSCEntities())
             {
-                bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
-                if (bookednumber != null)
+
+                if (ClientContext.Instance["Email"] != null && ClientContext.Instance["MSISDN"] != null)
                 {
-                    promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
-                    if (promocode != null && promocode.PluginCode != null)
+
+                    bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
+                    if (bookednumber == null)
                     {
-                        bool UserHadPromo = db.RedeemedPromotion.Any(x => x.RegID == bookednumber.RegId);
-                        if (!UserHadPromo)
+
+                        Results.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                        return Results;
+                    }
+                    bookednumberId = bookednumber.ID;
+                }
+
+                promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                if (promocode != null && promocode.PluginCode != null)
+                {
+                    bool UserHadPromo = db.RedeemedPromotion.Any(x => x.RegID == bookednumber.RegId);
+                    if (!UserHadPromo)
+                    {
+                        using (POPlanServices client = new POPlanServices())
                         {
-                            using (POPlanServices client = new POPlanServices())
+                            if (ClientContext.Instance["MSISDN"] != null)
                             {
                                 AddPromoresult = client.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, bookednumber.BookedNumber, ServiceId, out resultCode);
-                                if (resultCode.ErrorCode == "000")
-                                {
-                                    string PromoID = AddPromoresult.PromotionDTO.Value;
-                                    string IntPromo = PromoID.Split(':')[1].Split(',')[0];
-                                    //promotion.Value = Convert.ToInt16(IntPromo);
-                                    RedeemedPromotion UserPromoData = new RedeemedPromotion()
-                                    {
-                                        BookedNumberID = bookednumber.ID,
-                                        RedumptionTime = DateTime.Now,
-                                        RegID = bookednumber?.RegId ?? 0,
-                                        PromoCodeID = promocode.PromoID
-                                    };
-                                    db.RedeemedPromotion.Add(UserPromoData);
-                                    db.SaveChanges();
-                                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                    return Results;
-                                }
-                                else
-                                {
-                                    Results.Response.ErrorMessage = resultCode.Message;
-                                    Results.Response.IsSuccess = false;
-                                    Results.Response.SuccessMessage = "";
-                                    Results.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
-                                    LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + resultCode.Message + "ResponseCode=" + Convert.ToInt16(resultCode.ErrorCode), null);
-                                    return Results;
-                                }
                             }
-                        }
-                        else
-                        {
+                            if (resultCode != null && resultCode.ErrorCode != "000")
+                            {
 
-                            Results.Response = (new ValidationMsg())[ResponseCode.PromoUsed].Result;
+                                Results.Response.ErrorMessage = resultCode.Message;
+                                Results.Response.IsSuccess = false;
+                                Results.Response.SuccessMessage = "";
+                                Results.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
+                                LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + resultCode.Message + "ResponseCode=" + Convert.ToInt16(resultCode.ErrorCode), null);
+                                return Results;
+                            }
+
+                            RedeemedPromotion UserPromoData = new RedeemedPromotion()
+                            {
+                                BookedNumberID = bookednumberId,
+                                RedumptionTime = DateTime.Now,
+                                RegID = regId,
+                                PromoCodeID = promocode.PromoID
+                            };
+                            var promoForLater = db.PromoForLater.FirstOrDefault(z => z.RegID == regId && z.PromoCodeID == promocode.PromoID);
+                            promoForLater.IsRedeemed = true;
+                            db.RedeemedPromotion.Add(UserPromoData);
+                            db.SaveChanges();
+                            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Results;
                         }
-
                     }
                     else
                     {
 
-                        Results.Response = (new ValidationMsg())[ResponseCode.NoPromoCode].Result;
+                        Results.Response = (new ValidationMsg())[ResponseCode.PromoUsed].Result;
                         return Results;
                     }
+
                 }
                 else
                 {
-                    Results.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+
+                    Results.Response = (new ValidationMsg())[ResponseCode.NoPromoCode].Result;
                     return Results;
                 }
+
             }
         }
 
@@ -144,8 +154,14 @@ namespace LP.WSC.Micro.Promotion.API.v2
             bool ShowNationalID = false; ;
             using (WSCEntities db = new WSCEntities())
             {
+                if (!string.IsNullOrWhiteSpace(promoCode))
+                {
+
+                    var PromoCodeID = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(z => z.RegID == regId).PromoCodeID;
+                    promoCode = db.PromoCode.FirstOrDefault(z => z.PromoID == PromoCodeID).Code;
+                }
                 promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
-                if (db.PromoForLater.Count(z => z.IsPaid == true && z.PromoCodeID == promocode.PromoID) >= promocode.MaxNumberOfUses && promocode.MaxNumberOfUses!=0)
+                if (promocode.MaxNumberOfUses != 0 && db.PromoForLater.Count(z => z.IsRedeemed == true && z.PromoCodeID == promocode.PromoID) >= promocode.MaxNumberOfUses)
                 {
                     responseCode = ResponseCode.PromoNotValidAnyMore;
 
@@ -154,35 +170,37 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                 if (promocode != null && promocode.PluginCode != null)
                 {
-                    bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
-                    if (bookednumber != null)
+                    if (ClientContext.Instance["MSISDN"] != null)
                     {
-                        using (POPlanServices client = new POPlanServices())
+                        bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
+                        if (bookednumber == null)
                         {
-                            promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, null, out resultCode);
-                            if (resultCode.ErrorCode == "000")
-                            {
-                                promotion.Type = promotionBenefit.PromotionDTO.Type;
-                                string PromoID = promotionBenefit.PromotionDTO.Value;
-                                string IntPromo = PromoID.Split(':')[1].Split(',')[0];
-                                promotion.Value = Convert.ToInt16(IntPromo);
-
-                                responseCode = ResponseCode.Success;
-                                return promotion;
-                            }
-                            else
-                            {
-                                responseCode = ResponseCode.PromoCodeNotExistOrExpired;
-                                return promotion;
-                            }
+                            responseCode = ResponseCode.PhoneNumberNotFound;
+                            return promotion;
                         }
-
                     }
-                    else
+                    using (POPlanServices client = new POPlanServices())
                     {
-                        responseCode = ResponseCode.PhoneNumberNotFound;
-                        return promotion;
+                        promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, null, out resultCode);
+                        if (resultCode.ErrorCode == "000")
+                        {
+                            promotion.Type = promotionBenefit.PromotionDTO.Type;
+                            string PromoID = promotionBenefit.PromotionDTO.Value;
+                            string IntPromo = PromoID.Split(':')[1].Split(',')[0];
+                            promotion.Value = Convert.ToInt16(IntPromo);
+
+                            responseCode = ResponseCode.Success;
+
+                            return promotion;
+                        }
+                        else
+                        {
+                            responseCode = ResponseCode.PromoCodeNotExistOrExpired;
+                            return promotion;
+                        }
                     }
+
+
 
                 }
                 else

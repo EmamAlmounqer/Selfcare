@@ -89,7 +89,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
             booleanResult Response = new booleanResult();
             Promotion promotion = new Promotion();
             ResponseCode responseCode;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null)
             {
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 Response = promotion.RedeemPromoCode(promoCode, RegID);
@@ -107,9 +107,9 @@ namespace LP.WSC.Micro.Promotion.API.v2
             ValidatePromoCodeV5 Response = new ValidatePromoCodeV5();
             Promotion promotion = new Promotion();
             ResponseCode responseCode;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null )
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
-               
+
                 //promoCode = ClientContext.Instance["PromoCode"];
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 Response = promotion.ValidatePromoCode(promoCode, RegID, out responseCode);
@@ -123,47 +123,58 @@ namespace LP.WSC.Micro.Promotion.API.v2
             }
         }
 
-        public GetPromoResult Code(string MSISDN)
+        public GetPromoResult GetPromoCode(string MSISDN)
         {
             PromoCode PromoDetails = null;
             GetPromoResult Result = new GetPromoResult();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            if (!string.IsNullOrWhiteSpace(MSISDN) && !MSISDN.StartsWith(COUNTRY_CODE))
             {
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             }
 
             using (WSCEntities db = new WSCEntities())
             {
-
-
-                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.IsPrimary == true);
-                if (BookedNumberDetails != null)
+                Booked_Numbers BookedNumberDetails;
+                if (ClientContext.Instance["MSISDN"] != null)
                 {
-                    PromoForLater UserPromoDetails = db.PromoForLater.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.RegID == BookedNumberDetails.RegId);
-                    if (UserPromoDetails != null) PromoDetails = db.PromoCode.FirstOrDefault(x => x.PromoID == UserPromoDetails.PromoCodeID);
-
-                    if (UserPromoDetails != null && PromoDetails != null)
+                    BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.IsPrimary == true);
+                    if (BookedNumberDetails == null)
                     {
-                        Result.PromoCode = PromoDetails.Code;
-                        if (db.PromoForLater.Count(z => z.IsPaid == true && z.PromoCodeID == PromoDetails.PromoID) >= PromoDetails.MaxNumberOfUses && PromoDetails.MaxNumberOfUses!=0)
-                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                        else
-                            Result.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
 
+                        Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
                         return Result;
                     }
+                }
 
-                    Result.PromoCode = "";
-                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return Result;
+                PromoForLater UserPromoDetails = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(x => x.RegID == regId && x.IsRedeemed != true);
+                if (UserPromoDetails != null)
+                    PromoDetails = db.PromoCode.FirstOrDefault(x => x.PromoID == UserPromoDetails.PromoCodeID);
+                else
+                    Result.Response = (new ValidationMsg())[ResponseCode.PromoCodeNotExistOrExpired].Result;
+
+                if (UserPromoDetails != null && PromoDetails != null)
+                {
+                    Result.PromoCode = PromoDetails.Code;
+                    if (PromoDetails.MaxNumberOfUses != 0 && db.PromoForLater.Count(z => z.IsRedeemed == true && z.PromoCodeID == PromoDetails.PromoID) >= PromoDetails.MaxNumberOfUses)
+                    {
+                        Result.PromoCode = PromoDetails.Code;
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Result;
+
+                    }
+                    else
+                        Result.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
+
 
                 }
                 else
-                {
-                    Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
-                    return Result;
-                }
+                    Result.Response = (new ValidationMsg())[ResponseCode.PromoCodeNotExistOrExpired].Result;
+
+                return Result;
+
+
+
 
             }
 
@@ -173,7 +184,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
         {
             booleanResult Result = new booleanResult();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            if (!string.IsNullOrWhiteSpace(MSISDN) && !MSISDN.StartsWith(COUNTRY_CODE))
             {
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             }
@@ -185,7 +196,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                 if (BookedNumberDetails != null && PromoDetails != null)
                 {
-                    if (db.PromoForLater.Count(z => z.IsPaid == true && z.PromoCodeID == PromoDetails.PromoID) >= PromoDetails.MaxNumberOfUses && PromoDetails.MaxNumberOfUses!=0)
+                    if (db.PromoForLater.Count(z => z.IsRedeemed == true && z.PromoCodeID == PromoDetails.PromoID) >= PromoDetails.MaxNumberOfUses && PromoDetails.MaxNumberOfUses != 0)
                     {
 
                         Result.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;

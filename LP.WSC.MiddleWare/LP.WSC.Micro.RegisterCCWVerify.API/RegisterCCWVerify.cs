@@ -525,12 +525,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                                 if (userselectedplan.IsPlanPaid == false) userselectedplan.ServicePaymentId = servicePayment.ID;
                                                 bookednumber.ServicePaymentId = servicePayment.ID;
 
-                                                int RegId = int.Parse(ClientContext.Instance["RegId"]);
-                                                int PromoCodeId = int.Parse(ClientContext.Instance["PromoCodeId"]);
-
-                                                var promoForLater = db.PromoForLater.FirstOrDefault(z => z.PromoCodeID == PromoCodeId && z.RegID == RegId);
-                                                promoForLater.IsPaid = true;
-                                                db.SaveChanges();
+                                              db.SaveChanges();
                                             }
                                             responseCode = 10;
                                         }

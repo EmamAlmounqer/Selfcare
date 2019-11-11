@@ -276,9 +276,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                     using (POPlanServices Client = new POPlanServices())
                     {
+                        var productCode = Client.GetProductCode(RegID);
                         DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
                         ResultCode priceResultCode;
-                        planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCode(RegID),MSISDN= bookednumber?.BookedNumber } ,Promotion=new PromotionRequest {PromotionId = userSelectedPlan.PromotionId??0 } }, out priceResultCode);
+                        planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, out priceResultCode);
                         // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
 
                         if (priceResultCode.ErrorCode == "000")
@@ -300,10 +301,17 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     if (p.PromotionDTO != null)
 
                                     {
-                                        result.PlanPromotions.Add(new Promotions() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-") });
+                                        result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-") });
                                     }
                                 });
                             }
+
+                            var redeemedPromotion = db.RedeemedPromotion.OrderByDescending(z => z.ID).FirstOrDefault(z => z.RegID == RegID && z.RedumptionTime != null);
+                            var promoCode = db.PromoCode.FirstOrDefault(z => z.PromoID == redeemedPromotion.PromoCodeID);
+                            ResultCode responseResult;
+                            PromotionBenefit benefit = Client.EvalutePromotion(productCode, redeemedPromotion.PromoCodeID, promoCode.PluginCode, null, null, out responseResult);
+                            if (responseResult.ErrorCode == "000")
+                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
 
                         }
 
@@ -868,7 +876,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         Price = vanity.Price,
                         PriceWithoutPlan = vanity.PriceWithoutPlan,
                         SimPrice = vanity.PriceWithoutPlan - vanity.Price,
-                        IsMNP=number.IsMNP
+                        IsMNP = number.IsMNP
                     };
 
                     if (vanity.PromotionID != 0)
