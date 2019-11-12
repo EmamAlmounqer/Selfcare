@@ -541,7 +541,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
-                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                //MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                 using (WSCEntities db = new WSCEntities())
                 {

@@ -306,12 +306,15 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 });
                             }
 
-                            var redeemedPromotion = db.RedeemedPromotion.OrderByDescending(z => z.ID).FirstOrDefault(z => z.RegID == RegID && z.RedumptionTime != null);
-                            var promoCode = db.PromoCode.FirstOrDefault(z => z.PromoID == redeemedPromotion.PromoCodeID);
-                            ResultCode responseResult;
-                            PromotionBenefit benefit = Client.EvalutePromotion(productCode, redeemedPromotion.PromoCodeID, promoCode.PluginCode, null, null, out responseResult);
-                            if (responseResult.ErrorCode == "000")
-                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
+                            var PromoForLater = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(z => z.RegID == RegID );
+                            if (PromoForLater != null)
+                            {
+                                var promoCode = db.PromoCode.FirstOrDefault(z => z.PromoID == PromoForLater.PromoCodeID);
+                                ResultCode responseResult;
+                                PromotionBenefit benefit = Client.EvalutePromotion(productCode, PromoForLater.PromoCodeID, promoCode.PluginCode, null, null, out responseResult);
+                                if (responseResult.ErrorCode == "000")
+                                    result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
+                            }
 
                         }
 
@@ -359,6 +362,17 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                 else
                 {
+                    result.PlanPromotions = new List<Promotions>();
+                    POPlanServices Client = new POPlanServices();
+                    var PromoForLater = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(z => z.RegID == RegID);
+                    if (PromoForLater != null)
+                    {
+                        var promoCode = db.PromoCode.FirstOrDefault(z => z.PromoID == PromoForLater.PromoCodeID);
+                        ResultCode responseResult;
+                        PromotionBenefit benefit = Client.EvalutePromotion(Client.GetProductCode(RegID), PromoForLater.PromoCodeID, promoCode.PluginCode, null, null, out responseResult);
+                        if (responseResult.ErrorCode == "000")
+                            result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
+                    }
                     responseCode = 0;
                     SavedPlans.Add(result);
                     return SavedPlans;

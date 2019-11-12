@@ -136,7 +136,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
             using (WSCEntities db = new WSCEntities())
             {
                 Booked_Numbers BookedNumberDetails;
-                if (ClientContext.Instance["MSISDN"] != null)
+                if (ClientContext.Instance["MSISDN"] != null || MSISDN != null)
                 {
                     BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.IsPrimary == true);
                     if (BookedNumberDetails == null)
@@ -147,7 +147,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
                 }
 
-                PromoForLater UserPromoDetails = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(x => x.RegID == regId && x.IsRedeemed != true);
+                PromoForLater UserPromoDetails = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(x => x.RegID == regId && x.IsReserved != true);
                 if (UserPromoDetails != null)
                     PromoDetails = db.PromoCode.FirstOrDefault(x => x.PromoID == UserPromoDetails.PromoCodeID);
                 else
@@ -156,7 +156,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 if (UserPromoDetails != null && PromoDetails != null)
                 {
                     Result.PromoCode = PromoDetails.Code;
-                    if (PromoDetails.MaxNumberOfUses != 0 && db.PromoForLater.Count(z => z.IsRedeemed == true && z.PromoCodeID == PromoDetails.PromoID) >= PromoDetails.MaxNumberOfUses)
+                    if (PromoDetails.MaxNumberOfUses == 0 && db.PromoForLater.Count(z => /*z.IsRedeemed == true &&*/ z.PromoCodeID == PromoDetails.PromoID) >= PromoDetails.MaxNumberOfUses)
                     {
                         Result.PromoCode = PromoDetails.Code;
                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -164,14 +164,22 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                     }
                     else
-                        Result.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
+                    {
+                        Result.PromoCode = string.Empty;
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Result;
+                    }
 
 
                 }
                 else
-                    Result.Response = (new ValidationMsg())[ResponseCode.PromoCodeNotExistOrExpired].Result;
+                {
+                    Result.PromoCode = string.Empty;
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
+                }
 
-                return Result;
+                // return Result;
 
 
 
@@ -182,6 +190,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
         public booleanResult Code(string MSISDN, string Code)
         {
+            Booked_Numbers BookedNumberDetails = new Booked_Numbers();
             booleanResult Result = new booleanResult();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (!string.IsNullOrWhiteSpace(MSISDN) && !MSISDN.StartsWith(COUNTRY_CODE))
@@ -191,26 +200,35 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
             using (WSCEntities db = new WSCEntities())
             {
-                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.IsPrimary == true);
+                if (MSISDN != null)
+                {
+                    BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.IsPrimary == true);
+                    if (BookedNumberDetails == null)
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
+                        return Result;
+                    }
+                }
+
                 PromoCode PromoDetails = db.PromoCode.FirstOrDefault(x => x.Code == Code);
 
-                if (BookedNumberDetails != null && PromoDetails != null)
+                if (PromoDetails != null)
                 {
-                    if (db.PromoForLater.Count(z => z.IsRedeemed == true && z.PromoCodeID == PromoDetails.PromoID) >= PromoDetails.MaxNumberOfUses && PromoDetails.MaxNumberOfUses != 0)
+                    if (db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == PromoDetails.PromoID) >= PromoDetails.MaxNumberOfUses && PromoDetails.MaxNumberOfUses != 0)
                     {
 
                         Result.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
                         return Result;
                     }
 
-                    bool IfHadpromo = db.PromoForLater.Any(x => x.RegID == BookedNumberDetails.RegId && x.BookedNumberID == BookedNumberDetails.ID && x.PromoCodeID == PromoDetails.PromoID);
-                    if (!IfHadpromo)
+                    PromoForLater IfHadpromo = db.PromoForLater.FirstOrDefault(x => x.RegID == regId && x.PromoCodeID == PromoDetails.PromoID);
+                    if (IfHadpromo == null)
                     {
                         PromoForLater UserPromoDetails = new PromoForLater()
                         {
                             BookedNumberID = BookedNumberDetails?.ID ?? 0,
                             PromoCodeID = PromoDetails.PromoID,
-                            RegID = BookedNumberDetails?.RegId ?? 0
+                            RegID = regId
 
                         };
                         db.PromoForLater.Add(UserPromoDetails);
@@ -221,8 +239,11 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
                     else
                     {
-
-                        Result.Response = (new ValidationMsg())[ResponseCode.PromoUsed].Result;
+                        IfHadpromo.BookedNumberID = BookedNumberDetails?.ID ?? 0;
+                        IfHadpromo.PromoCodeID = PromoDetails.PromoID;
+                        IfHadpromo.RegID = regId;
+                        db.SaveChanges();
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return Result;
                     }
                 }

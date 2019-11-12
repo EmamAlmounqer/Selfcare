@@ -1351,7 +1351,7 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
           <Property Name="PromoCodeID" Type="int" Nullable="false" />
           <Property Name="RegID" Type="int" Nullable="false" />
           <Property Name="BookedNumberID" Type="int" />
-          <Property Name="IsRedeemed" Type="bit" />
+          <Property Name="IsReserved" Type="bit" />
         </EntityType>
         <EntityType Name="PromoStatus">
           <Key>
@@ -8678,7 +8678,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="PromoCodeID" Type="Int32" Nullable="false" />
           <Property Name="RegID" Type="Int32" Nullable="false" />
           <Property Name="BookedNumberID" Type="Int32" />
-          <Property Name="IsRedeemed" Type="Boolean" />
+          <Property Name="IsReserved" Type="Boolean" />
         </EntityType>
         </Schema>
     </edmx:ConceptualModels>
@@ -11059,7 +11059,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="PromoForLater">
             <EntityTypeMapping TypeName="WSCModel.PromoForLater">
               <MappingFragment StoreEntitySet="PromoForLater">
-                <ScalarProperty Name="IsRedeemed" ColumnName="IsRedeemed" />
+                <ScalarProperty Name="IsReserved" ColumnName="IsReserved" />
                 <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
                 <ScalarProperty Name="RegID" ColumnName="RegID" />
                 <ScalarProperty Name="PromoCodeID" ColumnName="PromoCodeID" />

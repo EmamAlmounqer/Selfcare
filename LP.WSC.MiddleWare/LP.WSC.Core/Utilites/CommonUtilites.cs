@@ -1890,6 +1890,13 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
+                            case (int)FlowStatusFlags.HasPromoCode:
+                                //if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
                             default:
                                 if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -3298,12 +3305,9 @@ namespace LP.WSC.Core.Utilites
         PayInStore = 44,
         [EnumMember]
         hasSim = 45,
-
-
-
-
-
-
+        [EnumMember]
+        HasPromoCode = 46,
+    
     }
     public enum ScannedDocumentPageID
     {

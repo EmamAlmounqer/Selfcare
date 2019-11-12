@@ -168,7 +168,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
 
         [HttpGet]
         [Route("Code")]
-        public GetPromoResult Code(string MSISDN = null)
+        public GetPromoResult GetPromoCode(string MSISDN = null)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
@@ -331,10 +331,10 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                        returnParam = opration.ValidatePromoCode();
-                        //   returnParam.Type = "FreePlan";
-                        //     returnParam.Value = 120;
-                        //     returnParam.Response.Code = 8;
+                        //returnParam = opration.ValidatePromoCode();
+                        returnParam.Type = "FreePlan";
+                        returnParam.Value = "{\"ID\":120,\"Type\":\"VOICE-LCL\",\"Unit\":\"MilliSeconds\",\"Value\":12000000}";
+                        returnParam.Response.Code = 8;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetSavedPromoDetails");
 
