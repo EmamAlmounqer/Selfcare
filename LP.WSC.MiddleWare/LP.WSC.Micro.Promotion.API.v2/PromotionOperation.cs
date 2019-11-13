@@ -221,31 +221,38 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         return Result;
                     }
 
-                    PromoForLater IfHadpromo = db.PromoForLater.FirstOrDefault(x => x.RegID == regId && x.PromoCodeID == PromoDetails.PromoID);
+                    PromoForLater IfHadpromo = db.PromoForLater.FirstOrDefault(x => x.RegID == regId);
+                    foreach (var code in db.PromoForLater.Where(x => x.RegID == regId && x.PromoCodeID != PromoDetails.PromoID).ToList())
+                    {
+                        code.IsReserved = false;
+                    }
                     if (IfHadpromo == null)
                     {
                         PromoForLater UserPromoDetails = new PromoForLater()
                         {
                             BookedNumberID = BookedNumberDetails?.ID ?? 0,
                             PromoCodeID = PromoDetails.PromoID,
+                            IsReserved = true,
                             RegID = regId
 
                         };
                         db.PromoForLater.Add(UserPromoDetails);
-                        db.SaveChanges();
-                        //ClientContext.Instance.Add("PromoCode", Code);
+
                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                        return Result;
+
                     }
                     else
                     {
                         IfHadpromo.BookedNumberID = BookedNumberDetails?.ID ?? 0;
                         IfHadpromo.PromoCodeID = PromoDetails.PromoID;
                         IfHadpromo.RegID = regId;
-                        db.SaveChanges();
+                        IfHadpromo.IsReserved = true;
+
                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                        return Result;
+
                     }
+                    db.SaveChanges();
+                    return Result;
                 }
                 else
                 {

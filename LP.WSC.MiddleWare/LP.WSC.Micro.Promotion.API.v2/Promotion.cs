@@ -148,12 +148,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 if (!string.IsNullOrWhiteSpace(promoCode))
                 {
 
-                    //var PromoCodeID = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(z => z.RegID == regId)?.PromoCodeID ?? null;
-                    //if (PromoCodeID == null)
-                    //{
-                    //    responseCode = ResponseCode.NoPromoCode;
-                    //    return promotion;
-                    //}
+    
                     promoCode = db.PromoCode.FirstOrDefault(z => z.Code == promoCode).Code;
                 }
                 promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
