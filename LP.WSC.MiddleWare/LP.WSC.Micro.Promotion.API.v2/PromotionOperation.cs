@@ -221,8 +221,8 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         return Result;
                     }
 
-                    PromoForLater IfHadpromo = db.PromoForLater.FirstOrDefault(x => x.RegID == regId && x.PromoCodeID == PromoDetails.PromoID);
-                    foreach (var code in db.PromoForLater.Where(x => x.RegID == regId).ToList())
+                    PromoForLater IfHadpromo = db.PromoForLater.FirstOrDefault(x => x.RegID == regId);
+                    foreach (var code in db.PromoForLater.Where(x => x.RegID == regId && x.PromoCodeID != PromoDetails.PromoID).ToList())
                     {
                         code.IsReserved = false;
                     }
