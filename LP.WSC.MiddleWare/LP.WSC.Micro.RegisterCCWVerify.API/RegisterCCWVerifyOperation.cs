@@ -187,9 +187,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             }
         }
 
-        public booleanResult RemoveCreditCard()
+        public DataContact.RegisterCCWVerify.booleanResult RemoveCreditCard()
         {
-            booleanResult booleanResult = new booleanResult();
+            DataContact.RegisterCCWVerify.booleanResult booleanResult = new DataContact.RegisterCCWVerify.booleanResult();
             RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {

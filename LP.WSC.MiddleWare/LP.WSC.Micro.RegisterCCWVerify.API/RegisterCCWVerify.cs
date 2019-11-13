@@ -918,14 +918,16 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         if (userselectedplan != null && servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment)
                         {
-                            /* if(userselectedplan.IsPlanPaid==false)*/
-                            userselectedplan.ServicePaymentId = servicePayment.ID;
+                            if (userselectedplan.IsPlanPaid == false) userselectedplan.ServicePaymentId = servicePayment.ID;
+                            //bookednumber.ServicePaymentId = servicePayment.ID;
 
                             db.SaveChanges();
                         }
                         Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicePayment.RegId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                         if (bookednumber != null)
                         {
+                            bookednumber.ServicePaymentId = servicePayment.ID;
+                            db.SaveChanges();
                             if (bookednumber.ReservationStatus == (int)ReservationType.initial && ActivationCompletion)
                             {
                                 // to handling issue from front end

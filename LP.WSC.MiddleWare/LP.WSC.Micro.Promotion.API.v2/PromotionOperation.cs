@@ -112,7 +112,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                 //promoCode = ClientContext.Instance["PromoCode"];
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                Response = promotion.ValidatePromoCode(promoCode, RegID, out responseCode);
+                Response = promotion.ValidatePromoCode(MSISDN,promoCode, RegID, out responseCode);
                 Response.Response = (new ValidationMsg())[responseCode].Result;
                 return Response;
             }

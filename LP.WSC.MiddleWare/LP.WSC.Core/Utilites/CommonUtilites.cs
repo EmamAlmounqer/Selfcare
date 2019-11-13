@@ -1891,9 +1891,9 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasPromoCode:
-                                //if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
-                                //    flowStatusFlags.Add(item.FlagsName, true);
-                                //else
+                                if (db.PromoForLater.Any(p => p.RegID == RegId))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
@@ -3307,7 +3307,7 @@ namespace LP.WSC.Core.Utilites
         hasSim = 45,
         [EnumMember]
         HasPromoCode = 46,
-    
+
     }
     public enum ScannedDocumentPageID
     {

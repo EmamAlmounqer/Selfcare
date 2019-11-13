@@ -132,7 +132,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
         /// <param name="promoCode"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public ValidatePromoCodeV5 ValidatePromoCode(string promoCode, int regId, out ResponseCode responseCode)
+        public ValidatePromoCodeV5 ValidatePromoCode(string MSISDN, string promoCode, int regId, out ResponseCode responseCode)
         {
             PromotionBenefit promotionBenefit = new PromotionBenefit();
             PromoCode promocode = null;
@@ -166,9 +166,9 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                 if (promocode != null && promocode.PluginCode != null)
                 {
-                    if (ClientContext.Instance["MSISDN"] != null)
+                    if (MSISDN != null)
                     {
-                        bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
+                        bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber== MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
                         if (bookednumber == null)
                         {
                             responseCode = ResponseCode.PhoneNumberNotFound;
@@ -180,12 +180,20 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, null, out resultCode);
                         if (resultCode.ErrorCode == "000")
                         {
-
-                            promotion.Type = promotionBenefit.PromotionDTO.Type;
-                            //string PromoID = promotionBenefit.PromotionDTO.Value;
-                            //string IntPromo = PromoID.Split(':')[1].Split(',')[0];
-                            promotion.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
-
+                            if (bookednumber != null)
+                            {
+                                promotion.Type = promotionBenefit.PromotionDTO.Type;
+                                string PromoID = promotionBenefit.PromotionDTO.Value;
+                                string IntPromo = PromoID.Split(':')[1].Split(',')[0];
+                                promotion.Value = IntPromo;
+                            }
+                            else
+                            {
+                                promotion.Type = promotionBenefit.PromotionDTO.Type;
+                                //string PromoID = promotionBenefit.PromotionDTO.Value;
+                                //string IntPromo = PromoID.Split(':')[1].Split(',')[0];
+                                promotion.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
+                            }
 
                             responseCode = ResponseCode.Success;
 

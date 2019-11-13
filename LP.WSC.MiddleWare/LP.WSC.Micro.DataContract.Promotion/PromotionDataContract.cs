@@ -58,7 +58,7 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [DataMember]
         public string Type { set; get; }
         [DataMember]
-        public int Value { set; get; }
+        public string  Value { set; get; }
     }
 
     [Serializable]

@@ -280,9 +280,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                             checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotDigital].Result;
                             return checkmsisdnresp;
                         }
-
-
-
+                        
                         Core.CRMIntegration.ActivationDetailsResponse CRMResp = Core.CRMIntegration.CRMWrapper.GetActivationDetails(NobillAccountNo);
                         if (CRMResp != null && !string.IsNullOrEmpty(CRMResp.ContactID))
                         {
