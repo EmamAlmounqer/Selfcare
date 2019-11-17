@@ -719,7 +719,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
 
                     //}
 
-                    return (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    //return (new ValidationMsg())[ResponseCode.FAILED].Result;
 
                 }
             }

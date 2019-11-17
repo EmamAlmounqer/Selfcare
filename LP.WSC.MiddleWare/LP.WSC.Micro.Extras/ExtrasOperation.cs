@@ -179,6 +179,7 @@ namespace LP.WSC.Micro.Extras
             catch
             {
                 summary.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return summary;
             }
 
             if (regId != 0)
