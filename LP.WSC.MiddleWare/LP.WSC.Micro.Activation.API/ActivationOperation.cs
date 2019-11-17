@@ -405,7 +405,13 @@ namespace LP.WSC.Micro.Activation.API
                 using (WSCEntities db = new WSCEntities())
                 {
                     //List<bool> ListOfMandatory = new List<bool>();
-                    List<ActivationModules> _activationModules = db.ActivationModules.Select(x => x).ToList();
+                    List<ActivationModules> _activationModules;
+
+                    if (bool.Parse(ConfigurationManager.AppSettings["PayInStoreOnly"]) == true)
+                        _activationModules = new List<ActivationModules>() { new ActivationModules { Code = "Store", ID = 3, IsActive = true, Name = "Pick up at store", ProcessName = "store_pickup_activation" } };
+                    else
+                        _activationModules = db.ActivationModules.Select(x => x).ToList();
+
                     _activationModules = _activationModules.Where(x => x.IsActive == true).ToList();
                     List<ProcessFulfuilments> processFulfuilments = db.ProcessFulfuilments.Select(x => x).ToList();
                     List<ActivationModuleFulfuilments> _activationModuleFulfuilments = db.ActivationModuleFulfuilments.Select(x => x).ToList<ActivationModuleFulfuilments>();
@@ -781,11 +787,11 @@ namespace LP.WSC.Micro.Activation.API
                                             }
                                             else
                                             {
-                                                selfActivation.Response.ErrorMessage = Results?.ResponseMessage??"";
+                                                selfActivation.Response.ErrorMessage = Results?.ResponseMessage ?? "";
                                                 selfActivation.Response.IsSuccess = false;
                                                 selfActivation.Response.SuccessMessage = "";
                                                 selfActivation.Response.Code = 0;
-                                                LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + Results.ResponseMessage +""+ "ResponseCode=" + Results.ResponseCode, null);
+                                                LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + Results.ResponseMessage + "" + "ResponseCode=" + Results.ResponseCode, null);
                                                 if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
                                                 {
                                                     db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
