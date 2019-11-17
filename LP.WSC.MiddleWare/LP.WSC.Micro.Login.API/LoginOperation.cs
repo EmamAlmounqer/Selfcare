@@ -640,7 +640,7 @@ namespace LP.WSC.Micro.Login.API
                         break;
                     case SocialMediaType.Twitter:
                         var twitter_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Twitter);
-                        SocialLoginResult = Apple.GetUserInfo(token, twitter_Provider.ApplicationId, twitter_Provider.SecretId);
+                        SocialLoginResult = Twitter.GetUserInfo(token, twitter_Provider.ApplicationId);
                         break;
                     default:
                         logindata.Response = validationMsg[ResponseCode.SocailLoginFailedintegrated].Result;
