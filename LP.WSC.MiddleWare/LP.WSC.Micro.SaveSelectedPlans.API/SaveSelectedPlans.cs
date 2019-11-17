@@ -306,7 +306,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 });
                             }
 
-                            var PromoForLater = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(z => z.RegID == RegID );
+                            var PromoForLater = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(z => z.RegID == RegID);
                             if (PromoForLater != null)
                             {
                                 var promoCode = db.PromoCode.FirstOrDefault(z => z.PromoID == PromoForLater.PromoCodeID);
@@ -945,6 +945,23 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     //};
 
                 }
+
+                if (numbers.Count() == 0)
+                {
+                    vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == 0).FirstOrDefault();
+                    BookedNumber bookedNumber = new BookedNumber()
+                    {
+                        MSISDN = null,
+                        VanityLevelID = vanity.VanityID,
+                        Cateogry = vanity.VanitLevel,
+                        Price = vanity.Price,
+                        PriceWithoutPlan = vanity.PriceWithoutPlan,
+                        SimPrice = vanity.PriceWithoutPlan - vanity.Price,
+                        IsMNP = false
+                    };
+                    response.Add(bookedNumber);
+                }
+
 
             }
             promotions = plans;
