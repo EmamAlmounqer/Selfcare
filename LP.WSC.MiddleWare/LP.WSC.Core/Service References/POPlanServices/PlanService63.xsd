@@ -1,8 +1,8 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
+  <xs:import schemaLocation="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+  <xs:import schemaLocation="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
   <xs:element name="Subscribe">
     <xs:complexType>
       <xs:sequence>

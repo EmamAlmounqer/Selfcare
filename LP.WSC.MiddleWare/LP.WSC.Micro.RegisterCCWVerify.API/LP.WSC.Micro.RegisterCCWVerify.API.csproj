@@ -165,6 +165,10 @@
       <Project>{088E8ED4-502B-43CB-90F5-1735258243D3}</Project>
       <Name>LP.WSC.Micro.DataContract.Extras</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.Promotion\LP.WSC.Micro.DataContract.Promotion.csproj">
+      <Project>{21AE774C-3E5D-4A5D-813B-80AC1DF8C732}</Project>
+      <Name>LP.WSC.Micro.DataContract.Promotion</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.SaveSelectedPlansV3\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.csproj">
       <Project>{87544bd9-094b-429b-9871-47e682dc4494}</Project>
       <Name>LP.WSC.Micro.DataContract.SaveSelectedPlansV3</Name>

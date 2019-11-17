@@ -794,9 +794,6 @@
     <None Include="Service References\PlanServices\Virgin.SRE.DataTypes.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Arrays.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\POPlanServices\Arrays1.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -827,6 +824,9 @@
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PromotionBenefit.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PromotionDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.Service.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -836,61 +836,36 @@
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\POPlanServices\PlanService.wsdl" />
-    <None Include="Service References\POPlanServices\PlanService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\POPlanServices\PlanService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\POPlanServices\PlanService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\POPlanServices\PlanService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\POPlanServices\PlanService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\POPlanServices\PlanService5.xsd">
-      <SubType>Designer</SubType>
-    </None>
+    <None Include="Service References\POPlanServices\PlanService1.wsdl" />
     <None Include="Service References\POPlanServices\PlanService6.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService7.xsd">
+    <None Include="Service References\POPlanServices\PlanService61.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService8.xsd">
+    <None Include="Service References\POPlanServices\PlanService62.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\service.wsdl" />
-    <None Include="Service References\POPlanServices\service.xsd">
+    <None Include="Service References\POPlanServices\PlanService63.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\PlanService64.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\PlanService65.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\service1.wsdl" />
-    <None Include="Service References\POPlanServices\service1.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\POPlanServices\service2.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\service21.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\System.Collections.Generic.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\POPlanServices\System.Collections.Generic1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Virgin.SRE.Common.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\POPlanServices\Virgin.SRE.Common1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\POPlanServices\Virgin.SRE.DataTypes.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\Virgin.SRE.DataTypes1.xsd">
@@ -1067,6 +1042,13 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
+    <None Include="Service References\POPlanServices\PlanService1.disco" />
+    <None Include="Service References\POPlanServices\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\POPlanServices\configuration.svcinfo" />
+    <None Include="Service References\POPlanServices\configuration91.svcinfo" />
     <None Include="Service References\ActvationService\ActivationService.disco" />
     <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError1.disco" />
     <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.disco" />
@@ -1109,12 +1091,6 @@
     </None>
     <None Include="Service References\ExternalProductAPIs\configuration.svcinfo" />
     <None Include="Service References\ExternalProductAPIs\configuration91.svcinfo" />
-    <None Include="Service References\POPlanServices\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-    <None Include="Service References\POPlanServices\configuration.svcinfo" />
-    <None Include="Service References\POPlanServices\configuration91.svcinfo" />
     <None Include="Service References\SaveSelectedPlans\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>

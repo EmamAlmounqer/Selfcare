@@ -207,10 +207,10 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
         public virtual DbSet<WSCAPISession_19April> WSCAPISession_19April { get; set; }
         public virtual DbSet<PromoEligibilityType> PromoEligibilityType { get; set; }
-        public virtual DbSet<PromoForLater> PromoForLater { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<reg_bkp_today> reg_bkp_today { get; set; }
         public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
         public virtual DbSet<RedeemedPromotion> RedeemedPromotion { get; set; }
+        public virtual DbSet<PromoForLater> PromoForLater { get; set; }
     }
 }

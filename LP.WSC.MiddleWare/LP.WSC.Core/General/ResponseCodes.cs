@@ -2341,7 +2341,9 @@ namespace LP.WSC.Core.General
         [Description("User Use The Promo Already. ")]
         [WSCEnumAttribute("-7130")]
         PromoUsed,
-
+        [Description("Promo Code not valid anymore. ")]
+        [WSCEnumAttribute("-7131")]
+        PromoNotValidAnyMore,
     }
 
     public class ValidationMsg

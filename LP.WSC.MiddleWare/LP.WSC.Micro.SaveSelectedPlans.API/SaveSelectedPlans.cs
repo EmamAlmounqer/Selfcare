@@ -48,7 +48,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             //    responseCode = 7;
             //    return saveSelectedPlanResponse;
             //}
-            promoWithSocialCheckResult = ValidateTheSelectedSocialPlanWithPromo(selectedSubscriptionTypeIDs, RegID);
+            //promoWithSocialCheckResult = ValidateTheSelectedSocialPlanWithPromo(selectedSubscriptionTypeIDs, RegID);
             //if (promoWithSocialCheckResult != true)
             //{
             //    responseCode = 8;
@@ -276,9 +276,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                     using (POPlanServices Client = new POPlanServices())
                     {
+                        var productCode = Client.GetProductCode(RegID);
                         DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
                         ResultCode priceResultCode;
-                        planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCode(RegID),MSISDN= bookednumber?.BookedNumber } ,Promotion=new PromotionRequest {PromotionId = userSelectedPlan.PromotionId??0 } }, out priceResultCode);
+                        planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, out priceResultCode);
                         // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
 
                         if (priceResultCode.ErrorCode == "000")
@@ -300,9 +301,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     if (p.PromotionDTO != null)
 
                                     {
-                                        result.PlanPromotions.Add(new Promotions() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-") });
+                                        result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-") });
                                     }
                                 });
+                            }
+
+                            var PromoForLater = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(z => z.RegID == RegID );
+                            if (PromoForLater != null)
+                            {
+                                var promoCode = db.PromoCode.FirstOrDefault(z => z.PromoID == PromoForLater.PromoCodeID);
+                                ResultCode responseResult;
+                                PromotionBenefit benefit = Client.EvalutePromotion(productCode, PromoForLater.PromoCodeID, promoCode.PluginCode, null, null, out responseResult);
+                                if (responseResult.ErrorCode == "000")
+                                    result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
                             }
 
                         }
@@ -351,6 +362,17 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                 else
                 {
+                    result.PlanPromotions = new List<Promotions>();
+                    POPlanServices Client = new POPlanServices();
+                    var PromoForLater = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(z => z.RegID == RegID);
+                    if (PromoForLater != null)
+                    {
+                        var promoCode = db.PromoCode.FirstOrDefault(z => z.PromoID == PromoForLater.PromoCodeID);
+                        ResultCode responseResult;
+                        PromotionBenefit benefit = Client.EvalutePromotion(Client.GetProductCode(RegID), PromoForLater.PromoCodeID, promoCode.PluginCode, null, null, out responseResult);
+                        if (responseResult.ErrorCode == "000")
+                            result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
+                    }
                     responseCode = 0;
                     SavedPlans.Add(result);
                     return SavedPlans;
@@ -774,51 +796,51 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         /// <param name="userselectedplan"></param>
         /// <param name="regId"></param>
         /// <returns></returns>
-        private bool ValidateTheSelectedSocialPlanWithPromo(string userselectedplan, int regId)
-        {
-            bool result = true;
-            using (WSCEntities db = new WSCEntities())
-            {
-                List<Service> availableServices;
-                ResultCode resultCode = new ResultCode();
-                List<int> planIds = new List<int>();
-                Booked_Numbers bookednumber = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.BookingExpiryDate >= DateTime.Now);
-                if (userselectedplan != null)
-                {
-                    using (POPlanServices client = new POPlanServices())
-                    {
-                        if (bookednumber != null && bookednumber.PromotionID != null && bookednumber.PromoCode.PromoDiscount.DiscountTypeID == (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.AmountDiscount)
-                        {
-                            availableServices = client.GetServices(new ServiceRequest { ProductCode = client.GetProductCode(regId) }, out resultCode);
-                            if (resultCode.ErrorCode == "000")
-                            {
-                                planIds = userselectedplan.ToIntegerList();
-                                bool IsSocial = false;
-                                foreach (int planId in planIds)
-                                {
-                                    Service service = availableServices.FirstOrDefault(p => p.Id == planId);
-                                    if (service != null && service.ServiceType == eServiceType.DATA_SOCIAL)
-                                    {
-                                        IsSocial = true;
-                                        break;
-                                    }
-                                }
-                                if (IsSocial)
-                                {
-                                    bookednumber.PromotionID = null;
-                                    bookednumber.IDNumber = null;
-                                    db.SaveChanges();
-                                    result = false;
-                                }
-                            }
+        //private bool ValidateTheSelectedSocialPlanWithPromo(string userselectedplan, int regId)
+        //{
+        //    bool result = true;
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        List<Service> availableServices;
+        //        ResultCode resultCode = new ResultCode();
+        //        List<int> planIds = new List<int>();
+        //        Booked_Numbers bookednumber = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.BookingExpiryDate >= DateTime.Now);
+        //        if (userselectedplan != null)
+        //        {
+        //            using (POPlanServices client = new POPlanServices())
+        //            {
+        //                if (bookednumber != null && bookednumber.PromotionID != null && bookednumber.PromoCode.PromoDiscount.DiscountTypeID == (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.AmountDiscount)
+        //                {
+        //                    availableServices = client.GetServices(new ServiceRequest { ProductCode = client.GetProductCode(regId) }, out resultCode);
+        //                    if (resultCode.ErrorCode == "000")
+        //                    {
+        //                        planIds = userselectedplan.ToIntegerList();
+        //                        bool IsSocial = false;
+        //                        foreach (int planId in planIds)
+        //                        {
+        //                            Service service = availableServices.FirstOrDefault(p => p.Id == planId);
+        //                            if (service != null && service.ServiceType == eServiceType.DATA_SOCIAL)
+        //                            {
+        //                                IsSocial = true;
+        //                                break;
+        //                            }
+        //                        }
+        //                        if (IsSocial)
+        //                        {
+        //                            bookednumber.PromotionID = null;
+        //                            bookednumber.IDNumber = null;
+        //                            db.SaveChanges();
+        //                            result = false;
+        //                        }
+        //                    }
 
-                        }
-                    }
-                }
-            }
-            return result;
+        //                }
+        //            }
+        //        }
+        //    }
+        //    return result;
 
-        }
+        //}
 
         private Service GetPlanById(int id)
         {
@@ -868,7 +890,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         Price = vanity.Price,
                         PriceWithoutPlan = vanity.PriceWithoutPlan,
                         SimPrice = vanity.PriceWithoutPlan - vanity.Price,
-                        IsMNP=number.IsMNP
+                        IsMNP = number.IsMNP
                     };
 
                     if (vanity.PromotionID != 0)

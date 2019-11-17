@@ -66,7 +66,7 @@ namespace LP.WSC.Core.Utilites
         private static string DateFormat = System.Configuration.ConfigurationManager.AppSettings["DateFormat"] ?? "dd-MM-yyyy HH:mm:ss";
         private static bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
         private static bool Dislable_3ds = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["dislable_3ds"]);
-        
+
         #region =============== Members ================
 
         // private string htmlpathEn = ConfigurationManager.AppSettings.Get(@"htmlpathEn");
@@ -1478,7 +1478,7 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, true);
-                               
+
                                 break;
                             case (int)FlowStatusFlags.HasCompletedIoTActivation:
                                 if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "3"))
@@ -1487,7 +1487,7 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, true);
-                              
+
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingFamilyReservation:
@@ -1663,7 +1663,7 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
 
                                 break;
-                           
+
                             case (int)FlowStatusFlags.DeliveryArrived:
 
                                 if ((IsTripEnded && delivery != null) && !(number.Any(x => x.ReservationStatus == (int)ReservationType.commit) && number.Any(x => x.BookingStatus == 1)))
@@ -1673,9 +1673,9 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
                             case (int)FlowStatusFlags.HasSocialPlan:
-                               
+
                                 POPlanServices.ResultCode resultCode = new POPlanServices.ResultCode();
-                                
+
                                 flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.IsLoggedIn:
@@ -1695,10 +1695,10 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
-                                
+
                                 break;
                             case (int)FlowStatusFlags.IsVip:
-                                  flowStatusFlags.Add(item.FlagsName, false);
+                                flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.SIMActivated:
                                 if (number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1))
@@ -1859,7 +1859,7 @@ namespace LP.WSC.Core.Utilites
                             //    break;
 
                             case (int)FlowStatusFlags.HasPendingInitialReservation:
-                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now && x.IsMNP==false))
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now && x.IsMNP == false))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1872,14 +1872,14 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.HasPendingMNPApproval:
                                 if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now && x.IsMNP == true))
                                     flowStatusFlags.Add(item.FlagsName, true);
-                                 else
+                                else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
                             case (int)FlowStatusFlags.IsEligible:
                                 if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
-                               else
+                                else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
@@ -1890,8 +1890,15 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
+                            case (int)FlowStatusFlags.HasPromoCode:
+                                if (db.PromoForLater.Any(p => p.RegID == RegId))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
                             default:
-                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName ))
+                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 //else
                                 //    flowStatusFlags.Add(item.FlagsName, false);
@@ -2077,7 +2084,7 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 }
 
-                        break;
+                                break;
                             //case (int)FlowStatusFlags.DeliveryArrived:
 
                             //    //if ((IsTripEnded && delivery != null) && !(number.Any(x => x.ReservationStatus == (int)ReservationType.commit) && number.Any(x => x.BookingStatus == 1)))
@@ -2209,7 +2216,7 @@ namespace LP.WSC.Core.Utilites
                             //case (int)FlowStatusFlags.HasPendingInitialReservation:
                             //    flowStatusFlags.Add(item.FlagsName, false);
                             //    break;
-                                
+
                             //case (int)FlowStatusFlags.IsCreditCardSkipped:
                             //    //string flagCode = FlowStatusFlags.IsCreditCardSkipped.ToString();
                             //    //if (db.CustomerFlowStatusFlags.Count() > 0 && db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == flagCode))
@@ -2312,7 +2319,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             default:
-                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName ))
+                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 //else
                                 //    flowStatusFlags.Add(item.FlagsName, false);
@@ -3298,11 +3305,8 @@ namespace LP.WSC.Core.Utilites
         PayInStore = 44,
         [EnumMember]
         hasSim = 45,
-
-
-
-
-
+        [EnumMember]
+        HasPromoCode = 46,
 
     }
     public enum ScannedDocumentPageID
@@ -3377,7 +3381,7 @@ namespace LP.WSC.Core.Utilites
     #endregion
 
     [AttributeUsage(AttributeTargets.Field, AllowMultiple = false)]
-    public class WSCEnumAttribute : Attribute
+    public class WSCEnumAttribute : System.Attribute
     {
         public WSCEnumAttribute(string value)
         {
@@ -4118,7 +4122,7 @@ namespace LP.WSC.Core.Utilites
         FreePlan = 3,
         [EnumMember]
         CashBack = 4
-            
+
     }
 
     public static class SREPaymentActions

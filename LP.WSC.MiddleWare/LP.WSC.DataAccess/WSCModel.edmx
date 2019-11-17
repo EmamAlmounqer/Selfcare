@@ -1306,11 +1306,14 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="phonenumber" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="localeid" Type="varchar" MaxLength="50" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="ProcessFulfuilments">
           <Key>
             <PropertyRef Name="ID" />
+            
           </Key>
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
           <Property Name="Key" Type="nvarchar" MaxLength="20" Nullable="false" />
         </EntityType>
         <EntityType Name="PromoCode">
@@ -1348,6 +1351,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="PromoCodeID" Type="int" Nullable="false" />
           <Property Name="RegID" Type="int" Nullable="false" />
           <Property Name="BookedNumberID" Type="int" />
+          <Property Name="IsReserved" Type="bit" />
         </EntityType>
         <EntityType Name="PromoStatus">
           <Key>
@@ -3589,7 +3593,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="PostpaidPricePlans" EntityType="Self.PostpaidPricePlans" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Preference" EntityType="Self.Preference" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Prepaid20150409" EntityType="Self.Prepaid20150409" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="ProcessFulfuilments" EntityType="Self.ProcessFulfuilments" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoCode" EntityType="Self.PromoCode" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoDiscountType" EntityType="Self.PromoDiscountType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoEligibilityType" EntityType="Self.PromoEligibilityType" Schema="dbo" store:Type="Tables" />
@@ -3732,6 +3735,12 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
     [NumberSwap].[OrderNo] AS [OrderNo], 
     [NumberSwap].[RequestID] AS [RequestID]
     FROM [dbo].[NumberSwap] AS [NumberSwap]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="ProcessFulfuilments" EntityType="Self.ProcessFulfuilments" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [ProcessFulfuilments].[ID] AS [ID], 
+    [ProcessFulfuilments].[Key] AS [Key]
+    FROM [dbo].[ProcessFulfuilments] AS [ProcessFulfuilments]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="Province_BackUp" EntityType="Self.Province_BackUp" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -4869,11 +4878,11 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="VanityLevels1" EntitySet="VanityLevels" />
           </AssociationSet>
           <EntitySet Name="PromoEligibilityType" EntityType="WSCModel.PromoEligibilityType" />
-          <EntitySet Name="PromoForLater" EntityType="WSCModel.PromoForLater" />
           <EntitySet Name="sysdiagrams" EntityType="WSCModel.sysdiagrams" />
           <EntitySet Name="reg_bkp_today" EntityType="WSCModel.reg_bkp_today" />
           <EntitySet Name="VanityLevelPromotions_bkp_11_7" EntityType="WSCModel.VanityLevelPromotions_bkp_11_7" />
           <EntitySet Name="RedeemedPromotion" EntityType="WSCModel.RedeemedPromotion" />
+          <EntitySet Name="PromoForLater" EntityType="WSCModel.PromoForLater" />
         </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -8578,15 +8587,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="EligibilityType" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
         </EntityType>
-        <EntityType Name="PromoForLater">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="PromoCodeID" Type="Int32" Nullable="false" />
-          <Property Name="RegID" Type="Int32" Nullable="false" />
-          <Property Name="BookedNumberID" Type="Int32" />
-        </EntityType>
         <EntityType Name="sysdiagrams">
           <Key>
             <PropertyRef Name="diagram_id" />
@@ -8669,6 +8669,16 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="RegID" Type="Int32" Nullable="false" />
           <Property Name="BookedNumberID" Type="Int32" />
           <Property Name="RedumptionTime" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="PromoForLater">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PromoCodeID" Type="Int32" Nullable="false" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="BookedNumberID" Type="Int32" />
+          <Property Name="IsReserved" Type="Boolean" />
         </EntityType>
         </Schema>
     </edmx:ConceptualModels>
@@ -10974,16 +10984,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="PromoForLater">
-            <EntityTypeMapping TypeName="WSCModel.PromoForLater">
-              <MappingFragment StoreEntitySet="PromoForLater">
-                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
-                <ScalarProperty Name="RegID" ColumnName="RegID" />
-                <ScalarProperty Name="PromoCodeID" ColumnName="PromoCodeID" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="sysdiagrams">
             <EntityTypeMapping TypeName="WSCModel.sysdiagrams">
               <MappingFragment StoreEntitySet="sysdiagrams">
@@ -11049,6 +11049,17 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <EntityTypeMapping TypeName="WSCModel.RedeemedPromotion">
               <MappingFragment StoreEntitySet="RedeemedPromotion">
                 <ScalarProperty Name="RedumptionTime" ColumnName="RedumptionTime" />
+                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="PromoCodeID" ColumnName="PromoCodeID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PromoForLater">
+            <EntityTypeMapping TypeName="WSCModel.PromoForLater">
+              <MappingFragment StoreEntitySet="PromoForLater">
+                <ScalarProperty Name="IsReserved" ColumnName="IsReserved" />
                 <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
                 <ScalarProperty Name="RegID" ColumnName="RegID" />
                 <ScalarProperty Name="PromoCodeID" ColumnName="PromoCodeID" />

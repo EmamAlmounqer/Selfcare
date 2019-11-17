@@ -14,6 +14,7 @@ using RestSharp;
 using System.Configuration;
 using Newtonsoft.Json;
 using LP.WSC.Micro.DataContract.GetCurrentBalance;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.ChangePlans.API
 {
@@ -248,7 +249,7 @@ namespace LP.WSC.Micro.ChangePlans.API
 
         }
 
-        public booleanResult IsUpgradePlan(string MSISDN,string DistinationPlanIds)
+        public booleanResult IsUpgradePlan(string MSISDN, string DistinationPlanIds)
         {
 
             booleanResult result = new booleanResult();
@@ -284,7 +285,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                     }
                 }
 
-                result = changePlans.IsUpgradePlan(MSISDN, DistinationPlanIds.Trim(),  out resultCode, out code);
+                result = changePlans.IsUpgradePlan(MSISDN, DistinationPlanIds.Trim(), out resultCode, out code);
                 if (code == 0)
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -393,15 +394,15 @@ namespace LP.WSC.Micro.ChangePlans.API
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                 using (WSCEntities db = new WSCEntities())
                 {
-                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId && p.ReservationStatus==3 && p.BookingStatus==1);
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId && p.ReservationStatus == 3 && p.BookingStatus == 1);
                     regId = Convert.ToInt32(number.RegId);
                     if (number == null)
                     {
                         result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                         return result;
                     }
-                   
-                  
+
+
                 }
                 booleanResult _IsUpgradePlan = new booleanResult();
                 _IsUpgradePlan = changePlans.IsUpgradePlan(MSISDN, DistinationPlanIds, out PIsUpgradePlanresult, out IsUpgradePlancode);
@@ -433,9 +434,9 @@ namespace LP.WSC.Micro.ChangePlans.API
 
                 if (checkResponse.Response.Code == 0)
                 {
-                    _PlanUpgradeCost = changePlans.PlanUpgradeCost(MSISDN, DistinationPlanIds, regId, out  PlanUpgradeCostresult, out  PlanUpgradeCostcode);
-                  
-                    if (_PlanUpgradeCost.WalletNeededBalance <= checkResponse.RemainingBalanceValue )
+                    _PlanUpgradeCost = changePlans.PlanUpgradeCost(MSISDN, DistinationPlanIds, regId, out PlanUpgradeCostresult, out PlanUpgradeCostcode);
+
+                    if (_PlanUpgradeCost.WalletNeededBalance <= checkResponse.RemainingBalanceValue)
                     {
 
                         result = changePlans.UpgradePlan(MSISDN, DistinationPlanIds.Trim(), regId, out resultCode, out code);
@@ -512,11 +513,11 @@ namespace LP.WSC.Micro.ChangePlans.API
                     else
                     {
                         result.Response = (new ValidationMsg())[ResponseCode.YouDontHaveEnoughBalanceToProceedWithPricePlanUpgrade].Result;
-                       
-                      
+
+
                     }
                 }
-                
+
                 else
                 {
 
@@ -530,6 +531,54 @@ namespace LP.WSC.Micro.ChangePlans.API
                 result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
             }
             return result;
+        }
+
+        public RenewNow ReNewNow(string MSISDN)
+        {
+            RenewNow result = new RenewNow();
+            Core.POPlanServices.ResultCode resultCode;
+            List<LP.WSC.Core.POPlanServices.PaymentHistory> ObjEarlyRenew = new List<PaymentHistory>();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (regId != 0)
+            {
+                //MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                    if (number == null)
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                        return result;
+                    }
+
+                }
+                using (POPlanServices Client = new POPlanServices())
+                {
+                    ObjEarlyRenew = Client.EarlyRenew(MSISDN, 0, 0, null, out resultCode);
+                    
+                    if (resultCode.ErrorCode == "000" )
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return result;
+                    }
+                    else
+                    {
+
+                        result.Response.ErrorMessage = resultCode.MessageDetails;
+                        result.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
+                        result.Response.IsSuccess = false;
+                        LP.WSC.Core.Logs.Logs.IntegrationError("ReNewNow", "ErrorMessage=" +" "+ resultCode.MessageDetails + " " + "ResponseCode=" +" "+ resultCode.ErrorCode, null);
+                        return result;
+                    }
+                }
+            }
+            else
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return result;
+            }
+
         }
 
     }

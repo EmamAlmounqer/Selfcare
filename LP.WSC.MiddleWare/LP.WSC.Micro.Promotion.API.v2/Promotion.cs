@@ -62,7 +62,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
             PromotionV5 promotion = new PromotionV5();
             using (WSCEntities db = new WSCEntities())
             {
-                bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary==true);
+                bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
                 if (bookednumber != null)
                 {
                     promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
@@ -125,13 +125,14 @@ namespace LP.WSC.Micro.Promotion.API.v2
             }
         }
 
+
         /// <summary>
         /// ValidatePromoCode
         /// </summary>
         /// <param name="promoCode"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public ValidatePromoCodeV5 ValidatePromoCode(string promoCode, int regId, out ResponseCode responseCode)
+        public ValidatePromoCodeV5 ValidatePromoCode(string MSISDN, string promoCode, int regId, out ResponseCode responseCode)
         {
             PromotionBenefit promotionBenefit = new PromotionBenefit();
             PromoCode promocode = null;
@@ -144,38 +145,63 @@ namespace LP.WSC.Micro.Promotion.API.v2
             bool ShowNationalID = false; ;
             using (WSCEntities db = new WSCEntities())
             {
+                if (!string.IsNullOrWhiteSpace(promoCode))
+                {
+
+    
+                    promoCode = db.PromoCode.FirstOrDefault(z => z.Code == promoCode).Code;
+                }
                 promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                if (promocode.MaxNumberOfUses != 0 && db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == promocode.PromoID) >= promocode.MaxNumberOfUses)
+                {
+                    responseCode = ResponseCode.PromoNotValidAnyMore;
+
+                    return promotion;
+                }
+
                 if (promocode != null && promocode.PluginCode != null)
                 {
-                    bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)&& x.IsPrimary==true);
-                    if (bookednumber != null)
+                    if (MSISDN != null)
                     {
-                        using (POPlanServices client = new POPlanServices())
+                        bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber== MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
+                        if (bookednumber == null)
                         {
-                            promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, null, out resultCode);
-                            if (resultCode.ErrorCode == "000")
+                            responseCode = ResponseCode.PhoneNumberNotFound;
+                            return promotion;
+                        }
+                    }
+                    using (POPlanServices client = new POPlanServices())
+                    {
+                        promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, null, out resultCode);
+                        if (resultCode.ErrorCode == "000")
+                        {
+                            if (bookednumber != null)
                             {
                                 promotion.Type = promotionBenefit.PromotionDTO.Type;
                                 string PromoID = promotionBenefit.PromotionDTO.Value;
                                 string IntPromo = PromoID.Split(':')[1].Split(',')[0];
-                                promotion.Value = Convert.ToInt16(IntPromo);
-
-                                responseCode = ResponseCode.Success;
-                                return promotion;
+                                promotion.Value = IntPromo;
                             }
                             else
                             {
-                                responseCode = ResponseCode.PromoCodeNotExistOrExpired;
-                                return promotion;
+                                promotion.Type = promotionBenefit.PromotionDTO.Type;
+                                //string PromoID = promotionBenefit.PromotionDTO.Value;
+                                //string IntPromo = PromoID.Split(':')[1].Split(',')[0];
+                                promotion.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
                             }
-                        }
 
+                            responseCode = ResponseCode.Success;
+
+                            return promotion;
+                        }
+                        else
+                        {
+                            responseCode = ResponseCode.PromoCodeNotExistOrExpired;
+                            return promotion;
+                        }
                     }
-                    else
-                    {
-                        responseCode = ResponseCode.PhoneNumberNotFound;
-                        return promotion;
-                    }
+
+
 
                 }
                 else
@@ -189,10 +215,9 @@ namespace LP.WSC.Micro.Promotion.API.v2
         }
 
 
-       
+
 
 
 
     }
 }
-
