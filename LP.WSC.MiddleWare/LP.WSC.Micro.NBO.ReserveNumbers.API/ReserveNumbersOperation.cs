@@ -293,6 +293,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 string Regid = context.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionId && x.APIKey == "RegId").APIValue;
                 int RegidInt = int.Parse(Regid);
                 var bookedNumber = context.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegId == RegidInt && x.ReservationStatus == 1);
+                if(bookedNumber == null) {
+                    Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Result;
+                }
                 string userEmail = bookedNumber.Registration.Email;
                 string UsePassword = bookedNumber.Registration.Password;
                 if(userEmail !=null && UsePassword!=null) InitialexpiryDate = numberBookingObj.Intervalfun(InitialReserveAfterAccountCreation);

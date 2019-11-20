@@ -50,7 +50,8 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [DataMember]
         public string Type { set; get; }
         [DataMember]
-        public string Value { set; get; }
+        public IConvertible Value { set; get; }
+        
     }
 
     public class CheckPromoCodeResults : ReturnResponse

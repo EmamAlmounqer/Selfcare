@@ -470,6 +470,7 @@ namespace LP.WSC.Micro.ExternalApis
             Dictionary<string, string> _promoDetails = new Dictionary<string, string>();
             bool IsUserHasActiveNumber;
             decimal _simPrice;
+            decimal _vanityPrice;
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
             List<Booked_Numbers> AllBookedNumberId = new List<Booked_Numbers>();
             List<Access> accesses = new List<Access>();
@@ -636,10 +637,12 @@ namespace LP.WSC.Micro.ExternalApis
                     if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanitydetails.Price == 0 && price.NetCost == 0)
                     {
                         _simPrice = vanitydetails.PriceWithoutPlan;
+                        _vanityPrice = vanitydetails.PriceWithoutPlan;
                     }
                     else
                     {
                         _simPrice = 0;
+                        _vanityPrice = 0;
                     }
 
                     if (access.Booked_Numbers.ReservationTime < VantiyCheckDate)
@@ -663,7 +666,7 @@ namespace LP.WSC.Micro.ExternalApis
                         PromoCode = access.Booked_Numbers?.PromoCode?.Code,
                         VanityID = access.Booked_Numbers.VanityLevelId,
                         VanityDesc = vanitydetails.Description,
-                        VanityPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
+                        VanityPrice = _vanityPrice,//price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
                         SimPrice = _simPrice,
                         VanityNobillCS = _vanityNobillCS,//vanitydetails.NOBILL_CS_Name,
                         Email = access.Booked_Numbers.Registration.Email,
@@ -698,6 +701,7 @@ namespace LP.WSC.Micro.ExternalApis
         {
 
             decimal _simPrice;
+            decimal _vanityPrice;
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
             List<Access> accesses = new List<Access>();
             SREServices.PlanPrice price = new SREServices.PlanPrice();
@@ -823,10 +827,12 @@ namespace LP.WSC.Micro.ExternalApis
                     if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanitydetails.Price == 0 && price.NetCost == 0)
                     {
                         _simPrice = vanitydetails.PriceWithoutPlan;
+                        _vanityPrice = vanitydetails.PriceWithoutPlan;
                     }
                     else
                     {
                         _simPrice = 0;
+                        _vanityPrice = 0;
                     }
                     DataContact.ExternalApis.BookedNumber bookedNumber = new DataContact.ExternalApis.BookedNumber()
                     {
@@ -839,7 +845,7 @@ namespace LP.WSC.Micro.ExternalApis
                         PromoCode = access.Booked_Numbers?.PromoCode?.Code,
                         VanityID = access.Booked_Numbers.VanityLevelId,
                         VanityDesc = vanitydetails.Description,
-                        VanityPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
+                        VanityPrice = _vanityPrice,// price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
                         SimPrice = _simPrice,
                         VanityNobillCS = vanitydetails.NOBILL_CS_Name,
                         Email = access.Booked_Numbers.Registration.Email,

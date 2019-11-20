@@ -147,8 +147,8 @@ namespace LP.WSC.Micro.Login.API.V2
                 var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
                 if (string.IsNullOrWhiteSpace(Password))
                 {
-                    if (!isSocial)
-                    {
+                    //if (!isSocial)
+                    //{
                         if (user != null)
                         {
                             hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
@@ -167,11 +167,11 @@ namespace LP.WSC.Micro.Login.API.V2
                             }
 
                         }
-                    }
-                    else
-                    {
-                        hadbookednumber = true;
-                    }
+                    //}
+                    //else
+                    //{
+                    //    hadbookednumber = true;
+                    //}
                 }
                 else
                 {

@@ -145,13 +145,31 @@ namespace LP.WSC.Micro.Promotion.API.v2
             bool ShowNationalID = false; ;
             using (WSCEntities db = new WSCEntities())
             {
-                if (!string.IsNullOrWhiteSpace(promoCode))
+                if (string.IsNullOrWhiteSpace(promoCode))
                 {
 
-    
-                    promoCode = db.PromoCode.FirstOrDefault(z => z.Code == promoCode).Code;
+                    var UserPromoDetails = db.PromoForLater.FirstOrDefault(z => z.RegID == regId);
+                    if (UserPromoDetails != null)
+                    {
+                        promocode = db.PromoCode.FirstOrDefault(x => x.PromoID == UserPromoDetails.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                    }
+                    else
+                    {
+                        responseCode = ResponseCode.NoPromoCode;
+                        return promotion;
+                    }
                 }
-                promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                else
+                {
+                    promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                }
+
+                if (promocode == null)
+                {
+                    responseCode = ResponseCode.PromoNotValidAnyMore;
+                    return promotion;
+                }
+
                 if (promocode.MaxNumberOfUses != 0 && db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == promocode.PromoID) >= promocode.MaxNumberOfUses)
                 {
                     responseCode = ResponseCode.PromoNotValidAnyMore;
@@ -163,7 +181,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 {
                     if (MSISDN != null)
                     {
-                        bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber== MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
+                        bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
                         if (bookednumber == null)
                         {
                             responseCode = ResponseCode.PhoneNumberNotFound;
@@ -177,9 +195,11 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         {
                             if (bookednumber != null)
                             {
-                                promotion.Type = promotionBenefit.PromotionDTO.Type;
+                                promotion.Type = "PromoPlanId"/*promotionBenefit.PromotionDTO.Type*/;
                                 string PromoID = promotionBenefit.PromotionDTO.Value;
-                                string IntPromo = PromoID.Split(':')[1].Split(',')[0];
+                                string Promo = PromoID.Split(':')[1].Split(',')[0];
+                                int IntPromo = Convert.ToInt16(Promo);
+                                // promotion.Value.To<Int32>();
                                 promotion.Value = IntPromo;
                             }
                             else

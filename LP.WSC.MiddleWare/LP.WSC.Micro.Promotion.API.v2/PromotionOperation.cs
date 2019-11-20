@@ -102,12 +102,12 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 return Response;
             }
         }
-        public ValidatePromoCodeV5 ValidatePromoCode(string MSISDN = "", string promoCode = "")
+        public ValidatePromoCodeV5 ValidatePromoCode(string MSISDN = null, string promoCode = null)
         {
             ValidatePromoCodeV5 Response = new ValidatePromoCodeV5();
             Promotion promotion = new Promotion();
             ResponseCode responseCode;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null /*&& ClientContext.Instance["Email"] != null*/)
             {
 
                 //promoCode = ClientContext.Instance["PromoCode"];
@@ -147,7 +147,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
                 }
 
-                PromoForLater UserPromoDetails = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(x => x.RegID == regId && x.IsReserved != true);
+                PromoForLater UserPromoDetails = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(x => x.RegID == regId && x.IsReserved == true);
                 if (UserPromoDetails != null)
                     PromoDetails = db.PromoCode.FirstOrDefault(x => x.PromoID == UserPromoDetails.PromoCodeID);
                 else
@@ -156,7 +156,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 if (UserPromoDetails != null && PromoDetails != null)
                 {
                     Result.PromoCode = PromoDetails.Code;
-                    if (PromoDetails.MaxNumberOfUses == 0 && db.PromoForLater.Count(z => /*z.IsRedeemed == true &&*/ z.PromoCodeID == PromoDetails.PromoID) >= PromoDetails.MaxNumberOfUses)
+                    if (PromoDetails.MaxNumberOfUses != 0 && db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == PromoDetails.PromoID) <= PromoDetails.MaxNumberOfUses)
                     {
                         Result.PromoCode = PromoDetails.Code;
                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

@@ -331,10 +331,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                        //returnParam = opration.ValidatePromoCode();
-                        returnParam.Type = "FreePlan";
-                        returnParam.Value = "{\"ID\":120,\"Type\":\"VOICE-LCL\",\"Unit\":\"MilliSeconds\",\"Value\":12000000}";
-                        returnParam.Response.Code = 8;
+                        returnParam = opration.ValidatePromoCode();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetSavedPromoDetails");
 

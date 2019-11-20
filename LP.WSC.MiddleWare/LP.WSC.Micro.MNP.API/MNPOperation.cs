@@ -88,13 +88,17 @@ namespace LP.WSC.Micro.MNP.API
                             Id = result.ID,
                             Operator = result.NameAr
                         };
+
                         ListOfOperators.Add(Operator);
                     }
+                    ListOfOperators STCNameingModify = ListOfOperators.FirstOrDefault(x => x.Operator == "اس تي سي");
+                    STCNameingModify.Operator = "اس تي سي/ جوي";
                 }
                 else
                 {
                     foreach (var result in Results)
                     {
+
                         ListOfOperators Operator = new ListOfOperators()
                         {
                             Id = result.ID,
@@ -103,6 +107,9 @@ namespace LP.WSC.Micro.MNP.API
                         ListOfOperators.Add(Operator);
 
                     }
+                    ListOfOperators STCNameingModify = ListOfOperators.FirstOrDefault(x => x.Operator == "STC");
+                    STCNameingModify.Operator = "STC/Jawwy";
+                    
                 }
                 Result.Operators = ListOfOperators;
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
