@@ -638,10 +638,6 @@ namespace LP.WSC.Micro.Login.API
                         var Apple_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Apple);
                         SocialLoginResult = Apple.GetUserInfo(token, Apple_Provider.ApplicationId, Apple_Provider.SecretId);
                         break;
-                    case SocialMediaType.Twitter:
-                        var twitter_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Twitter);
-                        SocialLoginResult = Twitter.GetUserInfo(token, twitter_Provider.ApplicationId);
-                        break;
                     default:
                         logindata.Response = validationMsg[ResponseCode.SocailLoginFailedintegrated].Result;
                         return logindata;
@@ -656,8 +652,6 @@ namespace LP.WSC.Micro.Login.API
                         LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-Google_Android");
                     else if (socialMediaType == SocialMediaType.Apple)
                         LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-Apple");
-                    else if (socialMediaType == SocialMediaType.Twitter)
-                        LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-Twitter");
                     logindata.Response = validationMsg[ResponseCode.SocailLoginFailedintegrated].Result;
                     return logindata;
                 }
