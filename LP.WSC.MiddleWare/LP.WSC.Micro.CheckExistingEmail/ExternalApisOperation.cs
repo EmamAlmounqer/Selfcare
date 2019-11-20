@@ -55,7 +55,7 @@ namespace LP.WSC.Micro.ExternalApis
 
             return Response;
         }
-        
+
         public SavedPlanResponse GetSavesdPlan(string MSISDN)
         {
             SavedPlanResponse Response = new SavedPlanResponse();
@@ -1225,17 +1225,24 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     UpdateBookedNumberStatus.MNPStatusID = statusId;
                     UpdateBookedNumberStatus.MNPStatusUpdateTime = DateTime.Now;
-                    db.SaveChanges();
+
                     switch (statusId)
                     {
-
                         case 2:
                             HttpClientContext.Add("ResponseCode", "Rejected");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.autoCancel;
+                            UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
                             break;
                         case 3:
                             HttpClientContext.Add("ResponseCode", "Activated");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            break;
+                        case 4:
+                            HttpClientContext.Add("ResponseCode", "Cancelled");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.autoCancel;
+                            UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
                             break;
                         case 5:
                             HttpClientContext.Add("ResponseCode", "Accepted");
@@ -1246,19 +1253,21 @@ namespace LP.WSC.Micro.ExternalApis
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             break;
                     }
+
+                    db.SaveChanges();
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    
+
                 }
                 else
                 {
 
                     Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                   
+
                 }
 
             }
 
-            
+
         }
 
         public booleanResult CancelInitialReservation(string MSISDN, string Email)

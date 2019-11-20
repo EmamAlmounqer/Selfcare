@@ -246,6 +246,13 @@ namespace LP.WSC.Micro.Activation.V2.API
                         {
                             Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = UserBookedNumber.ProductCode });
                             ValidateSimCardResponse = Result.ResponseCode;
+
+
+                            if (UserBookedNumber.ID == 0 && ValidateSimCardResponse == 0 && Result.IsValid && Result.Promotion.PromotionID == 0)
+                            {
+                                SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMHasNoPromo].Result;
+                                return SIMResult;
+                            }
                         }
 
                         List<ESimDetails> UserSimDetails = db.ESimDetails.Where(x => x.RegID == UserBookedNumber.RegId && x.BookedNumberID == UserBookedNumber.ID).ToList();

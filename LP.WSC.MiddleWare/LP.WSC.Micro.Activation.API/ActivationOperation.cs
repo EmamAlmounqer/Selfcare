@@ -132,6 +132,12 @@ namespace LP.WSC.Micro.Activation.API
                         {
                             Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = !string.IsNullOrEmpty(UserRegistration.ProductCode) ? UserRegistration.ProductCode : "1" });
                             ValidateSimCardResponse = Result.ResponseCode;
+
+                            if (UserBookedNumber.ID == 0 && ValidateSimCardResponse == 0 && Result.IsValid && Result.Promotion.PromotionID == 0)
+                            {
+                                SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMHasNoPromo].Result;
+                                return SIMResult;
+                            }
                         }
 
 

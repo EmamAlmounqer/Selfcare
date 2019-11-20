@@ -2344,6 +2344,10 @@ namespace LP.WSC.Core.General
         [Description("Promo Code not valid anymore. ")]
         [WSCEnumAttribute("-7131")]
         PromoNotValidAnyMore,
+
+        [Description("SIM has no attached promo")]
+        [WSCEnumAttribute("-7132")]
+        SIMHasNoPromo,
     }
 
     public class ValidationMsg
