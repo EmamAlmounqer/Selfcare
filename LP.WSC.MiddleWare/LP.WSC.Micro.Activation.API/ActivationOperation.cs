@@ -772,10 +772,15 @@ namespace LP.WSC.Micro.Activation.API
                                                 IsDefaultSubscription = true,
                                                 Language = language,
                                                 KitID = userIMSI ?? null,
-                                                MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn { ContactNumber = UserCommitNumber.MNPContactNumber, MSISDN = UserCommitNumber.BookedNumber, OperatorID = UserCommitNumber.OperatorId ?? 0, IsPortIn = false } : new ActivationService.MNPPortIn()
+                                                MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn {
+                                                    ContactNumber = UserCommitNumber.MNPContactNumber,
+                                                    MSISDN = UserCommitNumber.BookedNumber,
+                                                    OperatorID = UserCommitNumber.OperatorId ?? 0,
+                                                    IsPortIn = true } : new ActivationService.MNPPortIn()
                                             });
                                             if (Results.IsSuccess == true)
                                             {
+                                               
                                                 if (isESIM)
                                                 {
                                                     selfActivation.SMDP_URL = Results.ESIMData.SMDP_URL;

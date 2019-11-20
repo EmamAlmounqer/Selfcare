@@ -22,3 +22,4 @@ E:\Work Files\Code\SelfCareKsa\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug
 E:\Work Files\Code\SelfCareKsa\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojAssemblyReference.cache
 E:\Work Files\Code\SelfCareKsa\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
 E:\Work Files\Code\SelfCareKsa\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
+D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojResolveAssemblyReference.cache

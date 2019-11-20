@@ -91,8 +91,8 @@ namespace LP.WSC.Micro.MNP.API
 
                         ListOfOperators.Add(Operator);
                     }
-                    ListOfOperators STCNameingModify = ListOfOperators.FirstOrDefault(x => x.Operator == "STC");
-                    STCNameingModify.Operator = "/اس تي سي";
+                    ListOfOperators STCNameingModify = ListOfOperators.FirstOrDefault(x => x.Operator == "اس تي سي");
+                    STCNameingModify.Operator = "اس تي سي/ جوي";
                 }
                 else
                 {

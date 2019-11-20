@@ -107,7 +107,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
             ValidatePromoCodeV5 Response = new ValidatePromoCodeV5();
             Promotion promotion = new Promotion();
             ResponseCode responseCode;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null /*&& ClientContext.Instance["Email"] != null*/)
             {
 
                 //promoCode = ClientContext.Instance["PromoCode"];

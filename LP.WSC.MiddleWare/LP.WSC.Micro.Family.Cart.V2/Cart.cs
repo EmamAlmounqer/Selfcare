@@ -112,13 +112,13 @@ namespace LP.WSC.Micro.Family.Cart.V2
                     {
                         bookedNumber.IsMonthlyTopup = true;
                         bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails.Value);
-                        bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.Allowance + bookedNumber.DevicePrice;
+                        bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
                     }
                     else if (userAddonDetails != null)
                     {
                         bookedNumber.IsMonthlyTopup = false;
                         bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails.Value);
-                        bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.Allowance + bookedNumber.DevicePrice;
+                        bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.Allowance + bookedNumber.DevicePrice + bookedNumber.SimPrice;
                     }
                     else
                     {
