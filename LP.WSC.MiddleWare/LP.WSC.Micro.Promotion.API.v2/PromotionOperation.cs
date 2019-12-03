@@ -112,7 +112,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                 //promoCode = ClientContext.Instance["PromoCode"];
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                Response = promotion.ValidatePromoCode(MSISDN,promoCode, RegID, out responseCode);
+                Response = promotion.ValidatePromoCode(MSISDN, promoCode, RegID, out responseCode);
                 Response.Response = (new ValidationMsg())[responseCode].Result;
                 return Response;
             }
@@ -149,26 +149,26 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                 PromoForLater UserPromoDetails = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(x => x.RegID == regId && x.IsReserved == true);
                 if (UserPromoDetails != null)
-                    PromoDetails = db.PromoCode.FirstOrDefault(x => x.PromoID == UserPromoDetails.PromoCodeID);
+                    PromoDetails = db.PromoCode.FirstOrDefault(x => x.ID == UserPromoDetails.PromoCodeID);
                 else
                     Result.Response = (new ValidationMsg())[ResponseCode.PromoCodeNotExistOrExpired].Result;
 
                 if (UserPromoDetails != null && PromoDetails != null)
                 {
+                    //Result.PromoCode = PromoDetails.Code;
+                    //if (PromoDetails.MaxNumberOfUses == 0 || db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == PromoDetails.PromoID) + db.RedeemedPromotion.Count(z => z.PromoCodeID == PromoDetails.PromoID) < PromoDetails.MaxNumberOfUses)
+                    //{
                     Result.PromoCode = PromoDetails.Code;
-                    if (PromoDetails.MaxNumberOfUses != 0 && db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == PromoDetails.PromoID) <= PromoDetails.MaxNumberOfUses)
-                    {
-                        Result.PromoCode = PromoDetails.Code;
-                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                        return Result;
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
 
-                    }
-                    else
-                    {
-                        Result.PromoCode = string.Empty;
-                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                        return Result;
-                    }
+                    //}
+                    //else
+                    //{
+                    //    Result.PromoCode = string.Empty;
+                    //    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    //    return Result;
+                    //}
 
 
                 }
@@ -214,7 +214,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                 if (PromoDetails != null)
                 {
-                    if (db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == PromoDetails.PromoID) >= PromoDetails.MaxNumberOfUses && PromoDetails.MaxNumberOfUses != 0)
+                    if (db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == PromoDetails.ID) >= PromoDetails.MaxNumberOfUses && PromoDetails.MaxNumberOfUses != 0)
                     {
 
                         Result.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
@@ -222,7 +222,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
 
                     PromoForLater IfHadpromo = db.PromoForLater.FirstOrDefault(x => x.RegID == regId);
-                    foreach (var code in db.PromoForLater.Where(x => x.RegID == regId && x.PromoCodeID != PromoDetails.PromoID).ToList())
+                    foreach (var code in db.PromoForLater.Where(x => x.RegID == regId && x.PromoCodeID != PromoDetails.ID).ToList())
                     {
                         code.IsReserved = false;
                     }
@@ -231,7 +231,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         PromoForLater UserPromoDetails = new PromoForLater()
                         {
                             BookedNumberID = BookedNumberDetails?.ID ?? 0,
-                            PromoCodeID = PromoDetails.PromoID,
+                            PromoCodeID = PromoDetails.ID,
                             IsReserved = true,
                             RegID = regId
 
@@ -244,7 +244,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     else
                     {
                         IfHadpromo.BookedNumberID = BookedNumberDetails?.ID ?? 0;
-                        IfHadpromo.PromoCodeID = PromoDetails.PromoID;
+                        IfHadpromo.PromoCodeID = PromoDetails.ID;
                         IfHadpromo.RegID = regId;
                         IfHadpromo.IsReserved = true;
 

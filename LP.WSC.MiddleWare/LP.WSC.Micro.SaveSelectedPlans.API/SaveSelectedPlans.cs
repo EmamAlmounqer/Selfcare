@@ -309,9 +309,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             var PromoForLater = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(z => z.RegID == RegID);
                             if (PromoForLater != null)
                             {
-                                var promoCode = db.PromoCode.FirstOrDefault(z => z.PromoID == PromoForLater.PromoCodeID);
+                                result.PlanPromotions = new List<Promotions>();
+                                var promoCode = db.PromoCode.FirstOrDefault(z => z.ID == PromoForLater.PromoCodeID);
                                 ResultCode responseResult;
-                                PromotionBenefit benefit = Client.EvalutePromotion(productCode, PromoForLater.PromoCodeID, promoCode.PluginCode, null, null, out responseResult);
+                                PromotionBenefit benefit = Client.EvalutePromotion(productCode, promoCode.PromoID, promoCode.PluginCode, null, null, out responseResult);
                                 if (responseResult.ErrorCode == "000")
                                     result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
                             }
@@ -367,9 +368,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     var PromoForLater = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(z => z.RegID == RegID);
                     if (PromoForLater != null)
                     {
-                        var promoCode = db.PromoCode.FirstOrDefault(z => z.PromoID == PromoForLater.PromoCodeID);
+                        var promoCode = db.PromoCode.FirstOrDefault(z => z.ID == PromoForLater.PromoCodeID);
                         ResultCode responseResult;
-                        PromotionBenefit benefit = Client.EvalutePromotion(Client.GetProductCode(RegID), PromoForLater.PromoCodeID, promoCode.PluginCode, null, null, out responseResult);
+                        PromotionBenefit benefit = Client.EvalutePromotion(Client.GetProductCode(RegID), promoCode.PromoID, promoCode.PluginCode, null, null, out responseResult);
                         if (responseResult.ErrorCode == "000")
                             result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
                     }

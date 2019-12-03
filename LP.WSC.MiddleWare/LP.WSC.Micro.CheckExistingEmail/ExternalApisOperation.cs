@@ -964,25 +964,48 @@ namespace LP.WSC.Micro.ExternalApis
             using (WSCEntities db = new WSCEntities())
             {
                 Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
-                int regId = registration.ID;
+
 
                 if (registration != null)
                 {
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                    if (bookednumber != null)
-                    {
+                    int regId = registration.ID;
 
-                        //UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
+                    var bookednumbers = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial).ToList();
+                    if (bookednumbers.All(x => x.RegId == regId && x.BookingStatus == 1))
+                    {
+                        throw new Exception("NUmber is Active or in use");
+                    }
+                    var inActivenumbers = bookednumbers.Where(x => x.BookingStatus == 0);
+
+                    foreach (var bookednumber in inActivenumbers)
+                    {
+                        if (bookednumber.ReservationStatus == (int)ReservationType.commit)
+
+                            CancelCommitedNumber(bookednumber.BookedNumber);
+                        else
+                            CancelReservation(bookednumber.BookedNumber);
+
+                        //CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
+                    }
+
+                    if (!bookednumbers.Any(x => x.BookingStatus == 1))
+                    {
+                        UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
+
+                        if (usercreditcard != null)
+                            usercreditcard.IsActive = false;
+
+                        CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
+
                         registration.IsActive = false;
                         registration.TerminationDate = DateTime.Now;
                         registration.AccountStatus = (int)AccountStatus.Terminated;
-                        //usercreditcard.IsActive = false;
-                        //CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
-                        //CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
                         db.SaveChanges();
-
-
                     }
+                }
+                else
+                {
+                    throw new Exception("Email is not valid");
                 }
 
 

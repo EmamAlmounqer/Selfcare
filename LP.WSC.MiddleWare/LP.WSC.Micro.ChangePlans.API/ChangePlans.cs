@@ -55,12 +55,23 @@ namespace LP.WSC.Micro.ChangePlans.API
                 //var usercrdit = db.UserCreditCard.FirstOrDefault(x => x.RegID == regID && x.IsActive && x.PaymentType == 1);
                 //if (usercrdit != null)
                 //{
+                var bookedNumber = db.Booked_Numbers.Where(b => b.BookedNumber == MSISDN && b.RegId == regID && b.BookingStatus == 1).FirstOrDefault();
+
                 using (POPlanServices Client = new POPlanServices())
                 {
+                    // code to fix IOT to be removed later -- Adham 
+                    List<int> servicesList = newID.ToIntegerList();
+                    List<Service> services = Client.GetServices(new ServiceRequest { ProductCode = int.Parse(bookedNumber.ProductCode), ServiceTypes = new List<int> { (int)eServiceType.SERVICE_CHARGE } }, out resultCode);
+                    foreach (Service service in services)
+                    {
+                        servicesList.Add(service.Id);
+                    }
+                    // end code to fix IOT to be removed later -- Adham 
+
                     //if (isEligibleChangePlan(usercrdit.CreditID, newID, MSISDN, regID))
                     //{
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                    Client.ChangeNextPlans(MSISDN, newID.ToIntegerList(), null, 0, 0, out resultCode);
+                    Client.ChangeNextPlans(MSISDN, servicesList, null, 0, 0, out resultCode);
                     //Client.ForceRetryActivateServicesAsync(MSISDN, usercrdit.CreditID);
                     //}
                     //else
@@ -323,7 +334,7 @@ namespace LP.WSC.Micro.ChangePlans.API
 
 
 
-        }
+            }
 
         }
     }

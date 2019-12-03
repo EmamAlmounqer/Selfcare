@@ -13,7 +13,7 @@
     <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>LP.WSC.Micro.ConfirmDelivery.API</RootNamespace>
+    <RootNamespace>LP.WSC.Micro.NBO.ConfirmDelivery.API</RootNamespace>
     <AssemblyName>LP.WSC.Micro.ConfirmDelivery.API</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
     <UseIISExpress>false</UseIISExpress>
@@ -101,6 +101,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls.wsdl" />
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls1.wsdl" />
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls2.wsdl" />
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.xsd">
       <SubType>Designer</SubType>
@@ -115,30 +116,18 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator2.disco" />
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.ConfirmDelivery.API.DeliveryCommunicator.BookingsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.ConfirmDelivery.API.DeliveryCommunicator.activateOrderResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.ConfirmDelivery.API.DeliveryCommunicator.BookingsResponse1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.ConfirmDelivery.API.DeliveryCommunicator.ProductsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.ConfirmDelivery.API.DeliveryCommunicator.ResponseResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.ConfirmDelivery.API.DeliveryCommunicator.TimeResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.ConfirmDelivery.API.DeliveryCommunicator.TrackInformationResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.ConfirmDelivery.API.DeliveryCommunicator.TripInformationResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator41.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator42.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator43.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator5.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -151,6 +140,30 @@
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator8.xsd">
       <SubType>Designer</SubType>
     </None>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.activateOrderResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.BookingsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.BookingsResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.ProductsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.ResponseResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.TimeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.TrackInformationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.TripInformationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\esbAddToQueue\esbAddToQueue.disco" />
     <None Include="Connected Services\esbAddToQueue\configuration91.svcinfo" />
     <None Include="Connected Services\esbAddToQueue\configuration.svcinfo" />
@@ -165,6 +178,7 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.disco" />
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
     <None Include="Connected Services\esbAddToQueue\esbAddToQueue.xsd">

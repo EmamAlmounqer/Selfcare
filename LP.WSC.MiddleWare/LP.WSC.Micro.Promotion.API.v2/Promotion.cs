@@ -84,7 +84,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                         BookedNumberID = bookednumber.ID,
                                         RedumptionTime = DateTime.Now,
                                         RegID = bookednumber?.RegId ?? 0,
-                                        PromoCodeID = promocode.PromoID
+                                        PromoCodeID = promocode.ID
                                     };
                                     db.RedeemedPromotion.Add(UserPromoData);
                                     db.SaveChanges();
@@ -151,7 +151,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     var UserPromoDetails = db.PromoForLater.FirstOrDefault(z => z.RegID == regId);
                     if (UserPromoDetails != null)
                     {
-                        promocode = db.PromoCode.FirstOrDefault(x => x.PromoID == UserPromoDetails.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                        promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromoDetails.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                     }
                     else
                     {
@@ -170,7 +170,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     return promotion;
                 }
 
-                if (promocode.MaxNumberOfUses != 0 && db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == promocode.PromoID) >= promocode.MaxNumberOfUses)
+                if (promocode.MaxNumberOfUses != 0 && db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
                 {
                     responseCode = ResponseCode.PromoNotValidAnyMore;
 

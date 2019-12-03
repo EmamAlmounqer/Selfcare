@@ -549,6 +549,7 @@ namespace LP.WSC.Micro.Activation.API
                                     else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery)
                                     {
 
+
                                         if (_fulfuilments.Mandatory)
                                         {
                                             mandatoryCounter = +1;
@@ -559,6 +560,7 @@ namespace LP.WSC.Micro.Activation.API
 
                                         if (DeliveryOperation == 3)
                                         {
+
                                             _fulfuilments.IsFulfilled = true;
                                             _fulfuilments.ModuleState = (int)eModuleState.Completed;
                                         }

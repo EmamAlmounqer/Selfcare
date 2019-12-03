@@ -103,8 +103,8 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                                     //isNumberReserved = true;
                                     number.ReservationStatus = (int)ReservationType.cancel;
                                     number.CancelReservationTime = DateTime.Now;
-                                    
-                                   // ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
+
+                                    // ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
                                     //if (MNPNumber != null)
                                     //{
                                     //    MNPNumber.ReservationStatus = (int)ReservationType.cancel;
@@ -127,12 +127,13 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                                     db.SaveChanges();
 
                                 }
-                            }                       
+                            }
 
                         }
                         else
                         {
                             number.ReservationStatus = (int)ReservationType.cancel;
+                            number.MNPStatusID = 4;
                             number.CancelReservationTime = DateTime.Now;
                             db.SaveChanges();
 

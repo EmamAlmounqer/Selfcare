@@ -82,7 +82,7 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
         [DataMember]
         public Price InsideCountryPrice { get; set; }
         [DataMember]
-        public Price BackToUAEPrice { get; set; }
+        public Price BackToHomePrice { get; set; }
         [DataMember]
         public Price ToAnotherCountryPrice { get; set; }
         [DataMember]

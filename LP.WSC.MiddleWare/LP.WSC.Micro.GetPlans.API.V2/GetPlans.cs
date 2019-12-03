@@ -464,6 +464,7 @@ namespace LP.WSC.Micro.GetPlans.API
             ResultCode resultCode = new ResultCode();
             CustomerSubscriptionInfo currents = null;
             List<int> IsChangeBaseList = new List<int>();
+            List<int> IsChangeBaseListForPricing = new List<int>();
             List<int> NextPlansList = new List<int>();
             List<int> terminatedlist = new List<int>();
             AvailablePlansResponse availableAllPlans = new AvailablePlansResponse();
@@ -619,7 +620,15 @@ namespace LP.WSC.Micro.GetPlans.API
                                 {
                                     IsChangeBase = true;
                                     IsChangeBaseList.Add(subscription.CurrentServiceID);
+                                    //IsChangeBaseListForPricing.Add(subscription.CurrentServiceID);
                                 }
+                                //if (subscription.ServiceChargingType == eServiceChargingType. || subscription.ServiceChargingType == eServiceChargingType.PAYG)
+                                //{
+                                //    IsChangeBase = true;
+                                //    IsChangeBaseList.Add(subscription.CurrentServiceID);
+                                //    IsChangeBaseListForPricing.Add(subscription.CurrentServiceID);
+                                //}
+
                                 if (subscription.ServiceChargingType == eServiceChargingType.Promotion)
                                 {
                                     IsChangeBase = false;
@@ -822,6 +831,18 @@ namespace LP.WSC.Micro.GetPlans.API
                     ResultCode priceResultCode;
                     if (IsChangeBaseList.Count() == 0)
                         IsChangeBaseList = terminatedlist;
+
+                    // A code to handle IOT will be removed later -- Adham
+
+                    var currentCharging = currents.CustomerServices.Where(x => x.ServiceType == eServiceType.SERVICE_CHARGE/*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();
+                    foreach (var item in currentCharging)
+                    {
+                        IsChangeBaseList.Add(item.CurrentServiceID);
+                        NextPlansList.Add(item.CurrentServiceID);
+                    }
+
+                    // end of IOT Handling Code 
+
                     planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out priceResultCode);
                     if (priceResultCode.ErrorCode == "000")
                     {
@@ -863,10 +884,10 @@ namespace LP.WSC.Micro.GetPlans.API
                             //check if the current plans has the same promo
 
                             var sameTypePlanPromo = CurrentPlansResponseobj.SubscriptionPlans.Where(p => (p.NextRenew.ChargingType == null || p.NextRenew.ChargingType != eServiceChargingType.RenewableBundle.ToString()) && p.CurrentPlans.Any(s => s.ChargingType == eServiceChargingType.Promotion.ToString() && s.Type.Replace("-", "_") == freePlanService.ServiceType.ToString())).FirstOrDefault();
-                            var purchasablePlan = sameTypePlanPromo.CurrentPlans.Select(x => x.Validity).FirstOrDefault();
+
                             if (sameTypePlanPromo != null)
                             {
-
+                                var purchasablePlan = sameTypePlanPromo.CurrentPlans.Select(x => x.Validity).FirstOrDefault();
                                 //Fill from freePlanService
                                 sameTypePlanPromo.NextRenew = new PurchasablePlan()
                                 {
@@ -902,6 +923,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             {
                                 ResultCode getServicesResult = null;
                                 var services = client.GetServices(new ServiceRequest() { ServiceIds = lstPlanIDs }, out getServicesResult);
+
                                 if (services != null && services.Count > 0)
                                 {
                                     CurrentPlansResponseobj.SubscriptionPlans.ForEach(ser =>
@@ -912,6 +934,39 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                         }
                                     });
+
+                                    if (bool.Parse(ConfigurationManager.AppSettings["ShowScheduledPromosForUnsubscribedServiceTypes"]))
+                                    {
+                                        var existingServices = CurrentPlansResponseobj.SubscriptionPlans.Select(s => s.ServiceType).Distinct().ToList();
+                                        var unAddedServices = services.Where(s => !existingServices.Contains(s.ServiceType.ToString()));
+
+                                        foreach (var service in unAddedServices)
+                                        {
+                                            CurrentPlansResponseobj.SubscriptionPlans.Add(new SubscriptionPlan
+                                            {
+                                                ServiceType = service.ServiceType.ToString().Replace("_", "-"),
+                                                NextRenew =
+                                                new PurchasablePlan()
+                                                {
+
+                                                    Name = service.Name,
+                                                    Price = (float)service.Cost,
+                                                    Type = (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString().Replace("_", "-"),//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;*/
+                                                    Validity = service.DurationInDays.ToString(),
+                                                    Value = service.InitialValue,
+                                                    Unit = UnitMaping(service.Unit),
+                                                    IsChangeBase = false,
+                                                    VATPercentage = service.VATPercentage,
+                                                    PriceVATExc = service.CostVATExc,
+                                                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType),
+                                                    ZoneID = service.ZoneId ?? 0,
+                                                },
+                                                CurrentPlans = new List<SubscribedPlan> { new SubscribedPlan { Name = service.Name, Type = (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString().Replace("_", "-"), Unit = UnitMaping(service.Unit), Validity = service.DurationInDays.ToString(),ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType),
+                                                    ZoneID = service.ZoneId ?? 0, } }
+
+                                            });
+                                        }
+                                    }
                                     //var groupedServices = services.GroupBy(p => p.ServiceType).ToList();
                                     //groupedServices.ForEach(s =>
                                     //{
@@ -1138,6 +1193,14 @@ namespace LP.WSC.Micro.GetPlans.API
                         result.PackagesPricingTable = new List<PackagesPricingTable>();
                         foreach (PlanPrice item in packagePriceTables)
                         {
+                            // code to fix IOT to be removed later -- Adham 
+
+                            List<Service> services = client.GetServices(new ServiceRequest { ProductCode = productCode, ServiceTypes = new List<int> { (int)eServiceType.SERVICE_CHARGE } }, out resultCode);
+                            foreach (Service service in services)
+                            {
+                                item.ServiceIds.Remove(service.Id);
+                            }
+                            // end code to fix IOT to be removed later -- Adham 
 
                             var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCostVATExc, OriginalPriceVATExc = item.TotalCostVATExc };
 

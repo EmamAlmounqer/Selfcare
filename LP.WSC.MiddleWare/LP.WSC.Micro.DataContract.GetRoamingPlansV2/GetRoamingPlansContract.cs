@@ -42,7 +42,7 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
 
     }
 
-    public class RomaingRatingResponse: ReturnResponse
+    public class RomaingRatingResponse : ReturnResponse
     {
         public List<Regions> Regions { get; set; }
         public List<RomaingPlan> RomaingPlans { get; set; }
@@ -67,10 +67,149 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         public bool IsActive { get; set; }
     }
 
-    public class CurrentPlansResponse: ReturnResponse
+    public class CurrentPlansResponse : ReturnResponse
     {
         public List<CurrentPlan> CurrentPlans { get; set; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class RoamingPLan
+    {
+        [DataMember]
+        public decimal Price { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public int ID { get; set; }
+        [DataMember]
+        public decimal PriceVATExc { get; set; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public string ChargingType { get; set; }
+        [DataMember]
+        public List<int> ZoneIDs { get; set; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public int Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class RoamingPack
+    {
+        [DataMember]
+        public string Code { get; set; }
+        [DataMember]
+        public List<RoamingPLan> Services { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public List<string> ZonesIDs { get; set; }
+        [DataMember]
+        public List<string> Countries { get; set; }
+        [DataMember]
+        public decimal Price { get; set; }
+        
+    }
+
+    [Serializable]
+    [DataContract]
+    public class AvailableRoamingPack : ReturnResponse
+    {
+        [DataMember]
+        public List<RoamingPack> RoamingPackages { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SubscripedRoamingPLan
+    {
+        [DataMember]
+        public decimal Price { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public int ID { get; set; }
+        [DataMember]
+        public decimal PriceVATExc { get; set; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public string ChargingType { get; set; }
+        [DataMember]
+        public List<int> ZoneIDs { get; set; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public int Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public int Remaining { get; set; }
+        [DataMember]
+        public int Used { get; set; }
+        [DataMember]
+        public string RemainingUnit { get; set; }
+        [DataMember]
+        public string ExpiryDate { get; set; }
+        [DataMember]
+        public bool isBooster { get; set; }
+        [DataMember]
+        public int SubscriptionID { get; set; }
+        [DataMember]
+        public string ResetDate { get; set; }
+        [DataMember]
+        public string CountryCode { get; set; }
+        [DataMember]
+        public bool PausedRenewal { get; set; }
+        [DataMember]
+        public bool IsChangeBase { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SubscripedRoamingPack
+    {
+        [DataMember]
+        public string Code { get; set; }
+        [DataMember]
+        public List<SubscripedRoamingPLan> Services { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public List<string> ZonesIDs { get; set; }
+        [DataMember]
+        public List<string> Countries { get; set; }
+        [DataMember]
+        public decimal Price { get; set; }
+        [DataMember]
+        public string ExpiryDate { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SubscripedRoamingPacks : ReturnResponse
+    {
+        [DataMember]
+        public List<SubscripedRoamingPack> SubscripedRoamingPack { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SubscripeRoamingResponse : ReturnResponse
+    {
+    }
+
+
 
 
     public class SizeType

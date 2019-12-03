@@ -278,33 +278,49 @@ namespace DeliveryService
         public TimeResponse GetETAInformation(double start_latitude, double start_longitude, int product_id, int regId)
         {
             // get carry, if fail get careem
-            TimeResponse objTimeResponse = null;
+            TimeResponse objTimeResponse = new TimeResponse();
             _Province province = new _Province();
             int ProvinceId = province.GetProvinceID(start_latitude.ToString(), start_longitude.ToString());
-            foreach (BaseCourier courier in lstCouriers.OrderBy(p => p.Priority).Where(p => p.IsEnabled && p.Provinces.Any(x => x == ProvinceId.ToString()) && (p.CourierWorkingTime.Any(x => x.WorkingStartTime <= DateTime.Now.TimeOfDay && x.WorkingEndTime >= DateTime.Now.TimeOfDay))).ToList())
-            // lstCouriers.OrderBy(p => p.Priority).Where(p => p.IsEnabled && p.Provinces.Any(x => x == ProvinceId.ToString()) && (p.WorkingStartTime <= DateTime.Now.TimeOfDay && p.WorkingEndTime >= DateTime.Now.TimeOfDay)).ToList().ForEach(courier =>
+            if (ProvinceId != -1)
             {
-                try
+                if (lstCouriers.Any(p => p.IsEnabled && p.Provinces.Any(x => x == ProvinceId.ToString()) && (p.CourierWorkingTime.Any(x => x.WorkingStartTime <= DateTime.Now.TimeOfDay && x.WorkingEndTime >= DateTime.Now.TimeOfDay))))
                 {
-                    objTimeResponse = courier.GetETAInformation(start_latitude, start_longitude, product_id, regId);
-                    if (string.IsNullOrEmpty(objTimeResponse.code))
-                        return objTimeResponse;
-                }
-                catch (Exception ex)
-                {
-                    DeliveryServiceAddRequestLog(regId, "GetETAInformation", string.Empty, "Carry integration throw exception=" + ex.ToString());
-                }
-                if (objTimeResponse == null || string.IsNullOrEmpty(objTimeResponse.code))
-                {
-                    ProductsResponse objProductsResponse = null;
-                    objProductsResponse = courier.GetAvaiableCars(start_longitude, start_latitude, regId);
-
-                    if (string.IsNullOrEmpty(objProductsResponse.code))
+                    foreach (BaseCourier courier in lstCouriers.OrderBy(p => p.Priority).Where(p => p.IsEnabled && p.Provinces.Any(x => x == ProvinceId.ToString()) && (p.CourierWorkingTime.Any(x => x.WorkingStartTime <= DateTime.Now.TimeOfDay && x.WorkingEndTime >= DateTime.Now.TimeOfDay))).ToList())
+                    // lstCouriers.OrderBy(p => p.Priority).Where(p => p.IsEnabled && p.Provinces.Any(x => x == ProvinceId.ToString()) && (p.WorkingStartTime <= DateTime.Now.TimeOfDay && p.WorkingEndTime >= DateTime.Now.TimeOfDay)).ToList().ForEach(courier =>
                     {
-                        int productId = objProductsResponse.products.OrderBy(x => x.display_order).FirstOrDefault().product_id;
-                        objTimeResponse = courier.GetETAInformation(start_latitude, start_longitude, productId, regId);
+                        try
+                        {
+                            objTimeResponse = courier.GetETAInformation(start_latitude, start_longitude, product_id, regId);
+                            if (string.IsNullOrEmpty(objTimeResponse.code))
+                                return objTimeResponse;
+                        }
+                        catch (Exception ex)
+                        {
+                            DeliveryServiceAddRequestLog(regId, "GetETAInformation", string.Empty, "Carry integration throw exception=" + ex.ToString());
+                        }
+                        if (objTimeResponse == null || string.IsNullOrEmpty(objTimeResponse.code))
+                        {
+                            ProductsResponse objProductsResponse = null;
+                            objProductsResponse = courier.GetAvaiableCars(start_longitude, start_latitude, regId);
+
+                            if (string.IsNullOrEmpty(objProductsResponse.code))
+                            {
+                                int productId = objProductsResponse.products.OrderBy(x => x.display_order).FirstOrDefault().product_id;
+                                objTimeResponse = courier.GetETAInformation(start_latitude, start_longitude, productId, regId);
+                            }
+                        }
                     }
                 }
+                else
+                {
+                    objTimeResponse.code = "-5";
+                    objTimeResponse.message = "Out of service time";
+                }
+            }
+            else
+            {
+                objTimeResponse.code = "-7";
+                objTimeResponse.message = "invalid location";
             }
             return objTimeResponse;
         }

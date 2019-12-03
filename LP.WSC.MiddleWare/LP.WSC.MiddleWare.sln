@@ -1014,6 +1014,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "v5", "v5", "{7D75FF09-7846-
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.Login.API.V2", "LP.WSC.Micro.Login.API.V2\LP.WSC.Micro.Login.API.V2.csproj", "{3055D6FD-C953-4E9E-AE27-D87CA00AC775}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "V4", "V4", "{19714E64-A774-49F1-A00A-713DAD44EEE3}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -5059,6 +5061,7 @@ Global
 		{360C107F-5177-4962-8131-5A21F5872CF0} = {32199D2B-9A38-4B2D-A3AA-074E6C540E1F}
 		{7D75FF09-7846-4070-8DCF-CD62B646986A} = {7375C670-9BD2-432B-9094-08F55867B4F3}
 		{3055D6FD-C953-4E9E-AE27-D87CA00AC775} = {7D75FF09-7846-4070-8DCF-CD62B646986A}
+		{19714E64-A774-49F1-A00A-713DAD44EEE3} = {9437BF2B-748E-4980-BF41-B0D16306EB24}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35

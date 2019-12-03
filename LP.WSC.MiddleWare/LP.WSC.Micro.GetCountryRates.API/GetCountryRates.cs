@@ -98,7 +98,7 @@ namespace LP.WSC.Micro.GetCountryRates.API
                     var SendingSMS = AvailableService.FirstOrDefault(x => x.ZoneId == firstOperator.ZoneId && x.RoamingRateType == ((int)roamingratetype.SendingSMS).ToString());
                     PreferedCarriersRating = new CarrierRating
                     {
-                        BackToUAEPrice = new Price
+                        BackToHomePrice = new Price
                         {
                             Amount = (float)CallbacktoUAE?.Cost,
                             Currency = CallbacktoUAE?.Currency,

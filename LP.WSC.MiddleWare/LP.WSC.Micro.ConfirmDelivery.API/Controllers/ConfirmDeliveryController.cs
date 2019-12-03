@@ -126,7 +126,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
                         returnParam = opration.ConfirmDeliverSIMNow(longitude, latitude, navigationInstruction, mobileNumber, customerName, operation, customerHasSIM);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmDeliveryNow");
-                        return returnParam;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)

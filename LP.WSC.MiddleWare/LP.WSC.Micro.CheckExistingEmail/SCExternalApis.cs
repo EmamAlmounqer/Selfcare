@@ -3052,6 +3052,8 @@ namespace LP.WSC.Micro.ExternalApis
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
 
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+
+                    throw ex;
                 }
         }
 
