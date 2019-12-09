@@ -2992,6 +2992,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         StandaloneRenewable = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RoamingPAYG = 8,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]

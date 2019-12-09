@@ -302,11 +302,23 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 if(userEmail !=null && UsePassword!=null) InitialexpiryDate = numberBookingObj.Intervalfun(InitialReserveAfterAccountCreation);
                 if (bookedNumber != null)
                 {
-                    bookedNumber.BookingExpiryDate = InitialexpiryDate;
-                    context.SaveChanges();
-                    HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
-                    HttpClientContext.Add("ResponseCode", "8");
+                    var IMSE_Details = context.ESimDetails.FirstOrDefault(x =>   x.RegID == RegidInt && x.IsValid == true);
+                    if (IMSE_Details != null)
+                    {
+                        bookedNumber.BookingExpiryDate = InitialexpiryDate;
+                        context.SaveChanges();
+                        HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
+                        HttpClientContext.Add("ResponseCode", "QuickActivation");
+                    }
+                    else {
+                        bookedNumber.BookingExpiryDate = InitialexpiryDate;
+                        context.SaveChanges();
+                        HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
+                        HttpClientContext.Add("ResponseCode", "8");
+                    }
+                    
                 }
+               
                 else
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;

@@ -401,8 +401,10 @@ namespace LP.WSC.Micro.Register.API.Controllers
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
+            param.Add("Email", Email);
             param.Add("password", password);
             param.Add("lang", lang ?? string.Empty);
+            param.Add("OTP", OTP);
             //param.Add("ChannelID", ChannelID ?? string.Empty);
             //param.Add("DeviceID", DeviceID ?? string.Empty);
             ResponseResult returnParam = new ResponseResult();

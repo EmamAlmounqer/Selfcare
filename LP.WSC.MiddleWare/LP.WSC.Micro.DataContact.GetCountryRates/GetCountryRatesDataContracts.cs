@@ -7,6 +7,8 @@ using System.Text;
 
 namespace LP.WSC.Micro.DataContract.GetCountryRates
 {
+   
+
     [Serializable]
     [DataContract]
     public class GetCountryRatesResponse : ReturnResponse
@@ -22,6 +24,17 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
 
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class GetCountriesRatesResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<GetCountryRatesResponse> CountriesRates { get; set; }
+
+
+    }
+
 
     [Serializable]
     [DataContract]
@@ -99,5 +112,25 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
     {
         [DataMember]
         public List<includeCountry> Country { set; get;}
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum eRomingState
+    {
+        [EnumMember]
+        Call_back_to_UAE = 1,
+        [EnumMember]
+        Call_inside_visited_country = 2,
+        [EnumMember]
+        Call_to_another_country = 3,
+        [EnumMember]
+        Inbound_calls = 4,
+        [EnumMember]
+        Sending_SMS = 5,
+        [EnumMember]
+        Receiving_SMS = 6
+
+
     }
 }

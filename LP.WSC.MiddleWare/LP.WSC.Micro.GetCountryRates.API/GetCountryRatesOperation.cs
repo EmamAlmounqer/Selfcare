@@ -32,6 +32,29 @@ namespace LP.WSC.Micro.GetCountryRates.API
             }
         }
 
+        public GetCountriesRatesResponse GetCountriesRates(string isoCodes)
+        {
+            GetCountriesRatesResponse result = new GetCountriesRatesResponse();
+            GetCountryRates GetCountryRatesobj = new GetCountryRates();
+            int code;
+            result = GetCountryRatesobj._GetCountiesRates(isoCodes, out code);
+            if (code == 0)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return result;
+            }
+            else if (code == -1)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.InvalidISO3].Result;
+                return result;
+            }
+            else
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return result;
+            }
+        }
+
         public GetInternationalPlanCountriesResponse GetInternationalPlanCountries(string lang)
         {
             GetInternationalPlanCountriesResponse result = new GetInternationalPlanCountriesResponse();

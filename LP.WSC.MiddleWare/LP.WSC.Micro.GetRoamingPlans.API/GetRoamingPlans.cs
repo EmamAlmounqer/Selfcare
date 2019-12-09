@@ -245,5 +245,11 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
             return new SizeType();
         }
         #endregion
+
+        public AvailableRoamingPack GetPreDefinedPlans(string ProductCode, out string responseCode) { }
+        public AvailableRoamingPack GetAvailablePlans(string ProductCode, string CountryCode, out string responseCode) { }
+        public SubscripedRoamingPacks GetCurrentPlans(string MSISDN, out string responseCode) { }
+        public SubscripeRoamingResponse GetsubscriptionPlans(string PlanIDs, string CountryCode, out string responseCode) { }
+        
     }
 }

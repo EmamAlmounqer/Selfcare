@@ -170,7 +170,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
         public AvailableRoamingPack PreDefined(string ProductCode)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { { "ProductCode", ProductCode } };
             AvailableRoamingPack returnParam = new AvailableRoamingPack();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -351,7 +351,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
         public AvailableRoamingPack Available(string ProductCode, string CountryCode)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { { "ProductCode", ProductCode },{ "CountryCode", CountryCode } };
             AvailableRoamingPack returnParam = new AvailableRoamingPack();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -532,7 +532,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
         public SubscripedRoamingPacks Current(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
             SubscripedRoamingPacks returnParam = new SubscripedRoamingPacks();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -714,7 +714,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
         public SubscripeRoamingResponse subscription(string PlanIDs, string CountryCode)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { { "PlanIDs", PlanIDs },{ "CountryCode", CountryCode } };
             SubscripeRoamingResponse returnParam = new SubscripeRoamingResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))

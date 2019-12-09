@@ -378,9 +378,19 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
             if (!isUserHaveEmail)
             {
+
                 InitialexpiryDate = Intervalfun(InitialReserveUsingdeviceIdPeriod);
                 HttpClientContext.Add("InitialReservePeriod", InitialReserveUsingdeviceIdPeriod);
-                HttpClientContext.Add("ResponseCode", "9");
+                var IMSE_Details = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);
+                if (IMSE_Details != null)
+                {
+                    HttpClientContext.Add("ResponseCode", "QuickActivation");
+                }
+                else
+                {
+                    HttpClientContext.Add("ResponseCode", "9");
+                }
+                   
             }
             else
             {
@@ -393,7 +403,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 }
                 HttpClientContext.Add("InitialReservePeriod", InitialReservePeriod);
                 HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
-
+                var IMSE_Details = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);
+                if (IMSE_Details != null)
+                {
+                    HttpClientContext.Add("ResponseCode", "QuickActivation");
+                }
             }
             //POPlanServices client = new POPlanServices();
             //List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
