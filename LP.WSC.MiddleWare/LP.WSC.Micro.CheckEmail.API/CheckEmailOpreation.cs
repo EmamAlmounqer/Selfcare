@@ -59,7 +59,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                 {
                     IfHaveBookedNumber = db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.BookingStatus == 1));
                 }
-               
+
 
                 if (user != null)
                 {
@@ -84,7 +84,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                     {
                         status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
                     }
-                   
+
                     //else if (!string.IsNullOrEmpty(user.Password))
                     //{
                     //    if (user != null && user.TerminationDate != null && user.IsActive == false)
@@ -115,7 +115,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                                 }
                             }
                         }
-                       
+
                         else
                         {
                             status = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
@@ -138,18 +138,18 @@ namespace LP.WSC.Micro.CheckEmail.API
                     else if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
                     {
                         if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
-                    {
-                        status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                        {
+                            status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                        }
+                        else
+                        {
+                            status = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                        }
                     }
                     else
                     {
-                        status = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
-                    }
-                }
-                    else
-                    {
                         status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
-            }
+                    }
 
 
                 }
@@ -164,33 +164,53 @@ namespace LP.WSC.Micro.CheckEmail.API
         {
             if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
             {
-            var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
-            var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
-            WebResponse webResponse = null;
-            APIResultResponse = new APIResponse();
-            try
-            {
-                webResponse = myRequest.GetResponse();
+                using (WSCEntities db = new WSCEntities())
+                {
+                    DateTime verificationAcceptedDate = DateTime.Now.AddDays(int.Parse(ConfigurationManager.AppSettings["VerificationExpiery"]) * -1);
+                    HippoVerifiedEmails VerifiedEmail = db.HippoVerifiedEmails.Where(h => h.Email.ToLower() == email.ToLower() && h.VerificationDate >= verificationAcceptedDate).OrderByDescending(h => h.VerificationDate).FirstOrDefault();
 
-                using (var reader = new StreamReader(webResponse.GetResponseStream()))
-                {
-                    dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
-                    APIResultResponse.result = result["result"];
+                    APIResultResponse = new APIResponse();
+                    if (VerifiedEmail == null)
+                    {
+                        var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
+                        var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+                        WebResponse webResponse = null;
+
+                        try
+                        {
+                            webResponse = myRequest.GetResponse();
+
+                            using (var reader = new StreamReader(webResponse.GetResponseStream()))
+                            {
+                                dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
+                                APIResultResponse.result = result["result"];
+                                if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                                {
+                                    db.HippoVerifiedEmails.Add(new HippoVerifiedEmails { Email = email, VerificationDate = DateTime.Now });
+                                    db.SaveChanges();
+                                }
+                            }
+                        }
+                        catch (Exception exception)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                            LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + APIURl, "Email : " + email);
+                        }
+                        finally
+                        {
+                            if (webResponse != null)
+                            {
+                                webResponse.Dispose();
+                            }
+                        }
+                    }
+                    else
+                    {
+
+                        APIResultResponse.result = "success";
+                    }
                 }
             }
-            catch (Exception exception)
-            {
-                LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
-                LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + APIURl, "Email : " + email);
-            }
-            finally
-            {
-                if (webResponse != null)
-                {
-                    webResponse.Dispose();
-                }
-            }
-        }
         }
 
         public CheckMSISDNResponse CheckMSISDN(string MSISDN, bool sendOTP)
@@ -280,7 +300,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                             checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotDigital].Result;
                             return checkmsisdnresp;
                         }
-                        
+
                         Core.CRMIntegration.ActivationDetailsResponse CRMResp = Core.CRMIntegration.CRMWrapper.GetActivationDetails(NobillAccountNo);
                         if (CRMResp != null && !string.IsNullOrEmpty(CRMResp.ContactID))
                         {

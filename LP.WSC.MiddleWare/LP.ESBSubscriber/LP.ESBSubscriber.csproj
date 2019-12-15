@@ -175,25 +175,9 @@
       <Project>{810f1d69-2065-464a-aff1-dfeda1455ae9}</Project>
       <Name>LP.WSC.Micro.DataContract.PaymentManagement</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.NBO.CommitReservation\LP.WSC.Micro.NBO.CommitReservation.csproj">
-      <Project>{e05ff71b-e269-415a-aba6-e0ce49a8a5a2}</Project>
-      <Name>LP.WSC.Micro.NBO.CommitReservation</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.NBO.ConfirmDelivery\LP.WSC.Micro.NBO.ConfirmDelivery.csproj">
-      <Project>{c8029295-5b24-4ee8-b6c8-462f703dac43}</Project>
-      <Name>LP.WSC.Micro.NBO.ConfirmDelivery</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.RechargeAccountBalance.API\LP.WSC.Micro.RechargeAccountBalance.API.csproj">
       <Project>{ccff1cd8-310f-4573-8909-1eb05ee15d11}</Project>
       <Name>LP.WSC.Micro.RechargeAccountBalance.API</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.RechargeAccountBalance\LP.WSC.Micro.RechargeAccountBalance.csproj">
-      <Project>{572cc5dd-2895-48c1-98ee-e3749bce14b7}</Project>
-      <Name>LP.WSC.Micro.RechargeAccountBalance</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.RegisterCCWVerify\LP.WSC.Micro.RegisterCCWVerify.csproj">
-      <Project>{cc171f90-dc36-4869-94d9-a7382ce04939}</Project>
-      <Name>LP.WSC.Micro.RegisterCCWVerify</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

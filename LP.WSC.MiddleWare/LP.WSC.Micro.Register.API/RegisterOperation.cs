@@ -76,12 +76,12 @@ namespace LP.WSC.Micro.Register.API
                                         foreach (Booked_Numbers canceledNumber in canceledNumbers)
                                         {
                                             canceledNumber.Email = string.Empty;
-                                            
+
                                         }
                                     }
                                     AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
                                     registration.Email = string.Empty;
-                                    registration.DeviceId= string.Empty;
+                                    registration.DeviceId = string.Empty;
                                     db.SaveChanges();
 
                                 }
@@ -106,7 +106,7 @@ namespace LP.WSC.Micro.Register.API
                     productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
                     string prodactcode = productList.FirstOrDefault().ProductCode.ToString();
 
-                    reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID &&  p.Email.Trim() == "" );
+                    reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email.Trim() == "");
                     if (reg == null)
                     {
                         reg = new Registration()
@@ -118,7 +118,8 @@ namespace LP.WSC.Micro.Register.API
                             ChannelID = ChannelID,
                             Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
                             DeviceId = DeviceID,
-                            ProductCode = productList.FirstOrDefault().ProductCode.ToString()
+                            ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
+                            IsEmailValidated = true,
 
                         };
                         if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
@@ -461,7 +462,8 @@ namespace LP.WSC.Micro.Register.API
                                             DeviceId = DeviceID,
                                             AccountNumber = CRMResp.AccountNo,
                                             CustomerID = CRMResp.ContactID,
-                                            ProductCode = "1"
+                                            ProductCode = "1",
+                                            IsEmailValidated = true,
                                         };
                                         reg.Booked_Numbers.Add(
                                             new Booked_Numbers()

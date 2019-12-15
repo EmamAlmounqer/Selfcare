@@ -468,30 +468,48 @@ namespace LP.WSC.Micro.UpdateEmail.API
         {
             if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
             {
-                var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
-                var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
-                WebResponse webResponse = null;
-                APIResultResponse = new DataContract.UpdateEmail.APIResponse();
-                try
+                using (WSCEntities db = new WSCEntities())
                 {
-                    webResponse = myRequest.GetResponse();
+                    DateTime verificationAcceptedDate = DateTime.Now.AddDays(int.Parse(ConfigurationManager.AppSettings["VerificationExpiery"]) * -1);
+                    HippoVerifiedEmails VerifiedEmail = db.HippoVerifiedEmails.Where(h => h.Email.ToLower() == email.ToLower() && h.VerificationDate >= verificationAcceptedDate).OrderByDescending(h => h.VerificationDate).FirstOrDefault();
+                    APIResultResponse = new DataContract.UpdateEmail.APIResponse();
+                    if (VerifiedEmail == null)
+                    {
+                        var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
+                        var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+                        WebResponse webResponse = null;
+                        
+                        try
+                        {
+                            webResponse = myRequest.GetResponse();
 
-                    using (var reader = new StreamReader(webResponse.GetResponseStream()))
-                    {
-                        dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
-                        APIResultResponse.result = result["result"];
+                            using (var reader = new StreamReader(webResponse.GetResponseStream()))
+                            {
+                                dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
+                                APIResultResponse.result = result["result"];
+                                if (_acceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                                {
+                                    db.HippoVerifiedEmails.Add(new HippoVerifiedEmails { Email = email, VerificationDate = DateTime.Now });
+                                    db.SaveChanges();
+                                }
+                            }
+                        }
+                        catch (Exception exception)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                            LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + APIURl, "Email : " + email);
+                        }
+                        finally
+                        {
+                            if (webResponse != null)
+                            {
+                                webResponse.Dispose();
+                            }
+                        }
                     }
-                }
-                catch (Exception exception)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
-                    LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + APIURl, "Email : " + email);
-                }
-                finally
-                {
-                    if (webResponse != null)
+                    else
                     {
-                        webResponse.Dispose();
+                        APIResultResponse.result = "success";
                     }
                 }
             }
