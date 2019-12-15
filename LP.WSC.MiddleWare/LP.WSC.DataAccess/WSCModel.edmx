@@ -40,7 +40,7 @@
           <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.Digital.dbo.AccessTypeOptions' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'VMWSC.dbo.AccessTypeOptions' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="AccessTypeOptions">
           <Key>
             <PropertyRef Name="AccessTypeID" />
@@ -89,7 +89,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.AccessTypeOptions' does not have
           <Property Name="IsActive" Type="bit" Nullable="false" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.Digital.dbo.ActivationNumbers_BK' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'VMWSC.dbo.ActivationNumbers_BK' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="ActivationNumbers_BK">
           <Key>
             <PropertyRef Name="MSISDN" />
@@ -145,7 +145,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.ActivationNumbers_BK' does not h
           <Property Name="SourceLineNumber" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.Digital.dbo.AuditLogBackUp' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="AuditLogBackUp">
           <Key>
             <PropertyRef Name="Id" />
@@ -226,13 +226,13 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.AuditLogBackUp' does not have a 
           <Property Name="IsExtended" Type="bit" />
           <Property Name="CRMAccountID" Type="varchar" MaxLength="50" />
           <Property Name="IsPrimary" Type="bit" Nullable="false" />
-          <Property Name="ProductCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ProductCode" Type="nvarchar" MaxLength="50" />
           <Property Name="DeviceIdentifier" Type="nvarchar" MaxLength="50" />
           <Property Name="IsDealerReg" Type="bit" Nullable="false" />
-          <Property Name="MNPContactNumber" Type="nvarchar" MaxLength="15" />
-          <Property Name="MNPStatusUpdateTime" Type="datetime" />
-          <Property Name="MNPStatusID" Type="int" Nullable="false" />
           <Property Name="IsMNP" Type="bit" Nullable="false" />
+          <Property Name="MNPStatusID" Type="int" Nullable="false" />
+          <Property Name="MNPStatusUpdateTime" Type="datetime" />
+          <Property Name="MNPContactNumber" Type="nvarchar" MaxLength="15" />
           <Property Name="DeliveryRequestId" Type="int" />
         </EntityType>
         <EntityType Name="BookingStatus">
@@ -352,7 +352,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.AuditLogBackUp' does not have a 
           <Property Name="Value" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.Digital.dbo.connected' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="connected">
           <Key>
             <PropertyRef Name="ID" />
@@ -1054,8 +1054,25 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.connected' does not have a prima
           <Property Name="EnglishDescription" Type="nvarchar" MaxLength="50" />
           <Property Name="Key" Type="nvarchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="NETrigger">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="APIName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ResponseStatusCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="UniqueDeviceId" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="SystemCallerId" Type="int" Nullable="false" />
+          <Property Name="PostEventData" Type="nvarchar(max)" />
+          <Property Name="Result" Type="nvarchar" MaxLength="1000" />
+          <Property Name="TimeElapsed" Type="int" Nullable="false" />
+          <Property Name="CorrelationId" Type="nvarchar" MaxLength="50" />
+          <Property Name="IsSuccess" Type="bit" Nullable="false" />
+          <Property Name="Datetime" Type="datetime" Nullable="false" />
+          <Property Name="ErrorDetails" Type="nvarchar(max)" />
+        </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.Digital.dbo.NobillRechargeConfiguration' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'VMWSC.dbo.NobillRechargeConfiguration' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="NobillRechargeConfiguration">
           <Key>
             <PropertyRef Name="ID" />
@@ -1128,7 +1145,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.NobillRechargeConfiguration' doe
           <Property Name="Rating" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.Digital.dbo.NumberSwap' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="NumberSwap">
           <Key>
             <PropertyRef Name="NumberSwapRequestID" />
@@ -1179,7 +1196,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.NumberSwap' does not have a prim
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" Nullable="false" />
-          <Property Name="operation" Type="nvarchar" MaxLength="50" />
+          <Property Name="operation" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="PaymentBatchTransactions">
           <Key>
@@ -1315,7 +1332,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.NumberSwap' does not have a prim
           <Property Name="localeid" Type="varchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.Digital.dbo.ProcessFulfuilments' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="ProcessFulfuilments">
           <Key>
             <PropertyRef Name="ID" />
@@ -1342,6 +1359,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.ProcessFulfuilments' does not ha
           </Key>
           <Property Name="ID" Type="int" Nullable="false" />
           <Property Name="DiscountType" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="AllowedChannels" Type="nvarchar" MaxLength="150" />
         </EntityType>
         <EntityType Name="PromoForLater">
           <Key>
@@ -1390,7 +1408,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.ProcessFulfuilments' does not ha
           <Property Name="EnglishDescription" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.Digital.dbo.Province_BackUp' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'VMWSC.dbo.Province_BackUp' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="Province_BackUp">
           <Key>
             <PropertyRef Name="Id" />
@@ -1506,14 +1524,14 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.Province_BackUp' does not have a
           <Property Name="IsDissmissed" Type="bit" />
           <Property Name="StatusId" Type="int" />
           <Property Name="Title" Type="nvarchar" MaxLength="100" />
-          <Property Name="SubTitle" Type="nvarchar" MaxLength="100" />
+          <Property Name="SubTitle" Type="nvarchar" MaxLength="250" />
           <Property Name="OtherText" Type="nvarchar" MaxLength="250" />
           <Property Name="IsDissmissable" Type="bit" />
           <Property Name="IconDowloadLink" Type="nvarchar" MaxLength="250" />
           <Property Name="Type" Type="nvarchar" MaxLength="50" />
           <Property Name="Priority" Type="int" />
           <Property Name="Title_AR" Type="nvarchar" MaxLength="100" />
-          <Property Name="SubTitle_AR" Type="nvarchar" MaxLength="100" />
+          <Property Name="SubTitle_AR" Type="nvarchar" MaxLength="250" />
           <Property Name="OtherText_AR" Type="nvarchar" MaxLength="250" />
         </EntityType>
         <EntityType Name="RegistrationLoginProvider">
@@ -1562,7 +1580,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.Province_BackUp' does not have a
           <Property Name="Gender" Type="nvarchar" MaxLength="1" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.Digital.dbo.RegLogDetails' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="RegLogDetails">
           <Key>
             <PropertyRef Name="Id" />
@@ -1855,7 +1873,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.RegLogDetails' does not have a p
           <Property Name="CounterID" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.Digital.dbo.Temp_ActiveSIMCAS_BL' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="Temp_ActiveSIMCAS_BL">
           <Key>
             <PropertyRef Name="MSISDN" />
@@ -2168,7 +2186,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.Temp_ActiveSIMCAS_BL' does not h
           <Property Name="APIValue" Type="nvarchar" MaxLength="500" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="WSCAPISession_19April">
           <Key>
             <PropertyRef Name="ID" />
@@ -2293,126 +2311,6 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
             </Principal>
             <Dependent Role="Booked_Numbers1">
               <PropertyRef Name="ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_BookingStatus">
-          <End Role="BookingStatus" Type="Self.BookingStatus" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="BookingStatus">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="BookingStatus" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_City">
-          <End Role="City" Type="Self.City" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="City">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="City" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_IDType">
-          <End Role="IDType" Type="Self.IDType" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="IDType">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="IDType" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_Nationality">
-          <End Role="Nationality" Type="Self.Nationality" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Nationality">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="Nationality" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_PaymentTransactions">
-          <End Role="ServicePayment" Type="Self.ServicePayment" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ServicePayment">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="ServicePaymentId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_PromoCode">
-          <End Role="PromoCode" Type="Self.PromoCode" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoCode">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="PromotionID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_Province">
-          <End Role="Province" Type="Self.Province" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Province">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="Province" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_Registration">
-          <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Registration">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="RegId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_ReservationStatus">
-          <End Role="ReservationStatus" Type="Self.ReservationStatus" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ReservationStatus">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="ReservationStatus" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_Salutation">
-          <End Role="Salutation" Type="Self.Salutation" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Salutation">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="Salutation" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2980,18 +2878,6 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_PromotionHistory_PromoCode">
-          <End Role="PromoCode" Type="Self.PromoCode" Multiplicity="0..1" />
-          <End Role="PromotionHistory" Type="Self.PromotionHistory" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoCode">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PromotionHistory">
-              <PropertyRef Name="PromoCodeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_Recurrent_CreditCardRegistration">
           <End Role="CreditCardRegistration" Type="Self.CreditCardRegistration" Multiplicity="0..1" />
           <End Role="Recurrent" Type="Self.Recurrent" Multiplicity="*" />
@@ -3073,42 +2959,6 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
             </Principal>
             <Dependent Role="Registration">
               <PropertyRef Name="CustomerEligibililtyID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Registration_PromoCode">
-          <End Role="PromoCode" Type="Self.PromoCode" Multiplicity="0..1" />
-          <End Role="Registration" Type="Self.Registration" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoCode">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Registration">
-              <PropertyRef Name="RefererCode" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Registration_Registration">
-          <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
-          <End Role="Registration1" Type="Self.Registration" Multiplicity="0..1" />
-          <ReferentialConstraint>
-            <Principal Role="Registration">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Registration1">
-              <PropertyRef Name="ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Registration_Registration1">
-          <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
-          <End Role="Registration1" Type="Self.Registration" Multiplicity="0..1" />
-          <ReferentialConstraint>
-            <Principal Role="Registration">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Registration1">
-              <PropertyRef Name="ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3508,6 +3358,18 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_VanityLevels_VanityLevels">
+          <End Role="VanityLevels" Type="Self.VanityLevels" Multiplicity="1" />
+          <End Role="VanityLevels1" Type="Self.VanityLevels" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="VanityLevels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="VanityLevels1">
+              <PropertyRef Name="Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Verification_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
           <End Role="Verification" Type="Self.Verification" Multiplicity="*" />
@@ -3655,6 +3517,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
           <EntitySet Name="MSISDNValidation" EntityType="Self.MSISDNValidation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Najd_SMS_List" EntityType="Self.Najd_SMS_List" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Nationality" EntityType="Self.Nationality" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NETrigger" EntityType="Self.NETrigger" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NotificationChannels" EntityType="Self.NotificationChannels" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NotificationClassifications" EntityType="Self.NotificationClassifications" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Notifications" EntityType="Self.Notifications" Schema="dbo" store:Type="Tables" />
@@ -3895,46 +3758,6 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
           </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_BookingStatus" Association="Self.FK_Booked_Numbers_BookingStatus">
-            <End Role="BookingStatus" EntitySet="BookingStatus" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_City" Association="Self.FK_Booked_Numbers_City">
-            <End Role="City" EntitySet="City" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_IDType" Association="Self.FK_Booked_Numbers_IDType">
-            <End Role="IDType" EntitySet="IDType" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_Nationality" Association="Self.FK_Booked_Numbers_Nationality">
-            <End Role="Nationality" EntitySet="Nationality" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_PaymentTransactions" Association="Self.FK_Booked_Numbers_PaymentTransactions">
-            <End Role="ServicePayment" EntitySet="ServicePayment" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_PromoCode" Association="Self.FK_Booked_Numbers_PromoCode">
-            <End Role="PromoCode" EntitySet="PromoCode" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_Province" Association="Self.FK_Booked_Numbers_Province">
-            <End Role="Province" EntitySet="Province" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_Registration" Association="Self.FK_Booked_Numbers_Registration">
-            <End Role="Registration" EntitySet="Registration" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_ReservationStatus" Association="Self.FK_Booked_Numbers_ReservationStatus">
-            <End Role="ReservationStatus" EntitySet="ReservationStatus" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_Salutation" Association="Self.FK_Booked_Numbers_Salutation">
-            <End Role="Salutation" EntitySet="Salutation" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_VanityLevels" Association="Self.FK_Booked_Numbers_VanityLevels">
             <End Role="VanityLevels" EntitySet="VanityLevels" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
@@ -4123,10 +3946,6 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
             <End Role="CRM_LogTransaction" EntitySet="CRM_LogTransaction" />
             <End Role="PostPaidBillPayments" EntitySet="PostPaidBillPayments" />
           </AssociationSet>
-          <AssociationSet Name="FK_PromotionHistory_PromoCode" Association="Self.FK_PromotionHistory_PromoCode">
-            <End Role="PromoCode" EntitySet="PromoCode" />
-            <End Role="PromotionHistory" EntitySet="PromotionHistory" />
-          </AssociationSet>
           <AssociationSet Name="FK_Recurrent_CreditCardRegistration" Association="Self.FK_Recurrent_CreditCardRegistration">
             <End Role="CreditCardRegistration" EntitySet="CreditCardRegistration" />
             <End Role="Recurrent" EntitySet="Recurrent" />
@@ -4154,18 +3973,6 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
           <AssociationSet Name="FK_Registration_CustomerEligibililty" Association="Self.FK_Registration_CustomerEligibililty">
             <End Role="CustomerEligibililty" EntitySet="CustomerEligibililty" />
             <End Role="Registration" EntitySet="Registration" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Registration_PromoCode" Association="Self.FK_Registration_PromoCode">
-            <End Role="PromoCode" EntitySet="PromoCode" />
-            <End Role="Registration" EntitySet="Registration" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Registration_Registration" Association="Self.FK_Registration_Registration">
-            <End Role="Registration" EntitySet="Registration" />
-            <End Role="Registration1" EntitySet="Registration" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Registration_Registration1" Association="Self.FK_Registration_Registration1">
-            <End Role="Registration" EntitySet="Registration" />
-            <End Role="Registration1" EntitySet="Registration" />
           </AssociationSet>
           <AssociationSet Name="FK_RegistrationHomeScreenNotification_Registration" Association="Self.FK_RegistrationHomeScreenNotification_Registration">
             <End Role="Registration" EntitySet="Registration" />
@@ -4298,6 +4105,10 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
           <AssociationSet Name="FK_VanityLevelPromotions_VanityLevels" Association="Self.FK_VanityLevelPromotions_VanityLevels">
             <End Role="VanityLevels" EntitySet="VanityLevels" />
             <End Role="VanityLevelPromotions" EntitySet="VanityLevelPromotions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VanityLevels_VanityLevels" Association="Self.FK_VanityLevels_VanityLevels">
+            <End Role="VanityLevels" EntitySet="VanityLevels" />
+            <End Role="VanityLevels1" EntitySet="VanityLevels" />
           </AssociationSet>
           <AssociationSet Name="FK_Verification_Registration" Association="Self.FK_Verification_Registration">
             <End Role="Registration" EntitySet="Registration" />
@@ -4965,6 +4776,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
           <EntitySet Name="RedeemedPromotion" EntityType="WSCModel.RedeemedPromotion" />
           <EntitySet Name="PromoForLater" EntityType="WSCModel.PromoForLater" />
           <EntitySet Name="HippoVerifiedEmails" EntityType="WSCModel.HippoVerifiedEmails" />
+          <EntitySet Name="NETrigger" EntityType="WSCModel.NETrigger" />
         </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -5152,7 +4964,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
           <Property Name="IsExtended" Type="Boolean" />
           <Property Name="CRMAccountID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IsPrimary" Type="Boolean" Nullable="false" />
-          <Property Name="ProductCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ProductCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="DeviceIdentifier" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="IsDealerReg" Type="Boolean" Nullable="false" />
           <Property Name="MNPContactNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
@@ -6112,7 +5924,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" />
-          <Property Name="operation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="operation" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="PaymentBatchTransactions">
           <Key>
@@ -6293,6 +6105,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="DiscountType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AllowedChannels" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="PromoStatus">
           <Key>
@@ -6470,14 +6283,14 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
           <Property Name="IsDissmissed" Type="Boolean" />
           <Property Name="StatusId" Type="Int32" />
           <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="SubTitle" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SubTitle" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="OtherText" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="IsDissmissable" Type="Boolean" />
           <Property Name="IconDowloadLink" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Priority" Type="Int32" />
           <Property Name="Title_AR" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="SubTitle_AR" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SubTitle_AR" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="OtherText_AR" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="HomeScreenNotificationButton" Relationship="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" FromRole="RegistrationHomeScreenNotification" ToRole="HomeScreenNotificationButton" />
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_RegistrationHomeScreenNotification_Registration" FromRole="RegistrationHomeScreenNotification" ToRole="Registration" />
@@ -8690,6 +8503,23 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
           <Property Name="Email" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="VerificationDate" Type="DateTime" Nullable="false" Precision="3" />
         </EntityType>
+        <EntityType Name="NETrigger">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="APIName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ResponseStatusCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UniqueDeviceId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SystemCallerId" Type="Int32" Nullable="false" />
+          <Property Name="PostEventData" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Result" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="TimeElapsed" Type="Int32" Nullable="false" />
+          <Property Name="CorrelationId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsSuccess" Type="Boolean" Nullable="false" />
+          <Property Name="Datetime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ErrorDetails" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -10007,6 +9837,7 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
           <EntitySetMapping Name="PromoDiscountType">
             <EntityTypeMapping TypeName="WSCModel.PromoDiscountType">
               <MappingFragment StoreEntitySet="PromoDiscountType">
+                <ScalarProperty Name="AllowedChannels" ColumnName="AllowedChannels" />
                 <ScalarProperty Name="DiscountType" ColumnName="DiscountType" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
@@ -11014,6 +10845,24 @@ warning 6002: The table/view 'VMWSC.Digital.dbo.WSCAPISession_19April' does not 
                 <ScalarProperty Name="VerificationDate" ColumnName="VerificationDate" />
                 <ScalarProperty Name="Email" ColumnName="Email" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NETrigger">
+            <EntityTypeMapping TypeName="WSCModel.NETrigger">
+              <MappingFragment StoreEntitySet="NETrigger">
+                <ScalarProperty Name="ErrorDetails" ColumnName="ErrorDetails" />
+                <ScalarProperty Name="Datetime" ColumnName="Datetime" />
+                <ScalarProperty Name="IsSuccess" ColumnName="IsSuccess" />
+                <ScalarProperty Name="CorrelationId" ColumnName="CorrelationId" />
+                <ScalarProperty Name="TimeElapsed" ColumnName="TimeElapsed" />
+                <ScalarProperty Name="Result" ColumnName="Result" />
+                <ScalarProperty Name="PostEventData" ColumnName="PostEventData" />
+                <ScalarProperty Name="SystemCallerId" ColumnName="SystemCallerId" />
+                <ScalarProperty Name="UniqueDeviceId" ColumnName="UniqueDeviceId" />
+                <ScalarProperty Name="ResponseStatusCode" ColumnName="ResponseStatusCode" />
+                <ScalarProperty Name="APIName" ColumnName="APIName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

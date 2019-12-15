@@ -405,6 +405,9 @@
     <Compile Include="Nationality.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="NETrigger.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="NobillRechargeConfiguration.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

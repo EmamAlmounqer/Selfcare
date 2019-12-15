@@ -209,5 +209,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<RedeemedPromotion> RedeemedPromotion { get; set; }
         public virtual DbSet<PromoForLater> PromoForLater { get; set; }
         public virtual DbSet<HippoVerifiedEmails> HippoVerifiedEmails { get; set; }
+        public virtual DbSet<NETrigger> NETrigger { get; set; }
     }
 }
