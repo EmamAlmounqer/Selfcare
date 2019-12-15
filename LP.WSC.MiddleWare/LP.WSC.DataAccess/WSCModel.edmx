@@ -1046,6 +1046,23 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="EnglishDescription" Type="nvarchar" MaxLength="50" />
           <Property Name="Key" Type="nvarchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="NETrigger">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="APIName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ResponseStatusCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="UniqueDeviceId" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="SystemCallerId" Type="int" Nullable="false" />
+          <Property Name="PostEventData" Type="nvarchar(max)" />
+          <Property Name="Result" Type="nvarchar" MaxLength="1000" />
+          <Property Name="TimeElapsed" Type="int" Nullable="false" />
+          <Property Name="CorrelationId" Type="nvarchar" MaxLength="50" />
+          <Property Name="IsSuccess" Type="bit" Nullable="false" />
+          <Property Name="Datetime" Type="datetime" Nullable="false" />
+          <Property Name="ErrorDetails" Type="nvarchar(max)" />
+        </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'VMWSC.dbo.NobillRechargeConfiguration' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="NobillRechargeConfiguration">
@@ -3574,6 +3591,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="MSISDNValidation" EntityType="Self.MSISDNValidation" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Najd_SMS_List" EntityType="Self.Najd_SMS_List" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Nationality" EntityType="Self.Nationality" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NETrigger" EntityType="Self.NETrigger" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NotificationChannels" EntityType="Self.NotificationChannels" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NotificationClassifications" EntityType="Self.NotificationClassifications" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Notifications" EntityType="Self.Notifications" Schema="dbo" store:Type="Tables" />
@@ -4883,6 +4901,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="VanityLevelPromotions_bkp_11_7" EntityType="WSCModel.VanityLevelPromotions_bkp_11_7" />
           <EntitySet Name="RedeemedPromotion" EntityType="WSCModel.RedeemedPromotion" />
           <EntitySet Name="PromoForLater" EntityType="WSCModel.PromoForLater" />
+          <EntitySet Name="NETrigger" EntityType="WSCModel.NETrigger" />
         </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -8680,6 +8699,23 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="BookedNumberID" Type="Int32" />
           <Property Name="IsReserved" Type="Boolean" />
         </EntityType>
+        <EntityType Name="NETrigger">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="APIName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ResponseStatusCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UniqueDeviceId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SystemCallerId" Type="Int32" Nullable="false" />
+          <Property Name="PostEventData" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Result" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="TimeElapsed" Type="Int32" Nullable="false" />
+          <Property Name="CorrelationId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsSuccess" Type="Boolean" Nullable="false" />
+          <Property Name="Datetime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ErrorDetails" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -11064,6 +11100,24 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="RegID" ColumnName="RegID" />
                 <ScalarProperty Name="PromoCodeID" ColumnName="PromoCodeID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NETrigger">
+            <EntityTypeMapping TypeName="WSCModel.NETrigger">
+              <MappingFragment StoreEntitySet="NETrigger">
+                <ScalarProperty Name="ErrorDetails" ColumnName="ErrorDetails" />
+                <ScalarProperty Name="Datetime" ColumnName="Datetime" />
+                <ScalarProperty Name="IsSuccess" ColumnName="IsSuccess" />
+                <ScalarProperty Name="CorrelationId" ColumnName="CorrelationId" />
+                <ScalarProperty Name="TimeElapsed" ColumnName="TimeElapsed" />
+                <ScalarProperty Name="Result" ColumnName="Result" />
+                <ScalarProperty Name="PostEventData" ColumnName="PostEventData" />
+                <ScalarProperty Name="SystemCallerId" ColumnName="SystemCallerId" />
+                <ScalarProperty Name="UniqueDeviceId" ColumnName="UniqueDeviceId" />
+                <ScalarProperty Name="ResponseStatusCode" ColumnName="ResponseStatusCode" />
+                <ScalarProperty Name="APIName" ColumnName="APIName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

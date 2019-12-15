@@ -2768,16 +2768,22 @@ namespace LP.WSC.Core.Utilites
 
         public static async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1)
         {
+
+            var dateTime = DateTime.Now;
+            string CorrelationId = "WSC-" + Guid.NewGuid().ToString();
             using (WSCEntities db = new WSCEntities())
             {
-                CustomerPreferencesLogs log = new CustomerPreferencesLogs();
-                log.AIPName = apiName;
-                log.datetime = DateTime.Now;
-                log.Request = "apiName=" + apiName;
-                log.Request += new JavaScriptSerializer().Serialize(postEventData);
-                log.Request += ",";
-                log.Request += "uniqueDeviceId=" + uniqueDeviceId + ",";
-                log.Request += "responseStatusCode=" + responseStatusCode;
+               // CustomerPreferencesLogs log = new CustomerPreferencesLogs();
+                NETrigger neTrigger = new NETrigger();
+                neTrigger.APIName = apiName;
+                neTrigger.Datetime = dateTime;
+                neTrigger.CorrelationId = CorrelationId;
+                neTrigger.PostEventData= new JavaScriptSerializer().Serialize(postEventData);
+                neTrigger.ResponseStatusCode = responseStatusCode;
+                neTrigger.IsSuccess = false;
+                neTrigger.UniqueDeviceId= uniqueDeviceId ;
+                neTrigger.SystemCallerId = systemCallerId;
+         
                 try
                 {
                     using (var client = new HttpClient())
@@ -2785,35 +2791,44 @@ namespace LP.WSC.Core.Utilites
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
-                        HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/SendNotificationByApiName?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId), postEventData);
+                        client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+                        HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/SendNotificationByApiName?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
                         response.EnsureSuccessStatusCode();
 
-                        log.Response = response.StatusCode.ToString();
-
+                      
+                        neTrigger.Result = response.StatusCode.ToString();
                         if (response.IsSuccessStatusCode)
                         {
-                            db.CustomerPreferencesLogs.Add(log);
+                            neTrigger.IsSuccess = true;
+                            db.NETrigger.Add(neTrigger);
+                            //    db.CustomerPreferencesLogs.Add(log);
                             db.SaveChanges();
                             return true;
                         }
-                        db.CustomerPreferencesLogs.Add(log);
+                   
+                     
+                  
+                        db.NETrigger.Add(neTrigger);
+                        //  db.CustomerPreferencesLogs.Add(log);
                         db.SaveChanges();
                         return false;
                     }
                 }
                 catch (HttpRequestException e)
                 {
-                    log.Exception = e.ToString();
-
-                    db.CustomerPreferencesLogs.Add(log);
+                    neTrigger.ErrorDetails = e.ToString();
+              
+                    db.NETrigger.Add(neTrigger);
+                    //  db.CustomerPreferencesLogs.Add(log);
                     db.SaveChanges();
                     return false;
                 }
                 catch (Exception ex)
                 {
-                    log.Exception = ex.ToString();
-                    db.CustomerPreferencesLogs.Add(log);
+                    neTrigger.ErrorDetails = ex.ToString();
+               
+                    db.NETrigger.Add(neTrigger);
+                    //  db.CustomerPreferencesLogs.Add(log);
                     db.SaveChanges();
                     return false;
                 }

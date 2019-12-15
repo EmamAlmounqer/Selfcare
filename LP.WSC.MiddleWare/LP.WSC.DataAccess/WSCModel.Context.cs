@@ -212,5 +212,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<VanityLevelPromotions_bkp_11_7> VanityLevelPromotions_bkp_11_7 { get; set; }
         public virtual DbSet<RedeemedPromotion> RedeemedPromotion { get; set; }
         public virtual DbSet<PromoForLater> PromoForLater { get; set; }
+        public virtual DbSet<NETrigger> NETrigger { get; set; }
     }
 }

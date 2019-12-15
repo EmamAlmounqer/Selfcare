@@ -306,6 +306,7 @@
         <EntityTypeShape EntityType="WSCModel.VanityLevelPromotions_bkp_11_7" Width="1.5" PointX="29.375" PointY="29.75" />
         <EntityTypeShape EntityType="WSCModel.RedeemedPromotion" Width="1.5" PointX="29.375" PointY="20.75" />
         <EntityTypeShape EntityType="WSCModel.PromoForLater" Width="1.5" PointX="5.375" PointY="30.75" />
+        <EntityTypeShape EntityType="WSCModel.NETrigger" Width="1.5" PointX="15.375" PointY="30.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
