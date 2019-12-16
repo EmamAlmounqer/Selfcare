@@ -165,9 +165,9 @@ namespace LP.WSC.Micro.HomeNotifications.API
 
         public booleanResult ModifyHSN(string Email, string MSISDN, int HSNID, int Action)
         {
-          
+
             booleanResult Result = new booleanResult();
-            
+
             using (WSCEntities db = new WSCEntities())
             {
                 var Registration = db.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
@@ -176,7 +176,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
                     var RHSN = db.RegistrationHomeScreenNotification.FirstOrDefault(x => x.RegID == Registration.ID && x.HSNID == HSNID);
                     if (RHSN != null)
                     {
-                        if(Action == (int)eHSNModificationAction.Cancel)
+                        if (Action == (int)eHSNModificationAction.Cancel)
                         {
                             db.RegistrationHomeScreenNotification.Where(x => x.RegID == Registration.ID && x.HSNID == HSNID).ToList().ForEach(a => a.IsDissmissed = true);
                             db.SaveChanges();
@@ -196,10 +196,45 @@ namespace LP.WSC.Micro.HomeNotifications.API
                 }
                 else
                 {
-                    Result.Response  = (new ValidationMsg())[ResponseCode.NoNotificationForThisAccount].Result;
+                    Result.Response = (new ValidationMsg())[ResponseCode.NoNotificationForThisAccount].Result;
                     return Result;
                 }
 
+
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Result;
+
+            }
+        }
+
+        public booleanResult CheckEmailVerification(string Email)
+        {
+
+            booleanResult Result = new booleanResult();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var Registration = db.Registration.FirstOrDefault(x => x.Email == Email);
+                if (Registration != null)
+                {
+                    if (Registration.IsEmailValidated)
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        Result.Response.IsSuccess = true;
+                        return Result;
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.EmailNotVerifyed].Result;
+                        return Result;
+                    }
+
+                }
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+                    return Result;
+                }
 
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Result;

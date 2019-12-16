@@ -4302,6 +4302,21 @@ namespace LP.WSC.Micro.ExternalApis
                         responseCode = -6;
                         return ValidatAndRegistFMobj;
                     }
+
+                    //IRestResponse response = null;
+                    //RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCheckURL"]);
+                    //RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CheckApiURL"], Method.POST);
+                    //request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                    //request.AddHeader("Channelid", ChannelID);
+                    //request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                    //request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                    //request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                    //request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                    //request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                    //request.AddParameter("Email", Email, ParameterType.QueryString);
+
+                    //response = client1.Execute(request);
+
                     string SRegId = UserReg.ID.ToString();
                     var FatherSessionid = db.WSCAPISession.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.APIValue == UserReg.Email);
                     if (request.AccountType.ToLower() == "family")

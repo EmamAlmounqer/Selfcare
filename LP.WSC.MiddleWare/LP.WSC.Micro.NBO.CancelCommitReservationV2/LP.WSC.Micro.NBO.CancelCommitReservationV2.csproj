@@ -37,7 +37,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-<DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -46,7 +46,7 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-<DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework">
@@ -148,10 +148,6 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.NBO.CancelCommitReservation\LP.WSC.Micro.DataContract.NBO.CancelCommitReservation.csproj">
       <Project>{1989fce7-7343-4cd0-b297-5dba13dcf55b}</Project>
       <Name>LP.WSC.Micro.DataContract.NBO.CancelCommitReservation</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.NBO.CancelCommitReservation\LP.WSC.Micro.NBO.CancelCommitReservation.csproj">
-      <Project>{0d8a1fcf-abb1-4861-9806-ecfe1227be37}</Project>
-      <Name>LP.WSC.Micro.NBO.CancelCommitReservation</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
