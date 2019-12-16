@@ -40,7 +40,12 @@ namespace LP.WSC.Micro.GetLookUps.API
                         PAYGRatesCalls = 15,
                         PAYGRatesSMS = 10,
                         RoamingRatesCalls = 25,
-                        RoamingRatesSMS = 20
+                        RoamingRatesSMS = 20,
+                        Translation=new Translation
+                        {
+                           languageID=1,
+                           Name="الاردن"
+                        }
 
                     };
                     Countrydata.Add(result);

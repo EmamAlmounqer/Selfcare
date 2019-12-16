@@ -27,6 +27,8 @@ namespace LP.WSC.Micro.DataContract.GetLookUps
         [DataMember]
         public string CountryCode { set; get; }
         [DataMember]
+        public Translation Translation { set; get; }
+        [DataMember]
         public string ISO_2Code { set; get; }
         [DataMember]
         public string ISO_3Code { set; get; }
@@ -42,6 +44,17 @@ namespace LP.WSC.Micro.DataContract.GetLookUps
         public decimal RoamingRatesCalls { set; get; }
 
 
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Translation : ReturnResponse
+    {
+        [DataMember]
+        public string Name { set; get; }
+        [DataMember]
+        public int languageID { set; get; }
 
     }
 

@@ -246,10 +246,219 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
         }
         #endregion
 
-        public AvailableRoamingPack GetPreDefinedPlans(string ProductCode, out string responseCode) { }
-        public AvailableRoamingPack GetAvailablePlans(string ProductCode, string CountryCode, out string responseCode) { }
-        public SubscripedRoamingPacks GetCurrentPlans(string MSISDN, out string responseCode) { }
+        public AvailableRoamingPack GetPreDefinedPlans(string ProductCode, out string responseCode)
+        {
+            Core.ExternalProductAPIs.ExternalProductAPIsClient clientExternal = new Core.ExternalProductAPIs.ExternalProductAPIsClient();
+            List<Core.ExternalProductAPIs.Zone> zones = new List<Core.ExternalProductAPIs.Zone>();
+            RomaingPlan RomaingPlanobj = new RomaingPlan();
+            List<RomaingPlan> ListRomaingPlanobj = new List<RomaingPlan>();
+            List<Service> AvailableService = null;
+            ResultCode resultCode;
+            AvailableRoamingPack response = new AvailableRoamingPack();
+            List<RoamingPack> RoamingPackList = new List<RoamingPack>();
+            RoamingPack RoamingPack = new RoamingPack();
+            List<PredefinedPlan> PredefinedPlanList = new List<PredefinedPlan>();
+            Regions regionsObj = new Regions();
+            List<RoamingPLan> RoamingPLans = new List<RoamingPLan>();
+            RoamingPLan RoamingPLan = new RoamingPLan();
+            List<int> ZoneIds = new List<int>();
+            using (POPlanServices planServicesclient = new POPlanServices())
+            {
+                PredefinedPlanList = planServicesclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = 5, ProductCode = Convert.ToInt32(ProductCode) }, out resultCode);
+
+                zones = clientExternal.GetZones(null);
+
+                if (PredefinedPlanList != null)
+                {
+
+                    foreach (var PredefinedPlan in PredefinedPlanList)
+                    {
+                        foreach (var Service in PredefinedPlan.ServiceList)
+                        {
+                            RoamingPLan = new RoamingPLan
+                            {
+                                ID = Service.Id,
+                                Name = Service.Name,
+                                ChargingType = Service.ChargingType.ToString(),
+                                Price = Service.Cost,
+                                Type = Service.ServiceType.ToString(),
+                                Unit = Service.Unit.ToString(),
+                                Validity = Service.DurationInDays.ToString(),
+                                ZoneIDs = Service.ZoneIds,
+                                VATPercentage = Service.VATPercentage,
+                                PriceVATExc = Service.CostVATExc,
+                                Value = Service.InitialValue,
+
+                            };
+                            ZoneIds.AddRange(Service.ZoneIds);
+                            RoamingPLans.Add(RoamingPLan);
+                        }
+                        RoamingPack = new RoamingPack
+                        {
+                            Code = PredefinedPlan.PredefinedPlanNameEn,
+                            Validity = PredefinedPlan.Validity.ToString(),
+                            Price = PredefinedPlan.PlanPrice.TotalCost,
+                            ZonesIDs = ZoneIds,
+                            Countries = zones.Where(x => ZoneIds.Contains(x.Id)).Select(x => x.Name).ToList(),
+                            Services = RoamingPLans
+
+                        };
+                        RoamingPackList.Add(RoamingPack);
+                        RoamingPLans = new List<RoamingPLan>();
+                    }
+                    response.RoamingPackages = RoamingPackList;
+                    responseCode = "000";
+                    return response;
+                }
+                else
+                {
+
+                    response.RoamingPackages = RoamingPackList;
+                    responseCode = "000";
+                    return response;
+                }
+                response.RoamingPackages = RoamingPackList;
+                responseCode = "000";
+                return response;
+            }
+        }
+
+        public AvailableRoamingPack GetAvailablePlans(string ProductCode, string CountryCode, out string responseCode)
+        {
+            Core.ExternalProductAPIs.ExternalProductAPIsClient clientExternal = new Core.ExternalProductAPIs.ExternalProductAPIsClient();
+            List<Core.ExternalProductAPIs.Zone> zones = new List<Core.ExternalProductAPIs.Zone>();
+            RomaingPlan RomaingPlanobj = new RomaingPlan();
+            List<RomaingPlan> ListRomaingPlanobj = new List<RomaingPlan>();
+            List<Service> AvailableService = null;
+            ResultCode resultCode;
+            AvailableRoamingPack response = new AvailableRoamingPack();
+            List<RoamingPack> RoamingPackList = new List<RoamingPack>();
+            RoamingPack RoamingPack = new RoamingPack();
+            List<PredefinedPlan> AvailablePlans = new List<PredefinedPlan>();
+            Regions regionsObj = new Regions();
+            List<RoamingPLan> RoamingPLans = new List<RoamingPLan>();
+            RoamingPLan RoamingPLan = new RoamingPLan();
+            List<int> ZoneIds = new List<int>();
+            //var  ZoneSByCountyCode ;
+            using (POPlanServices AvailablePlansclient = new POPlanServices())
+            {
+                AvailablePlans = AvailablePlansclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = 5, ProductCode = Convert.ToInt32(ProductCode) }, out resultCode);
+                zones = clientExternal.GetZones(null);
+                var ZoneSByCountyCodes = zones.Select(x => x).Where(z => z.Countries.Any(y => y.CountryCodeISO3 == CountryCode));
+                var CountrysByCountyCode = ZoneSByCountyCodes.Select(x => x.Countries);
+                var ZonesByCountyCode = CountrysByCountyCode.Select(x=>
+                AvailablePlans = AvailablePlans.Select(x => x).Where(z => z.ServiceList.Any(m => ZoneSByCountyCode.Contains()));
+                
+                if (AvailablePlans != null)
+                {
+
+                    foreach (var AvailablePlan in AvailablePlans)
+                    {
+                        foreach (var Service in AvailablePlan.ServiceList)
+                        {
+                            RoamingPLan = new RoamingPLan
+                            {
+                                ID = Service.Id,
+                                Name = Service.Name,
+                                ChargingType = Service.ChargingType.ToString(),
+                                Price = Service.Cost,
+                                Type = Service.ServiceType.ToString(),
+                                Unit = Service.Unit.ToString(),
+                                Validity = Service.DurationInDays.ToString(),
+                                ZoneIDs = Service.ZoneIds,
+                                VATPercentage = Service.VATPercentage,
+                                PriceVATExc = Service.CostVATExc,
+                                Value = Service.InitialValue,
+
+                            };
+                            ZoneIds.AddRange(Service.ZoneIds);
+                            RoamingPLans.Add(RoamingPLan);
+                        }
+                        RoamingPack = new RoamingPack
+                        {
+                            Code = AvailablePlan.PredefinedPlanNameEn,
+                            Validity = AvailablePlan.Validity.ToString(),
+                            Price = AvailablePlan.PlanPrice.TotalCost,
+                            ZonesIDs = ZoneIds,
+                            Countries = zones.Where(x => ZoneIds.Contains(x.Id)).Select(x => x.Name).ToList(),
+                            Services = RoamingPLans
+
+                        };
+                        RoamingPackList.Add(RoamingPack);
+                        RoamingPLans = new List<RoamingPLan>();
+                    }
+                    response.RoamingPackages = RoamingPackList;
+                    responseCode = "000";
+                    return response;
+                }
+                else
+                {
+
+                    response.RoamingPackages = RoamingPackList;
+                    responseCode = "000";
+                    return response;
+                }
+                response.RoamingPackages = RoamingPackList;
+                responseCode = "000";
+                return response;
+            }
+        }
+
+        public SubscripedRoamingPacks GetCurrentPlans(string MSISDN, out string responseCode)
+        {
+            List<DataAccess.PlanType> plantypes = null;
+            List<string> Splantypes = new List<string>();
+            SubscripedRoamingPacks Results = new SubscripedRoamingPacks();
+            SubscripedRoamingPack RoamingPack = new SubscripedRoamingPack();
+            ResultCode resultCode;
+            CustomerSubscriptionInfo _customerSubscriptionInfo = new CustomerSubscriptionInfo();
+            List<LP.WSC.Core.POPlanServices.CustomerService> ListOfCustomerServices = new List<LP.WSC.Core.POPlanServices.CustomerService>();
+            //{
+            //    plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_IN_ROM || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_OUT_ROM).ToList();
+
+            //}
+            //foreach (var plantype in plantypes)
+            //{
+            //    Splantypes.Add(plantype.ToString());
+            //}
+
+            using (POPlanServices CurrentServicesclient = new POPlanServices())
+            {
+                _customerSubscriptionInfo = CurrentServicesclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                //_customerSubscriptionInfo = _customerSubscriptionInfo.CustomerServices.Where(x => Splantypes.Any(z=>x.ServiceType.Contains(z)));
+                ListOfCustomerServices = _customerSubscriptionInfo.CustomerServices.Where(x => x.ServiceType == eServiceType.DATA_ROM || x.ServiceType == eServiceType.VOICE_OUT_ROM || x.ServiceType == eServiceType.VOICE_IN_ROM).ToList<CustomerService>();
+            }
+
+
+            if (_customerSubscriptionInfo != null)
+            {
+                foreach(var ListOfCustomerService  in ListOfCustomerServices)
+                {
+                    RoamingPack = new SubscripedRoamingPack
+                    {
+                    //    Code = _customerSubscriptionInfo.GetWSCBankEnum,
+                    //    Countries = ListOfCustomerService.CounterID,
+                    //    ExpiryDate = ListOfCustomerService.ExpiresOn.ToString(),
+                    //    Price = ListOfCustomerService.ServiceCost,
+                    //    Validity = ListOfCustomerService.ExhaustDate.ToString(),
+                    //    ZonesIDs = ListOfCustomerService.ZoneID,
+                    //    Services=new SubscripedRoamingPLan
+                    //    {
+                    //        Price
+                    //    }
+
+
+                    //}
+                }
+            }
+            else
+            {
+                Results.SubscripedRoamingPack = new List<SubscripedRoamingPack>();
+                responseCode = "000";
+                return Results;
+            }
+        }
         public SubscripeRoamingResponse GetsubscriptionPlans(string PlanIDs, string CountryCode, out string responseCode) { }
-        
+
     }
 }

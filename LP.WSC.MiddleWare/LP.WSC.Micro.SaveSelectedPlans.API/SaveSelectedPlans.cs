@@ -292,7 +292,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             result.VATPercentage = planprice.VATPercentage;
                             result.DiscountedPriceVATExc = planprice.NetCostVATExc;
 
-
+                            result.PlanPromotions = new List<Promotions>();
                             if (planprice.Promotions != null && planprice.Promotions.Count > 0)
                             {
                                 result.PlanPromotions = new List<Promotions>();
@@ -309,7 +309,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             var PromoForLater = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(z => z.RegID == RegID);
                             if (PromoForLater != null)
                             {
-                                result.PlanPromotions = new List<Promotions>();
                                 var promoCode = db.PromoCode.FirstOrDefault(z => z.ID == PromoForLater.PromoCodeID);
                                 ResultCode responseResult;
                                 PromotionBenefit benefit = Client.EvalutePromotion(productCode, promoCode.PromoID, promoCode.PluginCode, null, null, out responseResult);

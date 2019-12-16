@@ -3127,6 +3127,9 @@ namespace LP.WSC.Core.POPlanServices {
         private string MSISDNField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PackageTypeIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ProductCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3199,6 +3202,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
                     this.MSISDNField = value;
                     this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PackageTypeID {
+            get {
+                return this.PackageTypeIDField;
+            }
+            set {
+                if ((this.PackageTypeIDField.Equals(value) != true)) {
+                    this.PackageTypeIDField = value;
+                    this.RaisePropertyChanged("PackageTypeID");
                 }
             }
         }

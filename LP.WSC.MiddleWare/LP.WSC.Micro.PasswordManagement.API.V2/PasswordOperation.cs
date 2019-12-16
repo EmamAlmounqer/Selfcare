@@ -680,8 +680,8 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     ResponseResult Response = new ResponseResult();
                     // var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus == 3);
                     var user = db.Registration.FirstOrDefault(y => y.Email == _MSISDNOrEmail);
-
-                    var PrimaryNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == _MSISDNOrEmail && x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
+                    Booked_Numbers PrimaryNumber = null;
+                    if (user!=null) PrimaryNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == _MSISDNOrEmail && x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
                     if (PrimaryNumber == null)
                     {
                         return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;

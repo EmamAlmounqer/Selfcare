@@ -7,7 +7,7 @@ using System.Text;
 
 namespace LP.WSC.Micro.DataContract.GetCountryRates
 {
-   
+
 
     [Serializable]
     [DataContract]
@@ -15,6 +15,12 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
     {
         [DataMember]
         public string CountryCode { get; set; }
+        [DataMember]
+        public string CountryCodeISO2  { get; set; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string DialCode { get; set; }
         [DataMember]
         public bool IsIncludedInInterPacks { get; set; }
         [DataMember]
@@ -111,7 +117,7 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
     public class GetInternationalPlanCountriesResponse : ReturnResponse
     {
         [DataMember]
-        public List<includeCountry> Country { set; get;}
+        public List<includeCountry> Country { set; get; }
     }
 
     [Serializable]

@@ -152,12 +152,19 @@ namespace LP.WSC.Micro.GetCountryRates.API
             };
             if (OutgoingintlCountry != null)
             {
+                GetCountryRatesResponseobj.CountryCodeISO2 = OutgoingintlCountry.CountryCodeISO2;
+                GetCountryRatesResponseobj.Name = OutgoingintlCountry.Name;
+                GetCountryRatesResponseobj.DialCode = OutgoingintlCountry.DialCode;
                 GetCountryRatesResponseobj.CountryCode = OutgoingintlCountry.CountryCodeISO3;
                 GetCountryRatesResponseobj.IsIncludedInInterPacks = OutgoingintlCountry.IncludeInInternationalPack;
             }
             else
             {
+                GetCountryRatesResponseobj.CountryCodeISO2 = OutgoingintlCountry.CountryCodeISO2;
+                GetCountryRatesResponseobj.Name = OutgoingintlCountry.Name;
+                GetCountryRatesResponseobj.DialCode = OutgoingintlCountry.DialCode;
                 GetCountryRatesResponseobj.CountryCode = OutgoingintlCountry.CountryCodeISO3;
+                GetCountryRatesResponseobj.IsIncludedInInterPacks = OutgoingintlCountry.IncludeInInternationalPack;
             }
             code = 0;
             return GetCountryRatesResponseobj;
@@ -223,10 +230,10 @@ namespace LP.WSC.Micro.GetCountryRates.API
                         {
                             CallsPrice = new Price
                             {
-                                
+
                             }
                         };
-                        
+
                     }
                     if (OutgoingintlSmsPricing == null)
                     {
@@ -244,7 +251,7 @@ namespace LP.WSC.Micro.GetCountryRates.API
                     else
                     {
                         OutgoingCallRates.SMSPrice = new Price();
-                        
+
                     }
 
 
@@ -321,6 +328,9 @@ namespace LP.WSC.Micro.GetCountryRates.API
                             PreferedCarriersRating = PreferedCarriersRating
                         },
                         CountryCode = outgoingintlCountry.CountryCodeISO3,
+                        CountryCodeISO2 = outgoingintlCountry.CountryCodeISO2,
+                        Name = outgoingintlCountry.Name,
+                        DialCode = outgoingintlCountry.DialCode,
                         IsIncludedInInterPacks = outgoingintlCountries != null ? outgoingintlCountry.IncludeInInternationalPack : false,
                     };
 

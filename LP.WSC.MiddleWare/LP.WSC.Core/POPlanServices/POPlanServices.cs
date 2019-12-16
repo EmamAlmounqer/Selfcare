@@ -1044,6 +1044,18 @@ namespace LP.WSC.Core.POPlanServices
             }
         }
 
+        public int GetProductCodeByMSISDN(int regId , string MSISDN)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber==MSISDN);
+                if (BookedNumberDetails != null && BookedNumberDetails.ProductCode != null)
+                    return Convert.ToInt32(BookedNumberDetails.ProductCode);
+                else
+                    return DefaultProduct;
+            }
+        }
+
         public int GetProductCode(Registration user)
         {
             if (user != null && user.ProductCode != null)

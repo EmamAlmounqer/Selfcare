@@ -153,7 +153,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
 
             GetRoamingPlans getPlansObj = new GetRoamingPlans();
             string responseCode = "0";
-            Response = getPlansObj.GetAvailablePlans(ProductCode, CountryCode, out responseCode);
+           // Response = getPlansObj.GetAvailablePlans(ProductCode, CountryCode, out responseCode);
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else if (responseCode == "-1")
@@ -194,7 +194,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
 
             GetRoamingPlans getPlansObj = new GetRoamingPlans();
             string responseCode = "0";
-            Response = getPlansObj.GetCurrentPlans(MSISDN, out responseCode);
+           // Response = getPlansObj.GetCurrentPlans(MSISDN, out responseCode);
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else if (responseCode == "-1")
@@ -235,7 +235,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
 
             GetRoamingPlans getPlansObj = new GetRoamingPlans();
             string responseCode = "0";
-            Response = getPlansObj.GetsubscriptionPlans(PlanIDs, CountryCode, out responseCode);
+           // Response = getPlansObj.GetsubscriptionPlans(PlanIDs, CountryCode, out responseCode);
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else if (responseCode == "-1")

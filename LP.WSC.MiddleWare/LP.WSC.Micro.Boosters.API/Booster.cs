@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.Boosters.API
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
                 using (POPlanServices Client = new POPlanServices())
                 {
-                    Service = Client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = serviceType.ToIntegerList(), ServiceChargingType = eServiceChargingType, ProductCode = Client.GetProductCode(regId) }, out resultCode);
+                    Service = Client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = serviceType.ToIntegerList(), ServiceChargingType = eServiceChargingType, ProductCode = Client.GetProductCodeByMSISDN(regId,MSISDN) }, out resultCode);
                 }
                 if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                 {
@@ -245,7 +245,7 @@ namespace LP.WSC.Micro.Boosters.API
                 //{
                 using (POPlanServices Client = new POPlanServices())
                 {
-                    List<PaymentHistory> paymentHistory = Client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { Email = email, CardId = usercrdit?.CreditID ?? 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(regId) }, ServiceIds = planID.ToIntegerList(), ProcessAction = eProcessAction.DirectSubscribe }, out resultCode);
+                    List<PaymentHistory> paymentHistory = Client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { Email = email, CardId = usercrdit?.CreditID ?? 0, MSISDN = MSISDN, ProductCode = Client.GetProductCodeByMSISDN(regId, MSISDN) }, ServiceIds = planID.ToIntegerList(), ProcessAction = eProcessAction.DirectSubscribe }, out resultCode);
                     foreach (var item in paymentHistory)
                     {
                         if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard)
@@ -359,7 +359,7 @@ namespace LP.WSC.Micro.Boosters.API
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
                 using (POPlanServices Client = new POPlanServices())
                 {
-                    service = Client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.Booster }, ProductCode = Client.GetProductCode(regId) }, out resultCode);
+                    service = Client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.Booster }, ProductCode = Client.GetProductCodeByMSISDN(regId,MSISDN) }, out resultCode);
                 }
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {

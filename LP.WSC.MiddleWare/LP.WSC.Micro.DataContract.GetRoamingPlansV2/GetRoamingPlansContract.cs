@@ -95,7 +95,7 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         [DataMember]
         public string Type { get; set; }
         [DataMember]
-        public int Value { get; set; }
+        public long Value { get; set; }
         [DataMember]
         public string Unit { get; set; }
     }
@@ -111,7 +111,7 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         [DataMember]
         public string Validity { get; set; }
         [DataMember]
-        public List<string> ZonesIDs { get; set; }
+        public List<int> ZonesIDs { get; set; }
         [DataMember]
         public List<string> Countries { get; set; }
         [DataMember]
