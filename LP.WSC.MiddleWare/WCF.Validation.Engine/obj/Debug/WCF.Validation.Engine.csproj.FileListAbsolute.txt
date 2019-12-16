@@ -23,3 +23,9 @@ D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\Documentation
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojResolveAssemblyReference.cache
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
+D:\_Projects\Selfcare\Sprint31\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.dll
+D:\_Projects\Selfcare\Sprint31\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.pdb
+D:\_Projects\Selfcare\Sprint31\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\Documentation.xml
+D:\_Projects\Selfcare\Sprint31\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojAssemblyReference.cache
+D:\_Projects\Selfcare\Sprint31\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
+D:\_Projects\Selfcare\Sprint31\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
