@@ -149,24 +149,24 @@ namespace LP.WSC.Micro.Login.API.V2
                 {
                     //if (!isSocial)
                     //{
-                        if (user != null)
+                    if (user != null)
+                    {
+                        hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
+                    }
+
+                    //add this code for checking, if the email  had commited or initial numbers
+
+                    if (hadbookednumber == false)
+                    {
+
+                        var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email /*&& x.RegId == user.ID*/);
+
+                        if (bookednumber == null)
                         {
-                            hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
+                            hadbookednumber = true;
                         }
 
-                        //add this code for checking, if the email  had commited or initial numbers
-
-                        if (hadbookednumber == false)
-                        {
-
-                            var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email /*&& x.RegId == user.ID*/);
-
-                            if (bookednumber == null)
-                            {
-                                hadbookednumber = true;
-                            }
-
-                        }
+                    }
                     //}
                     //else
                     //{
@@ -771,6 +771,7 @@ namespace LP.WSC.Micro.Login.API.V2
                         IsActive = true,
                         ChannelID = ChannelID,
                         DeviceId = DeviceId,
+                        IsEmailValidated = true
                     };
                     if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
                     {

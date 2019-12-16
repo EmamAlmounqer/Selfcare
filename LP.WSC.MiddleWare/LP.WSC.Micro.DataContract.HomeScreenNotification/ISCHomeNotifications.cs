@@ -16,6 +16,9 @@ namespace LP.WSC.Micro.DataContract.HomeNotifications
 
         [OperationContract]
         booleanResult DismissNotification(int stripeID);
+
+        [OperationContract]
+        booleanResult CheckEmailVerification(string Email);
     }
 
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/HomeNotification/V1")]

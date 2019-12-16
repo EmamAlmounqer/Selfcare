@@ -501,10 +501,6 @@
       <Project>{088e8ed4-502b-43cb-90f5-1735258243d3}</Project>
       <Name>LP.WSC.Micro.DataContract.Extras</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.NBO.ReserveNumbers-v2\LP.WSC.Micro.NBO.ReserveNumbers.csproj">
-      <Project>{a5f01782-cbb8-498d-a048-6312a2fa2c78}</Project>
-      <Name>LP.WSC.Micro.NBO.ReserveNumbers</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
       <Name>LP.WSC.NobillCommunicator</Name>

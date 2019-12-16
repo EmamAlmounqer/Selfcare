@@ -154,11 +154,11 @@ namespace LP.WSC.Micro.Family
                                 else
                                 {
 
-                                    List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == checkEmailRegistration.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) ).ToList();
+                                    List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == checkEmailRegistration.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
                                     foreach (Booked_Numbers canceledNumber in canceledNumbers)
                                     {
                                         canceledNumber.Email = string.Empty;
-                                       
+
                                     }
 
                                     checkEmailRegistration.Email = string.Empty;
@@ -177,100 +177,101 @@ namespace LP.WSC.Micro.Family
 
                         }
 
-                       
 
-                            //if (!regUtil.IsValidEmail(Email))
-                            //{
-                            //    result.Response = validationMsg[ResponseCode.InvalidEmail].Result;
-                            //    logindata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
-                            //    return result;
-                            //}
 
-                            if (!regUtil.IsValidEmail(Email))
+                        //if (!regUtil.IsValidEmail(Email))
+                        //{
+                        //    result.Response = validationMsg[ResponseCode.InvalidEmail].Result;
+                        //    logindata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
+                        //    return result;
+                        //}
+
+                        if (!regUtil.IsValidEmail(Email))
+                        {
+                            result.Response = validationMsg[ResponseCode.InvalidEmail].Result;
+                            //logindata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
+                            return result;
+                        }
+
+                        IRestResponse response = null;
+                        RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCheckURL"]);
+                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CheckApiURL"], Method.POST);
+                        request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                        request.AddHeader("Channelid", ChannelID);
+                        request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                        request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                        request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                        request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                        request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                        request.AddParameter("Email", Email, ParameterType.QueryString);
+
+                        response = client1.Execute(request);
+
+                        var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                        dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+
+                        Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
+                        if (checkResponse.ErrorCode == "-3")
+                        {
+
+                            reg = db.Registration.FirstOrDefault(x => x.Email == Email);
+                            if (reg == null)
                             {
-                                result.Response = validationMsg[ResponseCode.InvalidEmail].Result;
-                                //logindata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
-                                return result;
-                            }
 
-                            IRestResponse response = null;
-                            RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCheckURL"]);
-                            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CheckApiURL"], Method.POST);
-                            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                            request.AddHeader("Channelid", ChannelID);
-                            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-                            request.AddParameter("Email", Email, ParameterType.QueryString);
-
-                            response = client1.Execute(request);
-
-                            var responseResult = new { ErrorCode = "", ErrorMessage = "" };
-                            dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
-
-                            Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
-                            if (checkResponse.ErrorCode == "-3")
-                            {
-
-                                reg = db.Registration.FirstOrDefault(x => x.Email == Email);
-                                if (reg == null)
+                                reg = new Registration()
                                 {
+                                    Email = Email,
+                                    AcountStatus = (int)StatusCode.RegisteredInWSC,
+                                    DateTime = DateTime.Now,
+                                    IsActive = true,
+                                    ChannelID = ChannelID,
+                                    ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
+                                    IsEmailValidated = true,
 
-                                    reg = new Registration()
-                                    {
-                                        Email = Email,
-                                        AcountStatus = (int)StatusCode.RegisteredInWSC,
-                                        DateTime = DateTime.Now,
-                                        IsActive = true,
-                                        ChannelID = ChannelID,
-                                        ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
+                                };
 
-                                    };
+                                reg.CustomerID = FatherRegistration.CustomerID;
+                                db.Registration.Add(reg);
 
-                                    reg.CustomerID = FatherRegistration.CustomerID;
-                                    db.Registration.Add(reg);
+                                string Channel = HttpClientContext.Get(ChannelID);
 
-                                    string Channel = HttpClientContext.Get(ChannelID);
+                                string CRMOnboardingType = ConfigurationManager.AppSettings["CRMOnboardingStatus_Type"];
+                                string CRMChannel = ConfigurationManager.AppSettings["CRMOnboardingStatus_Channel"];
+                                string CRMEmail = ConfigurationManager.AppSettings["CRMOnboardingStatus_FamilyEmail"];
 
-                                    string CRMOnboardingType = ConfigurationManager.AppSettings["CRMOnboardingStatus_Type"];
-                                    string CRMChannel = ConfigurationManager.AppSettings["CRMOnboardingStatus_Channel"];
-                                    string CRMEmail = ConfigurationManager.AppSettings["CRMOnboardingStatus_FamilyEmail"];
-
-                                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMOnboardingType, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Family On-Boarding" });
-                                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMChannel, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = Channel });
-                                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMEmail, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Email: " + reg.Email });
-                                }
-                                else
-                                {
-
-                                    reg.Email = Email;
-                                    reg.AcountStatus = (int)StatusCode.RegisteredInWSC;
-                                    reg.DateTime = DateTime.Now;
-                                    reg.IsActive = true;
-                                    reg.ChannelID = ChannelID;
-                                    reg.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
-                                    reg.CustomerID = FatherRegistration.CustomerID;
-                                }
-
-                                db.SaveChanges();
-                                RegistarionId = reg.ID;
-
+                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMOnboardingType, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Family On-Boarding" });
+                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMChannel, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = Channel });
+                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMEmail, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Email: " + reg.Email });
                             }
                             else
                             {
-                                result.Response.Code = int.Parse(checkResponse.ErrorCode);
-                                result.Response.ErrorMessage = checkResponse.ErrorMessage;
-                                result.Response.IsSuccess = false;
-                                return result;
+
+                                reg.Email = Email;
+                                reg.AcountStatus = (int)StatusCode.RegisteredInWSC;
+                                reg.DateTime = DateTime.Now;
+                                reg.IsActive = true;
+                                reg.ChannelID = ChannelID;
+                                reg.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                                reg.CustomerID = FatherRegistration.CustomerID;
                             }
 
+                            db.SaveChanges();
+                            RegistarionId = reg.ID;
 
+                        }
+                        else
+                        {
+                            result.Response.Code = int.Parse(checkResponse.ErrorCode);
+                            result.Response.ErrorMessage = checkResponse.ErrorMessage;
+                            result.Response.IsSuccess = false;
+                            return result;
                         }
 
 
-                  
+                    }
+
+
+
                     else
                     {
                         result.Response = validationMsg[ResponseCode.InvalidMSISDN].Result;
@@ -665,16 +666,16 @@ namespace LP.WSC.Micro.Family
         {
             booleanResult Result = new booleanResult();
             int regId = 0;
-           List<Registration> UsersRegistrationDetails = null;
+            List<Registration> UsersRegistrationDetails = null;
             using (WSCEntities db = new WSCEntities())
             {
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                 string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 int FatherRegidInt = int.Parse(FatherRegid);
-                List<Booked_Numbers> userEmail= db.Booked_Numbers.Where(x => MSISDN.Contains(x.BookedNumber) && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) || (x.ReservationStatus == (int)ReservationType.commit && x.IsDealerReg == true)).ToList<Booked_Numbers>();
-               
+                List<Booked_Numbers> userEmail = db.Booked_Numbers.Where(x => MSISDN.Contains(x.BookedNumber) && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) || (x.ReservationStatus == (int)ReservationType.commit && x.IsDealerReg == true)).ToList<Booked_Numbers>();
+
                 List<string> UsersEmails = userEmail.Select(x => x.Email).ToList<string>();
-                List<int> UserRegIds= userEmail.Select(x => x.RegId??0).ToList<int>();
+                List<int> UserRegIds = userEmail.Select(x => x.RegId ?? 0).ToList<int>();
                 UsersRegistrationDetails = db.Registration.Where(x => UsersEmails.Contains(x.Email) && UserRegIds.Contains(x.ID)).ToList<Registration>();
                 string msisdn1;
                 foreach (string msisdn in MSISDN)
@@ -692,7 +693,7 @@ namespace LP.WSC.Micro.Family
                     Booked_Numbers UserEmail = userEmail.FirstOrDefault(x => x.BookedNumber == msisdn1 && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                     if (UserEmail != null)
                     {
-                       Registration user = UsersRegistrationDetails.FirstOrDefault(x => x.Email == UserEmail.Email && x.ID == UserEmail.RegId);
+                        Registration user = UsersRegistrationDetails.FirstOrDefault(x => x.Email == UserEmail.Email && x.ID == UserEmail.RegId);
                         var access = db.Access.FirstOrDefault(x => x.BookedNumberID == UserEmail.ID);
                         if ((access != null && access.RegID == FatherRegidInt) || (user.ID == FatherRegidInt))
                         {
@@ -713,7 +714,7 @@ namespace LP.WSC.Micro.Family
                                 //Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Result;
                             }
-                          //  Booked_Numbers ActiveNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                            //  Booked_Numbers ActiveNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
 
                             //if (ActiveNumber != null && msisdn1 == ActiveNumber.BookedNumber)
                             //{
@@ -726,43 +727,43 @@ namespace LP.WSC.Micro.Family
                             //    }
                             //}
 
-                            
+
                             int responseCode = -1;
                             bool isNumberReserved = false;
                             var number = userEmail.FirstOrDefault(z => z.BookedNumber == msisdn1 && z.RegId == regId && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber || (z.ReservationStatus == (int)ReservationType.commit && z.IsDealerReg == true)));
                             //number= db.Booked_Numbers.Where(z => MSISDN.Contains(z.BookedNumber) && z.RegId == regId && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber || (z.ReservationStatus == (int)ReservationType.commit && z.IsDealerReg == true))).ToList();
                             // Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
                             if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) || (number.ReservationStatus == (int)ReservationType.commit && number.IsDealerReg == true) && (number.Registration.Email.Equals(UserEmail.Email, StringComparison.CurrentCultureIgnoreCase) || number.RegId == regId))
-                                {
+                            {
                                 if (!userEmail.Any(x => x.IsMNP)) responseCode = NumberBookingAPIs.UnReserveNumber(msisdn);
                                 else responseCode = 0;
-                                    if (responseCode == 0)
+                                if (responseCode == 0)
+                                {
+                                    try
                                     {
-                                        try
+                                        if (number != null && (number.ReservationStatus == (int)ReservationType.InitialToChangeNumber || number.ReservationStatus == (int)ReservationType.MNPInitial))
                                         {
-                                            if (number != null && (number.ReservationStatus == (int)ReservationType.InitialToChangeNumber || number.ReservationStatus == (int)ReservationType.MNPInitial))
-                                            {
-                                                UpdatePromoCode(number.PromotionID ?? 0);
-                                                number.PromotionID = null;
-                                            }
-                                            isNumberReserved = true;
-                                            number.ReservationStatus = (int)ReservationType.cancel;
-                                            number.CancelReservationTime = DateTime.Now;
-                                            ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
-                                           
                                             UpdatePromoCode(number.PromotionID ?? 0);
-                                            db.SaveChanges();
+                                            number.PromotionID = null;
                                         }
-                                        catch (Exception ex)
-                                        {
-                                            LP.WSC.Core.Logs.Logs.Error(ex, null);
-                                            responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
-                                            number.ReservationStatus = (int)ReservationType.initial;
-                                            db.SaveChanges();
-                                        }
+                                        isNumberReserved = true;
+                                        number.ReservationStatus = (int)ReservationType.cancel;
+                                        number.CancelReservationTime = DateTime.Now;
+                                        ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
+
+                                        UpdatePromoCode(number.PromotionID ?? 0);
+                                        db.SaveChanges();
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        LP.WSC.Core.Logs.Logs.Error(ex, null);
+                                        responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
+                                        number.ReservationStatus = (int)ReservationType.initial;
+                                        db.SaveChanges();
                                     }
                                 }
-                            
+                            }
+
                             //if (isNumberReserved)
                             //{
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -894,7 +895,7 @@ namespace LP.WSC.Micro.Family
                 //List<string> numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(y.ProductCode)) && y.BookingExpiryDate > DateTime.Now).Select(x => x.BookedNumber).ToList<string>();
 
 
-                List<Booked_Numbers> numbersWitheAccess = context.Access.Include("Booked_Numbers").Where(z => z.RegID == OwnerRegidInt && z.Booked_Numbers.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(z.Booked_Numbers.ProductCode) && z.Booked_Numbers.BookingExpiryDate > DateTime.Now).Select(x=>x.Booked_Numbers).ToList<Booked_Numbers>();
+                List<Booked_Numbers> numbersWitheAccess = context.Access.Include("Booked_Numbers").Where(z => z.RegID == OwnerRegidInt && z.Booked_Numbers.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(z.Booked_Numbers.ProductCode) && z.Booked_Numbers.BookingExpiryDate > DateTime.Now).Select(x => x.Booked_Numbers).ToList<Booked_Numbers>();
                 //if(numbersWitheAcces == null && Numbers == null.Booked_Numbers
                 //{
                 //    Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
@@ -912,14 +913,14 @@ namespace LP.WSC.Micro.Family
                 return Result;
             }
         }
-        
-        public booleanResult RemoveAllMSISDN(List<Booked_Numbers> MSISDN,int FatherRegidInt)
+
+        public booleanResult RemoveAllMSISDN(List<Booked_Numbers> MSISDN, int FatherRegidInt)
         {
-            
+
 
             booleanResult Result = new booleanResult();
             int regId = 0;
-           // List<Registration> UsersRegistrationDetails = null;
+            // List<Registration> UsersRegistrationDetails = null;
             using (WSCEntities db = new WSCEntities())
             {
                 //string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
@@ -951,85 +952,86 @@ namespace LP.WSC.Micro.Family
                         //var access = MSISDN.Access.FirstOrDefault(x => x.BookedNumberID == UserEmail.ID);
                         //if (( msisdn.RegId == FatherRegidInt) || (user.ID == FatherRegidInt))
                         //{
-                            if (user != null)
-                            {
-                                regId = user.ID;
-                            }
-                            else
-                            {
-                                Result.Response = (new ValidationMsg())[ResponseCode.ThereisnoReservedforthisDeviceId].Result;
-                                return Result;
-                            }
-
-
-                            if (user.AccountStatus == (int)AccountStatus.AccountRecovery && user.Booked_Numbers.Any(p => p.BookedNumber == UserEmail.BookedNumber && p.BookingStatus == 2 && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit)))
-                            {
-                                Result.Response = (new ValidationMsg())[ResponseCode.YouCanNotCancelYourOwnNumber].Result;
-                                //Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                return Result;
-                            }
-                            //  Booked_Numbers ActiveNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
-
-                            //if (ActiveNumber != null && msisdn1 == ActiveNumber.BookedNumber)
-                            //{
-                            //    Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == ActiveNumber.ID && p.ReservationStatus == (int)ReservationType.MNPInitial);
-                            //    if (MNPNumber != null)
-                            //    {
-                            //        MNPNumber.ReservationStatus = (int)ReservationType.cancel;
-                            //        MNPNumber.CancelReservationTime = DateTime.Now;
-                            //        db.SaveChanges();
-                            //    }
-                            //}
-
-
-                            int responseCode = -1;
-                            bool isNumberReserved = false;
-                            var number = MSISDN.FirstOrDefault(z => z.BookedNumber == msisdn1 && z.RegId == regId && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber || (z.ReservationStatus == (int)ReservationType.commit && z.IsDealerReg == true)));
-                            //number= db.Booked_Numbers.Where(z => MSISDN.Contains(z.BookedNumber) && z.RegId == regId && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber || (z.ReservationStatus == (int)ReservationType.commit && z.IsDealerReg == true))).ToList();
-                            // Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
-                            if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) || (number.ReservationStatus == (int)ReservationType.commit && number.IsDealerReg == true) && (number.Registration.Email.Equals(UserEmail.Email, StringComparison.CurrentCultureIgnoreCase) || number.RegId == regId))
-                            {
-                                /*if (number.IsMNP == false)*/ responseCode = NumberBookingAPIs.UnReserveNumber(msisdn.BookedNumber);
-                                if (responseCode == 0 /*|| number.IsMNP==true*/)
-                                {
-                                    try
-                                    {
-                                        if (number != null && (number.ReservationStatus == (int)ReservationType.InitialToChangeNumber || number.ReservationStatus == (int)ReservationType.MNPInitial))
-                                        {
-                                            UpdatePromoCode(number.PromotionID ?? 0);
-                                            number.PromotionID = null;
-                                        }
-                                        isNumberReserved = true;
-                                        number.ReservationStatus = (int)ReservationType.cancel;
-                                        number.CancelReservationTime = DateTime.Now;
-                                        ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
-
-                                        UpdatePromoCode(number.PromotionID ?? 0);
-
-                                       // db.SaveChanges();
-                                    }
-                                    catch (Exception ex)
-                                    {
-                                        LP.WSC.Core.Logs.Logs.Error(ex, null);
-                                        responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
-                                        number.ReservationStatus = (int)ReservationType.initial;
-                                        db.SaveChanges();
-                                    }
-                                }
-                            }
-
-                            //if (isNumberReserved)
-                            //{
-                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-
+                        if (user != null)
+                        {
+                            regId = user.ID;
+                        }
+                        else
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.ThereisnoReservedforthisDeviceId].Result;
+                            return Result;
                         }
 
 
-                        //else
-                        //{
-                        //    Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        if (user.AccountStatus == (int)AccountStatus.AccountRecovery && user.Booked_Numbers.Any(p => p.BookedNumber == UserEmail.BookedNumber && p.BookingStatus == 2 && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit)))
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.YouCanNotCancelYourOwnNumber].Result;
+                            //Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
+                        //  Booked_Numbers ActiveNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
 
+                        //if (ActiveNumber != null && msisdn1 == ActiveNumber.BookedNumber)
+                        //{
+                        //    Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == ActiveNumber.ID && p.ReservationStatus == (int)ReservationType.MNPInitial);
+                        //    if (MNPNumber != null)
+                        //    {
+                        //        MNPNumber.ReservationStatus = (int)ReservationType.cancel;
+                        //        MNPNumber.CancelReservationTime = DateTime.Now;
+                        //        db.SaveChanges();
+                        //    }
                         //}
+
+
+                        int responseCode = -1;
+                        bool isNumberReserved = false;
+                        var number = MSISDN.FirstOrDefault(z => z.BookedNumber == msisdn1 && z.RegId == regId && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber || (z.ReservationStatus == (int)ReservationType.commit && z.IsDealerReg == true)));
+                        //number= db.Booked_Numbers.Where(z => MSISDN.Contains(z.BookedNumber) && z.RegId == regId && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber || (z.ReservationStatus == (int)ReservationType.commit && z.IsDealerReg == true))).ToList();
+                        // Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
+                        if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) || (number.ReservationStatus == (int)ReservationType.commit && number.IsDealerReg == true) && (number.Registration.Email.Equals(UserEmail.Email, StringComparison.CurrentCultureIgnoreCase) || number.RegId == regId))
+                        {
+                            /*if (number.IsMNP == false)*/
+                            responseCode = NumberBookingAPIs.UnReserveNumber(msisdn.BookedNumber);
+                            if (responseCode == 0 /*|| number.IsMNP==true*/)
+                            {
+                                try
+                                {
+                                    if (number != null && (number.ReservationStatus == (int)ReservationType.InitialToChangeNumber || number.ReservationStatus == (int)ReservationType.MNPInitial))
+                                    {
+                                        UpdatePromoCode(number.PromotionID ?? 0);
+                                        number.PromotionID = null;
+                                    }
+                                    isNumberReserved = true;
+                                    number.ReservationStatus = (int)ReservationType.cancel;
+                                    number.CancelReservationTime = DateTime.Now;
+                                    ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
+
+                                    UpdatePromoCode(number.PromotionID ?? 0);
+
+                                    // db.SaveChanges();
+                                }
+                                catch (Exception ex)
+                                {
+                                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                                    responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
+                                    number.ReservationStatus = (int)ReservationType.initial;
+                                    db.SaveChanges();
+                                }
+                            }
+                        }
+
+                        //if (isNumberReserved)
+                        //{
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                    }
+
+
+                    //else
+                    //{
+                    //    Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+
+                    //}
                     //}
                     else
                     {
