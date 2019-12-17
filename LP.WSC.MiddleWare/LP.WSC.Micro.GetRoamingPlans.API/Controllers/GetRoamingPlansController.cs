@@ -243,7 +243,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
         public AvailableRoamingPack Available(string ProductCode, string CountryCode)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "ProductCode", ProductCode },{ "CountryCode", CountryCode } };
+            var param = new Dictionary<string, object> { { "ProductCode", ProductCode }, { "CountryCode", CountryCode } };
             AvailableRoamingPack returnParam = new AvailableRoamingPack();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -252,115 +252,8 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
                 {
                     using (GetRoamingPlansOperation opration = new GetRoamingPlansOperation())
                     {
-                        //returnParam = opration.GetCurrentRoamingDataPlans(MSISDN);
-
-                        returnParam = new AvailableRoamingPack
-                        {
-                            Response = new ResponseResult { Code = 8, IsSuccess = true },
-                            RoamingPackages = new List<RoamingPack>
-                        {
-                            new RoamingPack {
-                                Code = "Roaming1",
-                                Countries = new List<string>  {"ISO3", "ISO2"},
-                                Price = 250,
-                                Validity ="30",
-                                ZonesIDs = null,//new List<string>  {"1","2","3" },
-                                Services = new List<RoamingPLan> {
-                                    new RoamingPLan {
-                                        ChargingType = "NonRenewableBundle",
-                                        ID = 44,
-                                        Name = "Roaming Daily 100MB",
-                                        Price = 105,
-                                        PriceVATExc= 105 ,
-                                        Type = "DATA_ROM",
-                                        Unit = "BYTES",
-                                        Validity = "1",
-                                        Value = 104857600,
-                                        VATPercentage = (decimal)0.05,
-                                        ZoneIDs = new List<int> {1,2,3 }
-                                    },
-                                    new RoamingPLan {
-                                        ChargingType = "NonRenewableBundle",
-                                        ID = 45,
-                                        Name = "Roaming 3Days 300Minutes",
-                                        Price = 145,
-                                        PriceVATExc= 145 ,
-                                        Type = "VOICE-OUT-ROM",
-                                        Unit = "MilliSeconds",
-                                        Validity = "1",
-                                        Value = 3001290,
-                                        VATPercentage = (decimal)0.05,
-                                        ZoneIDs = new List<int> {1,2,3 }
-                                    },
-                                    new RoamingPLan {
-                                        ChargingType = "NonRenewableBundle",
-                                        ID = 45,
-                                        Name = "Roaming 3Days 300Minutes",
-                                        Price = 145,
-                                        PriceVATExc= 145 ,
-                                        Type = "VOICE-IN-ROM",
-                                        Unit = "MilliSeconds",
-                                        Validity = "1",
-                                        Value = 3001290,
-                                        VATPercentage = (decimal)0.05,
-                                        ZoneIDs = new List<int> {1,2,3 }
-                                    }
-
-                                }
-                            },
-                            new RoamingPack {
-                                Code = "Roaming2",
-                                Countries =  new List<string> {"ISO3", "ISO2"},
-                                Price = 250,
-                                Validity ="30",
-                                ZonesIDs = null,//new List<string>  {"1","2","3" },
-                                 Services = new List<RoamingPLan> {
-                                    new RoamingPLan {
-                                        ChargingType = "NonRenewableBundle",
-                                        ID = 44,
-                                        Name = "Roaming Daily 100MB",
-                                        Price = 105,
-                                        PriceVATExc= 105 ,
-                                        Type = "DATA_ROM",
-                                        Unit = "BYTES",
-                                        Validity = "1",
-                                        Value = 104857600,
-                                        VATPercentage = (decimal)0.05,
-                                        ZoneIDs = new List<int> {1,2,3 }
-                                    },
-                                    new RoamingPLan {
-                                        ChargingType = "NonRenewableBundle",
-                                        ID = 45,
-                                        Name = "Roaming 3Days 300Minutes",
-                                        Price = 145,
-                                        PriceVATExc= 145 ,
-                                        Type = "VOICE-OUT-ROM",
-                                        Unit = "MilliSeconds",
-                                        Validity = "1",
-                                        Value = 3001290,
-                                        VATPercentage = (decimal)0.05,
-                                        ZoneIDs = new List<int> {1,2,3 }
-                                    },
-                                    new RoamingPLan {
-                                        ChargingType = "NonRenewableBundle",
-                                        ID = 45,
-                                        Name = "Roaming 3Days 300Minutes",
-                                        Price = 145,
-                                        PriceVATExc= 145 ,
-                                        Type = "VOICE-IN-ROM",
-                                        Unit = "MilliSeconds",
-                                        Validity = "1",
-                                        Value = 3001290,
-                                        VATPercentage = (decimal)0.05,
-                                        ZoneIDs = new List<int> {1,2,3 }
-                                    }
-
-                                }
-
-                            },
-
-                        }
-                        };
+                        returnParam = opration.Available(ProductCode,CountryCode);
+                        
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetRoamingAvailablePlans");
                         // return returnParam;
@@ -433,116 +326,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
                 {
                     using (GetRoamingPlansOperation opration = new GetRoamingPlansOperation())
                     {
-                        //returnParam = opration.GetCurrentRoamingDataPlans(MSISDN);
-
-                        returnParam = new SubscripedRoamingPacks
-                        {
-                            Response = new ResponseResult { Code = 8, IsSuccess = true },
-                            SubscripedRoamingPack = new List<SubscripedRoamingPack>
-                        {
-                            new SubscripedRoamingPack {
-                                Code = "Roaming1",
-                                Countries =  new List<string>  {"ISO3", "ISO2"},
-                                Price = 250,
-                                Validity ="30",
-                                ZonesIDs = new List<string>  {"1","2","3" },
-
-                                Services = new List<SubscripedRoamingPLan> {
-                                    new SubscripedRoamingPLan {
-                                        ChargingType = "NonRenewableBundle",
-                                        ID = 44,
-                                        Name = "Roaming Daily 100MB",
-                                        Price = 105,
-                                        PriceVATExc= 105 ,
-                                        Type = "DATA_ROM",
-                                        Unit = "BYTES",
-                                        Validity = "1",
-                                        Value = 104857600,
-                                        VATPercentage = (decimal)0.05,
-                                        ZoneIDs = new List<int> {1,2,3 }
-                                    },
-                                    new SubscripedRoamingPLan {
-                                        ChargingType = "NonRenewableBundle",
-                                        ID = 45,
-                                        Name = "Roaming 3Days 300Minutes",
-                                        Price = 145,
-                                        PriceVATExc= 145 ,
-                                        Type = "VOICE-OUT-ROM",
-                                        Unit = "MilliSeconds",
-                                        Validity = "1",
-                                        Value = 3001290,
-                                        VATPercentage = (decimal)0.05,
-                                        ZoneIDs = new List<int> {1,2,3 }
-                                    },
-                                    new SubscripedRoamingPLan {
-                                        ChargingType = "NonRenewableBundle",
-                                        ID = 45,
-                                        Name = "Roaming 3Days 300Minutes",
-                                        Price = 145,
-                                        PriceVATExc= 145 ,
-                                        Type = "VOICE-IN-ROM",
-                                        Unit = "MilliSeconds",
-                                        Validity = "1",
-                                        Value = 3001290,
-                                        VATPercentage = (decimal)0.05,
-                                        ZoneIDs = new List<int> {1,2,3 }
-                                    }
-
-                                }
-                            },
-                            new SubscripedRoamingPack {
-                                Code = "Roaming2",
-                                Countries = new List<string>  {"ISO3", "ISO2"},
-                                Price = 250,
-                                Validity ="30",
-                                ZonesIDs = new List<string>  {"1","2","3" },
-                                 Services = new List<SubscripedRoamingPLan> {
-                                    new SubscripedRoamingPLan {
-                                        ChargingType = "NonRenewableBundle",
-                                        ID = 44,
-                                        Name = "Roaming Daily 100MB",
-                                        Price = 105,
-                                        PriceVATExc= 105 ,
-                                        Type = "DATA_ROM",
-                                        Unit = "BYTES",
-                                        Validity = "1",
-                                        Value = 104857600,
-                                        VATPercentage = (decimal)0.05,
-                                        ZoneIDs = new List<int> {1,2,3 }
-                                    },
-                                    new SubscripedRoamingPLan {
-                                        ChargingType = "NonRenewableBundle",
-                                        ID = 45,
-                                        Name = "Roaming 3Days 300Minutes",
-                                        Price = 145,
-                                        PriceVATExc= 145 ,
-                                        Type = "VOICE-OUT-ROM",
-                                        Unit = "MilliSeconds",
-                                        Validity = "1",
-                                        Value = 3001290,
-                                        VATPercentage = (decimal)0.05,
-                                        ZoneIDs = new List<int> {1,2,3 }
-                                    },
-                                    new SubscripedRoamingPLan {
-                                        ChargingType = "NonRenewableBundle",
-                                        ID = 45,
-                                        Name = "Roaming 3Days 300Minutes",
-                                        Price = 145,
-                                        PriceVATExc= 145 ,
-                                        Type = "VOICE-IN-ROM",
-                                        Unit = "MilliSeconds",
-                                        Validity = "1",
-                                        Value = 3001290,
-                                        VATPercentage = (decimal)0.05,
-                                        ZoneIDs = new List<int> {1,2,3 }
-                                    }
-
-                                }
-
-                            },
-
-                        }
-                        };
+                        returnParam = opration.Current(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetRoamingCurrentPlans");
                         // return returnParam;
@@ -606,7 +390,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
         public SubscripeRoamingResponse subscription(string PlanIDs, string CountryCode)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "PlanIDs", PlanIDs },{ "CountryCode", CountryCode } };
+            var param = new Dictionary<string, object> { { "PlanIDs", PlanIDs }, { "CountryCode", CountryCode } };
             SubscripeRoamingResponse returnParam = new SubscripeRoamingResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -615,9 +399,9 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
                 {
                     using (GetRoamingPlansOperation opration = new GetRoamingPlansOperation())
                     {
-                        //returnParam = opration.GetCurrentRoamingDataPlans(MSISDN);
+                        returnParam = opration.subscription(PlanIDs, CountryCode);
 
-                        returnParam.Response = new ResponseResult { Code = 8, IsSuccess = true };
+                        //returnParam.Response = new ResponseResult { Code = 8, IsSuccess = true };
 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RoamingSubscription");

@@ -132,7 +132,7 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
     public class SubscripedRoamingPLan
     {
         [DataMember]
-        public decimal Price { get; set; }
+        public float Price { get; set; }
         [DataMember]
         public string Validity { get; set; }
         [DataMember]
@@ -144,19 +144,19 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         [DataMember]
         public string ChargingType { get; set; }
         [DataMember]
-        public List<int> ZoneIDs { get; set; }
+        public int ZoneID { get; set; }
         [DataMember]
         public string Name { get; set; }
         [DataMember]
         public string Type { get; set; }
         [DataMember]
-        public int Value { get; set; }
+        public double Value { get; set; }
         [DataMember]
         public string Unit { get; set; }
         [DataMember]
-        public int Remaining { get; set; }
+        public long Remaining { get; set; }
         [DataMember]
-        public int Used { get; set; }
+        public string Used { get; set; }
         [DataMember]
         public string RemainingUnit { get; set; }
         [DataMember]
@@ -186,7 +186,7 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         [DataMember]
         public string Validity { get; set; }
         [DataMember]
-        public List<string> ZonesIDs { get; set; }
+        public List<int> ZonesIDs { get; set; }
         [DataMember]
         public List<string> Countries { get; set; }
         [DataMember]

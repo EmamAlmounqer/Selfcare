@@ -71,7 +71,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                     //if (isEligibleChangePlan(usercrdit.CreditID, newID, MSISDN, regID))
                     //{
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                    Client.ChangeNextPlans(MSISDN, servicesList, null, 0, 0, out resultCode);
+                    //Client.ChangeNextPlans(MSISDN, servicesList, null, 0, 0, out resultCode);
                     //Client.ForceRetryActivateServicesAsync(MSISDN, usercrdit.CreditID);
                     //}
                     //else
