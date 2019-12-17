@@ -517,7 +517,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
             }
         }
 
-        public SubscripeRoamingResponse subscription(string PlanIDs, string CountryCode, out string responseCode)
+        public SubscripeRoamingResponse subscription(string PlanIDs, string CountryCode,string  packCode, out string responseCode)
         {
             List<int> PlanID = PlanIDs.ToIntegerList();
             PlanID = PlanID.Distinct().ToList();

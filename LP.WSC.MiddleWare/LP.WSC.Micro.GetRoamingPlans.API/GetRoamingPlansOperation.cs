@@ -210,7 +210,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
             return Response;
         }
 
-        public SubscripeRoamingResponse subscription(string PlanIDs, string CountryCode)
+        public SubscripeRoamingResponse subscription(string PlanIDs, string CountryCode,string packCode)
         {
             SubscripeRoamingResponse Response = new SubscripeRoamingResponse();
 
@@ -235,7 +235,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
 
             GetRoamingPlans getPlansObj = new GetRoamingPlans();
             string responseCode = "0";
-            Response = getPlansObj.subscription(PlanIDs, CountryCode, out responseCode);
+            Response = getPlansObj.subscription(PlanIDs, CountryCode, packCode , out responseCode);
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else if (responseCode == "-1")
