@@ -8,6 +8,12 @@ using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.DataContract.GetLookUps
 {
+    public class CountryTranslation
+    {
+        public string Name { set; get; }
+        public string ISO3 { set; get; }
+        public string Language { set; get; }
+    }
  
     [Serializable]
     [DataContract]
@@ -43,7 +49,8 @@ namespace LP.WSC.Micro.DataContract.GetLookUps
         [DataMember]
         public decimal RoamingRatesCalls { set; get; }
 
-
+        [DataMember]
+        public object[] Translations { set; get; }
 
     }
 
