@@ -387,7 +387,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
         }
         [Route("subscription")]
         [HttpPost]
-        public SubscripeRoamingResponse subscription(string PlanIDs, string CountryCode, string packCode)
+        public SubscripeRoamingResponse subscription(string PlanIDs, string CountryCode/*, string packCode*/)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "PlanIDs", PlanIDs }, { "CountryCode", CountryCode } };
@@ -399,7 +399,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
                 {
                     using (GetRoamingPlansOperation opration = new GetRoamingPlansOperation())
                     {
-                        returnParam = opration.subscription(PlanIDs, CountryCode, packCode = null);
+                        returnParam = opration.subscription(PlanIDs, CountryCode/*, packCode = null*/);
 
                         //returnParam.Response = new ResponseResult { Code = 8, IsSuccess = true };
 

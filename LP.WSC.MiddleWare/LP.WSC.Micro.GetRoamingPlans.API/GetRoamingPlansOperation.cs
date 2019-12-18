@@ -210,7 +210,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
             return Response;
         }
 
-        public SubscripeRoamingResponse subscription(string PlanIDs, string CountryCode,string packCode)
+        public SubscripeRoamingResponse subscription(string PlanIDs, string CountryCode/*,string packCode*/)
         {
             SubscripeRoamingResponse Response = new SubscripeRoamingResponse();
 
@@ -235,15 +235,15 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
 
             GetRoamingPlans getPlansObj = new GetRoamingPlans();
             string responseCode = "0";
-            Response = getPlansObj.subscription(PlanIDs, CountryCode, packCode , out responseCode);
+            Response = getPlansObj.subscription(PlanIDs, CountryCode, /*packCode,*/ out responseCode);
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else if (responseCode == "-1")
                 Response.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
             else if (responseCode == "-2")
                 Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-            else if (responseCode == "001")
-                Response.Response = (new ValidationMsg())[ResponseCode.UnexpectedErrorCRM].Result;
+            else if (responseCode == "015")
+                Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
             else
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
