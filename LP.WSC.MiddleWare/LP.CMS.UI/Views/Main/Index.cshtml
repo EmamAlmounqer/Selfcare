@@ -1,0 +1,37 @@
+﻿@model List<object>
+@{
+    ViewBag.Title = CommonWords.lnk_Home;
+}
+
+<link href="@Url.Content("~/Content/plugins/fullcalendar.css")" rel="stylesheet" type="text/css" />
+<link href="@Url.Content("~/Content/plugins/fullcalendar.print.css")" rel="stylesheet" type="text/css" />
+<script src="@Url.Content("~/Scripts/plugins/fullcalendar.min.js")"></script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var suitableHeight = $(window).height() - 200;
+        $('#calendar').fullCalendar({
+            height: suitableHeight, editable: false,
+            events: @Html.Raw(Json.Encode(Model)),
+            header: { center: 'title', right: 'prev,next today' ,left:''},//month,agendaWeek,agendaDay
+            monthNames: ['@CommonWords.January', '@CommonWords.February', '@CommonWords.March', '@CommonWords.April', '@CommonWords.May', '@CommonWords.June', '@CommonWords.July', '@CommonWords.August', '@CommonWords.September', '@CommonWords.October', '@CommonWords.November', '@CommonWords.December'],
+            viewRender: function (view, element) {
+                setTimeout(function () { $('#calendar').find('a.fc-event').attr('target', '_blank');}, 200);
+            },
+        });
+    });
+</script>
+
+<style type="text/css">
+    #calendar {
+        width: 100%;
+        margin: 0 auto;
+    }
+</style>
+<h3 class="page-header">
+@CommonWords.Calendar
+</h3>
+<div class="widget" id="Calendardiv">
+    <div id="calendar">
+    </div>
+</div>
