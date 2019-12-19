@@ -165,17 +165,20 @@
     <Compile Include="ConnectedUsers.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="ContentManagementModel.Context.cs" />
-    <Compile Include="ContentManagementModel.cs" />
-    <Compile Include="ContentManagementModel.Designer.cs">
-      <DependentUpon>ContentManagementModel.edmx</DependentUpon>
+    <Compile Include="ContentManagementModel.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
+      <DependentUpon>ContentManagementModel.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="ContentManagementModel1.cs">
+    <Compile Include="ContentManagementModel.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>ContentManagementModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ContentManagementModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ContentManagementModel.edmx</DependentUpon>
     </Compile>
     <Compile Include="Countries.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -792,9 +795,15 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="ContentManagementModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>ContentManagementModel.edmx</DependentUpon>
+      <LastGenOutput>ContentManagementModel.Context.cs</LastGenOutput>
+    </Content>
     <Content Include="ContentManagementModel.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>ContentManagementModel1.cs</LastGenOutput>
+      <DependentUpon>ContentManagementModel.edmx</DependentUpon>
+      <LastGenOutput>ContentManagementModel.cs</LastGenOutput>
     </Content>
     <Content Include="CreditTransferModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>

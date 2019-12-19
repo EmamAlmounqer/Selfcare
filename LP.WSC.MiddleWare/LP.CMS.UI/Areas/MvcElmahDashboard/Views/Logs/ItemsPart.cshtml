@@ -1,0 +1,41 @@
+@model LP.CMS.UI.Areas.MvcElmahDashboard.Models.Logs.ItemsModel
+@{
+    Layout = null;
+    var dateFormat = "DD/MM/YY"; // System.Threading.Thread.CurrentThread.CurrentCulture.DateTimeFormat.ShortDatePattern.Replace("yyyy", "yy").ToUpperInvariant();
+    var timeFormat = "hh:mm:ss";
+}
+
+@foreach (var item in Model.Items)
+{
+    <a id="i@(item.Sequence)" class="hidden" href="@(Url.Action("Details", new { id = item.ErrorId }))" data-href="@(Url.Action("Details", new { id = item.ErrorId }))?application={application}&host={host}&source={source}&type={type}&search={search}">@(item.Sequence)</a>
+    <tr data-forward-click="A#i@(item.Sequence)" style="cursor: pointer;">
+        <td>
+            <a href="@(Url.Action("Details", new { id = item.ErrorId }))?application={application}&host={host}&source={source}&type={type}&search={search}">
+                @(item.Sequence)
+            </a>
+            <br /><small class="text-muted">@(item.RowNum)</small>
+        </td>
+        <td>
+            <span data-utctime="@(item.TimeUtc.Epoch())" data-format="@(dateFormat)">
+                @(item.TimeUtc.ToString()) (UTC)
+            </span>
+            <br />
+            <span class="floating-above"><small class="text-muted">@(item.TimeAgoText)</small></span>
+            <br />
+        </td>
+        <td>
+            <span data-utctime="@(item.TimeUtc.Epoch())" data-format="@(timeFormat)">
+                @(item.TimeUtc.ToString()) (UTC)
+            </span>
+
+        </td>
+
+        <td>@item.Host</td>
+        <td>@item.Source</td>
+        <td>@item.StatusCode</td>
+        <td>@item.HumanType</td>
+        <td>@item.Message </td>
+        <td>@item.User</td>
+        <td>@item.Application</td>
+    </tr>
+}
