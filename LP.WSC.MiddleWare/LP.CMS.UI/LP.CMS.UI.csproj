@@ -222,6 +222,7 @@
     <Content Include="Content\fancybox\jquery.fancybox.css" />
     <Content Include="Content\fancybox\jquery.fancybox.development.css" />
     <Content Include="Content\fonts\fontawesome-webfont.svg" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Content\fonts\Simple-Line-Icons.svg" />
     <Content Include="Content\images\favicon.ico" />
     <Content Include="Content\images\loaderajax.gif" />
@@ -341,6 +342,7 @@
     <Compile Include="Areas\MvcElmahDashboard\Models\Logs\ItemsModel.cs" />
     <Compile Include="Areas\MvcElmahDashboard\Models\Logs\PrevNextRequest.cs" />
     <Compile Include="Areas\MvcElmahDashboard\MvcElmahDashboardAreaRegistration.cs" />
+    <Compile Include="Controllers\CMSControllers\CountryListController.cs" />
     <Compile Include="Controllers\Common\BaseController.cs" />
     <Compile Include="Controllers\Common\BaseElmahController.cs" />
     <Compile Include="Controllers\Common\CombosController.cs" />
@@ -372,6 +374,7 @@
     <Compile Include="Helpers\SignalR\SignalRHelper.cs" />
     <Compile Include="Helpers\TransactionScopeHelper.cs" />
     <Compile Include="Helpers\WebApiConfig.cs" />
+    <Compile Include="Models\CountryListModel.cs" />
     <Compile Include="Models\AdminUserModel.cs" />
     <Compile Include="Models\_CustomClasses\CMSError.cs" />
     <Compile Include="Models\_CustomClasses\CurrentAdmin.cs" />
@@ -456,6 +459,9 @@
     <Content Include="Areas\MvcElmahDashboard\Views\Shared\_styles.cshtml" />
     <Content Include="Areas\MvcElmahDashboard\Views\web.config" />
     <Content Include="Areas\MvcElmahDashboard\Views\_ViewStart.cshtml" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="Content\fonts\glyphicons-halflings-regular.woff" />
     <None Include="packages.config" />
     <Content Include="Views\Shared\EditorTemplates\ComboBox.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\DateTime.cshtml" />
@@ -480,6 +486,7 @@
     <Content Include="Views\Web.config" />
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Scripts\plugins\bootstrap.min.js.map" />
+    <Content Include="Views\CountryList\Index.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

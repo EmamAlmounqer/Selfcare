@@ -5,15 +5,18 @@
     string rightClass = direction == "rtl" ? "mr-auto" : "ml-auto";
 }
 <footer class="app-footer">
-    <div class="@leftClass">
+    @*<div class="@leftClass">
         <span>
             @DateTime.Now.Year
             <span>&copy;</span>
             @CommonWords.SystemTitle
         </span>
-    </div>
-    @*<div class="@rightClass">
-        <span>Powered by</span>
-        <a target="_blank" href="https://www.linkedin.com/in/eng-osama-badarneh-4a16b4b2/">Eng. Osama Badarneh</a>
     </div>*@
+    <div class="@rightClass">
+        <span>
+            @CommonWords.SystemTitle
+            <span>&copy;</span>
+            @DateTime.Now.Year
+        </span>
+    </div>
 </footer>
