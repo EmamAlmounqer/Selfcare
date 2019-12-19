@@ -88,7 +88,7 @@ namespace LP.CMS.UI.Helpers.kendo
             attributes.Add("gridtitle", modelName);
             Kendo.Mvc.UI.Fluent.GridBuilder<T> grid = CreateBasicKendoGrid<T>(helper, true, Height);
             grid.DataSource(dataSource => dataSource.Ajax().ServerOperation(true).PageSize(PageSize)
-            .Events(x => x.RequestEnd("eKendo.listGrid.requestEndEvent")))
+            .Events(x => x.RequestEnd("eKendo.listGrid.requestEndEvent").RequestStart("eKendo.listGrid.requestStartEvent")))
             .HtmlAttributes(attributes);
             grid.AutoBind(true).Events(ev => ev
               .Save("eKendo.listGrid.saveEvent")
@@ -102,27 +102,28 @@ namespace LP.CMS.UI.Helpers.kendo
             {
                 grid.Columns(x => x.Command(c =>
                 {
-                    c.Edit().Text(" ").UpdateText(" ").CancelText(" ");
+                    c.Edit().Text(Resources.CommonWords.EditAction).UpdateText(Resources.CommonWords.UpdateText).CancelText(Resources.CommonWords.CancelAction);
                     c.Custom("CustomDelete").Text(DeleteBtnIcon).HtmlAttributes(DeleteButtonAttributes(modelName));
-                }).Width(100));
+                }));
             }
             else if (deleteBtn && !updateBtn)
             {
                 grid.Columns(x => x.Command(c =>
                 {
-                    c.Edit().Text("").HtmlAttributes(new { style = "display:none;" }).UpdateText(" ").CancelText(" ");
+                    c.Edit().Text(Resources.CommonWords.EditAction).HtmlAttributes(new { style = "display:none;" }).UpdateText(Resources.CommonWords.UpdateText).CancelText(Resources.CommonWords.CancelAction);
                     c.Custom("CustomDelete").Text(DeleteBtnIcon).HtmlAttributes(DeleteButtonAttributes(modelName));
-                }).Width(100));
+                }));
             }
             else if (updateBtn && !deleteBtn)
             {
-                grid.Columns(x => x.Command(c => { c.Edit().Text(" ").UpdateText(" ").CancelText(" "); }).Width(65));
+                grid.Columns(x => x.Command(c => { c.Edit().Text(Resources.CommonWords.EditAction).UpdateText(Resources.CommonWords.UpdateText).CancelText(Resources.CommonWords.CancelAction); }));
             }
             //buid toolbar--------------------------------------------------------------------------------
             string template = "";
             if (addBtn)
             {
-                template += "<button title='" + Resources.CommonWords.CreateAction + "' class='k-button k-grid-add' type='button'><span  class='k-icon k-add'></span></button>";
+                template += "<a role='button' class='k-button k-button-icontext k-grid-add' href='#'><span class='k-icon k-i-plus'></span>" + Resources.CommonWords.CreateAction + "</a>";
+                //template += "<button title='" + Resources.CommonWords.CreateAction + "' class='k-button k-grid-add' type='button'><span  class='k-icon k-add'></span>" + Resources.CommonWords.CreateAction + "</button>";
             }
             if (clearFilter)
             {
@@ -350,7 +351,7 @@ namespace LP.CMS.UI.Helpers.kendo
             return result;
         }
 
-        public static string DeleteBtnIcon { get { return "<span class=\"glyphicon glyphicon-trash\"></span>"; } }
+        public static string DeleteBtnIcon { get { return "<span class=\"glyphicon glyphicon-trash\"></span>"+ Resources.CommonWords.DeleteAction; } }
         public static string ViewBtnIcon { get { return "<span class=\"glyphicon glyphglyphicon glyphicon-eye-open\"></span>"; } }
 
         public static string EditBtnIcon { get { return "<span class=\"glyphicon glyphglyphicon glyphicon-edit\"></span>"; } }

@@ -3,21 +3,21 @@
         <ul class="nav">
             <li class="nav-item">
                 <a class="nav-link" href="@Url.Action("Index", "CountryList")">
-                    <img src="@Url.Content("~/content/images/menu/lesson.png")" /> Countries
+                    <img src="@Url.Content("~/content/images/menu/countriesicon.png")" /> @FieldsDictionary.SystemCountries
                 </a>
             </li>
 
             <li class="nav-item">
-                <a class="nav-link" href="@Url.Action("Index", "Section")">
-                    <img src="@Url.Content("~/content/images/menu/ui.png")" /> System Languages
+                <a class="nav-link" href="@Url.Action("Index", "SystemLanguage")">
+                    <img src="@Url.Content("~/content/images/menu/languagesicon.png")" /> @FieldsDictionary.SystemLanguages
                 </a>
             </li>
 
-            <li class="nav-item">
+            @*<li class="nav-item">
                 <a class="nav-link" href="@Url.Action("Index", "Grade")">
-                    <img src="@Url.Content("~/content/images/menu/forms.png")" /> Countries Dictionary
+                    <img src="@Url.Content("~/content/images/menu/languagesicon.png")" /> Countries Dictionary
                 </a>
-            </li>
+            </li>*@
         </ul>
     </nav>
     <button class="sidebar-minimizer brand-minimizer" type="button"></button>

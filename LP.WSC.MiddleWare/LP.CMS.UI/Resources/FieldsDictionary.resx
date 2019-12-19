@@ -138,4 +138,25 @@
   <data name="CountryName" xml:space="preserve">
     <value>Country Name</value>
   </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="LanguageCode" xml:space="preserve">
+    <value>Language Code</value>
+  </data>
+  <data name="LanguageID" xml:space="preserve">
+    <value>Language ID</value>
+  </data>
+  <data name="LanguageName" xml:space="preserve">
+    <value>Language Name</value>
+  </data>
+  <data name="Languages" xml:space="preserve">
+    <value>Languages</value>
+  </data>
+  <data name="SystemCountries" xml:space="preserve">
+    <value>System Countries</value>
+  </data>
+  <data name="SystemLanguages" xml:space="preserve">
+    <value>System Languages</value>
+  </data>
 </root>

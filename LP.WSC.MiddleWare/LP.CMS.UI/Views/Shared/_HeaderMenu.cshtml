@@ -2,7 +2,7 @@
    string lang = LangService.GetLanguageFromCookie();
 }
 <header class="app-header navbar">
-    <img src="@Url.Content("~/content/images/logo.jpg")" width="200" height="53">
+    <img src="@Url.Content("~/content/images/logo.jpg")" width="200" height="53" style="margin-left: -1px;">
     <button class="navbar-toggler sidebar-toggler d-lg-none mr-auto" type="button" data-toggle="sidebar-show">
         <span class="navbar-toggler-icon"></span>
     </button>
@@ -28,7 +28,7 @@
             </button>*@
         @*<a class="nav-link" href="@Url.Action("Logout", "Main")"><span id="TopMenuItemUserName" class="led-blue">@CurrentUser.Info.Name</span>  @CommonWords.Logout</a>*@
 
-        <ul class="nav navbar-nav" style="margin-right:10px;">
+        <ul class="nav navbar-nav" style="margin-right: 10px;">
             <li class="nav-item dropdown">
                 <a class="nav-link" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false"><span id="TopMenuItemUserName" class="led-blue">@CurrentUser.Info.Name</span></a>
                 <div class="dropdown-menu dropdown-menu-right">

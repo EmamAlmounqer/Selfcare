@@ -60,7 +60,7 @@ namespace LP.CMS.UI.Controllers
 			CountryList entity = DC<CountryList>.GetByID(x => x.CountryID == model.CountryID);
 			if (entity == null)
 			{
-				return Json(CMSError.AlreadyDeleted("CountryList"));
+				return Json(CMSError.AlreadyDeleted("Country"));
 			}
 			CMSError error = null;
 			DC<CountryList>.Delete(entity, out error);

@@ -233,10 +233,12 @@
     <Content Include="Content\images\loading4.gif" />
     <Content Include="Content\images\logo.jpg" />
     <Content Include="Content\images\menu\admin.png" />
+    <Content Include="Content\images\menu\countriesicon.png" />
     <Content Include="Content\images\menu\dashboard.png" />
     <Content Include="Content\images\menu\forms.png" />
     <Content Include="Content\images\menu\grade-icon.png" />
     <Content Include="Content\images\menu\Graph-2.png" />
+    <Content Include="Content\images\menu\languagesicon.png" />
     <Content Include="Content\images\menu\lesson.png" />
     <Content Include="Content\images\menu\messages.png" />
     <Content Include="Content\images\menu\other.png" />
@@ -342,6 +344,7 @@
     <Compile Include="Areas\MvcElmahDashboard\Models\Logs\ItemsModel.cs" />
     <Compile Include="Areas\MvcElmahDashboard\Models\Logs\PrevNextRequest.cs" />
     <Compile Include="Areas\MvcElmahDashboard\MvcElmahDashboardAreaRegistration.cs" />
+    <Compile Include="Controllers\CMSControllers\SystemLanguageController.cs" />
     <Compile Include="Controllers\CMSControllers\CountryListController.cs" />
     <Compile Include="Controllers\Common\BaseController.cs" />
     <Compile Include="Controllers\Common\BaseElmahController.cs" />
@@ -374,6 +377,7 @@
     <Compile Include="Helpers\SignalR\SignalRHelper.cs" />
     <Compile Include="Helpers\TransactionScopeHelper.cs" />
     <Compile Include="Helpers\WebApiConfig.cs" />
+    <Compile Include="Models\SystemLanguageModel.cs" />
     <Compile Include="Models\CountryListModel.cs" />
     <Compile Include="Models\AdminUserModel.cs" />
     <Compile Include="Models\_CustomClasses\CMSError.cs" />
@@ -487,6 +491,7 @@
     <Content Include="Views\_ViewStart.cshtml" />
     <Content Include="Scripts\plugins\bootstrap.min.js.map" />
     <Content Include="Views\CountryList\Index.cshtml" />
+    <Content Include="Views\SystemLanguage\Index.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

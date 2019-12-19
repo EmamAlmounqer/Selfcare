@@ -122,5 +122,68 @@ namespace LP.CMS.UI.Resources {
                 return ResourceManager.GetString("CountryName", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Language.
+        /// </summary>
+        public static string Language {
+            get {
+                return ResourceManager.GetString("Language", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Language Code.
+        /// </summary>
+        public static string LanguageCode {
+            get {
+                return ResourceManager.GetString("LanguageCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Language ID.
+        /// </summary>
+        public static string LanguageID {
+            get {
+                return ResourceManager.GetString("LanguageID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Language Name.
+        /// </summary>
+        public static string LanguageName {
+            get {
+                return ResourceManager.GetString("LanguageName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Languages.
+        /// </summary>
+        public static string Languages {
+            get {
+                return ResourceManager.GetString("Languages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to System Countries.
+        /// </summary>
+        public static string SystemCountries {
+            get {
+                return ResourceManager.GetString("SystemCountries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to System Languages.
+        /// </summary>
+        public static string SystemLanguages {
+            get {
+                return ResourceManager.GetString("SystemLanguages", resourceCulture);
+            }
+        }
     }
 }

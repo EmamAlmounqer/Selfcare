@@ -1,8 +1,8 @@
 ﻿<h3 class="page-header">
-	<a href="@Url.Action("Index","Main")">@CommonWords.lnk_Home</a> > @FieldsDictionary.Countries
+	<a href="@Url.Action("Index","Main")">@CommonWords.lnk_Home</a> > @FieldsDictionary.SystemCountries
 </h3>
-@(Html.CMSListGrid<CountryListModel>(FieldsDictionary.Countries)
-.Name("CountryListGrid").DataSource(dataSource => dataSource.Ajax()
+@(Html.CMSListGrid<CountryListModel>(FieldsDictionary.Country)
+.Name("CountryListGrid").DataSource(dataSource => dataSource.Ajax().Sort(s=>s.Add("CountryID").Descending())
 .Read(read => read.Action("CountryListGridRead", "CountryList"))
 .Update(update => update.Action("CountryListGridUpdate", "CountryList"))
 .Create(insert => insert.Action("CountryListGridCreate", "CountryList"))
