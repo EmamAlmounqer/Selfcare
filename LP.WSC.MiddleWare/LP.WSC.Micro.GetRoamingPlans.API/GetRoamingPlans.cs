@@ -380,7 +380,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                         RoamingPack = new RoamingPack
                         {
                             Code = AvailablePlan.PredefinedPlanNameEn,
-                            Validity = AvailablePlan.Validity.ToString(),
+                            Validity = AvailablePlan.Validity.ToWSCFormat(),
                             Price = AvailablePlan.PlanPrice.TotalCost,
                             ZonesIDs = ZoneIds.Distinct().ToList(),
                             Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
@@ -474,7 +474,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                                 SubscriptionID = CustomerService.SubscriptionId,
                                 Type = (int)CustomerService.ServiceType == Plantypes.FirstOrDefault(p => p.ID == (int)CustomerService.ServiceType).ID ? Plantypes.FirstOrDefault(p => p.ID == (int)CustomerService.ServiceType).Name.ToString().Replace("_", "-") : CustomerService.ServiceType.ToString().Replace("_", "-"),
                                 Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(CustomerService.MeasurementUnit) : orignalUnit,
-                                Used = CustomerService.UsedBalance.ToString(),
+                                Used = CustomerService.UsedBalance,
                                 Validity = CustomerService.ExpiresOn.ToWSCFormat(),
                                 VATPercentage = CustomerService.VATPercentage,
                                 Value = string.IsNullOrEmpty(orignalSize.ToString()) ? CustomerService.InitialBalance : orignalSize,
@@ -493,7 +493,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                         Code = PredefinedPlan.PredefinedPlanNameEn,
                         Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),  
                         ExpiryDate = PredefinedPlan.Validity.ToWSCFormat(),
-                        Validity = PredefinedPlan.Validity.ToString(),
+                        Validity = PredefinedPlan.Validity.ToWSCFormat(),
                         Price = PredefinedPlan.PlanPrice.NetCost,
                         ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x=>x.ZoneIds).ToList(),
                         Services = services
@@ -517,7 +517,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
             }
         }
 
-        public SubscripeRoamingResponse subscription(string PlanIDs, string CountryCode,/*string  packCode,*/ out string responseCode)
+        public SubscripeRoamingResponse subscription(string PlanIDs, string CountryCode,string  packCode, out string responseCode)
         {
             List<int> PlanID = PlanIDs.ToIntegerList();
             PlanID = PlanID.Distinct().ToList();

@@ -156,7 +156,7 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         [DataMember]
         public long Remaining { get; set; }
         [DataMember]
-        public string Used { get; set; }
+        public float Used { get; set; }
         [DataMember]
         public string RemainingUnit { get; set; }
         [DataMember]
