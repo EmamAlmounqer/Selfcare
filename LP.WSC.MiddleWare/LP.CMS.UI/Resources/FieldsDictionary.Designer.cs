@@ -169,6 +169,15 @@ namespace LP.CMS.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Localized Name.
+        /// </summary>
+        public static string LocalizedName {
+            get {
+                return ResourceManager.GetString("LocalizedName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to System Countries.
         /// </summary>
         public static string SystemCountries {

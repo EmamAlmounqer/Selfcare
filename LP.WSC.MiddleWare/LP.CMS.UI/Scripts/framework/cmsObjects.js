@@ -2004,6 +2004,7 @@ var eKendo = {
         },
     },
     listGrid: {
+
         editEvent: function (e) {
             //Rename Editable Grid Column IDs on Grid Edit mode-----------
             var grid = e.sender; var gridReference = grid.element.attr('id') + '_'; grid.currentIndex = e.container.index();
@@ -2023,11 +2024,16 @@ var eKendo = {
             var grid = e.sender; var gridReference = grid.element.attr('id') + '_'; grid.currentIndex = e.row.index();
             if ($.isFunction((window[gridReference + 'beforeDelete']))) window[gridReference + 'beforeDelete'](e.model);
         },
-        requestStartEvent: function (e) {
-            $("div.k-grid-content").busyIndicator(true);
+        gridErrorHandler: function (e) {
+            cmsAlertify.alert(e.xhr.responseText, null, 'Error Code: ' + e.xhr.status);
         },
-        requestEndEvent: function (e) { 
-            $("div.k-grid-content").busyIndicator(false);
+        requestStartEvent: function (e) {
+            var gridID = e.sender.options.transport.read.url.split('/')[2].replace('Read', '');
+            $('#' + gridID).find("div.k-grid-content:first").busyIndicator(true);
+        },
+        requestEndEvent: function (e) {
+            var gridID = e.sender.options.transport.read.url.split('/')[2].replace('Read', '');
+            $('#' + gridID).find("div.k-grid-content:first").busyIndicator(false);
             if (e.type == "destroy") {
                 if (e.response != "success") { alert(e.response.Msg); e.sender.read(); }
                 else cmsAlertify.success(String.format(JSDict.Messages.DeleteMessage, e.sender.modelName));
@@ -2146,7 +2152,6 @@ var eKendo = {
                 eKendo.grid.columns.resizeWidth(grid);
             }
         },
-
         getExpectedIDValues: function (gridID) {
             var grid = $('#' + gridID).data('kendoGrid'); if (!grid) return "";
             var fieldValues = [];

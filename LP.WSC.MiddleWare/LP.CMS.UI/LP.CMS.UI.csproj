@@ -377,6 +377,7 @@
     <Compile Include="Helpers\SignalR\SignalRHelper.cs" />
     <Compile Include="Helpers\TransactionScopeHelper.cs" />
     <Compile Include="Helpers\WebApiConfig.cs" />
+    <Compile Include="Models\CountryDictionaryModel.cs" />
     <Compile Include="Models\SystemLanguageModel.cs" />
     <Compile Include="Models\CountryListModel.cs" />
     <Compile Include="Models\AdminUserModel.cs" />

@@ -26,6 +26,17 @@ namespace LP.CMS.UI.Controllers
 			return Json(query.ToDataSourceResult(request));
 		}
 
+		public ActionResult CountryDictionaryGridRead([DataSourceRequest] DataSourceRequest request, int ID)
+		{
+			IQueryable<CountryDictionaryModel> query = DC<CountryDictionary>.Query(x => x.CountryID == ID).Select(a => new CountryDictionaryModel
+			{
+				ID = a.ID,
+				Language = a.SystemLanguage.LanguageName,
+				LocalizedName = a.LocalizedName
+			});
+			return Json(query.ToDataSourceResult(request));
+		}
+
 		public ActionResult CountryListGridCreate([DataSourceRequest] DataSourceRequest request, CountryListModel model)
 		{
 			if (DC<CountryList>.Query(x => x.CountryName == model.CountryName).Any())

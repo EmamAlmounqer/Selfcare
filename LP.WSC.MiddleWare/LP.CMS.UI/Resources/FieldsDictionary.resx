@@ -153,6 +153,9 @@
   <data name="Languages" xml:space="preserve">
     <value>Languages</value>
   </data>
+  <data name="LocalizedName" xml:space="preserve">
+    <value>Localized Name</value>
+  </data>
   <data name="SystemCountries" xml:space="preserve">
     <value>System Countries</value>
   </data>
