@@ -28,51 +28,59 @@ namespace LP.CMS.UI.Controllers
 		{
 			if (DC<SystemLanguage>.Query(x => x.LanguageName == model.LanguageName).Any())
 			{
-				return Json(CMSError.FieldExistsError("LanguageName"));
+				ModelState.AddModelError("Error", CMSError.FieldExistsErrorMsg("LanguageName"));
 			}
 			if (DC<SystemLanguage>.Query(x => x.LanguageCode == model.LanguageCode).Any())
 			{
-				return Json(CMSError.FieldExistsError("LanguageCode"));
+				ModelState.AddModelError("Error", CMSError.FieldExistsErrorMsg("LanguageCode"));
 			}
-			CMSError error = null;
-			SystemLanguage entity = new SystemLanguage();
-			entity.LanguageCode = model.LanguageCode;
-			entity.LanguageName = model.LanguageName;
-			DC<SystemLanguage>.Insert(entity, out error);
-			if (error != null) return Json(error);
+			if (ModelState.IsValid)
+			{
+				CMSError error = null;
+				SystemLanguage entity = new SystemLanguage();
+				entity.LanguageCode = model.LanguageCode;
+				entity.LanguageName = model.LanguageName;
+				DC<SystemLanguage>.Insert(entity, out error);
+				model.LanguageID = entity.LanguageID;
+				if (error != null) ModelState.AddModelError("Error", error.Msg);
+			}
 			return Json(new[] { model }.ToDataSourceResult(request, ModelState));
 		}
 
 		public ActionResult SystemLanguageGridDestroy([DataSourceRequest] DataSourceRequest request, SystemLanguageModel model)
 		{
 			SystemLanguage entity = DC<SystemLanguage>.GetByID(x => x.LanguageID == model.LanguageID);
-			if (entity == null)
-			{
-				return Json(CMSError.AlreadyDeleted("Language"));
-			}
-			CMSError error = null;
-			DC<SystemLanguage>.Delete(entity, out error);
-			if (error == null) return Json("success");
-			return Json(error);
+			if (entity == null) return Json(CMSError.AlreadyDeletedMsg("Language"));
+			CMSError error = null; DC<SystemLanguage>.Delete(entity, out error);
+			if (error == null) return Json("success"); return Json(error.Msg);
 		}
 
 		public ActionResult SystemLanguageGridUpdate([DataSourceRequest] DataSourceRequest request, SystemLanguageModel model)
 		{
 			if (DC<SystemLanguage>.Query(x => x.LanguageName == model.LanguageName && x.LanguageID != model.LanguageID).Any())
 			{
-				return Json(CMSError.FieldExistsError("LanguageName"));
+				ModelState.AddModelError("Error", CMSError.FieldExistsErrorMsg("LanguageName"));
 			}
 			if (DC<SystemLanguage>.Query(x => x.LanguageCode == model.LanguageCode && x.LanguageID != model.LanguageID).Any())
 			{
-				return Json(CMSError.FieldExistsError("LanguageCode"));
+				ModelState.AddModelError("Error", CMSError.FieldExistsErrorMsg("LanguageCode"));
 			}
-			CMSError error = null;
-			SystemLanguage entity = DC<SystemLanguage>.GetByID(x => x.LanguageID == model.LanguageID);
-			if (entity == null) return Json(CMSError.AlreadyDeleted("Language"));
-			entity.LanguageCode = model.LanguageCode;
-			entity.LanguageName = model.LanguageName;
-			DC<SystemLanguage>.Update(entity, out error);
-			if (error != null) return Json(error);
+			if (ModelState.IsValid)
+			{
+				CMSError error = null;
+				SystemLanguage entity = DC<SystemLanguage>.GetByID(x => x.LanguageID == model.LanguageID);
+				if (entity == null)
+				{
+					ModelState.AddModelError("Error", CMSError.AlreadyDeletedMsg("Language"));
+				}
+				else
+				{
+					entity.LanguageCode = model.LanguageCode;
+					entity.LanguageName = model.LanguageName;
+					DC<SystemLanguage>.Update(entity, out error);
+					if (error != null) ModelState.AddModelError("Error", error.Msg);
+				}
+			}
 			return Json(new[] { model }.ToDataSourceResult(request, ModelState));
 		}
 	}

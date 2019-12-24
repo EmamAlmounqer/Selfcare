@@ -8,7 +8,7 @@
 		[DisplayName("CountryID")]
 		public int CountryID { get; set; }
 
-		[DisplayName("LanguageID")]
+		[DisplayName("Language")]
 		public int LanguageID { get; set; }
 
 		[DisplayName("Language")]

@@ -24,6 +24,7 @@ namespace LP.CMS.UI.Helpers.kendo
 			  .Edit("eKendo.listGrid.editEvent")
 			  .Remove("eKendo.listGrid.deleteEvent")
 			  .DataBound("eKendo.listGrid.DataBoundEvent")
+			  .DataBinding("eKendo.listGrid.DataBindingEvent")
 			  .ColumnMenuInit("eKendo.grid.columns.initColumnMenu")
 		   );
 			//buid Command Buttons------------------------------------------------------------

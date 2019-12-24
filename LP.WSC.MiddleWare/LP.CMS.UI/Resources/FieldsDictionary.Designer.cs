@@ -88,6 +88,15 @@ namespace LP.CMS.UI.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Country Dictionary.
+        /// </summary>
+        public static string CountryDictionary {
+            get {
+                return ResourceManager.GetString("CountryDictionary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Country ID.
         /// </summary>
         public static string CountryID {

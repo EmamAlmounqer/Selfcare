@@ -126,6 +126,9 @@
   <data name="CountryCode" xml:space="preserve">
     <value>Country Code</value>
   </data>
+  <data name="CountryDictionary" xml:space="preserve">
+    <value>Country Dictionary</value>
+  </data>
   <data name="CountryID" xml:space="preserve">
     <value>Country ID</value>
   </data>

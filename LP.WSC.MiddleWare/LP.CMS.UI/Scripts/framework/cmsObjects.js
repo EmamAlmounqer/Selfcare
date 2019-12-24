@@ -2004,7 +2004,14 @@ var eKendo = {
         },
     },
     listGrid: {
-
+        toggleLoadingMask: function (dataSource, enable) {
+            var gridID = dataSource.options.transport.read.url.split('/')[2].replace('Read', '');
+            if (gridID.indexOf('?') != -1) {
+                var splittedId = gridID.split('?');
+                gridID = splittedId[0] + splittedId[1].split('=')[1];
+            }
+            $('#' + gridID).find("div.k-grid-content:first").busyIndicator(enable);
+        },
         editEvent: function (e) {
             //Rename Editable Grid Column IDs on Grid Edit mode-----------
             var grid = e.sender; var gridReference = grid.element.attr('id') + '_'; grid.currentIndex = e.container.index();
@@ -2014,8 +2021,21 @@ var eKendo = {
             $.each(e.container.find('input[data-role="numerictextbox"]'), function (i, input) { input.id = gridReference + input.name });
             if (grid.editable) $(grid.editable.element.find("input")[0]).focus(); grid.select(e.container);
             eKendo.grid.comboBox.readComboBoxInsideGrid(e); eKendo.grid.readDatePickerInsideGrid(e);
-            if (e.model.isNew()) { if ($.isFunction((window[gridReference + 'OnAdd']))) window[gridReference + 'OnAdd'](e); }
-            else { if ($.isFunction((window[gridReference + 'OnEdit']))) window[gridReference + 'OnEdit'](e); }
+            if (e.model.isNew()) {
+                e.container.find('a.k-plus').remove();
+                e.container.find('a.k-grid-update').html('<span class="k-icon k-i-plus"></span>' + JSDict.others.Add);
+                if ($.isFunction((window[gridReference + 'OnAdd']))) window[gridReference + 'OnAdd'](e);
+                var td = e.container.parent().parent().parent().parent().parent();
+                var nestedGrid = e.container.parent().parent().parent().parent();
+                if (nestedGrid && td.hasClass('k-detail-cell')) {
+                    var splittedID = nestedGrid.attr('id').split('Grid');
+                    var parentGrid = nestedGrid.parent().closest('div.k-grid').data('kendoGrid');
+                    e.model[parentGrid.dataSource.options.schema.model.id] = parseInt(splittedID[1]);
+                }
+            }
+            else {
+                if ($.isFunction((window[gridReference + 'OnEdit']))) window[gridReference + 'OnEdit'](e);
+            }
         },
         saveEvent: function (e) {
             if (e.model.dirty == false) { eKendo.listGrid.setSelectedRowAfterSave(e.sender.element.attr('id')); }
@@ -2025,26 +2045,42 @@ var eKendo = {
             if ($.isFunction((window[gridReference + 'beforeDelete']))) window[gridReference + 'beforeDelete'](e.model);
         },
         gridErrorHandler: function (e) {
-            cmsAlertify.alert(e.xhr.responseText, null, 'Error Code: ' + e.xhr.status);
+            if (e.status == "customerror" && e.errors) {
+                $.each(e.errors, function (name, value) {
+                    sweetalert2.error(value.errors[0]);
+                });
+            } else {
+                errorMsg = e.xhr.responseText.replace('body {font-family:"Verdana";font-weight:normal;font-size: .7em;color:black;}', '');
+                cmsAlertify.alert(errorMsg, null, 'Error Code: ' + e.xhr.status);
+            }
         },
         requestStartEvent: function (e) {
-            var gridID = e.sender.options.transport.read.url.split('/')[2].replace('Read', '');
-            $('#' + gridID).find("div.k-grid-content:first").busyIndicator(true);
+            eKendo.listGrid.toggleLoadingMask(e.sender, true);
         },
         requestEndEvent: function (e) {
-            var gridID = e.sender.options.transport.read.url.split('/')[2].replace('Read', '');
-            $('#' + gridID).find("div.k-grid-content:first").busyIndicator(false);
+            eKendo.listGrid.toggleLoadingMask(e.sender, false);
             if (e.type == "destroy") {
-                if (e.response != "success") { alert(e.response.Msg); e.sender.read(); }
-                else cmsAlertify.success(String.format(JSDict.Messages.DeleteMessage, e.sender.modelName));
-            } else if (e.type == "update") {
-                if (e.response.Msg) { alert(e.response.Msg); e.sender.read(); }
-                else cmsAlertify.success(String.format(JSDict.Messages.SavedMessage, e.sender.modelName));
-            } else if (e.type == "create") {
-                if (e.response.Msg) { alert(e.response.Msg); e.sender.read(); }
-                else { cmsAlertify.success(String.format(JSDict.Messages.SavedMessage, e.sender.modelName)); e.sender.read(); }
+                if (e.response == 'success') cmsAlertify.success(String.format(JSDict.Messages.DeleteMessage, e.sender.modelName));
+                else { e.sender.read(); sweetalert2.error(e.response); }
+                return;
             }
-            eKendo.listGrid.setSelectedRowAfterSave(e.sender.gridID);
+            if (e.response && e.response.Errors) { e.sender.hasError = true; return; }
+            if (e.type == "update") cmsAlertify.success(String.format(JSDict.Messages.SavedMessage, e.sender.modelName));
+            else if (e.type == "create") cmsAlertify.success(String.format(JSDict.Messages.SavedMessage, e.sender.modelName));
+            //if (e.type == "destroy") {
+            //    if (e.response != "success") { alert(e.response.Msg); e.sender.read(); }
+            //    else cmsAlertify.success(String.format(JSDict.Messages.DeleteMessage, e.sender.modelName));
+            //} else if (e.type == "update") {
+            //    if (e.response.Msg) { alert(e.response.Msg); e.sender.read(); }
+            //    else cmsAlertify.success(String.format(JSDict.Messages.SavedMessage, e.sender.modelName));
+            //} else if (e.type == "create") {
+            //    if (e.response.Msg) { alert(e.response.Msg); e.sender.read(); }
+            //    else { cmsAlertify.success(String.format(JSDict.Messages.SavedMessage, e.sender.modelName)); e.sender.read(); }
+            //}
+            //eKendo.listGrid.setSelectedRowAfterSave(e.sender.gridID);
+        },
+        DataBindingEvent: function (e) {
+            if (e.sender.dataSource.hasError == true) { e.sender.dataSource.hasError = null; e.preventDefault(); }
         },
         DataBoundEvent: function (e) {
             var grid = e.sender;
