@@ -915,6 +915,11 @@ namespace LP.WSC.Micro.Family.V2
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId);
                 if (registrationTbl != null && regId != -1)
                 {
+                    if (registrationTbl.Booked_Numbers.Count(x => x.ReservationStatus == (int)ReservationType.commit) >= MaximumCountOfCommitReservedNumbers)
+                    {
+                        responseCode = 9;
+                        return false;
+                    }
                     responseCode = Reserve(MSISDN, registrationTbl, Email, process, "en", db, true, out _bookingCode, out ReservationDate, true);
                     bookedNumber = GetUserInitialBookedNumbers(regId);
 

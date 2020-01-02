@@ -300,7 +300,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                             Validity = PredefinedPlan.Validity.ToWSCFormat(),
                             Price = PredefinedPlan.PlanPrice.TotalCost,
                             ZonesIDs = ZoneIds.Distinct().ToList(),
-                            Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z=>z.CountryCodeISO3).ToList(),
+                            Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
                             Services = RoamingPLans
 
                         };
@@ -427,12 +427,12 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
             List<DataAccess.PlanType> Plantypes = new List<DataAccess.PlanType>();
             SubscripedRoamingPLan Service = new SubscripedRoamingPLan();
             List<SubscripedRoamingPLan> services = new List<SubscripedRoamingPLan>();
+
             Plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_IN_ROM || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_OUT_ROM || x.ID == (int)LP.WSC.Core.Utilites.PlanType.SMS_ROM).ToList();
             //List<Service> ZonesIds;
             using (POPlanServices CurrentServicesclient = new POPlanServices())
             {
                 _customerSubscriptionInfo = CurrentServicesclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-
                 ListOfCustomerServices = _customerSubscriptionInfo.CustomerServices.Where(x => x.ServiceType == eServiceType.DATA_ROM || x.ServiceType == eServiceType.VOICE_OUT_ROM || x.ServiceType == eServiceType.VOICE_IN_ROM).ToList<CustomerService>();
                 List<int> planIds = ListOfCustomerServices.Select(x => x.CurrentServiceID).ToList();
                 PredefinedPlanList = CurrentServicesclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = 5, ProductCode = CurrentServicesclient.GetProductCode(regId) }, out resultCode);
@@ -444,17 +444,26 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
             {
                 foreach (var PredefinedPlan in PredefinedPlanList)
                 {
-                   // ListOfCustomerServices = ListOfCustomerServices.Where(x => PredefinedPlan.ServiceList.Select(z => z.Id).Contains(x.Id)).ToList();
+                    // ListOfCustomerServices = ListOfCustomerServices.Where(x => PredefinedPlan.ServiceList.Select(z => z.Id).Contains(x.Id)).ToList();
                     foreach (var CustomerService in ListOfCustomerServices)
                     {
                         var preplanIds = PredefinedPlan.ServiceList.Select(x => x.Id);
                         //ZonesIds = PredefinedPlan.ServiceList;
-                        
+
                         if (preplanIds.Contains(CustomerService.CurrentServiceID))
                         {
-                            
-                            orignalUnit = GetSizeType(CustomerService.InitialBalance).Type;
-                            RemainingUnit = GetSizeType(CustomerService.RemainingBalance).Type;
+                            if (CustomerService.ServiceType == eServiceType.DATA_ROM || CustomerService.ServiceType == eServiceType.DATA)
+                            {
+                                orignalUnit = GetSizeType(CustomerService.InitialBalance).Type;
+                                RemainingUnit = GetSizeType(CustomerService.RemainingBalance).Type;
+                            }
+                            else
+                            {
+                                CustomerService.RemainingBalance = ConvertMillisecondsToMinutes(CustomerService.RemainingBalance);
+                                RemainingUnit = "milliseconds";
+                            }
+                            //orignalUnit = GetSizeType(CustomerService.InitialBalance).Type;
+
                             double orignalSize = CustomerService.InitialBalance;
                             Service = new SubscripedRoamingPLan
                             {
@@ -467,13 +476,13 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                                 ExpiryDate = CustomerService.ExpiresOn.ToWSCFormat(),
                                 PausedRenewal = CustomerService.PausedRenewal,
                                 PriceVATExc = CustomerService.ServiceCostVATExc,
-                                ZoneID = CustomerService.ZoneID??0,
+                                ZoneID = CustomerService.ZoneID ?? 0,
                                 Remaining = CustomerService.RemainingBalance,
                                 RemainingUnit = string.IsNullOrEmpty(RemainingUnit) ? CustomerService.MeasurementUnit.ToString() : RemainingUnit,
                                 ResetDate = CustomerService.RenewalDate.ToWSCFormat(),
                                 SubscriptionID = CustomerService.SubscriptionId,
                                 Type = (int)CustomerService.ServiceType == Plantypes.FirstOrDefault(p => p.ID == (int)CustomerService.ServiceType).ID ? Plantypes.FirstOrDefault(p => p.ID == (int)CustomerService.ServiceType).Name.ToString().Replace("_", "-") : CustomerService.ServiceType.ToString().Replace("_", "-"),
-                                Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(CustomerService.MeasurementUnit) : orignalUnit,
+                                Unit =string.IsNullOrEmpty(orignalUnit) ? UnitMaping(CustomerService.MeasurementUnit) : orignalUnit,
                                 Used = CustomerService.UsedBalance,
                                 Validity = CustomerService.ExpiresOn.ToWSCFormat(),
                                 VATPercentage = CustomerService.VATPercentage,
@@ -482,27 +491,28 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
 
                             };
                             services.Add(Service);
+                            orignalUnit = string.Empty;
                         }
 
-                       
+
 
                     };
                     List<int> ZoneIds = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList();
                     RoamingPack = new SubscripedRoamingPack
                     {
                         Code = PredefinedPlan.PredefinedPlanNameEn,
-                        Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),  
+                        Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
                         ExpiryDate = PredefinedPlan.Validity.ToWSCFormat(),
                         Validity = PredefinedPlan.Validity.ToWSCFormat(),
                         Price = PredefinedPlan.PlanPrice.NetCost,
-                        ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x=>x.ZoneIds).ToList(),
+                        ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList(),
                         Services = services
 
                     };
                     RoamingPacks.Add(RoamingPack);
                     services = new List<SubscripedRoamingPLan>();
                 }
-                
+
                 Results.SubscripedRoamingPack = RoamingPacks;
                 responseCode = "000";
                 return Results;
@@ -517,13 +527,13 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
             }
         }
 
-        public SubscripeRoamingResponse subscription(string PlanIDs, string CountryCode,string  packCode, out string responseCode)
+        public SubscripeRoamingResponse subscription(string packCode, string CountryCode,/*string  packCode,*/ out string responseCode)
         {
-            List<int> PlanID = PlanIDs.ToIntegerList();
-            PlanID = PlanID.Distinct().ToList();
-            PlanID = PlanID.Where(p => p != -1 && p != 0).ToList();
+            List<int> PlanID = new List<int>();
+            //PlanID = PlanID.Distinct().ToList();
+            //PlanID = PlanID.Where(p => p != -1 && p != 0).ToList();
             ResultCode resultCode;
-
+            List<PredefinedPlan> PredefinedPlanList = new List<PredefinedPlan>();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             SubscripeRoamingResponse Results = new SubscripeRoamingResponse();
             string MSISDN = null;
@@ -539,7 +549,11 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
             }
             using (POPlanServices subscriptionclient = new POPlanServices())
             {
-                List<PaymentHistory> subscription = subscriptionclient.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { ProductCode = subscriptionclient.GetProductCode(regId), MSISDN = MSISDN }, ProcessAction = eProcessAction.DirectSubscribe, ServiceIds = PlanID, SkipSpendLimit = false, paymentMethod = Core.POPlanServices.ePaymentMethod.Wallet, CountryCode = CountryCode }, out resultCode);
+                PredefinedPlanList = subscriptionclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = 5, ProductCode = subscriptionclient.GetProductCode(regId) }, out resultCode);
+                PredefinedPlan _predefinedPlan = PredefinedPlanList.FirstOrDefault(x => x.PredefinedPlanNameEn == packCode);
+                PlanID = _predefinedPlan.ServiceList.Select(x => x.Id).ToList();
+
+                List<PaymentHistory> subscription = subscriptionclient.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { ProductCode = subscriptionclient.GetProductCode(regId), MSISDN = MSISDN }, ProcessAction = eProcessAction.DirectSubscribe, ServiceIds = PlanID, SkipSpendLimit = false, paymentMethod = Core.POPlanServices.ePaymentMethod.Wallet, CountryCode = CountryCode ?? null }, out resultCode);
                 if (resultCode.ErrorCode == "0")
                 {
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -580,6 +594,11 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                 return "bytes";
             }
             return string.Empty;
+        }
+
+        private long ConvertMillisecondsToMinutes(double milliseconds)
+        {
+            return Convert.ToInt64(milliseconds);//Convert.ToInt64(System.Math.Floor(TimeSpan.FromMilliseconds(milliseconds).TotalSeconds));
         }
     }
 }

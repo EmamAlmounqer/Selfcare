@@ -1807,7 +1807,7 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-349")]
         PlanAlreadyStopped,
 
-        [Description("Customer plan has active plan.")]
+        [Description("Customer has active plan.")]
         [WSCEnumAttribute("-350")]
         CustomerPlanHasActivePlan,
 
@@ -2345,9 +2345,171 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7131")]
         PromoNotValidAnyMore,
 
-        [Description("SIM has no attached promo")]
+        [Description("SIM has no attached promo.")]
         [WSCEnumAttribute("-7132")]
         SIMHasNoPromo,
+
+        [Description("Unable To Refill Counter.")]
+        [WSCEnumAttribute("-7134")]
+        UnableToRefillCounter,
+        //---------------------------------------------------------------------------Activation Errors-------------------------------------
+        [Description("Not Valid In Nobill.")]
+        [WSCEnumAttribute("-7135")]
+        NotValidInNobill,
+
+        [Description("IMS IN otValidInNobill.")]
+        [WSCEnumAttribute("-7137")]
+        IMSINotValidInNobill,
+
+        [Description("Invalid Customer Id.")]
+        [WSCEnumAttribute("-7138")]
+        InvalidCustomerId,
+
+        [Description("Sim / Kit already activated.")]
+        [WSCEnumAttribute("-7139")]
+        Kitalreadyactivated,
+
+        [Description("There is no available numbers at Nobill..!!")]
+        [WSCEnumAttribute("-7140")]
+        NoAvailableNumbersAtNobill,
+
+        [Description("Failed to get avilable numbers from nobill.")]
+        [WSCEnumAttribute("-7141")]
+        FailedToGetAvailableNumbersFromNobill,
+
+        [Description("Cannot activation SIM, associated subscription type is not found.")]
+        [WSCEnumAttribute("-7142")]
+        SimSubscriptionTypeIsNotFound,
+
+        [Description("Maximum number of Postpaid Basic subscriptions reached.")]
+        [WSCEnumAttribute("-7143")]
+        MaxNumberOfSubscriptionsReached,
+
+        [Description("Pre assigned number is not available at Nobill !!")]
+        [WSCEnumAttribute("-7144")]
+        PreAssignedMsisdnNIsNotAvailable,
+
+        [Description("ID not found in NIC.")]
+        [WSCEnumAttribute("-7145")]
+        IDNotFoundInNIC,
+
+        [Description("DeviceId not registered.")]
+        [WSCEnumAttribute("-7146")]
+        DeviceIdNotRegistered,
+
+        [Description("Not match NIC.")]
+        [WSCEnumAttribute("-7147")]
+        NotMatchNIC,
+
+        [Description("Semati Request Error.")]
+        [WSCEnumAttribute("-7148")]
+        SematiRequestError,
+
+        [Description("Invalid ID Number Format.")]
+        [WSCEnumAttribute("-7149")]
+        InvalidIdDigits,
+
+        [Description("Invalid ID Type.")]
+        [WSCEnumAttribute("-7150")]
+        InvalidIDType,
+
+        [Description("Invalid SIM Number.")]
+        [WSCEnumAttribute("-7151")]
+        InvalidSIMNumber,
+
+        [Description("Mobile Already Activated.")]
+        [WSCEnumAttribute("-7152")]
+        MobileAlreadyActivated,
+
+        [Description("Mobile number not found.")]
+        [WSCEnumAttribute("-7153")]
+        MobileNumberNotFound,
+
+        [Description("Mobile Number Activated With Different ID.")]
+        [WSCEnumAttribute("-7154")]
+        MobileNumberActivatedWithDifferentID,
+
+        [Description("No Active SIM Found For MobileNumber.")]
+        [WSCEnumAttribute("-7155")]
+        NoActiveSIMFoundForMobileNumber,
+
+        [Description("Minimum One Active SIM Should Remain.")]
+        [WSCEnumAttribute("-7156")]
+        MinimumOneActiveSIMShouldRemain,
+
+        [Description("The Activation already in progress.")]
+        [WSCEnumAttribute("-7157")]
+        ActivationAlreadyInProgress,
+
+        [Description("Kit is not a vaild Virgin Kit.")]
+        [WSCEnumAttribute("-7158")]
+        NotValidVirginKit,
+
+        [Description("Invalid Geo Location.")]
+        [WSCEnumAttribute("-7159")]
+        InvalidGeoLocation,
+
+        [Description("The Id type is restricted for this activation type.")]
+        [WSCEnumAttribute("-7160")]
+        RestrictedIdType,
+
+        [Description("Expired Semati Token.")]
+        [WSCEnumAttribute("-7161")]
+        ExpiredSematiToken,
+
+        [Description("Invalid Semati Geo fence.")]
+        [WSCEnumAttribute("-7162")]
+        InvalidSematiGeofence,
+
+        [Description("Activation Blocked For Same ID Number.")]
+        [WSCEnumAttribute("-7163")]
+        ActivationBlockedForSameIDNumber,
+
+        [Description("Semati No Exception Case For Diplomatic.")]
+        [WSCEnumAttribute("-7164")]
+        SematiNoExceptionCaseForDiplomatic,
+
+        [Description("Not Eligible.")]
+        [WSCEnumAttribute("-7165")]
+        NotEligible,
+
+        [Description("Invalid Semati OTP.")]
+        [WSCEnumAttribute("-7166")]
+        InvalidSematiOTP,
+
+        [Description("Invalid Subscription Type.")]
+        [WSCEnumAttribute("-7167")]
+        InvalidSubscriptionType,
+
+        [Description("No available numbers.")]
+        [WSCEnumAttribute("-7168")]
+        NoAvailableNumbers,
+
+        [Description("No booking available for email ")]
+        [WSCEnumAttribute("-7169")]
+        NoBookingAvailable,
+
+        [Description("ActivateVirginByIAMToken is only for paid subscription. ")]
+        [WSCEnumAttribute("-7170")]
+        PaymentIsNotCompleted,
+
+        [Description("Invalid IAM Token. ")]
+        [WSCEnumAttribute("-7171")]
+        InvalidIAMToken,
+
+        [Description("Expired IAM Token. ")]
+        [WSCEnumAttribute("-7172")]
+        ExpiredIAMToken,
+
+        [Description("No Available E-SIM. ")]
+        [WSCEnumAttribute("-7173")]
+        NoAvailableESIM,
+
+        [Description("Authentication Method Exceeded The Limit. ")]
+        [WSCEnumAttribute("-7174")]
+        AuthenticationMethodExceededTheLimit,
+
+        //-----------------------------------------------------------------------End of Activation Errors---------------------------------------
     }
 
     public class ValidationMsg

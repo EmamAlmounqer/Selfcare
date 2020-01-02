@@ -71,14 +71,14 @@ namespace LP.WSC.Micro.Family.V2
                     if (access != null || bookingNumber.RegId == FatherRegidInt)
                     {
                         var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.PromotionID != null);
-                        if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.RefererCode)
-                        {
-                            HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                        }
-                        else if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.Recurring)
-                        {
-                            HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                        }
+                        //if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.RefererCode)
+                        //{
+                        //    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+                        //}
+                        //else if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.Recurring)
+                        //{
+                        //    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+                        //}
                         if (bookednumbersisactive != null)
                         {
                             HttpClientContext.Add("BookedNumber", bookednumbersisactive.BookedNumber);
@@ -254,14 +254,14 @@ namespace LP.WSC.Micro.Family.V2
                 booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regId && (((n.ReservationStatus == (int)ReservationType.initial || n.ReservationStatus == (int)ReservationType.commit) && n.BookingExpiryDate > DateTime.Now) || (n.ReservationStatus == (int)ReservationType.commit && n.BookingStatus == 1))).FirstOrDefault();
                 ExternalNumber = db.Booked_Numbers.Where(n => n.BookedNumber == externalNumber && n.RegId == regId && (n.ReservationStatus == (int)ReservationType.MNPInitial) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
                 UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.RefererCode)
-                {
-                    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(booked_numbers?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                }
-                else if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.Recurring)
-                {
-                    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(booked_numbers?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                }
+                //if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.RefererCode)
+                //{
+                //    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(booked_numbers?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+                //}
+                //else if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.Recurring)
+                //{
+                //    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(booked_numbers?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+                //}
                 if (booked_numbers != null || ExternalNumber != null)
                 {
                     if (ExternalNumber == null || booked_numbers == null || (ExternalNumber.MNPReferenceId != booked_numbers.ID))

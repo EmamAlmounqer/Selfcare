@@ -780,15 +780,17 @@ namespace LP.WSC.Micro.Activation.API
                                                 IsDefaultSubscription = true,
                                                 Language = language,
                                                 KitID = userIMSI ?? null,
-                                                MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn {
+                                                MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn
+                                                {
                                                     ContactNumber = UserCommitNumber.MNPContactNumber,
                                                     MSISDN = UserCommitNumber.BookedNumber,
                                                     OperatorID = UserCommitNumber.OperatorId ?? 0,
-                                                    IsPortIn = true } : new ActivationService.MNPPortIn()
+                                                    IsPortIn = true
+                                                } : new ActivationService.MNPPortIn()
                                             });
                                             if (Results.IsSuccess == true)
                                             {
-                                               
+
                                                 if (isESIM)
                                                 {
                                                     selfActivation.SMDP_URL = Results.ESIMData.SMDP_URL;
@@ -800,11 +802,12 @@ namespace LP.WSC.Micro.Activation.API
                                             }
                                             else
                                             {
-                                                selfActivation.Response.ErrorMessage = Results?.ResponseMessage ?? "";
-                                                selfActivation.Response.IsSuccess = false;
-                                                selfActivation.Response.SuccessMessage = "";
-                                                selfActivation.Response.Code = Convert.ToInt16(Results.ResponseCode); 
-                                                LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + Results.ResponseMessage +""+ "ResponseCode=" + Results.ResponseCode, null);
+                                                //selfActivation.Response.ErrorMessage = Results?.ResponseMessage ?? "";
+                                                //selfActivation.Response.IsSuccess = false;
+                                                //selfActivation.Response.SuccessMessage = "";
+                                                //selfActivation.Response.Code = Convert.ToInt16(Results.ResponseCode);
+                                                selfActivation.Response = ActivationMapedResponseError(Convert.ToInt16(Results.ResponseCode));
+                                                LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + Results.ResponseMessage + "" + "ResponseCode=" + Results.ResponseCode, null);
                                                 if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
                                                 {
                                                     db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
@@ -1146,6 +1149,142 @@ namespace LP.WSC.Micro.Activation.API
                 _ModuleStates = (int)eModuleState.Enabled;
 
             return _ModuleStates;
+        }
+
+        public ResponseResult ActivationMapedResponseError(int ErrorCode)
+        {
+            ResponseResult _activationMapedResponseError = new ResponseResult();
+
+            switch (ErrorCode)
+            {
+                case 1:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return _activationMapedResponseError;
+                case 3:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NotValidInNobill].Result;
+                    return _activationMapedResponseError;
+                case 13:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.IMSINotValidInNobill].Result;
+                    return _activationMapedResponseError;
+                case 15:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidCustomerId].Result;
+                    return _activationMapedResponseError;
+                case 16:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.Kitalreadyactivated].Result;
+                    return _activationMapedResponseError;
+                case 21:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NoAvailableNumbersAtNobill].Result;
+                    return _activationMapedResponseError;
+                case 22:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.FailedToGetAvailableNumbersFromNobill].Result;
+                    return _activationMapedResponseError;
+                case 24:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.SimSubscriptionTypeIsNotFound].Result;
+                    return _activationMapedResponseError;
+                case 25:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.MaxNumberOfSubscriptionsReached].Result;
+                    return _activationMapedResponseError;
+                case 34:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.PreAssignedMsisdnNIsNotAvailable].Result;
+                    return _activationMapedResponseError;
+                case 60:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.IDNotFoundInNIC].Result;
+                    return _activationMapedResponseError;
+                case 61:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.DeviceIdNotRegistered].Result;
+                    return _activationMapedResponseError;
+                case 62:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NotMatchNIC].Result;
+                    return _activationMapedResponseError;
+                case 65:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.SematiRequestError].Result;
+                    return _activationMapedResponseError;
+                case 70:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidIdDigits].Result;
+                    return _activationMapedResponseError;
+                case 103:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidIDType].Result;
+                    return _activationMapedResponseError;
+                case 105:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidSIMNumber].Result;
+                    return _activationMapedResponseError;
+                case 106:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.MobileAlreadyActivated].Result;
+                    return _activationMapedResponseError;
+                case 107:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.MobileNumberNotFound].Result;
+                    return _activationMapedResponseError;
+                case 108:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.MobileNumberActivatedWithDifferentID].Result;
+                    return _activationMapedResponseError;
+                case 109:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NoActiveSIMFoundForMobileNumber].Result;
+                    return _activationMapedResponseError;
+                case 110:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.MinimumOneActiveSIMShouldRemain].Result;
+                    return _activationMapedResponseError;
+                case 111:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.ActivationAlreadyInProgress].Result;
+                    return _activationMapedResponseError;
+                case 112:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NotValidVirginKit].Result;
+                    return _activationMapedResponseError;
+                case 119:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidGeoLocation].Result;
+                    return _activationMapedResponseError;
+                case 131:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.RestrictedIdType].Result;
+                    return _activationMapedResponseError;
+                case 150:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.ExpiredSematiToken].Result;
+                    return _activationMapedResponseError;
+                case 151:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidSematiGeofence].Result;
+                    return _activationMapedResponseError;
+                case 159:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.ActivationBlockedForSameIDNumber].Result;
+                    return _activationMapedResponseError;
+                case 163:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.SematiNoExceptionCaseForDiplomatic].Result;
+                    return _activationMapedResponseError;
+                case 166:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NotEligible].Result;
+                    return _activationMapedResponseError;
+                case 167:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidSematiOTP].Result;
+                    return _activationMapedResponseError;
+                case 173:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidSubscriptionType].Result;
+                    return _activationMapedResponseError;
+                case 181:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NoAvailableNumbers].Result;
+                    return _activationMapedResponseError;
+                case 191:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NoBookingAvailable].Result;
+                    return _activationMapedResponseError;
+                case 220:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.PaymentIsNotCompleted].Result;
+                    return _activationMapedResponseError;
+                case 221:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidIAMToken].Result;
+                    return _activationMapedResponseError;
+                case 222:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.ExpiredIAMToken].Result;
+                    return _activationMapedResponseError;
+                case 224:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NoAvailableESIM].Result;
+                    return _activationMapedResponseError;
+                case 225:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.AuthenticationMethodExceededTheLimit].Result;
+                    return _activationMapedResponseError;
+                default:
+                 _activationMapedResponseError = (new ValidationMsg())[ResponseCode.GeneralErrorFromCAS].Result;
+                    return _activationMapedResponseError;
+
+            }
+            _activationMapedResponseError = (new ValidationMsg())[ResponseCode.ValidateMSISDNFirst].Result;
+
+            return _activationMapedResponseError;
         }
 
 

@@ -138,7 +138,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 Booked_Numbers BookedNumberDetails;
                 if (ClientContext.Instance["MSISDN"] != null || MSISDN != null)
                 {
-                    BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.IsPrimary == true);
+                    BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 );
                     if (BookedNumberDetails == null)
                     {
 
@@ -202,7 +202,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
             {
                 if (MSISDN != null)
                 {
-                    BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.IsPrimary == true);
+                    BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 );
                     if (BookedNumberDetails == null)
                     {
                         Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;

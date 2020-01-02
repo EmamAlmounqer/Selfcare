@@ -18,8 +18,14 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
 	{
 		[DataMember]
 		public string CountryCode { get; set; }
+        [DataMember]
+        public string CountryCodeISO2 { get; set; }
+        [DataMember]
+        public string DialCode { get; set; }
+        [DataMember]
+        public string CountryName { get; set; }
 
-		[DataMember]
+        [DataMember]
 		public bool IsIncludedInInterPacks { get; set; }
 
 		[DataMember]

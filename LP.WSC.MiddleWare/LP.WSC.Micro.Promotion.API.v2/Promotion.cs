@@ -89,6 +89,16 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     db.RedeemedPromotion.Add(UserPromoData);
                                     db.SaveChanges();
                                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    //send A notification on case of succses 
+
+                                    List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promoCode });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promocode.ExpiryDate.ToString() });
+
+                                    HttpClientContext.Add("Redeem", param);
+                                    HttpClientContext.Add("ResponseCode", "Success");
+
+
                                     return Results;
                                 }
                                 else
@@ -98,6 +108,14 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     Results.Response.SuccessMessage = "";
                                     Results.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
                                     LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + resultCode.Message + "ResponseCode=" + Convert.ToInt16(resultCode.ErrorCode), null);
+
+                                    
+                                    List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promoCode });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promocode.ExpiryDate.ToString() });
+
+                                    HttpClientContext.Add("Redeem", param);
+                                    HttpClientContext.Add("ResponseCode", "Failed");
                                     return Results;
                                 }
                             }
@@ -181,7 +199,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 {
                     if (MSISDN != null)
                     {
-                        bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
+                        bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) );
                         if (bookednumber == null)
                         {
                             responseCode = ResponseCode.PhoneNumberNotFound;
@@ -199,14 +217,11 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                 string PromoID = promotionBenefit.PromotionDTO.Value;
                                 string Promo = PromoID.Split(':')[1].Split(',')[0];
                                 int IntPromo = Convert.ToInt16(Promo);
-                                // promotion.Value.To<Int32>();
                                 promotion.Value = IntPromo;
                             }
                             else
                             {
                                 promotion.Type = promotionBenefit.PromotionDTO.Type;
-                                //string PromoID = promotionBenefit.PromotionDTO.Value;
-                                //string IntPromo = PromoID.Split(':')[1].Split(',')[0];
                                 promotion.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
                             }
 

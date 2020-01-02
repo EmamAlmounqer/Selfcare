@@ -136,7 +136,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                    () =>
                    {
 
-                       availableServices = client.GetServices(new ServiceRequest { ProductCode = client.GetProductCode(regID) }, out resultCode);
+                       availableServices = client.GetServices(new ServiceRequest { ProductCode = client.GetProductCodeByMSISDN(regID,MSISDN) }, out resultCode);
                        getPackagesPricing = GetPackagesPricing(regID);
                    });
 
@@ -220,7 +220,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             {
 
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                planPrice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCode(regId) } }, out resultCode);
+                planPrice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCodeByMSISDN(regId, MSISDN) } }, out resultCode);
                 planRefund = Client.GetPlanRefund(MSISDN, out resultCode);
             }
             result = resultCode;

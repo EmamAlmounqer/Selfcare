@@ -182,7 +182,6 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
                         returnParam = opration.PreDefined(ProductCode);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetRoamingPreDefinedPlans");
-                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -252,11 +251,9 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
                 {
                     using (GetRoamingPlansOperation opration = new GetRoamingPlansOperation())
                     {
-                        returnParam = opration.Available(ProductCode,CountryCode);
-                        
+                        returnParam = opration.Available(ProductCode, CountryCode);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetRoamingAvailablePlans");
-                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -329,7 +326,6 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
                         returnParam = opration.Current(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetRoamingCurrentPlans");
-                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -387,10 +383,10 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
         }
         [Route("subscription")]
         [HttpPost]
-        public SubscripeRoamingResponse subscription(string PlanIDs, string CountryCode, string packCode)
+        public SubscripeRoamingResponse subscription(string packCode, string CountryCode)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "PlanIDs", PlanIDs }, { "CountryCode", CountryCode },{ "packCode", packCode } };
+            var param = new Dictionary<string, object> { { "packCode", packCode }, { "CountryCode", CountryCode } };
             SubscripeRoamingResponse returnParam = new SubscripeRoamingResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -399,13 +395,10 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
                 {
                     using (GetRoamingPlansOperation opration = new GetRoamingPlansOperation())
                     {
-                        returnParam = opration.subscription(PlanIDs, CountryCode, packCode = null);
-
-                        //returnParam.Response = new ResponseResult { Code = 8, IsSuccess = true };
-
+                        returnParam = opration.subscription(packCode, CountryCode=null);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RoamingSubscription");
-                        // return returnParam;
+
                     }
                 }
                 catch (FaultException ex)

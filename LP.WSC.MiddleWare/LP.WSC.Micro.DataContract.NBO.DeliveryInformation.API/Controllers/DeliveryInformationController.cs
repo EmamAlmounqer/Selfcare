@@ -31,12 +31,12 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
-                {on())
+                {
+                    using (DeliveryInformationOpreation opration = new DeliveryInformationOpreation())
                     {
                         returnParam = opration.GetDeliverSIMTripInformation(deliveryBookingID);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "GetDeliveryTripInformation")
-                    using (DeliveryInformationOpreation opration = new DeliveryInformationOpreati;
+                        audit.NotifyOutputParameters(outParam, "", "GetDeliverSIMTripTracking");
                         return returnParam;
                     }
                 }
