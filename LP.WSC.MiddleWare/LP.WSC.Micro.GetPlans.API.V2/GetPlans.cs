@@ -864,7 +864,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.NextRenewalPackagePrice = CurrentPlansResponseobj.PackagePrice;
                     }
                     CurrentPlansResponseobj.SubscriptionPlans = SubscriptionPlansList;
-                    //check if the next renew has a free plan , that match a current month promo plan
+                    //check if the next renew has a free plan, that match a current month promo plan
                     if (planPrice.Promotions != null && planPrice.Promotions.Any(p => p.FreeServiceId != 0))
                     {
 
@@ -938,7 +938,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     if (bool.Parse(ConfigurationManager.AppSettings["ShowScheduledPromosForUnsubscribedServiceTypes"]))
                                     {
                                         var existingServices = CurrentPlansResponseobj.SubscriptionPlans.Select(s => s.ServiceType).Distinct().ToList();
-                                        var unAddedServices = services.Where(s => !existingServices.Contains(s.ServiceType.ToString()));
+                                        var unAddedServices = services.Where(s => !existingServices.Contains(s.ServiceType.ToString().Replace("_", "-")));
 
                                         foreach (var service in unAddedServices)
                                         {
@@ -973,8 +973,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                     //    var currentServiceType = CurrentPlansResponseobj.SubscriptionPlans.Where(p => p.ServiceType == s.Key.ToString()).FirstOrDefault();
                                     //    if (currentServiceType != null)
                                     //    {
-                                    //        currentServiceType.NextRenew.Value +=groupedServices.Sum()
-                                    //    }
+                                    //        currentServiceType.NextRenew.Value += groupedServices.Sum()
+                                    //    };
                                     //}
 
                                 }

@@ -2305,7 +2305,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingFamilyReservation:
-                                if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now && p.ProductCode != "3") || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
+                                if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now /*&& p.ProductCode != "3"*/) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);

@@ -423,24 +423,24 @@ namespace LP.WSC.Micro.ExternalApis
                                 SavedPlanResponseObj.PaymentTransactionId = bookednumbers.ServicePayment.PaymentTransactionId;
                             else
                             {
-                                ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);//geting the save payment id by the main MSISDN
+                                ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == bookednumbers.RegId && (x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || x.ServiceId == (int)Core.Utilites.Services.FamilyPayment) && x.IsConfirmed == true && x.IsServiceDelivered == true);//geting the save payment id by the main MSISDN
                                 if (servicePayment != null && saveplan != null)
                                 {
                                     if (saveplan.ServicePaymentId == servicePayment.PaymentTransactionId) SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
 
                                 }
-                                else
-                                {
-                                    if (db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID && x.Booked_Numbers.IsDealerReg == false) != null)
-                                    {
-                                        int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID; //geting the save payment id by the child MSISDN 
-                                        servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.FamilyPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
-                                        if (servicePayment != null)
-                                        {
-                                            SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
-                                        }
-                                    }
-                                }
+                                //else
+                                //{
+                                //    if (db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID && x.Booked_Numbers.IsDealerReg == false) != null)
+                                //    {
+                                //        int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID; //geting the save payment id by the child MSISDN 
+                                //        servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.FamilyPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
+                                //        if (servicePayment != null)
+                                //        {
+                                //            SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                                //        }
+                                //    }
+                                //}
                             }
                         }
 
@@ -1141,14 +1141,14 @@ namespace LP.WSC.Micro.ExternalApis
                                 if (MSISDN.StartsWith("0")) MSISDN.Remove(0, 1); if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
                                 DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
 
-                                string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
+                                //  string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
                                 Booked_Numbers RandomNumbers = new Booked_Numbers();
                                 RandomNumbers.RegId = registrationTbl.ID;
                                 RandomNumbers.BookedNumber = MSISDN;
                                 RandomNumbers.ReservationTime = DateTime.Now;
                                 RandomNumbers.ReservationStatus = (int)ReservationType.initial;
                                 RandomNumbers.BookingStatus = 0;
-                                RandomNumbers.NumberBookingCode = bookingCode;
+                                //RandomNumbers.NumberBookingCode = bookingCode;
                                 RandomNumbers.BookingExpiryDate = InitialexpiryDate;
                                 RandomNumbers.Email = email;
                                 RandomNumbers.UserIP = "10.10.10.10";
@@ -1284,6 +1284,9 @@ namespace LP.WSC.Micro.ExternalApis
 
         public bool Redeemnumber(string MSISDN, string token, string deviceIdentifier, out int responseCode)
         {
+            List<int> ServiceId = null;
+            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+            PromotionBenefit AddPromoresult = new PromotionBenefit();
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
             using (WSCEntities db = new WSCEntities())
             {
@@ -1385,13 +1388,63 @@ namespace LP.WSC.Micro.ExternalApis
                         //MNPTampNumber.PromotionID = null;
                         db.SaveChanges();
                     }
+                    //------------------------------------------PromoRedeemtion------------------------------------------------------------
+                    PromoForLater UserPromation = db.PromoForLater.FirstOrDefault(x => /*x.BookedNumberID == number.ID &&*/ x.RegID == number.RegId && x.IsReserved == true);
+                    if (UserPromation != null)
+                    {
+                        PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                        if (promocode != null && promocode.PluginCode != null)
+                        {
+                            bool UserHadPromo = db.RedeemedPromotion.Any(x => x.RegID == number.RegId);
+                            if (!UserHadPromo)
+                            {
+                                using (POPlanServices client = new POPlanServices())
+                                {
+                                    AddPromoresult = client.RedeemPromotion(Convert.ToInt16(number.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, number.BookedNumber, ServiceId, out resultCode);
+                                    if (resultCode.ErrorCode == "000")
+                                    {
+                                        string PromoID = AddPromoresult.PromotionDTO.Value;
+                                        string IntPromo = PromoID.Split(':')[1].Split(',')[0];
+                                        RedeemedPromotion UserPromoData = new RedeemedPromotion()
+                                        {
+                                            BookedNumberID = number.ID,
+                                            RedumptionTime = DateTime.Now,
+                                            RegID = number?.RegId ?? 0,
+                                            PromoCodeID = promocode.ID
+                                        };
+                                        db.RedeemedPromotion.Add(UserPromoData);
+                                        db.SaveChanges();
+
+                                        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode });
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promocode.ExpiryDate.ToString() });
+                                        HttpClientContext.Add("Redeem", param);
+                                        HttpClientContext.Add("ResponseCode", "Success");
+
+                                    }
+                                    else
+                                    {
+                                        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode });
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promocode.ExpiryDate.ToString() });
+                                        HttpClientContext.Add("Redeem", param);
+                                        HttpClientContext.Add("ResponseCode", "Failed");
+                                    }
+                                }
+                            }
+
+                        }
+                        
+                    }
                     return true;
                 }
+
                 else
                 {
                     responseCode = -1;
                     return true;
                 }
+
             }
         }
 
@@ -1425,7 +1478,7 @@ namespace LP.WSC.Micro.ExternalApis
             string email = "";
             using (WSCEntities db = new WSCEntities())
             {
-                var usernumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                var usernumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit);
                 if (usernumber != null)
                 {
                     email = usernumber.Registration.Email;
@@ -3683,7 +3736,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
                 using (var db = new WSCEntities())
                 {
-                    var bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
+                    //var bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
                     var bookedNumber = new Booked_Numbers()
                     {
                         RegId = registrationId,
@@ -3691,7 +3744,7 @@ namespace LP.WSC.Micro.ExternalApis
                         ReservationTime = DateTime.Now,
                         ReservationStatus = (int)ReservationType.initial,
                         BookingStatus = 0,
-                        NumberBookingCode = bookingCode,
+                        //NumberBookingCode = bookingCode,
                         BookingExpiryDate = DateTime.Now.AddDays(PremiumNumbersReservationPeriodDays),
                         Email = email,
                         UserIP = "10.10.10.10",
@@ -4052,7 +4105,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
             DateTime VVIPInitialexpiryDate;
             VVIPInitialexpiryDate = Intervalfun(VVIPReservePeriod);
-            string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
+            //string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
             NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(msisdn);
             if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
             {
@@ -4074,7 +4127,7 @@ namespace LP.WSC.Micro.ExternalApis
                 booked_numbers.ReservationTime = DateTime.Now;
                 booked_numbers.ReservationStatus = (int)ReservationType.initial;
                 booked_numbers.BookingStatus = 0;
-                booked_numbers.NumberBookingCode = bookingCode;
+                //booked_numbers.NumberBookingCode = bookingCode;
                 booked_numbers.BookingExpiryDate = VVIPInitialexpiryDate;
                 booked_numbers.Email = email;
                 booked_numbers.UserIP = "10.10.10.10";
@@ -4094,7 +4147,7 @@ namespace LP.WSC.Micro.ExternalApis
                     booked_numbers.ReservationTime = DateTime.Now;
                     booked_numbers.ReservationStatus = (int)ReservationType.initial;
                     booked_numbers.BookingStatus = 0;
-                    booked_numbers.NumberBookingCode = bookingCode;
+                    // booked_numbers.NumberBookingCode = bookingCode;
                     booked_numbers.BookingExpiryDate = VVIPInitialexpiryDate;
                     booked_numbers.Email = email;
                     booked_numbers.UserIP = "10.10.10.10";
@@ -4580,14 +4633,14 @@ namespace LP.WSC.Micro.ExternalApis
                         if (MSISDN.StartsWith("0")) MSISDN.Remove(0, 1); if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
                         DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
 
-                        string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
+                        //string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
                         Booked_Numbers RandomNumbers = new Booked_Numbers();
                         // RandomNumbers.RegId = registrationTbl.ID;
                         RandomNumbers.BookedNumber = MSISDN;
                         RandomNumbers.ReservationTime = DateTime.Now;
                         RandomNumbers.ReservationStatus = (int)ReservationType.initial;
                         RandomNumbers.BookingStatus = 0;
-                        RandomNumbers.NumberBookingCode = bookingCode;
+                        //RandomNumbers.NumberBookingCode = bookingCode;
                         RandomNumbers.BookingExpiryDate = InitialexpiryDate;
                         RandomNumbers.Email = email;
                         RandomNumbers.UserIP = "10.10.10.10";

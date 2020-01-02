@@ -10,6 +10,7 @@ using LP.WSC.Micro.DataContract.GetLookUps;
 using System.ServiceModel;
 using VMSA.Common.AuditLog;
 
+
 namespace LP.WSC.Micro.GetLookUps.API.Controllers
 {
     [RoutePrefix("")]

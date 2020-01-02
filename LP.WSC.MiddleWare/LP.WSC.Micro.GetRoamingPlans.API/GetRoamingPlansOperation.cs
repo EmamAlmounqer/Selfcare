@@ -86,7 +86,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
             }
             return Response;
         }
-        
+
         public AvailableRoamingPack PreDefined(string ProductCode)
         {
             AvailableRoamingPack Response = new AvailableRoamingPack();
@@ -153,7 +153,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
 
             GetRoamingPlans getPlansObj = new GetRoamingPlans();
             string responseCode = "0";
-            Response = getPlansObj.GetAvailablePlans(ProductCode, CountryCode, out responseCode);
+             Response = getPlansObj.GetAvailablePlans(ProductCode, CountryCode, out responseCode);
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else if (responseCode == "-1")
@@ -210,7 +210,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
             return Response;
         }
 
-        public SubscripeRoamingResponse subscription(string PlanIDs, string CountryCode)
+        public SubscripeRoamingResponse subscription(string packCode, string CountryCode/*, string packCode*/)
         {
             SubscripeRoamingResponse Response = new SubscripeRoamingResponse();
 
@@ -235,15 +235,19 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
 
             GetRoamingPlans getPlansObj = new GetRoamingPlans();
             string responseCode = "0";
-            Response = getPlansObj.GetsubscriptionPlans(PlanIDs, CountryCode, out responseCode);
+            Response = getPlansObj.subscription(packCode, CountryCode,  out responseCode);
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            else if (responseCode == "-1")
-                Response.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+            else if (responseCode == "014")
+                Response.Response = (new ValidationMsg())[ResponseCode.CustomerPlanHasActivePlan].Result;
             else if (responseCode == "-2")
                 Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-            else if (responseCode == "001")
-                Response.Response = (new ValidationMsg())[ResponseCode.UnexpectedErrorCRM].Result;
+            else if (responseCode == "036")
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            else if (responseCode == "015")
+                Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+            else if (responseCode == "020")
+                Response.Response = (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
             else
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;

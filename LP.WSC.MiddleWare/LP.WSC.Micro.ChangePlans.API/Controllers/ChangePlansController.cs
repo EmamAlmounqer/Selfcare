@@ -22,7 +22,6 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
         [Route("Plan")]
         [HttpPost]
         public ChangePlanResponse Plan(string MSISDN, string newID)
-
         {
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);

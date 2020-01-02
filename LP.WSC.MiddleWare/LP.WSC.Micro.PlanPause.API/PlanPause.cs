@@ -35,7 +35,7 @@ namespace LP.WSC.Micro.PlanPause.API
                 {
 
                     Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
-                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1);
+                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary==true);
                     string msisdn = bookednumber?.BookedNumber == null ? "" : bookednumber?.BookedNumber;
 
                     if (registration != null)
@@ -220,8 +220,8 @@ namespace LP.WSC.Micro.PlanPause.API
             {
                 using (WSCEntities db = new WSCEntities())
                 {
-                    Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
-                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1);
+                    Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive );
+                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary==true);
                     string msisdn = bookednumber?.BookedNumber == null ? "" : bookednumber?.BookedNumber;
 
                     if (registration != null)

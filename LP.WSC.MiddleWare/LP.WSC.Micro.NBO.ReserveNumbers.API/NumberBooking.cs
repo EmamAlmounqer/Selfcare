@@ -390,14 +390,14 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 {
                     HttpClientContext.Add("ResponseCode", "9");
                 }
-                   
+
             }
             else
             {
                 if (IsRandomOrResserveWitheNumber == "ReservRandomNumber") { InitialexpiryDate = Intervalfun(InitialReservePeriodBeforConfirmation); }
                 else
                 {
-                    if (registration.Email != null && registration.Password != null) InitialexpiryDate = Intervalfun(InitialReserveAfterAccountCreation);
+                    if (registration.Email != null/* && registration.Password != null*/) InitialexpiryDate = Intervalfun(InitialReserveAfterAccountCreation);
 
                     else InitialexpiryDate = Intervalfun(InitialReservePeriod);
                 }
@@ -448,7 +448,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 {
                     DateTime commitexpiryDateWithPromo = Intervalfun(CommitexpiryDateWithPromo);
                     booked_numbers.BookingExpiryDate = commitexpiryDateWithPromo;
-                    
+
                 }
                 db.SaveChanges();
 
