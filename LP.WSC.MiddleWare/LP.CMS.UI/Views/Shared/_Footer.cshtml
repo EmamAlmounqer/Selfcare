@@ -1,0 +1,22 @@
+﻿@{
+    string lang = LangService.GetLanguageFromCookie();
+    string direction = lang == "ar" ? "rtl" : "ltr";
+    string leftClass = direction == "rtl" ? "ml-auto" : "mr-auto";
+    string rightClass = direction == "rtl" ? "mr-auto" : "ml-auto";
+}
+<footer class="app-footer">
+    @*<div class="@leftClass">
+        <span>
+            @DateTime.Now.Year
+            <span>&copy;</span>
+            @CommonWords.SystemTitle
+        </span>
+    </div>*@
+    <div class="@rightClass">
+        <span>
+            @CommonWords.SystemTitle
+            <span>&copy;</span>
+            @DateTime.Now.Year
+        </span>
+    </div>
+</footer>

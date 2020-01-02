@@ -1,0 +1,204 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="ContentManagementModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="CountryDictionary">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CountryID" Type="int" Nullable="false" />
+          <Property Name="LanguageID" Type="int" Nullable="false" />
+          <Property Name="LocalizedName" Type="nvarchar" MaxLength="150" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CountryList">
+          <Key>
+            <PropertyRef Name="CountryID" />
+          </Key>
+          <Property Name="CountryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CountryCode" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="CountryName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="CountryISO3" Type="char" MaxLength="3" Nullable="false" />
+          <Property Name="CountryISO2" Type="char" MaxLength="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SystemLanguages">
+          <Key>
+            <PropertyRef Name="LanguageID" />
+          </Key>
+          <Property Name="LanguageID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LanguageName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="LanguageCode" Type="char" MaxLength="2" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_CountryDictionary_CountryList">
+          <End Role="CountryList" Type="Self.CountryList" Multiplicity="1" />
+          <End Role="CountryDictionary" Type="Self.CountryDictionary" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CountryList">
+              <PropertyRef Name="CountryID" />
+            </Principal>
+            <Dependent Role="CountryDictionary">
+              <PropertyRef Name="CountryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CountryDictionary_SystemLanguages">
+          <End Role="SystemLanguages" Type="Self.SystemLanguages" Multiplicity="1" />
+          <End Role="CountryDictionary" Type="Self.CountryDictionary" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SystemLanguages">
+              <PropertyRef Name="LanguageID" />
+            </Principal>
+            <Dependent Role="CountryDictionary">
+              <PropertyRef Name="LanguageID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ContentManagementModelStoreContainer">
+          <EntitySet Name="CountryDictionary" EntityType="Self.CountryDictionary" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CountryList" EntityType="Self.CountryList" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SystemLanguages" EntityType="Self.SystemLanguages" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_CountryDictionary_CountryList" Association="Self.FK_CountryDictionary_CountryList">
+            <End Role="CountryList" EntitySet="CountryList" />
+            <End Role="CountryDictionary" EntitySet="CountryDictionary" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CountryDictionary_SystemLanguages" Association="Self.FK_CountryDictionary_SystemLanguages">
+            <End Role="SystemLanguages" EntitySet="SystemLanguages" />
+            <End Role="CountryDictionary" EntitySet="CountryDictionary" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ContentManagementModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="CountryDictionary">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CountryID" Type="Int32" Nullable="false" />
+          <Property Name="LanguageID" Type="Int32" Nullable="false" />
+          <Property Name="LocalizedName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="CountryList" Relationship="Self.FK_CountryDictionary_CountryList" FromRole="CountryDictionary" ToRole="CountryList" />
+          <NavigationProperty Name="SystemLanguage" Relationship="Self.FK_CountryDictionary_SystemLanguages" FromRole="CountryDictionary" ToRole="SystemLanguages" />
+        </EntityType>
+        <EntityType Name="CountryList">
+          <Key>
+            <PropertyRef Name="CountryID" />
+          </Key>
+          <Property Name="CountryID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CountryCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CountryName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CountryISO3" Type="String" MaxLength="3" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="CountryISO2" Type="String" MaxLength="2" FixedLength="true" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="CountryDictionaries" Relationship="Self.FK_CountryDictionary_CountryList" FromRole="CountryList" ToRole="CountryDictionary" />
+        </EntityType>
+        <EntityType Name="SystemLanguage">
+          <Key>
+            <PropertyRef Name="LanguageID" />
+          </Key>
+          <Property Name="LanguageID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LanguageName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LanguageCode" Type="String" MaxLength="2" FixedLength="true" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="CountryDictionaries" Relationship="Self.FK_CountryDictionary_SystemLanguages" FromRole="SystemLanguages" ToRole="CountryDictionary" />
+        </EntityType>
+        <Association Name="FK_CountryDictionary_CountryList">
+          <End Role="CountryList" Type="Self.CountryList" Multiplicity="1" />
+          <End Role="CountryDictionary" Type="Self.CountryDictionary" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CountryList">
+              <PropertyRef Name="CountryID" />
+            </Principal>
+            <Dependent Role="CountryDictionary">
+              <PropertyRef Name="CountryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CountryDictionary_SystemLanguages">
+          <End Role="SystemLanguages" Type="Self.SystemLanguage" Multiplicity="1" />
+          <End Role="CountryDictionary" Type="Self.CountryDictionary" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SystemLanguages">
+              <PropertyRef Name="LanguageID" />
+            </Principal>
+            <Dependent Role="CountryDictionary">
+              <PropertyRef Name="LanguageID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ContentManagementEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CountryDictionaries" EntityType="Self.CountryDictionary" />
+          <EntitySet Name="CountryLists" EntityType="Self.CountryList" />
+          <EntitySet Name="SystemLanguages" EntityType="Self.SystemLanguage" />
+          <AssociationSet Name="FK_CountryDictionary_CountryList" Association="Self.FK_CountryDictionary_CountryList">
+            <End Role="CountryList" EntitySet="CountryLists" />
+            <End Role="CountryDictionary" EntitySet="CountryDictionaries" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CountryDictionary_SystemLanguages" Association="Self.FK_CountryDictionary_SystemLanguages">
+            <End Role="SystemLanguages" EntitySet="SystemLanguages" />
+            <End Role="CountryDictionary" EntitySet="CountryDictionaries" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ContentManagementModelStoreContainer" CdmEntityContainer="ContentManagementEntities">
+          <EntitySetMapping Name="CountryDictionaries">
+            <EntityTypeMapping TypeName="ContentManagementModel.CountryDictionary">
+              <MappingFragment StoreEntitySet="CountryDictionary">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="CountryID" ColumnName="CountryID" />
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+                <ScalarProperty Name="LocalizedName" ColumnName="LocalizedName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CountryLists">
+            <EntityTypeMapping TypeName="ContentManagementModel.CountryList">
+              <MappingFragment StoreEntitySet="CountryList">
+                <ScalarProperty Name="CountryID" ColumnName="CountryID" />
+                <ScalarProperty Name="CountryCode" ColumnName="CountryCode" />
+                <ScalarProperty Name="CountryName" ColumnName="CountryName" />
+                <ScalarProperty Name="CountryISO3" ColumnName="CountryISO3" />
+                <ScalarProperty Name="CountryISO2" ColumnName="CountryISO2" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SystemLanguages">
+            <EntityTypeMapping TypeName="ContentManagementModel.SystemLanguage">
+              <MappingFragment StoreEntitySet="SystemLanguages">
+                <ScalarProperty Name="LanguageID" ColumnName="LanguageID" />
+                <ScalarProperty Name="LanguageName" ColumnName="LanguageName" />
+                <ScalarProperty Name="LanguageCode" ColumnName="LanguageCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

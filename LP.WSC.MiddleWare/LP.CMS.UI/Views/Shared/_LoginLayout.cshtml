@@ -1,0 +1,80 @@
+﻿@{
+    string lang = LangService.GetLanguageFromCookie();
+    string direction = lang == "ar" ? "rtl" : "ltr";
+    string leftClass = direction == "rtl" ? "ml-auto" : "mr-auto";
+    string rightClass = direction == "rtl" ? "mr-auto" : "ml-auto";
+}
+<!DOCTYPE html>
+<html lang="@lang" dir="@direction">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <meta name="description" content="School CMS Timetable Generator">
+    <meta name="author" content="Osama Badarneh">
+    <meta name="keyword" content="school,timetable,cms,osama,badarneh">
+    <title>@CommonWords.SystemTitle - Login</title>
+    <link href="@Url.Content("~/Content/plugins/font-awesome.min.css")" rel="stylesheet">
+    <link href="@Url.Content("~/Content/plugins/simple-line-icons.css")" rel="stylesheet">
+    <link href="@Url.Content("~/Content/plugins/style.min.css")" rel="stylesheet">
+    <link href="@Url.Content("~/Content/css/alertify.min.css")" rel="stylesheet">
+    <link href="@Url.Content("~/Content/css/default.min.css")" rel="stylesheet">
+    <link href="@Url.Content("~/Content/ajaxloader.css")" rel="stylesheet" />
+    <style type="text/css">.app-footer { margin:0 !important;}</style>
+    <script src="@Url.Content("~/Scripts/jquery-2.1.0.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/plugins/bootstrap.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/plugins/alertify.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/plugins/jquery.ajaxloader.1.5.0.min.js")"></script>
+
+    <script language="javascript" type="text/javascript">
+        $(document).keyup(function (e) {
+            if (e.keyCode === 13) $("#loginButton").click();
+        });
+        var BaseUrl = '@Url.Content("~/")';
+        function userLogin()  {
+            var userName = $("#loginID").val();
+            var password = $("#password").val();
+            if (userName == "" || password == "") {
+                alert("Please Enter User Name & Password!"); return;
+            } $("#loginButton").prop("disabled", true);
+            $("body").ajaxloader('show', 'k-loading');
+            $.ajax({
+                url: BaseUrl + "Login/DoLogin",
+                type: "Post", contentType: 'application/json',
+                data: JSON.stringify({ u: userName, p: password }),
+                success: function (result) {
+                    $("#loginButton").prop("disabled", false);
+                    if (result == "success") { window.location.replace(BaseUrl + "Main"); return; }
+                    $("body").ajaxloader('hide');
+                    if (result == "NoUser") {
+                        alertify.alert('@CommonWords.ApplicationAccessDenied').setHeader('@CommonWords.Login');
+                        alertify.notify('@CommonWords.ApplicationAccessDenied', 'error', 888888);
+                    } else if (result == "NotActive") {
+                        alertify.alert('@CommonWords.UserNotActive').setHeader('@CommonWords.Login');
+                        alertify.notify('@CommonWords.UserNotActive', 'error', 888888);
+                    } else { alertify.notify(result, 'error'); alert(result).setHeader('@CommonWords.Error');}
+                    $("#loginID").focus(); $("#loginButton").hide();
+                    var resizeInterval = setTimeout(function () { $("#loginButton").show(); clearTimeout(resizeInterval); }, 500);
+                    return false;
+                },
+                error: function (e) { $("body").ajaxloader('hide'); alert(JSON.stringify(err));}
+            });
+        }
+    </script>
+    @*@Html.Partial("JSDictionary")*@
+</head>
+<body class="app header-fixed sidebar-fixed aside-menu-fixed sidebar-lg-show">
+    <div class="app-body">
+        <main class="main" style="margin-right:0px!important;">
+            <div class="container-fluid">
+                <div class="animated fadeIn">
+                    @RenderBody()
+                </div>
+            </div>
+        </main>
+    </div>
+    @Html.Partial("_Footer")
+</body>
+</html>
