@@ -788,6 +788,7 @@ namespace LP.WSC.Micro.Login.API.V2
                 else
                 {
                     registrationTbl.Email = SocialLoginResult.email;
+                    registrationTbl.IsEmailValidated = true;
                     registrationTbl.DateTime = DateTime.Now;
                     registrationTbl.AcountStatus = 1;
                     registrationTbl.IsActive = true;

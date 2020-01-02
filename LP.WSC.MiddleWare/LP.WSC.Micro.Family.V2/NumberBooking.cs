@@ -71,14 +71,14 @@ namespace LP.WSC.Micro.Family.V2
                     if (access != null || bookingNumber.RegId == FatherRegidInt)
                     {
                         var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.PromotionID != null);
-                        if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.RefererCode)
-                        {
-                            HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                        }
-                        else if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.Recurring)
-                        {
-                            HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                        }
+                        //if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.RefererCode)
+                        //{
+                        //    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+                        //}
+                        //else if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.Recurring)
+                        //{
+                        //    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+                        //}
                         if (bookednumbersisactive != null)
                         {
                             HttpClientContext.Add("BookedNumber", bookednumbersisactive.BookedNumber);
@@ -245,127 +245,127 @@ namespace LP.WSC.Micro.Family.V2
 #pragma warning restore CS0219 // Variable is assigned but its value is never used
             responseCode = 1;
             #endregion
-            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            string Email = ClientContext.Instance["Email"].Trim();
-            using (WSCEntities db = new WSCEntities())
-            {
-                if (!externalNumber.StartsWith(COUNTRY_CODE))
-                    externalNumber = COUNTRY_CODE + externalNumber;
-                booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regId && (((n.ReservationStatus == (int)ReservationType.initial || n.ReservationStatus == (int)ReservationType.commit) && n.BookingExpiryDate > DateTime.Now) || (n.ReservationStatus == (int)ReservationType.commit && n.BookingStatus == 1))).FirstOrDefault();
-                ExternalNumber = db.Booked_Numbers.Where(n => n.BookedNumber == externalNumber && n.RegId == regId && (n.ReservationStatus == (int)ReservationType.MNPInitial) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
-                UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.RefererCode)
-                {
-                    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(booked_numbers?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                }
-                else if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.Recurring)
-                {
-                    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(booked_numbers?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                }
-                if (booked_numbers != null || ExternalNumber != null)
-                {
-                    if (ExternalNumber == null || booked_numbers == null || (ExternalNumber.MNPReferenceId != booked_numbers.ID))
-                    {
-                        responseCode = 15;
-                        return commitResult;
-                    }
-                    Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regId);
-                    bool isSocialLogin = Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]);
-                    if (registrationTbl.Password == null && !isSocialLogin)
-                    {
-                        responseCode = 14;
-                        return commitResult;
-                    }
+            //int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            //string Email = ClientContext.Instance["Email"].Trim();
+            //using (WSCEntities db = new WSCEntities())
+            //{
+            //    if (!externalNumber.StartsWith(COUNTRY_CODE))
+            //        externalNumber = COUNTRY_CODE + externalNumber;
+            //    booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regId && (((n.ReservationStatus == (int)ReservationType.initial || n.ReservationStatus == (int)ReservationType.commit) && n.BookingExpiryDate > DateTime.Now) || (n.ReservationStatus == (int)ReservationType.commit && n.BookingStatus == 1))).FirstOrDefault();
+            //    ExternalNumber = db.Booked_Numbers.Where(n => n.BookedNumber == externalNumber && n.RegId == regId && (n.ReservationStatus == (int)ReservationType.MNPInitial) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
+            //    UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+            //    if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.RefererCode)
+            //    {
+            //        HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(booked_numbers?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+            //    }
+            //    else if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.Recurring)
+            //    {
+            //        HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(booked_numbers?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+            //    }
+            //    if (booked_numbers != null || ExternalNumber != null)
+            //    {
+            //        if (ExternalNumber == null || booked_numbers == null || (ExternalNumber.MNPReferenceId != booked_numbers.ID))
+            //        {
+            //            responseCode = 15;
+            //            return commitResult;
+            //        }
+            //        Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regId);
+            //        bool isSocialLogin = Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]);
+            //        if (registrationTbl.Password == null && !isSocialLogin)
+            //        {
+            //            responseCode = 14;
+            //            return commitResult;
+            //        }
 
-                    bool paymentProcessed = paymentsManagement.IsPaymentProcessed(booked_numbers);
+            //        bool paymentProcessed = paymentsManagement.IsPaymentProcessed(booked_numbers);
 
-                    if (booked_numbers != null && !paymentProcessed)
-                    {
-                        #region ----------------- if reservation status is initial ------------------
-                        if (booked_numbers.ReservationStatus == (int)ReservationType.initial || booked_numbers.ReservationStatus == (int)ReservationType.commit)
-                        {
-                            currentMSISDN = booked_numbers.CurrentMSISDN;
-                            #region ----------------- if number is free committed directly --------------------
+            //        if (booked_numbers != null && !paymentProcessed)
+            //        {
+            //            #region ----------------- if reservation status is initial ------------------
+            //            if (booked_numbers.ReservationStatus == (int)ReservationType.initial || booked_numbers.ReservationStatus == (int)ReservationType.commit)
+            //            {
+            //                currentMSISDN = booked_numbers.CurrentMSISDN;
+            //                #region ----------------- if number is free committed directly --------------------
 
-                            DateTime commitexpiryDate = Intervalfun(TransferPeriod);
-                            booked_numbers.CommitReservationTime = DateTime.Now;
-                            booked_numbers.ReservationStatus = (int)ReservationType.commit;
-                            booked_numbers.BookingExpiryDate = commitexpiryDate;
-                            ExternalNumber.CommitReservationTime = DateTime.Now;
-                            ExternalNumber.BookingStatus = 0;
-                            ExternalNumber.ReservationStatus = (int)ReservationType.MNPInitial;
-                            ExternalNumber.BookingExpiryDate = commitexpiryDate;
-                            db.SaveChanges();
-                            MSISDN = booked_numbers.BookedNumber;
-                            Booked_Numbers activeNumber = registrationTbl?.Booked_Numbers.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit);
-                            if (activeNumber == null && registrationTbl.ChannelID != "DST")
-                            {
-                                MNPStaging MNPStagingobj = new MNPStaging() { CreationDate = DateTime.Now, MSISDN = ExternalNumber.BookedNumber, RegId = regId, BookedNumberId = booked_numbers.ID, Opreator = (byte)Operator, Status = (byte)MNPStatus.Pending };
-                                MNPChangeNumberLog MNPChangeNumberLogObj = new MNPChangeNumberLog()
-                                {
-                                    BookedNumbers = booked_numbers.BookedNumber,
-                                    DataTime = DateTime.Now,
-                                    ExternalNumber = externalNumber,
-                                    Operator = Operator,
-                                    RegId = regId,
-                                    // SignatureId = Signature.ContentBase64,//to do call mnp system
-                                };
-                                db.MNPChangeNumberLog.Add(MNPChangeNumberLogObj);
-                                db.MNPStaging.Add(MNPStagingobj);
+            //                DateTime commitexpiryDate = Intervalfun(TransferPeriod);
+            //                booked_numbers.CommitReservationTime = DateTime.Now;
+            //                booked_numbers.ReservationStatus = (int)ReservationType.commit;
+            //                booked_numbers.BookingExpiryDate = commitexpiryDate;
+            //                ExternalNumber.CommitReservationTime = DateTime.Now;
+            //                ExternalNumber.BookingStatus = 0;
+            //                ExternalNumber.ReservationStatus = (int)ReservationType.MNPInitial;
+            //                ExternalNumber.BookingExpiryDate = commitexpiryDate;
+            //                db.SaveChanges();
+            //                MSISDN = booked_numbers.BookedNumber;
+            //                Booked_Numbers activeNumber = registrationTbl?.Booked_Numbers.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit);
+            //                if (activeNumber == null && registrationTbl.ChannelID != "DST")
+            //                {
+            //                    MNPStaging MNPStagingobj = new MNPStaging() { CreationDate = DateTime.Now, MSISDN = ExternalNumber.BookedNumber, RegId = regId, BookedNumberId = booked_numbers.ID, Opreator = (byte)Operator, Status = (byte)MNPStatus.Pending };
+            //                    MNPChangeNumberLog MNPChangeNumberLogObj = new MNPChangeNumberLog()
+            //                    {
+            //                        BookedNumbers = booked_numbers.BookedNumber,
+            //                        DataTime = DateTime.Now,
+            //                        ExternalNumber = externalNumber,
+            //                        Operator = Operator,
+            //                        RegId = regId,
+            //                        // SignatureId = Signature.ContentBase64,//to do call mnp system
+            //                    };
+            //                    db.MNPChangeNumberLog.Add(MNPChangeNumberLogObj);
+            //                    db.MNPStaging.Add(MNPStagingobj);
 
-                            }
-                            db.SaveChanges();
+            //                }
+            //                db.SaveChanges();
 
-                            HomeScreenNotification homeNotification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.MNPInProgress);
-                            CommonUtilites.HomeNotificationStatusId(regId, homeNotification.DependNotificationIDs, homeNotification.ID);
-                            if (homeNotification != null)
-                            {
-                                db.RegistrationHomeScreenNotification.Add(new RegistrationHomeScreenNotification()
-                                {
-                                    ActiveOn = DateTime.Now,
-                                    HSNID = (int)eHomeNotification.MNPInProgress,
-                                    IsDissmissed = false,
-                                    RegID = regId,
-                                    ValidUntil = DateTime.Now.AddHours(homeNotification.ValidUntilInHours ?? 24),
-                                });
-                            }
-                            db.SaveChanges();
+            //                HomeScreenNotification homeNotification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.MNPInProgress);
+            //                CommonUtilites.HomeNotificationStatusId(regId, homeNotification.DependNotificationIDs, homeNotification.ID);
+            //                if (homeNotification != null)
+            //                {
+            //                    db.RegistrationHomeScreenNotification.Add(new RegistrationHomeScreenNotification()
+            //                    {
+            //                        ActiveOn = DateTime.Now,
+            //                        HSNID = (int)eHomeNotification.MNPInProgress,
+            //                        IsDissmissed = false,
+            //                        RegID = regId,
+            //                        ValidUntil = DateTime.Now.AddHours(homeNotification.ValidUntilInHours ?? 24),
+            //                    });
+            //                }
+            //                db.SaveChanges();
 
-                            responseCode = 0;
-                            if (booked_numbers.PromotionID != null)
-                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
-                            else
-                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
+            //                responseCode = 0;
+            //                if (booked_numbers.PromotionID != null)
+            //                    GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
+            //                else
+            //                    GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
 
-                            #endregion
-                        }
-                        #endregion
+            //                #endregion
+            //            }
+            //            #endregion
 
-                        #region ---------- if reservation status is not committed or initial --------
-                        else
-                        {
-                            responseCode = 2;
-                        }
-                        #endregion
-                    }
-                    else if (paymentProcessed)
-                    {
-                        responseCode = 8;
-                    }
-                }
-                else
-                {
-                    responseCode = 2;
-                    return commitResult;
-                }
-                if (!CommonUtilites.UpdateNotification(regId, HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/, "UpdatePortInMSISDN", externalNumber))
-                {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("commitReservationForMNP-UpdateNotification", "false");
-                }
+            //            #region ---------- if reservation status is not committed or initial --------
+            //            else
+            //            {
+            //                responseCode = 2;
+            //            }
+            //            #endregion
+            //        }
+            //        else if (paymentProcessed)
+            //        {
+            //            responseCode = 8;
+            //        }
+            //    }
+            //    else
+            //    {
+            //        responseCode = 2;
+            //        return commitResult;
+            //    }
+            //    if (!CommonUtilites.UpdateNotification(regId, HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/, "UpdatePortInMSISDN", externalNumber))
+            //    {
+            //        LP.WSC.Core.Logs.Logs.IntegrationError("commitReservationForMNP-UpdateNotification", "false");
+            //    }
 
 
                 return commitResult;
-            }
+            //}
         }
 
         public int Intervalfun_GetDays(string resarvationPeriod)

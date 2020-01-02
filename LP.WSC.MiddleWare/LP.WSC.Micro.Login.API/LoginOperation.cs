@@ -787,6 +787,7 @@ namespace LP.WSC.Micro.Login.API
                     registrationTbl.IsActive = true;
                     registrationTbl.ChannelID = ChannelID;
                     registrationTbl.DeviceId = DeviceId;
+                    registrationTbl.IsEmailValidated = true;
                     if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
                     {
                         registrationTbl.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;

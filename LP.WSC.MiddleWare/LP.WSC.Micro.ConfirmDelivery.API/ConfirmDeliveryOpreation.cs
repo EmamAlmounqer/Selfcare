@@ -67,14 +67,14 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     Response.Response = (new ValidationMsg())[ResponseCode.ThisUserIsBlackList].Result;
                     return Response;
                 }
-                else if (Response_Code == "-5")
-                {
-                    Response.Response = (new ValidationMsg())[ResponseCode.NoDriverAvailable].Result;
-                    return Response;
-                }
                 else if (Response_Code == "-7")
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.ThereIsNoDeliveryForThisLocation].Result;
+                    return Response;
+                }
+                else if (Response_Code == "-5")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.NoDriverAvailable].Result;
                     return Response;
                 }
                 else

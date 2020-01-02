@@ -172,7 +172,7 @@ namespace LP.WSC.Micro.Family.V2
                             }
 
                             result.Response = validationMsg[ResponseCode.registeredEmail].Result;
-                            return result;
+                            return result; 
 
                         }
 
@@ -199,7 +199,7 @@ namespace LP.WSC.Micro.Family.V2
                                     IsActive = true,
                                     ChannelID = ChannelID,
                                     ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
-
+                                    IsEmailValidated = true
 
 
                                 };
@@ -227,7 +227,7 @@ namespace LP.WSC.Micro.Family.V2
                                 reg.IsActive = true;
                                 reg.ChannelID = ChannelID;
                                 reg.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
-
+                                reg.IsEmailValidated = true;
 
                                 //if (AddAccounts.Data != null && AddAccounts.Data.AccountNo != null && AddAccounts.Data != null)
                                 //{
@@ -834,7 +834,7 @@ namespace LP.WSC.Micro.Family.V2
             return result;
         }
 
-        
+
 
     }
 }
