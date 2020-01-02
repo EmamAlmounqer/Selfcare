@@ -1,0 +1,41 @@
+﻿<h3 class="page-header">
+	<a href="@Url.Action("Index","Main")">@CommonWords.lnk_Home</a> > @FieldsDictionary.SystemCountries
+</h3>
+@(Html.CMSListGrid<CountryListModel>(FieldsDictionary.Country)
+.Name("CountryListGrid").DataSource(dataSource => dataSource.Ajax().Sort(s => s.Add("CountryID").Descending())
+.Read(read => read.Action("CountryListGridRead", "CountryList"))
+.Update(update => update.Action("CountryListGridUpdate", "CountryList"))
+.Create(insert => insert.Action("CountryListGridCreate", "CountryList"))
+.Destroy(delete => delete.Action("CountryListGridDestroy", "CountryList"))
+.Model(model =>
+{
+	model.Id(p => p.CountryID);
+	model.Field(p => p.CountryID).Editable(false);
+}))
+.Columns(columns =>
+{
+	columns.Bound(p => p.CountryID);
+	columns.Bound(p => p.CountryCode);
+	columns.Bound(p => p.CountryName);
+	columns.Bound(p => p.CountryISO3);
+	columns.Bound(p => p.CountryISO2);
+}).ClientDetailTemplateId("CountryDictionaryGridTemplate"))
+<script id="CountryDictionaryGridTemplate" type="text/kendo-tmpl">
+	@(Html.CMSListGrid<CountryDictionaryModel>(FieldsDictionary.CountryDictionary, Height: 0,exportToExcel:false)
+	.Name("CountryDictionaryGrid#=CountryID#").HtmlAttributes(new { Class = "nested-grid" }).Pageable(x => x.Enabled(false))
+	.Columns(columns =>
+	{
+		columns.ForeignKey(p => p.LanguageID, LookupService.SystemLanguages, "Value", "Text");
+		columns.Bound(p => p.LocalizedName);
+	}).DataSource(d => d.Ajax().Sort(x => x.Add("ID").Descending())
+	.Read(read => read.Action("CountryDictionaryGridRead", "CountryList", new { countryID = "#=CountryID#" }))
+	.Update(update => update.Action("CountryDictionaryGridUpdate", "CountryList"))
+	.Create(insert => insert.Action("CountryDictionaryGridCreate", "CountryList"))
+	.Destroy(delete => delete.Action("CountryDictionaryGridDestroy", "CountryList"))
+	.Model(model => { model.Id(p => p.ID); })).ToClientTemplate())
+</script>
+<script type="text/javascript">
+	$(document).ready(function () {
+
+	});
+</script>

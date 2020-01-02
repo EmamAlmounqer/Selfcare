@@ -1,21 +1,22 @@
-﻿using System.Collections.Generic;
+﻿using LP.WSC.DataAccess;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace LP.CMS.UI
 {
 	public class LookupService
 	{
-		//public static object[] SchoolGrades
-		//{
-		//    get
-		//    {
-		//        IQueryable<Grade> query = DC<Grade>.Query(x => x.SchoolID == CurrentUser.Info.SchoolID);
-		//        return query.OrderBy(x => x.OrderID).ThenBy(x => x.GradeName).Select(a => new
-		//        {
-		//            Value = a.GradeID,
-		//            Text = a.GradeName
-		//        }).ToArray<object>();
-		//    }
-		//}
+		public static object[] SystemLanguages
+		{
+			get
+			{
+				return DC<SystemLanguage>.Query().OrderBy(x => x.LanguageName).Select(a => new
+				{
+					Value = a.LanguageID,
+					Text = a.LanguageName
+				}).ToArray<object>();
+			}
+		}
 
 		public static object[] Colors
 		{

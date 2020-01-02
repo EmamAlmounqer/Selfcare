@@ -2004,6 +2004,14 @@ var eKendo = {
         },
     },
     listGrid: {
+        toggleLoadingMask: function (dataSource, enable) {
+            var gridID = dataSource.options.transport.read.url.split('/')[2].replace('Read', '');
+            if (gridID.indexOf('?') != -1) {
+                var splittedId = gridID.split('?');
+                gridID = splittedId[0] + splittedId[1].split('=')[1];
+            }
+            $('#' + gridID).find("div.k-grid-content:first").busyIndicator(enable);
+        },
         editEvent: function (e) {
             //Rename Editable Grid Column IDs on Grid Edit mode-----------
             var grid = e.sender; var gridReference = grid.element.attr('id') + '_'; grid.currentIndex = e.container.index();
@@ -2013,8 +2021,21 @@ var eKendo = {
             $.each(e.container.find('input[data-role="numerictextbox"]'), function (i, input) { input.id = gridReference + input.name });
             if (grid.editable) $(grid.editable.element.find("input")[0]).focus(); grid.select(e.container);
             eKendo.grid.comboBox.readComboBoxInsideGrid(e); eKendo.grid.readDatePickerInsideGrid(e);
-            if (e.model.isNew()) { if ($.isFunction((window[gridReference + 'OnAdd']))) window[gridReference + 'OnAdd'](e); }
-            else { if ($.isFunction((window[gridReference + 'OnEdit']))) window[gridReference + 'OnEdit'](e); }
+            if (e.model.isNew()) {
+                e.container.find('a.k-plus').remove();
+                e.container.find('a.k-grid-update').html('<span class="k-icon k-i-plus"></span>' + JSDict.others.Add);
+                if ($.isFunction((window[gridReference + 'OnAdd']))) window[gridReference + 'OnAdd'](e);
+                var td = e.container.parent().parent().parent().parent().parent();
+                var nestedGrid = e.container.parent().parent().parent().parent();
+                if (nestedGrid && td.hasClass('k-detail-cell')) {
+                    var splittedID = nestedGrid.attr('id').split('Grid');
+                    var parentGrid = nestedGrid.parent().closest('div.k-grid').data('kendoGrid');
+                    e.model[parentGrid.dataSource.options.schema.model.id] = parseInt(splittedID[1]);
+                }
+            }
+            else {
+                if ($.isFunction((window[gridReference + 'OnEdit']))) window[gridReference + 'OnEdit'](e);
+            }
         },
         saveEvent: function (e) {
             if (e.model.dirty == false) { eKendo.listGrid.setSelectedRowAfterSave(e.sender.element.attr('id')); }
@@ -2023,29 +2044,54 @@ var eKendo = {
             var grid = e.sender; var gridReference = grid.element.attr('id') + '_'; grid.currentIndex = e.row.index();
             if ($.isFunction((window[gridReference + 'beforeDelete']))) window[gridReference + 'beforeDelete'](e.model);
         },
-        requestEndEvent: function (e) {
-            if (e.type == "destroy") {
-                if (e.response != "success") { alert(e.response.Msg); e.sender.read(); }
-                else cmsAlertify.success(String.format(JSDict.Messages.DeleteMessage, e.sender.modelName));
-            } else if (e.type == "update") {
-                if (e.response.Msg) { alert(e.response.Msg); e.sender.read(); }
-                else cmsAlertify.success(String.format(JSDict.Messages.SavedMessage, e.sender.modelName));
-            } else if (e.type == "create") {
-                if (e.response.Msg) { alert(e.response.Msg); e.sender.read(); }
-                else cmsAlertify.success(String.format(JSDict.Messages.SavedMessage, e.sender.modelName));
+        gridErrorHandler: function (e) {
+            if (e.status == "customerror" && e.errors) {
+                $.each(e.errors, function (name, value) {
+                    sweetalert2.error(value.errors[0]);
+                });
+            } else {
+                errorMsg = e.xhr.responseText.replace('body {font-family:"Verdana";font-weight:normal;font-size: .7em;color:black;}', '');
+                cmsAlertify.alert(errorMsg, null, 'Error Code: ' + e.xhr.status);
             }
-            eKendo.listGrid.setSelectedRowAfterSave(e.sender.gridID);
+        },
+        requestStartEvent: function (e) {
+            eKendo.listGrid.toggleLoadingMask(e.sender, true);
+        },
+        requestEndEvent: function (e) {
+            eKendo.listGrid.toggleLoadingMask(e.sender, false);
+            if (e.type == "destroy") {
+                if (e.response == 'success') cmsAlertify.success(String.format(JSDict.Messages.DeleteMessage, e.sender.modelName));
+                else { e.sender.read(); sweetalert2.error(e.response); }
+                return;
+            }
+            if (e.response && e.response.Errors) { e.sender.hasError = true; return; }
+            if (e.type == "update") cmsAlertify.success(String.format(JSDict.Messages.SavedMessage, e.sender.modelName));
+            else if (e.type == "create") cmsAlertify.success(String.format(JSDict.Messages.SavedMessage, e.sender.modelName));
+            //if (e.type == "destroy") {
+            //    if (e.response != "success") { alert(e.response.Msg); e.sender.read(); }
+            //    else cmsAlertify.success(String.format(JSDict.Messages.DeleteMessage, e.sender.modelName));
+            //} else if (e.type == "update") {
+            //    if (e.response.Msg) { alert(e.response.Msg); e.sender.read(); }
+            //    else cmsAlertify.success(String.format(JSDict.Messages.SavedMessage, e.sender.modelName));
+            //} else if (e.type == "create") {
+            //    if (e.response.Msg) { alert(e.response.Msg); e.sender.read(); }
+            //    else { cmsAlertify.success(String.format(JSDict.Messages.SavedMessage, e.sender.modelName)); e.sender.read(); }
+            //}
+            //eKendo.listGrid.setSelectedRowAfterSave(e.sender.gridID);
+        },
+        DataBindingEvent: function (e) {
+            if (e.sender.dataSource.hasError == true) { e.sender.dataSource.hasError = null; e.preventDefault(); }
         },
         DataBoundEvent: function (e) {
             var grid = e.sender;
             if (grid.dataSource.filter() == null) grid.element.find('.k-grid-clearfilter').attr('disabled', true).addClass('disabledButton');
             else grid.element.find('.k-grid-clearfilter').attr('disabled', false).removeClass('disabledButton');
             grid.dataSource.modelName = grid.element.attr("modelName"); grid.dataSource.gridID = grid.element.attr("id");
-            grid.element.find("a.k-grid-edit").attr('title', JSDict.toolBar.EditAction);
-            grid.element.find("a.k-grid-cancel").attr('title', JSDict.toolBar.CancelAction);
-            grid.element.find("a.k-grid-update").attr('title', JSDict.toolBar.UpdateAction);
-            grid.element.find("a.k-grid-delete").attr('title', JSDict.toolBar.DeleteAction);
-            grid.element.kendoTooltip({ filter: "button[title],a[title],label[title]" });
+            //grid.element.find("a.k-grid-edit").attr('title', JSDict.toolBar.EditAction);
+            //grid.element.find("a.k-grid-cancel").attr('title', JSDict.toolBar.CancelAction);
+            //grid.element.find("a.k-grid-update").attr('title', JSDict.toolBar.UpdateAction);
+            //grid.element.find("a.k-grid-delete").attr('title', JSDict.toolBar.DeleteAction);
+            //grid.element.kendoTooltip({ filter: "button[title],a[title],label[title]" });
             if (grid.pager) setTimeout(function () { grid.pager.element.find("a.k-link").removeAttr("tabindex").removeAttr("title") }, 50);
             var gridRef = grid.element.attr('id') + '_'; if ($.isFunction((window[gridRef + 'DataBound']))) window[gridRef + 'DataBound'](e);
         },
@@ -2142,7 +2188,6 @@ var eKendo = {
                 eKendo.grid.columns.resizeWidth(grid);
             }
         },
-
         getExpectedIDValues: function (gridID) {
             var grid = $('#' + gridID).data('kendoGrid'); if (!grid) return "";
             var fieldValues = [];
@@ -4407,6 +4452,15 @@ $(document).on("change", 'input[data-role="combobox"][data-val-required]', funct
 $(document).on("click", 'span.k-i-arrow-n , span.k-i-arrow-s', function (e) {
     $(e.target).closest("span.k-numerictextbox").find('input[data-role="numerictextbox"]').trigger("input");
 });
+!function ($) {//for hide/show kendo grid loading mask
+    $.extend($.fn, {
+        busyIndicator: function (c) {
+            b = $(this);
+            var d = b.find(".k-loading-mask");
+            c ? d.length || (d = $("<div class='k-loading-mask' style='width: 100%; height: 100%; top: 0px; left: 0px;'><span class='k-loading-text'>Loading...</span><div class='k-loading-image'/><div class='k-loading-color'/></div>").prependTo(b)) : d && d.remove()
+        }
+    });
+}(jQuery);
 //$(document).off("keydown.bs.dropdown.data-api").on("keydown.bs.dropdown.data-api", "[data-toggle='dropdown'], [role='menu']", $.fn.dropdown.Constructor.prototype.keydown);
 //multiLevelMenu-----------------------------------------------------
 //(function ($, window, undefined) {

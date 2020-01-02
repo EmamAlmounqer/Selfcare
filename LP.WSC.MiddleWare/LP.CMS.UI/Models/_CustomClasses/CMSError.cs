@@ -102,6 +102,14 @@ namespace LP.CMS.UI
             };
         }
 
+        public static string AlreadyDeletedMsg(string entityName = "")
+        {
+            if (string.IsNullOrEmpty(entityName)) return Resources.CommonWords.DeletedByAnother;
+            string localizedName = Resources.FieldsDictionary.ResourceManager.GetString(entityName);
+            if (string.IsNullOrEmpty(localizedName)) localizedName = entityName;
+            return string.Format(Resources.CommonWords.EntityDeletedByAnother, localizedName);
+        }
+
         public static CMSError ChangedByAnotherError(string entityName = "")
         {
             if (string.IsNullOrEmpty(entityName)) return new CMSError { Msg = Resources.CommonWords.ChangedByAnother, Title = "ConcurrencyError" };
@@ -227,6 +235,12 @@ namespace LP.CMS.UI
                 Msg = string.Format(Resources.CommonWords.FieldExists, localizedName),
                 Title = Resources.CommonWords.Error
             };
+        }
+        public static string FieldExistsErrorMsg(string FieldName)
+        {
+            string localizedName = Resources.FieldsDictionary.ResourceManager.GetString(FieldName);
+            if (string.IsNullOrEmpty(localizedName)) localizedName = FieldName;
+            return string.Format(Resources.CommonWords.FieldExists, localizedName);
         }
 
         public static CMSError LoginIDExistsError()

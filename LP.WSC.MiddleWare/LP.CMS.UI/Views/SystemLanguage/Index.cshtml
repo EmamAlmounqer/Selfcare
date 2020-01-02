@@ -1,0 +1,20 @@
+﻿<h3 class="page-header">
+	<a href="@Url.Action("Index","Main")">@CommonWords.lnk_Home</a> > @FieldsDictionary.SystemLanguages
+</h3>
+@(Html.CMSListGrid<SystemLanguageModel>(FieldsDictionary.Language)
+.Name("SystemLanguageGrid").DataSource(dataSource => dataSource.Ajax().Sort(s=>s.Add("LanguageID").Descending())
+.Read(read => read.Action("SystemLanguageGridRead", "SystemLanguage"))
+.Update(update => update.Action("SystemLanguageGridUpdate", "SystemLanguage"))
+.Create(insert => insert.Action("SystemLanguageGridCreate", "SystemLanguage"))
+.Destroy(delete => delete.Action("SystemLanguageGridDestroy", "SystemLanguage"))
+.Model(model =>
+{
+	model.Id(p => p.LanguageID);
+	model.Field(p => p.LanguageID).Editable(false);
+}))
+.Columns(columns =>
+{
+	columns.Bound(p => p.LanguageID);
+	columns.Bound(p => p.LanguageName);
+	columns.Bound(p => p.LanguageCode);
+}))
