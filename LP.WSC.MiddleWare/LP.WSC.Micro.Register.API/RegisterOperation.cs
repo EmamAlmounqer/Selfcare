@@ -156,6 +156,7 @@ namespace LP.WSC.Micro.Register.API
                             result.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
                             return result;
                         }
+                        reg.IsEmailValidated = true;
                     }
                     reg.IsEmailVerified = isSocial ? true : false;
                     //db.SaveChanges();

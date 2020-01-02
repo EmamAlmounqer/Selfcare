@@ -253,6 +253,7 @@ namespace LP.WSC.Micro.Family
                                 reg.ChannelID = ChannelID;
                                 reg.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                                 reg.CustomerID = FatherRegistration.CustomerID;
+                                reg.IsEmailValidated = true;
                             }
 
                             db.SaveChanges();

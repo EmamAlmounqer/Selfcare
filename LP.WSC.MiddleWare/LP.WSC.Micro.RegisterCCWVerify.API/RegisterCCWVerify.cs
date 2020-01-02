@@ -355,7 +355,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         paymentAmount = summaryResponse.TotalAmountVatIncluded;
                         isPlansSelected = summaryResponse.SavedPlans.Count() > 0 && summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc) > 0;
                         plansList = summaryResponse.NumberDetails.Cateogry;
-                        plansList += "-" + string.Join("-", summaryResponse.SavedPlans[0].Plans.Select(p => p.Name).ToList());
+                        plansList += "-" + string.Join("-", summaryResponse. [0].Plans.Select(p => p.Name).ToList());
 
                         if (summaryResponse.SavedPlans != null && summaryResponse.SavedPlans.Count > 0)
                         {
