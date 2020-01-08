@@ -852,6 +852,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.Ads.API", "LP.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.Family.Cart.V3", "LP.WSC.Micro.Family.Cart.V3\LP.WSC.Micro.Family.Cart.V3.csproj", "{53237810-7249-4C90-A4FD-558EFB6C7D78}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Cart-V3", "Cart-V3", "{6D5DFEBB-5435-4349-AD9D-D941A6EB3D0C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -4197,11 +4199,12 @@ Global
 		{6169E1A8-3117-4E90-BC5F-55B745734B02} = {75C98E8D-6890-458A-8CE5-285B8188C714}
 		{F76638F5-6A79-4C91-B59A-192E7F80283C} = {6169E1A8-3117-4E90-BC5F-55B745734B02}
 		{E10A3C2B-EA5C-452A-8988-24D664483591} = {6169E1A8-3117-4E90-BC5F-55B745734B02}
-		{53237810-7249-4C90-A4FD-558EFB6C7D78} = {B0DCCEB3-9213-4A61-99FC-D073564A0F5C}
+		{53237810-7249-4C90-A4FD-558EFB6C7D78} = {6D5DFEBB-5435-4349-AD9D-D941A6EB3D0C}
+		{6D5DFEBB-5435-4349-AD9D-D941A6EB3D0C} = {2D6BF5FF-EB6E-4649-AE09-3E58FA72B437}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
 	EndGlobalSection
 EndGlobal

@@ -18,8 +18,8 @@ namespace LP.WSC.Micro.DataContract.Cart
 
 	public class FamilySimCard
 	{
-		//[DataMember]
-		//public List<object> Plans { set; get; }
+		[DataMember]
+		public List<Core.POPlanServices.Service> Plans { set; get; }
 
 		[DataMember]
 		public string Name { set; get; }

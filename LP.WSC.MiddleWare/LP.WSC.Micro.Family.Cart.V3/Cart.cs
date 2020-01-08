@@ -1,4 +1,6 @@
-﻿using LP.WSC.DataAccess;
+﻿using LP.WSC.Core.ExternalProductAPIs;
+using LP.WSC.Core.POPlanServices;
+using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.Cart;
 using System;
 using System.Collections.Generic;
@@ -10,6 +12,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
 	public class Cart
 	{
 		private string AddOnExpiryDate = ConfigurationManager.AppSettings["AddOnExpiryDate"];
+		private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
 
 		public List<FamilySimCard> GetNumberDetails(int RegId, string UIProcess)
 		{
@@ -19,7 +22,6 @@ namespace LP.WSC.Micro.Family.Cart.V3
 			VanityLevels vanity = new VanityLevels();
 			Threshold threshold = new Threshold();
 			List<string> productcodes = new List<string>();
-			//string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
 			Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
 			using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
 			{
@@ -56,8 +58,6 @@ namespace LP.WSC.Micro.Family.Cart.V3
 				}
 				foreach (Booked_Numbers number in numbers)
 				{
-					//get selected plan for the number , if no selected plans , get default plans based on productcode
-
 					var Access = context.Access.FirstOrDefault(x => x.BookedNumberID == number.ID);
 					threshold = context.Threshold.FirstOrDefault(x => x.BookedNumberID == number.ID);
 					vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
@@ -77,9 +77,11 @@ namespace LP.WSC.Micro.Family.Cart.V3
 					{
 						bookedNumber.Name = number.TagName;
 					}
+					//get selected plan for the number , if no selected plans , get default plans based on productcode
+					bookedNumber.Plans = GetPlans(number.BookedNumber, number.ProductCode);
 					//if isPaid is true , the SimPrice must = 0 and DevicePrice = 0 //isPaid it true if ESimDetails.IsValid = true where BookedNumberID = number.ID
 					bool isPaid = context.ESimDetails.Any(x => x.IsValid == true && x.BookedNumberID == number.ID);
-					bookedNumber.SimPrice = isPaid?0: decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);//vanity.PriceWithoutPlan;
+					bookedNumber.SimPrice = isPaid ? 0 : decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);//vanity.PriceWithoutPlan;
 					bookedNumber.MSISDN = number.BookedNumber;
 					bookedNumber.BookingCode = number.NumberBookingCode;
 					bookedNumber.VanityId = vanity.VanityID;
@@ -147,6 +149,30 @@ namespace LP.WSC.Micro.Family.Cart.V3
 			ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
 
 			return ExpiryreservationDate;
+		}
+
+		private List<Core.POPlanServices.Service> GetPlans(string MSISDN, string ProductCode)
+		{
+			int RenewalPolicyServiceTypesCounter = 0;
+			ExternalProductAPIsClient ProductClinet = new ExternalProductAPIsClient();
+			Product ProductDtails = ProductClinet.GetProductDetailsByCode(int.Parse(ProductCode));
+			foreach (var renewalPolicy in ProductDtails.RenewalPolicy)
+			{
+				RenewalPolicyServiceTypesCounter = renewalPolicy.RenewalPolicyServiceTypes.Count();
+			}
+			ResultCode resultCode = null;
+			List<Core.POPlanServices.Service> plans = null;
+			using (POPlanServices client1 = new POPlanServices())
+			{
+				MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+				plans = client1.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null, ProductCode = int.Parse(ProductCode) }, out resultCode);
+				if (RenewalPolicyServiceTypesCounter != plans.Count)
+				{
+					plans = new List<Core.POPlanServices.Service>();
+				}
+				plans.RemoveAll(x => x.ServiceType == LP.WSC.Core.POPlanServices.eServiceType.SERVICE_CHARGE);
+			}
+			return plans;
 		}
 	}
 }
