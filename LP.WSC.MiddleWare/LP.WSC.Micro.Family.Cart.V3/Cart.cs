@@ -166,6 +166,10 @@ namespace LP.WSC.Micro.Family.Cart.V3
 			{
 				MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
 				plans = client1.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null, ProductCode = int.Parse(ProductCode) }, out resultCode);
+				//if (plans.Count == 0)
+				//{
+				//	plans = client1.GetServices(new ServiceRequest { ServiceTypes = null, ProductCode = int.Parse(ProductCode) }, out resultCode);
+				//}
 				if (RenewalPolicyServiceTypesCounter != plans.Count)
 				{
 					plans = new List<Core.POPlanServices.Service>();
