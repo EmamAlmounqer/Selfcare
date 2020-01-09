@@ -11,11 +11,6 @@ E:\Work Files\Code\SelfCareKsa\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug
 E:\Work Files\Code\SelfCareKsa\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojAssemblyReference.cache
 E:\Work Files\Code\SelfCareKsa\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
 E:\Work Files\Code\SelfCareKsa\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
-D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.dll
-D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.pdb
-D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\Documentation.xml
-D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
-D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
 D:\_Projects\Selfcare\Sprint31\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.dll
 D:\_Projects\Selfcare\Sprint31\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.pdb
 D:\_Projects\Selfcare\Sprint31\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\Documentation.xml
@@ -28,3 +23,9 @@ D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\Documentation.xml
 D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
 D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
 D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojResolveAssemblyReference.cache
+D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.dll
+D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.pdb
+D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\Documentation.xml
+D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
+D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
+D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojResolveAssemblyReference.cache

@@ -37,7 +37,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2.Controllers
                         returnParam.Response = wscOperation.SetPassword(MSISDNOrEmail, code, newPassword, lang);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SetPassword");
-                        //return returnParam;
+                        //return returnParam                                                                  
                     }
                 }
                 catch (FaultException ex)
