@@ -304,6 +304,13 @@
         <EntityTypeShape EntityType="WSCModel.PromoForLater" Width="1.5" PointX="5.375" PointY="30.75" />
         <EntityTypeShape EntityType="WSCModel.HippoVerifiedEmails" Width="1.5" PointX="15.375" PointY="30.75" />
         <EntityTypeShape EntityType="WSCModel.NETrigger" Width="1.5" PointX="25.375" PointY="29.75" />
+        <EntityTypeShape EntityType="WSCModel.CustomerAdsConsumption" Width="1.5" PointX="31.625" PointY="46" />
+        <EntityTypeShape EntityType="WSCModel.ProAdsParams" Width="1.5" PointX="31.625" PointY="28.375" />
+        <EntityTypeShape EntityType="WSCModel.PromotionalAds" Width="1.5" PointX="29.375" PointY="28.375" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_Registration" />
+        <AssociationConnector Association="WSCModel.FK_ProAdsParams_PromotionalAds" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

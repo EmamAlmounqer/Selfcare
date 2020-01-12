@@ -461,6 +461,17 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="MSISDN" Type="nvarchar" MaxLength="50" />
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
+        <EntityType Name="CustomerAdsConsumption">
+          <Key>
+            <PropertyRef Name="RegID" />
+            <PropertyRef Name="ProAdID" />
+            <PropertyRef Name="BookedNumberID" />
+          </Key>
+          <Property Name="RegID" Type="int" Nullable="false" />
+          <Property Name="ProAdID" Type="int" Nullable="false" />
+          <Property Name="BookedNumberID" Type="int" Nullable="false" />
+          <Property Name="ConsumptionTime" Type="datetime" Nullable="false" />
+        </EntityType>
         <EntityType Name="CustomerDelivaryErrors">
           <Key>
             <PropertyRef Name="Id" />
@@ -1331,6 +1342,15 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="phonenumber" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="localeid" Type="varchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="ProAdsParams">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProAdID" Type="int" Nullable="false" />
+          <Property Name="ParamKey" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ParamValue" Type="nvarchar" MaxLength="100" />
+        </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="ProcessFulfuilments">
@@ -1377,6 +1397,15 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
           </Key>
           <Property Name="ID" Type="int" Nullable="false" />
           <Property Name="StatusDescription" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PromotionalAds">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Action" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="StartDate" Type="datetime" Nullable="false" />
+          <Property Name="EndDate" Type="datetime" Nullable="false" />
         </EntityType>
         <EntityType Name="PromotionHistory">
           <Key>
@@ -2410,6 +2439,30 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_CustomerAdsConsumption_PromotionalAds">
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="1" />
+          <End Role="CustomerAdsConsumption" Type="Self.CustomerAdsConsumption" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomerAdsConsumption">
+              <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerAdsConsumption_Registration">
+          <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
+          <End Role="CustomerAdsConsumption" Type="Self.CustomerAdsConsumption" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomerAdsConsumption">
+              <PropertyRef Name="RegID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_CustomerEligibililty_CustomerEligibililty">
           <End Role="CustomerEligibililty" Type="Self.CustomerEligibililty" Multiplicity="1" />
           <End Role="CustomerEligibililty1" Type="Self.CustomerEligibililty" Multiplicity="0..1" />
@@ -2875,6 +2928,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Principal>
             <Dependent Role="PostPaidBillPayments">
               <PropertyRef Name="CRMLogId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProAdsParams_PromotionalAds">
+          <End Role="PromotionalAds" Type="Self.PromotionalAds" Multiplicity="1" />
+          <End Role="ProAdsParams" Type="Self.ProAdsParams" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PromotionalAds">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ProAdsParams">
+              <PropertyRef Name="ProAdID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3466,6 +3531,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="CreditCardRegistration" EntityType="Self.CreditCardRegistration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CreditTransferLog" EntityType="Self.CreditTransferLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CRM_LogTransaction" EntityType="Self.CRM_LogTransaction" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerAdsConsumption" EntityType="Self.CustomerAdsConsumption" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerDelivaryErrors" EntityType="Self.CustomerDelivaryErrors" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerEligibililty" EntityType="Self.CustomerEligibililty" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerFlowStatusFlags" EntityType="Self.CustomerFlowStatusFlags" Schema="dbo" store:Type="Tables" />
@@ -3537,10 +3603,12 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="PostpaidPricePlans" EntityType="Self.PostpaidPricePlans" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Preference" EntityType="Self.Preference" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Prepaid20150409" EntityType="Self.Prepaid20150409" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProAdsParams" EntityType="Self.ProAdsParams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoCode" EntityType="Self.PromoCode" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoDiscountType" EntityType="Self.PromoDiscountType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoForLater" EntityType="Self.PromoForLater" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoStatus" EntityType="Self.PromoStatus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PromotionalAds" EntityType="Self.PromotionalAds" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromotionHistory" EntityType="Self.PromotionHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromotionType" EntityType="Self.PromotionType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Province" EntityType="Self.Province" Schema="dbo" store:Type="Tables" />
@@ -3790,6 +3858,14 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="Registration" EntitySet="Registration" />
             <End Role="CreditCardRegistration" EntitySet="CreditCardRegistration" />
           </AssociationSet>
+          <AssociationSet Name="FK_CustomerAdsConsumption_PromotionalAds" Association="Self.FK_CustomerAdsConsumption_PromotionalAds">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="CustomerAdsConsumption" EntitySet="CustomerAdsConsumption" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerAdsConsumption_Registration" Association="Self.FK_CustomerAdsConsumption_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="CustomerAdsConsumption" EntitySet="CustomerAdsConsumption" />
+          </AssociationSet>
           <AssociationSet Name="FK_CustomerEligibililty_CustomerEligibililty" Association="Self.FK_CustomerEligibililty_CustomerEligibililty">
             <End Role="CustomerEligibililty" EntitySet="CustomerEligibililty" />
             <End Role="CustomerEligibililty1" EntitySet="CustomerEligibililty" />
@@ -3945,6 +4021,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_PostPaidBillPayments_CRM_LogTransaction" Association="Self.FK_PostPaidBillPayments_CRM_LogTransaction">
             <End Role="CRM_LogTransaction" EntitySet="CRM_LogTransaction" />
             <End Role="PostPaidBillPayments" EntitySet="PostPaidBillPayments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProAdsParams_PromotionalAds" Association="Self.FK_ProAdsParams_PromotionalAds">
+            <End Role="PromotionalAds" EntitySet="PromotionalAds" />
+            <End Role="ProAdsParams" EntitySet="ProAdsParams" />
           </AssociationSet>
           <AssociationSet Name="FK_Recurrent_CreditCardRegistration" Association="Self.FK_Recurrent_CreditCardRegistration">
             <End Role="CreditCardRegistration" EntitySet="CreditCardRegistration" />
@@ -4777,6 +4857,25 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="PromoForLater" EntityType="WSCModel.PromoForLater" />
           <EntitySet Name="HippoVerifiedEmails" EntityType="WSCModel.HippoVerifiedEmails" />
           <EntitySet Name="NETrigger" EntityType="WSCModel.NETrigger" />
+          <EntitySet Name="CustomerAdsConsumption" EntityType="WSCModel.CustomerAdsConsumption" />
+          <EntitySet Name="ProAdsParams" EntityType="WSCModel.ProAdsParams" />
+          <EntitySet Name="PromotionalAds" EntityType="WSCModel.PromotionalAds" />
+          <AssociationSet Name="FK_CustomerAdsConsumption_PromotionalAds" Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds">
+            <End Role="PromotionalAds" EntitySet="PromotionalAds" />
+            <End Role="CustomerAdsConsumption" EntitySet="CustomerAdsConsumption" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerAdsConsumption_Registration" Association="WSCModel.FK_CustomerAdsConsumption_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="CustomerAdsConsumption" EntitySet="CustomerAdsConsumption" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProAdsParams_PromotionalAds" Association="WSCModel.FK_ProAdsParams_PromotionalAds">
+            <End Role="PromotionalAds" EntitySet="PromotionalAds" />
+            <End Role="ProAdsParams" EntitySet="ProAdsParams" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerAdsConsumption_PromotionalAds1" Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="CustomerAdsConsumption" EntitySet="CustomerAdsConsumption" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -4991,6 +5090,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="MNPStaging" Relationship="WSCModel.FK_MNPStaging_Booked_Numbers1" FromRole="Booked_Numbers" ToRole="MNPStaging" />
           <NavigationProperty Name="ShipmentDetails" Relationship="WSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
           <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
+          <NavigationProperty Name="CustomerAdsConsumption" Relationship="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1" FromRole="Booked_Numbers" ToRole="CustomerAdsConsumption" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -6270,6 +6370,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="Verification" Relationship="WSCModel.FK_Verification_Registration" FromRole="Registration" ToRole="Verification" />
           <NavigationProperty Name="VerifyEmail" Relationship="WSCModel.FK_VerifyEmail_Registration" FromRole="Registration" ToRole="VerifyEmail" />
           <Property Name="IsEmailValidated" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="CustomerAdsConsumption" Relationship="WSCModel.FK_CustomerAdsConsumption_Registration" FromRole="Registration" ToRole="CustomerAdsConsumption" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -8520,6 +8621,89 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Datetime" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="ErrorDetails" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
+        <EntityType Name="CustomerAdsConsumption">
+          <Key>
+            <PropertyRef Name="RegID" />
+            <PropertyRef Name="ProAdID" />
+            <PropertyRef Name="BookedNumberID" />
+          </Key>
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="ProAdID" Type="Int32" Nullable="false" />
+          <Property Name="ConsumptionTime" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="PromotionalAds" Relationship="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" FromRole="CustomerAdsConsumption" ToRole="PromotionalAds" />
+          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_CustomerAdsConsumption_Registration" FromRole="CustomerAdsConsumption" ToRole="Registration" />
+          <Property Name="BookedNumberID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1" FromRole="CustomerAdsConsumption" ToRole="Booked_Numbers" />
+        </EntityType>
+        <EntityType Name="ProAdsParams">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProAdID" Type="Int32" Nullable="false" />
+          <Property Name="ParamKey" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ParamValue" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="PromotionalAds" Relationship="WSCModel.FK_ProAdsParams_PromotionalAds" FromRole="ProAdsParams" ToRole="PromotionalAds" />
+        </EntityType>
+        <EntityType Name="PromotionalAds">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Action" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="CustomerAdsConsumption" Relationship="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" FromRole="PromotionalAds" ToRole="CustomerAdsConsumption" />
+          <NavigationProperty Name="ProAdsParams" Relationship="WSCModel.FK_ProAdsParams_PromotionalAds" FromRole="PromotionalAds" ToRole="ProAdsParams" />
+        </EntityType>
+        <Association Name="FK_CustomerAdsConsumption_PromotionalAds">
+          <End Type="WSCModel.PromotionalAds" Role="PromotionalAds" Multiplicity="1" />
+          <End Type="WSCModel.CustomerAdsConsumption" Role="CustomerAdsConsumption" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PromotionalAds">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomerAdsConsumption">
+              <PropertyRef Name="ProAdID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerAdsConsumption_Registration">
+          <End Type="WSCModel.Registration" Role="Registration" Multiplicity="1" />
+          <End Type="WSCModel.CustomerAdsConsumption" Role="CustomerAdsConsumption" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomerAdsConsumption">
+              <PropertyRef Name="RegID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProAdsParams_PromotionalAds">
+          <End Type="WSCModel.PromotionalAds" Role="PromotionalAds" Multiplicity="1" />
+          <End Type="WSCModel.ProAdsParams" Role="ProAdsParams" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PromotionalAds">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ProAdsParams">
+              <PropertyRef Name="ProAdID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerAdsConsumption_PromotionalAds1">
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
+          <End Type="WSCModel.CustomerAdsConsumption" Role="CustomerAdsConsumption" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomerAdsConsumption">
+              <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -10863,6 +11047,36 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="ResponseStatusCode" ColumnName="ResponseStatusCode" />
                 <ScalarProperty Name="APIName" ColumnName="APIName" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerAdsConsumption">
+            <EntityTypeMapping TypeName="WSCModel.CustomerAdsConsumption">
+              <MappingFragment StoreEntitySet="CustomerAdsConsumption">
+                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
+                <ScalarProperty Name="ConsumptionTime" ColumnName="ConsumptionTime" />
+                <ScalarProperty Name="ProAdID" ColumnName="ProAdID" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProAdsParams">
+            <EntityTypeMapping TypeName="WSCModel.ProAdsParams">
+              <MappingFragment StoreEntitySet="ProAdsParams">
+                <ScalarProperty Name="ParamValue" ColumnName="ParamValue" />
+                <ScalarProperty Name="ParamKey" ColumnName="ParamKey" />
+                <ScalarProperty Name="ProAdID" ColumnName="ProAdID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PromotionalAds">
+            <EntityTypeMapping TypeName="WSCModel.PromotionalAds">
+              <MappingFragment StoreEntitySet="PromotionalAds">
+                <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+                <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+                <ScalarProperty Name="Action" ColumnName="Action" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

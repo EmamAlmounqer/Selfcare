@@ -9,8 +9,8 @@ using System.Web;
 using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.DataContract.Ads;
-
-
+using Newtonsoft.Json;
+using System.Text;
 
 namespace LP.WSC.Micro.Ads.API.Controllers
 {
@@ -154,7 +154,19 @@ namespace LP.WSC.Micro.Ads.API.Controllers
                 }
 
                 if (returnParam.Response.Code == 8)
-                    return SendResponse(returnParam, HttpStatusCode.OK);
+                    if (returnParam.UID != 0)
+                        return SendResponse(returnParam, HttpStatusCode.OK);
+                    else
+                    {
+                        SendResponse(new WebAPIResponse(), HttpStatusCode.OK);
+
+                        var badResponse =
+                        new HttpResponseMessage(HttpStatusCode.OK)
+                        {
+                            Content = new StringContent("{}", Encoding.UTF8, "application/json")
+                        };
+                        throw new HttpResponseException(badResponse);
+                    }
                 else
                 {
                     faildresponse = new WebAPIResponse();

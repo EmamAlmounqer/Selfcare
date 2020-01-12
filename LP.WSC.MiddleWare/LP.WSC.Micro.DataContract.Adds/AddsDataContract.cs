@@ -13,13 +13,29 @@ namespace LP.WSC.Micro.DataContract.Ads
     [DataContract]
     public class DismissAdSResponse : ReturnResponse
     {
-        
-        
+
+
     }
 
     [Serializable]
     [DataContract]
     public class GetAdSResponse : ReturnResponse
+    {
+        //[DataMember]
+        //public List<Ads> ads { set; get; }
+        [DataMember]
+        public int UID { set; get; }
+
+        [DataMember]
+        public string Action { set; get; }
+
+        [DataMember]
+        public Dictionary<string, string> ActionParams { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Ads
     {
 
         [DataMember]
