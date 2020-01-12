@@ -339,7 +339,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                                 transaction.PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString();
                             }
                         }
-                        else if (item.Services.Count >= 1 && (item.Action.ToLower() == SREPaymentActions.Subscribe || item.Action.ToLower() == SREPaymentActions.Renew || item.Action.ToLower() == SREPaymentActions.Resume || item.Action.ToLower() == SREPaymentActions.AutoResume || item.Action.ToLower() == SREPaymentActions.autoRenew || item.Action.ToLower() == SREPaymentActions.ActivateChangedPlanWithRefund))
+                        else if (item.Services.Count >= 1 && (item.Action.ToLower() == SREPaymentActions.Subscribe || item.Action.ToLower() == SREPaymentActions.Renew || item.Action.ToLower() == SREPaymentActions.EarlyRenew || item.Action.ToLower() == SREPaymentActions.Resume || item.Action.ToLower() == SREPaymentActions.AutoResume || item.Action.ToLower() == SREPaymentActions.autoRenew || item.Action.ToLower() == SREPaymentActions.ActivateChangedPlanWithRefund))
                         {
                             Service plan = item.Services.FirstOrDefault();
                             if (plan.ChargingType == eServiceChargingType.Booster)

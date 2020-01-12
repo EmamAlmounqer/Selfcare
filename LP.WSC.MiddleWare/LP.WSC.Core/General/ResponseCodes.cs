@@ -2510,6 +2510,14 @@ namespace LP.WSC.Core.General
         AuthenticationMethodExceededTheLimit,
 
         //-----------------------------------------------------------------------End of Activation Errors---------------------------------------
+        [Description("Old Number Not found. ")]
+        [WSCEnumAttribute("-7175")]
+        OldNumberNotfound,
+
+        [Description("New Number Not Available Any More. ")]
+        [WSCEnumAttribute("-7176")]
+        NewNumberNotAvailableAnyMore,
+
     }
 
     public class ValidationMsg

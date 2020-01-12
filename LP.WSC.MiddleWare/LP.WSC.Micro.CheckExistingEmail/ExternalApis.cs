@@ -1141,14 +1141,14 @@ namespace LP.WSC.Micro.ExternalApis
                                 if (MSISDN.StartsWith("0")) MSISDN.Remove(0, 1); if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
                                 DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
 
-                                //  string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
+                                 string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
                                 Booked_Numbers RandomNumbers = new Booked_Numbers();
                                 RandomNumbers.RegId = registrationTbl.ID;
                                 RandomNumbers.BookedNumber = MSISDN;
                                 RandomNumbers.ReservationTime = DateTime.Now;
                                 RandomNumbers.ReservationStatus = (int)ReservationType.initial;
                                 RandomNumbers.BookingStatus = 0;
-                                //RandomNumbers.NumberBookingCode = bookingCode;
+                                RandomNumbers.NumberBookingCode = bookingCode;
                                 RandomNumbers.BookingExpiryDate = InitialexpiryDate;
                                 RandomNumbers.Email = email;
                                 RandomNumbers.UserIP = "10.10.10.10";
@@ -3736,7 +3736,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
                 using (var db = new WSCEntities())
                 {
-                    //var bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
+                    var bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
                     var bookedNumber = new Booked_Numbers()
                     {
                         RegId = registrationId,
@@ -3744,7 +3744,7 @@ namespace LP.WSC.Micro.ExternalApis
                         ReservationTime = DateTime.Now,
                         ReservationStatus = (int)ReservationType.initial,
                         BookingStatus = 0,
-                        //NumberBookingCode = bookingCode,
+                        NumberBookingCode = bookingCode,
                         BookingExpiryDate = DateTime.Now.AddDays(PremiumNumbersReservationPeriodDays),
                         Email = email,
                         UserIP = "10.10.10.10",
@@ -4105,7 +4105,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
             DateTime VVIPInitialexpiryDate;
             VVIPInitialexpiryDate = Intervalfun(VVIPReservePeriod);
-            //string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
+            string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
             NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(msisdn);
             if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
             {
@@ -4127,7 +4127,7 @@ namespace LP.WSC.Micro.ExternalApis
                 booked_numbers.ReservationTime = DateTime.Now;
                 booked_numbers.ReservationStatus = (int)ReservationType.initial;
                 booked_numbers.BookingStatus = 0;
-                //booked_numbers.NumberBookingCode = bookingCode;
+                booked_numbers.NumberBookingCode = bookingCode;
                 booked_numbers.BookingExpiryDate = VVIPInitialexpiryDate;
                 booked_numbers.Email = email;
                 booked_numbers.UserIP = "10.10.10.10";
@@ -4633,14 +4633,14 @@ namespace LP.WSC.Micro.ExternalApis
                         if (MSISDN.StartsWith("0")) MSISDN.Remove(0, 1); if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
                         DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
 
-                        //string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
+                        string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
                         Booked_Numbers RandomNumbers = new Booked_Numbers();
                         // RandomNumbers.RegId = registrationTbl.ID;
                         RandomNumbers.BookedNumber = MSISDN;
                         RandomNumbers.ReservationTime = DateTime.Now;
                         RandomNumbers.ReservationStatus = (int)ReservationType.initial;
                         RandomNumbers.BookingStatus = 0;
-                        //RandomNumbers.NumberBookingCode = bookingCode;
+                        RandomNumbers.NumberBookingCode = bookingCode;
                         RandomNumbers.BookingExpiryDate = InitialexpiryDate;
                         RandomNumbers.Email = email;
                         RandomNumbers.UserIP = "10.10.10.10";

@@ -53,6 +53,8 @@ namespace LP.WSC.Micro.Promotion.API.v2
         /// <returns></returns>
         public booleanResult RedeemPromoCode(string promoCode, int regId)
         {
+            double orignalSize = 0;
+            string orignalUnit = string.Empty;
             List<int> ServiceId = null;
             PromotionBenefit AddPromoresult = new PromotionBenefit();
             PromoCode promocode = null;
@@ -74,10 +76,22 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             using (POPlanServices client = new POPlanServices())
                             {
                                 AddPromoresult = client.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, bookednumber.BookedNumber, ServiceId, out resultCode);
+                                //-------------------------------------------promo Details---------------------------------------------------
+                                PromotionDetails PromoDetails = client.GetPromotionDetails(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, out resultCode);
+                                string PromoID = PromoDetails.PromotionBenefit.PromotionDTO.Value;
+                                string PromoSize = PromoID.Split(':')[4].Split(',')[0];
+                                PromoSize= PromoSize.Replace("}", "");
+
+                                orignalSize = GetSizeType(Convert.ToDouble(PromoSize)).Size;
+                                orignalUnit = GetSizeType(Convert.ToDouble(PromoSize)).Type;
+                                
+                                string PromoValue;
+                                PromoValue = orignalSize + orignalUnit;
+                                //-----------------------------------------------------------------------------------------------------------
                                 if (resultCode.ErrorCode == "000")
                                 {
-                                    string PromoID = AddPromoresult.PromotionDTO.Value;
-                                    string IntPromo = PromoID.Split(':')[1].Split(',')[0];
+                                    //string PromoID = AddPromoresult.PromotionDTO.Value;
+                                    //string IntPromo = PromoID.Split(':')[1].Split(',')[0];
                                     //promotion.Value = Convert.ToInt16(IntPromo);
                                     RedeemedPromotion UserPromoData = new RedeemedPromotion()
                                     {
@@ -249,7 +263,13 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
         }
 
-
+        private SizeType GetSizeType(double byteCount)
+        {
+            SizeType data = new SizeType() { Type = "GB", Size = 0 };
+            data.Size = byteCount;
+            data.Type = "bytes";
+            return data;
+        }
 
 
 

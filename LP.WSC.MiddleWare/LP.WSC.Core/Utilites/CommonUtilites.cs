@@ -2773,17 +2773,17 @@ namespace LP.WSC.Core.Utilites
             string CorrelationId = "WSC-" + Guid.NewGuid().ToString();
             using (WSCEntities db = new WSCEntities())
             {
-               // CustomerPreferencesLogs log = new CustomerPreferencesLogs();
+                // CustomerPreferencesLogs log = new CustomerPreferencesLogs();
                 NETrigger neTrigger = new NETrigger();
                 neTrigger.APIName = apiName;
                 neTrigger.Datetime = dateTime;
                 neTrigger.CorrelationId = CorrelationId;
-                neTrigger.PostEventData= new JavaScriptSerializer().Serialize(postEventData);
+                neTrigger.PostEventData = new JavaScriptSerializer().Serialize(postEventData);
                 neTrigger.ResponseStatusCode = responseStatusCode;
                 neTrigger.IsSuccess = false;
-                neTrigger.UniqueDeviceId= uniqueDeviceId ;
+                neTrigger.UniqueDeviceId = uniqueDeviceId;
                 neTrigger.SystemCallerId = systemCallerId;
-         
+
                 try
                 {
                     using (var client = new HttpClient())
@@ -2795,7 +2795,7 @@ namespace LP.WSC.Core.Utilites
                         HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/SendNotificationByApiName?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
                         response.EnsureSuccessStatusCode();
 
-                      
+
                         neTrigger.Result = response.StatusCode.ToString();
                         if (response.IsSuccessStatusCode)
                         {
@@ -2805,9 +2805,9 @@ namespace LP.WSC.Core.Utilites
                             db.SaveChanges();
                             return true;
                         }
-                   
-                     
-                  
+
+
+
                         db.NETrigger.Add(neTrigger);
                         //  db.CustomerPreferencesLogs.Add(log);
                         db.SaveChanges();
@@ -2817,7 +2817,7 @@ namespace LP.WSC.Core.Utilites
                 catch (HttpRequestException e)
                 {
                     neTrigger.ErrorDetails = e.ToString();
-              
+
                     db.NETrigger.Add(neTrigger);
                     //  db.CustomerPreferencesLogs.Add(log);
                     db.SaveChanges();
@@ -2826,7 +2826,7 @@ namespace LP.WSC.Core.Utilites
                 catch (Exception ex)
                 {
                     neTrigger.ErrorDetails = ex.ToString();
-               
+
                     db.NETrigger.Add(neTrigger);
                     //  db.CustomerPreferencesLogs.Add(log);
                     db.SaveChanges();
@@ -4151,6 +4151,7 @@ namespace LP.WSC.Core.Utilites
         public const string AutoResume = "autoresume";
         public const string autoRenew = "autorenew";
         public const string ActivateChangedPlanWithRefund = "activatechangedplanwithrefund";
+        public const string EarlyRenew = "earlyrenew";
 
 
     }

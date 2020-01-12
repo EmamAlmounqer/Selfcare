@@ -178,6 +178,12 @@ namespace LP.WSC.Micro.Family.DataContract
 
     [Serializable]
     [DataContract]
+    public class FamilyChangeEmailResponse : ReturnResponse
+    {
+    }
+
+    [Serializable]
+    [DataContract]
     public enum PromoDiscountType
     {
         [EnumMember]
