@@ -765,6 +765,16 @@ namespace LP.WSC.Micro.Family
                                 }
                             }
 
+                            // cancel expired number not to hide from the app 
+                            var ExpiredNumbers = userEmail.Where(x => x.BookedNumber == msisdn1 && (x.ReservationStatus == (int)ReservationType.autoCancel)).ToList();
+                            foreach (var ExpiredNumber in ExpiredNumbers)
+                            {
+                                ExpiredNumber.ReservationStatus = (int)ReservationType.Return;
+                                ExpiredNumber.CancelReservationTime = DateTime.Now;
+                                db.SaveChanges();
+                            }
+                            // end cancel expired number not to hide from the app 
+
                             //if (isNumberReserved)
                             //{
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

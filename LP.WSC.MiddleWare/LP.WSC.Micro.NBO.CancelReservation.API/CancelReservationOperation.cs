@@ -143,6 +143,9 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                         }
                     }
                 }
+
+                
+
                 //if (isNumberReserved)
                 //{
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
