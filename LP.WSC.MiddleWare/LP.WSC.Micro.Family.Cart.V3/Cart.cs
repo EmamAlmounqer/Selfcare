@@ -80,7 +80,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
 					//get selected plan for the number , if no selected plans , get default plans based on productcode
 					bookedNumber.Plans = GetPlans(number.BookedNumber, number.ProductCode);
 					//if isPaid is true , the SimPrice must = 0 and DevicePrice = 0 //isPaid it true if ESimDetails.IsValid = true where BookedNumberID = number.ID
-					bool isPaid = context.ESimDetails.Any(x => x.IsValid == true && x.BookedNumberID == number.ID);
+					bool isPaid = context.ESimDetails.Any(x => (x.IsValid == true && x.BookedNumberID == number.ID)||(x.IsESIM == true && x.BookedNumberID == number.ID) );
 					bookedNumber.SimPrice = isPaid ? 0 : decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);//vanity.PriceWithoutPlan;
 					bookedNumber.MSISDN = number.BookedNumber;
 					bookedNumber.BookingCode = number.NumberBookingCode;

@@ -1310,6 +1310,7 @@ namespace LP.WSC.Micro.Family
                             }
                             bookedNumberDetails.IsPrimary = false;
                             bookedNumberDetails.Email = MainAccountDetails.Email;
+                            bookedNumberDetails.RegId = MainAccountDetails.ID;
 
                             //-----------------------------------------------------------------------
                             //-------------------------Delete Access Record -------------------------
