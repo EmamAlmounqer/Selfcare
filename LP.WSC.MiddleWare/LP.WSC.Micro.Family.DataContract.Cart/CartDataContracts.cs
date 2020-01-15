@@ -141,6 +141,9 @@ namespace LP.WSC.Micro.DataContract.Cart
     public class FamilyBookedNumber
     {
         [DataMember]
+        public string Name { set; get; }
+
+        [DataMember]
         public string MSISDN { set; get; }
 
         [DataMember]
@@ -160,5 +163,10 @@ namespace LP.WSC.Micro.DataContract.Cart
 
         [DataMember]
         public bool IsPaid { set; get; }
+
+        [DataMember]
+        public int VanityLevelId { set; get; }
+
+
     }
 }

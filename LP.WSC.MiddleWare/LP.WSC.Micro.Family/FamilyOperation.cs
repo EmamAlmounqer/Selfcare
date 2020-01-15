@@ -23,6 +23,7 @@ using Newtonsoft.Json;
 using LP.WSC.Core;
 using LP.WSC.Core.POPlanServices;
 using static LP.WSC.Core.CRMIntegration.CRMEnums;
+using LP.WSC.Core.NotificationIntegration;
 
 namespace LP.WSC.Micro.Family
 {
@@ -673,7 +674,7 @@ namespace LP.WSC.Micro.Family
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                 string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 int FatherRegidInt = int.Parse(FatherRegid);
-                List<Booked_Numbers> userEmail = db.Booked_Numbers.Where(x => MSISDN.Contains(x.BookedNumber) && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) || (x.ReservationStatus == (int)ReservationType.commit && x.IsDealerReg == true)).ToList<Booked_Numbers>();
+                List<Booked_Numbers> userEmail = db.Booked_Numbers.Where(x => MSISDN.Contains(x.BookedNumber) && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial|| x.ReservationStatus == (int)ReservationType.autoCancel) || (x.ReservationStatus == (int)ReservationType.commit && x.IsDealerReg == true)).ToList<Booked_Numbers>();
 
                 List<string> UsersEmails = userEmail.Select(x => x.Email).ToList<string>();
                 List<int> UserRegIds = userEmail.Select(x => x.RegId ?? 0).ToList<int>();
@@ -691,7 +692,7 @@ namespace LP.WSC.Micro.Family
                         msisdn1 = msisdn;
                     }
 
-                    Booked_Numbers UserEmail = userEmail.FirstOrDefault(x => x.BookedNumber == msisdn1 && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                    Booked_Numbers UserEmail = userEmail.OrderByDescending(x=>x.ReservationTime).FirstOrDefault(x => x.BookedNumber == msisdn1 && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.autoCancel));
                     if (UserEmail != null)
                     {
                         Registration user = UsersRegistrationDetails.FirstOrDefault(x => x.Email == UserEmail.Email && x.ID == UserEmail.RegId);
@@ -731,10 +732,10 @@ namespace LP.WSC.Micro.Family
 
                             int responseCode = -1;
                             bool isNumberReserved = false;
-                            var number = userEmail.FirstOrDefault(z => z.BookedNumber == msisdn1 && z.RegId == regId && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber || (z.ReservationStatus == (int)ReservationType.commit && z.IsDealerReg == true) /*|| (z.ReservationStatus == (int)ReservationType.commit && z.BookingStatus == 0)*/));
+                            var number = userEmail.OrderByDescending(x=>x.ReservationTime).FirstOrDefault(z => z.BookedNumber == msisdn1 && z.RegId == regId && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber|| z.ReservationStatus== (int)ReservationType.autoCancel || (z.ReservationStatus == (int)ReservationType.commit && z.IsDealerReg == true) || (z.ReservationStatus == (int)ReservationType.commit && z.BookingStatus == 0)));
                             //number= db.Booked_Numbers.Where(z => MSISDN.Contains(z.BookedNumber) && z.RegId == regId && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber || (z.ReservationStatus == (int)ReservationType.commit && z.IsDealerReg == true))).ToList();
                             // Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
-                            if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) || (number.ReservationStatus == (int)ReservationType.commit && number.IsDealerReg == true) /*|| (number.ReservationStatus == (int)ReservationType.commit && number.BookingStatus == 0) */&& (number.Registration.Email.Equals(UserEmail.Email, StringComparison.CurrentCultureIgnoreCase) || number.RegId == regId))
+                            if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) || (number.ReservationStatus == (int)ReservationType.commit && number.IsDealerReg == true) || (number.ReservationStatus == (int)ReservationType.commit && number.BookingStatus == 0) && (number.Registration.Email.Equals(UserEmail.Email, StringComparison.CurrentCultureIgnoreCase) || number.RegId == regId))
                             {
                                 if (!userEmail.Any(x => x.IsMNP)) responseCode = NumberBookingAPIs.UnReserveNumber(msisdn);
                                 else responseCode = 0;
@@ -770,7 +771,7 @@ namespace LP.WSC.Micro.Family
                             }
 
                             // cancel expired number not to hide from the app 
-                            var ExpiredNumbers = userEmail.Where(x => x.BookedNumber == msisdn1 && (x.ReservationStatus == (int)ReservationType.autoCancel)).ToList();
+                            var ExpiredNumbers = userEmail.Where(x => x.BookedNumber == msisdn1 && (x.ReservationStatus == (int)ReservationType.autoCancel) && number.RegId == regId).ToList();
                             foreach (var ExpiredNumber in ExpiredNumbers)
                             {
                                 ExpiredNumber.ReservationStatus = (int)ReservationType.Return;
@@ -1209,7 +1210,7 @@ namespace LP.WSC.Micro.Family
                         }
                         if (!IsMainAccount)
                         {
-                            //----------------In case of IsMainAccount false create new Account for the Child -----------------------------------------
+                            //----------------In case of IsMainAccount false create new Account for the Child  -----------------------------------------
                             booleanResult RegistNewEmailResponse = Register(NewEmail, lang, ChannelID);
                             if (!RegistNewEmailResponse.Response.IsSuccess)
                             {
@@ -1280,9 +1281,22 @@ namespace LP.WSC.Micro.Family
                                 UserSim.RegID = NewRegistrationDetails.ID;
                             }
 
+                            //--------------------------Notify notification Engine for the change ------------------------------------------------------------
+                           // NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                           // UpdateCustomerPreferences.ChangeEmailForFamily(new NotificationContract.FamilyChangEmailRequest()
+                           // {
+                           //     oldEmail = bookedNumberDetails.Registration.Email,
+                           //     NewEmail = NewEmail,
+                           //     ParentEmail = bookedNumberDetails.Registration.Email,
+                           //     ChangeType = "Split",
+                           //     MSISDN = bookedNumberDetails.BookedNumber,
+                           //     WaitResponse = true
+                           // }
+                           //);
+
                             db.SaveChanges();
                         }
-                        //-------------------------In Case of Back the Sub Account for the Main Account Email --------------------------
+                        //-------------------------In Case of join  Sub Account to  Main Account Email --------------------------
                         else
                         {
                             Registration MainAccountDetails = db.Registration.FirstOrDefault(x => x.Email == NewEmail && x.ID == MainAccountRegId);
@@ -1350,6 +1364,18 @@ namespace LP.WSC.Micro.Family
                             {
                                 UserSim.RegID = MainAccountRegId;
                             }
+                            //--------------------------Notify notification Engine for the change ------------------------------------------------------------
+                           // NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                           // UpdateCustomerPreferences.ChangeEmailForFamily(new NotificationContract.FamilyChangEmailRequest()
+                           // {
+                           //     oldEmail = MainAccountDetails.Email,
+                           //     NewEmail = NewEmail,
+                           //     ParentEmail = MainAccountDetails.Email,
+                           //     ChangeType = "Join",
+                           //     MSISDN = bookedNumberDetails.BookedNumber,
+                           //     WaitResponse = true
+                           // }
+                           //);
 
                             db.SaveChanges();
 

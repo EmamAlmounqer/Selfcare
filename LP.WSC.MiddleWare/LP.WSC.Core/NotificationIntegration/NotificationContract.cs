@@ -150,6 +150,20 @@ namespace LP.WSC.Core.NotificationIntegration
 
         }
 
+        public class FamilyChangEmailRequest
+        {
+
+
+            public string oldEmail { get; set; }
+            public string NewEmail { get; set; }
+            public string MSISDN { get; set; }
+            public string ParentEmail { get; set; }
+            public string ChangeType { get; set; }
+            public bool WaitResponse { get; set; }
+
+
+        }
+
         public class ChangEmailResponse
         {
             public string Code { get; set; }

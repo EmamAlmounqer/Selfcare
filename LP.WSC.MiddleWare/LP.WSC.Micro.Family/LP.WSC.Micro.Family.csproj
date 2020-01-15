@@ -265,7 +265,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Models\" />
+    <Folder Include="Properties\Models\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\2.CoreModules\Utilities\LP.Core.Utilities.csproj">

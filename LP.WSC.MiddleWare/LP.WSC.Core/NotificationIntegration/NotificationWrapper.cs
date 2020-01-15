@@ -317,6 +317,93 @@ namespace LP.WSC.Core.NotificationIntegration
 
             }
         }
+
+        public bool ChangeEmailForFamily(NotificationContract.FamilyChangEmailRequest FamilychangEmailRequest)
+        {
+            return true;
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        NotificationContract.ChangEmailRequest objChangEmailRequest = new NotificationContract.ChangEmailRequest()
+        //        {
+        //            NewEmail = changEmailRequest.NewEmail,
+        //            oldEmail = changEmailRequest.oldEmail,
+        //            WaitResponse = changEmailRequest.WaitResponse
+        //        };
+
+        //        CustomerPreferencesLogs log = new CustomerPreferencesLogs();
+        //        log.Request = new JavaScriptSerializer().Serialize(objChangEmailRequest);
+        //        log.datetime = DateTime.Now;
+
+        //        try
+        //        {
+        //            using (var client = new HttpClient())
+        //            {
+        //                //client.BaseAddress = new Uri(NotificationURL);
+        //                //client.DefaultRequestHeaders.Accept.Clear();
+        //                //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+        //                //PostEventData __PostEventData = new PostEventData();
+
+        //                //var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/ChangeEmail?oldemail={0}&newEmail={1}&WaitResponse={2}", objChangEmailRequest.oldEmail, objChangEmailRequest.NewEmail, objChangEmailRequest.WaitResponse), __PostEventData);
+
+        //                IRestResponse response1 = null;
+        //                RestClient client1 = new RestClient(NotificationURL);
+        //                RestRequest request1 = new RestRequest("/api/NotificationMGMT/ChangeEmail", Method.POST);
+        //                request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+        //                request1.AddParameter("oldemail", objChangEmailRequest.oldEmail, ParameterType.QueryString);
+        //                request1.AddParameter("newEmail", objChangEmailRequest.NewEmail, ParameterType.QueryString);
+        //                request1.AddParameter("WaitResponse", true, ParameterType.QueryString);
+
+        //                response1 = client1.Execute(request1);
+
+
+
+
+        //                //var response2 = response1.GetAwaiter().GetResult();
+        //                if (response1.IsSuccessful)
+        //                {
+        //                    var result = response1.Content;
+        //                    // result.Wait();
+        //                    NotificationContract.ChangEmailResponse Result = JsonConvert.DeserializeObject<NotificationContract.ChangEmailResponse>(result);
+        //                    log.Response = new JavaScriptSerializer().Serialize(Result);
+        //                    if (Result.Code == "0")
+        //                    {
+        //                        db.CustomerPreferencesLogs.Add(log);
+        //                        db.SaveChanges();
+        //                        return true;
+        //                    }
+        //                    else
+        //                    {
+        //                        db.CustomerPreferencesLogs.Add(log);
+        //                        db.SaveChanges();
+        //                        LP.WSC.Core.Logs.Logs.IntegrationError("Notification-ChangEmailRequest", "ErrorCode: " + Result.Code + " message: " + Result.Message, result);
+        //                        return false;
+        //                    }
+        //                }
+        //                else
+        //                {
+        //                    db.CustomerPreferencesLogs.Add(log);
+        //                    db.SaveChanges();
+        //                    LP.WSC.Core.Logs.Logs.IntegrationError("Notification-ChangEmailRequest", "ErrorCode: " + response1.IsSuccessful + " message: " + response1.StatusCode);
+        //                    return false;
+        //                }
+
+        //            }
+        //        }
+        //        catch (HttpRequestException e)
+        //        {
+        //            log.Exception = new JavaScriptSerializer().Serialize(e.ToString());
+        //            return false;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
+        //            return false;
+        //        }
+
+        //    }
+        }
     }
 
 

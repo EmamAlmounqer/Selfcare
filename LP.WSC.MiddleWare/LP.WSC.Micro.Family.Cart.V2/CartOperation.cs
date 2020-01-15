@@ -119,6 +119,7 @@ namespace LP.WSC.Micro.Family.Cart.V2
                             FamilyBookedNumber BookedNumber = new FamilyBookedNumber();
                             BookedNumber.MSISDN = number.BookedNumber;
                             BookedNumber.Status = GetStatus(number);
+                            BookedNumber.VanityLevelId = Convert.ToInt16(number.VanityLevelId);
                             if (SimDetails != null)
                             {
                                 BookedNumber.IMSI = SimDetails.IMSI ?? "";

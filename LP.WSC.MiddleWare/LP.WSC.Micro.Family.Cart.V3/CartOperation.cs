@@ -95,7 +95,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     }
 
                     List<Booked_Numbers> listOfNumberDetailsFilteredbasedonTheProcess = UserBookedNumbers.Where(x => productcodes.Contains(x.ProductCode)).ToList();
-
+                 
                     if (listOfNumberDetailsFilteredbasedonTheProcess != null)
                     {
                         List<int> BookedNumberIds = listOfNumberDetailsFilteredbasedonTheProcess.Select(x => x.ID).ToList();
@@ -109,6 +109,9 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             DeliveryRequest deliveryDetail = deliveryDetails.FirstOrDefault(x => x.ID == number.DeliveryRequestId);
                             FamilyBookedNumber BookedNumber = new FamilyBookedNumber();
                             BookedNumber.MSISDN = number.BookedNumber;
+                            //if (number.RegId != regId) BookedNumber.Name = number.Access.Select(x => x.TagName).ToString();
+                            //else BookedNumber.Name = number.TagName;
+                            BookedNumber.VanityLevelId = Convert.ToInt16(number.VanityLevelId);
                             BookedNumber.Status = GetStatus(number);
                             if (SimDetails != null)
                             {

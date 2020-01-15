@@ -1391,6 +1391,7 @@ namespace LP.WSC.Micro.ExternalApis
                     //------------------------------------------PromoRedeemtion------------------------------------------------------------
                     PromoForLater UserPromation = db.PromoForLater.FirstOrDefault(x => /*x.BookedNumberID == number.ID &&*/ x.RegID == number.RegId && x.IsReserved == true);
                     if (UserPromation != null)
+
                     {
                         PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                         if (promocode != null && promocode.PluginCode != null)
@@ -1478,7 +1479,7 @@ namespace LP.WSC.Micro.ExternalApis
             string email = "";
             using (WSCEntities db = new WSCEntities())
             {
-                var usernumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit);
+                var usernumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus==(int)ReservationType.initial) );
                 if (usernumber != null)
                 {
                     email = usernumber.Registration.Email;

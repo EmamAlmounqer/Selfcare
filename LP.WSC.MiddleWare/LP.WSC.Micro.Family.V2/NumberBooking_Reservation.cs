@@ -913,7 +913,7 @@ namespace LP.WSC.Micro.Family.V2
                     return false;
                 }
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId);
-                if (registrationTbl != null && regId != -1)
+                if (registrationTbl != null /*&& regId != -1*/)
                 {
                     if (registrationTbl.Booked_Numbers.Count(x => x.ReservationStatus == (int)ReservationType.commit) >= MaximumCountOfCommitReservedNumbers)
                     {
