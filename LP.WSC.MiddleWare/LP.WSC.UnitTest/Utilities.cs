@@ -25,7 +25,7 @@ namespace LP.WSC.UnitTest.MicroServices
             using (UT_Connect_V1.SCConnectClient client = new UT_Connect_V1.SCConnectClient())
             {
 
-                using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
+                using (OperationContextScope scop = new OperationContextScope(client.InnerChannel)) 
                 {
                     System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("Virgin-Device-Id", "Abc123");
                     System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", "cb52c1fd-eea4-4c33-b70e-0099889988554");
