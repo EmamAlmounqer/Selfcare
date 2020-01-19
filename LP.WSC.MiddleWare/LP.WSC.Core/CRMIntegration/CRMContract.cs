@@ -10,7 +10,7 @@ namespace LP.WSC.Core.CRMIntegration
     {
         public enum Gender
         {
-            Male = 1,
+            Male = 1, 
             Female = 2
         }
 
