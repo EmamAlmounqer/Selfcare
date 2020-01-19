@@ -1301,7 +1301,6 @@ namespace LP.WSC.Micro.ExternalApis
 
                     number.Registration.AccountStatus = (int)AccountStatus.Active;
                     number.Registration.IsActive = true;
-
                     bool InitialToChangeNumber = number.ReservationStatus == (int)ReservationType.InitialToChangeNumber ? true : false;
                     if (InitialToChangeNumber)
                     {
@@ -1327,6 +1326,9 @@ namespace LP.WSC.Micro.ExternalApis
                     number.BookingStatus = 1;
                     number.ReservationStatus = 3;
                     number.RedemptionTime = DateTime.Now;
+
+                    NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                    bool callNotification = UpdateCustomerPreferences.ToParent(number.Email, number.BookedNumber, false);
 
                     var threshold = db.Threshold.FirstOrDefault(x => x.RegId == number.RegId && x.TypeID == 3);
 

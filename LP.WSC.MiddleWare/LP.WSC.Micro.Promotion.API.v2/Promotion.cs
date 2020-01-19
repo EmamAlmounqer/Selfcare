@@ -81,12 +81,21 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                 string PromoID = PromoDetails.PromotionBenefit.PromotionDTO.Value;
                                 string PromoSize = PromoID.Split(':')[4].Split(',')[0];
                                 PromoSize= PromoSize.Replace("}", "");
-
+                                int INTPromoSize = Convert.ToInt16(PromoSize);
+                                string PromoType= PromoID.Split(':')[4].Split(',')[0];
+                                if(PromoType == "DATA")
+                                {
+                                    INTPromoSize = INTPromoSize / (1024 * 1024 * 1204);
+                                }
+                                else
+                                {
+                                    INTPromoSize = INTPromoSize / 60000 ;
+                                }
                                 orignalSize = GetSizeType(Convert.ToDouble(PromoSize)).Size;
                                 orignalUnit = GetSizeType(Convert.ToDouble(PromoSize)).Type;
                                 
                                 string PromoValue;
-                                PromoValue = orignalSize + orignalUnit;
+                                PromoValue = INTPromoSize  + "" + PromoType ;
                                 //-----------------------------------------------------------------------------------------------------------
                                 if (resultCode.ErrorCode == "000")
                                 {

@@ -65,10 +65,10 @@ namespace LP.WSC.Micro.Family.Cart.V3
             }
         }
 
-        public FamilyPendingReservationRsponse FamilyPendingReservation(string process)
+        public List<FamilyBookedNumber> FamilyPendingReservation(string process, out ResponseResult ListResult)
         {
-            FamilyPendingReservationRsponse Results = new FamilyPendingReservationRsponse();
-
+            List< FamilyBookedNumber> Results = new List<FamilyBookedNumber>();
+            
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
@@ -104,14 +104,19 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         List<DeliveryRequest> deliveryDetails = db.DeliveryRequest.Where(x => DeliveryRequestId.Contains(x.ID)).ToList();
                         foreach (Booked_Numbers number in listOfNumberDetailsFilteredbasedonTheProcess)
                         {
+                            bool IsMain = true;
                             ESimDetails SimDetails = _EismDetails.FirstOrDefault(x => x.BookedNumberID == number.ID);
                             ServicePayment payment = number.ServicePayment;
                             DeliveryRequest deliveryDetail = deliveryDetails.FirstOrDefault(x => x.ID == number.DeliveryRequestId);
                             FamilyBookedNumber BookedNumber = new FamilyBookedNumber();
                             BookedNumber.MSISDN = number.BookedNumber;
-                            //if (number.RegId != regId) BookedNumber.Name = number.Access.Select(x => x.TagName).ToString();
-                            //else BookedNumber.Name = number.TagName;
+                            if (number.RegId != regId) BookedNumber.Name = number.Access.FirstOrDefault(x => x.BookedNumberID == number.ID).TagName;
+                            else BookedNumber.Name = number.TagName;
                             BookedNumber.VanityLevelId = Convert.ToInt16(number.VanityLevelId);
+                            BookedNumber.Email = number.Email;
+                            BookedNumber.IsMNP = number.IsMNP;
+                            if (number.RegId != regId) IsMain = false;
+                            BookedNumber.isMain = IsMain;
                             BookedNumber.Status = GetStatus(number);
                             if (SimDetails != null)
                             {
@@ -133,21 +138,21 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
                             if (deliveryDetail != null && deliveryDetail.DeliveryStatusId == 3) BookedNumber.IsDelivered = true;
                             else BookedNumber.IsDelivered = false;
-                            Results.ListResult.Add(BookedNumber);
+                            Results.Add(BookedNumber);
                         }
-                        Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
                         return Results;
                     }
                     else
                     {
-                        Results.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
+                        ListResult = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
                         return Results;
                     }
                 }
             }
             else
             {
-                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                ListResult = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Results;
             }
         }

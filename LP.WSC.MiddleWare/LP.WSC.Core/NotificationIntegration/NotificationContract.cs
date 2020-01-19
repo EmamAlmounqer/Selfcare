@@ -150,6 +150,43 @@ namespace LP.WSC.Core.NotificationIntegration
 
         }
 
+        public class MergeAccountRequest
+        {
+
+
+            public string currentEmail { get; set; }
+            public string ParentEmail { get; set; }
+            public string msisdn { get; set; }
+            public bool IsParent { get; set; }
+            public bool WaitResponse { get; set; }
+
+
+        }
+
+        public class SplitAccountRequest
+        {
+
+
+            public string currentEmail { get; set; }
+            public string newEmail { get; set; }
+            public string msisdn { get; set; }
+            public bool IsParent { get; set; }
+            public bool WaitResponse { get; set; }
+
+
+        }
+
+        public class ToParentRequest
+        {
+
+
+            public string email { get; set; }
+            public string msisdn { get; set; }
+            public bool WaitResponse { get; set; }
+
+
+        }
+
         public class FamilyChangEmailRequest
         {
 

@@ -122,23 +122,18 @@ namespace LP.WSC.Micro.DataContract.Cart
 
     //}
 
-    [Serializable]
-    [DataContract]
-    public class FamilyPendingReservationRsponse : ReturnResponse
-    {
-        [DataMember]
-        public List<FamilyBookedNumber> ListResult { set; get; }
+    //[Serializable]
+    //[DataContract]
+    //public class FamilyPendingReservationRsponse : ReturnResponse
+    //{
+    //    [DataMember]
+    //    public List<FamilyBookedNumber> ListResult { set; get; }
 
-        public FamilyPendingReservationRsponse()
-            : base()
-        {
-            ListResult = new List<FamilyBookedNumber>();
-        }
-    }
+    //}
 
     [Serializable]
     [DataContract]
-    public class FamilyBookedNumber
+    public class  FamilyBookedNumber /*: ReturnResponse*/
     {
         [DataMember]
         public string Name { set; get; }
@@ -167,6 +162,14 @@ namespace LP.WSC.Micro.DataContract.Cart
         [DataMember]
         public int VanityLevelId { set; get; }
 
+        [DataMember]
+        public string Email { set; get; }
+
+        [DataMember]
+        public bool isMain { set; get; }
+
+        [DataMember]
+        public bool IsMNP { set; get; }
 
     }
 }

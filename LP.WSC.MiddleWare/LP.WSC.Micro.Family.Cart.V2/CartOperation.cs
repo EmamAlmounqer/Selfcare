@@ -114,10 +114,17 @@ namespace LP.WSC.Micro.Family.Cart.V2
                         List<DeliveryRequest> deliveryDetails = db.DeliveryRequest.Where(x => DeliveryRequestId.Contains(x.ID)).ToList();
                         foreach (Booked_Numbers number in listOfNumberDetailsFilteredbasedonTheProcess)
                         {
+                            bool IsMain=true;
                             ESimDetails SimDetails = _EismDetails.FirstOrDefault(x => x.BookedNumberID == number.ID);
                             DeliveryRequest deliveryDetail = deliveryDetails.FirstOrDefault(x => x.ID == number.DeliveryRequestId);
                             FamilyBookedNumber BookedNumber = new FamilyBookedNumber();
                             BookedNumber.MSISDN = number.BookedNumber;
+                            if (number.RegId != regId) BookedNumber.Name = number.Access.FirstOrDefault(x => x.BookedNumberID == number.ID).TagName;
+                            else BookedNumber.Name = number.TagName;
+                            BookedNumber.VanityLevelId = Convert.ToInt16(number.VanityLevelId);
+                            BookedNumber.Email = number.Email;
+                            if (number.RegId != regId) IsMain = false;
+                            BookedNumber.isMain = IsMain;
                             BookedNumber.Status = GetStatus(number);
                             BookedNumber.VanityLevelId = Convert.ToInt16(number.VanityLevelId);
                             if (SimDetails != null)
