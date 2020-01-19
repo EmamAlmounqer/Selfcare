@@ -5,122 +5,221 @@ using System.Runtime.Serialization;
 
 namespace LP.WSC.Micro.DataContract.Cart
 {
-    [Serializable]
-    [DataContract]
-    public class CartSummary : ReturnResponse
-    {
-        [DataMember]
-        public List<FamilySimCard> SimCards { set; get; }
+	[Serializable]
+	[DataContract]
+	public class CartSummary : ReturnResponse
+	{
+		[DataMember]
+		public List<FamilySimCard> SimCards { set; get; }
 
-        [DataMember]
-        public CartTotal Payment { set; get; }
-    }
+		[DataMember]
+		public CartTotal Payment { set; get; }
+	}
 
-    public class FamilySimCard
-    {
-        [DataMember]
-        public List<Core.POPlanServices.Service> Plans { set; get; }
+	public class FamilySimCard
+	{
+		[DataMember]
+		public List<SimPlan> Plans { set; get; }
 
-        [DataMember]
-        public string Name { set; get; }
+		[DataMember]
+		public string Name { set; get; }
 
-        [DataMember]
-        public string MSISDN { set; get; }
+		[DataMember]
+		public string MSISDN { set; get; }
 
-        [DataMember]
-        public decimal NumberPrice { set; get; }
+		[DataMember]
+		public decimal NumberPrice { set; get; }
 
-        [DataMember]
-        public decimal Allowance { set; get; }
+		[DataMember]
+		public decimal Allowance { set; get; }
 
-        [DataMember]
-        public decimal total { set; get; }
+		[DataMember]
+		public decimal total { set; get; }
 
-        [DataMember]
-        public bool IsMonthlyTopup { set; get; }
+		[DataMember]
+		public bool IsMonthlyTopup { set; get; }
 
-        [DataMember]
-        public int VanityId { set; get; }
+		[DataMember]
+		public int VanityId { set; get; }
 
-        [DataMember]
-        public string BookingCode { set; get; }
+		[DataMember]
+		public string BookingCode { set; get; }
 
-        [DataMember]
-        public string ProductCategory { set; get; }
+		[DataMember]
+		public string ProductCategory { set; get; }
 
-        [DataMember]
-        public decimal DevicePrice { set; get; }
+		[DataMember]
+		public decimal DevicePrice { set; get; }
 
-        [DataMember]
-        public string DeviceToken { set; get; }
+		[DataMember]
+		public string DeviceToken { set; get; }
 
-        [DataMember]
-        public decimal SimPrice { set; get; }
-    }
+		[DataMember]
+		public decimal SimPrice { set; get; }
+	}
 
-    public class CartTotal
-    {
-        [DataMember]
-        public decimal PaymnetAmount { set; get; }
+	public class SimPlan
+	{
+		[DataMember]
+		public System.Runtime.Serialization.ExtensionDataObject ExtensionData;
 
-        [DataMember]
-        public decimal VatAmount { set; get; }
+		[DataMember]
+		public string AdjustmentReason;
 
-        [DataMember]
-        public decimal TotalVatIncluded { set; get; }
-    }
+		[DataMember]
+		public bool AllowMultiple;
 
-    [Serializable]
-    [DataContract]
-    public class SubscriptionType
-    {
-        [DataMember]
-        public int ID { set; get; }
+		[DataMember]
+		public LP.WSC.Core.POPlanServices.eServiceChargingType ChargingType;
 
-        [DataMember]
-        public string Name { get; set; }
+		[DataMember]
+		public decimal Cost;
 
-        [DataMember]
-        public string Type { get; set; }
+		[DataMember]
+		public decimal CostVATExc;
 
-        [DataMember]
-        public string Unit { get; set; }
+		[DataMember]
+		public int CounterId;
 
-        [DataMember]
-        public float Price { get; set; }
+		[DataMember]
+		public string CounterTypeName;
 
-        [DataMember]
-        public string Validity { get; set; }
+		[DataMember]
+		public string CountryCode;
 
-        [DataMember]
-        public double Value { get; set; }
+		[DataMember]
+		public string Currency;
 
-        [DataMember]
-        public bool IsChangeBase { get; set; }
+		[DataMember]
+		public string CustomerServiceName;
 
-        [DataMember]
-        public int SubscriptionID { get; set; }
+		[DataMember]
+		public int DurationInDays;
 
-        [DataMember]
-        public string ChargingType { get; set; }
-    }
+		[DataMember]
+		public int EventId;
 
-    //[Serializable]
-    //[DataContract]
-    //public class BookedNumber
-    //{
-    //    [DataMember]
-    //    public string MSISDN { set; get; }
-    //    [DataMember]
-    //    public int VanityLevelID { set; get; }
-    //    [DataMember]
-    //    public string Cateogry { set; get; }
-    //    [DataMember]
-    //    public decimal Price { set; get; }
+		[DataMember]
+		public string GLCode;
 
-    //    public decimal PriceWithoutPlan { set; get; }
+		[DataMember]
+		public LP.WSC.Core.POPlanServices.eServiceINStructure INStructure;
 
-    //}
+		[DataMember]
+		public int Id;
+
+		[DataMember]
+		public long InitialValue;
+
+		[DataMember]
+		public bool IsActive;
+
+		[DataMember]
+		public string Name;
+
+		[DataMember]
+		public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionBenefit> Promotions;
+
+		[DataMember]
+		public string RoamingRateType;
+
+		[DataMember]
+		public LP.WSC.Core.POPlanServices.eServiceCategory ServiceCategory;
+
+		[DataMember]
+		public LP.WSC.Core.POPlanServices.eServiceType ServiceType;
+
+		[DataMember]
+		public string USSDCode;
+
+		[DataMember]
+		public string Unit;
+
+		[DataMember]
+		public bool UnlimitedPresentation;
+
+		[DataMember]
+		public decimal VATPercentage;
+
+		[DataMember]
+		public System.Nullable<int> VisibilityRole;
+
+		[DataMember]
+		public System.Nullable<int> ZoneId;
+
+		[DataMember]
+		public System.Collections.Generic.List<int> ZoneIds;
+
+		[DataMember]
+		public string ZoneName;
+
+		[DataMember]
+		public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.Zone> Zones;
+	}
+
+	public class CartTotal
+	{
+		[DataMember]
+		public decimal PaymnetAmount { set; get; }
+
+		[DataMember]
+		public decimal VatAmount { set; get; }
+
+		[DataMember]
+		public decimal TotalVatIncluded { set; get; }
+	}
+
+	[Serializable]
+	[DataContract]
+	public class SubscriptionType
+	{
+		[DataMember]
+		public int ID { set; get; }
+
+		[DataMember]
+		public string Name { get; set; }
+
+		[DataMember]
+		public string Type { get; set; }
+
+		[DataMember]
+		public string Unit { get; set; }
+
+		[DataMember]
+		public float Price { get; set; }
+
+		[DataMember]
+		public string Validity { get; set; }
+
+		[DataMember]
+		public double Value { get; set; }
+
+		[DataMember]
+		public bool IsChangeBase { get; set; }
+
+		[DataMember]
+		public int SubscriptionID { get; set; }
+
+		[DataMember]
+		public string ChargingType { get; set; }
+	}
+
+	//[Serializable]
+	//[DataContract]
+	//public class BookedNumber
+	//{
+	//    [DataMember]
+	//    public string MSISDN { set; get; }
+	//    [DataMember]
+	//    public int VanityLevelID { set; get; }
+	//    [DataMember]
+	//    public string Cateogry { set; get; }
+	//    [DataMember]
+	//    public decimal Price { set; get; }
+
+	//    public decimal PriceWithoutPlan { set; get; }
+
+	//}
 
     //[Serializable]
     //[DataContract]
@@ -141,20 +240,20 @@ namespace LP.WSC.Micro.DataContract.Cart
         [DataMember]
         public string MSISDN { set; get; }
 
-        [DataMember]
-        public int Status { set; get; }
+		[DataMember]
+		public int Status { set; get; }
 
-        [DataMember]
-        public string IMSI { set; get; }
+		[DataMember]
+		public string IMSI { set; get; }
 
-        [DataMember]
-        public bool IsEsim { set; get; }
+		[DataMember]
+		public bool IsEsim { set; get; }
 
-        [DataMember]
-        public bool IsSimAttached { set; get; }
+		[DataMember]
+		public bool IsSimAttached { set; get; }
 
-        [DataMember]
-        public bool IsDelivered { set; get; }
+		[DataMember]
+		public bool IsDelivered { set; get; }
 
         [DataMember]
         public bool IsPaid { set; get; }
