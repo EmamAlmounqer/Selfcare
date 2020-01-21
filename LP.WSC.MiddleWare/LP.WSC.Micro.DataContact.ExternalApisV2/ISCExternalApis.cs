@@ -1,0 +1,79 @@
+﻿using LP.WSC.Core.Utilites;
+using System.Collections.Generic;
+using System.ServiceModel;
+
+namespace LP.WSC.Micro.DataContact.ExternalApisV2
+{
+	[ServiceContract]
+	public interface ISCExternalApis
+	{
+		[OperationContract]
+		booleanResult ChangeEmail(string OldEmail, string NewEmail);
+
+		[OperationContract]
+		booleanResult TerminationAccount(string email, string terminationReason = "");
+
+		[OperationContract]
+		CustomerDetailsResponse GetCustomerDetails(string Email);
+
+		[OperationContract]
+		TerminationAccounts TerminationAccounts(List<AccountDetails> accounts);
+
+		/// <summary>
+		/// Get registration info
+		/// If registration is not exist - register
+		/// </summary>
+		/// <param name="email">Email</param>
+		/// <returns>Registered customer info</returns>
+		[OperationContract(Name = "GetRegistrationInfo")]
+		GetRegistrationInfoResponse GetRegistrationInfo(string email);
+
+		/// <summary>
+		/// Get number info
+		/// </summary>
+		/// <param name="msisdn">Phone number</param>
+		/// <returns>Phone number info</returns>
+		[OperationContract(Name = "GetNumberInfo")]
+		GetNumberInfoResponse GetNumberInfo(string msisdn);
+
+		/// <summary>
+		/// Reserve special number for customer
+		/// </summary>
+		/// <param name="email">Email</param>
+		/// <param name="msisdn">Phone number</param>
+		/// <param name="vanityLevel">Vanity level</param>
+		/// <returns>Reservation response</returns>
+		[OperationContract(Name = "ReserveNumber")]
+		ReserveNumberResponse ReserveNumber(string email, string msisdn, int vanityLevel);
+
+		[OperationContract]
+		booleanResult ExtendNumberReservation(string MSISDN, string Email, int ExtensionPeriodinDays);
+
+		[OperationContract]
+		booleanResult ReBookExpiredNumber(string expiredNumber, string email, int extensionPeriodinDays);
+
+		[OperationContract]
+		booleanResult CancelInitialReservation(string MSISDN, string Email);
+
+		[OperationContract]
+		BookedNumberResponseV2 GetAllUserBookedNumbers(string Email);
+
+		[OperationContract]
+		BookedNumberResponseV2 GetUserBookedNumbersV2(string Email);
+
+		[OperationContract]
+		GetEmailByMsisdinResponse GetEmailByMsisdin(string MSISDN);
+
+		[OperationContract]
+		booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, string autoResumePlanDate);
+
+		[OperationContract]
+		CustomerScheduledActionResponse GetCustomerScheduledActions(string email);
+
+		[OperationContract]
+		booleanResult CancelCommitedNumber(string MSISDN);
+
+		[OperationContract]
+		void OnbordingRefund(string email);
+	}
+}
