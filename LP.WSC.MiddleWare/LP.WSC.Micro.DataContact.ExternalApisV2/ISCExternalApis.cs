@@ -8,6 +8,15 @@ namespace LP.WSC.Micro.DataContact.ExternalApisV2
 	public interface ISCExternalApis
 	{
 		[OperationContract]
+		booleanResult EditPromoCode(PromoCodeModel promoCode);
+
+		[OperationContract]
+		SavePromoCodesResponse SavePromoCodes(List<PromoCodeModel> promoCodesList);
+
+		[OperationContract]
+		SearchPromoCodesResponse SearchPromoCodes(int? pluginID, int? numberOfUses, string code = "", string pluginCode = "", int pageSize = 0, int pageIndex = 0);
+
+		[OperationContract]
 		booleanResult ChangeEmail(string OldEmail, string NewEmail);
 
 		[OperationContract]

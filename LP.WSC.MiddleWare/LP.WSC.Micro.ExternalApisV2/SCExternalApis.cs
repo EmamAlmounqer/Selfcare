@@ -3,7 +3,6 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.Micro.DataContact.ExternalApisV2;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.ServiceModel;
 using VMSA.Common.AuditLog;
 
@@ -11,7 +10,150 @@ namespace LP.WSC.Micro.ExternalApisV2
 {
 	public class SCExternalApis : ISCExternalApis
 	{
-		private static string _autoRechargeServiceURL = ConfigurationManager.AppSettings["AutoRechargeServiceURL"];
+		public booleanResult EditPromoCode(PromoCodeModel promoCode)
+		{
+			var outParam = new Dictionary<string, object>();
+			var param = new Dictionary<string, object> { { "promoCode", promoCode } };
+			booleanResult returnParam = new booleanResult();
+			using (Audit audit = new Audit(param, () => returnParam))
+			{
+				try
+				{
+					ExternalApisOperation opration = new ExternalApisOperation();
+					returnParam = opration.EditPromoCode(promoCode);
+					outParam.Add("returnParam", returnParam);
+					audit.NotifyOutputParameters(outParam, "", "SearchPromoCodes");
+					return returnParam;
+				}
+				catch (FaultException ex)
+				{
+					LP.WSC.Core.Logs.Logs.Error(ex, null);
+					returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+					return returnParam;
+				}
+				catch (SessionTimeOutException stoe)
+				{
+					LP.WSC.Core.Logs.Logs.Error(stoe, null);
+					returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+					return returnParam;
+				}
+				catch (UnAuthorizedException e)
+				{
+					LP.WSC.Core.Logs.Logs.Error(e, null);
+					returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+					return returnParam;
+				}
+				catch (LoginIdExpireException)
+				{
+					returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+					return returnParam;
+				}
+				catch (Exception ex)
+				{
+					LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+					returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+					return returnParam;
+				}
+			}
+		}
+
+		public SearchPromoCodesResponse SearchPromoCodes(int? pluginID, int? numberOfUses, string code = "", string pluginCode = "", int pageSize = 0, int pageIndex = 0)
+		{
+			var outParam = new Dictionary<string, object>();
+			var param = new Dictionary<string, object> { { "pluginID", pluginID }, { "numberOfUses", numberOfUses }, { "code", code }
+			, { "pluginCode", pluginCode }, { "pageSize", pageSize }, { "pageIndex", pageIndex }};
+			SearchPromoCodesResponse returnParam = new SearchPromoCodesResponse();
+			using (Audit audit = new Audit(param, () => returnParam))
+			{
+				try
+				{
+					ExternalApisOperation opration = new ExternalApisOperation();
+					returnParam = opration.SearchPromoCodes(pluginID, numberOfUses,code, pluginCode, pageSize, pageIndex);
+					outParam.Add("returnParam", returnParam);
+					audit.NotifyOutputParameters(outParam, "", "SearchPromoCodes");
+					return returnParam;
+				}
+				catch (FaultException ex)
+				{
+					LP.WSC.Core.Logs.Logs.Error(ex, null);
+					returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+					return returnParam;
+				}
+				catch (SessionTimeOutException stoe)
+				{
+					LP.WSC.Core.Logs.Logs.Error(stoe, null);
+					returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+					return returnParam;
+				}
+				catch (UnAuthorizedException e)
+				{
+					LP.WSC.Core.Logs.Logs.Error(e, null);
+					returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+					return returnParam;
+				}
+				catch (LoginIdExpireException)
+				{
+					returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+					return returnParam;
+				}
+				catch (Exception ex)
+				{
+					LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+					returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+					return returnParam;
+				}
+			}
+		}
+
+		public SavePromoCodesResponse SavePromoCodes(List<PromoCodeModel> promoCodesList)
+		{
+			var outParam = new Dictionary<string, object>();
+			var param = new Dictionary<string, object> { { "promoCodesList", promoCodesList } };
+			SavePromoCodesResponse returnParam = new SavePromoCodesResponse();
+			using (Audit audit = new Audit(param, () => returnParam))
+			{
+				try
+				{
+					ExternalApisOperation opration = new ExternalApisOperation();
+					returnParam = opration.SavePromoCodes(promoCodesList);
+					outParam.Add("returnParam", returnParam);
+					audit.NotifyOutputParameters(outParam, "", "SearchPromoCodes");
+					return returnParam;
+				}
+				catch (FaultException ex)
+				{
+					LP.WSC.Core.Logs.Logs.Error(ex, null);
+					returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+					return returnParam;
+				}
+				catch (SessionTimeOutException stoe)
+				{
+					LP.WSC.Core.Logs.Logs.Error(stoe, null);
+					returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+					return returnParam;
+				}
+				catch (UnAuthorizedException e)
+				{
+					LP.WSC.Core.Logs.Logs.Error(e, null);
+					returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+					return returnParam;
+				}
+				catch (LoginIdExpireException)
+				{
+					returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+					return returnParam;
+				}
+				catch (Exception ex)
+				{
+					LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+					returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+					return returnParam;
+				}
+			}
+		}
 
 		public booleanResult ChangeEmail(string OldEmail, string NewEmail)
 		{
