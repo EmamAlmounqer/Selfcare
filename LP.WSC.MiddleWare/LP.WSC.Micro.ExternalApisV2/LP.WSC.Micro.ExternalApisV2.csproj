@@ -521,9 +521,9 @@
       <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
       <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.DataContact.ExternalApisV2\LP.WSC.Micro.DataContact.ExternalApisV2.csproj">
-      <Project>{f3e09145-8061-480f-bf30-74fd2bc341e8}</Project>
-      <Name>LP.WSC.Micro.DataContact.ExternalApisV2</Name>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContact.CheckExistingEmail\LP.WSC.Micro.DataContact.ExternalApis.csproj">
+      <Project>{dc8272d5-3ba4-4f39-af6a-9cba8cfad409}</Project>
+      <Name>LP.WSC.Micro.DataContact.ExternalApis</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.Extras\LP.WSC.Micro.DataContract.Extras.csproj">
       <Project>{088e8ed4-502b-43cb-90f5-1735258243d3}</Project>

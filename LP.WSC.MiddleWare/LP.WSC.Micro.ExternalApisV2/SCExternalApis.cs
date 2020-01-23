@@ -1,6 +1,6 @@
 ﻿using LP.WSC.Core.General;
 using LP.WSC.Core.Utilites;
-using LP.WSC.Micro.DataContact.ExternalApisV2;
+using LP.WSC.Micro.DataContact.ExternalApis;
 using System;
 using System.Collections.Generic;
 using System.ServiceModel;
@@ -8,7 +8,7 @@ using VMSA.Common.AuditLog;
 
 namespace LP.WSC.Micro.ExternalApisV2
 {
-	public class SCExternalApis : ISCExternalApis
+	public class SCExternalApis : ISCSupportService
 	{
 		public booleanResult EditPromoCode(PromoCodeModel promoCode)
 		{

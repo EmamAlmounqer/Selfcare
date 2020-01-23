@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.ServiceModel;
 
-namespace LP.WSC.Micro.DataContact.ExternalApisV2
+namespace LP.WSC.Micro.DataContact.ExternalApis
 {
 	[ServiceContract]
-	public interface ISCExternalApis
+	public interface ISCSupportService
 	{
 		[OperationContract]
 		booleanResult EditPromoCode(PromoCodeModel promoCode);

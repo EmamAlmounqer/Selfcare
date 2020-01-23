@@ -2,7 +2,7 @@
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
-using LP.WSC.Micro.DataContact.ExternalApisV2;
+using LP.WSC.Micro.DataContact.ExternalApis;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,12 +15,26 @@ namespace LP.WSC.Micro.ExternalApisV2
 		public SavePromoCodesResponse SavePromoCodes(List<PromoCodeModel> promoCodes)
 		{
 			SavePromoCodesResponse result = new SavePromoCodesResponse();
-			//default status 1 -	NotUsed
-			//Add API to submit list of generated promo codes including their details (code, number of uses, expiry date, plugin ID, plugin Code)
-			//API would double check that the submitted code list has no already existing codes in the system. if so, the whole batch need to be rejected.
-			//	So no insertions until the list is validated.
-			//	If there is any duplicated codes,
-			//the response need to mention them. So the API response could have list of error messages.
+			if (promoCodes == null || promoCodes.Count == 0)
+			{
+				result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+				return result;
+			}
+			result.DuplicatedCodes = new List<string>();
+			foreach (PromoCodeModel promoCode in promoCodes)
+			{
+				if (promoCodes.Count(x => x.Code.ToLower() == promoCode.Code.ToLower()) > 1)
+				{
+					if (!result.DuplicatedCodes.Exists(x => x == promoCode.Code))
+						result.DuplicatedCodes.Add(promoCode.Code);
+				}
+			}
+			if (result.DuplicatedCodes.Count > 0)
+			{
+				result.Response = (new ValidationMsg())[ResponseCode.ThereAreDuplicatedPromoCodes].Result;
+				return result;
+			}
+			//----------------------------------------------------------------------------
 			using (WSCEntities db = new WSCEntities())
 			{
 				result.DuplicatedCodes = new List<string>();
@@ -28,7 +42,8 @@ namespace LP.WSC.Micro.ExternalApisV2
 				{
 					if (db.PromoCode.Any(x => x.Code.ToLower() == promoCode.Code.ToLower()))
 					{
-						result.DuplicatedCodes.Add(promoCode.Code);
+						if (!result.DuplicatedCodes.Exists(x => x == promoCode.Code))
+							result.DuplicatedCodes.Add(promoCode.Code);
 					}
 				}
 				if (result.DuplicatedCodes.Count == 0)

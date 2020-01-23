@@ -73,6 +73,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ExternalApisDataContract.cs" />
+    <Compile Include="ISCSupportService.cs" />
     <Compile Include="ISCExternalApis.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
