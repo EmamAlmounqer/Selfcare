@@ -67,7 +67,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return result;
 		}
 
-		public booleanResult EditPromoCode(PromoCodeModel promoCode)
+		public booleanResult EditPromoCode(PromoCodeEditModel promoCode)
 		{
 			booleanResult result = new booleanResult();
 

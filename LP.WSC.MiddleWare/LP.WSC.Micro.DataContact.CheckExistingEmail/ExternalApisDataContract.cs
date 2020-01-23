@@ -71,6 +71,30 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 		public int PluginID { get; set; }
 	}
 
+
+	[Serializable]
+	[DataContract]
+	public class PromoCodeEditModel
+	{
+		[DataMember]
+		public int ID { get; set; }
+
+		[DataMember]
+		public string Code { get; set; }
+
+		[DataMember]
+		public int NumberOfUses { get; set; }
+
+		[DataMember]
+		public DateTime ExpiryDate { get; set; }
+
+		[DataMember]
+		public string PluginCode { get; set; }
+
+		[DataMember]
+		public int PluginID { get; set; }
+	}
+
 	[Serializable]
 	[DataContract]
 	public class booleanResult : ReturnResponse

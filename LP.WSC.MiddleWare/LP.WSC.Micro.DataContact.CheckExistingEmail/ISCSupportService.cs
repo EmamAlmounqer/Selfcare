@@ -8,7 +8,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 	public interface ISCSupportService
 	{
 		[OperationContract]
-		booleanResult EditPromoCode(PromoCodeModel promoCode);
+		booleanResult EditPromoCode(PromoCodeEditModel promoCode);
 
 		[OperationContract]
 		SavePromoCodesResponse SavePromoCodes(List<PromoCodeModel> promoCodesList);

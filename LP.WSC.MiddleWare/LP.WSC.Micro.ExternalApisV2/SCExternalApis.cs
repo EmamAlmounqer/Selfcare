@@ -10,7 +10,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 {
 	public class SCExternalApis : ISCSupportService
 	{
-		public booleanResult EditPromoCode(PromoCodeModel promoCode)
+		public booleanResult EditPromoCode(PromoCodeEditModel promoCode)
 		{
 			var outParam = new Dictionary<string, object>();
 			var param = new Dictionary<string, object> { { "promoCode", promoCode } };
