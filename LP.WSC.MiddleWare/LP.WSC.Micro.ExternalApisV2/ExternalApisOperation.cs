@@ -126,7 +126,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 				{
 					query = query.Skip(pageSize * pageIndex).Take(pageSize);
 				}
-				result.PromoCodes = query.Select(a => new PromoCodeModel
+				result.PromoCodes = query.ToList().Select(a => new PromoCodeModel
 				{
 					Code = a.Code,
 					ExpiryDate = a.ExpiryDate,
@@ -134,8 +134,9 @@ namespace LP.WSC.Micro.ExternalApisV2
 					NumberOfUses = a.MaxNumberOfUses,
 					PluginCode = a.PluginCode,
 					PluginID = a.PromoID,
-					StatusID = a.Status
-				}).ToList();
+					StatusID = a.Status,
+					StatusText= Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status)
+			}).ToList();
 			}
 			result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 			return result;

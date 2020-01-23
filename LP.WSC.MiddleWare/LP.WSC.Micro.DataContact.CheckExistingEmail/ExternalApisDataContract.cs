@@ -62,7 +62,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 		public int StatusID { get; set; }
 
 		[DataMember]
-		public string StatusText { get { return Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)StatusID); } }
+		public string StatusText { get; set; }
 
 		[DataMember]
 		public string PluginCode { get; set; }

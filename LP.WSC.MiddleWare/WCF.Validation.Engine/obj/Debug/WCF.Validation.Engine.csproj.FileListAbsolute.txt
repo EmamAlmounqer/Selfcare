@@ -33,3 +33,4 @@ D:\_Projects\Selfcare\Latest\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\W
 D:\_Projects\Selfcare\Latest\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\Documentation.xml
 D:\_Projects\Selfcare\Latest\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
 D:\_Projects\Selfcare\Latest\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
+D:\_Projects\Selfcare\Latest\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojAssemblyReference.cache
