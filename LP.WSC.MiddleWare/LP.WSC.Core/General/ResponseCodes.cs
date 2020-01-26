@@ -909,6 +909,21 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-125")]
         ThisCustomerIsNotVerified,
 
+
+        [Description("this promo code is already used.")]
+        [WSCEnumAttribute("-126")]
+        ThisPromoCodeIsAlreadyUsed,
+
+        [Description("there are duplicated promo codes.")]
+        [WSCEnumAttribute("-127")]
+        ThereAreDuplicatedPromoCodes,
+
+        [Description("this promo code was deleted.")]
+        [WSCEnumAttribute("-128")]
+        ThisPromoCodeWasDeleted,
+
+
+
         #region ESKA(CRM) ERRORS
 
 

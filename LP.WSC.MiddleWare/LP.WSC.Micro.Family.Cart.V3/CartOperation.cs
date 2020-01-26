@@ -78,6 +78,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     List<int> UserSubAccount = UserRegistrationDetails.Access.Select(x => x.BookedNumberID).ToList();
                     List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) && (x.ReservationStatus == (int)ReservationType.autoCancel || x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0))).ToList();
                     UserBookedNumbers = UserBookedNumbers.DistinctBy(x => x.BookedNumber).ToList();
+                    List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) &&  ((x.ReservationStatus == (int)ReservationType.autoCancel && x.IsHidden==false) || x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0))).ToList();
                     List<string> productcodes = new List<string>();
                     Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
                     if (!process.Contains(','))

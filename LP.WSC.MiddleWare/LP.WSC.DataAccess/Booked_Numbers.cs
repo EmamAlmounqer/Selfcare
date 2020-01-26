@@ -74,6 +74,7 @@ namespace LP.WSC.DataAccess
         public int MNPStatusID { get; set; }
         public bool IsMNP { get; set; }
         public Nullable<int> DeliveryRequestId { get; set; }
+        public bool IsHidden { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }
