@@ -56,6 +56,7 @@ namespace LP.WSC.Core.General
             Response = new ResponseResult();
         }
 #else
+        [DataMember]
         public ResponseResult Response { get; set; }
 
         public ReturnResponse()

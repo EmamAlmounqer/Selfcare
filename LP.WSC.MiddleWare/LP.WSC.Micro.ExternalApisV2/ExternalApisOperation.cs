@@ -12,7 +12,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 {
 	public class ExternalApisOperation
 	{
-		public SavePromoCodesResponse SavePromoCodes(List<PromoCodeModel> promoCodes)
+		public SavePromoCodesResponse SavePromoCodes(List<PromoCodeEditModel> promoCodes)
 		{
 			SavePromoCodesResponse result = new SavePromoCodesResponse();
 			if (promoCodes == null || promoCodes.Count == 0)
@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 				return result;
 			}
 			result.DuplicatedCodes = new List<string>();
-			foreach (PromoCodeModel promoCode in promoCodes)
+			foreach (PromoCodeEditModel promoCode in promoCodes)
 			{
 				if (promoCodes.Count(x => x.Code.ToLower() == promoCode.Code.ToLower()) > 1)
 				{
@@ -38,7 +38,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			using (WSCEntities db = new WSCEntities())
 			{
 				result.DuplicatedCodes = new List<string>();
-				foreach (PromoCodeModel promoCode in promoCodes)
+				foreach (PromoCodeEditModel promoCode in promoCodes)
 				{
 					if (db.PromoCode.Any(x => x.Code.ToLower() == promoCode.Code.ToLower()))
 					{
@@ -50,7 +50,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 				{
 					using (TransactionScope scope = new TransactionScope())
 					{
-						foreach (PromoCodeModel p in promoCodes)
+						foreach (PromoCodeEditModel p in promoCodes)
 						{
 							PromoCode entity = new PromoCode { Status = 1, Code = p.Code, ExpiryDate = p.ExpiryDate, MaxNumberOfUses = p.NumberOfUses, PluginCode = p.PluginCode, PromoID = p.PluginID };
 							db.PromoCode.Add(entity);
@@ -70,7 +70,6 @@ namespace LP.WSC.Micro.ExternalApisV2
 		public booleanResult EditPromoCode(PromoCodeEditModel promoCode)
 		{
 			booleanResult result = new booleanResult();
-
 			using (WSCEntities db = new WSCEntities())
 			{
 				if (db.PromoCode.Any(x => x.ID != promoCode.ID && x.Code.ToLower() == promoCode.Code.ToLower()))

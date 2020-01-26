@@ -13,6 +13,8 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using System.Configuration;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.NobillCommunicator;
+using LP.WSC.Core;
 
 namespace LP.WSC.Micro.MNP.API
 {
@@ -432,6 +434,69 @@ namespace LP.WSC.Micro.MNP.API
             return Results;
         }
 
-       
+        public booleanResult AcknowledgeNumberStatus(string MSISDN)
+        {
+            booleanResult Results = new booleanResult();
+            int MainRegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            int responseCode = -1;
+            if (MainRegId != 0)
+            {
+                if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    List<Booked_Numbers> NumberDetails = db.Booked_Numbers.Where(x => x.IsMNP == false && x.BookedNumber == MSISDN
+                    && (x.ReservationStatus == (int)ReservationType.autoCancel || x.ReservationStatus == (int)ReservationType.initial 
+                    || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) 
+                    || (x.ReservationStatus == (int)ReservationType.commit && x.IsDealerReg == true))).ToList();
+                    //-----------------------------------------------MainAccount Numbers-----------------------------------------------------------------
+                    List<Booked_Numbers> MainAccountNumbersDetails = NumberDetails.Where(x => x.RegId == MainRegId).ToList();
+                    if (MainAccountNumbersDetails != null && MainAccountNumbersDetails.Count != 0)
+                    {
+                        foreach (Booked_Numbers MainAccountNumber in MainAccountNumbersDetails)
+                        {
+                            if (!(MainAccountNumber.ReservationStatus == (int)ReservationType.autoCancel))
+                            {
+                                responseCode = NumberBookingAPIs.UnReserveNumber(MainAccountNumber.BookedNumber);
+                                if (responseCode == 0)
+                                {
+                                    MainAccountNumber.ReservationStatus = (int)ReservationType.cancel;
+                                    MainAccountNumber.CancelReservationTime = DateTime.Now;
+                                    ValidateVanityNumberWithPlans.CancelUserSelectedPlan(MainRegId);
+                                }
+                            }
+                            else MainAccountNumber.IsHidden = true;
+                        }
+                    }
+                    //--------------------------------------Sub Account Numbers -----------------------------------------------------------------------------------
+                    List<int> AccessBookedNumberId = db.Access.Where(x => x.RegID == MainRegId).Select(x => x.BookedNumberID).ToList();
+                    List<Booked_Numbers> SubAccountNumbersDetails = NumberDetails.Where(x => AccessBookedNumberId.Contains(x.ID)).ToList();
+                    if (SubAccountNumbersDetails != null && SubAccountNumbersDetails.Count != 0)
+                    {
+                        foreach (Booked_Numbers SubAccountNumber in SubAccountNumbersDetails)
+                        {
+                            if (!(SubAccountNumber.ReservationStatus == (int)ReservationType.autoCancel))
+                            {
+                                responseCode = NumberBookingAPIs.UnReserveNumber(SubAccountNumber.BookedNumber);
+                                if (responseCode == 0)
+                                {
+                                    SubAccountNumber.ReservationStatus = (int)ReservationType.cancel;
+                                    SubAccountNumber.CancelReservationTime = DateTime.Now;
+                                    ValidateVanityNumberWithPlans.CancelUserSelectedPlan(SubAccountNumber.RegId ?? 0);
+                                }
+                            }
+                            else SubAccountNumber.IsHidden = true;
+                        }
+                    }
+                    db.SaveChanges();
+                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Results;
+                }
+            }
+            else
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Results;
+            }
+        }
     }
 }

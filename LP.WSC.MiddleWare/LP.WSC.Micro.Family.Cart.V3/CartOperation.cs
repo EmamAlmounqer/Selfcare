@@ -76,8 +76,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 {
                     Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
                     List<int> UserSubAccount = UserRegistrationDetails.Access.Select(x => x.BookedNumberID).ToList();
-                    List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) && (x.ReservationStatus == (int)ReservationType.autoCancel || x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0))).ToList();
-
+                    List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) &&  ((x.ReservationStatus == (int)ReservationType.autoCancel && x.IsHidden==false) || x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0))).ToList();
                     List<string> productcodes = new List<string>();
                     Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
                     using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())

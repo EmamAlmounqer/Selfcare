@@ -69,7 +69,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 				try
 				{
 					ExternalApisOperation opration = new ExternalApisOperation();
-					returnParam = opration.SearchPromoCodes(pluginID, numberOfUses,code, pluginCode, pageSize, pageIndex);
+					returnParam = opration.SearchPromoCodes(pluginID, numberOfUses, code, pluginCode, pageSize, pageIndex);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "SearchPromoCodes");
 					return returnParam;
@@ -107,7 +107,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			}
 		}
 
-		public SavePromoCodesResponse SavePromoCodes(List<PromoCodeModel> promoCodesList)
+		public SavePromoCodesResponse SavePromoCodes(List<PromoCodeEditModel> promoCodesList)
 		{
 			var outParam = new Dictionary<string, object>();
 			var param = new Dictionary<string, object> { { "promoCodesList", promoCodesList } };

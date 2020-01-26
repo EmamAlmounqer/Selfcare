@@ -11,7 +11,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 		booleanResult EditPromoCode(PromoCodeEditModel promoCode);
 
 		[OperationContract]
-		SavePromoCodesResponse SavePromoCodes(List<PromoCodeModel> promoCodesList);
+		SavePromoCodesResponse SavePromoCodes(List<PromoCodeEditModel> promoCodesList);
 
 		[OperationContract]
 		SearchPromoCodesResponse SearchPromoCodes(int? pluginID, int? numberOfUses, string code = "", string pluginCode = "", int pageSize = 0, int pageIndex = 0);

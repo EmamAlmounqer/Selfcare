@@ -53,6 +53,11 @@ namespace LP.WSC.Micro.DataContract.MNP
 
     }
 
+    [Serializable]
+    [DataContract]
+    public class booleanResult : ReturnResponse
+    {
+    }
 
     [Serializable]
     [DataContract]
