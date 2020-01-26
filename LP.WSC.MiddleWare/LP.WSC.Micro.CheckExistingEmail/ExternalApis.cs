@@ -1141,7 +1141,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 if (MSISDN.StartsWith("0")) MSISDN.Remove(0, 1); if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
                                 DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
 
-                                 string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
+                                string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
                                 Booked_Numbers RandomNumbers = new Booked_Numbers();
                                 RandomNumbers.RegId = registrationTbl.ID;
                                 RandomNumbers.BookedNumber = MSISDN;
@@ -1323,7 +1323,11 @@ namespace LP.WSC.Micro.ExternalApis
                         db.SaveChanges();
 
                     }
-                    number.BookingStatus = 1;
+
+                    if (!number.IsMNP)
+                        number.BookingStatus = 1;
+                    else number.MNPStatusID = (int)MNPStatus.Submitted;
+
                     number.ReservationStatus = 3;
                     number.RedemptionTime = DateTime.Now;
 
@@ -1395,6 +1399,7 @@ namespace LP.WSC.Micro.ExternalApis
                     if (UserPromation != null)
 
                     {
+
                         PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                         if (promocode != null && promocode.PluginCode != null)
                         {
@@ -1403,6 +1408,18 @@ namespace LP.WSC.Micro.ExternalApis
                             {
                                 using (POPlanServices client = new POPlanServices())
                                 {
+                                    //-------------------------promo Details -------------------------------------------------------------------------
+
+                                    long INTPromoSizeData;
+                                    long INTPromoSizeVoice;
+                                    PromotionDetails PromoDetails = client.GetPromotionDetails(Convert.ToInt16(number.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, out resultCode);
+                                    string PromoIDStr = PromoDetails.PromotionBenefit.PromotionDTO.Value;
+                                    string PromoSize = PromoIDStr.Split(':')[4].Split(',')[0];
+                                    PromoSize = PromoSize.Replace("}", "");
+                                    string INTPromoSize = PromoSize;
+                                    string PromoType = PromoIDStr.Split(':')[2].Split(',')[0];
+                                    PromoType = PromoType.Replace("\"", "");
+                                    //----------------------------------------------------------------------------------------------
                                     AddPromoresult = client.RedeemPromotion(Convert.ToInt16(number.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, number.BookedNumber, ServiceId, out resultCode);
                                     if (resultCode.ErrorCode == "000")
                                     {
@@ -1418,9 +1435,12 @@ namespace LP.WSC.Micro.ExternalApis
                                         db.RedeemedPromotion.Add(UserPromoData);
                                         db.SaveChanges();
 
+
                                         List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode });
                                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promocode.ExpiryDate.ToString() });
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
                                         HttpClientContext.Add("Redeem", param);
                                         HttpClientContext.Add("ResponseCode", "Success");
 
@@ -1430,6 +1450,8 @@ namespace LP.WSC.Micro.ExternalApis
                                         List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode });
                                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promocode.ExpiryDate.ToString() });
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
                                         HttpClientContext.Add("Redeem", param);
                                         HttpClientContext.Add("ResponseCode", "Failed");
                                     }
@@ -1437,7 +1459,7 @@ namespace LP.WSC.Micro.ExternalApis
                             }
 
                         }
-                        
+
                     }
                     return true;
                 }
@@ -1481,7 +1503,7 @@ namespace LP.WSC.Micro.ExternalApis
             string email = "";
             using (WSCEntities db = new WSCEntities())
             {
-                var usernumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus==(int)ReservationType.initial) );
+                var usernumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                 if (usernumber != null)
                 {
                     email = usernumber.Registration.Email;
@@ -4438,7 +4460,7 @@ namespace LP.WSC.Micro.ExternalApis
                     }
 
                     Booked_Numbers ReservedNumber = GetRandomNumberForFamily(request.SubAccountEmail, out responseCode);
-                    db.Booked_Numbers.Add(ReservedNumber);
+                    //db.Booked_Numbers.Add(ReservedNumber);
                     if (DoesntHaveRegistrationRecord == true)
                     {
 
@@ -4449,7 +4471,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         ReservedNumber.Registration = UserReg;
                     }
-
+                    db.Booked_Numbers.Add(ReservedNumber);
 
                     if (responseCode == 0)
                     {

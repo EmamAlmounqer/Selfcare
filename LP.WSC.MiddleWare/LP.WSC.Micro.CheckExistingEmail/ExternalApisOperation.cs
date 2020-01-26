@@ -1256,20 +1256,24 @@ namespace LP.WSC.Micro.ExternalApis
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.autoCancel;
                             UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
+                            UpdateBookedNumberStatus.BookingStatus = 0;
                             break;
                         case 3:
                             HttpClientContext.Add("ResponseCode", "Activated");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            UpdateBookedNumberStatus.BookingStatus = 1;
                             break;
                         case 4:
                             HttpClientContext.Add("ResponseCode", "Cancelled");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
                             UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.autoCancel;
                             UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
+                            UpdateBookedNumberStatus.BookingStatus = 0;
                             break;
                         case 5:
                             HttpClientContext.Add("ResponseCode", "Accepted");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            UpdateBookedNumberStatus.BookingStatus = 1;
                             break;
                         default:
                             HttpClientContext.Add("ResponseCode", "Pending");

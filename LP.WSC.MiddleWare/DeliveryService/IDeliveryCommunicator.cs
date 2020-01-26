@@ -16,7 +16,7 @@ namespace DeliveryService
         [OperationContract]
         ProductsResponse GetAvaiableCars(double longitude, double latitude, int regId);
         [OperationContract]
-        BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId,int SaveDeliveryRequestId, out TripInformationResponse TripInformation,string CustomerID);
+        BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId,int SaveDeliveryRequestId, out TripInformationResponse TripInformation,string CustomerID,string PackageDescription,string PackageName);
         [OperationContract]
         TripInformationResponse GetTripInformation(string bookingId, int regId);
         [OperationContract]

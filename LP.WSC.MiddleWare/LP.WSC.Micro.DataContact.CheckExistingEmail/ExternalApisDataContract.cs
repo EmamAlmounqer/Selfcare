@@ -1423,8 +1423,13 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         Activated = 3,
         [EnumMember]
         Cancel = 4,
+        [EnumMember]
+        Accepted = 5,
+        [EnumMember]
+        Submitted = 6,
 
     }
-
+   
+    }
 
 }

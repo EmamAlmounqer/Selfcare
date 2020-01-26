@@ -514,8 +514,8 @@ namespace LP.WSC.Core.SessionsManagement
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("plans")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("plans"));
 
-                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Redeem")))
-                        postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("Redeem"));
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("PromoRedeem")))
+                        postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("PromoRedeem"));
                     
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                     {

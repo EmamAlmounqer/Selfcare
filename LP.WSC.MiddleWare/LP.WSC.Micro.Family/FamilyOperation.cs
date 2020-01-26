@@ -1136,7 +1136,7 @@ namespace LP.WSC.Micro.Family
                             //--------------------------------------------Replace Tag Name --------------------------------------------------------
                             if (OldNumberDetails.TagName != null)
                             {
-                                OldNumberDetails.TagName = OldNumberDetails.TagName;
+                                NewNumberDetails.TagName = OldNumberDetails.TagName;
                             }
                             //--------------------------------------------Assign one time  Allowance For the new Number ----------------------------
                             UserSelectedAddOns UserAddOns = db.UserSelectedAddOns.FirstOrDefault(x => x.RegID == regId && x.BookedNumberId == OldNumberDetails.ID);

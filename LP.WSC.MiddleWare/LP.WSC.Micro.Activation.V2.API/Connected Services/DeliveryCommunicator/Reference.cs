@@ -1461,11 +1461,17 @@ namespace LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=11)]
         public string CustomerID;
-        
+
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace = "http://tempuri.org/", Order = 11)]
+        public string PackageDescription;
+
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace = "http://tempuri.org/", Order = 11)]
+        public string PackageName;
+
         public BookingsRequest() {
         }
         
-        public BookingsRequest(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, string CustomerID) {
+        public BookingsRequest(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, string CustomerID,string PackageDescription,string PackageName) {
             this.product_id = product_id;
             this.longitude = longitude;
             this.latitude = latitude;
@@ -1478,6 +1484,8 @@ namespace LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator {
             this.bookingId = bookingId;
             this.SaveDeliveryRequestId = SaveDeliveryRequestId;
             this.CustomerID = CustomerID;
+            this.PackageDescription = PackageDescription;
+            this.PackageName = PackageName;
         }
     }
     

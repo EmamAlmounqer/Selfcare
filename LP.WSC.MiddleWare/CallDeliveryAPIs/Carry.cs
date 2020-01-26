@@ -70,9 +70,21 @@ namespace CallDeliveryAPIs
             return response;
         }
 
-        public override BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName)
+        public override BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName,string PackageDescription,string PackageName)
         {
+            string _package_description;
+            string _package_name;
             string BookingId = Guid.NewGuid().ToString();
+            if(PackageDescription!=null && PackageName!=null)
+            {
+                _package_description = PackageDescription;
+                _package_name = PackageName;
+            }
+            else
+            {
+                _package_description = "SIM Activation";
+                _package_name = "VM Activation KIT";
+            }
 
             Request request = new Request()
             {
@@ -88,8 +100,8 @@ namespace CallDeliveryAPIs
                     dispatcher_location = latitude.ToString() + "," + longitude.ToString(),
                     dropoff_time = DateTime.Now.ToString(_dateFromat),
                     handling_type = "[]",
-                    package_description = "SIM Activation",
-                    package_name = "VM Activation KIT",
+                    package_description = _package_description,
+                    package_name = _package_name,
                     pickup_time = DateTime.Now.ToString(_dateFromat),
                     receiver_address = NavigationInstruction,
                     receiver_contact_name = customerName,

@@ -22,6 +22,8 @@ namespace LP.WSC.Micro.MNP.API
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
         private static string TestingOTP = ConfigurationManager.AppSettings["TestingOTP"].ToString();
+        private static string InitialReserveAfterAccountCreation = ConfigurationManager.AppSettings["InitialReserveAfterAccountCreation"].ToString();
+
 
         public MNPResponse GetMNPOTP(string MSISDN)
         {
@@ -401,7 +403,8 @@ namespace LP.WSC.Micro.MNP.API
                             ReBookingNumberDetails = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(z => (z.RegId == MainAccountRegId && z.ReservationStatus == (int)ReservationType.autoCancel && z.IsMNP == true) || (SubAccountsConnectedWithMainAccount.Contains(z.ID) && z.ReservationStatus == (int)ReservationType.autoCancel && z.IsMNP == true));
 
                             //------------------------------Modify Booked Number Details To ReReserve The Number   ----------------------------------------------------------------
-                            if(ReBookingNumberDetails.CommitReservationTime!=null)
+                            
+                            if (ReBookingNumberDetails.CommitReservationTime != null)//------in case of the number Was Committed before Going Expired -------------------------------
                             {
                                 VanityLevels vanitylevels = new VanityLevels();
                                 vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == ReBookingNumberDetails.VanityLevelId);
@@ -410,8 +413,19 @@ namespace LP.WSC.Micro.MNP.API
                                 DateTime commitexpiryDate = Intervalfun(commitPeriod);
                                 ReBookingNumberDetails.ReservationStatus = (int)ReservationType.commit;
                                 ReBookingNumberDetails.BookingExpiryDate = commitexpiryDate;
+                                ReBookingNumberDetails.CancelReservationTime = null;
                             }
+                            else
+                            {
 
+                                ReBookingNumberDetails.ReservationStatus = (int)ReservationType.initial;
+                                ReBookingNumberDetails.BookingExpiryDate = Intervalfun(InitialReserveAfterAccountCreation);
+                                ReBookingNumberDetails.CancelReservationTime = null;
+
+                            }
+                            db.SaveChanges();
+                            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Results;
                         }
                     }
                     else
@@ -420,18 +434,19 @@ namespace LP.WSC.Micro.MNP.API
                         return Results;
                     }
                 }
+                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Results;
             }
             else
             {
-                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Results;
             }
 
 
-            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            return Results;
+
         }
 
-       
+
     }
 }

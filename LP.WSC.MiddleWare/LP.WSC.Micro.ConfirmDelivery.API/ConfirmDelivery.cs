@@ -31,6 +31,9 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
         private string InvoiceDescription = System.Configuration.ConfigurationManager.AppSettings["InvoiceDescription"];
         private static int defaultProductID = Convert.ToInt32(ConfigurationManager.AppSettings["defaultProductID"] ?? "0");
         private static string SCAPIPendingReservationtURL = ConfigurationManager.AppSettings["SCAPIPendingReservationtURL"];
+        private static string PendingReservationApiURL = ConfigurationManager.AppSettings["PendingReservationApiURL"];
+        public string PackageDescription=string.Empty;
+        public string PackageName = string.Empty;
 
         public ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, int regId, string email, bool customerHasSIM, out string Response_Code)
         {
@@ -78,6 +81,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
 
             using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
             {
+                //string PackageDescription = string.Empty;
+                //string PackageName = string.Empty;
                 Booked_Numbers booking = null;
                 int SaveDeliveryRequestId = 0;
                 try
@@ -172,7 +177,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
 
                         System.Diagnostics.Stopwatch sw_Bookings = System.Diagnostics.Stopwatch.StartNew();
 
-                        BookingsResponseobj = Client.Bookings(product_id, longitude, latitude, navigationInstruction, mobileNumber, regId, email, customerName, operation, booking.ID, SaveDeliveryRequestId, CustomerID, out TripInformationResponseobj);
+                        BookingsResponseobj = Client.Bookings(product_id, longitude, latitude, navigationInstruction, mobileNumber, regId, email, customerName, operation, booking.ID, SaveDeliveryRequestId, CustomerID, PackageDescription, PackageName, out TripInformationResponseobj);
 
                         sw_Bookings.Stop();
 
@@ -424,6 +429,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
 
         public int SaveDeliveryRequest(int bookedNumberId, string booking_id, double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int regId, string email, DeliveryCommunicator.TripInformationResponse TripInformationResponseobj, int operation, int courier, out int ResponseCode, int id = 0, string canceltionReason = "", CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus status = CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery)
         {
+            int IOTDeviceNumbetCount;
+            int FamilySimNumbetCount;
             using (WSCEntities db = new WSCEntities())
             {
                 if (TripInformationResponseobj == null)
@@ -482,10 +489,11 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     db.SaveChanges();
                     //---------------------------------------------------------------------------------------------------------------------------------------------
                     List<string> ListOfMSISDN = new List<string>();
-                    FamilyPendingReservationRsponse Results;
+                    List<FamilyBookedNumber> Results;
                     //call pendingResirvation Api to get the Number That not Deliverd 
-                    var PendingReservationClient = new RestClient(SCAPIPendingReservationtURL);
-                    var PendingReservationRequest = new RestRequest(Method.GET);
+                  
+                    RestClient PendingReservationClient = new RestClient(ConfigurationManager.AppSettings["SCAPIPendingReservationtURL"]);
+                    RestRequest PendingReservationRequest = new RestRequest(ConfigurationManager.AppSettings["PendingReservationApiURL"], Method.GET);
                     PendingReservationRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
                     PendingReservationRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
                     PendingReservationRequest.AddHeader("Content-Type", "application/json");
@@ -493,18 +501,54 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     PendingReservationRequest.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
                     PendingReservationRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
                     PendingReservationRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                    PendingReservationRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                    PendingReservationRequest.AddParameter("process", "family,iot", ParameterType.QueryString);
                     IRestResponse PendingReservationResponse = PendingReservationClient.Execute(PendingReservationRequest);
                     if (PendingReservationResponse.IsSuccessful)
                     {
-                        Results = Newtonsoft.Json.JsonConvert.DeserializeObject<FamilyPendingReservationRsponse>(PendingReservationResponse.Content);
-                        if (Results.ListResult.Count != 0) ListOfMSISDN = Results.ListResult.Where(x => x.IsEsim == false && x.IsDelivered == false).Select(x => x.MSISDN).ToList();
+                        Results = Newtonsoft.Json.JsonConvert.DeserializeObject<List<FamilyBookedNumber>>(PendingReservationResponse.Content);
+                        if (Results.Count != 0) ListOfMSISDN = Results.Where(x => x.IsEsim == false && x.IsDelivered == false).Select(x => x.MSISDN).ToList();
 
                         if (ListOfMSISDN.Count != 0)
                         {
-                            List<Booked_Numbers> BookedNumbersDetails = db.Booked_Numbers.Where(x => ListOfMSISDN.Contains(x.BookedNumber) && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial)).ToList();
+                            List<Booked_Numbers> BookedNumbersDetails = db.Booked_Numbers.Where(x => ListOfMSISDN.Contains(x.BookedNumber) && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) /*|| x.ReservationStatus == (int)ReservationType.initial*/)).ToList();
                             BookedNumbersDetails.ForEach(x => x.DeliveryRequestId = SaveDeliveryRequest.ID);
+                            //----------------------------------------Get Product Code From PO System ----------------------------------------------------------------------------------------
+                            //string process= "family_same_email_onboarding";
+                            //POPlanServices client = new POPlanServices();
+                            //List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+                            //Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
+
+                            //dicSelectorConfig["OnBoardingSubflowName"] = process;
+                            //productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters());
+                            //productList.Where(x => x. == dicSelectorConfig);
+                            //----------------------------------------------------------------------------------------------------------------------------------------------------------------
+                            IOTDeviceNumbetCount = BookedNumbersDetails.Where(x => x.ProductCode == "3").Count();
+                            FamilySimNumbetCount= BookedNumbersDetails.Where(x => x.ProductCode == "1"|| x.ProductCode == "2").Count();
+                            if(IOTDeviceNumbetCount!=0 && FamilySimNumbetCount!=0)
+                            {
+                                PackageName = "SimAndDevice";
+                                PackageDescription = "Number of Sim's = " +" " + FamilySimNumbetCount + " " + "Number of Device's =" + "" + IOTDeviceNumbetCount;
+                                SaveDeliveryRequest.PackageDescription = PackageDescription;
+                                SaveDeliveryRequest.PackageName = PackageName;
+                            }
+                            else if(IOTDeviceNumbetCount != 0)
+                            {
+                                PackageName = "Device";
+                                PackageDescription = "Number of Device's =" + "" + IOTDeviceNumbetCount;
+                                SaveDeliveryRequest.PackageDescription = PackageDescription;
+                                SaveDeliveryRequest.PackageName = PackageName;
+                            }
+                            else if (FamilySimNumbetCount != 0)
+                            {
+                                PackageName = "Sim";
+                                PackageDescription = "Number of Sim's = " +""+ FamilySimNumbetCount;
+                                SaveDeliveryRequest.PackageDescription = PackageDescription;
+                                SaveDeliveryRequest.PackageName = PackageName;
+                            }
                             db.SaveChanges();
                         }
+                        
 
                     }
                     //------------------------------------------------------------------------------------------------------------------------------------------------
