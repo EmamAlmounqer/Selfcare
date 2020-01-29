@@ -1170,6 +1170,32 @@ namespace LP.WSC.Core.POPlanServices
             }
             return _promotionBenefit;
         }
+
+        public PromotionDetails GetPromotionDetails(int ProductCode, int PromotionId, string pluginCode,out ResultCode resultCode)
+        {
+            PromotionDetails _promotionDetails = new PromotionDetails();
+            resultCode = _resultCode;
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    _promotionDetails = client.GetPromotionDetails(ProductCode, PromotionId, pluginCode);
+                    return _promotionDetails;
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-RedeemPromotion", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-RedeemPromotion", "", ex);
+            }
+            return _promotionDetails;
+        }
         public int AddCustomerPromotion(string MSISDN, string AccountNumber, string Email, LP.WSC.Core.POPlanServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefit, out ResultCode resultCode)
         {
             resultCode = _resultCode;

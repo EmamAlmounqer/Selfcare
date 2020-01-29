@@ -517,9 +517,6 @@ namespace LP.WSC.Core.SessionsManagement
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("Redeem")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("Redeem"));
                     
-
-
-
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                     {
                         ResponseCode = HttpClientContext.Get("ResponseCode");

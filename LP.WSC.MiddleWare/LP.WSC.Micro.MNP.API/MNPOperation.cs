@@ -109,7 +109,7 @@ namespace LP.WSC.Micro.MNP.API
                     }
                     ListOfOperators STCNameingModify = ListOfOperators.FirstOrDefault(x => x.Operator == "STC");
                     STCNameingModify.Operator = "STC/Jawwy";
-                    
+
                 }
                 Result.Operators = ListOfOperators;
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -379,5 +379,59 @@ namespace LP.WSC.Micro.MNP.API
             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return Result;
         }
+
+        public RebookMNPResponse RebookMNP(string MSISDN)
+        {
+            RebookMNPResponse Results = new RebookMNPResponse();
+            Booked_Numbers ReBookingNumberDetails = new Booked_Numbers();
+            int MainAccountRegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            if (MainAccountRegId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    //------------------------------------------Extra Check If the Number Reserved For Another Account-------------------------------------------------------
+                    bool CheckNumberReservation = db.Booked_Numbers.Any(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.IsMNP == true);
+                    if (!CheckNumberReservation)
+                    {
+                        //-------------------------------------------------------------------------------------------------------------------------------------------------------
+                        List<int> SubAccountsConnectedWithMainAccount = db.Access.Where(x => x.RegID == MainAccountRegId).Select(x => x.BookedNumberID).ToList();//-----Check if the number is Reserved for Sub Account With Different Email Account  
+                        if (SubAccountsConnectedWithMainAccount != null)
+                        {
+                            ReBookingNumberDetails = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(z => (z.RegId == MainAccountRegId && z.ReservationStatus == (int)ReservationType.autoCancel && z.IsMNP == true) || (SubAccountsConnectedWithMainAccount.Contains(z.ID) && z.ReservationStatus == (int)ReservationType.autoCancel && z.IsMNP == true));
+
+                            //------------------------------Modify Booked Number Details To ReReserve The Number   ----------------------------------------------------------------
+                            if(ReBookingNumberDetails.CommitReservationTime!=null)
+                            {
+                                VanityLevels vanitylevels = new VanityLevels();
+                                vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == ReBookingNumberDetails.VanityLevelId);
+                                string commitPeriod = "";
+                                commitPeriod = vanitylevels.CommitPeriod;
+                                DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                                ReBookingNumberDetails.ReservationStatus = (int)ReservationType.commit;
+                                ReBookingNumberDetails.BookingExpiryDate = commitexpiryDate;
+                            }
+
+                        }
+                    }
+                    else
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyReserved].Result;
+                        return Results;
+                    }
+                }
+            }
+            else
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Results;
+            }
+
+
+            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Results;
+        }
+
+       
     }
 }

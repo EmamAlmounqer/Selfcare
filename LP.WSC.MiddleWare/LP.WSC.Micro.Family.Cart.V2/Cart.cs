@@ -92,7 +92,8 @@ namespace LP.WSC.Micro.Family.Cart.V2
                     {
                         bookedNumber.Name = number.TagName;
                     }
-                    bookedNumber.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);//vanity.PriceWithoutPlan;
+                    bool FreeSim = context.ESimDetails.Any(x=>x.RegID == number.RegId && x.BookedNumberID == number.ID && (x.IsValid==true || x.IsESIM==true));
+                    bookedNumber.SimPrice = FreeSim?0:decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);//vanity.PriceWithoutPlan;
                     bookedNumber.MSISDN = number.BookedNumber;
                     bookedNumber.BookingCode = number.NumberBookingCode;
                     bookedNumber.VanityId = vanity.VanityID;

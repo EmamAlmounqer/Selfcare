@@ -46,7 +46,14 @@ namespace LP.WSC.Micro.DataContract.MNP
        
     }
 
-    
+    [Serializable]
+    [DataContract]
+    public class RebookMNPResponse : ReturnResponse
+    {
+
+    }
+
+
     [Serializable]
     [DataContract]
     public enum eMNPStatus

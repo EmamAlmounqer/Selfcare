@@ -317,6 +317,280 @@ namespace LP.WSC.Core.NotificationIntegration
 
             }
         }
+
+        public bool MergeAccount(string currentEmail , string ParentEmail, string msisdn, bool IsParent, bool WaitResponse = false)
+        {
+
+            return true;
+            
+            using (WSCEntities db = new WSCEntities())
+            {
+                NotificationContract.MergeAccountRequest objMergeAccountRequest = new NotificationContract.MergeAccountRequest()
+                {
+                    currentEmail = currentEmail,
+                    ParentEmail = ParentEmail,
+                    msisdn = msisdn,
+                    IsParent= IsParent,
+                    WaitResponse= WaitResponse
+                };
+                CustomerPreferencesLogs log = new CustomerPreferencesLogs();
+                log.Request = new JavaScriptSerializer().Serialize(objMergeAccountRequest);
+                log.datetime = DateTime.Now;
+
+                try
+                {
+                    using (var client = new HttpClient())
+                    {
+                        //client.BaseAddress = new Uri(NotificationURL);
+                        //client.DefaultRequestHeaders.Accept.Clear();
+                        //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                        //PostEventData __PostEventData = new PostEventData();
+
+                        //var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/ChangeEmail?oldemail={0}&newEmail={1}&WaitResponse={2}", objChangEmailRequest.oldEmail, objChangEmailRequest.NewEmail, objChangEmailRequest.WaitResponse), __PostEventData);
+
+                        IRestResponse response1 = null;
+                        RestClient client1 = new RestClient(NotificationURL);
+                        RestRequest request1 = new RestRequest("/api/NotificationMGMT/MergeAccount", Method.POST);
+                        request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                        request1.AddParameter("currentEmail", currentEmail, ParameterType.QueryString);
+                        request1.AddParameter("ParentEmail", ParentEmail, ParameterType.QueryString);
+                        request1.AddParameter("msisdn", msisdn, ParameterType.QueryString);
+                        request1.AddParameter("IsParent", IsParent, ParameterType.QueryString);
+                        request1.AddParameter("WaitResponse", WaitResponse, ParameterType.QueryString);
+
+                        response1 = client1.Execute(request1);
+
+
+
+
+                        //var response2 = response1.GetAwaiter().GetResult();
+                        if (response1.IsSuccessful)
+                        {
+                            var result = response1.Content;
+                            // result.Wait();
+                            NotificationContract.ChangEmailResponse Result = JsonConvert.DeserializeObject<NotificationContract.ChangEmailResponse>(result);
+                            log.Response = new JavaScriptSerializer().Serialize(Result);
+                            if (Result.Code == "0")
+                            {
+                                db.CustomerPreferencesLogs.Add(log);
+                                db.SaveChanges();
+                                return true;
+                            }
+                            else
+                            {
+                                db.CustomerPreferencesLogs.Add(log);
+                                db.SaveChanges();
+                                LP.WSC.Core.Logs.Logs.IntegrationError("Notification-MergeAccount", "ErrorCode: " + Result.Code + " message: " + Result.Message, result);
+                                return false;
+                            }
+                        }
+                        else
+                        {
+                            db.CustomerPreferencesLogs.Add(log);
+                            db.SaveChanges();
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Notification-MergeAccount", "ErrorCode: " + response1.IsSuccessful + " message: " + response1.StatusCode);
+                            return false;
+                        }
+
+                    }
+                }
+                catch (HttpRequestException e)
+                {
+                    log.Exception = new JavaScriptSerializer().Serialize(e.ToString());
+                    return false;
+                }
+                catch (Exception ex)
+                {
+                    log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
+                    return false;
+                }
+
+            }
+        }
+
+        public bool SplitAccount(string currentEmail, string newEmail, string msisdn, bool IsParent, bool WaitResponse = false)
+        {
+
+            return true;
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                NotificationContract.SplitAccountRequest objSplitAccountRequest = new NotificationContract.SplitAccountRequest()
+                {
+                    currentEmail = currentEmail,
+                    newEmail = newEmail,
+                    msisdn = msisdn,
+                    IsParent = IsParent,
+                    WaitResponse = WaitResponse
+                };
+                CustomerPreferencesLogs log = new CustomerPreferencesLogs();
+                log.Request = new JavaScriptSerializer().Serialize(objSplitAccountRequest);
+                log.datetime = DateTime.Now;
+
+                try
+                {
+                    using (var client = new HttpClient())
+                    {
+                        //client.BaseAddress = new Uri(NotificationURL);
+                        //client.DefaultRequestHeaders.Accept.Clear();
+                        //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                        //PostEventData __PostEventData = new PostEventData();
+
+                        //var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/ChangeEmail?oldemail={0}&newEmail={1}&WaitResponse={2}", objChangEmailRequest.oldEmail, objChangEmailRequest.NewEmail, objChangEmailRequest.WaitResponse), __PostEventData);
+
+                        IRestResponse response1 = null;
+                        RestClient client1 = new RestClient(NotificationURL);
+                        RestRequest request1 = new RestRequest("/api/NotificationMGMT/SplitAccount", Method.POST);
+                        request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                        request1.AddParameter("currentEmail", currentEmail, ParameterType.QueryString);
+                        request1.AddParameter("newEmail", newEmail, ParameterType.QueryString);
+                        request1.AddParameter("msisdn", msisdn, ParameterType.QueryString);
+                        request1.AddParameter("IsParent", IsParent, ParameterType.QueryString);
+                        request1.AddParameter("WaitResponse", WaitResponse, ParameterType.QueryString);
+
+                        response1 = client1.Execute(request1);
+
+
+
+
+                        //var response2 = response1.GetAwaiter().GetResult();
+                        if (response1.IsSuccessful)
+                        {
+                            var result = response1.Content;
+                            // result.Wait();
+                            NotificationContract.ChangEmailResponse Result = JsonConvert.DeserializeObject<NotificationContract.ChangEmailResponse>(result);
+                            log.Response = new JavaScriptSerializer().Serialize(Result);
+                            if (Result.Code == "0")
+                            {
+                                db.CustomerPreferencesLogs.Add(log);
+                                db.SaveChanges();
+                                return true;
+                            }
+                            else
+                            {
+                                db.CustomerPreferencesLogs.Add(log);
+                                db.SaveChanges();
+                                LP.WSC.Core.Logs.Logs.IntegrationError("Notification-MergeAccount", "ErrorCode: " + Result.Code + " message: " + Result.Message, result);
+                                return false;
+                            }
+                        }
+                        else
+                        {
+                            db.CustomerPreferencesLogs.Add(log);
+                            db.SaveChanges();
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Notification-MergeAccount", "ErrorCode: " + response1.IsSuccessful + " message: " + response1.StatusCode);
+                            return false;
+                        }
+
+                    }
+                }
+                catch (HttpRequestException e)
+                {
+                    log.Exception = new JavaScriptSerializer().Serialize(e.ToString());
+                    return false;
+                }
+                catch (Exception ex)
+                {
+                    log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
+                    return false;
+                }
+
+            }
+        }
+
+        public bool ToParent(string email, string msisdn, bool WaitResponse = false)
+        {
+
+            return true;
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                NotificationContract.ToParentRequest objToParentRequestRequest = new NotificationContract.ToParentRequest()
+                {
+                    email = email,
+                    msisdn = msisdn,
+                    WaitResponse = WaitResponse
+                };
+                CustomerPreferencesLogs log = new CustomerPreferencesLogs();
+                log.Request = new JavaScriptSerializer().Serialize(objToParentRequestRequest);
+                log.datetime = DateTime.Now;
+
+                try
+                {
+                    using (var client = new HttpClient())
+                    {
+                        //client.BaseAddress = new Uri(NotificationURL);
+                        //client.DefaultRequestHeaders.Accept.Clear();
+                        //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                        //PostEventData __PostEventData = new PostEventData();
+
+                        //var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/ChangeEmail?oldemail={0}&newEmail={1}&WaitResponse={2}", objChangEmailRequest.oldEmail, objChangEmailRequest.NewEmail, objChangEmailRequest.WaitResponse), __PostEventData);
+
+                        IRestResponse response1 = null;
+                        RestClient client1 = new RestClient(NotificationURL);
+                        RestRequest request1 = new RestRequest("/api/NotificationMGMT/ToParent", Method.POST);
+                        request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                        request1.AddParameter("email", email, ParameterType.QueryString);
+                        request1.AddParameter("msisdn", msisdn, ParameterType.QueryString);
+                        request1.AddParameter("WaitResponse", WaitResponse, ParameterType.QueryString);
+
+                        response1 = client1.Execute(request1);
+
+
+
+
+                        //var response2 = response1.GetAwaiter().GetResult();
+                        if (response1.IsSuccessful)
+                        {
+                            var result = response1.Content;
+                            // result.Wait();
+                            NotificationContract.ChangEmailResponse Result = JsonConvert.DeserializeObject<NotificationContract.ChangEmailResponse>(result);
+                            log.Response = new JavaScriptSerializer().Serialize(Result);
+                            if (Result.Code == "0")
+                            {
+                                db.CustomerPreferencesLogs.Add(log);
+                                db.SaveChanges();
+                                return true;
+                            }
+                            else
+                            {
+                                db.CustomerPreferencesLogs.Add(log);
+                                db.SaveChanges();
+                                LP.WSC.Core.Logs.Logs.IntegrationError("Notification-MergeAccount", "ErrorCode: " + Result.Code + " message: " + Result.Message, result);
+                                return false;
+                            }
+                        }
+                        else
+                        {
+                            db.CustomerPreferencesLogs.Add(log);
+                            db.SaveChanges();
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Notification-MergeAccount", "ErrorCode: " + response1.IsSuccessful + " message: " + response1.StatusCode);
+                            return false;
+                        }
+
+                    }
+                }
+                catch (HttpRequestException e)
+                {
+                    log.Exception = new JavaScriptSerializer().Serialize(e.ToString());
+                    return false;
+                }
+                catch (Exception ex)
+                {
+                    log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
+                    return false;
+                }
+
+            }
+        }
+
+
     }
 
 

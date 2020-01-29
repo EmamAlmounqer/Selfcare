@@ -2451,6 +2451,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_CustomerAdsConsumption_PromotionalAds1">
+          <End Role="PromotionalAds" Type="Self.PromotionalAds" Multiplicity="1" />
+          <End Role="CustomerAdsConsumption" Type="Self.CustomerAdsConsumption" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PromotionalAds">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomerAdsConsumption">
+              <PropertyRef Name="ProAdID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_CustomerAdsConsumption_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
           <End Role="CustomerAdsConsumption" Type="Self.CustomerAdsConsumption" Multiplicity="*" />
@@ -3860,6 +3872,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </AssociationSet>
           <AssociationSet Name="FK_CustomerAdsConsumption_PromotionalAds" Association="Self.FK_CustomerAdsConsumption_PromotionalAds">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="CustomerAdsConsumption" EntitySet="CustomerAdsConsumption" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerAdsConsumption_PromotionalAds1" Association="Self.FK_CustomerAdsConsumption_PromotionalAds1">
+            <End Role="PromotionalAds" EntitySet="PromotionalAds" />
             <End Role="CustomerAdsConsumption" EntitySet="CustomerAdsConsumption" />
           </AssociationSet>
           <AssociationSet Name="FK_CustomerAdsConsumption_Registration" Association="Self.FK_CustomerAdsConsumption_Registration">

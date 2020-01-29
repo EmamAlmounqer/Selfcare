@@ -8,7 +8,7 @@ using LP.WSC.Micro.NBO.CommitReservation;
 using LP.WSC.Micro.RegisterCCWVerify;
 using LP.WSC.Micro.RechargeAccountBalance;
 using LP.WSC.Micro.ChangeNumber;
-using LP.WSC.Micro.NBO.ConfirmDelivery;
+using LP.WSC.Micro.NBO.ConfirmDelivery.API;
 
 namespace LP.ESBSubscriber
 {

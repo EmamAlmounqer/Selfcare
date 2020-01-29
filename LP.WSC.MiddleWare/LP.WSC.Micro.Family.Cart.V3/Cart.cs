@@ -80,7 +80,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
 					//get selected plan for the number , if no selected plans , get default plans based on productcode
 					bookedNumber.Plans = GetPlans(number.BookedNumber, number.ProductCode);
 					//if isPaid is true , the SimPrice must = 0 and DevicePrice = 0 //isPaid it true if ESimDetails.IsValid = true where BookedNumberID = number.ID
-					bool isPaid = context.ESimDetails.Any(x => x.IsValid == true && x.BookedNumberID == number.ID);
+					bool isPaid = context.ESimDetails.Any(x => (x.IsValid == true && x.BookedNumberID == number.ID) || (x.IsESIM == true && x.BookedNumberID == number.ID));
 					bookedNumber.SimPrice = isPaid ? 0 : decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);//vanity.PriceWithoutPlan;
 					bookedNumber.MSISDN = number.BookedNumber;
 					bookedNumber.BookingCode = number.NumberBookingCode;
@@ -151,7 +151,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
 			return ExpiryreservationDate;
 		}
 
-		private List<Core.POPlanServices.Service> GetPlans(string MSISDN, string ProductCode)
+		private List<SimPlan> GetPlans(string MSISDN, string ProductCode)
 		{
 			int RenewalPolicyServiceTypesCounter = 0;
 			ExternalProductAPIsClient ProductClinet = new ExternalProductAPIsClient();
@@ -176,7 +176,41 @@ namespace LP.WSC.Micro.Family.Cart.V3
 				}
 				plans.RemoveAll(x => x.ServiceType == LP.WSC.Core.POPlanServices.eServiceType.SERVICE_CHARGE);
 			}
-			return plans;
+			return plans.Select(x => new SimPlan
+			{
+				AdjustmentReason = x.AdjustmentReason,
+				AllowMultiple = x.AllowMultiple,
+				ChargingType = x.ChargingType,
+				Cost = x.Cost,
+				CostVATExc = x.CostVATExc,
+				CounterId = x.CounterId,
+				CounterTypeName = x.CounterTypeName,
+				CountryCode = x.CountryCode,
+				Currency = x.Currency,
+				CustomerServiceName = x.CustomerServiceName,
+				DurationInDays = x.DurationInDays,
+				EventId = x.EventId,
+				ExtensionData = x.ExtensionData,
+				GLCode = x.GLCode,
+				Id = x.Id,
+				InitialValue = x.InitialValue,
+				INStructure = x.INStructure,
+				IsActive = x.IsActive,
+				Name = x.Name,
+				Promotions = x.Promotions,
+				RoamingRateType = x.RoamingRateType,
+				ServiceCategory = x.ServiceCategory,
+				ServiceType = x.ServiceType,
+				Unit = Enum.GetName(typeof(eMeasurementUnit), x.Unit),
+				UnlimitedPresentation = x.UnlimitedPresentation,
+				USSDCode = x.USSDCode,
+				VATPercentage = x.VATPercentage,
+				VisibilityRole = x.VisibilityRole,
+				ZoneId = x.ZoneId,
+				ZoneIds = x.ZoneIds,
+				ZoneName = x.ZoneName,
+				Zones = x.Zones
+			}).ToList();
 		}
 	}
 }
