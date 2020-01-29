@@ -828,7 +828,8 @@ namespace LP.WSC.Micro.Family.Controllers
                 {
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    if (returnParam.Response.ErrorMessage == null && returnParam.Response.SuccessMessage != null) faildresponse.ErrorMessage = returnParam.Response.SuccessMessage;
+                   else faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }

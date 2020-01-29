@@ -76,32 +76,21 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             using (POPlanServices client = new POPlanServices())
                             {
                                 AddPromoresult = client.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, bookednumber.BookedNumber, ServiceId, out resultCode);
-                                //-------------------------------------------promo Details---------------------------------------------------
+                                //-------------------------------------------Promo Details---------------------------------------------------
+                                long INTPromoSizeData;
+                                long INTPromoSizeVoice;
                                 PromotionDetails PromoDetails = client.GetPromotionDetails(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, out resultCode);
                                 string PromoID = PromoDetails.PromotionBenefit.PromotionDTO.Value;
                                 string PromoSize = PromoID.Split(':')[4].Split(',')[0];
                                 PromoSize= PromoSize.Replace("}", "");
-                                int INTPromoSize = Convert.ToInt16(PromoSize);
-                                string PromoType= PromoID.Split(':')[4].Split(',')[0];
-                                if(PromoType == "DATA")
-                                {
-                                    INTPromoSize = INTPromoSize / (1024 * 1024 * 1204);
-                                }
-                                else
-                                {
-                                    INTPromoSize = INTPromoSize / 60000 ;
-                                }
-                                orignalSize = GetSizeType(Convert.ToDouble(PromoSize)).Size;
-                                orignalUnit = GetSizeType(Convert.ToDouble(PromoSize)).Type;
+                                string INTPromoSize = PromoSize;
+                                string PromoType= PromoID.Split(':')[2].Split(',')[0];
+                                PromoType = PromoType.Replace("\"" , "");
                                 
-                                string PromoValue;
-                                PromoValue = INTPromoSize  + "" + PromoType ;
                                 //-----------------------------------------------------------------------------------------------------------
                                 if (resultCode.ErrorCode == "000")
                                 {
-                                    //string PromoID = AddPromoresult.PromotionDTO.Value;
-                                    //string IntPromo = PromoID.Split(':')[1].Split(',')[0];
-                                    //promotion.Value = Convert.ToInt16(IntPromo);
+                                   
                                     RedeemedPromotion UserPromoData = new RedeemedPromotion()
                                     {
                                         BookedNumberID = bookednumber.ID,
@@ -111,17 +100,18 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     };
                                     db.RedeemedPromotion.Add(UserPromoData);
                                     db.SaveChanges();
-                                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                   
                                     //send A notification on case of succses 
 
                                     List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promoCode });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promocode.ExpiryDate.ToString() });
-
-                                    HttpClientContext.Add("Redeem", param);
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
+                                    HttpClientContext.Add("PromoRedeem", param);
                                     HttpClientContext.Add("ResponseCode", "Success");
 
-
+                                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                     return Results;
                                 }
                                 else
@@ -136,8 +126,9 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promoCode });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promocode.ExpiryDate.ToString() });
-
-                                    HttpClientContext.Add("Redeem", param);
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
+                                    HttpClientContext.Add("PromoRedeem", param);
                                     HttpClientContext.Add("ResponseCode", "Failed");
                                     return Results;
                                 }

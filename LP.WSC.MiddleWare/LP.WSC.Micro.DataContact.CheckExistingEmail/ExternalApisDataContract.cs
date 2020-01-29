@@ -1,12 +1,100 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Runtime.Serialization;
-using LP.WSC.Core.General;
+﻿using LP.WSC.Core.General;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Micro.DataContract.Extras;
+using System;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
 
 namespace LP.WSC.Micro.DataContact.ExternalApis
 {
+    [Serializable]
+    [DataContract]
+    public enum PromoStausEnum
+    {
+        [EnumMember]
+        NotUsed = 1,
+
+        [EnumMember]
+        Reserved = 2,
+
+        [EnumMember]
+        Used = 3
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SavePromoCodesResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<string> DuplicatedCodes { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SearchPromoCodesResponse : ReturnResponse
+    {
+        public SearchPromoCodesResponse()
+        {
+            this.PromoCodes = new List<PromoCodeModel>();
+        }
+
+        [DataMember]
+        public List<PromoCodeModel> PromoCodes { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PromoCodeModel
+    {
+        [DataMember]
+        public int ID { get; set; }
+
+        [DataMember]
+        public string Code { get; set; }
+
+        [DataMember]
+        public int NumberOfUses { get; set; }
+
+        [DataMember]
+        public DateTime ExpiryDate { get; set; }
+
+        [DataMember]
+        public int StatusID { get; set; }
+
+        [DataMember]
+        public string StatusText { get; set; }
+
+        [DataMember]
+        public string PluginCode { get; set; }
+
+        [DataMember]
+        public int PluginID { get; set; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class PromoCodeEditModel
+    {
+        [DataMember]
+        public int ID { get; set; }
+
+        [DataMember]
+        public string Code { get; set; }
+
+        [DataMember]
+        public int NumberOfUses { get; set; }
+
+        [DataMember]
+        public DateTime ExpiryDate { get; set; }
+
+        [DataMember]
+        public string PluginCode { get; set; }
+
+        [DataMember]
+        public int PluginID { get; set; }
+    }
+
     [Serializable]
     [DataContract]
     public class booleanResult : ReturnResponse
@@ -19,6 +107,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string CustomerId { set; get; }
+
         [DataMember]
         public string AccountNo { set; get; }
     }
@@ -35,40 +124,43 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     [DataContract]
     public class UpdateEmailRequestResponse : ReturnResponse
     {
-
     }
+
     [Serializable]
     [DataContract]
     public class GetSavedRequestMNPResponse : ReturnResponse
     {
-
         [DataMember]
         public string externalNumber { set; get; }
+
         [DataMember]
         public string SignatureId { set; get; }
+
         [DataMember]
         public string CreationDate { set; get; }
+
         [DataMember]
         public string CustomerID { set; get; }
+
         [DataMember]
         public string BookedNumber { set; get; }
+
         [DataMember]
         public OperatorType Opreator { set; get; }
+
         [DataMember]
         public MNPStatus Status { set; get; }
-
-
     }
+
     [Serializable]
     [DataContract]
     public class DetailsResponse : ReturnResponse
     {
         [DataMember]
         public string DeviceID { set; get; }
+
         [DataMember]
         public string MSISDN { set; get; }
-
-
     }
 
     [Serializable]
@@ -77,35 +169,48 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string CustomerID { set; get; }
+
         [DataMember]
         public string AccountNo { set; get; }
+
         [DataMember]
         public int? IDType { set; get; }
+
         [DataMember]
         public DateTime? RegistrationDate { set; get; }
+
         [DataMember]
         public string CardNo { set; get; }
+
         [DataMember]
         public int CardId { set; get; }
+
         [DataMember]
         public string ExpiryDate { set; get; }
+
         [DataMember]
         public int FlowStatus { set; get; }
+
         [DataMember]
         public string DeviceId { set; get; }
+
         [DataMember]
         public bool IsAccountRecovery { set; get; }
+
         [DataMember]
         public string ChannelId { set; get; }
+
         [DataMember]
         public bool CustomerHasSIM { set; get; }
+
         [DataMember]
         public string ProductCode { set; get; }
+
         [DataMember]
         public string AccountID { set; get; }
+
         [DataMember]
         public List<Relative> Relatives { set; get; }
-
     }
 
     [Serializable]
@@ -114,8 +219,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string Email { set; get; }
+
         [DataMember]
         public RelativeType Type { set; get; }
+
         [DataMember]
         public RelativeStatus Status { set; get; }
     }
@@ -126,8 +233,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [EnumMember]
         Parent = 1,
+
         [EnumMember]
         SubAccount = 2,
+
         [EnumMember]
         Regular = 3
     }
@@ -138,12 +247,13 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [EnumMember]
         Active = 1,
+
         [EnumMember]
         Pending = 2,
+
         [EnumMember]
         Canceled = 3
     }
-
 
     [Serializable]
     [DataContract]
@@ -151,50 +261,73 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string MSISDN { set; get; }
+
         [DataMember]
         public string BookingCode { set; get; }
+
         [DataMember]
         public string ReservationDate { set; get; }
+
         [DataMember]
         public string ExpiryDate { set; get; }
+
         [DataMember]
         public string StatusDesc { set; get; }
+
         [DataMember]
         public LP.WSC.Core.Utilites.ReservationType StatusID { set; get; }
+
         [DataMember]
         public string PromoCode { set; get; }
+
         [DataMember]
         public int? VanityID { set; get; }
+
         [DataMember]
         public decimal VanityPrice { set; get; }
+
         [DataMember]
         public string VanityDesc { set; get; }
+
         [DataMember]
         public string VanityCommitmentPeriod { set; get; }
+
         [DataMember]
         public string VanityNobillCS { set; get; }
+
         [DataMember]
         public decimal SimPrice { set; get; }
+
         [DataMember]
         public string Email { set; get; }
+
         [DataMember]
         public string ProductCode { set; get; }
+
         [DataMember]
         public string CRMAccountNo { set; get; }
+
         [DataMember]
         public decimal? TopupAmount { set; get; }
+
         [DataMember]
         public string PaymentTransactionID { set; get; }
+
         [DataMember]
         public List<PromotionalPlan> PromotionalPlans { set; get; }
+
         [DataMember]
         public bool IsPrimary { set; get; }
+
         [DataMember]
         public string TagName { set; get; }
+
         [DataMember]
         public decimal DevicePrice { set; get; }
+
         [DataMember]
         public bool IsDealerReg { set; get; }
+
         //[DataMember]
         //public int PromoId { set; get; }
         //[DataMember]
@@ -209,9 +342,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         //public int OperatorId { set; get; }
         [DataMember]
         public string CancelReservationTime { set; get; }
-       
-
-
     }
 
     [Serializable]
@@ -220,73 +350,102 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string MSISDN { set; get; }
+
         [DataMember]
         public string BookingCode { set; get; }
+
         [DataMember]
         public string ReservationDate { set; get; }
+
         [DataMember]
         public string ExpiryDate { set; get; }
+
         [DataMember]
         public string StatusDesc { set; get; }
+
         [DataMember]
         public LP.WSC.Core.Utilites.ReservationType StatusID { set; get; }
+
         [DataMember]
         public string PromoCode { set; get; }
+
         [DataMember]
         public int? VanityID { set; get; }
+
         [DataMember]
         public decimal VanityPrice { set; get; }
+
         [DataMember]
         public string VanityDesc { set; get; }
+
         [DataMember]
         public string VanityCommitmentPeriod { set; get; }
+
         [DataMember]
         public string VanityNobillCS { set; get; }
+
         [DataMember]
         public decimal SimPrice { set; get; }
+
         [DataMember]
         public string Email { set; get; }
+
         [DataMember]
         public string ProductCode { set; get; }
+
         [DataMember]
         public string CRMAccountNo { set; get; }
+
         [DataMember]
         public decimal? TopupAmount { set; get; }
+
         [DataMember]
         public string PaymentTransactionID { set; get; }
+
         [DataMember]
         public List<PromotionalPlan> PromotionalPlans { set; get; }
+
         [DataMember]
         public bool IsPrimary { set; get; }
+
         [DataMember]
         public string TagName { set; get; }
+
         [DataMember]
         public decimal DevicePrice { set; get; }
+
         [DataMember]
         public bool IsDealerReg { set; get; }
+
         [DataMember]
         public int PromoId { set; get; }
+
         [DataMember]
         public int EventId { set; get; }
+
         [DataMember]
         public Dictionary<string, string> PromoDetails { set; get; }
+
         [DataMember]
         public bool IsMNP { set; get; }
+
         [DataMember]
         public bool IsEsim { set; get; }
+
         [DataMember]
         public int OperatorId { set; get; }
+
         [DataMember]
         public string CancelReservationTime { set; get; }
+
         [DataMember]
         public string IMSI { set; get; }
+
         [DataMember]
         public bool IsPlanPaid { set; get; }
+
         [DataMember]
         public bool IsNumberPaid { set; get; }
-
-
-
     }
 
     [Serializable]
@@ -295,13 +454,15 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string Name { set; get; }
+
         [DataMember]
         public string Type { set; get; }
+
         [DataMember]
         public string Unit { set; get; }
+
         [DataMember]
         public string Value { set; get; }
-
     }
 
     [Serializable]
@@ -310,12 +471,16 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [EnumMember]
         AmountDiscount = 1,
+
         [EnumMember]
         PercentDiscount = 2,
+
         [EnumMember]
         Booster = 3,
+
         [EnumMember]
         RefererCode = 4,
+
         [EnumMember]
         Recurring = 5,
     }
@@ -326,13 +491,15 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [EnumMember]
         Renew = 1,
+
         [EnumMember]
         BeforeRenew = 2,
+
         [EnumMember]
         Terminate = 3,
+
         [EnumMember]
         Suspend = 4,
-
     }
 
     [Serializable]
@@ -357,8 +524,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string Ids { set; get; }
+
         [DataMember]
         public bool? IsDiscounted { set; get; }
+
         [DataMember]
         public int PromotionId { set; get; }
     }
@@ -369,6 +538,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember(IsRequired = false)]
         public string Ids { set; get; }
+
         [DataMember]
         public bool? IsDiscounted { set; get; }
     }
@@ -379,8 +549,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string Type { set; get; }
+
         [DataMember]
         public int Value { set; get; }
+
         [DataMember]
         public Dictionary<string, string> PromotionDetails { set; get; }
 
@@ -388,9 +560,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         {
             PromotionDetails = new Dictionary<string, string>();
         }
-
     }
-
 
     [Serializable]
     [DataContract]
@@ -398,18 +568,18 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string Email { set; get; }
+
         [DataMember]
         public string MSISDN { set; get; }
     }
 
     public enum PromotionType
     {
-
         [EnumMember]
         DiscountEquation = 1,
+
         [EnumMember]
         FreePlan = 2,
-
     }
 
     [Serializable]
@@ -418,6 +588,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public ServiceStatus status { set; get; }
+
         [DataMember]
         public int transactionID { set; get; }
     }
@@ -428,22 +599,31 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public Plan Plan { set; get; }
+
         [DataMember]
         public Bundle Bundle { set; get; }
+
         [DataMember]
         public int CreditID { set; get; }
+
         [DataMember]
         public string CardNumber { set; get; }
+
         [DataMember]
         public bool? IsProductB { set; get; }
+
         [DataMember]
         public List<Promotion> Promotion { set; get; }
+
         [DataMember]
         public string NumberToChange { set; get; }
+
         [DataMember]
         public int? PaymentTransactionId { set; get; }
+
         [DataMember]
         public RefererCustomer RefererCustomer { set; get; }
+
         [DataMember]
         public string ProductCode { set; get; }
 
@@ -451,14 +631,13 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public SummaryResult ExtrasSummary { get; set; }
     }
 
-
-
     [Serializable]
     [DataContract]
     public enum ParamID
     {
         [EnumMember]
         DeviceID = 1,
+
         [EnumMember]
         MSISDN = 2
     }
@@ -469,11 +648,12 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public int Opreation { set; get; }
+
         [DataMember]
         public string OpreationDescription { set; get; }
+
         [DataMember]
         public bool CustomerHasSIM { set; get; }
-
     }
 
     [Serializable]
@@ -484,45 +664,58 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string RandomNumber { set; get; }
     }
 
-
     [Serializable]
     [DataContract]
     public enum StatusCode
     {
         [EnumMember]
         Undefined = -1,
+
         [EnumMember]
         Valid = 0,
+
         [EnumMember]
         Invalid = 1,
+
         [EnumMember]
         RegisteredInWSC = 2,
+
         [EnumMember]
         NotRegisteredInWSC = 3,
+
         [EnumMember]
         ValidVirginUser = 4,
+
         [EnumMember]
         InvalidVirginUser = 5,
+
         [EnumMember]
         VirginAccountActive = 6,
+
         [EnumMember]
         VirginAccountNotActive = 7,
+
         [EnumMember]
         Blocked = 8,
+
         [EnumMember]
         Unblocked = 9,
+
         [EnumMember]
         LoggedIn = 10,
+
         [EnumMember]
         LoggedOut = 11,
+
         [EnumMember]
         Success = 12,
+
         [EnumMember]
         Failure = 13,
+
         [EnumMember]
         RegisteredInWSC_Uncompleted = 14,
     }
-
 
     [Serializable]
     [DataContract]
@@ -530,15 +723,18 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string phoneNumber { set; get; }
+
         [DataMember]
         public string vanityLevel { set; get; }
+
         [DataMember]
         public string price { set; get; }
+
         [DataMember]
         public string[] ExpectedSubscriptionType { set; get; }
+
         [DataMember]
         public string DeliveryFees { set; get; }
-
     }
 
     [Serializable]
@@ -547,18 +743,25 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string MSISDN { set; get; }
+
         [DataMember]
         public flages NumberReserved { set; get; }
+
         [DataMember]
         public flages EmailVerified { set; get; }
+
         [DataMember]
         public flages PlanSelected { set; get; }
+
         [DataMember]
         public flages PasswordSet { set; get; }
+
         [DataMember]
         public flages CreditCardRegistered { set; get; }
+
         [DataMember]
         public flages CustomerValidated { set; get; }
+
         [DataMember]
         public flages SIMActivated { set; get; }
 
@@ -574,14 +777,12 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         }
     }
 
-
     [Flags]
     public enum flages
     {
         True = 1,
         False = 0,
     }
-
 
     public class APIResponse
     {
@@ -591,7 +792,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public bool free { get; set; }
         public string email { get; set; }
         public bool success { get; set; }
-
     }
 
     [Serializable]
@@ -600,8 +800,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string DeepLinkingName { set; get; }
+
         [DataMember]
         public List<DeepLinkingParam> Params { set; get; }
+
         public NotifiDLGenerator()
         {
             Params = new List<DeepLinkingParam>();
@@ -614,6 +816,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string Name { set; get; }
+
         [DataMember]
         public string Value { set; get; }
     }
@@ -624,6 +827,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public List<NotifiDLGenerator> Request { set; get; }
+
         public NotifiDLGeneratorRequest()
         {
             Request = new List<NotifiDLGenerator>();
@@ -636,9 +840,11 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string DeepLinkingName { set; get; }
+
         [DataMember]
         public string DeepLinkingURL { set; get; }
     }
+
     [Serializable]
     [DataContract]
     public class NotifiDLGeneratorResponse : ReturnResponse
@@ -647,10 +853,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         {
             DeepLinking = new List<NotifiDLGeneratorResult>();
         }
+
         [DataMember]
         public List<NotifiDLGeneratorResult> DeepLinking { set; get; }
     }
-
 
     [Serializable]
     [DataContract]
@@ -659,12 +865,14 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public List<CreditCardIDAndMSISDN> CreditCardIDs { set; get; }
     }
+
     [Serializable]
     [DataContract]
     public class CreditCardIDAndMSISDN
     {
         [DataMember]
         public int CreditCardID { set; get; }
+
         [DataMember]
         public string MSISDN { set; get; }
     }
@@ -677,7 +885,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public List<CreditCardIDAndMSISDN> CreditCardIDs { set; get; }
     }
 
-
     [Serializable]
     [DataContract]
     public class DeepLinkingGeneratorByIdResponse : ReturnResponse
@@ -686,13 +893,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string URL { set; get; }
     }
 
-
-
     public enum CourierType
     {
         Carry = 1,
         Careem = 2
-
     }
 
     [Serializable]
@@ -709,52 +913,76 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string CustomerName { set; get; }
+
         [DataMember]
         public string CustomerMobileNumber { set; get; }
+
         [DataMember]
         public string NavigationInstruction { set; get; }
+
         [DataMember]
         public string CustomerLongitude { set; get; }
+
         [DataMember]
         public string CustomerLatitude { set; get; }
+
         [DataMember]
         public string CourierId { set; get; }
+
         [DataMember]
         public string DriverArrivingETA { set; get; }
+
         [DataMember]
         public string DriverName { set; get; }
+
         [DataMember]
         public string DriverURL { set; get; }
+
         [DataMember]
         public string PlateNumber { set; get; }
+
         [DataMember]
         public string RequestDatetime { set; get; }
+
         [DataMember]
         public string DeriverAssignTime { set; get; }
+
         [DataMember]
         public string DriverComingTime { set; get; }
+
         [DataMember]
         public string DriverHereTime { set; get; }
+
         [DataMember]
         public string CustomerCancellationTime { set; get; }
+
         [DataMember]
         public string CustomerCancellationReason { set; get; }
+
         [DataMember]
         public string DeliveryRequestType { set; get; }
+
         [DataMember]
         public string CourierPartner { set; get; }
+
         [DataMember]
         public string TripEndDate { set; get; }
+
         [DataMember]
         public string DriverCancellationTime { set; get; }
+
         [DataMember]
         public string DriverCancellationReason { set; get; }
+
         [DataMember]
         public string CurrentDriverETA { set; get; }
+
         [DataMember]
         public string DriverLongitude { set; get; }
+
         [DataMember]
         public string DriverLatitude { set; get; }
+
         [DataMember]
         public string CurrentDeliveryStatus { set; get; }
     }
@@ -765,28 +993,34 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public List<OngoingDelivery> OngoingDeliverys { set; get; }
+
         public GetOngoingDeliveryResponse()
         {
             OngoingDeliverys = new List<OngoingDelivery>();
         }
     }
+
     [Serializable]
     [DataContract]
     public class OngoingDelivery
     {
         [DataMember]
         public string CourierOrderID { set; get; }
+
         [DataMember]
         public string Operation { set; get; }
+
         [DataMember]
         public string BookedNumber { set; get; }
+
         [DataMember]
         public OngoingDriverDetails DriverInfo { set; get; }
+
         [DataMember]
         public OngoingCustomerDetails CustomerInfo { set; get; }
+
         [DataMember]
         public int MinutesSinceRequested { get; set; }
-
 
         public OngoingDelivery()
         {
@@ -794,24 +1028,32 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
             CustomerInfo = new OngoingCustomerDetails();
         }
     }
+
     [Serializable]
     [DataContract]
     public class OngoingDriverDetails
     {
         [DataMember]
         public Location CurrentLocation { set; get; }
+
         [DataMember]
         public string Name { set; get; }
+
         [DataMember]
         public string PhoneNumber { set; get; }
+
         [DataMember]
         public string VehiclePlateNumber { set; get; }
+
         [DataMember]
         public string VehicleMake { set; get; }
+
         [DataMember]
         public string VehicleModel { set; get; }
+
         [DataMember]
         public string VehicleColor { set; get; }
+
         [DataMember]
         public int ETA { set; get; }
 
@@ -820,20 +1062,26 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
             CurrentLocation = new Location();
         }
     }
+
     [Serializable]
     [DataContract]
     public class OngoingCustomerDetails
     {
         [DataMember]
         public Location RequestLocation { set; get; }
+
         [DataMember]
         public string Name { set; get; }
+
         [DataMember]
         public string PhoneNumber { set; get; }
+
         [DataMember]
         public string NavigationInstructions { set; get; }
+
         [DataMember]
         public string CustomerID { set; get; }
+
         [DataMember]
         public string Email { set; get; }
 
@@ -849,10 +1097,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string Latitude { get; set; }
+
         [DataMember]
         public string Longtiude { get; set; }
     }
-
 
     [Serializable]
     [DataContract]
@@ -860,8 +1108,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public eReviewType Action { set; get; }
+
         [DataMember]
         public DateTime ActionDate { set; get; }
+
         [DataMember]
         public string refernceCode { set; get; }
     }
@@ -880,12 +1130,16 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string Name { get; set; }
+
         [DataMember]
         public string Type { get; set; }
+
         [DataMember]
         public double Value { get; set; }
+
         [DataMember]
         public string Unit { get; set; }
+
         [DataMember]
         public decimal Amount { get; set; }
     }
@@ -895,6 +1149,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string Type { set; get; }
         public double Size { set; get; }
     }
+
     public class History
     {
         public List<LP.WSC.DataAccess.GetLocalCalls_Result> LocalCalls { get; set; }
@@ -908,26 +1163,28 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public List<LP.WSC.DataAccess.GetRoamingDataUsage_Result> RoamData { get; set; }
     }
 
-
     [Serializable]
     [DataContract]
     public class CustomerAge : ReturnResponse
     {
         [DataMember]
         public int Age { get; set; }
-
     }
+
     [Serializable]
     [DataContract]
     public class CustomerPromoCodes
     {
         [DataMember]
         public string MSISDN { get; set; }
+
         [DataMember]
         public string PromoCodes { get; set; }
+
         [DataMember]
         public int PromotionID { get; set; }
     }
+
     [Serializable]
     [DataContract]
     public class CustomerPromoCodesResponse : ReturnResponse
@@ -935,14 +1192,17 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public List<CustomerPromoCodes> CustomerPromoCodes { get; set; }
     }
+
     [Serializable]
     [DataContract]
     public class CustomerScheduledActionResponse : ReturnResponse
     {
         [DataMember]
         public CurrentScheduledAction currentScheduledAction { get; set; }
+
         [DataMember]
         public List<ScheduledActionHistory> ScheduledActionHistory { get; set; }
+
         [DataMember]
         public CurrentStatus CurrentStatus { get; set; }
     }
@@ -953,26 +1213,32 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string Name { get; set; }
+
         [DataMember]
         public string EffectiveDate { get; set; }
     }
+
     [Serializable]
     [DataContract]
     public class CurrentStatus
     {
         [DataMember]
         public string Name { get; set; }
+
         [DataMember]
         public string EffectiveDate { get; set; }
     }
+
     [Serializable]
     [DataContract]
     public class ScheduledActionHistory
     {
         [DataMember]
         public string Name { get; set; }
+
         [DataMember]
         public string RequestDate { get; set; }
+
         [DataMember]
         public string CancelDate { get; set; }
     }
@@ -993,14 +1259,19 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string PaymentMethod { set; get; }
+
         [DataMember]
         public double Amount { set; get; }
+
         [DataMember]
         public string Datetime { set; get; }
+
         [DataMember]
         public string ServiceType { get; set; }
+
         [DataMember]
         public List<ServiceTypeDetails> ServiceTypeDetails { get; set; }
+
         [DataMember]
         public string TransactionGroupingKey { get; set; }
     }
@@ -1011,15 +1282,18 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string Name { get; set; }
+
         [DataMember]
         public string Type { get; set; }
+
         [DataMember]
         public double Value { get; set; }
+
         [DataMember]
         public string Unit { get; set; }
     }
 
-    #endregion
+    #endregion PaymentHistory
 
     [Serializable]
     [DataContract]
@@ -1028,12 +1302,14 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public List<CreditCardIDAndEmail> CreditCardIDs { set; get; }
     }
+
     [Serializable]
     [DataContract]
     public class CreditCardIDAndEmail
     {
         [DataMember]
         public int CreditCardID { set; get; }
+
         [DataMember]
         public string Email { set; get; }
     }
@@ -1103,8 +1379,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     [DataContract]
     public class ReserveNumberResponse : ReturnResponse
     {
-
     }
+
     [Serializable]
     [DataContract]
     public class GetCustomerChannelResponse : ReturnResponse
@@ -1127,7 +1403,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string Email { set; get; }
-
     }
 
     [Serializable]
@@ -1136,12 +1411,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string Email { set; get; }
+
         [DataMember]
         public string TerminationReason { set; get; }
-
     }
-
-
 
     [Serializable]
     [DataContract]
@@ -1149,6 +1422,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string Email { set; get; }
+
         [DataMember]
         public string URLGeneratedForVerification { set; get; }
     }
@@ -1167,6 +1441,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string AccountID { set; get; }
+
         [DataMember]
         public string number { set; get; }
     }
@@ -1177,8 +1452,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string MSISDN { set; get; }
+
         [DataMember]
         public string Email { set; get; }
+
         [DataMember]
         public string Balance { set; get; }
     }
@@ -1195,10 +1472,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public decimal Price { get; set; }
-
-
-
-
     }
 
     [Serializable]
@@ -1207,9 +1480,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string MINUTE { set; get; }
+
         [DataMember]
         public string GB { set; get; }
-
     }
 
     [Serializable]
@@ -1218,20 +1491,28 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string OnBoardingStatus { set; get; }
+
         [DataMember]
         public string OnBoardingType { set; get; }
+
         [DataMember]
         public List<PrimaryAccountDetails> PrimaryAccountDetails { set; get; }
+
         [DataMember]
         public string OnboardingChannel { set; get; }
+
         [DataMember]
         public List<VanityDetailsResponse> VanityDetails { set; get; }
+
         [DataMember]
         public string SelectedPlan { set; get; }
+
         [DataMember]
         public string PaymentMethod { set; get; }
+
         [DataMember]
         public string DeliveryMethod { set; get; }
+
         [DataMember]
         public string RegisteredCreditCardStatus { set; get; }
     }
@@ -1242,9 +1523,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string Number { set; get; }
+
         [DataMember]
         public string Email { set; get; }
-      
     }
 
     [Serializable]
@@ -1253,8 +1534,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [EnumMember]
         Normal = 1,
+
         [EnumMember]
         Family = 2,
+
         [EnumMember]
         IoT = 3
     }
@@ -1268,7 +1551,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public VanityDetailsData()
         {
             Plans = new List<VanityPlansDetails>();
-
         }
 
         #endregion Public Constructors
@@ -1296,25 +1578,28 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         #endregion Public Properties
     }
 
-
     [Serializable]
     [DataContract]
     public class ValidateAndRegisterFMRequest
     {
         [DataMember]
         public string MainAccountEmail { set; get; }
+
         [DataMember]
         public string AccountType { set; get; }
+
         [DataMember]
         public string SubAccountEmail { set; get; }
+
         [DataMember]
         public string TagName { set; get; }
+
         [DataMember]
         public decimal AllowanceAmount { set; get; }
+
         [DataMember]
         public bool IsMonthlyAllowance { set; get; }
     }
-
 
     [Serializable]
     [DataContract]
@@ -1322,14 +1607,19 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string CARDNO { set; get; }
+
         [DataMember]
         public string CardType { set; get; }
+
         [DataMember]
-        public  DateTime? CheckPaymentDate { set; get; }
+        public DateTime? CheckPaymentDate { set; get; }
+
         [DataMember]
-        public  DateTime? CreationDate { set; get; }
+        public DateTime? CreationDate { set; get; }
+
         [DataMember]
         public DateTime ExpiryDate { set; get; }
+
         [DataMember]
         public string HolderName { set; get; }
     }
@@ -1346,14 +1636,12 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         {
             VanityDetailsDataContracts = new List<VanityDetailsData>();
         }
-
     }
 
     [Serializable]
     [DataContract]
     public class VanityPlansDetails
     {
-
         #region Public Properties
 
         [DataMember]
@@ -1386,29 +1674,33 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string ChargingType { get; set; }
 
-
         #endregion Public Properties
-
     }
+
     [Serializable]
     [DataContract]
     public enum PaymentMethod
     {
         [EnumMember]
         CREDIT_CARD_ONLINE = 1,
+
         [EnumMember]
         CREDIT_CARD_OFFLINE = 2,
+
         [EnumMember]
         VOUCHER_PAYMENT = 3,
+
         [EnumMember]
         SHOP_PAYMENT = 4,
+
         [EnumMember]
         PAYPAL_PAYMENT = 5,
+
         [EnumMember]
         CREDIT_CARD_REFUND = 6,
+
         [EnumMember]
         ALL = 7,
-
     }
 
     [Serializable]
@@ -1417,14 +1709,22 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [EnumMember]
         Pending = 1,
+
         [EnumMember]
         Rejected = 2,
+
         [EnumMember]
         Activated = 3,
+
         [EnumMember]
         Cancel = 4,
 
+        [EnumMember]
+        Accepted = 5,
+        
+
+        [EnumMember]
+        Submitted = 6,
+        
     }
-
-
 }

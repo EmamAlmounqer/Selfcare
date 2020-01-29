@@ -525,6 +525,34 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                                 if (userselectedplan.IsPlanPaid == false) userselectedplan.ServicePaymentId = servicePayment.ID;
                                                 bookednumber.ServicePaymentId = servicePayment.ID;
 
+                                                //------------------------------------Add Payment Serves Id on the Addons Table if the Customer pay for the plan  with the Extra ----------------------
+                                                var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == bookednumber.RegId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                                                if (objSingupAddOns != null)
+                                                {
+                                                    List<UserSelectedAddOnsDetails> objSingupAddOnsDetails = db.UserSelectedAddOnsDetails.Where(x => x.UserSelectedAddOnID == objSingupAddOns.ID).ToList();
+                                                    foreach (UserSelectedAddOnsDetails _objSingupAddOnsDetails in objSingupAddOnsDetails)
+                                                    {
+                                                        if (_objSingupAddOnsDetails.ServesPaymentId == null)
+                                                        {
+
+                                                            _objSingupAddOnsDetails.ServesPaymentId = servicePayment.ID;
+                                                            objSingupAddOns.ServicePaymentId = servicePayment.ID;
+                                                            db.SaveChanges();
+                                                        }
+                                                        else
+                                                        {
+
+                                                            var IspaymentConfirmed = db.ServicePayment.FirstOrDefault(x => x.ID == _objSingupAddOnsDetails.ServesPaymentId && x.PaymentStatus == 4);
+                                                            if (IspaymentConfirmed == null)
+                                                            {
+                                                                _objSingupAddOnsDetails.ServesPaymentId = servicePayment.ID;
+                                                                objSingupAddOns.ServicePaymentId = servicePayment.ID;
+                                                                db.SaveChanges();
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                                //---------------------------------------------------------------------------------------------------------------------------------------------------------
                                                 db.SaveChanges();
                                             }
                                             responseCode = 10;
@@ -919,7 +947,34 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (userselectedplan != null && servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment)
                         {
                             if (userselectedplan.IsPlanPaid == false) userselectedplan.ServicePaymentId = servicePayment.ID;
-                            //bookednumber.ServicePaymentId = servicePayment.ID;
+                            //------------------------------------Add Payment Serves Id on the Addons Table if the Customer pay for the plan  with the Extra ----------------------
+                            var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == userselectedplan.RegId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                            if (objSingupAddOns != null)
+                            {
+                                List<UserSelectedAddOnsDetails> objSingupAddOnsDetails = db.UserSelectedAddOnsDetails.Where(x => x.UserSelectedAddOnID == objSingupAddOns.ID).ToList();
+                                foreach (UserSelectedAddOnsDetails _objSingupAddOnsDetails in objSingupAddOnsDetails)
+                                {
+                                    if (_objSingupAddOnsDetails.ServesPaymentId == null)
+                                    {
+
+                                        _objSingupAddOnsDetails.ServesPaymentId = servicePayment.ID;
+                                        objSingupAddOns.ServicePaymentId = servicePayment.ID;
+                                        db.SaveChanges();
+                                    }
+                                    else
+                                    {
+
+                                        var IspaymentConfirmed = db.ServicePayment.FirstOrDefault(x => x.ID == _objSingupAddOnsDetails.ServesPaymentId && x.PaymentStatus == 4);
+                                        if (IspaymentConfirmed == null)
+                                        {
+                                            _objSingupAddOnsDetails.ServesPaymentId = servicePayment.ID;
+                                            objSingupAddOns.ServicePaymentId = servicePayment.ID;
+                                            db.SaveChanges();
+                                        }
+                                    }
+                                }
+                            }
+                            //---------------------------------------------------------------------------------------------------------------------------------------------------------
 
                             db.SaveChanges();
                         }

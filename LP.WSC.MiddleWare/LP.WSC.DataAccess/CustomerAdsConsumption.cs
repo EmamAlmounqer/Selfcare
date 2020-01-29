@@ -16,11 +16,11 @@ namespace LP.WSC.DataAccess
     {
         public int RegID { get; set; }
         public int ProAdID { get; set; }
-        public System.DateTime ConsumptionTime { get; set; }
         public int BookedNumberID { get; set; }
+        public System.DateTime ConsumptionTime { get; set; }
     
+        public virtual Booked_Numbers Booked_Numbers { get; set; }
         public virtual PromotionalAds PromotionalAds { get; set; }
         public virtual Registration Registration { get; set; }
-        public virtual Booked_Numbers Booked_Numbers { get; set; }
     }
 }

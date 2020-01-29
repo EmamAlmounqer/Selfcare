@@ -25,6 +25,7 @@
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
     <TargetFrameworkProfile />
+    <Use64BitIISExpress />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -366,6 +367,10 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.MNP\LP.WSC.Micro.DataContract.MNP.csproj">
       <Project>{36ddcf22-1c54-4ee2-8ca4-1280c821d932}</Project>
       <Name>LP.WSC.Micro.DataContract.MNP</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
+      <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
+      <Name>LP.WSC.NobillCommunicator</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

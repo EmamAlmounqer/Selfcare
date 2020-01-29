@@ -127,7 +127,7 @@ namespace LP.WSC.Micro.DataContract.Cart
 		public LP.WSC.Core.POPlanServices.eServiceCategory ServiceCategory;
 
 		[DataMember]
-		public LP.WSC.Core.POPlanServices.eServiceType ServiceType;
+        public string ServiceType;
 
 		[DataMember]
 		public string USSDCode;
@@ -204,31 +204,31 @@ namespace LP.WSC.Micro.DataContract.Cart
 		public string ChargingType { get; set; }
 	}
 
-	//[Serializable]
-	//[DataContract]
-	//public class BookedNumber
-	//{
-	//    [DataMember]
-	//    public string MSISDN { set; get; }
-	//    [DataMember]
-	//    public int VanityLevelID { set; get; }
-	//    [DataMember]
-	//    public string Cateogry { set; get; }
-	//    [DataMember]
-	//    public decimal Price { set; get; }
-
-	//    public decimal PriceWithoutPlan { set; get; }
-
-	//}
-
     //[Serializable]
     //[DataContract]
-    //public class FamilyPendingReservationRsponse : ReturnResponse
+    //public class BookedNumber
     //{
     //    [DataMember]
-    //    public List<FamilyBookedNumber> ListResult { set; get; }
+    //    public string MSISDN { set; get; }
+    //    [DataMember]
+    //    public int VanityLevelID { set; get; }
+    //    [DataMember]
+    //    public string Cateogry { set; get; }
+    //    [DataMember]
+    //    public decimal Price { set; get; }
+
+    //    public decimal PriceWithoutPlan { set; get; }
 
     //}
+
+    [Serializable]
+    [DataContract]
+    public class FamilyPendingReservationRsponse : ReturnResponse
+    {
+        [DataMember]
+        public List<FamilyBookedNumber> ListResult { set; get; }
+
+    }
 
     [Serializable]
     [DataContract]
@@ -270,5 +270,7 @@ namespace LP.WSC.Micro.DataContract.Cart
         [DataMember]
         public bool IsMNP { set; get; }
 
+        [DataMember]
+        public int MNPStatus { set; get; }
     }
 }

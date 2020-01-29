@@ -313,7 +313,7 @@ namespace LP.WSC.Micro.Extras
             {
                 if (ServesPaymentId != 0)
                 {
-                    var _serverpayment = db.ServicePayment.FirstOrDefault(x => x.ID == ServesPaymentId && x.PaymentStatus == 4);
+                    var _serverpayment = db.ServicePayment.FirstOrDefault(x => x.ID == ServesPaymentId && (x.PaymentStatus == 4||x.IsConfirmed==true ));
                     if (_serverpayment != null)
                     {
                         return true;

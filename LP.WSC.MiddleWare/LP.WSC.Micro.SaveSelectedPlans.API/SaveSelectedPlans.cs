@@ -871,7 +871,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             {
                 //POPlanServices.ResultCode resultCode = new POPlanServices.ResultCode();
                 numbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit) && (x.BookingExpiryDate > DateTime.Now || x.BookingExpiryDate == null)).ToList<Booked_Numbers>();
-                if (context.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) /*|| Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(numbers.FirstOrDefault()?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value)*/)
+                if (context.UserSelectedPlan.Any(p => p.RegId == RegId && ((p.ServicePaymentId!=null && p.ServicePaymentId != 0) || (p.PromotionId!=null &&p.PromotionId!=0) )) /*|| Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(numbers.FirstOrDefault()?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value)*/)
                     isPlanPaid = true;
                 else
                     isPlanPaid = false;

@@ -67,8 +67,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
         public List<FamilyBookedNumber> FamilyPendingReservation(string process, out ResponseResult ListResult)
         {
-            List< FamilyBookedNumber> Results = new List<FamilyBookedNumber>();
-            
+            List<FamilyBookedNumber> Results = new List<FamilyBookedNumber>();
+
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
@@ -76,26 +76,57 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 {
                     Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
                     List<int> UserSubAccount = UserRegistrationDetails.Access.Select(x => x.BookedNumberID).ToList();
-                    List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) && (x.ReservationStatus == (int)ReservationType.autoCancel || x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0))).ToList();
+                    List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) && ((x.ReservationStatus == (int)ReservationType.autoCancel) || x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit || (x.ReservationStatus == (int)ReservationType.cancel && x.IsMNP )))).ToList();
+                    UserBookedNumbers = UserBookedNumbers.DistinctBy(x => x.BookedNumber).ToList();
+                    
+                    //--------------------------------------------------if the Account has expired number and the same number   re reserved Again and Activated , the Pending reservation must not return the Expired one ------------------------------
 
+                     UserBookedNumbers = UserBookedNumbers.Where(x => x.BookingStatus == 0 && !x.IsHidden).ToList();
+                   
+                    //----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
                     List<string> productcodes = new List<string>();
                     Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
-                    using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
+                    if (!process.Contains(','))
                     {
-                        if (process.ToLower() == "family")
+                        using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
                         {
-                            product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
-                            productcodes = new List<string> { "1", "2" };
-                        }
-                        else
-                        {
-                            product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == process.ToLower());
-                            productcodes.Add(product.ProductCode.ToString());
+                            if (process.ToLower() == "family")
+                            {
+                                product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
+                                productcodes = new List<string> { "1", "2" };
+                            }
+                            else
+                            {
+                                product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == process.ToLower());
+                                productcodes.Add(product.ProductCode.ToString());
+                            }
                         }
                     }
+                    //------------------------------------------Process with Comma Separated for delivery request ---------------------------------------------------------
+                    else
+                    {
+                        List<string> ProcessList = process.Split(',').ToList();
+                        using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
+                        {
+                            foreach (var Process in ProcessList)
+                            {
+                                if (Process.ToLower() == "family")
+                                {
+                                    product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
+                                    productcodes = new List<string> { "1", "2" };
 
+                                }
+                                else
+                                {
+                                    product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == Process.ToLower());
+                                    productcodes.Add(product.ProductCode.ToString());
+                                }
+                            }
+                        }
+                    }
+                    //------------------------------------------ Process with Comma Separated for delivery request ---------------------------------------------------------
                     List<Booked_Numbers> listOfNumberDetailsFilteredbasedonTheProcess = UserBookedNumbers.Where(x => productcodes.Contains(x.ProductCode)).ToList();
-                 
+
                     if (listOfNumberDetailsFilteredbasedonTheProcess != null)
                     {
                         List<int> BookedNumberIds = listOfNumberDetailsFilteredbasedonTheProcess.Select(x => x.ID).ToList();
@@ -115,6 +146,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             BookedNumber.VanityLevelId = Convert.ToInt16(number.VanityLevelId);
                             BookedNumber.Email = number.Email;
                             BookedNumber.IsMNP = number.IsMNP;
+                            BookedNumber.MNPStatus = number.MNPStatusID;
                             if (number.RegId != regId) IsMain = false;
                             BookedNumber.isMain = IsMain;
                             BookedNumber.Status = GetStatus(number);
@@ -131,12 +163,12 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 BookedNumber.IsSimAttached = false;
                             }
 
-                            if (payment != null && payment.Status == 4)
+                            if (payment != null && payment.PaymentStatus == 4 && number.ReservationStatus != (int)ReservationType.autoCancel)
                                 BookedNumber.IsPaid = true;
                             else
                                 BookedNumber.IsPaid = false;
 
-                            if (deliveryDetail != null && deliveryDetail.DeliveryStatusId == 3) BookedNumber.IsDelivered = true;
+                            if (deliveryDetail != null && deliveryDetail.DeliveryStatusId == 3 && number.ReservationStatus != (int)ReservationType.autoCancel) BookedNumber.IsDelivered = true;
                             else BookedNumber.IsDelivered = false;
                             Results.Add(BookedNumber);
                         }

@@ -75,7 +75,7 @@ namespace DeliveryService
             }
             return objProductsResponse;
         }
-        public BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, out TripInformationResponse TripInformation, string CustomerID)
+        public BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, out TripInformationResponse TripInformation, string CustomerID, string PackageDescription, string PackageName)
         {
             bool IsDummyDrive = false;
             string DummyDriveOrderId = string.Empty;
@@ -123,7 +123,7 @@ namespace DeliveryService
                                 }
                             }
 
-                            objBookingsResponse = courier.Bookings(productID, longitude, latitude, NavigationInstruction, MobileNumber, RegId, email, customerName);
+                            objBookingsResponse = courier.Bookings(productID, longitude, latitude, NavigationInstruction, MobileNumber, RegId, email, customerName, PackageDescription, PackageName);
                             objBookingsResponse.Courier = courier.ID;
                             if (objBookingsResponse != null && string.IsNullOrEmpty(objBookingsResponse.code) && !string.IsNullOrEmpty(objBookingsResponse.booking_id))
                             {

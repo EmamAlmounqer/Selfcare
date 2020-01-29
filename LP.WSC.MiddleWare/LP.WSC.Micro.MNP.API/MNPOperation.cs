@@ -13,6 +13,8 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using System.Configuration;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.NobillCommunicator;
+using LP.WSC.Core;
 
 namespace LP.WSC.Micro.MNP.API
 {
@@ -22,6 +24,8 @@ namespace LP.WSC.Micro.MNP.API
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
         private static string TestingOTP = ConfigurationManager.AppSettings["TestingOTP"].ToString();
+        private static string InitialReserveAfterAccountCreation = ConfigurationManager.AppSettings["InitialReserveAfterAccountCreation"].ToString();
+
 
         public MNPResponse GetMNPOTP(string MSISDN)
         {
@@ -380,7 +384,7 @@ namespace LP.WSC.Micro.MNP.API
             return Result;
         }
 
-        public RebookMNPResponse RebookMNP(string MSISDN)
+        public RebookMNPResponse RebookMNP(string MSISDN, string Email, string process)
         {
             RebookMNPResponse Results = new RebookMNPResponse();
             Booked_Numbers ReBookingNumberDetails = new Booked_Numbers();
@@ -390,6 +394,29 @@ namespace LP.WSC.Micro.MNP.API
             {
                 using (WSCEntities db = new WSCEntities())
                 {
+                    if (process.ToLower() == "normal")
+                    {
+
+                        process = "family_same_email_onboarding";
+
+
+                    }
+                    else if (process.ToLower() == "family")
+                    {
+                        process = "family_new_email_onboarding";
+                    }
+                    else
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.InvalidProcessName].Result;
+                        return Results;
+                    }
+
+                    POPlanServices client = new POPlanServices();
+                    List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+                    Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
+                    dicSelectorConfig["OnBoardingSubflowName"] = process;
+                    productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+
                     //------------------------------------------Extra Check If the Number Reserved For Another Account-------------------------------------------------------
                     bool CheckNumberReservation = db.Booked_Numbers.Any(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.IsMNP == true);
                     if (!CheckNumberReservation)
@@ -398,10 +425,19 @@ namespace LP.WSC.Micro.MNP.API
                         List<int> SubAccountsConnectedWithMainAccount = db.Access.Where(x => x.RegID == MainAccountRegId).Select(x => x.BookedNumberID).ToList();//-----Check if the number is Reserved for Sub Account With Different Email Account  
                         if (SubAccountsConnectedWithMainAccount != null)
                         {
-                            ReBookingNumberDetails = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(z => (z.RegId == MainAccountRegId && z.ReservationStatus == (int)ReservationType.autoCancel && z.IsMNP == true) || (SubAccountsConnectedWithMainAccount.Contains(z.ID) && z.ReservationStatus == (int)ReservationType.autoCancel && z.IsMNP == true));
+                            if(process== "family_same_email_onboarding")
+                            {
+                                ReBookingNumberDetails = db.Booked_Numbers.FirstOrDefault(z => z.RegId==MainAccountRegId && ((z.ReservationStatus == (int)ReservationType.autoCancel || z.ReservationStatus == (int)ReservationType.cancel) && !z.IsHidden) && z.IsMNP == true && z.Email == Email);
+                            }
+                            else
+                            {
+                                ReBookingNumberDetails = db.Booked_Numbers.FirstOrDefault( z=> SubAccountsConnectedWithMainAccount.Contains(z.ID) &&( (z.ReservationStatus == (int)ReservationType.autoCancel|| z.ReservationStatus == (int)ReservationType.cancel)&& !z.IsHidden) && z.IsMNP == true && z.Email== Email);
+                            }
+                           
 
                             //------------------------------Modify Booked Number Details To ReReserve The Number   ----------------------------------------------------------------
-                            if(ReBookingNumberDetails.CommitReservationTime!=null)
+                            
+                            if (ReBookingNumberDetails.CommitReservationTime != null)//------in case of the number Was Committed before Going Expired -------------------------------
                             {
                                 VanityLevels vanitylevels = new VanityLevels();
                                 vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == ReBookingNumberDetails.VanityLevelId);
@@ -410,8 +446,19 @@ namespace LP.WSC.Micro.MNP.API
                                 DateTime commitexpiryDate = Intervalfun(commitPeriod);
                                 ReBookingNumberDetails.ReservationStatus = (int)ReservationType.commit;
                                 ReBookingNumberDetails.BookingExpiryDate = commitexpiryDate;
+                                ReBookingNumberDetails.CancelReservationTime = null;
                             }
+                            else
+                            {
 
+                                ReBookingNumberDetails.ReservationStatus = (int)ReservationType.initial;
+                                ReBookingNumberDetails.BookingExpiryDate = Intervalfun(InitialReserveAfterAccountCreation);
+                                ReBookingNumberDetails.CancelReservationTime = null;
+
+                            }
+                            db.SaveChanges();
+                            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Results;
                         }
                     }
                     else
@@ -420,18 +467,82 @@ namespace LP.WSC.Micro.MNP.API
                         return Results;
                     }
                 }
+                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Results;
             }
             else
             {
-                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Results;
             }
 
 
-            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            return Results;
+
         }
 
-       
+        public booleanResult AcknowledgeNumberStatus(string MSISDN)
+        {
+            booleanResult Results = new booleanResult();
+            int MainRegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            int responseCode = -1;
+            if (MainRegId != 0)
+            {
+                if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    List<Booked_Numbers> NumberDetails = db.Booked_Numbers.Where(x => x.IsMNP == false && x.BookedNumber == MSISDN
+                    && (x.ReservationStatus == (int)ReservationType.autoCancel || x.ReservationStatus == (int)ReservationType.initial 
+                    || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) 
+                    || (x.ReservationStatus == (int)ReservationType.commit && x.IsDealerReg == true))).ToList();
+                    //-----------------------------------------------MainAccount Numbers-----------------------------------------------------------------
+                    List<Booked_Numbers> MainAccountNumbersDetails = NumberDetails.Where(x => x.RegId == MainRegId).ToList();
+                    if (MainAccountNumbersDetails != null && MainAccountNumbersDetails.Count != 0)
+                    {
+                        foreach (Booked_Numbers MainAccountNumber in MainAccountNumbersDetails)
+                        {
+                            if (!(MainAccountNumber.ReservationStatus == (int)ReservationType.autoCancel))
+                            {
+                                responseCode = NumberBookingAPIs.UnReserveNumber(MainAccountNumber.BookedNumber);
+                                if (responseCode == 0)
+                                {
+                                    MainAccountNumber.ReservationStatus = (int)ReservationType.cancel;
+                                    MainAccountNumber.CancelReservationTime = DateTime.Now;
+                                   // ValidateVanityNumberWithPlans.CancelUserSelectedPlan(MainRegId);
+                                }
+                            }
+                            else MainAccountNumber.IsHidden = true;
+                        }
+                    }
+                    //--------------------------------------Sub Account Numbers -----------------------------------------------------------------------------------
+                    List<int> AccessBookedNumberId = db.Access.Where(x => x.RegID == MainRegId).Select(x => x.BookedNumberID).ToList();
+                    List<Booked_Numbers> SubAccountNumbersDetails = NumberDetails.Where(x => AccessBookedNumberId.Contains(x.ID)).ToList();
+                    if (SubAccountNumbersDetails != null && SubAccountNumbersDetails.Count != 0)
+                    {
+                        foreach (Booked_Numbers SubAccountNumber in SubAccountNumbersDetails)
+                        {
+                            if (!(SubAccountNumber.ReservationStatus == (int)ReservationType.autoCancel))
+                            {
+                                responseCode = NumberBookingAPIs.UnReserveNumber(SubAccountNumber.BookedNumber);
+                                if (responseCode == 0)
+                                {
+                                    SubAccountNumber.ReservationStatus = (int)ReservationType.cancel;
+                                    SubAccountNumber.CancelReservationTime = DateTime.Now;
+                                    //ValidateVanityNumberWithPlans.CancelUserSelectedPlan(SubAccountNumber.RegId ?? 0);
+                                }
+                            }
+                            else SubAccountNumber.IsHidden = true;
+                        }
+                    }
+                    db.SaveChanges();
+                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Results;
+                }
+            }
+            else
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Results;
+            }
+        }
     }
 }
