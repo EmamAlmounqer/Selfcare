@@ -209,5 +209,11 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<HippoVerifiedEmails> HippoVerifiedEmails { get; set; }
         public virtual DbSet<NETrigger> NETrigger { get; set; }
         public virtual DbSet<DeliveryRequest> DeliveryRequest { get; set; }
+        public virtual DbSet<CustomerAdsConsumption> CustomerAdsConsumption { get; set; }
+        public virtual DbSet<ProAdsParams> ProAdsParams { get; set; }
+        public virtual DbSet<PromoDiscount> PromoDiscount { get; set; }
+        public virtual DbSet<PromoDiscountType> PromoDiscountType { get; set; }
+        public virtual DbSet<PromoEligibilityType> PromoEligibilityType { get; set; }
+        public virtual DbSet<PromotionalAds> PromotionalAds { get; set; }
     }
 }

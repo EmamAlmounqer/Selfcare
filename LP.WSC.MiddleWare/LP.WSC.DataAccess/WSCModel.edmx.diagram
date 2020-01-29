@@ -303,6 +303,18 @@
         <AssociationConnector Association="WSCModel.FK_DeliveryRequest_ServicePayment" />
         <AssociationConnector Association="WSCModel.FK_DeliveryRequestTracking_DeliveryRequest" />
         <AssociationConnector Association="WSCModel.FK_DeliveryTrackingStatus_DeliveryRequest" />
+        <EntityTypeShape EntityType="WSCModel.CustomerAdsConsumption" Width="1.5" PointX="21.75" PointY="51.875" />
+        <EntityTypeShape EntityType="WSCModel.ProAdsParams" Width="1.5" PointX="21.75" PointY="41" />
+        <EntityTypeShape EntityType="WSCModel.PromoDiscount" Width="1.5" PointX="31.625" PointY="27" />
+        <EntityTypeShape EntityType="WSCModel.PromoDiscountType" Width="1.5" PointX="29.375" PointY="28.125" />
+        <EntityTypeShape EntityType="WSCModel.PromoEligibilityType" Width="1.5" PointX="29.375" PointY="31.125" />
+        <EntityTypeShape EntityType="WSCModel.PromotionalAds" Width="1.5" PointX="19.5" PointY="40.875" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds1" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_Registration" />
+        <AssociationConnector Association="WSCModel.FK_ProAdsParams_PromotionalAds" />
+        <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoDiscount" />
+        <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoEligibilityType" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

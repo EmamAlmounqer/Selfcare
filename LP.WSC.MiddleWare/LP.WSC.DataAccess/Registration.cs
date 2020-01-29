@@ -43,6 +43,7 @@ namespace LP.WSC.DataAccess
             this.Verification = new HashSet<Verification>();
             this.VerifyEmail = new HashSet<VerifyEmail>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
+            this.CustomerAdsConsumption = new HashSet<CustomerAdsConsumption>();
         }
     
         public int ID { get; set; }
@@ -133,5 +134,7 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<VerifyEmail> VerifyEmail { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CustomerAdsConsumption> CustomerAdsConsumption { get; set; }
     }
 }

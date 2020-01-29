@@ -338,7 +338,7 @@ namespace LP.WSC.Micro.CheckEligibility.API.Controllers
                     using (CheckEligibilitOperation activationOperation = new CheckEligibilitOperation())
                     {
                         //returnParam = activationOperation.CheckEligibility(IDNumber, IDType, NationalityID, CityId);
-                        
+                        returnParam.IsEligible = true;
                         returnParam.Response.Code = 8;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "IsEligibleForAbsher");
