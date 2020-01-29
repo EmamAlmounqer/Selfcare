@@ -86,26 +86,11 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                 string INTPromoSize = PromoSize;
                                 string PromoType= PromoID.Split(':')[2].Split(',')[0];
                                 PromoType = PromoType.Replace("\"" , "");
-                                //if (PromoType == "DATA")
-                                //{
-                                //    INTPromoSize = INTPromoSize / (1024 * 1024 * 1024);
-                                //    PromoType = "GB";
-                                //}
-                                //else
-                                //{
-                                //    INTPromoSize = INTPromoSize / 60000 ;
-                                //    PromoType = "Min";
-                                //}
-                                                                
-                                //string PromoValue;
-                                //PromoValue = INTPromoSize  + " " + PromoType ;
                                 
                                 //-----------------------------------------------------------------------------------------------------------
                                 if (resultCode.ErrorCode == "000")
                                 {
-                                    //string PromoID = AddPromoresult.PromotionDTO.Value;
-                                    //string IntPromo = PromoID.Split(':')[1].Split(',')[0];
-                                    //promotion.Value = Convert.ToInt16(IntPromo);
+                                   
                                     RedeemedPromotion UserPromoData = new RedeemedPromotion()
                                     {
                                         BookedNumberID = bookednumber.ID,

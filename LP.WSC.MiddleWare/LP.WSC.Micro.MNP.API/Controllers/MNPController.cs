@@ -407,11 +407,11 @@ namespace LP.WSC.Micro.MNP.API.Controllers
 
         [Route("ReBookMNP")]
         [HttpPost]
-        public RebookMNPResponse RebookMNP(string MSISDN)
+        public RebookMNPResponse RebookMNP(string MSISDN ,string Email , string process)
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } , { "Email", Email } , { "process", process } };
             RebookMNPResponse returnParam = new RebookMNPResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -423,7 +423,7 @@ namespace LP.WSC.Micro.MNP.API.Controllers
                     using (MNPOperation _mNPOperation = new MNPOperation())
                     {
 
-                        returnParam = _mNPOperation.RebookMNP(MSISDN);
+                        returnParam = _mNPOperation.RebookMNP(MSISDN, Email, process);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RebookMNP");
 

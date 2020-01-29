@@ -14,6 +14,7 @@ using LP.WSC.NobillCommunicator;
 using System.Threading.Tasks;
 using LP.WSC.Core.POPlanServices;
 using static LP.WSC.Core.POPlanServices.POPlanServicesDataContract;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
 
 namespace LP.WSC.Micro.GetUsageHistory.API
 {
@@ -43,14 +44,40 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             // int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             using (WSCEntities db = new WSCEntities())
             {
+                DateTime UserActivationDateTime = DateTime.Now;
                 Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
                 if (number == null)
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                     return Response;
                 }
+                SubscribtionData subscribtionDetails = null;
+                int result = NobillCustomerDetails.GetSubscribtionData(number.BookedNumber, out subscribtionDetails);
+
+                if (result == 0)
+                {
+                    string accountNumber = subscribtionDetails.account_number;
+                    Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient Client = new Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient();
+                    try
+                    {
+                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                    }
+                    catch
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = "+""+ accountNumber +"Booked Number ="+"" + number.BookedNumber);
+                        Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                        return Response;
+                    }
+                }
+                else
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + number.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
+                    Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return Response;
+                }
+
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == number.RegId);
-                DateTime FromDate = user.DateTime ?? DateTime.Now;
+                DateTime FromDate = UserActivationDateTime;
                 DateTime ToDate = DateTime.Now;
                 ResultCode resultCode = new ResultCode();
                 List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
@@ -81,7 +108,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
 
                         else if (filterId == (int)FilterIdType.AllTime)
                         {
-                            FromDate = user.DateTime ?? DateTime.Now;
+                            FromDate = UserActivationDateTime;
                             ToDate = DateTime.Now;
                         }
                         else
@@ -93,7 +120,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                             }
                             else
                             {
-                                FromDate = user.DateTime ?? DateTime.Now;
+                                FromDate = UserActivationDateTime;
                                 ToDate = DateTime.Now;
                             }
                         }
@@ -1421,15 +1448,41 @@ namespace LP.WSC.Micro.GetUsageHistory.API
 
             using (WSCEntities db = new WSCEntities())
             {
-
+                DateTime UserActivationDateTime = DateTime.Now;
                 Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
                 if (number == null)
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                     return Response;
                 }
+
+                SubscribtionData subscribtionDetails = null;
+                int result = NobillCustomerDetails.GetSubscribtionData(number.BookedNumber, out subscribtionDetails);
+
+                if (result == 0)
+                {
+                    string accountNumber = subscribtionDetails.account_number;
+                    Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient Client = new Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient();
+                    try
+                    {
+                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                    }
+                    catch
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
+                        Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                        return Response;
+                    }
+                }
+                else
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + number.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
+                    Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return Response;
+                }
+
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == number.RegId);
-                DateTime FromDate = user.DateTime ?? DateTime.Now;
+                DateTime FromDate = UserActivationDateTime;
                 DateTime ToDate = DateTime.Now;
                 ResultCode resultCode = new ResultCode();
                 List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
@@ -1459,7 +1512,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                         }
                         else if (filterId == (int)FilterIdType.AllTime)
                         {
-                            FromDate = user.DateTime ?? DateTime.Now;
+                            FromDate = UserActivationDateTime;
                             ToDate = DateTime.Now;
                         }
                         else
@@ -1471,7 +1524,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                             }
                             else
                             {
-                                FromDate = user.DateTime ?? DateTime.Now;
+                                FromDate = UserActivationDateTime;
                                 ToDate = DateTime.Now;
                             }
                         }
@@ -1511,14 +1564,40 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             // int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             using (WSCEntities db = new WSCEntities())
             {
+                DateTime UserActivationDateTime = DateTime.Now;
                 Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
                 if (number == null)
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                     return Response;
                 }
+                SubscribtionData subscribtionDetails = null;
+                int result = NobillCustomerDetails.GetSubscribtionData(number.BookedNumber, out subscribtionDetails);
+
+                if (result == 0)
+                {
+                    string accountNumber = subscribtionDetails.account_number;
+                    Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient Client = new Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient();
+                    try
+                    {
+                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                    }
+                    catch
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
+                        Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                        return Response;
+                    }
+                }
+                else
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + number.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
+                    Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return Response;
+                }
+
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == number.RegId);
-                DateTime FromDate = user.DateTime ?? DateTime.Now;
+                DateTime FromDate = UserActivationDateTime;
                 DateTime ToDate = DateTime.Now;
                 ResultCode resultCode = new ResultCode();
                 List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
@@ -1572,7 +1651,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
 
                         else if (filterId == (int)FilterIdType.AllTime)
                         {
-                            FromDate = user.DateTime ?? DateTime.Now;
+                            FromDate = UserActivationDateTime;
                             ToDate = DateTime.Now;
                         }
 
@@ -1585,7 +1664,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                             }
                             else
                             {
-                                FromDate = user.DateTime ?? DateTime.Now;
+                                FromDate = UserActivationDateTime;
                                 ToDate = DateTime.Now;
                             }
                         }

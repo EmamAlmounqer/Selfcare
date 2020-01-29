@@ -1254,7 +1254,7 @@ namespace LP.WSC.Micro.ExternalApis
                         case 2:
                             HttpClientContext.Add("ResponseCode", "Rejected");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.autoCancel;
+                            UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
                             UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
                             UpdateBookedNumberStatus.BookingStatus = 0;
                             break;
@@ -1266,7 +1266,7 @@ namespace LP.WSC.Micro.ExternalApis
                         case 4:
                             HttpClientContext.Add("ResponseCode", "Cancelled");
                             HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.autoCancel;
+                            UpdateBookedNumberStatus.ReservationStatus = (int)ReservationType.cancel;
                             UpdateBookedNumberStatus.BookingExpiryDate = DateTime.Now;
                             UpdateBookedNumberStatus.BookingStatus = 0;
                             break;

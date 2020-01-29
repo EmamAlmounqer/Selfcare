@@ -71,5 +71,11 @@ namespace LP.WSC.Micro.DataContract.CheckEligibility
         public bool IsEligible { set; get; }
     }
 
-   
+    [Serializable]
+    [DataContract]
+    public class IsEligibleForAbsherResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool IsEligible { set; get; }
+    }
 }

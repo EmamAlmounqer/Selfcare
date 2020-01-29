@@ -228,11 +228,14 @@ namespace LP.WSC.Micro.Activation.V2.API
             //int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             using (WSCEntities db = new WSCEntities())
             {
-                bool IMSIUsed = db.ESimDetails.Any(x => x.IMSI == IMSI && x.IsValid == true);
-                if (IMSIUsed)
+                if (IMSI != null)
                 {
-                    SIMResult.Response = (new ValidationMsg())[ResponseCode.IMSIUsed].Result;
-                    return SIMResult;
+                    bool IMSIUsed = db.ESimDetails.Any(x => x.IMSI == IMSI && x.IsValid == true);
+                    if (IMSIUsed)
+                    {
+                        SIMResult.Response = (new ValidationMsg())[ResponseCode.IMSIUsed].Result;
+                        return SIMResult;
+                    }
                 }
                 string strListOfPlanIds;
                 UserSelectedPlan UserPlan = new UserSelectedPlan();

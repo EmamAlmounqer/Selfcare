@@ -264,7 +264,7 @@ namespace LP.WSC.Core.SessionsManagement
 
             if (!filterContext.Request.Headers.Contains("Loginid"))
             {
-                if (MethodName.ToLower() != "getplansandpricingtable" && MethodName.ToLower() != "senddirectlink" && MethodName.ToLower() != "automaticrechargefromcard" && MethodName.ToLower() != "rechargefromothercard")
+                if (MethodName.ToLower() != "getplansandpricingtable" && MethodName.ToLower() != "senddirectlink" && MethodName.ToLower() != "automaticrechargefromcard" && MethodName.ToLower() != "rechargefromothercard" && MethodName.ToLower() != "automaticrechargefromcardforfailedrenewal")
                     HttpClientContext.Add("APISessionId", "Unauthorized");
                 return new object();
 

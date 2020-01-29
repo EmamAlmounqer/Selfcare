@@ -32,7 +32,7 @@ namespace LP.WSC.Core.General
 
     }
 
-    
+
     [Serializable]
     [DataContract]
     public abstract class ReturnedResult<T>
@@ -56,7 +56,6 @@ namespace LP.WSC.Core.General
             Response = new ResponseResult();
         }
 #else
-        [DataMember]
         public ResponseResult Response { get; set; }
 
         public ReturnResponse()

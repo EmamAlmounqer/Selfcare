@@ -76,9 +76,14 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 {
                     Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
                     List<int> UserSubAccount = UserRegistrationDetails.Access.Select(x => x.BookedNumberID).ToList();
-                    List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) && (x.ReservationStatus == (int)ReservationType.autoCancel || x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0))).ToList();
+                    List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) && ((x.ReservationStatus == (int)ReservationType.autoCancel) || x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit || (x.ReservationStatus == (int)ReservationType.cancel && x.IsMNP )))).ToList();
                     UserBookedNumbers = UserBookedNumbers.DistinctBy(x => x.BookedNumber).ToList();
-                    List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) &&  ((x.ReservationStatus == (int)ReservationType.autoCancel && x.IsHidden==false) || x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0))).ToList();
+                    
+                    //--------------------------------------------------if the Account has expired number and the same number   re reserved Again and Activated , the Pending reservation must not return the Expired one ------------------------------
+
+                     UserBookedNumbers = UserBookedNumbers.Where(x => x.BookingStatus == 0 && !x.IsHidden).ToList();
+                   
+                    //----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
                     List<string> productcodes = new List<string>();
                     Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
                     if (!process.Contains(','))
@@ -119,7 +124,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             }
                         }
                     }
-                   //------------------------------------------ Process with Comma Separated for delivery request ---------------------------------------------------------
+                    //------------------------------------------ Process with Comma Separated for delivery request ---------------------------------------------------------
                     List<Booked_Numbers> listOfNumberDetailsFilteredbasedonTheProcess = UserBookedNumbers.Where(x => productcodes.Contains(x.ProductCode)).ToList();
 
                     if (listOfNumberDetailsFilteredbasedonTheProcess != null)
@@ -158,7 +163,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 BookedNumber.IsSimAttached = false;
                             }
 
-                            if (payment != null && payment.PaymentStatus == 4 && number.ReservationStatus!=(int)ReservationType.autoCancel)
+                            if (payment != null && payment.PaymentStatus == 4 && number.ReservationStatus != (int)ReservationType.autoCancel)
                                 BookedNumber.IsPaid = true;
                             else
                                 BookedNumber.IsPaid = false;

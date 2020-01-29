@@ -1326,7 +1326,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                     if (!number.IsMNP)
                         number.BookingStatus = 1;
-                    else number.MNPStatusID = (int)MNPStatus.Submitted;
+                    else number.MNPStatusID = (int)eMNPStatus.Submitted;
 
                     number.ReservationStatus = 3;
                     number.RedemptionTime = DateTime.Now;

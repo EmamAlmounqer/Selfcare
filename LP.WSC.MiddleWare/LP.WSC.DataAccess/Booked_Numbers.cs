@@ -18,12 +18,11 @@ namespace LP.WSC.DataAccess
         public Booked_Numbers()
         {
             this.Access = new HashSet<Access>();
-            this.DeliveryRequest = new HashSet<DeliveryRequest>();
             this.LostSIMsLogs = new HashSet<LostSIMsLogs>();
             this.MNPStaging = new HashSet<MNPStaging>();
             this.ShipmentDetails = new HashSet<ShipmentDetails>();
             this.Threshold = new HashSet<Threshold>();
-            this.CustomerAdsConsumption = new HashSet<CustomerAdsConsumption>();
+            this.DeliveryRequest = new HashSet<DeliveryRequest>();
         }
     
         public int ID { get; set; }
@@ -74,7 +73,6 @@ namespace LP.WSC.DataAccess
         public int MNPStatusID { get; set; }
         public bool IsMNP { get; set; }
         public Nullable<int> DeliveryRequestId { get; set; }
-        public bool IsHidden { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }
@@ -92,8 +90,6 @@ namespace LP.WSC.DataAccess
         public virtual Salutation Salutation1 { get; set; }
         public virtual VanityLevels VanityLevels { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<LostSIMsLogs> LostSIMsLogs { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<MNPStaging> MNPStaging { get; set; }
@@ -102,6 +98,6 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Threshold> Threshold { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<CustomerAdsConsumption> CustomerAdsConsumption { get; set; }
+        public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
     }
 }

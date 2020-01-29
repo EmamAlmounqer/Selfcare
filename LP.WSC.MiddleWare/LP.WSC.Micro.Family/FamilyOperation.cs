@@ -24,6 +24,7 @@ using LP.WSC.Core;
 using LP.WSC.Core.POPlanServices;
 using static LP.WSC.Core.CRMIntegration.CRMEnums;
 using LP.WSC.Core.NotificationIntegration;
+using System.IO;
 
 namespace LP.WSC.Micro.Family
 {
@@ -38,7 +39,10 @@ namespace LP.WSC.Micro.Family
         private List<int> exceptPaymentId = (ConfigurationManager.AppSettings.Get("exceptPaymentId") ?? "6").ToIntegerList();
         private List<string> ProcessRestrictionExcludedList = ConfigurationManager.AppSettings.Get("ProcessRestrictionExcludedList").ToStringList() ?? new List<string>();
         private ValidationMsg validationMsg = new ValidationMsg();
-
+        private string APIURl = ConfigurationManager.AppSettings["APIURl"];
+        private string APIKey = ConfigurationManager.AppSettings["APIKey"];
+        APIResponse APIResultResponse = null;
+        private string[] AcceptedEmailStatus = ConfigurationManager.AppSettings["AcceptedEmailStatus"].Split('|');
 
         public CommitResult commitReservation(List<string> bookingCode)
         {
@@ -145,6 +149,10 @@ namespace LP.WSC.Micro.Family
                             List<Booked_Numbers> bookednumber = db.Booked_Numbers.Where(x => x.RegId == checkEmailRegistration.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && (x.BookingExpiryDate > DateTime.Now || x.BookingStatus == 1)).ToList();
                             if (bookednumber == null || bookednumber.Count <= 0)
                             {
+                                if (checkEmailRegistration.AccountNumber == null)
+                                {
+                                    checkEmailRegistration.AccountNumber = bookednumber.Select(x => x.CRMAccountID).FirstOrDefault();
+                                }
                                 CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = checkEmailRegistration.CustomerID, AccountNo = checkEmailRegistration.AccountNumber, Action_Level = (int)Action_Level.Account });
                                 if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))
                                 {
@@ -1216,11 +1224,42 @@ namespace LP.WSC.Micro.Family
                         if (!IsMainAccount)
                         {
                             //----------------In case of IsMainAccount false create new Account for the Child  -----------------------------------------
+                            //---------------------------Extra Check on the new Email validation -------------------------------------------------------------------
+                            //bool IfEmailRegisterd = db.Registration.Any(x => x.Email == NewEmail && x.Booked_Numbers.Any(z=>(z.ReservationStatus==(int)ReservationType.initial||z.ReservationStatus==(int)ReservationType.commit)));
+                            //if (IfEmailRegisterd)
+                            //{
+                            //    Results.Response = (new ValidationMsg())[ResponseCode.TheNewEmailAlreadyExists].Result;
+                            //    return Results;
+                            //}
+                            //ResponseResult status = null;
+                            //RegexUtilities regUtil = new RegexUtilities();
+                            //if (!regUtil.IsValidEmail(NewEmail))
+                            //{
+                            //    Results.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                            //    return Results;
+                            //}
+                            //if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
+                            //{
+                            //    VerifiEmailAddress(NewEmail);
+                            //    if (!AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                            //    {
+                            //        Results.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                            //        return Results;
+                            //    }
+
+                            //}
+
+
+                            //--------------------------------------------------------------------------------------------------------------------------------------
                             booleanResult RegistNewEmailResponse = Register(NewEmail, lang, ChannelID);
-                            if (!RegistNewEmailResponse.Response.IsSuccess)
+                            if (!RegistNewEmailResponse.Response.IsSuccess && RegistNewEmailResponse.Response.Code!=0)
                             {
                                 Results.Response = RegistNewEmailResponse.Response;
                                 return Results;
+                            }
+                            if(RegistNewEmailResponse.Response.IsSuccess && RegistNewEmailResponse.Response.SuccessMessage!=null)
+                            {
+
                             }
                             //------------------------Assigne Number for the New Registartion --------------------------
                             Registration NewRegistrationDetails = db.Registration.FirstOrDefault(x => x.Email == NewEmail);
@@ -1476,6 +1515,69 @@ namespace LP.WSC.Micro.Family
                 return Results;
             }
 
+        }
+
+        private void VerifiEmailAddress(string email)
+        {
+            if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    DateTime verificationAcceptedDate = DateTime.Now.AddDays(int.Parse(ConfigurationManager.AppSettings["VerificationExpiery"]) * -1);
+                    HippoVerifiedEmails VerifiedEmail = db.HippoVerifiedEmails.Where(h => h.Email.ToLower() == email.ToLower() && h.VerificationDate >= verificationAcceptedDate).OrderByDescending(h => h.VerificationDate).FirstOrDefault();
+
+                    APIResultResponse = new APIResponse();
+                    if (VerifiedEmail == null)
+                    {
+                        var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
+                        var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+                        WebResponse webResponse = null;
+
+                        try
+                        {
+                            webResponse = myRequest.GetResponse();
+
+                            using (var reader = new StreamReader(webResponse.GetResponseStream()))
+                            {
+                                dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
+                                APIResultResponse.result = result["result"];
+                                if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                                {
+                                    db.HippoVerifiedEmails.Add(new HippoVerifiedEmails { Email = email, VerificationDate = DateTime.Now });
+                                    db.SaveChanges();
+                                }
+                            }
+                        }
+                        catch (Exception exception)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                            LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + APIURl, "Email : " + email);
+                        }
+                        finally
+                        {
+                            if (webResponse != null)
+                            {
+                                webResponse.Dispose();
+                            }
+                        }
+                    }
+                    else
+                    {
+
+                        APIResultResponse.result = "success";
+                    }
+                }
+            }
+        }
+
+        internal class APIResponse
+        {
+            public string result { get; set; }
+            public string reason { get; set; }
+            public bool role { get; set; }
+            public bool free { get; set; }
+            public string email { get; set; }
+            public bool success { get; set; }
         }
     }
 }

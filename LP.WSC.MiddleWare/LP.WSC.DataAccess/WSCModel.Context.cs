@@ -68,7 +68,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CustomerVATDetails> CustomerVATDetails { get; set; }
         public virtual DbSet<DeepLinkingParams> DeepLinkingParams { get; set; }
         public virtual DbSet<DeliveryCancellationReason> DeliveryCancellationReason { get; set; }
-        public virtual DbSet<DeliveryRequest> DeliveryRequest { get; set; }
         public virtual DbSet<DeliveryRequestStatus> DeliveryRequestStatus { get; set; }
         public virtual DbSet<DeliveryRequestTracking> DeliveryRequestTracking { get; set; }
         public virtual DbSet<DeliveryServiceTransactionLog> DeliveryServiceTransactionLog { get; set; }
@@ -130,7 +129,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Prepaid20150409> Prepaid20150409 { get; set; }
         public virtual DbSet<ProcessFulfuilments> ProcessFulfuilments { get; set; }
         public virtual DbSet<PromoCode> PromoCode { get; set; }
-        public virtual DbSet<PromoDiscountType> PromoDiscountType { get; set; }
         public virtual DbSet<PromoStatus> PromoStatus { get; set; }
         public virtual DbSet<PromotionHistory> PromotionHistory { get; set; }
         public virtual DbSet<PromotionType> PromotionType { get; set; }
@@ -210,8 +208,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<PromoForLater> PromoForLater { get; set; }
         public virtual DbSet<HippoVerifiedEmails> HippoVerifiedEmails { get; set; }
         public virtual DbSet<NETrigger> NETrigger { get; set; }
-        public virtual DbSet<CustomerAdsConsumption> CustomerAdsConsumption { get; set; }
-        public virtual DbSet<ProAdsParams> ProAdsParams { get; set; }
-        public virtual DbSet<PromotionalAds> PromotionalAds { get; set; }
+        public virtual DbSet<DeliveryRequest> DeliveryRequest { get; set; }
     }
 }
