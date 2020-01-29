@@ -353,7 +353,7 @@ namespace LP.WSC.Micro.GetPlans.API
         /// <param name="serviceTypes"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public AvailablePlansResponse GetAvailableAllPlans(string MSISDN, string planVanity, string serviceTypes, int regId, out string responseCode)
+        public AvailablePlansResponse GetAvailableAllPlans(string MSISDN, string serviceTypes, int regId, out string responseCode, out List<Service> services)
         {
             responseCode = "0";
             AvailablePlansResponse result = new AvailablePlansResponse();
@@ -363,6 +363,7 @@ namespace LP.WSC.Micro.GetPlans.API
             if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
                 responseCode = "-1";
+                services = null;
                 return result;
             }
             List<int> ListIDs = serviceTypes.ToIntegerList();
@@ -375,7 +376,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (!string.IsNullOrEmpty(MSISDN))
                     {
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                        AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = ListIDs, ProductCode = client.GetProductCode(regId), IncludeDisabledServices = true }, out resultCode);
+                        AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = ListIDs, IncludeDisabledServices = true }, out resultCode);
                         responseCode = resultCode.ErrorCode;
                     }
                     else
@@ -419,6 +420,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                 }
                 result.AvailablePlans = plans;
+                services = AvailableService;
                 return result;
             }
         }
@@ -477,11 +479,13 @@ namespace LP.WSC.Micro.GetPlans.API
             bool IfCanBoost = false;
             bool ifhadSubscriptionId;
             List<DataAccess.PlanType> plantypes = null;
-
+            PlanPrice nextRenewalPrice = null;
+            List<Service> availableServices = null;
 
             List<PromotionBenefit> scheduledPromotions = new List<PromotionBenefit>();
             try
             {
+
                 using (POPlanServices client = new POPlanServices())
                 {
                     if (!string.IsNullOrWhiteSpace(MSISDN))
@@ -489,8 +493,9 @@ namespace LP.WSC.Micro.GetPlans.API
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                         Parallel.Invoke(() =>
                         {
-                            availableAllPlans = GetAvailableAllPlans(MSISDN, "1", ServiceTypeID, regId, out Code);
-
+                            availableAllPlans = GetAvailableAllPlans(MSISDN, ServiceTypeID, regId, out Code, out availableServices);
+                            //ResultCode resultResponse = null;
+                            //availableServices = client.GetServices(new ServiceRequest { MSISDN = MSISDN }, out resultResponse);
                         },
                         () =>
                         {
@@ -498,7 +503,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         },
                         () =>
                         {
-                            var nextRenewalPrice = client.GetNextRenewablePlansPrice(MSISDN, out resultCode);
+                            nextRenewalPrice = client.GetNextRenewablePlansPrice(MSISDN, out resultCode);
                             if (nextRenewalPrice != null) scheduledPromotions = nextRenewalPrice.Promotions;
                         },
                         () =>
@@ -524,7 +529,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         if (bookedNumber != null && bookedNumber.VanityLevelId >= (int)VanityLevelId.Bronze)
                         {
 
-                            availableAllPlansVanity = GetAvailableAllPlans(MSISDN, bookedNumber.VanityLevelId.ToString(), ServiceTypeID, regId, out Code);
+                            availableAllPlansVanity = availableAllPlans;//GetAvailableAllPlans(MSISDN, bookedNumber.VanityLevelId.ToString(), ServiceTypeID, regId, out Code);
                             List<int> currentsListIDs = currents.CustomerServices.Where(x => !x.IsBonus && !x.IsBooster).Select(x => x.CurrentServiceID).ToList();
                             List<int> plansVanityListIDs = availableAllPlansVanity.AvailablePlans.Select(x => x.ID).ToList();
                             if (!currentsListIDs.Except(plansVanityListIDs).Any())
@@ -683,9 +688,9 @@ namespace LP.WSC.Micro.GetPlans.API
                                             subscriptionPlan.NextRenew.ID = subscription.FutureServiceID;
                                             if (subscription.FutureServiceID == 0)
                                             {
-                                                POPlanServices client1 = new POPlanServices();
+                                                //POPlanServices client1 = new POPlanServices();
                                                 List<Core.POPlanServices.Service> AvailableService = new List<Core.POPlanServices.Service>();
-                                                AvailableService = client1.GetServices(new ServiceRequest { ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.PAYG } }, out resultCode);
+                                                AvailableService = availableServices.Where(p => p.ChargingType == eServiceChargingType.PAYG).ToList();//client1.GetServices(new ServiceRequest { ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.PAYG } }, out resultCode);
                                                 string _serviceType = subscriptionPlan.ServiceType.Replace("-", "_");
                                                 eServiceType eserviceType = (eServiceType)Enum.Parse(typeof(eServiceType), _serviceType);
 
@@ -717,10 +722,10 @@ namespace LP.WSC.Micro.GetPlans.API
                                                 if (AvailablePlans == null)
                                                 {
 
-                                                    POPlanServices client1 = new POPlanServices();
+                                                    //POPlanServices client1 = new POPlanServices();
                                                     List<Core.POPlanServices.Service> AvailableService = new List<Core.POPlanServices.Service>();
-                                                    AvailableService = client1.GetServices(new ServiceRequest { ServiceIds = new List<int> { subscription.FutureServiceID } }, out resultCode);
-                                                    if (AvailableService.Count == 0) { AvailableService = client1.GetServices(new ServiceRequest { ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.PAYG } }, out resultCode); }
+                                                    AvailableService = availableServices.Where(p => new List<int> { subscription.FutureServiceID }.Contains(p.Id)).ToList();//client1.GetServices(new ServiceRequest { ServiceIds = new List<int> { subscription.FutureServiceID } }, out resultCode);
+                                                    if (AvailableService.Count == 0) { AvailableService = availableServices.Where(p => p.ChargingType == eServiceChargingType.PAYG).ToList();/*client1.GetServices(new ServiceRequest { ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.PAYG } }, out resultCode);*/ }
                                                     string _serviceType = subscriptionPlan.ServiceType.Replace("-", "_");
                                                     eServiceType eserviceType = (eServiceType)Enum.Parse(typeof(eServiceType), _serviceType);
                                                     Service AvailableServiceByServiceID = AvailableService.FirstOrDefault(p => p.ServiceType == eserviceType);
@@ -851,12 +856,12 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     if (IsChangeBaseList.Count > 0)
                     {
-                        ResultCode renewPriceResultCode;
-                        planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = NextPlansList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out renewPriceResultCode);
-                        if (priceResultCode.ErrorCode == "000")
-                        {
-                            CurrentPlansResponseobj.NextRenewalPackagePrice = planPrice.NetCost;
-                        }
+                        //ResultCode renewPriceResultCode;
+                        planPrice = nextRenewalPrice; //client.GetPackagePrice(new SubscribeRequest { ServiceIds = NextPlansList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out renewPriceResultCode);
+                                                      //if (priceResultCode.ErrorCode == "000")
+                                                      //{
+                        CurrentPlansResponseobj.NextRenewalPackagePrice = planPrice.NetCost;
+                        //}
 
                     }
                     else
@@ -871,7 +876,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         //listing the free plans promo
                         var objFreePlanPromos = planPrice.Promotions.Where(p => p.FreeServiceId != 0).ToList();
                         ResultCode resultCode4 = null;
-                        var freePlansServices = client.GetServices(new ServiceRequest() { ServiceIds = objFreePlanPromos.Select(p => p.FreeServiceId).ToList() }, out resultCode4);
+                        var freePlansServices = availableServices.Where(p => objFreePlanPromos.Select(x => x.FreeServiceId).ToList().Contains(p.Id)).ToList(); //client.GetServices(new ServiceRequest() { ServiceIds = objFreePlanPromos.Select(p => p.FreeServiceId).ToList() }, out resultCode4);
 
                         foreach (var freePlanPromo in objFreePlanPromos)
                         {
@@ -922,7 +927,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             using (POPlanServices client = new POPlanServices())
                             {
                                 ResultCode getServicesResult = null;
-                                var services = client.GetServices(new ServiceRequest() { ServiceIds = lstPlanIDs }, out getServicesResult);
+                                var services = availableServices.Where(p => lstPlanIDs.Contains(p.Id)).ToList();//client.GetServices(new ServiceRequest() { ServiceIds = lstPlanIDs }, out getServicesResult);
 
                                 if (services != null && services.Count > 0)
                                 {

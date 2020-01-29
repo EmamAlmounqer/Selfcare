@@ -235,7 +235,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                                     }
                                     if (ChannelID.ToLower() != "web")
                                     {
-                                        CommonSession.ClearSessionsDBExceptSessionID(registration.Email, ClientContext.APISessionId());
+                                        System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(registration.Email, ClientContext.APISessionId()));
                                     }
                                     return (new ValidationMsg())[ResponseCode.Success].Result;
                                 }
@@ -285,7 +285,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                                         }
                                         if (ChannelID.ToLower() != "web")
                                         {
-                                            CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId());
+                                            System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId()));
                                         }
                                     }
                                     else
@@ -681,7 +681,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     // var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus == 3);
                     var user = db.Registration.FirstOrDefault(y => y.Email == _MSISDNOrEmail);
                     Booked_Numbers PrimaryNumber = null;
-                    if (user!=null) PrimaryNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == _MSISDNOrEmail && x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
+                    if (user != null) PrimaryNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == _MSISDNOrEmail && x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
                     if (PrimaryNumber == null)
                     {
                         return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;

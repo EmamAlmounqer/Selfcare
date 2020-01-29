@@ -407,7 +407,7 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.IsEligibleForDoublingDataOffer(MSISDN);
+                        returnParam = new IsEligibleForDoublingDataOffer { IsEligible = false, IsEligibleForBoosterDataDoubling = false, IsLastRenewalWithDataDoubling = false , Response = new ResponseResult { Code =8, IsSuccess = true } };//opration.IsEligibleForDoublingDataOffer(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "IsEligibleForDoublingDataOffer");
                         // return returnParam;

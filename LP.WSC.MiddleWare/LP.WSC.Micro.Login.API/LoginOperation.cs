@@ -780,7 +780,7 @@ namespace LP.WSC.Micro.Login.API
                     db.Registration.Add(registrationTbl);
                 }
                 else
-                {
+                {  
                     registrationTbl.Email = SocialLoginResult.email;
                     registrationTbl.DateTime = DateTime.Now;
                     registrationTbl.AcountStatus = 1;
