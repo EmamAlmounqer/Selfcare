@@ -134,7 +134,6 @@ namespace LP.WSC.Micro.Register.API.V2.Controllers
 					// return returnParam;
 				}
 				catch (Exception ex)
-
 				{
 					LP.WSC.Core.Logs.Logs.Error(ex, null);
 					returnParam.Response = (new ValidationMsg())[ResponseCode.thisEmailAlreadyExistInCRM].Result;
@@ -263,7 +262,6 @@ namespace LP.WSC.Micro.Register.API.V2.Controllers
 					returnParam = wscOperation.RegisterByMSISDN(MSISDN, Email, password, OTP);
 				}
 				catch (Exception ex)
-
 				{
 					LP.WSC.Core.Logs.Logs.Error(ex, null);
 					returnParam = (new ValidationMsg())[ResponseCode.thisEmailAlreadyExistInCRM].Result;
@@ -273,7 +271,9 @@ namespace LP.WSC.Micro.Register.API.V2.Controllers
 					SendResponse(faildresponse, HttpStatusCode.InternalServerError);
 				}
 				if (returnParam.Code == 8)
+				{
 					return SendResponse(returnParam, HttpStatusCode.OK);
+				}
 				else
 				{
 					faildresponse = new WebAPIResponse();

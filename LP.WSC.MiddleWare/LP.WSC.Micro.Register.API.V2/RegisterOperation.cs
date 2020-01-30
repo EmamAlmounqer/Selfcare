@@ -6,7 +6,6 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.Register;
-using LP.WSC.Micro.DataContract.GetPlans;
 using Newtonsoft.Json;
 using RestSharp;
 using System;
@@ -261,19 +260,14 @@ namespace LP.WSC.Micro.Register.API.V2
 
 		public ResponseResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP)
 		{
-			AvailablePlansResponse availableAllPlans = new AvailablePlansResponse();
-			
-			Registration regUsingDeviceID = null;
 			int RegistarionId = 0;
 			ResponseResult result = new ResponseResult();
 			string ChannelID = HttpClientContext.Get("ChannelID");
 			string DeviceID = HttpClientContext.Get("Virgin-Device-Id");
-			string subscriptionType = null;
 			using (WSCEntities db = new WSCEntities())
 			{
 				try
 				{
-					regUsingDeviceID = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
 					if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
 					//check verificatioon otp
 					bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
@@ -296,13 +290,7 @@ namespace LP.WSC.Micro.Register.API.V2
 								if (bookednumber == null || bookednumber.Count == 0)
 								{
 									List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == exisitingReg.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
-									if (canceledNumbers != null && canceledNumbers.Count > 0)
-									{
-										foreach (Booked_Numbers canceledNumber in canceledNumbers)
-										{
-											canceledNumber.Email = string.Empty;
-										}
-									}
+									if (canceledNumbers != null && canceledNumbers.Count > 0) canceledNumbers.ForEach(x => x.Email = string.Empty);
 									exisitingReg.Email = string.Empty;
 									exisitingReg.DeviceId = string.Empty;
 									db.SaveChanges();
@@ -327,9 +315,9 @@ namespace LP.WSC.Micro.Register.API.V2
 							response = client1.Execute(request);
 							var responseResult = new { ErrorCode = "", ErrorMessage = "" };
 							dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
-							//Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
 							if (checkResponse.ErrorCode == "-3")
 							{
+								string subscriptionType = null;
 								string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
 								if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
 								{
@@ -338,7 +326,7 @@ namespace LP.WSC.Micro.Register.API.V2
 								}
 								if (!string.IsNullOrWhiteSpace(NobillAccountNo))
 								{
-									Core.CRMIntegration.ActivationDetailsResponse CRMResp = Core.CRMIntegration.CRMWrapper.GetActivationDetails(NobillAccountNo);
+									ActivationDetailsResponse CRMResp = CRMWrapper.GetActivationDetails(NobillAccountNo);
 									if (CRMResp != null && !string.IsNullOrEmpty(CRMResp.ContactID))
 									{
 										Registration reg = new Registration
@@ -355,23 +343,19 @@ namespace LP.WSC.Micro.Register.API.V2
 											ProductCode = "1",
 											IsEmailValidated = true,
 										};
-										reg.Booked_Numbers.Add(
-											new Booked_Numbers
-											{
-												BookedNumber = MSISDN,
-												BookingStatus = 1,
-												ReservationStatus = (int)ReservationType.commit,
-												Email = Email,
-												RedemptionTime = DateTime.Now,
-												UserIP = HttpClientContext.Get("UserIP"),
-												VanityLevelId = 1,
-												ProductCode = "1",
-												IsPrimary = true
-											}
-										);
-										db.Registration.Add(reg);
-										db.SaveChanges();
-										RegistarionId = reg.ID;
+										reg.Booked_Numbers.Add(new Booked_Numbers
+										{
+											BookedNumber = MSISDN,
+											BookingStatus = 1,
+											ReservationStatus = (int)ReservationType.commit,
+											Email = Email,
+											RedemptionTime = DateTime.Now,
+											UserIP = HttpClientContext.Get("UserIP"),
+											VanityLevelId = 1,
+											ProductCode = "1",
+											IsPrimary = true
+										});
+										db.Registration.Add(reg); db.SaveChanges(); RegistarionId = reg.ID;
 									}
 								}
 							}
@@ -405,6 +389,7 @@ namespace LP.WSC.Micro.Register.API.V2
 				RedeemCustomerPromosOnSignUp(db, MSISDN, RegistarionId);
 				//------end validate customer promocodes -------------------------------------
 				string BookedNumber = string.Empty;
+				Registration regUsingDeviceID = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
 				if (regUsingDeviceID != null)
 				{
 					BookedNumber = regUsingDeviceID.Booked_Numbers.Where(p => p.RegId == regUsingDeviceID.ID && p.ReservationStatus == (int)ReservationType.initial).Select(x => x.BookedNumber).FirstOrDefault();
