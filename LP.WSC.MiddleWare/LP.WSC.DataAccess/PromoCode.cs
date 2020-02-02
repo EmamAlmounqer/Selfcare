@@ -18,26 +18,20 @@ namespace LP.WSC.DataAccess
         public PromoCode()
         {
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
-            this.PromotionHistory = new HashSet<PromotionHistory>();
-            this.Registration = new HashSet<Registration>();
             this.CustomerPromoCodes = new HashSet<CustomerPromoCodes>();
         }
     
         public int ID { get; set; }
         public string Code { get; set; }
+        public int PromoID { get; set; }
         public int MaxNumberOfUses { get; set; }
         public System.DateTime ExpiryDate { get; set; }
         public int Status { get; set; }
         public string PluginCode { get; set; }
-        public int PromoID { get; set; }
         public int PromoTypeID { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<PromotionHistory> PromotionHistory { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Registration> Registration { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CustomerPromoCodes> CustomerPromoCodes { get; set; }
         public virtual PromoType PromoType { get; set; }

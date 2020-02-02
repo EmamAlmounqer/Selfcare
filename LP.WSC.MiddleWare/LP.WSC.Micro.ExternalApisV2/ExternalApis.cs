@@ -2623,5 +2623,72 @@ namespace LP.WSC.Micro.ExternalApisV2
 				}
 			}
 		}
+
+		/// <summary>
+		/// Getting a credit cards ids by emails
+		/// </summary>
+		/// <param name="emails">Emails for searching</param>
+		/// <returns></returns>
+		public List<CreditCardIDAndEmail> GetCreditCardIDsByEmails(List<string> emails)
+		{
+			if (emails == null || !emails.Any())
+			{
+				return new List<CreditCardIDAndEmail>();
+			}
+			emails = emails.Where(Helpers.IsValidEmailAddress).Select(e => e.ToLower()).ToList();
+			if (!emails.Any())
+			{
+				return new List<CreditCardIDAndEmail>();
+			}
+			using (var db = new WSCEntities())
+			{
+				var creditCardIDsWithEmails =
+					(from registration in db.Registration
+					 join userCredit in db.UserCreditCard on registration.ID equals userCredit.RegID
+					 where emails.Contains(registration.Email.ToLower())
+					 select new CreditCardIDAndEmail
+					 {
+						 CreditCardID = userCredit.CreditID,
+						 Email = registration.Email
+					 }).ToList();
+				return creditCardIDsWithEmails;
+			}
+		}
+
+		public int CancelScheduledActions(string email, eScheduledAction ScheduledAction)
+		{
+			int result = 0;
+			using (WSCEntities db = new WSCEntities())
+			{
+				Registration user = db.Registration.FirstOrDefault(p => p.Email == email && p.IsActive);
+				if (user != null)
+				{
+					if (user.ScheduledActionDate != null)
+					{
+						if (user.ScheduledActionDate < DateTime.Now)
+						{
+							result = 0;
+						}
+						ScheduleHistory schedulehistory = new ScheduleHistory()
+						{
+							Action = eScheduledActionHistory.CancelHibernation.ToString(),
+							DateTime = DateTime.Now,
+							RegId = user.ID
+						};
+						db.ScheduleHistory.Add(schedulehistory);
+						user.IsPlanPaused = false;
+						user.ScheduledActionDate = null;
+						db.SaveChanges();
+						result = 0;
+					}
+				}
+				else
+				{
+					result = -2;//email not exist
+				}
+
+			}
+			return result;
+		}
 	}
 }
