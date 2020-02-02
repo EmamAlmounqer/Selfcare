@@ -17,6 +17,7 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public PromoCode()
         {
+            this.Booked_Numbers = new HashSet<Booked_Numbers>();
             this.CustomerPromoCodes = new HashSet<CustomerPromoCodes>();
         }
     
@@ -29,6 +30,8 @@ namespace LP.WSC.DataAccess
         public string PluginCode { get; set; }
         public int PromoTypeID { get; set; }
     
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CustomerPromoCodes> CustomerPromoCodes { get; set; }
         public virtual PromoType PromoType { get; set; }

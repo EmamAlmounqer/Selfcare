@@ -31,7 +31,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AccessType> AccessType { get; set; }
         public virtual DbSet<AccountStatementHistory> AccountStatementHistory { get; set; }
         public virtual DbSet<AccountStatementPDFValue> AccountStatementPDFValue { get; set; }
-        public virtual DbSet<ActivationModuleFulfuilments> ActivationModuleFulfuilments { get; set; }
         public virtual DbSet<ActivationModules> ActivationModules { get; set; }
         public virtual DbSet<AddOn> AddOn { get; set; }
         public virtual DbSet<AddOnDetails> AddOnDetails { get; set; }
@@ -217,5 +216,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CustomerPromoCodes> CustomerPromoCodes { get; set; }
         public virtual DbSet<PromoType> PromoType { get; set; }
         public virtual DbSet<PromoCode> PromoCode { get; set; }
+        public virtual DbSet<ActivationModuleFulfuilments> ActivationModuleFulfuilments { get; set; }
     }
 }

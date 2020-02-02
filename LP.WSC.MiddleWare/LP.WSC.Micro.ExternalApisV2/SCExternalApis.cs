@@ -19,8 +19,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					ExternalApisOperation opration = new ExternalApisOperation();
-					returnParam = opration.EditPromoCode(promoCode);
+					returnParam = ExternalApisOperation.EditPromoCode(promoCode);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "SearchPromoCodes");
 					return returnParam;
@@ -58,18 +57,62 @@ namespace LP.WSC.Micro.ExternalApisV2
 			}
 		}
 
-		public SearchPromoCodesResponse SearchPromoCodes(int? pluginID, int? numberOfUses, string code = "", string pluginCode = "", int pageSize = 0, int pageIndex = 0)
+		public GetPromoCodeResponse GetPromoCodeByID(int id)
 		{
 			var outParam = new Dictionary<string, object>();
-			var param = new Dictionary<string, object> { { "pluginID", pluginID }, { "numberOfUses", numberOfUses }, { "code", code }
-			, { "pluginCode", pluginCode }, { "pageSize", pageSize }, { "pageIndex", pageIndex }};
+			var param = new Dictionary<string, object> { { "id", id } };
+			GetPromoCodeResponse returnParam = new GetPromoCodeResponse();
+			using (Audit audit = new Audit(param, () => returnParam))
+			{
+				try
+				{
+					returnParam = ExternalApisOperation.GetPromoCodeByID(id);
+					outParam.Add("returnParam", returnParam);
+					audit.NotifyOutputParameters(outParam, "", "SearchPromoCodes");
+					return returnParam;
+				}
+				catch (FaultException ex)
+				{
+					LP.WSC.Core.Logs.Logs.Error(ex, null);
+					returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+					return returnParam;
+				}
+				catch (SessionTimeOutException stoe)
+				{
+					LP.WSC.Core.Logs.Logs.Error(stoe, null);
+					returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+					return returnParam;
+				}
+				catch (UnAuthorizedException e)
+				{
+					LP.WSC.Core.Logs.Logs.Error(e, null);
+					returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+					return returnParam;
+				}
+				catch (LoginIdExpireException)
+				{
+					returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+					return returnParam;
+				}
+				catch (Exception ex)
+				{
+					LP.WSC.Core.Logs.Logs.Error(ex, null);
+					returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+					return returnParam;
+				}
+			}
+		}
+
+		public SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int, string>> plugins, int? numberOfUses, string code = "", int pageSize = 0, int pageIndex = 0)
+		{
+			var outParam = new Dictionary<string, object>();
+			var param = new Dictionary<string, object> { { "plugins", plugins }, { "numberOfUses", numberOfUses }, { "code", code }, { "pageSize", pageSize }, { "pageIndex", pageIndex } };
 			SearchPromoCodesResponse returnParam = new SearchPromoCodesResponse();
 			using (Audit audit = new Audit(param, () => returnParam))
 			{
 				try
 				{
-					ExternalApisOperation opration = new ExternalApisOperation();
-					returnParam = opration.SearchPromoCodes(pluginID, numberOfUses, code, pluginCode, pageSize, pageIndex);
+					returnParam = ExternalApisOperation.SearchPromoCodes(plugins, numberOfUses, code, pageSize, pageIndex);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "SearchPromoCodes");
 					return returnParam;
@@ -116,8 +159,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					ExternalApisOperation opration = new ExternalApisOperation();
-					returnParam = opration.SavePromoCodes(promoCodesList);
+					returnParam = ExternalApisOperation.SavePromoCodes(promoCodesList);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "SearchPromoCodes");
 					return returnParam;
@@ -166,8 +208,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					ExternalApisOperation opration = new ExternalApisOperation();
-					returnParam = opration.ChangeEmail(OldEmail, NewEmail);
+					returnParam = ExternalApisOperation.ChangeEmail(OldEmail, NewEmail);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "ChangeEmail");
 					return returnParam;
@@ -220,8 +261,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					ExternalApisOperation opration = new ExternalApisOperation();
-					returnParam = opration.TerminationAccount(email, terminationReason);
+					returnParam = ExternalApisOperation.TerminationAccount(email, terminationReason);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "TerminationAccount-ExternalApis");
 					return returnParam;
@@ -275,8 +315,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					ExternalApisOperation opration = new ExternalApisOperation();
-					returnParam = opration.GetCustomerDetails(Email);
+					returnParam = ExternalApisOperation.GetCustomerDetails(Email);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "GetCustomerDetails");
 					return returnParam;
@@ -323,8 +362,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					var externalApisOperation = new ExternalApisOperation();
-					returnParam = externalApisOperation.TerminationAccounts(accounts);
+					returnParam = ExternalApisOperation.TerminationAccounts(accounts);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "TerminationAccounts");
 					return returnParam;
@@ -376,8 +414,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					var externalApisOperation = new ExternalApisOperation();
-					returnParam = externalApisOperation.GetRegistrationInfo(email);
+					returnParam = ExternalApisOperation.GetRegistrationInfo(email);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "GetRegistrationInfo");
 					return returnParam;
@@ -428,8 +465,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					var externalApisOperation = new ExternalApisOperation();
-					returnParam = externalApisOperation.GetNumberInfo(msisdn);
+					returnParam = ExternalApisOperation.GetNumberInfo(msisdn);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "GetNumberInfo");
 					return returnParam;
@@ -482,8 +518,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					var externalApisOperation = new ExternalApisOperation();
-					returnParam = externalApisOperation.ReserveNumber(email, msisdn, vanityLevel);
+					returnParam = ExternalApisOperation.ReserveNumber(email, msisdn, vanityLevel);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "ReserveNumber");
 					return returnParam;
@@ -531,8 +566,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					ExternalApisOperation opration = new ExternalApisOperation();
-					returnParam = opration.ExtendNumberReservation(MSISDN, Email, ExtensionPeriodinDays);
+					returnParam = ExternalApisOperation.ExtendNumberReservation(MSISDN, Email, ExtensionPeriodinDays);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "ExtendNumberReservation");
 					return returnParam;
@@ -581,8 +615,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					ExternalApisOperation opration = new ExternalApisOperation();
-					returnParam = opration.ReBookExpiredNumber(expiredNumber, email, extensionPeriodinDays);
+					returnParam = ExternalApisOperation.ReBookExpiredNumber(expiredNumber, email, extensionPeriodinDays);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "ReBookExpiredNumber");
 					return returnParam;
@@ -631,8 +664,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					ExternalApisOperation opration = new ExternalApisOperation();
-					returnParam = opration.CancelInitialReservation(MSISDN, Email);
+					returnParam = ExternalApisOperation.CancelInitialReservation(MSISDN, Email);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "CancelInitialReservation");
 					return returnParam;
@@ -681,8 +713,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					ExternalApisOperation opration = new ExternalApisOperation();
-					returnParam = opration.GetAllUserBookedNumbers(Email);
+					returnParam = ExternalApisOperation.GetAllUserBookedNumbers(Email);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "GetUserBookedNumbers");
 					return returnParam;
@@ -731,8 +762,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					ExternalApisOperation opration = new ExternalApisOperation();
-					returnParam = opration.GetUserBookedNumbersV2(Email);
+					returnParam = ExternalApisOperation.GetUserBookedNumbersV2(Email);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "GetUserBookedNumbers");
 					return returnParam;
@@ -786,8 +816,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					ExternalApisOperation opration = new ExternalApisOperation();
-					returnParam = opration.GetEmailByMsisdin(MSISDN);
+					returnParam = ExternalApisOperation.GetEmailByMsisdin(MSISDN);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "GetEmailByMsisdin");
 					return returnParam;
@@ -835,8 +864,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					ExternalApisOperation opration = new ExternalApisOperation();
-					returnParam = opration.ModifyCustomerScheduledAction(email, action, scheduledAction, autoResumePlanDate);
+					returnParam = ExternalApisOperation.ModifyCustomerScheduledAction(email, action, scheduledAction, autoResumePlanDate);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "ModifyCustomerScheduledAction");
 					return returnParam;
@@ -884,8 +912,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					ExternalApisOperation opration = new ExternalApisOperation();
-					returnParam = opration.GetCustomerScheduledActions(email);
+					returnParam = ExternalApisOperation.GetCustomerScheduledActions(email);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "GetCustomerScheduledActions");
 					return returnParam;
@@ -938,8 +965,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					ExternalApisOperation opration = new ExternalApisOperation();
-					returnParam = opration.CancelCommitedNumber(MSISDN);
+					returnParam = ExternalApisOperation.CancelCommitedNumber(MSISDN);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "CancelCommitedNumber");
 					return returnParam;
@@ -985,9 +1011,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			using (Audit audit = new Audit(param, () => returnParam))
 				try
 				{
-					var externalApisOperation = new ExternalApisOperation();
-
-					externalApisOperation.OnbordingRefund(email);
+					ExternalApisOperation.OnbordingRefund(email);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "OnbordingRefund");
 				}
