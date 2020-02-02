@@ -142,7 +142,7 @@ namespace LP.WSC.Micro.Activation.API.v3
                 }
                 using (WSCEntities db = new WSCEntities())
                 {
-                    //List<bool> ListOfMandatory = new List<bool>();
+                    
                     List<ActivationModules> _activationModules;
 
                     if (bool.Parse(ConfigurationManager.AppSettings["PayInStoreOnly"]) == true)
@@ -437,35 +437,35 @@ namespace LP.WSC.Micro.Activation.API.v3
                         //----------------------------------------------------------------------------------------------------------------------------------
 
                         //--------------------------------------PreRequisites changes it must be uncommited when we  -----------------------------------------------
-                        if (listOfFulfuilments.Count != 0)
-                        {
-                            List<FulfillmentPreRequisites> PreRequisites = ListOfFulfillmentPreRequisites.Where(x => x.PreRequisitesModuleFulfillmentId != null).ToList<FulfillmentPreRequisites>();
-                            if (PreRequisites != null || PreRequisites.Count != 0)
-                            {
-                                int PreRequisiteCounter = 0;
-                                foreach (var _preRequisite in PreRequisites)
-                                {
+                        //if (listOfFulfuilments.Count != 0)
+                        //{
+                        //    List<FulfillmentPreRequisites> PreRequisites = ListOfFulfillmentPreRequisites.Where(x => x.PreRequisitesModuleFulfillmentId != null).ToList<FulfillmentPreRequisites>();
+                        //    if (PreRequisites != null || PreRequisites.Count != 0)
+                        //    {
+                        //        int PreRequisiteCounter = 0;
+                        //        foreach (var _preRequisite in PreRequisites)
+                        //        {
 
-                                    var preRequisites = listOfFulfuilments.FirstOrDefault(x => x.Id == _preRequisite.PreRequisitesModuleFulfillmentId);
-                                    var Fulfillment = listOfFulfuilments.FirstOrDefault(x => x.Id == _preRequisite.ModuleFulfillmentId);
-                                    if (preRequisites != null && Fulfillment != null)
-                                    {
+                        //            var preRequisites = listOfFulfuilments.FirstOrDefault(x => x.Id == _preRequisite.PreRequisitesModuleFulfillmentId);
+                        //            var Fulfillment = listOfFulfuilments.FirstOrDefault(x => x.Id == _preRequisite.ModuleFulfillmentId);
+                        //            if (preRequisites != null && Fulfillment != null)
+                        //            {
 
-                                        if (preRequisites.ModuleState == _preRequisite.PreRequisitesStateId && PreRequisiteCounter == 0)
-                                        {
-                                            if (Fulfillment.ModuleState != (int)eModuleState.Completed) Fulfillment.ModuleState = _preRequisite.ActionStateId ?? 0;
+                        //                if (preRequisites.ModuleState == _preRequisite.PreRequisitesStateId && PreRequisiteCounter == 0)
+                        //                {
+                        //                    if (Fulfillment.ModuleState != (int)eModuleState.Completed) Fulfillment.ModuleState = _preRequisite.ActionStateId ?? 0;
 
-                                        }
-                                        else
-                                        {
-                                            PreRequisiteCounter += 1;
-                                            if (Fulfillment.ModuleState != (int)eModuleState.Completed) Fulfillment.ModuleState = _preRequisite.InitialStateId ?? 0;
-                                        }
-                                    }
+                        //                }
+                        //                else
+                        //                {
+                        //                    PreRequisiteCounter += 1;
+                        //                    if (Fulfillment.ModuleState != (int)eModuleState.Completed) Fulfillment.ModuleState = _preRequisite.InitialStateId ?? 0;
+                        //                }
+                        //            }
 
-                                }
-                            }
-                        }
+                        //        }
+                        //    }
+                        //}
                         //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
                         listOfFulfuilments = new List<Fulfuilments>();
