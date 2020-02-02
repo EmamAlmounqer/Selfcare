@@ -127,7 +127,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Preference> Preference { get; set; }
         public virtual DbSet<Prepaid20150409> Prepaid20150409 { get; set; }
         public virtual DbSet<ProcessFulfuilments> ProcessFulfuilments { get; set; }
-        public virtual DbSet<PromoCode> PromoCode { get; set; }
         public virtual DbSet<PromoStatus> PromoStatus { get; set; }
         public virtual DbSet<PromotionHistory> PromotionHistory { get; set; }
         public virtual DbSet<PromotionType> PromotionType { get; set; }
