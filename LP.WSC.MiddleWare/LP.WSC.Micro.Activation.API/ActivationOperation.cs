@@ -419,6 +419,7 @@ namespace LP.WSC.Micro.Activation.API
                         _activationModules = db.ActivationModules.Select(x => x).ToList();
 
                     _activationModules = _activationModules.Where(x => x.IsActive == true).ToList();
+
                     List<ProcessFulfuilments> processFulfuilments = db.ProcessFulfuilments.Select(x => x).ToList();
                     List<ActivationModuleFulfuilments> _activationModuleFulfuilments = db.ActivationModuleFulfuilments.Select(x => x).ToList<ActivationModuleFulfuilments>();
                     if (EsimDetail == null) { EsimDetail = new ESimDetails(); isValidToken = false; }
@@ -437,7 +438,8 @@ namespace LP.WSC.Micro.Activation.API
 
                         foreach (var _processFulfuilments in processFulfuilments)
                         {
-                            bool IfRequiredFulfuilment = _activationModuleFulfuilments.Any(x => x.ProcessFulfuilmentID == _processFulfuilments.ID && x.ActivationModuleID == _modules.ID);
+                            bool IfRequiredFulfuilment = _activationModuleFulfuilments.Any(x => x.ProcessFulfuilmentID == _processFulfuilments.ID && x.ActivationModuleID == _modules.ID );
+                            if (_activationModule.ID == 2 && _processFulfuilments.ID == 4) IfRequiredFulfuilment = false;
                             if (IfRequiredFulfuilment)
                             {
                                 LP.WSC.Micro.DataContract.Activations.Fulfuilments _fulfuilments = new LP.WSC.Micro.DataContract.Activations.Fulfuilments();
@@ -508,7 +510,7 @@ namespace LP.WSC.Micro.Activation.API
                                         else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
                                     }
 
-                                    else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery)
+                                    else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery )
                                     {
                                         if (_fulfuilments.Mandatory)
                                         {
@@ -546,7 +548,7 @@ namespace LP.WSC.Micro.Activation.API
 
 
                                     }
-                                    else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery)
+                                    else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery )
                                     {
 
 
@@ -608,11 +610,11 @@ namespace LP.WSC.Micro.Activation.API
                                         if (isfulfilledForAbsher) _fulfuilments.ModuleState = (int)eModuleState.Completed;
                                         else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
                                     }
-                                    else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery)
+                                    else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery && _activationModule.Code != "HomeDelivery" && _activationModule.ID != 2)
                                     {
                                         _fulfuilments.ModuleState = (int)eModuleState.Enabled;
                                     }
-                                    else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery)
+                                    else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery &&  _activationModule.Code != "HomeDelivery" && _activationModule.ID != 2)
                                     {
                                         _fulfuilments.ModuleState = (int)eModuleState.Enabled;
                                     }
@@ -1278,7 +1280,7 @@ namespace LP.WSC.Micro.Activation.API
                     _activationMapedResponseError = (new ValidationMsg())[ResponseCode.AuthenticationMethodExceededTheLimit].Result;
                     return _activationMapedResponseError;
                 default:
-                 _activationMapedResponseError = (new ValidationMsg())[ResponseCode.GeneralErrorFromCAS].Result;
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.GeneralErrorFromCAS].Result;
                     return _activationMapedResponseError;
 
             }

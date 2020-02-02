@@ -14,9 +14,18 @@ namespace LP.WSC.DataAccess
     
     public partial class ActivationModuleFulfuilments
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public ActivationModuleFulfuilments()
+        {
+            this.ActivationModuleDependency = new HashSet<ActivationModuleDependency>();
+        }
+    
         public int Id { get; set; }
         public int ActivationModuleID { get; set; }
         public int ProcessFulfuilmentID { get; set; }
         public bool IsMandotry { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ActivationModuleDependency> ActivationModuleDependency { get; set; }
     }
 }

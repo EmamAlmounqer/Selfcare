@@ -3029,7 +3029,7 @@ namespace LP.WSC.Micro.ExternalApis
         public CustomerPromoCodesResponse GetCustomerPromoCodes(string email, out ResponseCode responseCode)
         {
             CustomerPromoCodesResponse customerPromoCodesResponse = new CustomerPromoCodesResponse();
-            customerPromoCodesResponse.CustomerPromoCodes = new List<CustomerPromoCodes>();
+            customerPromoCodesResponse.CustomerPromoCodes = new List<DataAccess.CustomerPromoCodes>();
             using (WSCEntities db = new WSCEntities())
             {
                 if (!db.Registration.Any(p => p.Email == email && p.IsActive))
@@ -3043,7 +3043,7 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     foreach (Booked_Numbers number in numbers)
                     {
-                        customerPromoCodesResponse.CustomerPromoCodes.Add(new CustomerPromoCodes() { MSISDN = number.BookedNumber, PromoCodes = number.PromoCode.Code, PromotionID = number.PromotionID ?? 0 });
+                        customerPromoCodesResponse.CustomerPromoCodes.Add(new DataContact.ExternalApis.CustomerPromoCodes() { MSISDN = number.BookedNumber, PromoCodes = number.PromoCode.Code, PromotionID = number.PromotionID ?? 0 });
                     }
                 }
             }

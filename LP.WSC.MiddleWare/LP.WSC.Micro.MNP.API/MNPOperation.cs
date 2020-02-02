@@ -195,9 +195,22 @@ namespace LP.WSC.Micro.MNP.API
 
                                 };
 
+
                                 db.Booked_Numbers.Add(MNPBookedNumber);
                                 db.SaveChanges();
 
+                                //-------------------------------------------------logic to add selected plan for the new number of the MNp -------------------------------------------
+                                UserSelectedPlan UserplansDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.ServicePayment == null);
+                                //-------------------------------------Extra check if the booked number in Userplans is Expired------------------------------------------------
+                                if (UserplansDetails != null)
+                                {
+                                    bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == regId && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                    if (!IsNumberExpired)
+                                    {
+                                        UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
+                                        db.SaveChanges();
+                                    }
+                                }
                             }
                             else
                             {

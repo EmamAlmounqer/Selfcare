@@ -1125,6 +1125,7 @@ namespace LP.WSC.Micro.GetPlans.API
             List<int> RecommendedPlans = new List<int>();
             DateTime PlanRecommendationDate = DateTime.MinValue;
             ResultCode resultCode;
+            List<PlanPrice> packagePriceTables = new List<PlanPrice>();
             List<Service> AvailableService = null;
             if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
@@ -1192,7 +1193,24 @@ namespace LP.WSC.Micro.GetPlans.API
                         }
                     }
                     result.AvailablePlans = plans;
-                    var packagePriceTables = client.GetPackagePriceList(productCode, out resultCode);
+                    //--------------------------------------------Change To call the GetPackagePriceListByCustomer if the Customer Had Active Number ----------------------------------------------------
+                    if (regId != 0)
+                    {
+                        Booked_Numbers CustomerBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                        if (CustomerBookedNumber != null)
+                        {
+                            packagePriceTables = client.GetPackagePriceListByCustomer(productCode, CustomerBookedNumber.BookedNumber, out resultCode);
+                        }
+                        else
+                        {
+                            packagePriceTables = client.GetPackagePriceList(productCode, out resultCode);
+                        }
+                    }
+                    else
+                    {
+                        packagePriceTables = client.GetPackagePriceList(productCode, out resultCode);
+                    }
+                   
                     if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                     {
                         result.PackagesPricingTable = new List<PackagesPricingTable>();

@@ -623,8 +623,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                 if (subscription.ServiceChargingType == eServiceChargingType.Promotion)
                                 {
                                     IsChangeBase = false;
-                                   
-                                 
+
+
                                 }
                                 //ifhadSubscriptionId = ServiceChargingTypeList.Any(s => s == subscription.ServiceChargingType.ToString().ToLower());
                                 CurrentPlansObj.Add(new SubscribedPlan
@@ -862,15 +862,16 @@ namespace LP.WSC.Micro.GetPlans.API
                             //List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => freePlanService.Contains(p.ID)).ToList();
                             //check if the current plans has the same promo
 
-                            var sameTypePlanPromo = CurrentPlansResponseobj.SubscriptionPlans.Where(p => (p.NextRenew.ChargingType == null||p.NextRenew.ChargingType != eServiceChargingType.RenewableBundle.ToString() )  && p.CurrentPlans.Any(s => s.ChargingType == eServiceChargingType.Promotion.ToString() && s.Type.Replace("-", "_") == freePlanService.ServiceType.ToString())).FirstOrDefault();
-                            if (freePlanPromo != null && sameTypePlanPromo==null)
+                            var sameTypePlanPromo = CurrentPlansResponseobj.SubscriptionPlans.Where(p => (p.NextRenew.ChargingType == null || p.NextRenew.ChargingType != eServiceChargingType.RenewableBundle.ToString()) && p.CurrentPlans.Any(s => s.ChargingType == eServiceChargingType.Promotion.ToString() && s.Type.Replace("-", "_") == freePlanService.ServiceType.ToString())).FirstOrDefault();
+                            if (freePlanPromo != null && sameTypePlanPromo == null)
                             {
                                 sameTypePlanPromo = new SubscriptionPlan();
                                 sameTypePlanPromo.CurrentPlans = new List<SubscribedPlan>();
                                 //sameTypePlanPromo.CurrentPlans.Add(new SubscribedPlan());
                                 sameTypePlanPromo.ServiceType = (int)freePlanService.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).Name.ToString() : freePlanService.ServiceType.ToString();
                                 CurrentPlansResponseobj.SubscriptionPlans.Add(sameTypePlanPromo);
-;                            }
+                                ;
+                            }
                             var purchasablePlan = sameTypePlanPromo.CurrentPlans.Select(x => x.Validity).FirstOrDefault();
 
                             if (sameTypePlanPromo != null)
@@ -1076,6 +1077,7 @@ namespace LP.WSC.Micro.GetPlans.API
             List<int> RecommendedPlans = new List<int>();
             DateTime PlanRecommendationDate = DateTime.MinValue;
             ResultCode resultCode;
+            List<PlanPrice> packagePriceTables=new List<PlanPrice>();
             List<Service> AvailableService = null;
             if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
@@ -1143,7 +1145,19 @@ namespace LP.WSC.Micro.GetPlans.API
                         }
                     }
                     result.AvailablePlans = plans;
-                    var packagePriceTables = client.GetPackagePriceList(productCode, out resultCode);
+                    //--------------------------------------------Change To call the GetPackagePriceListByCustomer if the Customer Had Active Number ----------------------------------------------------
+                    if (regId != 0)
+                    {
+                        Booked_Numbers CustomerBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                        if (CustomerBookedNumber != null)
+                        {
+                            packagePriceTables = client.GetPackagePriceListByCustomer(productCode, CustomerBookedNumber.BookedNumber, out resultCode);
+                        }
+                    }
+                    else
+                    {
+                        packagePriceTables = client.GetPackagePriceList(productCode, out resultCode);
+                    }
                     if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                     {
                         result.PackagesPricingTable = new List<PackagesPricingTable>();

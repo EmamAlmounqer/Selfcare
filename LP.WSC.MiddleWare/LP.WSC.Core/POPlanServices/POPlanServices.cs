@@ -1247,6 +1247,31 @@ namespace LP.WSC.Core.POPlanServices
             }
             return _earlyRenew;
         }
+
+        public List<PlanPrice> GetPackagePriceListByCustomer(int ProductCode,string MSISDN ,out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            List<PlanPrice> planPrice = new List<PlanPrice>();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    planPrice = client.GetPackagePriceListByCustomer(ProductCode,MSISDN);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceListByCustomer", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceListByCustomer", "", ex);
+            }
+            return planPrice;
+        }
     }
 
 }
