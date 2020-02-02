@@ -6,6 +6,7 @@ using LP.WSC.Micro.DataContact.ExternalApis;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Transactions;
 
 namespace LP.WSC.Micro.ExternalApisV2
@@ -78,7 +79,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 						foreach (PromoCodeEditModel p in promoCodes)
 						{
 							PromoCode entity = new PromoCode { Status = 1, Code = p.Code, ExpiryDate = p.ExpiryDate, MaxNumberOfUses = p.NumberOfUses, PluginCode = p.PluginCode, PromoID = p.PluginID };
-							db.PromoCode.Add(entity);p.ID = entity.ID;
+							db.PromoCode.Add(entity); p.ID = entity.ID;
 						}
 						db.SaveChanges(); scope.Complete();
 						result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -127,7 +128,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return result;
 		}
 
-		public static SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int, string>> plugins, int? numberOfUses, string code, int pageSize, int pageIndex)
+		public static SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int?, string>> plugins, int? numberOfUses, string code, int pageSize, int pageIndex)
 		{
 			SearchPromoCodesResponse result = new SearchPromoCodesResponse();
 			using (WSCEntities context = new WSCEntities())
@@ -135,10 +136,13 @@ namespace LP.WSC.Micro.ExternalApisV2
 				IQueryable<PromoCode> query = context.PromoCode;
 				if (plugins != null && plugins.Count > 0)
 				{
-					foreach (Tuple<int, string> tuple in plugins)
+					List<int> promoIDs = new List<int>(); List<string> pluginCodes = new List<string>();
+					foreach (Tuple<int?, string> tuple in plugins)
 					{
+						if (tuple.Item1.HasValue) promoIDs.Add(tuple.Item1.Value);
+						if (!string.IsNullOrEmpty(tuple.Item2)) pluginCodes.Add(tuple.Item2);
 					}
-					//query = query.Where(x => x.PromoID == pluginID.Value);
+					query = query.Where(x => pluginCodes.Contains(x.PluginCode) || promoIDs.Contains(x.PromoID));
 				}
 				if (numberOfUses.HasValue)
 				{
@@ -498,6 +502,44 @@ namespace LP.WSC.Micro.ExternalApisV2
 			response = externalApi.ReBookExpiredNumber(expiredNumber, email, extensionPeriodinDays);
 
 			return response;
+		}
+
+		/// <summary>
+		/// Getting a credit cards ids by emails
+		/// </summary>
+		/// <param name="emails">Emails for searching</param>
+		/// <returns></returns>
+		public static GetCreditCardIDsByEmailsResponse GetCreditCardIDsByEmails(List<string> emails)
+		{
+			var externalApis = new ExternalApis();
+			var creditCardIDsWithEmails = externalApis.GetCreditCardIDsByEmails(emails);
+			var response = new GetCreditCardIDsByEmailsResponse()
+			{
+				CreditCardIDs = creditCardIDsWithEmails,
+				Response = new ValidationMsg()[ResponseCode.Success].Result
+			};
+			return response;
+		}
+
+		public static booleanResult CancelScheduledActions(string email, eScheduledAction ScheduledAction)
+		{
+			booleanResult booleanResultobj = new booleanResult();
+			ExternalApis ExternalApisObj = new ExternalApis();
+			int responseCode = -1;
+			responseCode = ExternalApisObj.CancelScheduledActions(email, ScheduledAction);
+			if (responseCode == 0)
+			{
+				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+			}
+			else if (responseCode == -2)
+			{
+				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+			}
+			else
+			{
+				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+			}
+			return booleanResultobj;
 		}
 	}
 }

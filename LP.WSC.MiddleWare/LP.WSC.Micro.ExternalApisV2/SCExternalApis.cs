@@ -103,7 +103,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			}
 		}
 
-		public SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int, string>> plugins, int? numberOfUses, string code = "", int pageSize = 0, int pageIndex = 0)
+		public SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int?, string>> plugins, int? numberOfUses, string code = "", int pageSize = 0, int pageIndex = 0)
 		{
 			var outParam = new Dictionary<string, object>();
 			var param = new Dictionary<string, object> { { "plugins", plugins }, { "numberOfUses", numberOfUses }, { "code", code }, { "pageSize", pageSize }, { "pageIndex", pageIndex } };
@@ -1042,6 +1042,115 @@ namespace LP.WSC.Micro.ExternalApisV2
 
 					throw ex;
 				}
+		}
+
+		/// <summary>
+		/// Getting a credit cards ids by emails
+		/// </summary>
+		/// <param name="emails">Emails for searching</param>
+		/// <returns></returns>
+		public GetCreditCardIDsByEmailsResponse GetCreditCardIDsByEmails(List<string> emails)
+		{
+			var outParam = new Dictionary<string, object>();
+			var param = new Dictionary<string, object>
+			{
+				{ "emails", emails }
+			};
+			var returnParam = new GetCreditCardIDsByEmailsResponse();
+			using (Audit audit = new Audit(param, () => returnParam))
+			{
+				try
+				{
+					returnParam = ExternalApisOperation.GetCreditCardIDsByEmails(emails);
+					outParam.Add("returnParam", returnParam);
+					audit.NotifyOutputParameters(outParam, "", "GetCreditCardIDsByEmails");
+					return returnParam;
+				}
+				catch (FaultException ex)
+				{
+					LP.WSC.Core.Logs.Logs.Error(ex, null);
+					returnParam.Response = new ValidationMsg()[ResponseCode.DataValiationError].Result;
+					return returnParam;
+				}
+				catch (SessionTimeOutException stoe)
+				{
+					LP.WSC.Core.Logs.Logs.Error(stoe, null);
+					returnParam.Response = new ValidationMsg()[ResponseCode.SessionTimeOut].Result;
+					return returnParam;
+				}
+				catch (UnAuthorizedException e)
+				{
+					LP.WSC.Core.Logs.Logs.Error(e, null);
+					returnParam.Response = new ValidationMsg()[e._ResponseCode].Result;
+					return returnParam;
+				}
+				catch (LoginIdExpireException)
+				{
+					returnParam.Response = new ValidationMsg()[ResponseCode.LoginIdExpired].Result;
+					return returnParam;
+				}
+				catch (Exception ex)
+				{
+					LP.WSC.Core.Logs.Logs.Error(ex, null);
+					returnParam.Response = new ValidationMsg()[ResponseCode.LpGeneralerror].Result;
+					return returnParam;
+				}
+			}
+		}
+
+		/// <summary>
+		/// to cancel scheduled actions
+		/// </summary>
+		/// <param name="email">email address</param>
+		/// <param name="ScheduledAction">ScheduledAction type</param>
+		/// <returns></returns>
+		public booleanResult CancelScheduledActions(string email, eScheduledAction ScheduledAction)
+		{
+			var outParam = new Dictionary<string, object>();
+			var param = new Dictionary<string, object> {
+			{ "email", email }, {"ScheduledAction",ScheduledAction.ToString() } };
+			booleanResult returnParam = new booleanResult();
+
+			using (Audit audit = new Audit(param, () => returnParam))
+			{
+				try
+				{
+					returnParam = ExternalApisOperation.CancelScheduledActions(email, ScheduledAction);
+					outParam.Add("returnParam", returnParam);
+					audit.NotifyOutputParameters(outParam, "", "CancelScheduledActions");
+					return returnParam;
+				}
+				catch (FaultException ex)
+				{
+					LP.WSC.Core.Logs.Logs.Error(ex, null);
+					returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+					return returnParam;
+				}
+				catch (SessionTimeOutException stoe)
+				{
+					LP.WSC.Core.Logs.Logs.Error(stoe, null);
+					returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+					return returnParam;
+				}
+				catch (UnAuthorizedException e)
+				{
+					LP.WSC.Core.Logs.Logs.Error(e, null);
+					returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+					return returnParam;
+				}
+				catch (LoginIdExpireException)
+				{
+					returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+					return returnParam;
+				}
+				catch (Exception ex)
+				{
+					LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+					returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+					return returnParam;
+				}
+			}
 		}
 	}
 }

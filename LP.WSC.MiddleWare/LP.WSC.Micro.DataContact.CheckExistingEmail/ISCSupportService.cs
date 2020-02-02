@@ -9,6 +9,12 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 	public interface ISCSupportService
 	{
 		[OperationContract]
+		booleanResult CancelScheduledActions(string email, eScheduledAction ScheduledAction);
+
+		[OperationContract]
+		GetCreditCardIDsByEmailsResponse GetCreditCardIDsByEmails(List<string> emails);
+
+		[OperationContract]
 		GetPromoCodeResponse GetPromoCodeByID(int id);
 
 		[OperationContract]
@@ -18,7 +24,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 		SavePromoCodesResponse SavePromoCodes(List<PromoCodeEditModel> promoCodesList);
 
 		[OperationContract]
-		SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int, string>> plugins, int? numberOfUses, string code = "", int pageSize = 0, int pageIndex = 0);
+		SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int?, string>> plugins, int? numberOfUses, string code = "", int pageSize = 0, int pageIndex = 0);
 
 		[OperationContract]
 		booleanResult ChangeEmail(string OldEmail, string NewEmail);
