@@ -93,6 +93,9 @@
     <Compile Include="AccountStatementPDFValue.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ActivationModuleDependency.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="ActivationModuleFulfuilments.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
