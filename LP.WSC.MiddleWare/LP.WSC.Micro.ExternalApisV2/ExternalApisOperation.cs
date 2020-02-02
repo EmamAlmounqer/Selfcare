@@ -136,13 +136,25 @@ namespace LP.WSC.Micro.ExternalApisV2
 				IQueryable<PromoCode> query = context.PromoCode;
 				if (plugins != null && plugins.Count > 0)
 				{
-					List<int> promoIDs = new List<int>(); List<string> pluginCodes = new List<string>();
+					List<Expression<Func<PromoCode, bool>>> predicates = new List<Expression<Func<PromoCode, bool>>>();
 					foreach (Tuple<int?, string> tuple in plugins)
 					{
-						if (tuple.Item1.HasValue) promoIDs.Add(tuple.Item1.Value);
-						if (!string.IsNullOrEmpty(tuple.Item2)) pluginCodes.Add(tuple.Item2);
+						if (tuple.Item1.HasValue && !string.IsNullOrEmpty(tuple.Item2)) predicates.Add(x => x.PromoID == tuple.Item1.Value && x.PluginCode == tuple.Item2);
+						else if (!tuple.Item1.HasValue && !string.IsNullOrEmpty(tuple.Item2)) predicates.Add(x =>  x.PluginCode == tuple.Item2);
+						else if (tuple.Item1.HasValue && string.IsNullOrEmpty(tuple.Item2)) predicates.Add(x => x.PromoID == tuple.Item1.Value);
 					}
-					query = query.Where(x => pluginCodes.Contains(x.PluginCode) || promoIDs.Contains(x.PromoID));
+					if (predicates.Count > 0)
+					{
+						Expression<Func<PromoCode, bool>> firstPredicate = predicates[0];
+						if (predicates.Count > 1)
+						{
+							for (int i = 1; i < predicates.Count; i++)
+							{
+								firstPredicate = Expression.Lambda<Func<PromoCode, bool>>(Expression.Or(firstPredicate.Body,new ExpressionParameterReplacer(predicates[i].Parameters, firstPredicate.Parameters).Visit(predicates[i].Body)), firstPredicate.Parameters);
+							}
+						}
+						query = query.Where(firstPredicate);
+					}
 				}
 				if (numberOfUses.HasValue)
 				{
