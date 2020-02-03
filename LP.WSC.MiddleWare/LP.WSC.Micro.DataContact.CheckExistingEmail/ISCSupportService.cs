@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 		SavePromoCodesResponse SavePromoCodes(List<PromoCodeEditModel> promoCodesList);
 
 		[OperationContract]
-		SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int?, string>> plugins, int? numberOfUses, string code = "", int pageSize = 0, int pageIndex = 0);
+		SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int?, string>> plugins, int? numberOfUses, string code = "", int pageSize = 0, int pageIndex = 0, string sortBy = "");
 
 		[OperationContract]
 		booleanResult ChangeEmail(string OldEmail, string NewEmail);
