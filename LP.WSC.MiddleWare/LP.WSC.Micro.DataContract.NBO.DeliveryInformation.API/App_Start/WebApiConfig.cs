@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
 
-namespace LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API
+namespace LP.WSC.Micro.NBO.DeliveryInformation.API
 {
     public static class WebApiConfig
     {

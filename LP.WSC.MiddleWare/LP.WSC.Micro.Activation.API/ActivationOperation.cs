@@ -399,9 +399,9 @@ namespace LP.WSC.Micro.Activation.API
                         Registration user = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
 
                         List<Booked_Numbers> userbookedNumber = user.Booked_Numbers.Where(x => x.RegId == user.ID).ToList<Booked_Numbers>();
-                        if (tripInfo != null && tripInfo.status != null) DeliveryOperation = (int)eDelivery.SIMDelivered;
-                        else if (tripInfo.status != null && (tripInfo.status.ToUpper() == "UPCOMING") && !(userbookedNumber.Any(x => x.BookingStatus == 1))) DeliveryOperation = (int)eDelivery.DeliveryRequested;
-                        else if (!IsTripEnded && delivery != null && !(userbookedNumber.Any(x => x.BookingStatus == 1))) DeliveryOperation = (int)eDelivery.DeliveryInProgress;
+                        if (IsTripEnded && tripInfo != null && tripInfo.status == "TRIP_ENDED") DeliveryOperation = (int)eDelivery.SIMDelivered;
+                        //else if (tripInfo.status != null && (tripInfo.status.ToUpper() == "UPCOMING") && !(userbookedNumber.Any(x => x.BookingStatus == 1))) DeliveryOperation = (int)eDelivery.DeliveryRequested;
+                        else if (!IsTripEnded && delivery != null && tripInfo != null && tripInfo.status != "CANCELED") DeliveryOperation = (int)eDelivery.DeliveryInProgress;
                         else DeliveryOperation = (int)eDelivery.NoDelivery;
                         EsimDetail = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
                         AbsherDetail = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid);
@@ -513,13 +513,13 @@ namespace LP.WSC.Micro.Activation.API
                                         if (_fulfuilments.Mandatory)
                                         {
                                             mandatoryCounter = +1;
-                                            if (DeliveryOperation == 3)
-                                            {
-                                                //_modules.IsFulfilled = true;
-                                                _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                            //if (DeliveryOperation == 3)
+                                            //{
+                                            //    //_modules.IsFulfilled = true;
+                                            //    _fulfuilments.ModuleState = (int)eModuleState.Completed;
 
 
-                                            }
+                                            //}
 
                                             // else _modules.IsFulfilled = false;
                                         }
@@ -536,6 +536,7 @@ namespace LP.WSC.Micro.Activation.API
                                         }
                                         else
                                         {
+                                            _fulfuilments.IsFulfilled = false;
                                             _fulfuilments.ModuleState = (int)eModuleState.Disabled;
                                         }
                                         _fulfuilments.Data = new data
@@ -554,8 +555,8 @@ namespace LP.WSC.Micro.Activation.API
                                         {
                                             mandatoryCounter = +1;
 
-                                            if (DeliveryOperation == 3) _modules.IsFulfilled = true;
-                                            else _modules.IsFulfilled = false;
+                                            //if (DeliveryOperation == 3) _modules.IsFulfilled = true;
+                                            //else _modules.IsFulfilled = false;
                                         }
 
                                         if (DeliveryOperation == 3)
@@ -571,6 +572,7 @@ namespace LP.WSC.Micro.Activation.API
                                         }
                                         else
                                         {
+                                            _fulfuilments.IsFulfilled = false;
                                             _fulfuilments.ModuleState = (int)eModuleState.Disabled;
                                         }
                                         _fulfuilments.Data = new data
@@ -1278,7 +1280,7 @@ namespace LP.WSC.Micro.Activation.API
                     _activationMapedResponseError = (new ValidationMsg())[ResponseCode.AuthenticationMethodExceededTheLimit].Result;
                     return _activationMapedResponseError;
                 default:
-                 _activationMapedResponseError = (new ValidationMsg())[ResponseCode.GeneralErrorFromCAS].Result;
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.GeneralErrorFromCAS].Result;
                     return _activationMapedResponseError;
 
             }

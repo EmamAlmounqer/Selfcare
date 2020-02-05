@@ -32,6 +32,9 @@
         <xs:element minOccurs="0" name="operation" type="xs:int" />
         <xs:element minOccurs="0" name="bookingId" type="xs:int" />
         <xs:element minOccurs="0" name="SaveDeliveryRequestId" type="xs:int" />
+        <xs:element minOccurs="0" name="CustomerID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="PackageDescription" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="PackageName" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

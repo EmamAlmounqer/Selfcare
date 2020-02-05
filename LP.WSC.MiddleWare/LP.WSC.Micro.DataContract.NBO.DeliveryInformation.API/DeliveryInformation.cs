@@ -5,7 +5,6 @@ using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.NBO.DeliveryInformation;
 using System;
 using System.Linq;
-
 namespace LP.WSC.Micro.NBO.DeliveryInformation.API
 {
     public class DeliveryInformation
@@ -184,7 +183,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             return GetDeliverSIMTripTrackingobj;
                         }
 
-                         
+
                         DeliveryTracking = db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == deliveryBookingID && p.TripEndedDate != null && (p.Status.ToLower() == TRIP_ENDED || p.Status == TRIP_STARTED || p.Status.ToLower() == DRIVER_HERE));
                     }
                     System.Diagnostics.Stopwatch sw_GetTrackInformation = System.Diagnostics.Stopwatch.StartNew();
@@ -300,7 +299,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             if ((deliveryRequest.CourierID == (int)CourierType.Careem && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED || TrackInformationResponseobj.status.ToLower() == TRIP_STARTED)) || (deliveryRequest.CourierID == (int)CourierType.Carry && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED || TrackInformationResponseobj.status.ToLower() == DRIVER_HERE)))
                             {
                                 GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.DriverArrived.ToString();
-                                notification.CallNotification("SIMTripTracking/UpdateDeliveryRequest", Email, new PostEventData(), "DeliveryDriverArrived").GetAwaiter().GetResult();
+                               // notification.CallNotification("SIMTripTracking/UpdateDeliveryRequest", Email, new PostEventData(), "DeliveryDriverArrived").GetAwaiter().GetResult();
                             }
                             if (TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower() || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower() || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_STARTED.ToString().ToLower())
                             {
@@ -433,9 +432,66 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
 
                 db.DeliveryRequestTracking.Add(SaveDeliveryRequest);
                 db.SaveChanges();
+
+                int DriverCancelationReasonId = -1;
+                int.TryParse(TrackInformationResponseobj.cancelation_reason, out DriverCancelationReasonId);
+
+                UpdateDeliveryRequest(deliveryRequest.ID, TrackInformationResponseobj.status, TrackInformationResponseobj.eta, !string.IsNullOrEmpty(TrackInformationResponseobj.cancelation_reason), TrackInformationResponseobj.cancelation_reason, DriverCancelationReasonId);
+
             }
 
 
+
+
+        }
+
+
+        private void UpdateDeliveryRequest(int id, string status, int ETA = -1, bool IsCanceledByDriver = false, string DriverCancelationReason = "", int DriverCancelationReasonId = -1)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                DeliveryRequest delivery = db.DeliveryRequest.FirstOrDefault(p => p.ID == id);
+                if (delivery != null)
+                {
+                    if (delivery.DriverComingDateTime == null && delivery.DriverArrivingETA == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING.ToString().ToLower())
+                    {
+                        delivery.DriverComingDateTime = DateTime.Now;
+
+                        if (ETA > 0)
+                        {
+                            delivery.DriverArrivingETA = DateTime.Now.AddSeconds(ETA);
+                        }
+
+                        delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverComing;
+                    }
+                    if (delivery.DriverHereDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower())
+                    {
+                        delivery.DriverHereDateTime = DateTime.Now;
+                        delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverHere;
+
+                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryDriverArrived");
+                    }
+                    if (delivery.TripEndedDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
+                    {
+                        delivery.TripEndedDateTime = DateTime.Now;
+                    }
+                    if (delivery.DriverCancelationTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && IsCanceledByDriver)
+                    {
+                        delivery.DriverCancelationTime = DateTime.Now;
+                        delivery.DeliveryClosingReason = (int)ClosingReason.CanceledByDriver;
+                        delivery.ClosedDateTime = DateTime.Now;
+                        delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Closed;
+                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryCancelledByDriver");
+                        if (!string.IsNullOrEmpty(DriverCancelationReason))
+                        {
+                            delivery.DriverCancelationReason = DriverCancelationReason;
+                            if (DriverCancelationReasonId != -1)
+                                delivery.DriverCancellationID = DriverCancelationReasonId;
+                        }
+                    }
+                    db.SaveChanges();
+                }
+            }
         }
     }
 }

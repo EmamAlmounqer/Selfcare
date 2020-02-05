@@ -292,6 +292,9 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator {
     public partial class TrackInformationResponse : LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.ResponseResult {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string cancelation_reasonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.DriverDetails driver_detailsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -305,6 +308,19 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.VehicleDetails vehicle_detailsField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string cancelation_reason {
+            get {
+                return this.cancelation_reasonField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.cancelation_reasonField, value) != true)) {
+                    this.cancelation_reasonField = value;
+                    this.RaisePropertyChanged("cancelation_reason");
+                }
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.DriverDetails driver_details {
@@ -1443,10 +1459,19 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=10)]
         public int SaveDeliveryRequestId;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=11)]
+        public string CustomerID;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=12)]
+        public string PackageDescription;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=13)]
+        public string PackageName;
+        
         public BookingsRequest() {
         }
         
-        public BookingsRequest(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId) {
+        public BookingsRequest(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, string CustomerID, string PackageDescription, string PackageName) {
             this.product_id = product_id;
             this.longitude = longitude;
             this.latitude = latitude;
@@ -1458,6 +1483,9 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator {
             this.operation = operation;
             this.bookingId = bookingId;
             this.SaveDeliveryRequestId = SaveDeliveryRequestId;
+            this.CustomerID = CustomerID;
+            this.PackageDescription = PackageDescription;
+            this.PackageName = PackageName;
         }
     }
     
@@ -1521,7 +1549,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator {
             return base.Channel.Bookings(request);
         }
         
-        public LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, out LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse TripInformation) {
+        public LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, string CustomerID, string PackageDescription, string PackageName, out LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse TripInformation) {
             LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.BookingsRequest inValue = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.BookingsRequest();
             inValue.product_id = product_id;
             inValue.longitude = longitude;
@@ -1534,6 +1562,9 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator {
             inValue.operation = operation;
             inValue.bookingId = bookingId;
             inValue.SaveDeliveryRequestId = SaveDeliveryRequestId;
+            inValue.CustomerID = CustomerID;
+            inValue.PackageDescription = PackageDescription;
+            inValue.PackageName = PackageName;
             LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.BookingsResponse1 retVal = ((LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.IDeliveryCommunicator)(this)).Bookings(inValue);
             TripInformation = retVal.TripInformation;
             return retVal.BookingsResult;

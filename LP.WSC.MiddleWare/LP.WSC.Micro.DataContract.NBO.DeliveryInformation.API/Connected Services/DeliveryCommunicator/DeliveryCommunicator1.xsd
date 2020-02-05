@@ -122,6 +122,7 @@
     <xs:complexContent mixed="false">
       <xs:extension base="tns:ResponseResult">
         <xs:sequence>
+          <xs:element minOccurs="0" name="cancelation_reason" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="driver_details" nillable="true" type="tns:DriverDetails" />
           <xs:element minOccurs="0" name="driver_location_details" nillable="true" type="tns:DriverLocationDetails" />
           <xs:element minOccurs="0" name="eta" type="xs:int" />
