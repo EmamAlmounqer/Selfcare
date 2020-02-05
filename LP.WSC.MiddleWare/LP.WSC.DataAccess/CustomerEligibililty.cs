@@ -26,6 +26,8 @@ namespace LP.WSC.DataAccess
         public string NationalityID { get; set; }
         public string CityID { get; set; }
         public Nullable<bool> IsEligibile { get; set; }
+        public Nullable<bool> IsEligibleForAbshe { get; set; }
+        public Nullable<bool> IsEligibleForAbsher { get; set; }
     
         public virtual CustomerEligibililty CustomerEligibililty1 { get; set; }
         public virtual CustomerEligibililty CustomerEligibililty2 { get; set; }

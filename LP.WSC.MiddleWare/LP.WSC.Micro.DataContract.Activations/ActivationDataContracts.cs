@@ -158,6 +158,7 @@ namespace LP.WSC.Micro.DataContract.Activations
         Disabled = 4,
         [EnumMember]
         Expired = 5,
+       
 
     }
 

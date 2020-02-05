@@ -28,11 +28,12 @@ namespace LP.WSC.Micro.Activation.API.v3
         private static int ExpectedTimeOfDelivery = Convert.ToInt32(ConfigurationManager.AppSettings["ExpectedTimeOfDeliveryInMin"]);
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static double ExpectedExpiryTimeOfAbsherInMin = Convert.ToDouble(ConfigurationManager.AppSettings["ExpectedExpiryTimeOfAbsherInMin"]);
-
+        private static bool IsEligibleForAbsher = Convert.ToBoolean(ConfigurationManager.AppSettings["IsEligibleForAbsher"]);
 
 
         public ModulesResponse Modules(bool IncludeCustomerData)
         {
+            Registration user = new Registration();
             AbsherDetails AbsherDetail = null;
             ESimDetails EsimDetail = null;
             List<FulfillmentPreRequisites> ListOfFulfillmentPreRequisites = new List<FulfillmentPreRequisites>();
@@ -50,6 +51,7 @@ namespace LP.WSC.Micro.Activation.API.v3
             bool isfulfilledForAbsher = false;
             bool isPlansPaid = false;
             bool isValidToken = true;
+            bool IsEligibleForAbsher = true;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
@@ -110,12 +112,11 @@ namespace LP.WSC.Micro.Activation.API.v3
                             isPlansPaid = db.ServicePayment.Any(x => x.ID == ifUserHadServicePaymentId.ServicePaymentId && x.IsConfirmed == true);
                         }
                         ListOfFulfillmentPreRequisites = db.FulfillmentPreRequisites.Select(x => x).ToList<FulfillmentPreRequisites>();
-                        Registration user = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
+                        user = db.Registration.Include("CustomerEligibililty").FirstOrDefault(p => p.ID == regId && p.IsActive);
 
                         List<Booked_Numbers> userbookedNumber = user.Booked_Numbers.Where(x => x.RegId == user.ID).ToList<Booked_Numbers>();
-                        if (tripInfo != null && tripInfo.status != null) DeliveryOperation = (int)eDelivery.SIMDelivered;
-                        else if (tripInfo.status != null && (tripInfo.status.ToUpper() == "UPCOMING") && !(userbookedNumber.Any(x => x.BookingStatus == 1))) DeliveryOperation = (int)eDelivery.DeliveryRequested;
-                        else if (!IsTripEnded && delivery != null && !(userbookedNumber.Any(x => x.BookingStatus == 1))) DeliveryOperation = (int)eDelivery.DeliveryInProgress;
+                        if (IsTripEnded && tripInfo != null && tripInfo.status == "TRIP_ENDED") DeliveryOperation = (int)eDelivery.SIMDelivered;
+                        else if (!IsTripEnded && delivery != null && tripInfo != null && tripInfo.status != "CANCELED") DeliveryOperation = (int)eDelivery.DeliveryInProgress;
                         else DeliveryOperation = (int)eDelivery.NoDelivery;
                         EsimDetail = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
                         AbsherDetail = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid);
@@ -137,6 +138,14 @@ namespace LP.WSC.Micro.Activation.API.v3
                     if (AbsherDetail == null) { AbsherDetail = new AbsherDetails(); }
                     else { isfulfilledForAbsher = true; }
 
+                    //-------------------------------------check Absher Status ------------------------------------------------------
+                    IsEligibleForAbsher = user.CustomerEligibililty.IsEligibleForAbsher ?? false;
+                    if (!IsEligibleForAbsher)
+                    {
+                        ActivationModules ModuleToHide = _activationModules.FirstOrDefault(x => x.Code == "FullD");
+                        _activationModules.Remove(ModuleToHide);
+                    }
+                    //---------------------------------------------------------------------------------------------------------------
                     foreach (var _activationModule in _activationModules)
                     {
                         LP.WSC.Micro.DataContract.Activations.modules _modules = new LP.WSC.Micro.DataContract.Activations.modules();
@@ -199,9 +208,11 @@ namespace LP.WSC.Micro.Activation.API.v3
                                         };
 
                                         if (isfulfilledForAbsher) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+
                                         else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
                                         //--------------------Absher Expired Check----------------------------
                                         if (AbsherDetail.ExpiryTime > DateTime.Now) { _fulfuilments.ModuleState = (int)eModuleState.Expired; }
+
                                     }
                                     else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery)
                                     {
@@ -282,6 +293,7 @@ namespace LP.WSC.Micro.Activation.API.v3
                                     else if (_fulfuilments.Id == (int)eFulfilment.Absher)
                                     {
                                         if (isfulfilledForAbsher) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+
                                         else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
                                     }
                                     else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery)
@@ -329,18 +341,21 @@ namespace LP.WSC.Micro.Activation.API.v3
 
                         if (_activationModuleFulfuilments.Select(x => x.ActivationModuleDependency) != null || _activationModuleFulfuilments.Select(x => x.ActivationModuleDependency).Count() != 0)
                         {
+                           
                             List<int> FullfilmentIds = new List<int>();
                             FullfilmentIds = listOfFulfuilments.Select(x => x.Id).ToList();
                             foreach (var _activationModuleFulfuilment in _activationModuleFulfuilments)
                             {
-                                List<ActivationModuleDependency> DependencyDetails = _activationModuleFulfuilment.ActivationModuleDependency.Where(x => FullfilmentIds.Contains(x.Module ?? 0)).ToList();
+                                bool IsActivatioModule = (_activationModule.ID == _activationModuleFulfuilment.ActivationModuleID);
+                                List<ActivationModuleDependency> DependencyDetails = new List<ActivationModuleDependency>();
+                               if(IsActivatioModule) DependencyDetails = _activationModuleFulfuilment.ActivationModuleDependency.Where(x => FullfilmentIds.Contains(x.Module ?? 0) && x.ModuleFulfuilmentsID == _activationModuleFulfuilment.Id).ToList();
                                 if (DependencyDetails != null && DependencyDetails.Count() != 0)
                                 {
                                     foreach (var DependencyDetail in DependencyDetails)
                                     {
                                         Fulfuilments DependencyFulfuilmentsDetails = listOfFulfuilments.FirstOrDefault(x => x.Id == DependencyDetail.Module);
                                         List<int> states = DependencyDetail.State.ToIntegerList();
-                                        Fulfuilments Dependent = listOfFulfuilments.FirstOrDefault(x => x.Id == DependencyDetail.ActivationModuleFulfuilments.ProcessFulfuilmentID);
+                                        Fulfuilments Dependent = listOfFulfuilments.FirstOrDefault(x => x.Id == DependencyDetail.ActivationModuleFulfuilments.ProcessFulfuilmentID );
                                         if (states.Contains(Dependent.ModuleState))
                                         {
                                             if (DependencyDetail.IsHidden == true)
@@ -348,6 +363,9 @@ namespace LP.WSC.Micro.Activation.API.v3
                                                 _modules.Fulfilments.Remove(DependencyFulfuilmentsDetails);
                                             }
                                             else { DependencyFulfuilmentsDetails.Mandatory = DependencyDetail.Mandatory ?? false; }
+
+                                            
+
                                         }
                                     }
 
@@ -355,7 +373,11 @@ namespace LP.WSC.Micro.Activation.API.v3
 
                             }
 
-
+                            if (!IsEligibleForAbsher)
+                            {
+                                Fulfuilments AbsherFulfuilments = listOfFulfuilments.FirstOrDefault(x => x.Id == (int)eFulfilment.Absher);
+                                _modules.Fulfilments.Remove(AbsherFulfuilments);
+                            }
                         }
 
                         //----------------------------------------------------------------------------------------------------------------------------------

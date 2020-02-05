@@ -210,6 +210,9 @@ namespace LP.WSC.Micro.CheckEligibility.API
                     {
                         if(UserDetails.CustomerEligibililty.IDType.Contains('1')) Result.IsEligible = true;
                         else Result.IsEligible = false;
+
+                        UserDetails.CustomerEligibililty.IsEligibleForAbsher = Result.IsEligible;
+                        db.SaveChanges();
                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return Result;
                     }

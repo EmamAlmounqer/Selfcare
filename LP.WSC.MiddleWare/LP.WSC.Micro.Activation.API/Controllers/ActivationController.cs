@@ -449,8 +449,9 @@ namespace LP.WSC.Micro.Activation.API.Controllers
         [HttpPost]
         public SelfActivationResponse Activation()
         {
+
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> {};
 
             SelfActivationResponse returnParam = new SelfActivationResponse();
             WebAPIResponse faildresponse;
