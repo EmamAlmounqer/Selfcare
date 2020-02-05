@@ -1,1 +1,1 @@
-﻿<%@ Application Codebehind="Global.asax.cs" Inherits="LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API.WebApiApplication" Language="C#" %>
+﻿<%@ Application Codebehind="Global.asax.cs" Inherits="LP.WSC.Micro.NBO.DeliveryInformation.API.WebApiApplication" Language="C#" %>

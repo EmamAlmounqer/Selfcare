@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.26430.15
+# Visual Studio 14
+VisualStudioVersion = 14.0.23107.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.DataAccess", "LP.WSC.DataAccess\LP.WSC.DataAccess.csproj", "{96215213-995D-4B4E-A81D-F3D983A5CAB0}"
 EndProject
@@ -877,10 +877,6 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "V2", "V2", "{70B8CBA8-E274-4A4A-89F8-78A44D38F737}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.AutoRechargeDetails.API.v2", "LP.WSC.Micro.AutoRechargeDetails.API.V2\LP.WSC.Micro.AutoRechargeDetails.API.v2.csproj", "{CDB81A78-A56D-4B38-87ED-62D472163016}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ActivationV3", "ActivationV3", "{B9848461-4D72-48A6-B9E3-58C5A15AE3FD}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.Activation.API.v3", "LP.WSC.Micro.Activation.API.v3\LP.WSC.Micro.Activation.API.v3.csproj", "{5D695F3D-8900-4025-A6DC-47937D03EA15}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -3920,18 +3916,6 @@ Global
 		{CDB81A78-A56D-4B38-87ED-62D472163016}.Release|x64.Build.0 = Release|Any CPU
 		{CDB81A78-A56D-4B38-87ED-62D472163016}.Release|x86.ActiveCfg = Release|Any CPU
 		{CDB81A78-A56D-4B38-87ED-62D472163016}.Release|x86.Build.0 = Release|Any CPU
-		{5D695F3D-8900-4025-A6DC-47937D03EA15}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{5D695F3D-8900-4025-A6DC-47937D03EA15}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{5D695F3D-8900-4025-A6DC-47937D03EA15}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{5D695F3D-8900-4025-A6DC-47937D03EA15}.Debug|x64.Build.0 = Debug|Any CPU
-		{5D695F3D-8900-4025-A6DC-47937D03EA15}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{5D695F3D-8900-4025-A6DC-47937D03EA15}.Debug|x86.Build.0 = Debug|Any CPU
-		{5D695F3D-8900-4025-A6DC-47937D03EA15}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{5D695F3D-8900-4025-A6DC-47937D03EA15}.Release|Any CPU.Build.0 = Release|Any CPU
-		{5D695F3D-8900-4025-A6DC-47937D03EA15}.Release|x64.ActiveCfg = Release|Any CPU
-		{5D695F3D-8900-4025-A6DC-47937D03EA15}.Release|x64.Build.0 = Release|Any CPU
-		{5D695F3D-8900-4025-A6DC-47937D03EA15}.Release|x86.ActiveCfg = Release|Any CPU
-		{5D695F3D-8900-4025-A6DC-47937D03EA15}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -4348,8 +4332,6 @@ Global
 		{6F71F8D9-C0A7-4E30-BDA4-E026F2E469D8} = {07A74367-50EE-4431-BD8E-C4110A70A482}
 		{70B8CBA8-E274-4A4A-89F8-78A44D38F737} = {07A74367-50EE-4431-BD8E-C4110A70A482}
 		{CDB81A78-A56D-4B38-87ED-62D472163016} = {70B8CBA8-E274-4A4A-89F8-78A44D38F737}
-		{B9848461-4D72-48A6-B9E3-58C5A15AE3FD} = {C583F5F3-30FD-4ACE-A413-7E3959AE242E}
-		{5D695F3D-8900-4025-A6DC-47937D03EA15} = {B9848461-4D72-48A6-B9E3-58C5A15AE3FD}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45

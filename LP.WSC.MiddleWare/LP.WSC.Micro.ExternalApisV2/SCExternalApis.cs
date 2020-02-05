@@ -103,7 +103,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			}
 		}
 
-		public SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int?, string>> plugins, int? numberOfUses, string code = "", int pageSize = 0, int pageIndex = 0)
+		public SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int?, string>> plugins, int? numberOfUses, string code = "", int pageSize = 0, int pageIndex = 0, string sortBy = "")
 		{
 			var outParam = new Dictionary<string, object>();
 			var param = new Dictionary<string, object> { { "plugins", plugins }, { "numberOfUses", numberOfUses }, { "code", code }, { "pageSize", pageSize }, { "pageIndex", pageIndex } };
@@ -112,7 +112,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			{
 				try
 				{
-					returnParam = ExternalApisOperation.SearchPromoCodes(plugins, numberOfUses, code, pageSize, pageIndex);
+					returnParam = ExternalApisOperation.SearchPromoCodes(plugins, numberOfUses, code, pageSize, pageIndex, sortBy);
 					outParam.Add("returnParam", returnParam);
 					audit.NotifyOutputParameters(outParam, "", "SearchPromoCodes");
 					return returnParam;

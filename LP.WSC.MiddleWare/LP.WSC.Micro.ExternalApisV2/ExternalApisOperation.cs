@@ -78,7 +78,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 					{
 						foreach (PromoCodeEditModel p in promoCodes)
 						{
-							PromoCode entity = new PromoCode { Status = 1, Code = p.Code, ExpiryDate = p.ExpiryDate, MaxNumberOfUses = p.NumberOfUses, PluginCode = p.PluginCode, PromoID = p.PluginID };
+							PromoCode entity = new PromoCode { Status = 1, Code = p.Code, ExpiryDate = p.ExpiryDate, MaxNumberOfUses = p.NumberOfUses, PluginCode = p.PluginCode, PromoID = p.PluginID, PromoTypeID = 1 };
 							db.PromoCode.Add(entity); p.ID = entity.ID;
 						}
 						db.SaveChanges(); scope.Complete();
@@ -128,7 +128,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return result;
 		}
 
-		public static SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int?, string>> plugins, int? numberOfUses, string code, int pageSize, int pageIndex)
+		public static SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int?, string>> plugins, int? numberOfUses, string code, int pageSize, int pageIndex, string sortBy)
 		{
 			SearchPromoCodesResponse result = new SearchPromoCodesResponse();
 			using (WSCEntities context = new WSCEntities())
@@ -136,13 +136,25 @@ namespace LP.WSC.Micro.ExternalApisV2
 				IQueryable<PromoCode> query = context.PromoCode;
 				if (plugins != null && plugins.Count > 0)
 				{
-					List<int> promoIDs = new List<int>(); List<string> pluginCodes = new List<string>();
+					List<Expression<Func<PromoCode, bool>>> predicates = new List<Expression<Func<PromoCode, bool>>>();
 					foreach (Tuple<int?, string> tuple in plugins)
 					{
-						if (tuple.Item1.HasValue) promoIDs.Add(tuple.Item1.Value);
-						if (!string.IsNullOrEmpty(tuple.Item2)) pluginCodes.Add(tuple.Item2);
+						if (tuple.Item1.HasValue && !string.IsNullOrEmpty(tuple.Item2)) predicates.Add(x => x.PromoID == tuple.Item1.Value && x.PluginCode == tuple.Item2);
+						else if (!tuple.Item1.HasValue && !string.IsNullOrEmpty(tuple.Item2)) predicates.Add(x => x.PluginCode == tuple.Item2);
+						else if (tuple.Item1.HasValue && string.IsNullOrEmpty(tuple.Item2)) predicates.Add(x => x.PromoID == tuple.Item1.Value);
 					}
-					query = query.Where(x => pluginCodes.Contains(x.PluginCode) || promoIDs.Contains(x.PromoID));
+					if (predicates.Count > 0)
+					{
+						Expression<Func<PromoCode, bool>> firstPredicate = predicates[0];
+						if (predicates.Count > 1)
+						{
+							for (int i = 1; i < predicates.Count; i++)
+							{
+								firstPredicate = Expression.Lambda<Func<PromoCode, bool>>(Expression.Or(firstPredicate.Body, new ExpressionParameterReplacer(predicates[i].Parameters, firstPredicate.Parameters).Visit(predicates[i].Body)), firstPredicate.Parameters);
+							}
+						}
+						query = query.Where(firstPredicate);
+					}
 				}
 				if (numberOfUses.HasValue)
 				{
@@ -157,6 +169,68 @@ namespace LP.WSC.Micro.ExternalApisV2
 				{
 					query = query.Skip(pageSize * pageIndex).Take(pageSize);
 				}
+				if (!string.IsNullOrEmpty(sortBy))
+				{
+					var sortingArray = sortBy.Split(new[] { '_' }, StringSplitOptions.RemoveEmptyEntries);
+					if (sortingArray.Length < 1 || sortingArray.Length > 2)
+					{
+						query = query.OrderByDescending(r => r.ID);
+					}
+					else
+					{
+						switch (sortingArray[0].ToLower())
+						{
+							case "id":
+								if (sortingArray.Length == 1 || sortingArray[1].ToLower() == "asc")
+								{
+									query = query.OrderBy(r => r.ID);
+								}
+								else if (sortingArray.Length == 2 || sortingArray[1].ToLower() == "desc")
+								{
+									query = query.OrderByDescending(r => r.ID);
+								}
+								break;
+
+							case "expirydate":
+								if (sortingArray.Length == 1 || sortingArray[1].ToLower() == "asc")
+								{
+									query = query.OrderBy(r => r.ExpiryDate);
+								}
+								else if (sortingArray.Length == 2 || sortingArray[1].ToLower() == "desc")
+								{
+									query = query.OrderByDescending(r => r.ExpiryDate);
+								}
+								break;
+
+							case "status":
+								if (sortingArray.Length == 1 || sortingArray[1].ToLower() == "asc")
+								{
+									query = query.OrderBy(r => r.Status);
+								}
+								else if (sortingArray.Length == 2 || sortingArray[1].ToLower() == "desc")
+								{
+									query = query.OrderByDescending(r => r.Status);
+								}
+								break;
+
+							case "maxnumberofuses":
+								if (sortingArray.Length == 1 || sortingArray[1].ToLower() == "asc")
+								{
+									query = query.OrderBy(r => r.MaxNumberOfUses);
+								}
+								else if (sortingArray.Length == 2 || sortingArray[1].ToLower() == "desc")
+								{
+									query = query.OrderByDescending(r => r.MaxNumberOfUses);
+								}
+								break;
+
+							default:
+								query = query.OrderByDescending(r => r.ID);
+								break;
+						}
+					}
+				}
+
 				result.PromoCodes = query.ToList().Select(a => new PromoCodeModel
 				{
 					Code = a.Code,
