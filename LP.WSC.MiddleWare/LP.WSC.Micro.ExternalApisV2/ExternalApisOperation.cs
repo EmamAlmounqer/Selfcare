@@ -6,13 +6,39 @@ using LP.WSC.Micro.DataContact.ExternalApis;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Transactions;
 
 namespace LP.WSC.Micro.ExternalApisV2
 {
-	public class ExternalApisOperation
+	public static class ExternalApisOperation
 	{
-		public SavePromoCodesResponse SavePromoCodes(List<PromoCodeEditModel> promoCodes)
+		public static GetPromoCodeResponse GetPromoCodeByID(int id)
+		{
+			GetPromoCodeResponse result = new GetPromoCodeResponse();
+			using (WSCEntities context = new WSCEntities())
+			{
+				PromoCode a = context.PromoCode.Where(x => x.ID == id).FirstOrDefault();
+				if (a != null)
+				{
+					result.PromoCode = new PromoCodeModel
+					{
+						Code = a.Code,
+						ExpiryDate = a.ExpiryDate,
+						ID = a.ID,
+						NumberOfUses = a.MaxNumberOfUses,
+						PluginCode = a.PluginCode,
+						PluginID = a.PromoID,
+						StatusID = a.Status,
+						StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status)
+					};
+				}
+			}
+			result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+			return result;
+		}
+
+		public static SavePromoCodesResponse SavePromoCodes(List<PromoCodeEditModel> promoCodes)
 		{
 			SavePromoCodesResponse result = new SavePromoCodesResponse();
 			if (promoCodes == null || promoCodes.Count == 0)
@@ -52,8 +78,8 @@ namespace LP.WSC.Micro.ExternalApisV2
 					{
 						foreach (PromoCodeEditModel p in promoCodes)
 						{
-							PromoCode entity = new PromoCode { Status = 1, Code = p.Code, ExpiryDate = p.ExpiryDate, MaxNumberOfUses = p.NumberOfUses, PluginCode = p.PluginCode, PromoID = p.PluginID };
-							db.PromoCode.Add(entity);
+							PromoCode entity = new PromoCode { Status = 1, Code = p.Code, ExpiryDate = p.ExpiryDate, MaxNumberOfUses = p.NumberOfUses, PluginCode = p.PluginCode, PromoID = p.PluginID, PromoTypeID = 1 };
+							db.PromoCode.Add(entity); p.ID = entity.ID;
 						}
 						db.SaveChanges(); scope.Complete();
 						result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -64,10 +90,14 @@ namespace LP.WSC.Micro.ExternalApisV2
 					result.Response = (new ValidationMsg())[ResponseCode.ThereAreDuplicatedPromoCodes].Result;
 				}
 			}
+			if (result.Response.IsSuccess == true)
+			{
+				result.InsertedCodes = promoCodes;
+			}
 			return result;
 		}
 
-		public booleanResult EditPromoCode(PromoCodeEditModel promoCode)
+		public static booleanResult EditPromoCode(PromoCodeEditModel promoCode)
 		{
 			booleanResult result = new booleanResult();
 			using (WSCEntities db = new WSCEntities())
@@ -98,15 +128,33 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return result;
 		}
 
-		public SearchPromoCodesResponse SearchPromoCodes(int? pluginID, int? numberOfUses, string code, string pluginCode, int pageSize, int pageIndex)
+		public static SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int?, string>> plugins, int? numberOfUses, string code, int pageSize, int pageIndex, string sortBy)
 		{
 			SearchPromoCodesResponse result = new SearchPromoCodesResponse();
 			using (WSCEntities context = new WSCEntities())
 			{
 				IQueryable<PromoCode> query = context.PromoCode;
-				if (pluginID.HasValue)
+				if (plugins != null && plugins.Count > 0)
 				{
-					query = query.Where(x => x.PromoID == pluginID.Value);
+					List<Expression<Func<PromoCode, bool>>> predicates = new List<Expression<Func<PromoCode, bool>>>();
+					foreach (Tuple<int?, string> tuple in plugins)
+					{
+						if (tuple.Item1.HasValue && !string.IsNullOrEmpty(tuple.Item2)) predicates.Add(x => x.PromoID == tuple.Item1.Value && x.PluginCode == tuple.Item2);
+						else if (!tuple.Item1.HasValue && !string.IsNullOrEmpty(tuple.Item2)) predicates.Add(x => x.PluginCode == tuple.Item2);
+						else if (tuple.Item1.HasValue && string.IsNullOrEmpty(tuple.Item2)) predicates.Add(x => x.PromoID == tuple.Item1.Value);
+					}
+					if (predicates.Count > 0)
+					{
+						Expression<Func<PromoCode, bool>> firstPredicate = predicates[0];
+						if (predicates.Count > 1)
+						{
+							for (int i = 1; i < predicates.Count; i++)
+							{
+								firstPredicate = Expression.Lambda<Func<PromoCode, bool>>(Expression.Or(firstPredicate.Body, new ExpressionParameterReplacer(predicates[i].Parameters, firstPredicate.Parameters).Visit(predicates[i].Body)), firstPredicate.Parameters);
+							}
+						}
+						query = query.Where(firstPredicate);
+					}
 				}
 				if (numberOfUses.HasValue)
 				{
@@ -116,15 +164,73 @@ namespace LP.WSC.Micro.ExternalApisV2
 				{
 					query = query.Where(x => x.Code.ToLower() == code.ToLower());
 				}
-				if (!string.IsNullOrEmpty(pluginCode))
-				{
-					query = query.Where(x => x.PluginCode.ToLower() == pluginCode.ToLower());
-				}
 				query = query.OrderBy(x => x.Code);
 				if (pageSize > 0)
 				{
 					query = query.Skip(pageSize * pageIndex).Take(pageSize);
 				}
+				if (!string.IsNullOrEmpty(sortBy))
+				{
+					var sortingArray = sortBy.Split(new[] { '_' }, StringSplitOptions.RemoveEmptyEntries);
+					if (sortingArray.Length < 1 || sortingArray.Length > 2)
+					{
+						query = query.OrderByDescending(r => r.ID);
+					}
+					else
+					{
+						switch (sortingArray[0].ToLower())
+						{
+							case "id":
+								if (sortingArray.Length == 1 || sortingArray[1].ToLower() == "asc")
+								{
+									query = query.OrderBy(r => r.ID);
+								}
+								else if (sortingArray.Length == 2 || sortingArray[1].ToLower() == "desc")
+								{
+									query = query.OrderByDescending(r => r.ID);
+								}
+								break;
+
+							case "expirydate":
+								if (sortingArray.Length == 1 || sortingArray[1].ToLower() == "asc")
+								{
+									query = query.OrderBy(r => r.ExpiryDate);
+								}
+								else if (sortingArray.Length == 2 || sortingArray[1].ToLower() == "desc")
+								{
+									query = query.OrderByDescending(r => r.ExpiryDate);
+								}
+								break;
+
+							case "status":
+								if (sortingArray.Length == 1 || sortingArray[1].ToLower() == "asc")
+								{
+									query = query.OrderBy(r => r.Status);
+								}
+								else if (sortingArray.Length == 2 || sortingArray[1].ToLower() == "desc")
+								{
+									query = query.OrderByDescending(r => r.Status);
+								}
+								break;
+
+							case "maxnumberofuses":
+								if (sortingArray.Length == 1 || sortingArray[1].ToLower() == "asc")
+								{
+									query = query.OrderBy(r => r.MaxNumberOfUses);
+								}
+								else if (sortingArray.Length == 2 || sortingArray[1].ToLower() == "desc")
+								{
+									query = query.OrderByDescending(r => r.MaxNumberOfUses);
+								}
+								break;
+
+							default:
+								query = query.OrderByDescending(r => r.ID);
+								break;
+						}
+					}
+				}
+
 				result.PromoCodes = query.ToList().Select(a => new PromoCodeModel
 				{
 					Code = a.Code,
@@ -134,14 +240,14 @@ namespace LP.WSC.Micro.ExternalApisV2
 					PluginCode = a.PluginCode,
 					PluginID = a.PromoID,
 					StatusID = a.Status,
-					StatusText= Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status)
-			}).ToList();
+					StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status)
+				}).ToList();
 			}
 			result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 			return result;
 		}
 
-		public BookedNumberResponseV2 GetUserBookedNumbersV2(string Email)
+		public static BookedNumberResponseV2 GetUserBookedNumbersV2(string Email)
 		{
 			BookedNumberResponseV2 Response = new BookedNumberResponseV2();
 			ExternalApis ExternalApisObj = new ExternalApis();
@@ -158,7 +264,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return Response;
 		}
 
-		public CustomerDetailsResponse GetCustomerDetails(string Email)
+		public static CustomerDetailsResponse GetCustomerDetails(string Email)
 		{
 			CustomerDetailsResponse Response = new CustomerDetailsResponse();
 			ExternalApis ExternalApisObj = new ExternalApis();
@@ -180,7 +286,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return Response;
 		}
 
-		public GetEmailByMsisdinResponse GetEmailByMsisdin(string MSISDN)
+		public static GetEmailByMsisdinResponse GetEmailByMsisdin(string MSISDN)
 		{
 			GetEmailByMsisdinResponse booleanResultobj = new GetEmailByMsisdinResponse();
 			ExternalApis ExternalApisObj = new ExternalApis();
@@ -197,7 +303,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return booleanResultobj;
 		}
 
-		public booleanResult CancelCommitedNumber(string MSISDN)
+		public static booleanResult CancelCommitedNumber(string MSISDN)
 		{
 			booleanResult booleanResultobj = new booleanResult();
 			ExternalApis ExternalApisObj = new ExternalApis();
@@ -219,7 +325,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return booleanResultobj;
 		}
 
-		public booleanResult TerminationAccount(string email, string terminationReason = "")
+		public static booleanResult TerminationAccount(string email, string terminationReason = "")
 		{
 			booleanResult Response = new booleanResult();
 			ExternalApis ExternalApisObj = new ExternalApis();
@@ -244,7 +350,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return Response;
 		}
 
-		public CustomerScheduledActionResponse GetCustomerScheduledActions(string email)
+		public static CustomerScheduledActionResponse GetCustomerScheduledActions(string email)
 		{
 			CustomerScheduledActionResponse customerScheduledActionObj = new CustomerScheduledActionResponse();
 			ResponseCode responseCode = new ResponseCode(); ExternalApis ExternalApisObj = new ExternalApis();
@@ -253,7 +359,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return customerScheduledActionObj;
 		}
 
-		public booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, string autoResumePlanDate)
+		public static booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, string autoResumePlanDate)
 		{
 			booleanResult booleanResultObj = new booleanResult();
 			ResponseCode responseCode = new ResponseCode(); ExternalApis ExternalApisObj = new ExternalApis();
@@ -269,7 +375,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 		/// </summary>
 		/// <param name="email">Email</param>
 		/// <returns>Registered customer info</returns>
-		public GetRegistrationInfoResponse GetRegistrationInfo(string email)
+		public static GetRegistrationInfoResponse GetRegistrationInfo(string email)
 		{
 			var responseCode = new ResponseCode();
 			var externalApi = new ExternalApis();
@@ -283,7 +389,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 		/// </summary>
 		/// <param name="msisdn">Phone number</param>
 		/// <returns>Phone number info</returns>
-		public GetNumberInfoResponse GetNumberInfo(string msisdn)
+		public static GetNumberInfoResponse GetNumberInfo(string msisdn)
 		{
 			var responseCode = new ResponseCode();
 			var externalApi = new ExternalApis();
@@ -299,7 +405,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 		/// <param name="msisdn">Phone number</param>
 		/// <param name="vanityLevel">Vanity level</param>
 		/// <returns>Reservation response</returns>
-		public ReserveNumberResponse ReserveNumber(string email, string msisdn, int vanityLevel)
+		public static ReserveNumberResponse ReserveNumber(string email, string msisdn, int vanityLevel)
 		{
 			var responseCode = new ResponseCode();
 			var externalApi = new ExternalApis();
@@ -311,7 +417,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return response;
 		}
 
-		public TerminationAccounts TerminationAccounts(List<AccountDetails> accounts)
+		public static TerminationAccounts TerminationAccounts(List<AccountDetails> accounts)
 		{
 			var externalApi = new ExternalApis();
 			TerminationAccounts response = new TerminationAccounts();
@@ -320,7 +426,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return response;
 		}
 
-		public booleanResult CancelReservation(string MSISDN)
+		public static booleanResult CancelReservation(string MSISDN)
 		{
 			var responseCode = new ResponseCode();
 			var externalApi = new ExternalApis();
@@ -332,7 +438,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return response;
 		}
 
-		public void OnbordingRefund(string email)
+		public static void OnbordingRefund(string email)
 		{
 			LP.WSC.Core.Integration.CAS_ServicesIntegration CAS_ServicesIntegrationobj = new Core.Integration.CAS_ServicesIntegration();
 			Core.CASService.BusinessBaseResponse NumberChangeResult = null;
@@ -384,7 +490,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			}
 		}
 
-		public booleanResult ChangeEmail(string OldEmail, string NewEmail)
+		public static booleanResult ChangeEmail(string OldEmail, string NewEmail)
 		{
 			booleanResult booleanResultobj = new booleanResult();
 			ExternalApis ExternalApisObj = new ExternalApis();
@@ -425,7 +531,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return booleanResultobj;
 		}
 
-		public booleanResult CancelInitialReservation(string MSISDN, string Email)
+		public static booleanResult CancelInitialReservation(string MSISDN, string Email)
 		{
 			booleanResult response = new booleanResult();
 			var responseCode = new ResponseCode();
@@ -435,7 +541,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return response;
 		}
 
-		public booleanResult ExtendNumberReservation(string MSISDN, string Email, int ExtensionPeriodinDays)
+		public static booleanResult ExtendNumberReservation(string MSISDN, string Email, int ExtensionPeriodinDays)
 		{
 			booleanResult response = new booleanResult();
 			var responseCode = new ResponseCode();
@@ -445,7 +551,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return response;
 		}
 
-		public BookedNumberResponseV2 GetAllUserBookedNumbers(string Email)
+		public static BookedNumberResponseV2 GetAllUserBookedNumbers(string Email)
 		{
 			BookedNumberResponseV2 Response = new BookedNumberResponseV2();
 			ExternalApis ExternalApisObj = new ExternalApis();
@@ -462,7 +568,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return Response;
 		}
 
-		public booleanResult ReBookExpiredNumber(string expiredNumber, string email, int extensionPeriodinDays)
+		public static booleanResult ReBookExpiredNumber(string expiredNumber, string email, int extensionPeriodinDays)
 		{
 			booleanResult response = new booleanResult();
 			var responseCode = new ResponseCode();
@@ -470,6 +576,44 @@ namespace LP.WSC.Micro.ExternalApisV2
 			response = externalApi.ReBookExpiredNumber(expiredNumber, email, extensionPeriodinDays);
 
 			return response;
+		}
+
+		/// <summary>
+		/// Getting a credit cards ids by emails
+		/// </summary>
+		/// <param name="emails">Emails for searching</param>
+		/// <returns></returns>
+		public static GetCreditCardIDsByEmailsResponse GetCreditCardIDsByEmails(List<string> emails)
+		{
+			var externalApis = new ExternalApis();
+			var creditCardIDsWithEmails = externalApis.GetCreditCardIDsByEmails(emails);
+			var response = new GetCreditCardIDsByEmailsResponse()
+			{
+				CreditCardIDs = creditCardIDsWithEmails,
+				Response = new ValidationMsg()[ResponseCode.Success].Result
+			};
+			return response;
+		}
+
+		public static booleanResult CancelScheduledActions(string email, eScheduledAction ScheduledAction)
+		{
+			booleanResult booleanResultobj = new booleanResult();
+			ExternalApis ExternalApisObj = new ExternalApis();
+			int responseCode = -1;
+			responseCode = ExternalApisObj.CancelScheduledActions(email, ScheduledAction);
+			if (responseCode == 0)
+			{
+				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+			}
+			else if (responseCode == -2)
+			{
+				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+			}
+			else
+			{
+				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+			}
+			return booleanResultobj;
 		}
 	}
 }

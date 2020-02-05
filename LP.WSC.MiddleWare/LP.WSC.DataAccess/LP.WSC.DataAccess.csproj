@@ -93,6 +93,9 @@
     <Compile Include="AccountStatementPDFValue.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ActivationModuleDependency.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="ActivationModuleFulfuilments.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -238,6 +241,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="CustomerPreferencesLogs.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CustomerPromoCodes.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="CustomerSurvey.cs">
@@ -526,6 +532,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="PromotionType.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PromoType.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -840,6 +849,8 @@
       <DependentUpon>WSCModel.edmx</DependentUpon>
       <LastGenOutput>WSCModel1.cs</LastGenOutput>
     </Content>
+    <Content Include="_DBChangesScripts\data.sql" />
+    <Content Include="_DBChangesScripts\schema.sql" />
     <Content Include="_DWHStagingData.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>_DWHStagingData.edmx</DependentUpon>

@@ -31,7 +31,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AccessType> AccessType { get; set; }
         public virtual DbSet<AccountStatementHistory> AccountStatementHistory { get; set; }
         public virtual DbSet<AccountStatementPDFValue> AccountStatementPDFValue { get; set; }
-        public virtual DbSet<ActivationModuleFulfuilments> ActivationModuleFulfuilments { get; set; }
         public virtual DbSet<ActivationModules> ActivationModules { get; set; }
         public virtual DbSet<AddOn> AddOn { get; set; }
         public virtual DbSet<AddOnDetails> AddOnDetails { get; set; }
@@ -128,7 +127,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Preference> Preference { get; set; }
         public virtual DbSet<Prepaid20150409> Prepaid20150409 { get; set; }
         public virtual DbSet<ProcessFulfuilments> ProcessFulfuilments { get; set; }
-        public virtual DbSet<PromoCode> PromoCode { get; set; }
         public virtual DbSet<PromoStatus> PromoStatus { get; set; }
         public virtual DbSet<PromotionHistory> PromotionHistory { get; set; }
         public virtual DbSet<PromotionType> PromotionType { get; set; }
@@ -215,5 +213,9 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<PromoDiscountType> PromoDiscountType { get; set; }
         public virtual DbSet<PromoEligibilityType> PromoEligibilityType { get; set; }
         public virtual DbSet<PromotionalAds> PromotionalAds { get; set; }
+        public virtual DbSet<CustomerPromoCodes> CustomerPromoCodes { get; set; }
+        public virtual DbSet<PromoType> PromoType { get; set; }
+        public virtual DbSet<PromoCode> PromoCode { get; set; }
+        public virtual DbSet<ActivationModuleFulfuilments> ActivationModuleFulfuilments { get; set; }
     }
 }

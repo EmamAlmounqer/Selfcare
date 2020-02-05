@@ -1213,7 +1213,7 @@ namespace LP.WSC.Micro.Family
                 //----------------Extra Check on the Number if it Reserve for the Account or not -----------------------------------------
                 using (WSCEntities db = new WSCEntities())
                 {
-                    Booked_Numbers bookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.BookingStatus == 0);
+                    Booked_Numbers bookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                     if (bookedNumberDetails != null)
                     {
                         if (bookedNumberDetails.RegId != MainAccountRegId)

@@ -4,14 +4,13 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="57">
+      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="74">
         <EntityTypeShape EntityType="WSCModel.AbsherDetails" Width="1.5" PointX="0.75" PointY="9.75" />
         <EntityTypeShape EntityType="WSCModel.Access" Width="1.5" PointX="12.75" PointY="50.625" />
         <EntityTypeShape EntityType="WSCModel.AccessOption" Width="1.5" PointX="8.25" PointY="44.125" />
         <EntityTypeShape EntityType="WSCModel.AccessType" Width="1.5" PointX="10.5" PointY="44" />
         <EntityTypeShape EntityType="WSCModel.AccountStatementHistory" Width="1.5" PointX="12.75" PointY="44.875" />
         <EntityTypeShape EntityType="WSCModel.AccountStatementPDFValue" Width="1.5" PointX="10.75" PointY="4.75" />
-        <EntityTypeShape EntityType="WSCModel.ActivationModuleFulfuilments" Width="1.5" PointX="2.75" PointY="11.75" />
         <EntityTypeShape EntityType="WSCModel.ActivationModules" Width="1.5" PointX="4.75" PointY="11.75" />
         <EntityTypeShape EntityType="WSCModel.AddOn" Width="1.5" PointX="12.75" PointY="108.75" />
         <EntityTypeShape EntityType="WSCModel.AddOnDetails" Width="1.5" PointX="15" PointY="108.875" />
@@ -108,7 +107,6 @@
         <EntityTypeShape EntityType="WSCModel.Preference" Width="1.5" PointX="22.75" PointY="20.75" />
         <EntityTypeShape EntityType="WSCModel.Prepaid20150409" Width="1.5" PointX="2.75" PointY="23.75" />
         <EntityTypeShape EntityType="WSCModel.ProcessFulfuilments" Width="1.5" PointX="22.75" PointY="23.75" />
-        <EntityTypeShape EntityType="WSCModel.PromoCode" Width="1.5" PointX="5.25" PointY="57.375" />
         <EntityTypeShape EntityType="WSCModel.PromoStatus" Width="1.5" PointX="24.75" PointY="0.75" />
         <EntityTypeShape EntityType="WSCModel.PromotionHistory" Width="1.5" PointX="13.5" PointY="57.75" />
         <EntityTypeShape EntityType="WSCModel.PromotionType" Width="1.5" PointX="2.75" PointY="5.75" />
@@ -197,7 +195,6 @@
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_IDType" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Nationality" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PaymentTransactions" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PromoCode" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Registration" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ReservationStatus" />
@@ -253,8 +250,6 @@
         <AssociationConnector Association="WSCModel.FK_SubscribBillingTransaction_PaymentTransactions" />
         <AssociationConnector Association="WSCModel.FK_PlanTransactionHistory_Registration" />
         <AssociationConnector Association="WSCModel.FK_PayPostPaidBillLog_RechargServicestatus" />
-        <AssociationConnector Association="WSCModel.FK_PromotionHistory_PromoCode" />
-        <AssociationConnector Association="WSCModel.FK_Registration_PromoCode" />
         <AssociationConnector Association="WSCModel.FK_RedemptionType_RedemptionType" />
         <AssociationConnector Association="WSCModel.FK_Recurrent_Registration" />
         <AssociationConnector Association="WSCModel.FK_RecurrentTransaction_Recurrent" />
@@ -315,7 +310,14 @@
         <AssociationConnector Association="WSCModel.FK_ProAdsParams_PromotionalAds" />
         <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoDiscount" />
         <AssociationConnector Association="WSCModel.FK_PromoDiscount_PromoEligibilityType" />
-      </Diagram>
+        <EntityTypeShape EntityType="WSCModel.CustomerPromoCodes" Width="1.5" PointX="7.5" PointY="72.125" />
+        <EntityTypeShape EntityType="WSCModel.PromoType" Width="1.5" PointX="3" PointY="58.375" />
+        <EntityTypeShape EntityType="WSCModel.PromoCode" Width="1.5" PointX="5.25" PointY="57.625" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PromoCode" />
+        <AssociationConnector Association="WSCModel.FK_CustomerPromoCodes_PromoCode" />
+        <AssociationConnector Association="WSCModel.FK_PromoCode_PromoType" />
+        <EntityTypeShape EntityType="WSCModel.ActivationModuleFulfuilments" Width="1.5" PointX="5.375" PointY="23.75" />
+        </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
 </edmx:Edmx>
