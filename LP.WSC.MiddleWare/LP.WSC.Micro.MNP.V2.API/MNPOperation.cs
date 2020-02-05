@@ -175,7 +175,15 @@ namespace LP.WSC.Micro.MNP.V2.API
                             }
                             else if (process.ToLower() == "family")
                             {
-                                process = "family_new_email_onboarding";
+                                if(UserRegistration.ID == regId)
+                                {
+                                    process = "family_same_email_onboarding";
+                                }
+                                else
+                                {
+                                    process = "family_new_email_onboarding";
+                                }
+                               
                             }
                             else
                             {

@@ -164,7 +164,7 @@ namespace LP.WSC.Micro.CheckEligibility.API
                                 checkEligibility = client.CheckEligibilityService(new ActivationService.EligibilityServiceRequest { IDNumber = IDNumber, IDType = IDType, NationalityCode = NationalityID, SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid });
                                 Result.IsEligible = checkEligibility.IsEligible;
                                 UserRegistration.CustomerEligibililty.IsEligibile = checkEligibility.IsEligible;
-                                
+
                                 db.SaveChanges();
                                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Result;
@@ -193,6 +193,39 @@ namespace LP.WSC.Micro.CheckEligibility.API
                     return Result;
                 }
 
+            }
+        }
+
+        public IsEligibleForAbsherResponse IsEligibleForAbsher()
+        {
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            IsEligibleForAbsherResponse Result = new IsEligibleForAbsherResponse();
+
+            if (regId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
+                    if(UserDetails.CustomerEligibililty!=null)
+                    {
+                        if(UserDetails.CustomerEligibililty.IDType.Contains('1')) Result.IsEligible = true;
+                        else Result.IsEligible = false;
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Result;
+                    }
+                    else
+                    {
+                        Result.IsEligible = false;
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Result;
+                    }
+                }
+
+            }
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
             }
         }
     }

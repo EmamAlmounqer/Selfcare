@@ -68,6 +68,17 @@ warning 6002: The table/view 'VMWSC.dbo.AccessTypeOptions' does not have a prima
           <Property Name="ValueEN" Type="varchar" MaxLength="100" />
           <Property Name="ValueAR" Type="nvarchar" MaxLength="100" />
         </EntityType>
+        <EntityType Name="ActivationModuleDependency">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Module" Type="int" />
+          <Property Name="State" Type="nchar" MaxLength="10" />
+          <Property Name="Mandatory" Type="bit" />
+          <Property Name="IsHidden" Type="bit" />
+          <Property Name="ModuleFulfuilmentsID" Type="int" Nullable="false" />
+        </EntityType>
         <EntityType Name="ActivationModuleFulfuilments">
           <Key>
             <PropertyRef Name="Id" />
@@ -2351,6 +2362,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments1">
+          <End Role="ActivationModuleFulfuilments" Type="Self.ActivationModuleFulfuilments" Multiplicity="1" />
+          <End Role="ActivationModuleDependency" Type="Self.ActivationModuleDependency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ActivationModuleFulfuilments">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ActivationModuleDependency">
+              <PropertyRef Name="ModuleFulfuilmentsID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_AddOn_AddOn">
           <End Role="AddOnType" Type="Self.AddOnType" Multiplicity="1" />
           <End Role="AddOn" Type="Self.AddOn" Multiplicity="*" />
@@ -3618,6 +3641,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="AccessType" EntityType="Self.AccessType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AccountStatementHistory" EntityType="Self.AccountStatementHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AccountStatementPDFValue" EntityType="Self.AccountStatementPDFValue" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ActivationModuleDependency" EntityType="Self.ActivationModuleDependency" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ActivationModuleFulfuilments" EntityType="Self.ActivationModuleFulfuilments" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ActivationModules" EntityType="Self.ActivationModules" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AddOn" EntityType="Self.AddOn" Schema="dbo" store:Type="Tables" />
@@ -3933,6 +3957,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_AccountStatementHistory_Registration" Association="Self.FK_AccountStatementHistory_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="AccountStatementHistory" EntitySet="AccountStatementHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments1" Association="Self.FK_ActivationModuleDependency_ActivationModuleFulfuilments1">
+            <End Role="ActivationModuleFulfuilments" EntitySet="ActivationModuleFulfuilments" />
+            <End Role="ActivationModuleDependency" EntitySet="ActivationModuleDependency" />
           </AssociationSet>
           <AssociationSet Name="FK_AddOn_AddOn" Association="Self.FK_AddOn_AddOn">
             <End Role="AddOnType" EntitySet="AddOnType" />
@@ -5032,6 +5060,11 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="PromoCode" EntitySet="PromoCode" />
           </AssociationSet>
           <EntitySet Name="ActivationModuleFulfuilments" EntityType="WSCModel.ActivationModuleFulfuilments" />
+          <EntitySet Name="ActivationModuleDependency" EntityType="WSCModel.ActivationModuleDependency" />
+          <AssociationSet Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments1" Association="WSCModel.FK_ActivationModuleDependency_ActivationModuleFulfuilments1">
+            <End Role="ActivationModuleFulfuilments" EntitySet="ActivationModuleFulfuilments" />
+            <End Role="ActivationModuleDependency" EntitySet="ActivationModuleDependency" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -8931,7 +8964,32 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="ActivationModuleID" Type="Int32" Nullable="false" />
           <Property Name="ProcessFulfuilmentID" Type="Int32" Nullable="false" />
           <Property Name="IsMandotry" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="ActivationModuleDependency" Relationship="WSCModel.FK_ActivationModuleDependency_ActivationModuleFulfuilments1" FromRole="ActivationModuleFulfuilments" ToRole="ActivationModuleDependency" />
         </EntityType>
+        <EntityType Name="ActivationModuleDependency">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Module" Type="Int32" />
+          <Property Name="State" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="Mandatory" Type="Boolean" />
+          <Property Name="IsHidden" Type="Boolean" />
+          <Property Name="ModuleFulfuilmentsID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="ActivationModuleFulfuilments" Relationship="WSCModel.FK_ActivationModuleDependency_ActivationModuleFulfuilments1" FromRole="ActivationModuleDependency" ToRole="ActivationModuleFulfuilments" />
+        </EntityType>
+        <Association Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments1">
+          <End Type="WSCModel.ActivationModuleFulfuilments" Role="ActivationModuleFulfuilments" Multiplicity="1" />
+          <End Type="WSCModel.ActivationModuleDependency" Role="ActivationModuleDependency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ActivationModuleFulfuilments">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ActivationModuleDependency">
+              <PropertyRef Name="ModuleFulfuilmentsID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -11354,6 +11412,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="ProcessFulfuilmentID" ColumnName="ProcessFulfuilmentID" />
                 <ScalarProperty Name="ActivationModuleID" ColumnName="ActivationModuleID" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ActivationModuleDependency">
+            <EntityTypeMapping TypeName="WSCModel.ActivationModuleDependency">
+              <MappingFragment StoreEntitySet="ActivationModuleDependency">
+                <ScalarProperty Name="ModuleFulfuilmentsID" ColumnName="ModuleFulfuilmentsID" />
+                <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
+                <ScalarProperty Name="Mandatory" ColumnName="Mandatory" />
+                <ScalarProperty Name="State" ColumnName="State" />
+                <ScalarProperty Name="Module" ColumnName="Module" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

@@ -317,6 +317,8 @@
         <AssociationConnector Association="WSCModel.FK_CustomerPromoCodes_PromoCode" />
         <AssociationConnector Association="WSCModel.FK_PromoCode_PromoType" />
         <EntityTypeShape EntityType="WSCModel.ActivationModuleFulfuilments" Width="1.5" PointX="5.375" PointY="23.75" />
+        <EntityTypeShape EntityType="WSCModel.ActivationModuleDependency" Width="1.5" PointX="7.625" PointY="32.5" />
+        <AssociationConnector Association="WSCModel.FK_ActivationModuleDependency_ActivationModuleFulfuilments1" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

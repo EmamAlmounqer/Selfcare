@@ -416,7 +416,10 @@ namespace LP.WSC.Micro.MNP.API
                     }
                     else if (process.ToLower() == "family")
                     {
-                        process = "family_new_email_onboarding";
+                        bool isfamilysameEmail = db.Registration.Any(x => x.ID == MainAccountRegId && x.Email == Email);
+                        if(isfamilysameEmail) process = "family_same_email_onboarding";
+                        else process = "family_new_email_onboarding";
+
                     }
                     else
                     {
@@ -436,9 +439,9 @@ namespace LP.WSC.Micro.MNP.API
                     {
                         //-------------------------------------------------------------------------------------------------------------------------------------------------------
                         List<int> SubAccountsConnectedWithMainAccount = db.Access.Where(x => x.RegID == MainAccountRegId).Select(x => x.BookedNumberID).ToList();//-----Check if the number is Reserved for Sub Account With Different Email Account  
-                        if (SubAccountsConnectedWithMainAccount != null)
+                        if (SubAccountsConnectedWithMainAccount != null || process == "family_same_email_onboarding" )
                         {
-                            if(process== "family_same_email_onboarding")
+                            if(process == "family_same_email_onboarding" )
                             {
                                 ReBookingNumberDetails = db.Booked_Numbers.FirstOrDefault(z => z.RegId==MainAccountRegId && ((z.ReservationStatus == (int)ReservationType.autoCancel || z.ReservationStatus == (int)ReservationType.cancel) && !z.IsHidden) && z.IsMNP == true && z.Email == Email);
                             }
@@ -503,7 +506,7 @@ namespace LP.WSC.Micro.MNP.API
                 if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                 using (WSCEntities db = new WSCEntities())
                 {
-                    List<Booked_Numbers> NumberDetails = db.Booked_Numbers.Where(x => x.IsMNP == false && x.BookedNumber == MSISDN
+                    List<Booked_Numbers> NumberDetails = db.Booked_Numbers.Where(x => x.IsMNP == true && x.BookedNumber == MSISDN
                     && (x.ReservationStatus == (int)ReservationType.autoCancel || x.ReservationStatus == (int)ReservationType.initial 
                     || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) 
                     || (x.ReservationStatus == (int)ReservationType.commit && x.IsDealerReg == true))).ToList();
@@ -520,7 +523,8 @@ namespace LP.WSC.Micro.MNP.API
                                 {
                                     MainAccountNumber.ReservationStatus = (int)ReservationType.cancel;
                                     MainAccountNumber.CancelReservationTime = DateTime.Now;
-                                   // ValidateVanityNumberWithPlans.CancelUserSelectedPlan(MainRegId);
+                                    MainAccountNumber.IsHidden = true;
+                                   
                                 }
                             }
                             else MainAccountNumber.IsHidden = true;
@@ -540,6 +544,7 @@ namespace LP.WSC.Micro.MNP.API
                                 {
                                     SubAccountNumber.ReservationStatus = (int)ReservationType.cancel;
                                     SubAccountNumber.CancelReservationTime = DateTime.Now;
+                                    SubAccountNumber.IsHidden = true;
                                     //ValidateVanityNumberWithPlans.CancelUserSelectedPlan(SubAccountNumber.RegId ?? 0);
                                 }
                             }

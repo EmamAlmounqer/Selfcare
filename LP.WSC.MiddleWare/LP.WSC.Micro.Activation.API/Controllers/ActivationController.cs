@@ -431,7 +431,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
        // [APIResponse(-7159, "Invalid Geo Location.")]
         [APIResponse(-7160, "The Id type is restricted for this activation type.")]
         [APIResponse(-7161, "Expired Semati Token.")]
-       // [APIResponse(-7162, "Invalid Semati Geo fence.")]
+        // [APIResponse(-7162, "Invalid Semati Geofence.")]
         [APIResponse(-7163, "Activation Blocked For Same ID Number.")]
         [APIResponse(-7164, "Semati No Exception Case For Diplomatic")]
         [APIResponse(-7165, "Not Eligible")]
