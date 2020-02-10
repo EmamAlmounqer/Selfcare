@@ -1,1 +1,1 @@
-﻿<%@ Application Codebehind="Global.asax.cs" Inherits="LP.WSC.Micro.MNP.API.WebApiApplication" Language="C#" %>
+﻿<%@ Application Codebehind="Global.asax.cs" Inherits="LP.WSC.Micro.MNP.V2.API.WebApiApplication" Language="C#" %>

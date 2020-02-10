@@ -507,7 +507,7 @@ namespace LP.WSC.Micro.MNP.API
                 using (WSCEntities db = new WSCEntities())
                 {
                     List<Booked_Numbers> NumberDetails = db.Booked_Numbers.Where(x => x.IsMNP == true && x.BookedNumber == MSISDN
-                    && (x.ReservationStatus == (int)ReservationType.autoCancel || x.ReservationStatus == (int)ReservationType.initial 
+                    && (x.ReservationStatus == (int)ReservationType.autoCancel|| x.ReservationStatus == (int)ReservationType.cancel|| x.ReservationStatus == (int)ReservationType.initial 
                     || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) 
                     || (x.ReservationStatus == (int)ReservationType.commit && x.IsDealerReg == true))).ToList();
                     //-----------------------------------------------MainAccount Numbers-----------------------------------------------------------------

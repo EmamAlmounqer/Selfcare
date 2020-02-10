@@ -1284,6 +1284,8 @@ namespace LP.WSC.Micro.ExternalApis
 
         public bool Redeemnumber(string MSISDN, string token, string deviceIdentifier, out int responseCode)
         {
+            string PromoType="";
+            string INTPromoSize = "";
             List<int> ServiceId = null;
             Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
             PromotionBenefit AddPromoresult = new PromotionBenefit();
@@ -1409,16 +1411,25 @@ namespace LP.WSC.Micro.ExternalApis
                                 using (POPlanServices client = new POPlanServices())
                                 {
                                     //-------------------------promo Details -------------------------------------------------------------------------
-
+                                    try { 
                                     long INTPromoSizeData;
                                     long INTPromoSizeVoice;
                                     PromotionDetails PromoDetails = client.GetPromotionDetails(Convert.ToInt16(number.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, out resultCode);
                                     string PromoIDStr = PromoDetails.PromotionBenefit.PromotionDTO.Value;
                                     string PromoSize = PromoIDStr.Split(':')[4].Split(',')[0];
                                     PromoSize = PromoSize.Replace("}", "");
-                                    string INTPromoSize = PromoSize;
-                                    string PromoType = PromoIDStr.Split(':')[2].Split(',')[0];
+                                    INTPromoSize = PromoSize;
+                                    PromoType = PromoIDStr.Split(':')[2].Split(',')[0];
                                     PromoType = PromoType.Replace("\"", "");
+
+                                    int PromoCurrentId = PromoDetails.PromotionBenefit.FreeServiceId;
+                                    CustomerSubscriptionInfo CustomerSubscriptionDetails = client.GetCustomerSubscriptionInfo(number.BookedNumber, out resultCode);
+                                    var promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
+                                    }
+                                    catch
+                                    {
+
+                                    }
                                     //----------------------------------------------------------------------------------------------
                                     AddPromoresult = client.RedeemPromotion(Convert.ToInt16(number.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, number.BookedNumber, ServiceId, out resultCode);
                                     if (resultCode.ErrorCode == "000")

@@ -61,6 +61,7 @@ namespace LP.WSC.DataAccess
         public Nullable<int> ServicePaymentId { get; set; }
         public string PackageDescription { get; set; }
         public string PackageName { get; set; }
+        public Nullable<decimal> AmountToColect { get; set; }
     
         public virtual Booked_Numbers Booked_Numbers { get; set; }
         public virtual DeliveryRequest DeliveryRequest1 { get; set; }

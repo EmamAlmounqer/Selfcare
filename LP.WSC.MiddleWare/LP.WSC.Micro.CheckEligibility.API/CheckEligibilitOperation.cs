@@ -206,15 +206,26 @@ namespace LP.WSC.Micro.CheckEligibility.API
                 using (WSCEntities db = new WSCEntities())
                 {
                     Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
-                    if(UserDetails.CustomerEligibililty!=null)
+                    if (UserDetails.CustomerEligibililty != null)
                     {
-                        if(UserDetails.CustomerEligibililty.IDType.Contains('1')) Result.IsEligible = true;
-                        else Result.IsEligible = false;
+                        try
+                        {
+                            using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                            {
 
-                        UserDetails.CustomerEligibililty.IsEligibleForAbsher = Result.IsEligible;
-                        db.SaveChanges();
-                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                        return Result;
+                                UserDetails.CustomerEligibililty.IsEligibleForAbsher = client.IsIdTypeEligibleForAbsher(UserDetails.CustomerEligibililty.IDType);
+                                Result.IsEligible = UserDetails.CustomerEligibililty.IsEligibleForAbsher ?? false;
+                                db.SaveChanges();
+                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Result;
+                            }
+                        }
+                        catch(Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Activation-IsIdTypeEligibleForAbsher", regId.ToString(), ex);
+                            Result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                            return Result;
+                        }
                     }
                     else
                     {

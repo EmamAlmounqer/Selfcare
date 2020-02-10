@@ -283,9 +283,11 @@ namespace LP.WSC.Micro.MNP.V2.API
                         else
                         {
                             Result.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                            return Result;
                         }
                     }
-
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
                 }
                 else
                 {
@@ -298,8 +300,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                 Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Result;
             }
-            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            return Result;
+            
         }
 
         public DateTime Intervalfun(string resarvationPeriod)

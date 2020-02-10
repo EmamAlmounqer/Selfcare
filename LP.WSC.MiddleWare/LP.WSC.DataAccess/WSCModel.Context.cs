@@ -59,7 +59,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CreditTransferLog> CreditTransferLog { get; set; }
         public virtual DbSet<CRM_LogTransaction> CRM_LogTransaction { get; set; }
         public virtual DbSet<CustomerDelivaryErrors> CustomerDelivaryErrors { get; set; }
-        public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
         public virtual DbSet<CustomerFlowStatusFlags> CustomerFlowStatusFlags { get; set; }
         public virtual DbSet<CustomerIdUpdate> CustomerIdUpdate { get; set; }
         public virtual DbSet<CustomerPreferencesLogs> CustomerPreferencesLogs { get; set; }
@@ -218,5 +217,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<PromoCode> PromoCode { get; set; }
         public virtual DbSet<ActivationModuleFulfuilments> ActivationModuleFulfuilments { get; set; }
         public virtual DbSet<ActivationModuleDependency> ActivationModuleDependency { get; set; }
+        public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
     }
 }

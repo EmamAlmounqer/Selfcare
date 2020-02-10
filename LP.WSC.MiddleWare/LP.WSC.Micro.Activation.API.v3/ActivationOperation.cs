@@ -206,12 +206,10 @@ namespace LP.WSC.Micro.Activation.API.v3
                                             ExpiryDate = (AbsherDetail.ExpiryTime).ToWSCFormat() ?? "",
                                             IsValid = isValidToken,
                                         };
-
-                                        if (isfulfilledForAbsher) _fulfuilments.ModuleState = (int)eModuleState.Completed;
-
+                                        //--------------------------------new check for Absher Expiry--------------------------------------------------------------------------------
+                                        if (isfulfilledForAbsher && !(AbsherDetail.ExpiryTime <= DateTime.Now) && (AbsherDetail.Token != null && AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                        else if (AbsherDetail.ExpiryTime <= DateTime.Now && (AbsherDetail.Token != null && AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Expired;
                                         else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
-                                        //--------------------Absher Expired Check----------------------------
-                                        if (AbsherDetail.ExpiryTime > DateTime.Now) { _fulfuilments.ModuleState = (int)eModuleState.Expired; }
 
                                     }
                                     else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery)
@@ -292,8 +290,9 @@ namespace LP.WSC.Micro.Activation.API.v3
                                     }
                                     else if (_fulfuilments.Id == (int)eFulfilment.Absher)
                                     {
-                                        if (isfulfilledForAbsher) _fulfuilments.ModuleState = (int)eModuleState.Completed;
-
+                                        //--------------------------------new check for Absher Expiry--------------------------------------------------------------------------------
+                                        if (isfulfilledForAbsher && !(AbsherDetail.ExpiryTime <= DateTime.Now) && (AbsherDetail.Token != null && AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                        else if (AbsherDetail.ExpiryTime <= DateTime.Now && (AbsherDetail.Token != null && AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Expired;
                                         else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
                                     }
                                     else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery)

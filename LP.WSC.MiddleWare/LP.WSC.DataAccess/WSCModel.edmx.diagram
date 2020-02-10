@@ -39,7 +39,6 @@
         <EntityTypeShape EntityType="WSCModel.CreditTransferLog" Width="1.5" PointX="14.75" PointY="9.75" />
         <EntityTypeShape EntityType="WSCModel.CRM_LogTransaction" Width="1.5" PointX="18" PointY="79" />
         <EntityTypeShape EntityType="WSCModel.CustomerDelivaryErrors" Width="1.5" PointX="8.75" PointY="15.75" />
-        <EntityTypeShape EntityType="WSCModel.CustomerEligibililty" Width="1.5" PointX="8.25" PointY="47.5" />
         <EntityTypeShape EntityType="WSCModel.CustomerFlowStatusFlags" Width="1.5" PointX="12.75" PointY="38.875" />
         <EntityTypeShape EntityType="WSCModel.CustomerIdUpdate" Width="1.5" PointX="12.75" PointY="67.625" />
         <EntityTypeShape EntityType="WSCModel.CustomerPreferencesLogs" Width="1.5" PointX="10.75" PointY="15.75" />
@@ -214,8 +213,6 @@
         <AssociationConnector Association="WSCModel.FK_SubscribeBilling_CreditCardRegistration" />
         <AssociationConnector Association="WSCModel.FK_PostPaidBillPayments_CRM_LogTransaction" />
         <AssociationConnector Association="WSCModel.FK_SubscribeBillingTransaction_CRM_LogTransaction" />
-        <AssociationConnector Association="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" />
-        <AssociationConnector Association="WSCModel.FK_Registration_CustomerEligibililty" />
         <AssociationConnector Association="WSCModel.FK_CustomerFlowStatusFlags_Registration" />
         <AssociationConnector Association="WSCModel.FK_CustomerIdUpdate_Registration" />
         <AssociationConnector Association="WSCModel.FK_DenominationLog_DenominationLog" />
@@ -319,6 +316,9 @@
         <EntityTypeShape EntityType="WSCModel.ActivationModuleFulfuilments" Width="1.5" PointX="5.375" PointY="23.75" />
         <EntityTypeShape EntityType="WSCModel.ActivationModuleDependency" Width="1.5" PointX="7.625" PointY="32.5" />
         <AssociationConnector Association="WSCModel.FK_ActivationModuleDependency_ActivationModuleFulfuilments1" />
+        <EntityTypeShape EntityType="WSCModel.CustomerEligibililty" Width="1.5" PointX="8.25" PointY="47.5" />
+        <AssociationConnector Association="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" />
+        <AssociationConnector Association="WSCModel.FK_Registration_CustomerEligibililty" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
