@@ -74,14 +74,18 @@ namespace LP.WSC.Micro.ExternalApisV2
 				}
 				if (result.DuplicatedCodes.Count == 0)
 				{
+					if (!db.PromoType.Any(x => x.ID == 1))
+					{
+						db.PromoType.Add(new PromoType { ID = 1, TypeDescription = "Code Promo" }); db.SaveChanges();
+					}
 					using (TransactionScope scope = new TransactionScope())
 					{
 						foreach (PromoCodeEditModel p in promoCodes)
 						{
-							PromoCode entity = new PromoCode { Status = 1, Code = p.Code, ExpiryDate = p.ExpiryDate, MaxNumberOfUses = p.NumberOfUses, PluginCode = p.PluginCode, PromoID = p.PluginID, PromoTypeID = 1 };
-							db.PromoCode.Add(entity); p.ID = entity.ID;
+							PromoCode entity = new PromoCode { PromoTypeID = 1, Status = p.StatusID > 0 ? p.StatusID : 1, Code = p.Code, ExpiryDate = p.ExpiryDate, MaxNumberOfUses = p.NumberOfUses, PluginCode = p.PluginCode, PromoID = p.PluginID };//, PromoTypeID = 1
+							db.PromoCode.Add(entity); db.SaveChanges(); p.ID = entity.ID;
 						}
-						db.SaveChanges(); scope.Complete();
+						scope.Complete();
 						result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 					}
 				}
@@ -120,6 +124,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 						entity.PluginCode = promoCode.PluginCode;
 						entity.PromoID = promoCode.PluginID;
 						entity.MaxNumberOfUses = promoCode.NumberOfUses;
+						if (promoCode.StatusID > 0) entity.Status = promoCode.StatusID;
 						db.SaveChanges();
 						result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 					}
@@ -230,18 +235,32 @@ namespace LP.WSC.Micro.ExternalApisV2
 						}
 					}
 				}
-
-				result.PromoCodes = query.ToList().Select(a => new PromoCodeModel
-				{
-					Code = a.Code,
-					ExpiryDate = a.ExpiryDate,
-					ID = a.ID,
-					NumberOfUses = a.MaxNumberOfUses,
-					PluginCode = a.PluginCode,
-					PluginID = a.PromoID,
-					StatusID = a.Status,
-					StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status)
-				}).ToList();
+				IQueryable<RedeemedPromotion> usedPromoQuery = context.RedeemedPromotion;
+				result.PromoCodes = (from a in query
+									 select new PromoCodeModel
+									 {
+										 Code = a.Code,
+										 ExpiryDate = a.ExpiryDate,
+										 ID = a.ID,
+										 NumberOfUses = a.MaxNumberOfUses,
+										 PluginCode = a.PluginCode,
+										 PluginID = a.PromoID,
+										 StatusID = a.Status,
+										 ActualNumberOfUses = usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count()
+									 }).ToList();
+				result.PromoCodes.ForEach(x => x.StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)x.StatusID));
+				//StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status)
+				//.Select(a => new PromoCodeModel
+				// {
+				//	 Code = a.Code,
+				//	 ExpiryDate = a.ExpiryDate,
+				//	 ID = a.ID,
+				//	 NumberOfUses = a.MaxNumberOfUses,
+				//	 PluginCode = a.PluginCode,
+				//	 PluginID = a.PromoID,
+				//	 StatusID = a.Status,
+				//	 StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status)
+				// })
 			}
 			result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 			return result;

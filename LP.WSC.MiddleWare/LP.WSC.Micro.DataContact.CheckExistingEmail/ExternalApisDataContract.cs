@@ -62,6 +62,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public string Code { get; set; }
+        
+        [DataMember]
+        public int ActualNumberOfUses { get; set; }
 
         [DataMember]
         public int NumberOfUses { get; set; }
@@ -104,6 +107,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public int PluginID { get; set; }
+
+        [DataMember]
+        public int StatusID { get; set; }
     }
 
     [Serializable]
