@@ -166,7 +166,7 @@ namespace LP.WSC.Micro.MNP.V2.API
 
                         if (UserRegistration != null)
                         {
-                            if (process.ToLower() == "normal")
+                            if (process.ToLower() == "regular")
                             {
 
                                 process = "family_same_email_onboarding";
