@@ -14,9 +14,9 @@ namespace DeliveryService
     public interface IDeliveryCommunicator
     {
         [OperationContract]
-        ProductsResponse GetAvaiableCars(double longitude, double latitude, int regId); 
+        ProductsResponse GetAvaiableCars(double longitude, double latitude, int regId);
         [OperationContract]
-        BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId,int SaveDeliveryRequestId, out TripInformationResponse TripInformation,string CustomerID,string PackageDescription,string PackageName);
+        BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, out TripInformationResponse TripInformation, string CustomerID, string PackageDescription, string PackageName);
         [OperationContract]
         TripInformationResponse GetTripInformation(string bookingId, int regId);
         [OperationContract]
@@ -26,10 +26,11 @@ namespace DeliveryService
         [OperationContract]
         ResponseResult BookingCancellation(string bookingId, int regId, string cancellationReason);
         [OperationContract]
-        activateOrderResult ActivateOrder(string bookingId,string IMSI,string DealerCode, int regId);
+        activateOrderResult ActivateOrder(string bookingId, string IMSI, string DealerCode, int regId);
         [OperationContract]
         bool IsTripEnded(string bookingId, int regId);
-
+        [OperationContract]
+        void UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected);
 
 
     }

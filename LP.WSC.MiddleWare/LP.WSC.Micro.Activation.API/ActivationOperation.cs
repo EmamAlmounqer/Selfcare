@@ -438,7 +438,7 @@ namespace LP.WSC.Micro.Activation.API
 
                         foreach (var _processFulfuilments in processFulfuilments)
                         {
-                            bool IfRequiredFulfuilment = _activationModuleFulfuilments.Any(x => x.ProcessFulfuilmentID == _processFulfuilments.ID && x.ActivationModuleID == _modules.ID );
+                            bool IfRequiredFulfuilment = _activationModuleFulfuilments.Any(x => x .ProcessFulfuilmentID == _processFulfuilments.ID && x.ActivationModuleID == _modules.ID );
                             if (_activationModule.ID == 2 && _processFulfuilments.ID == 4) IfRequiredFulfuilment = false;
                             if (IfRequiredFulfuilment)
                             {

@@ -1331,8 +1331,15 @@ namespace LP.WSC.Micro.ExternalApis
                     number.ReservationStatus = 3;
                     number.RedemptionTime = DateTime.Now;
 
-                    NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                    bool callNotification = UpdateCustomerPreferences.ToParent(number.Email, number.BookedNumber, false);
+                    try
+                    {
+                        NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                        bool callNotification = UpdateCustomerPreferences.ToParent(number.Email, number.BookedNumber, false);
+                    }
+                    catch(Exception ex)
+                    {
+                        LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    }
 
                     var threshold = db.Threshold.FirstOrDefault(x => x.RegId == number.RegId && x.TypeID == 3);
 
@@ -3029,7 +3036,7 @@ namespace LP.WSC.Micro.ExternalApis
         public CustomerPromoCodesResponse GetCustomerPromoCodes(string email, out ResponseCode responseCode)
         {
             CustomerPromoCodesResponse customerPromoCodesResponse = new CustomerPromoCodesResponse();
-            customerPromoCodesResponse.CustomerPromoCodes = new List<DataAccess.CustomerPromoCodes>();
+            customerPromoCodesResponse.CustomerPromoCodes = new List<DataContact.ExternalApis.CustomerPromoCodes>();
             using (WSCEntities db = new WSCEntities())
             {
                 if (!db.Registration.Any(p => p.Email == email && p.IsActive))
