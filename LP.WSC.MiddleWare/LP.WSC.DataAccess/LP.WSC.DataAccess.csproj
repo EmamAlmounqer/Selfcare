@@ -417,6 +417,9 @@
     <Compile Include="MNPStatuses.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ModuleDialogues.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="MonitoredProcess.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

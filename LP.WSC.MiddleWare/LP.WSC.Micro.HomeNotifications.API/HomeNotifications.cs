@@ -21,7 +21,8 @@ namespace LP.WSC.Micro.HomeNotifications.API
         /// <returns></returns>
         public HomeNotificationsList GetHomeNotifications(int regId, out int responseCode)
         {
-
+            Dictionary<string, string> Params = new Dictionary<string, string>();
+            Params.Add("PlanIDs", "8,54");
             string Lang = (string)HttpClientContext.Get("Lang");
             if (Lang == "")
             {
@@ -45,35 +46,9 @@ namespace LP.WSC.Micro.HomeNotifications.API
                         {
                             foreach (HomeScreenNotificationButton item in userNotification.HomeScreenNotificationButton)
                             {
-                                Buttons.Add(new HomeNotificationButtons() { Action = item.Action, Screen = item.Screen, Text = item.Text });
+                                Buttons.Add(new HomeNotificationButtons() { Action = item.Action, Screen = item.Screen, Text = item.Text, ActionParams = Params });
                             }
-                            //if (userNotification.HSNID == (int)eHomeNotification.IDAboutToExpire || userNotification.HSNID == (int)eHomeNotification.IdExpired)// || userNotification.HSNID == (int)eHomeNotification.CC_About_To_Expire)
-                            //{
-                            //    string NotificationText = string.Empty;
-                            //    if ((userNotification.ValidUntil - DateTime.Now).Value.Days == 0 && userNotification.HSNID == (int)eHomeNotification.IDAboutToExpire)
-                            //    {
-                            //        NotificationText = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.OneDayForExpiry).TextEn;
-                            //    }
-                            //    else if ((userNotification.ValidUntil - DateTime.Now).Value.Days == 0 && userNotification.HSNID == (int)eHomeNotification.IdExpired)
-                            //    {
-                            //        NotificationText = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.OneDayForSuspension).TextEn;
-                            //    }
-                            //    else
-                            //    {
-                            //        NotificationText = string.Format(userNotification.HomeScreenNotification.TextEn, (userNotification.ValidUntil - DateTime.Now).Value.Days);
-                            //    }
-                            //    HomeNotificationObj.HomeNotifications.Add(new HomeNotification()
-                            //    {
-                            //        Buttons = Buttons,
-                            //        NotificationID = userNotification.ID,
-                            //        Text = NotificationText,
-                            //        Type = userNotification.HomeScreenNotification.Type,
-                            //        Presentation = new PresentationType() { Category = userNotification.HomeScreenNotification.Category, TemplateID = userNotification.HomeScreenNotification.TemplateID },
-                            //        Priority = userNotification.HomeScreenNotification.Priority ?? 1
-                            //    });
-                            //}
-                            //else
-                            //{
+                           
                             if (Lang.ToLower() == "ar")
                             {
                                 HomeNotificationObj.HomeNotifications.Add(new HomeNotification() { Buttons = Buttons, NotificationID = userNotification.ID, OtherText = userNotification.OtherText_AR, Title = userNotification.Title_AR, IconDownloadLink = userNotification.IconDowloadLink, StartDate = userNotification.ActiveOn.ToWSCFormat(), SubTitle = userNotification.SubTitle_AR, Type = userNotification.Type, Priority = userNotification.Priority ?? 1, IsDismissible = userNotification.IsDissmissable ?? false });

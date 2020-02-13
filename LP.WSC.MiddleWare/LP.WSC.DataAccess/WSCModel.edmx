@@ -78,6 +78,7 @@ warning 6002: The table/view 'VMWSC.dbo.AccessTypeOptions' does not have a prima
           <Property Name="Mandatory" Type="bit" />
           <Property Name="IsHidden" Type="bit" />
           <Property Name="ModuleFulfuilmentsID" Type="int" Nullable="false" />
+          <Property Name="DialogueId" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="ActivationModuleFulfuilments">
           <Key>
@@ -633,7 +634,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="ServicePaymentId" Type="int" />
           <Property Name="PackageDescription" Type="nvarchar" MaxLength="50" />
           <Property Name="PackageName" Type="nvarchar" MaxLength="50" />
-          <Property Name="AmountToColect" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="AmountToCollect" Type="decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="DeliveryRequestStatus">
           <Key>
@@ -1025,6 +1026,14 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="50" />
           <Property Name="Value" Type="int" />
+        </EntityType>
+        <EntityType Name="ModuleDialogues">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Type" Type="nchar" MaxLength="20" />
+          <Property Name="Key" Type="nchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="MonitoredProcess">
           <Key>
@@ -2364,7 +2373,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments1">
+        <Association Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments">
           <End Role="ActivationModuleFulfuilments" Type="Self.ActivationModuleFulfuilments" Multiplicity="1" />
           <End Role="ActivationModuleDependency" Type="Self.ActivationModuleDependency" Multiplicity="*" />
           <ReferentialConstraint>
@@ -2373,6 +2382,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Principal>
             <Dependent Role="ActivationModuleDependency">
               <PropertyRef Name="ModuleFulfuilmentsID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ActivationModuleDependency_ModuleDialogues">
+          <End Role="ModuleDialogues" Type="Self.ModuleDialogues" Multiplicity="1" />
+          <End Role="ActivationModuleDependency" Type="Self.ActivationModuleDependency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ModuleDialogues">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ActivationModuleDependency">
+              <PropertyRef Name="DialogueId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3720,6 +3741,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="MNPChangeNumberLog" EntityType="Self.MNPChangeNumberLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MNPStaging" EntityType="Self.MNPStaging" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MNPStatuses" EntityType="Self.MNPStatuses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ModuleDialogues" EntityType="Self.ModuleDialogues" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MonitoredProcess" EntityType="Self.MonitoredProcess" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MonitoredProcessBlocking" EntityType="Self.MonitoredProcessBlocking" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MonitoringType" EntityType="Self.MonitoringType" Schema="dbo" store:Type="Tables" />
@@ -3960,8 +3982,12 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="Registration" EntitySet="Registration" />
             <End Role="AccountStatementHistory" EntitySet="AccountStatementHistory" />
           </AssociationSet>
-          <AssociationSet Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments1" Association="Self.FK_ActivationModuleDependency_ActivationModuleFulfuilments1">
+          <AssociationSet Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments" Association="Self.FK_ActivationModuleDependency_ActivationModuleFulfuilments">
             <End Role="ActivationModuleFulfuilments" EntitySet="ActivationModuleFulfuilments" />
+            <End Role="ActivationModuleDependency" EntitySet="ActivationModuleDependency" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ActivationModuleDependency_ModuleDialogues" Association="Self.FK_ActivationModuleDependency_ModuleDialogues">
+            <End Role="ModuleDialogues" EntitySet="ModuleDialogues" />
             <End Role="ActivationModuleDependency" EntitySet="ActivationModuleDependency" />
           </AssociationSet>
           <AssociationSet Name="FK_AddOn_AddOn" Association="Self.FK_AddOn_AddOn">
@@ -4982,31 +5008,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="PromoForLater" EntityType="WSCModel.PromoForLater" />
           <EntitySet Name="HippoVerifiedEmails" EntityType="WSCModel.HippoVerifiedEmails" />
           <EntitySet Name="NETrigger" EntityType="WSCModel.NETrigger" />
-          <EntitySet Name="DeliveryRequest" EntityType="WSCModel.DeliveryRequest" />
-          <AssociationSet Name="FK_DeliveryRequest_Booked_Numbers" Association="WSCModel.FK_DeliveryRequest_Booked_Numbers">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
-          </AssociationSet>
-          <AssociationSet Name="FK_DeliveryRequest_DeliveryRequest" Association="WSCModel.FK_DeliveryRequest_DeliveryRequest">
-            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
-            <End Role="DeliveryRequest1" EntitySet="DeliveryRequest" />
-          </AssociationSet>
-          <AssociationSet Name="FK_DeliveryRequest_Registration" Association="WSCModel.FK_DeliveryRequest_Registration">
-            <End Role="Registration" EntitySet="Registration" />
-            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
-          </AssociationSet>
-          <AssociationSet Name="FK_DeliveryRequest_ServicePayment" Association="WSCModel.FK_DeliveryRequest_ServicePayment">
-            <End Role="ServicePayment" EntitySet="ServicePayment" />
-            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
-          </AssociationSet>
-          <AssociationSet Name="FK_DeliveryRequestTracking_DeliveryRequest" Association="WSCModel.FK_DeliveryRequestTracking_DeliveryRequest">
-            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
-            <End Role="DeliveryRequestTracking" EntitySet="DeliveryRequestTracking" />
-          </AssociationSet>
-          <AssociationSet Name="FK_DeliveryTrackingStatus_DeliveryRequest" Association="WSCModel.FK_DeliveryTrackingStatus_DeliveryRequest">
-            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
-            <End Role="DeliveryTrackingStatus" EntitySet="DeliveryTrackingStatus" />
-          </AssociationSet>
           <EntitySet Name="CustomerAdsConsumption" EntityType="WSCModel.CustomerAdsConsumption" />
           <EntitySet Name="ProAdsParams" EntityType="WSCModel.ProAdsParams" />
           <EntitySet Name="PromoDiscount" EntityType="WSCModel.PromoDiscount" />
@@ -5066,6 +5067,36 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_Registration_CustomerEligibililty" Association="WSCModel.FK_Registration_CustomerEligibililty">
             <End Role="CustomerEligibililty" EntitySet="CustomerEligibililty" />
             <End Role="Registration" EntitySet="Registration" />
+          </AssociationSet>
+          <EntitySet Name="ModuleDialogues" EntityType="WSCModel.ModuleDialogues" />
+          <AssociationSet Name="FK_ActivationModuleDependency_ModuleDialogues" Association="WSCModel.FK_ActivationModuleDependency_ModuleDialogues">
+            <End Role="ModuleDialogues" EntitySet="ModuleDialogues" />
+            <End Role="ActivationModuleDependency" EntitySet="ActivationModuleDependency" />
+          </AssociationSet>
+          <EntitySet Name="DeliveryRequest" EntityType="WSCModel.DeliveryRequest" />
+          <AssociationSet Name="FK_DeliveryRequest_Booked_Numbers" Association="WSCModel.FK_DeliveryRequest_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DeliveryRequest_DeliveryRequest" Association="WSCModel.FK_DeliveryRequest_DeliveryRequest">
+            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
+            <End Role="DeliveryRequest1" EntitySet="DeliveryRequest" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DeliveryRequest_Registration" Association="WSCModel.FK_DeliveryRequest_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DeliveryRequest_ServicePayment" Association="WSCModel.FK_DeliveryRequest_ServicePayment">
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
+            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DeliveryRequestTracking_DeliveryRequest" Association="WSCModel.FK_DeliveryRequestTracking_DeliveryRequest">
+            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
+            <End Role="DeliveryRequestTracking" EntitySet="DeliveryRequestTracking" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DeliveryTrackingStatus_DeliveryRequest" Association="WSCModel.FK_DeliveryTrackingStatus_DeliveryRequest">
+            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
+            <End Role="DeliveryTrackingStatus" EntitySet="DeliveryTrackingStatus" />
           </AssociationSet>
           </EntityContainer>
         <EntityType Name="AbsherDetails">
@@ -5269,10 +5300,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="MNPStaging" Relationship="WSCModel.FK_MNPStaging_Booked_Numbers1" FromRole="Booked_Numbers" ToRole="MNPStaging" />
           <NavigationProperty Name="ShipmentDetails" Relationship="WSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
           <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
-          <NavigationProperty Name="DeliveryRequest" Relationship="WSCModel.FK_DeliveryRequest_Booked_Numbers" FromRole="Booked_Numbers" ToRole="DeliveryRequest" />
           <Property Name="IsHidden" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="CustomerAdsConsumption" Relationship="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" FromRole="Booked_Numbers" ToRole="CustomerAdsConsumption" />
           <NavigationProperty Name="PromoCode" Relationship="WSCModel.FK_Booked_Numbers_PromoCode" FromRole="Booked_Numbers" ToRole="PromoCode" />
+          <NavigationProperty Name="DeliveryRequest" Relationship="WSCModel.FK_DeliveryRequest_Booked_Numbers" FromRole="Booked_Numbers" ToRole="DeliveryRequest" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -6461,9 +6492,9 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="Verification" Relationship="WSCModel.FK_Verification_Registration" FromRole="Registration" ToRole="Verification" />
           <NavigationProperty Name="VerifyEmail" Relationship="WSCModel.FK_VerifyEmail_Registration" FromRole="Registration" ToRole="VerifyEmail" />
           <Property Name="IsEmailValidated" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="DeliveryRequest" Relationship="WSCModel.FK_DeliveryRequest_Registration" FromRole="Registration" ToRole="DeliveryRequest" />
           <NavigationProperty Name="CustomerAdsConsumption" Relationship="WSCModel.FK_CustomerAdsConsumption_Registration" FromRole="Registration" ToRole="CustomerAdsConsumption" />
           <NavigationProperty Name="CustomerEligibililty" Relationship="WSCModel.FK_Registration_CustomerEligibililty" FromRole="Registration" ToRole="CustomerEligibililty" />
+          <NavigationProperty Name="DeliveryRequest" Relationship="WSCModel.FK_DeliveryRequest_Registration" FromRole="Registration" ToRole="DeliveryRequest" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -8582,131 +8613,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Datetime" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="ErrorDetails" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
-        <EntityType Name="DeliveryRequest">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="RegID" Type="Int32" Nullable="false" />
-          <Property Name="NumberBookingID" Type="Int32" Nullable="false" />
-          <Property Name="MobileNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="NavigationInstructions" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
-          <Property Name="CustomerName" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="Longitude" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Latitude" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="CareemBookingID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="DriverName" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="DriverPhoneNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="DriverImageURL" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="VehiclePlateNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="VehicleModel" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="VehicleMake" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="VehicleColor" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="CustomerCancelationTime" Type="DateTime" Precision="3" />
-          <Property Name="CustomerCancelationReason" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
-          <Property Name="RequestDateTime" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="OperationType" Type="Int32" />
-          <Property Name="CourierID" Type="Int32" />
-          <Property Name="RequestStatus" Type="Int32" />
-          <Property Name="DeliveryStatusId" Type="Int32" />
-          <Property Name="DriverAssignDateTime" Type="DateTime" Precision="3" />
-          <Property Name="DriverComingDateTime" Type="DateTime" Precision="3" />
-          <Property Name="DriverHereDateTime" Type="DateTime" Precision="3" />
-          <Property Name="DriverArrivingETA" Type="DateTime" Precision="3" />
-          <Property Name="TripEndedDateTime" Type="DateTime" Precision="3" />
-          <Property Name="ClosedDateTime" Type="DateTime" Precision="3" />
-          <Property Name="DriverCancelationTime" Type="DateTime" Precision="3" />
-          <Property Name="DriverCancelationReason" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
-          <Property Name="DeliveryClosingReason" Type="Int32" />
-          <Property Name="CustomerID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="DriverCancellationID" Type="Int32" />
-          <Property Name="Exception" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="DummyDriverName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="DummyDriverOrderId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ServicePaymentId" Type="Int32" />
-          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_DeliveryRequest_Booked_Numbers" FromRole="DeliveryRequest" ToRole="Booked_Numbers" />
-          <NavigationProperty Name="DeliveryRequest1" Relationship="WSCModel.FK_DeliveryRequest_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryRequest1" />
-          <NavigationProperty Name="DeliveryRequest2" Relationship="WSCModel.FK_DeliveryRequest_DeliveryRequest" FromRole="DeliveryRequest1" ToRole="DeliveryRequest" />
-          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_DeliveryRequest_Registration" FromRole="DeliveryRequest" ToRole="Registration" />
-          <NavigationProperty Name="ServicePayment" Relationship="WSCModel.FK_DeliveryRequest_ServicePayment" FromRole="DeliveryRequest" ToRole="ServicePayment" />
-          <NavigationProperty Name="DeliveryRequestTracking" Relationship="WSCModel.FK_DeliveryRequestTracking_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryRequestTracking" />
-          <NavigationProperty Name="DeliveryTrackingStatus" Relationship="WSCModel.FK_DeliveryTrackingStatus_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryTrackingStatus" />
-          <Property Name="PackageDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="PackageName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="AmountToColect" Type="Decimal" Precision="18" Scale="2" />
-        </EntityType>
-        <Association Name="FK_DeliveryRequest_Booked_Numbers">
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
-          <End Type="WSCModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="DeliveryRequest">
-              <PropertyRef Name="NumberBookingID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_DeliveryRequest_DeliveryRequest">
-          <End Type="WSCModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="1" />
-          <End Type="WSCModel.DeliveryRequest" Role="DeliveryRequest1" Multiplicity="0..1" />
-          <ReferentialConstraint>
-            <Principal Role="DeliveryRequest">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="DeliveryRequest1">
-              <PropertyRef Name="ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_DeliveryRequest_Registration">
-          <End Type="WSCModel.Registration" Role="Registration" Multiplicity="1" />
-          <End Type="WSCModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Registration">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="DeliveryRequest">
-              <PropertyRef Name="RegID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_DeliveryRequest_ServicePayment">
-          <End Type="WSCModel.ServicePayment" Role="ServicePayment" Multiplicity="0..1" />
-          <End Type="WSCModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ServicePayment">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="DeliveryRequest">
-              <PropertyRef Name="ServicePaymentId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_DeliveryRequestTracking_DeliveryRequest">
-          <End Type="WSCModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="1" />
-          <End Type="WSCModel.DeliveryRequestTracking" Role="DeliveryRequestTracking" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="DeliveryRequest">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="DeliveryRequestTracking">
-              <PropertyRef Name="DeliveryRequestID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_DeliveryTrackingStatus_DeliveryRequest">
-          <End Type="WSCModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="0..1" />
-          <End Type="WSCModel.DeliveryTrackingStatus" Role="DeliveryTrackingStatus" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="DeliveryRequest">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="DeliveryTrackingStatus">
-              <PropertyRef Name="DeliveryRequestId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <EntityType Name="CustomerAdsConsumption">
           <Key>
             <PropertyRef Name="RegID" />
@@ -8942,6 +8848,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="IsHidden" Type="Boolean" />
           <Property Name="ModuleFulfuilmentsID" Type="Int32" Nullable="false" />
           <NavigationProperty Name="ActivationModuleFulfuilments" Relationship="WSCModel.FK_ActivationModuleDependency_ActivationModuleFulfuilments1" FromRole="ActivationModuleDependency" ToRole="ActivationModuleFulfuilments" />
+          <Property Name="DialogueId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="ModuleDialogues" Relationship="WSCModel.FK_ActivationModuleDependency_ModuleDialogues" FromRole="ActivationModuleDependency" ToRole="ModuleDialogues" />
         </EntityType>
         <Association Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments1">
           <End Type="WSCModel.ActivationModuleFulfuilments" Role="ActivationModuleFulfuilments" Multiplicity="1" />
@@ -8991,6 +8899,152 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Principal>
             <Dependent Role="Registration">
               <PropertyRef Name="CustomerEligibililtyID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ModuleDialogues">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="Type" Type="String" MaxLength="20" FixedLength="true" Unicode="true" />
+          <Property Name="Key" Type="String" MaxLength="50" FixedLength="true" Unicode="true" />
+          <NavigationProperty Name="ActivationModuleDependency" Relationship="WSCModel.FK_ActivationModuleDependency_ModuleDialogues" FromRole="ModuleDialogues" ToRole="ActivationModuleDependency" />
+        </EntityType>
+        <Association Name="FK_ActivationModuleDependency_ModuleDialogues">
+          <End Type="WSCModel.ModuleDialogues" Role="ModuleDialogues" Multiplicity="1" />
+          <End Type="WSCModel.ActivationModuleDependency" Role="ActivationModuleDependency" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ModuleDialogues">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ActivationModuleDependency">
+              <PropertyRef Name="DialogueId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="DeliveryRequest">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="NumberBookingID" Type="Int32" Nullable="false" />
+          <Property Name="MobileNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NavigationInstructions" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerName" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Longitude" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Latitude" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CareemBookingID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DriverName" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="DriverPhoneNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DriverImageURL" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="VehiclePlateNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="VehicleModel" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="VehicleMake" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="VehicleColor" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerCancelationTime" Type="DateTime" Precision="3" />
+          <Property Name="CustomerCancelationReason" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="RequestDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="OperationType" Type="Int32" />
+          <Property Name="CourierID" Type="Int32" />
+          <Property Name="RequestStatus" Type="Int32" />
+          <Property Name="DeliveryStatusId" Type="Int32" />
+          <Property Name="DriverAssignDateTime" Type="DateTime" Precision="3" />
+          <Property Name="DriverComingDateTime" Type="DateTime" Precision="3" />
+          <Property Name="DriverHereDateTime" Type="DateTime" Precision="3" />
+          <Property Name="DriverArrivingETA" Type="DateTime" Precision="3" />
+          <Property Name="TripEndedDateTime" Type="DateTime" Precision="3" />
+          <Property Name="ClosedDateTime" Type="DateTime" Precision="3" />
+          <Property Name="DriverCancelationTime" Type="DateTime" Precision="3" />
+          <Property Name="DriverCancelationReason" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="DeliveryClosingReason" Type="Int32" />
+          <Property Name="CustomerID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DriverCancellationID" Type="Int32" />
+          <Property Name="Exception" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DummyDriverName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DummyDriverOrderId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ServicePaymentId" Type="Int32" />
+          <Property Name="PackageDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PackageName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AmountToCollect" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_DeliveryRequest_Booked_Numbers" FromRole="DeliveryRequest" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="DeliveryRequest1" Relationship="WSCModel.FK_DeliveryRequest_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryRequest1" />
+          <NavigationProperty Name="DeliveryRequest2" Relationship="WSCModel.FK_DeliveryRequest_DeliveryRequest" FromRole="DeliveryRequest1" ToRole="DeliveryRequest" />
+          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_DeliveryRequest_Registration" FromRole="DeliveryRequest" ToRole="Registration" />
+          <NavigationProperty Name="ServicePayment" Relationship="WSCModel.FK_DeliveryRequest_ServicePayment" FromRole="DeliveryRequest" ToRole="ServicePayment" />
+          <NavigationProperty Name="DeliveryRequestTracking" Relationship="WSCModel.FK_DeliveryRequestTracking_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryRequestTracking" />
+          <NavigationProperty Name="DeliveryTrackingStatus" Relationship="WSCModel.FK_DeliveryTrackingStatus_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryTrackingStatus" />
+        </EntityType>
+        <Association Name="FK_DeliveryRequest_Booked_Numbers">
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
+          <End Type="WSCModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DeliveryRequest">
+              <PropertyRef Name="NumberBookingID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DeliveryRequest_DeliveryRequest">
+          <End Type="WSCModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="1" />
+          <End Type="WSCModel.DeliveryRequest" Role="DeliveryRequest1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="DeliveryRequest">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DeliveryRequest1">
+              <PropertyRef Name="ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DeliveryRequest_Registration">
+          <End Type="WSCModel.Registration" Role="Registration" Multiplicity="1" />
+          <End Type="WSCModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DeliveryRequest">
+              <PropertyRef Name="RegID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DeliveryRequest_ServicePayment">
+          <End Type="WSCModel.ServicePayment" Role="ServicePayment" Multiplicity="0..1" />
+          <End Type="WSCModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServicePayment">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DeliveryRequest">
+              <PropertyRef Name="ServicePaymentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DeliveryRequestTracking_DeliveryRequest">
+          <End Type="WSCModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="1" />
+          <End Type="WSCModel.DeliveryRequestTracking" Role="DeliveryRequestTracking" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DeliveryRequest">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DeliveryRequestTracking">
+              <PropertyRef Name="DeliveryRequestID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DeliveryTrackingStatus_DeliveryRequest">
+          <End Type="WSCModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="0..1" />
+          <End Type="WSCModel.DeliveryTrackingStatus" Role="DeliveryTrackingStatus" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DeliveryRequest">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DeliveryTrackingStatus">
+              <PropertyRef Name="DeliveryRequestId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -11253,53 +11307,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="DeliveryRequest">
-            <EntityTypeMapping TypeName="WSCModel.DeliveryRequest">
-              <MappingFragment StoreEntitySet="DeliveryRequest">
-                <ScalarProperty Name="AmountToColect" ColumnName="AmountToColect" />
-                <ScalarProperty Name="PackageName" ColumnName="PackageName" />
-                <ScalarProperty Name="PackageDescription" ColumnName="PackageDescription" />
-                <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
-                <ScalarProperty Name="DummyDriverOrderId" ColumnName="DummyDriverOrderId" />
-                <ScalarProperty Name="DummyDriverName" ColumnName="DummyDriverName" />
-                <ScalarProperty Name="Exception" ColumnName="Exception" />
-                <ScalarProperty Name="DriverCancellationID" ColumnName="DriverCancellationID" />
-                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
-                <ScalarProperty Name="DeliveryClosingReason" ColumnName="DeliveryClosingReason" />
-                <ScalarProperty Name="DriverCancelationReason" ColumnName="DriverCancelationReason" />
-                <ScalarProperty Name="DriverCancelationTime" ColumnName="DriverCancelationTime" />
-                <ScalarProperty Name="ClosedDateTime" ColumnName="ClosedDateTime" />
-                <ScalarProperty Name="TripEndedDateTime" ColumnName="TripEndedDateTime" />
-                <ScalarProperty Name="DriverArrivingETA" ColumnName="DriverArrivingETA" />
-                <ScalarProperty Name="DriverHereDateTime" ColumnName="DriverHereDateTime" />
-                <ScalarProperty Name="DriverComingDateTime" ColumnName="DriverComingDateTime" />
-                <ScalarProperty Name="DriverAssignDateTime" ColumnName="DriverAssignDateTime" />
-                <ScalarProperty Name="DeliveryStatusId" ColumnName="DeliveryStatusId" />
-                <ScalarProperty Name="RequestStatus" ColumnName="RequestStatus" />
-                <ScalarProperty Name="CourierID" ColumnName="CourierID" />
-                <ScalarProperty Name="OperationType" ColumnName="OperationType" />
-                <ScalarProperty Name="RequestDateTime" ColumnName="RequestDateTime" />
-                <ScalarProperty Name="CustomerCancelationReason" ColumnName="CustomerCancelationReason" />
-                <ScalarProperty Name="CustomerCancelationTime" ColumnName="CustomerCancelationTime" />
-                <ScalarProperty Name="VehicleColor" ColumnName="VehicleColor" />
-                <ScalarProperty Name="VehicleMake" ColumnName="VehicleMake" />
-                <ScalarProperty Name="VehicleModel" ColumnName="VehicleModel" />
-                <ScalarProperty Name="VehiclePlateNumber" ColumnName="VehiclePlateNumber" />
-                <ScalarProperty Name="DriverImageURL" ColumnName="DriverImageURL" />
-                <ScalarProperty Name="DriverPhoneNumber" ColumnName="DriverPhoneNumber" />
-                <ScalarProperty Name="DriverName" ColumnName="DriverName" />
-                <ScalarProperty Name="CareemBookingID" ColumnName="CareemBookingID" />
-                <ScalarProperty Name="Latitude" ColumnName="Latitude" />
-                <ScalarProperty Name="Longitude" ColumnName="Longitude" />
-                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
-                <ScalarProperty Name="NavigationInstructions" ColumnName="NavigationInstructions" />
-                <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
-                <ScalarProperty Name="NumberBookingID" ColumnName="NumberBookingID" />
-                <ScalarProperty Name="RegID" ColumnName="RegID" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="CustomerAdsConsumption">
             <EntityTypeMapping TypeName="WSCModel.CustomerAdsConsumption">
               <MappingFragment StoreEntitySet="CustomerAdsConsumption">
@@ -11411,6 +11418,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="ActivationModuleDependency">
             <EntityTypeMapping TypeName="WSCModel.ActivationModuleDependency">
               <MappingFragment StoreEntitySet="ActivationModuleDependency">
+                <ScalarProperty Name="DialogueId" ColumnName="DialogueId" />
                 <ScalarProperty Name="ModuleFulfuilmentsID" ColumnName="ModuleFulfuilmentsID" />
                 <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
                 <ScalarProperty Name="Mandatory" ColumnName="Mandatory" />
@@ -11429,6 +11437,62 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="NationalityID" ColumnName="NationalityID" />
                 <ScalarProperty Name="IDType" ColumnName="IDType" />
                 <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ModuleDialogues">
+            <EntityTypeMapping TypeName="WSCModel.ModuleDialogues">
+              <MappingFragment StoreEntitySet="ModuleDialogues">
+                <ScalarProperty Name="Key" ColumnName="Key" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DeliveryRequest">
+            <EntityTypeMapping TypeName="WSCModel.DeliveryRequest">
+              <MappingFragment StoreEntitySet="DeliveryRequest">
+                <ScalarProperty Name="AmountToCollect" ColumnName="AmountToCollect" />
+                <ScalarProperty Name="PackageName" ColumnName="PackageName" />
+                <ScalarProperty Name="PackageDescription" ColumnName="PackageDescription" />
+                <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
+                <ScalarProperty Name="DummyDriverOrderId" ColumnName="DummyDriverOrderId" />
+                <ScalarProperty Name="DummyDriverName" ColumnName="DummyDriverName" />
+                <ScalarProperty Name="Exception" ColumnName="Exception" />
+                <ScalarProperty Name="DriverCancellationID" ColumnName="DriverCancellationID" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="DeliveryClosingReason" ColumnName="DeliveryClosingReason" />
+                <ScalarProperty Name="DriverCancelationReason" ColumnName="DriverCancelationReason" />
+                <ScalarProperty Name="DriverCancelationTime" ColumnName="DriverCancelationTime" />
+                <ScalarProperty Name="ClosedDateTime" ColumnName="ClosedDateTime" />
+                <ScalarProperty Name="TripEndedDateTime" ColumnName="TripEndedDateTime" />
+                <ScalarProperty Name="DriverArrivingETA" ColumnName="DriverArrivingETA" />
+                <ScalarProperty Name="DriverHereDateTime" ColumnName="DriverHereDateTime" />
+                <ScalarProperty Name="DriverComingDateTime" ColumnName="DriverComingDateTime" />
+                <ScalarProperty Name="DriverAssignDateTime" ColumnName="DriverAssignDateTime" />
+                <ScalarProperty Name="DeliveryStatusId" ColumnName="DeliveryStatusId" />
+                <ScalarProperty Name="RequestStatus" ColumnName="RequestStatus" />
+                <ScalarProperty Name="CourierID" ColumnName="CourierID" />
+                <ScalarProperty Name="OperationType" ColumnName="OperationType" />
+                <ScalarProperty Name="RequestDateTime" ColumnName="RequestDateTime" />
+                <ScalarProperty Name="CustomerCancelationReason" ColumnName="CustomerCancelationReason" />
+                <ScalarProperty Name="CustomerCancelationTime" ColumnName="CustomerCancelationTime" />
+                <ScalarProperty Name="VehicleColor" ColumnName="VehicleColor" />
+                <ScalarProperty Name="VehicleMake" ColumnName="VehicleMake" />
+                <ScalarProperty Name="VehicleModel" ColumnName="VehicleModel" />
+                <ScalarProperty Name="VehiclePlateNumber" ColumnName="VehiclePlateNumber" />
+                <ScalarProperty Name="DriverImageURL" ColumnName="DriverImageURL" />
+                <ScalarProperty Name="DriverPhoneNumber" ColumnName="DriverPhoneNumber" />
+                <ScalarProperty Name="DriverName" ColumnName="DriverName" />
+                <ScalarProperty Name="CareemBookingID" ColumnName="CareemBookingID" />
+                <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+                <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="NavigationInstructions" ColumnName="NavigationInstructions" />
+                <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+                <ScalarProperty Name="NumberBookingID" ColumnName="NumberBookingID" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

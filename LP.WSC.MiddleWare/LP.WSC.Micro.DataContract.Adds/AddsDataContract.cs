@@ -30,7 +30,7 @@ namespace LP.WSC.Micro.DataContract.Ads
         public string Action { set; get; }
 
         [DataMember]
-        public Dictionary<string, string> ActionParams { set; get; }
+        public Dictionary<string, string> Extras { set; get; }
     }
 
     [Serializable]
@@ -45,8 +45,19 @@ namespace LP.WSC.Micro.DataContract.Ads
         public string Action { set; get; }
 
         [DataMember]
-        public Dictionary<string, string> ActionParams { set; get; }
+        public Dictionary<string, string> Extras { set; get; }
 
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class GetListOfAdSResponse : ReturnResponse
+    {
+      
+        [DataMember]
+        public List<GetAdSResponse> ListOfAds { set; get; }
 
     }
 

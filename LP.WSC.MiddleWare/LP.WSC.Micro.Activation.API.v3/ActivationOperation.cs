@@ -355,11 +355,15 @@ namespace LP.WSC.Micro.Activation.API.v3
                                         Fulfuilments DependencyFulfuilmentsDetails = listOfFulfuilments.FirstOrDefault(x => x.Id == DependencyDetail.Module);
                                         List<int> states = DependencyDetail.State.ToIntegerList();
                                         Fulfuilments Dependent = listOfFulfuilments.FirstOrDefault(x => x.Id == DependencyDetail.ActivationModuleFulfuilments.ProcessFulfuilmentID );
-                                        if (states.Contains(Dependent.ModuleState))
+                                        if (states.Contains(Dependent.ModuleState) && DependencyFulfuilmentsDetails!=null)
                                         {
                                             if (DependencyDetail.IsHidden == true)
                                             {
                                                 _modules.Fulfilments.Remove(DependencyFulfuilmentsDetails);
+                                            }
+                                            else if(DependencyDetail.DialogueId!=0 && DependencyFulfuilmentsDetails!=null)
+                                            {
+                                                DependencyFulfuilmentsDetails.Data.dialogue = DependencyDetail.ModuleDialogues.Key;
                                             }
                                             else { DependencyFulfuilmentsDetails.Mandatory = DependencyDetail.Mandatory ?? false; }
 

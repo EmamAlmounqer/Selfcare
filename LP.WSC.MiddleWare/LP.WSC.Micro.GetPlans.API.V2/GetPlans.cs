@@ -876,39 +876,42 @@ namespace LP.WSC.Micro.GetPlans.API
                         //listing the free plans promo
                         var objFreePlanPromos = planPrice.Promotions.Where(p => p.FreeServiceId != 0).ToList();
                         ResultCode resultCode4 = null;
-                        var freePlansServices = availableServices.Where(p => objFreePlanPromos.Select(x => x.FreeServiceId).ToList().Contains(p.Id)).ToList(); //client.GetServices(new ServiceRequest() { ServiceIds = objFreePlanPromos.Select(p => p.FreeServiceId).ToList() }, out resultCode4);
+                        var freePlansServices = client.GetServices(new ServiceRequest() { ServiceIds = objFreePlanPromos.Select(p => p.FreeServiceId).ToList() }, out resultCode); //client.GetServices(new ServiceRequest { ServiceIds =  }, out resultCode);.Where(p => objFreePlanPromos.Select(x => x.FreeServiceId).ToList().Contains(p.Id)).ToList(); //
 
                         foreach (var freePlanPromo in objFreePlanPromos)
                         {
                             // objFreePlanPromos.ForEach(freePlanPromo => {
                             //Get the object of the free plan
                             // var plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET /*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM*/).ToList();
-                            var freePlanService = freePlansServices.First(p => p.Id == freePlanPromo.FreeServiceId);
-                            var orignalUnit = GetSizeType(freePlanService.InitialValue).Type;
-                            //List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => freePlanService.Contains(p.ID)).ToList();
-                            //check if the current plans has the same promo
-
-                            var sameTypePlanPromo = CurrentPlansResponseobj.SubscriptionPlans.Where(p => (p.NextRenew.ChargingType == null || p.NextRenew.ChargingType != eServiceChargingType.RenewableBundle.ToString()) && p.CurrentPlans.Any(s => s.ChargingType == eServiceChargingType.Promotion.ToString() && s.Type.Replace("-", "_") == freePlanService.ServiceType.ToString())).FirstOrDefault();
-
-                            if (sameTypePlanPromo != null)
+                            var freePlanService = freePlansServices.FirstOrDefault(p => p.Id == freePlanPromo.FreeServiceId);
+                            if (freePlanService != null)
                             {
-                                var purchasablePlan = sameTypePlanPromo.CurrentPlans.Select(x => x.Validity).FirstOrDefault();
-                                //Fill from freePlanService
-                                sameTypePlanPromo.NextRenew = new PurchasablePlan()
-                                {
+                                var orignalUnit = GetSizeType(freePlanService.InitialValue).Type;
+                                //List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => freePlanService.Contains(p.ID)).ToList();
+                                //check if the current plans has the same promo
 
-                                    Name = freePlanService.Name,
-                                    Price = (float)freePlanService.Cost,
-                                    Type = (int)freePlanService.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).Name.ToString() : freePlanService.ServiceType.ToString(),//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;*/
-                                    Validity = freePlanService.DurationInDays == -1 ? Validity : purchasablePlan = freePlanService.DurationInDays.ToString(),
-                                    Value = freePlanService.InitialValue,
-                                    Unit = UnitMaping(freePlanService.Unit),
-                                    IsChangeBase = false,
-                                    VATPercentage = freePlanService.VATPercentage,
-                                    PriceVATExc = freePlanService.CostVATExc,
-                                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), freePlanService.ChargingType),
-                                    ZoneID = freePlanService.ZoneId ?? 0,
-                                };
+                                var sameTypePlanPromo = CurrentPlansResponseobj.SubscriptionPlans.Where(p => (p.NextRenew.ChargingType == null || p.NextRenew.ChargingType != eServiceChargingType.RenewableBundle.ToString()) && p.CurrentPlans.Any(s => s.ChargingType == eServiceChargingType.Promotion.ToString() && s.Type.Replace("-", "_") == freePlanService.ServiceType.ToString())).FirstOrDefault();
+
+                                if (sameTypePlanPromo != null)
+                                {
+                                    var purchasablePlan = sameTypePlanPromo.CurrentPlans.Select(x => x.Validity).FirstOrDefault();
+                                    //Fill from freePlanService
+                                    sameTypePlanPromo.NextRenew = new PurchasablePlan()
+                                    {
+
+                                        Name = freePlanService.Name,
+                                        Price = (float)freePlanService.Cost,
+                                        Type = (int)freePlanService.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).Name.ToString() : freePlanService.ServiceType.ToString(),//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;*/
+                                        Validity = freePlanService.DurationInDays == -1 ? Validity : purchasablePlan = freePlanService.DurationInDays.ToString(),
+                                        Value = freePlanService.InitialValue,
+                                        Unit = UnitMaping(freePlanService.Unit),
+                                        IsChangeBase = false,
+                                        VATPercentage = freePlanService.VATPercentage,
+                                        PriceVATExc = freePlanService.CostVATExc,
+                                        ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), freePlanService.ChargingType),
+                                        ZoneID = freePlanService.ZoneId ?? 0,
+                                    };
+                                }
                             }
                         };
                     }
@@ -926,8 +929,10 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             using (POPlanServices client = new POPlanServices())
                             {
+                                var objFreePlanPromos = planPrice.Promotions.Where(p => p.FreeServiceId != 0).ToList();
+                                var freePlansServices = client.GetServices(new ServiceRequest() { ServiceIds = objFreePlanPromos.Select(p => p.FreeServiceId).ToList() }, out resultCode);
                                 ResultCode getServicesResult = null;
-                                var services = availableServices.Where(p => lstPlanIDs.Contains(p.Id)).ToList();//client.GetServices(new ServiceRequest() { ServiceIds = lstPlanIDs }, out getServicesResult);
+                                var services = freePlansServices.Where(p => lstPlanIDs.Contains(p.Id)).ToList();//client.GetServices(new ServiceRequest() { ServiceIds = lstPlanIDs }, out getServicesResult);
 
                                 if (services != null && services.Count > 0)
                                 {
@@ -1210,7 +1215,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         packagePriceTables = client.GetPackagePriceList(productCode, out resultCode);
                     }
-                   
+
                     if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                     {
                         result.PackagesPricingTable = new List<PackagesPricingTable>();

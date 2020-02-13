@@ -46,6 +46,7 @@ namespace LP.WSC.Micro.DataContract.HomeNotifications
         public string StartDate { set; get; }
         [DataMember]
         public List<HomeNotificationButtons> Buttons { set; get; }
+        
     }
 
     [Serializable]
@@ -69,6 +70,8 @@ namespace LP.WSC.Micro.DataContract.HomeNotifications
         public string Action { set; get; }
         [DataMember]
         public string Screen { set; get; }
+        [DataMember]
+        public Dictionary<string, string> ActionParams { set; get; }
     }
 
 
@@ -104,6 +107,7 @@ namespace LP.WSC.Micro.DataContract.HomeNotifications
         public string OtherText_AR { set; get; }
         [DataMember]
         public List<HomeNotificationButtons> Buttons { set; get; }
+       
     }
 
     [Serializable]
@@ -112,6 +116,6 @@ namespace LP.WSC.Micro.DataContract.HomeNotifications
     {
         [EnumMember]
         Cancel = 1,
-       
+
     }
 }

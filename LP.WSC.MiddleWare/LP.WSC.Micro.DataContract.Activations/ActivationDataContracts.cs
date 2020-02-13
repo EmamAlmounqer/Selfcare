@@ -90,7 +90,9 @@ namespace LP.WSC.Micro.DataContract.Activations
         public bool IsValid { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public int Operation { get; set; }
-        
+        [DataMember(EmitDefaultValue = false)]
+        public string dialogue { get; set; }
+
 
 
     }
