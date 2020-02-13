@@ -1284,6 +1284,10 @@ namespace LP.WSC.Micro.ExternalApis
 
         public bool Redeemnumber(string MSISDN, string token, string deviceIdentifier, out int responseCode)
         {
+            CustomerService promoSubscribtionDetails = new CustomerService();
+            PromotionDetails PromoDetails = new PromotionDetails();
+            string PromoType = "";
+            string INTPromoSize = "";
             List<int> ServiceId = null;
             Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
             PromotionBenefit AddPromoresult = new PromotionBenefit();
@@ -1416,22 +1420,27 @@ namespace LP.WSC.Micro.ExternalApis
                                 using (POPlanServices client = new POPlanServices())
                                 {
                                     //-------------------------promo Details -------------------------------------------------------------------------
+                                    try
+                                    {
+                                        PromoDetails = client.GetPromotionDetails(Convert.ToInt16(number.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, out resultCode);
+                                        string PromoIDStr = PromoDetails.PromotionBenefit.PromotionDTO.Value;
+                                        string PromoSize = PromoIDStr.Split(':')[4].Split(',')[0];
+                                        PromoSize = PromoSize.Replace("}", "");
+                                        INTPromoSize = PromoSize;
+                                        PromoType = PromoIDStr.Split(':')[2].Split(',')[0];
+                                        PromoType = PromoType.Replace("\"", "");
 
-                                    long INTPromoSizeData;
-                                    long INTPromoSizeVoice;
-                                    PromotionDetails PromoDetails = client.GetPromotionDetails(Convert.ToInt16(number.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, out resultCode);
-                                    string PromoIDStr = PromoDetails.PromotionBenefit.PromotionDTO.Value;
-                                    string PromoSize = PromoIDStr.Split(':')[4].Split(',')[0];
-                                    PromoSize = PromoSize.Replace("}", "");
-                                    string INTPromoSize = PromoSize;
-                                    string PromoType = PromoIDStr.Split(':')[2].Split(',')[0];
-                                    PromoType = PromoType.Replace("\"", "");
+
+                                    }
+                                    catch (Exception ex)
+                                    {
+                                        LP.WSC.Core.Logs.Logs.IntegrationError("Renwal-GetPromotionDetails", "ErrorCode: " + "Unknown" + " message: " + ex);
+                                    }
                                     //----------------------------------------------------------------------------------------------
                                     AddPromoresult = client.RedeemPromotion(Convert.ToInt16(number.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, number.BookedNumber, ServiceId, out resultCode);
                                     if (resultCode.ErrorCode == "000")
                                     {
-                                        string PromoID = AddPromoresult.PromotionDTO.Value;
-                                        string IntPromo = PromoID.Split(':')[1].Split(',')[0];
+
                                         RedeemedPromotion UserPromoData = new RedeemedPromotion()
                                         {
                                             BookedNumberID = number.ID,
@@ -1441,11 +1450,15 @@ namespace LP.WSC.Micro.ExternalApis
                                         };
                                         db.RedeemedPromotion.Add(UserPromoData);
                                         db.SaveChanges();
-
-
+                                        if (PromoDetails != null)
+                                        {
+                                            int PromoCurrentId = PromoDetails.PromotionBenefit.FreeServiceId;
+                                            CustomerSubscriptionInfo CustomerSubscriptionDetails = client.GetCustomerSubscriptionInfo(number.BookedNumber, out resultCode);
+                                             promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
+                                        }
                                         List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode });
-                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promocode.ExpiryDate.ToString() });
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString()??null });
                                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
                                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
                                         HttpClientContext.Add("Redeem", param);
@@ -1456,7 +1469,7 @@ namespace LP.WSC.Micro.ExternalApis
                                     {
                                         List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode });
-                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promocode.ExpiryDate.ToString() });
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString() ?? null });
                                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
                                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
                                         HttpClientContext.Add("Redeem", param);

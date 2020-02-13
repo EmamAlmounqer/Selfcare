@@ -90,8 +90,7 @@ namespace LP.WSC.Micro.DataContract.Activations
         public bool IsValid { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public int Operation { get; set; }
-        [DataMember(EmitDefaultValue = false)]
-        public bool IsAbsherExpired { get; set; }
+        
 
 
     }
@@ -159,6 +158,7 @@ namespace LP.WSC.Micro.DataContract.Activations
         Disabled = 4,
         [EnumMember]
         Expired = 5,
+       
 
     }
 

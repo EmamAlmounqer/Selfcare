@@ -1223,44 +1223,14 @@ namespace LP.WSC.Micro.Family
                         }
                         if (!IsMainAccount)
                         {
-                            //----------------In case of IsMainAccount false create new Account for the Child  -----------------------------------------
-                            //---------------------------Extra Check on the new Email validation -------------------------------------------------------------------
-                            //bool IfEmailRegisterd = db.Registration.Any(x => x.Email == NewEmail && x.Booked_Numbers.Any(z=>(z.ReservationStatus==(int)ReservationType.initial||z.ReservationStatus==(int)ReservationType.commit)));
-                            //if (IfEmailRegisterd)
-                            //{
-                            //    Results.Response = (new ValidationMsg())[ResponseCode.TheNewEmailAlreadyExists].Result;
-                            //    return Results;
-                            //}
-                            //ResponseResult status = null;
-                            //RegexUtilities regUtil = new RegexUtilities();
-                            //if (!regUtil.IsValidEmail(NewEmail))
-                            //{
-                            //    Results.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
-                            //    return Results;
-                            //}
-                            //if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
-                            //{
-                            //    VerifiEmailAddress(NewEmail);
-                            //    if (!AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
-                            //    {
-                            //        Results.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
-                            //        return Results;
-                            //    }
-
-                            //}
-
-
-                            //--------------------------------------------------------------------------------------------------------------------------------------
+                            
                             booleanResult RegistNewEmailResponse = Register(NewEmail, lang, ChannelID);
-                            if (!RegistNewEmailResponse.Response.IsSuccess && RegistNewEmailResponse.Response.Code!=0)
+                            if (!RegistNewEmailResponse.Response.IsSuccess && RegistNewEmailResponse.Response.Code != 0)
                             {
                                 Results.Response = RegistNewEmailResponse.Response;
                                 return Results;
                             }
-                            if(RegistNewEmailResponse.Response.IsSuccess && RegistNewEmailResponse.Response.SuccessMessage!=null)
-                            {
-
-                            }
+                            
                             //------------------------Assigne Number for the New Registartion --------------------------
                             Registration NewRegistrationDetails = db.Registration.FirstOrDefault(x => x.Email == NewEmail);
                             process = "family_new_email_onboarding";
@@ -1286,6 +1256,10 @@ namespace LP.WSC.Micro.Family
                             //-------------------------delete Account from CRM And Create New One for the New Email if the Number Is Commited --------------------------
                             if (bookedNumberDetails.ReservationStatus == (int)ReservationType.commit)
                             {
+                                if(bookedNumberDetails.CRMAccountID==null)
+                                {
+                                    bookedNumberDetails.CRMAccountID = db.Registration.FirstOrDefault(x => x.ID == MainAccountRegId).AccountNumber;
+                                }
                                 CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = bookedNumberDetails.Registration.CustomerID, AccountNo = bookedNumberDetails.CRMAccountID, Action_Level = (int)Action_Level.Account });
                                 if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))
                                 {
@@ -1346,8 +1320,9 @@ namespace LP.WSC.Micro.Family
                             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
                             bookedNumberDetails.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                             //-------------------------modify CRM Account Number -------------------
-                            if (bookedNumberDetails.ReservationStatus == (int)ReservationType.commit)
+                            if (bookedNumberDetails.ReservationStatus == (int)ReservationType.commit )
                             {
+                               
                                 CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = bookedNumberDetails.Registration.CustomerID, AccountNo = bookedNumberDetails.CRMAccountID, Action_Level = (int)Action_Level.Account });
                                 if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))
                                 {
@@ -1443,7 +1418,7 @@ namespace LP.WSC.Micro.Family
                 }
                 using (WSCEntities db = new WSCEntities())
                 {
-                    List<Booked_Numbers> NumberDetails = db.Booked_Numbers.Where(x => MSISDNWithCOUNTRY_CODE.Contains(x.BookedNumber) && (x.ReservationStatus == (int)ReservationType.autoCancel || x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || (x.ReservationStatus == (int)ReservationType.commit && x.IsDealerReg == true))).ToList();
+                    List<Booked_Numbers> NumberDetails = db.Booked_Numbers.Where(x => MSISDNWithCOUNTRY_CODE.Contains(x.BookedNumber) && (x.ReservationStatus == (int)ReservationType.autoCancel || x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || (x.ReservationStatus == (int)ReservationType.commit && x.IsDealerReg == true))).ToList();
 
                     //-----------------------------------------------MainAccount Numbers-----------------------------------------------------------------
 
@@ -1460,13 +1435,12 @@ namespace LP.WSC.Micro.Family
                                 {
                                     MainAccountNumber.ReservationStatus = (int)ReservationType.cancel;
                                     MainAccountNumber.CancelReservationTime = DateTime.Now;
-                                    ValidateVanityNumberWithPlans.CancelUserSelectedPlan(MainRegId);
+                                    MainAccountNumber.IsHidden = true;
                                 }
                             }
                             else
                             {
-                                MainAccountNumber.ReservationStatus = (int)ReservationType.Return;
-                                MainAccountNumber.CancelReservationTime = DateTime.Now;
+                                MainAccountNumber.IsHidden = true;
 
                             }
 
@@ -1489,13 +1463,12 @@ namespace LP.WSC.Micro.Family
                                 {
                                     SubAccountNumber.ReservationStatus = (int)ReservationType.cancel;
                                     SubAccountNumber.CancelReservationTime = DateTime.Now;
-                                    ValidateVanityNumberWithPlans.CancelUserSelectedPlan(SubAccountNumber.RegId ?? 0);
+                                    SubAccountNumber.IsHidden = true;
                                 }
                             }
                             else
                             {
-                                SubAccountNumber.ReservationStatus = (int)ReservationType.Return;
-                                SubAccountNumber.CancelReservationTime = DateTime.Now;
+                                SubAccountNumber.IsHidden = true;
 
                             }
 

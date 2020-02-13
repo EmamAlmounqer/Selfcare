@@ -62,6 +62,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
             Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
             booleanResult Results = new booleanResult();
             PromotionV5 promotion = new PromotionV5();
+
             using (WSCEntities db = new WSCEntities())
             {
                 bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) && x.IsPrimary == true);
@@ -82,15 +83,19 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                 PromotionDetails PromoDetails = client.GetPromotionDetails(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, out resultCode);
                                 string PromoID = PromoDetails.PromotionBenefit.PromotionDTO.Value;
                                 string PromoSize = PromoID.Split(':')[4].Split(',')[0];
-                                PromoSize= PromoSize.Replace("}", "");
+                                PromoSize = PromoSize.Replace("}", "");
                                 string INTPromoSize = PromoSize;
-                                string PromoType= PromoID.Split(':')[2].Split(',')[0];
-                                PromoType = PromoType.Replace("\"" , "");
-                                
+                                string PromoType = PromoID.Split(':')[2].Split(',')[0];
+                                PromoType = PromoType.Replace("\"", "");
+                                //------------------------geting the Expiry Data for the Promo Code ---------------------------------
+                                int PromoCurrentId = PromoDetails.PromotionBenefit.FreeServiceId;
+                                CustomerSubscriptionInfo CustomerSubscriptionDetails = client.GetCustomerSubscriptionInfo(bookednumber.BookedNumber, out resultCode);
+                                var promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
+
                                 //-----------------------------------------------------------------------------------------------------------
                                 if (resultCode.ErrorCode == "000")
                                 {
-                                   
+
                                     RedeemedPromotion UserPromoData = new RedeemedPromotion()
                                     {
                                         BookedNumberID = bookednumber.ID,
@@ -100,12 +105,12 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     };
                                     db.RedeemedPromotion.Add(UserPromoData);
                                     db.SaveChanges();
-                                   
+
                                     //send A notification on case of succses 
 
                                     List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promoCode });
-                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promocode.ExpiryDate.ToString() });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString()??null });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
                                     HttpClientContext.Add("PromoRedeem", param);
@@ -122,10 +127,10 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     Results.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
                                     LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + resultCode.Message + "ResponseCode=" + Convert.ToInt16(resultCode.ErrorCode), null);
 
-                                    
+
                                     List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promoCode });
-                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promocode.ExpiryDate.ToString() });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString() ?? null });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
                                     HttpClientContext.Add("PromoRedeem", param);
@@ -213,7 +218,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 {
                     if (MSISDN != null)
                     {
-                        bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) );
+                        bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
                         if (bookednumber == null)
                         {
                             responseCode = ResponseCode.PhoneNumberNotFound;

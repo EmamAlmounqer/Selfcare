@@ -400,11 +400,11 @@ namespace LP.WSC.Micro.Activation.API
 
                         List<Booked_Numbers> userbookedNumber = user.Booked_Numbers.Where(x => x.RegId == user.ID).ToList<Booked_Numbers>();
                         if (IsTripEnded && tripInfo != null && tripInfo.status == "TRIP_ENDED") DeliveryOperation = (int)eDelivery.SIMDelivered;
-                        //else if (tripInfo.status != null && (tripInfo.status.ToUpper() == "UPCOMING") && !(userbookedNumber.Any(x => x.BookingStatus == 1))) DeliveryOperation = (int)eDelivery.DeliveryRequested;
+
                         else if (!IsTripEnded && delivery != null && tripInfo != null && tripInfo.status != "CANCELED") DeliveryOperation = (int)eDelivery.DeliveryInProgress;
                         else DeliveryOperation = (int)eDelivery.NoDelivery;
                         EsimDetail = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
-                        AbsherDetail = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid);
+                        AbsherDetail = db.AbsherDetails.OrderByDescending(x=>x.ExpiryTime).FirstOrDefault(x => x.RegID == regId && x.IsValid);
                     }
 
                 }
@@ -438,7 +438,7 @@ namespace LP.WSC.Micro.Activation.API
 
                         foreach (var _processFulfuilments in processFulfuilments)
                         {
-                            bool IfRequiredFulfuilment = _activationModuleFulfuilments.Any(x => x .ProcessFulfuilmentID == _processFulfuilments.ID && x.ActivationModuleID == _modules.ID );
+                            bool IfRequiredFulfuilment = _activationModuleFulfuilments.Any(x => x.ProcessFulfuilmentID == _processFulfuilments.ID && x.ActivationModuleID == _modules.ID);
                             if (_activationModule.ID == 2 && _processFulfuilments.ID == 4) IfRequiredFulfuilment = false;
                             if (IfRequiredFulfuilment)
                             {
@@ -506,11 +506,13 @@ namespace LP.WSC.Micro.Activation.API
                                             ExpiryDate = (AbsherDetail.ExpiryTime).ToWSCFormat() ?? "",
                                             IsValid = isValidToken,
                                         };
-                                        if (isfulfilledForAbsher) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                        if (isfulfilledForAbsher && !(AbsherDetail.ExpiryTime <= DateTime.Now) && (AbsherDetail.Token!=null && AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                        else if(AbsherDetail.ExpiryTime <= DateTime.Now && (AbsherDetail.Token != null&& AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Expired;
                                         else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
+                                       
                                     }
 
-                                    else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery )
+                                    else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery)
                                     {
                                         if (_fulfuilments.Mandatory)
                                         {
@@ -549,7 +551,7 @@ namespace LP.WSC.Micro.Activation.API
 
 
                                     }
-                                    else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery )
+                                    else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery)
                                     {
 
 
@@ -609,14 +611,16 @@ namespace LP.WSC.Micro.Activation.API
                                     }
                                     else if (_fulfuilments.Id == (int)eFulfilment.Absher)
                                     {
-                                        if (isfulfilledForAbsher) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                        if (isfulfilledForAbsher && !(AbsherDetail.ExpiryTime <= DateTime.Now) && (AbsherDetail.Token != null && AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                        else if (AbsherDetail.ExpiryTime <= DateTime.Now && (AbsherDetail.Token != null && AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Expired;
                                         else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
+                                       
                                     }
                                     else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery && _activationModule.Code != "HomeDelivery" && _activationModule.ID != 2)
                                     {
                                         _fulfuilments.ModuleState = (int)eModuleState.Enabled;
                                     }
-                                    else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery &&  _activationModule.Code != "HomeDelivery" && _activationModule.ID != 2)
+                                    else if (_fulfuilments.Id == (int)eFulfilment.SIMDelivery && _activationModule.Code != "HomeDelivery" && _activationModule.ID != 2)
                                     {
                                         _fulfuilments.ModuleState = (int)eModuleState.Enabled;
                                     }
@@ -712,7 +716,6 @@ namespace LP.WSC.Micro.Activation.API
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             ResultCode resultCode = new ResultCode();
             POPlanServices POPlanServices = new POPlanServices();
-            //string flowStatusFlagsIsPlanPaid = "IsPlanPaid";
             int userServicePaymentId = 0;
             bool isPlansPaid = false;
             using (WSCEntities db = new WSCEntities())
@@ -733,11 +736,10 @@ namespace LP.WSC.Micro.Activation.API
                             {
                                 userIMSI = _eSimDetails.IMSI;
                                 isESIM = _eSimDetails.IsESIM ?? false;
-                                //if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == flowStatusFlagsIsPlanPaid.ToLower())?.Value))
-                                //{
+
                                 var ifUserHadServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.BookedNumberId == UserCommitNumber.ID/*&& x.ServicePaymentId != null*/);
 
-                                // int userPlans = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.ServicePayment != null).ServicePaymentId??0;
+
                                 if (ifUserHadServicePaymentId != null)
                                 {
                                     // Confirmation Api For Cheking The Payment 
@@ -745,7 +747,7 @@ namespace LP.WSC.Micro.Activation.API
                                     if (ifUserHadServicePaymentId.ServicePayment != null)
                                     {
                                         userServicePaymentId = ifUserHadServicePaymentId.ServicePaymentId ?? 0;
-                                        isPlansPaid = db.ServicePayment.Any(x => x.ID == userServicePaymentId && /*x.PaymentStatus == 4*/ x.IsConfirmed == true && x.RegId == UserRegistrationDetails.ID);
+                                        isPlansPaid = db.ServicePayment.Any(x => x.ID == userServicePaymentId && x.IsConfirmed == true && x.RegId == UserRegistrationDetails.ID);
                                     }
                                     else
                                     {
@@ -756,7 +758,7 @@ namespace LP.WSC.Micro.Activation.API
                                     }
 
 
-                                    // bool usePlansAmount = db.ServicePayment.Any(x => x.ID == userServicePaymentId && x.PaymentStatus==4);
+
                                     if (isPlansPaid)
                                     {
 
@@ -806,10 +808,9 @@ namespace LP.WSC.Micro.Activation.API
                                             }
                                             else
                                             {
-                                                //selfActivation.Response.ErrorMessage = Results?.ResponseMessage ?? "";
-                                                //selfActivation.Response.IsSuccess = false;
+
                                                 //selfActivation.Response.SuccessMessage = "";
-                                                //selfActivation.Response.Code = Convert.ToInt16(Results.ResponseCode);
+
                                                 selfActivation.Response = ActivationMapedResponseError(Convert.ToInt16(Results.ResponseCode));
                                                 LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + Results.ResponseMessage + "" + "ResponseCode=" + Results.ResponseCode, null);
                                                 if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])

@@ -49,5 +49,25 @@ namespace LP.WSC.Micro.UpdateEmail.API
             Response.Response = (new ValidationMsg())[responseCode].Result;
             return Response;
         }
+
+        public booleanResult Update(string newEmail, string password)
+        {
+            booleanResult Response = new booleanResult();
+            string CurrentEmail = null;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                CurrentEmail = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            UpdateEmail UpdateEmailObj = new UpdateEmail();
+            var responseCode = new ResponseCode();
+            bool result = UpdateEmailObj.Update(newEmail, CurrentEmail, password,out responseCode);
+            Response.Response = (new ValidationMsg())[responseCode].Result;
+            return Response;
+        }
     }
 }

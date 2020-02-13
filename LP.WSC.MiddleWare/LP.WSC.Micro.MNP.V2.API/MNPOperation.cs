@@ -166,7 +166,7 @@ namespace LP.WSC.Micro.MNP.V2.API
 
                         if (UserRegistration != null)
                         {
-                            if (process.ToLower() == "normal")
+                            if (process.ToLower() == "regular")
                             {
 
                                 process = "family_same_email_onboarding";
@@ -175,7 +175,15 @@ namespace LP.WSC.Micro.MNP.V2.API
                             }
                             else if (process.ToLower() == "family")
                             {
-                                process = "family_new_email_onboarding";
+                                if(UserRegistration.ID == regId)
+                                {
+                                    process = "family_same_email_onboarding";
+                                }
+                                else
+                                {
+                                    process = "family_new_email_onboarding";
+                                }
+                               
                             }
                             else
                             {
@@ -275,9 +283,11 @@ namespace LP.WSC.Micro.MNP.V2.API
                         else
                         {
                             Result.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                            return Result;
                         }
                     }
-
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
                 }
                 else
                 {
@@ -290,8 +300,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                 Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Result;
             }
-            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            return Result;
+            
         }
 
         public DateTime Intervalfun(string resarvationPeriod)

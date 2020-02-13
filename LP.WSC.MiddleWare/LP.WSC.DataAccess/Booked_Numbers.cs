@@ -85,7 +85,6 @@ namespace LP.WSC.DataAccess
         public virtual IDType IDType1 { get; set; }
         public virtual Nationality Nationality1 { get; set; }
         public virtual ServicePayment ServicePayment { get; set; }
-        public virtual PromoCode PromoCode { get; set; }
         public virtual Province Province1 { get; set; }
         public virtual Registration Registration { get; set; }
         public virtual ReservationStatus ReservationStatus1 { get; set; }
