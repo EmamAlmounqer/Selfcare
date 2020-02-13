@@ -565,7 +565,7 @@ namespace DeliveryService
             if (status.ToLower() == "delivered")
                 RequestStatus = DeliverBookingStatus.TRIP_ENDED;
             if (status.ToLower() == "cancel" || status.ToLower() == "cancelled")
-                RequestStatus = DeliverBookingStatus.CANCELED;
+                RequestStatus = DeliverBookingStatus.CANCELED; 
 
             using (DeliveryServiceEntities db = new DeliveryServiceEntities())
             {
