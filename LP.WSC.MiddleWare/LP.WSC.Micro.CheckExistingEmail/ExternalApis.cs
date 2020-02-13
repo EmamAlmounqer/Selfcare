@@ -3960,7 +3960,7 @@ namespace LP.WSC.Micro.ExternalApis
                 else
                 {
                     booleanResult.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
-                    return booleanResult;
+                    return booleanResult; 
                 }
                 regId = user.ID;
                 #endregion ---------Getting User Details----------
