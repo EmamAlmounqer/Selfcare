@@ -915,7 +915,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                         }
 
-                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", bookedNumber.Email);
+                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", bookedNumber.BookedNumber);
                         return Result;
                     }
                 }
@@ -947,7 +947,7 @@ namespace LP.WSC.Micro.ExternalApis
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
                         }
-                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", bookedNumber.Email);
+                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", bookedNumber.BookedNumber);
                         return Result;
                     }
                 }

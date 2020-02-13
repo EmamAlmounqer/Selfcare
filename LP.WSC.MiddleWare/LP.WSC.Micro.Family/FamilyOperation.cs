@@ -613,7 +613,7 @@ namespace LP.WSC.Micro.Family
                     string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                     int FatherRegidInt = int.Parse(FatherRegid);
                     var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.Email == Email);
-
+                     
                     if (bookedNumberId != null)
                     {
                         if (bookedNumberId.RegId == FatherRegidInt)//if for the father the tage name save in the booked number on the booked number table

@@ -100,6 +100,7 @@
   <ItemGroup>
     <Content Include="DeliveryCommunicator.svc" />
     <Content Include="packages.config" />
+    <None Include="Properties\PublishProfiles\DeliveryCallbackService.pubxml" />
     <None Include="Service References\esbAddToQueue\configuration91.svcinfo" />
     <None Include="Service References\esbAddToQueue\configuration.svcinfo" />
     <None Include="Service References\esbAddToQueue\esbAddToQueue2.xsd">

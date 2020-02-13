@@ -190,7 +190,7 @@ namespace DeliveryService
                                         }
                                     }
                                 }
-                                 
+
                             }
                             else
                             {
@@ -535,6 +535,7 @@ namespace DeliveryService
                 return SaveDeliveryRequest.ID;
             }
         }
+
         public void UpdateDeliveryRequest(string deliverybookingID, string reason, DeliveryRequestStatus RequestStatus = DeliveryRequestStatus.Canceled)
         {
             using (DeliveryServiceEntities db = new DeliveryServiceEntities())
@@ -554,5 +555,45 @@ namespace DeliveryService
             }
         }
 
+        public void UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected)
+        {
+            DeliverBookingStatus RequestStatus = DeliverBookingStatus.DRIVER_COMING;
+            if (status.ToLower() == "dropoff started")
+                RequestStatus = DeliverBookingStatus.DRIVER_COMING;
+            if (status.ToLower() == "dropoff arrived")
+                RequestStatus = DeliverBookingStatus.DRIVER_HERE;
+            if (status.ToLower() == "delivered")
+                RequestStatus = DeliverBookingStatus.TRIP_ENDED;
+            if (status.ToLower() == "cancel" || status.ToLower() == "cancelled")
+                RequestStatus = DeliverBookingStatus.CANCELED; 
+
+            using (DeliveryServiceEntities db = new DeliveryServiceEntities())
+            {
+                var deliveryrequest = db.DeliveryRequest.FirstOrDefault(x => x.CareemBookingID == deliverybookingID);
+                if (deliveryrequest != null && deliveryrequest.RequestStatus != (int)RequestStatus)
+                {
+
+                    var SaveDeliveryRequest = new DeliveryRequestTracking()
+                    {
+                        DateTime = DateTime.Now,
+                        DeliveryRequestID = deliveryrequest.ID,
+                        Status = RequestStatus.ToString(),
+                        ETA = eta,
+                        Latitude = Latitude,
+                        Longitude = Longitude
+                    };
+
+
+                    deliveryrequest.CustomerCancelationTime = DateTime.Now;
+                    deliveryrequest.CustomerCancelationReason = !string.IsNullOrWhiteSpace(CancellationReason) ? CancellationReason : null;
+                    deliveryrequest.RequestStatus = (int)RequestStatus;
+                    deliveryrequest.DeliveryClosingReason = (int)ClosingReason.CanceledByCustomer;
+                    deliveryrequest.DeliveryStatusId = (int)HomeDeliveryStatus.Closed;
+                    deliveryrequest.ClosedDateTime = DateTime.Now;
+                    db.SaveChanges();
+                }
+
+            }
+        }
     }
 }

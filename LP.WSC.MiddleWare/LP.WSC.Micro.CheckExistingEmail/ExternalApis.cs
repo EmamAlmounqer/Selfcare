@@ -1335,8 +1335,15 @@ namespace LP.WSC.Micro.ExternalApis
                     number.ReservationStatus = 3;
                     number.RedemptionTime = DateTime.Now;
 
-                    NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                    bool callNotification = UpdateCustomerPreferences.ToParent(number.Email, number.BookedNumber, false);
+                    try
+                    {
+                        NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                        bool callNotification = UpdateCustomerPreferences.ToParent(number.Email, number.BookedNumber, false);
+                    }
+                    catch(Exception ex)
+                    {
+                        LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    }
 
                     var threshold = db.Threshold.FirstOrDefault(x => x.RegId == number.RegId && x.TypeID == 3);
 
@@ -3966,7 +3973,7 @@ namespace LP.WSC.Micro.ExternalApis
                 else
                 {
                     booleanResult.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
-                    return booleanResult;
+                    return booleanResult; 
                 }
                 regId = user.ID;
                 #endregion ---------Getting User Details----------
