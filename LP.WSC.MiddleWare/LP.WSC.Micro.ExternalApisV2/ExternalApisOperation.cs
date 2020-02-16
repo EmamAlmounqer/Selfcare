@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 				PromoCode a = db.PromoCode.Where(x => x.ID == id).FirstOrDefault();
 				if (a != null)
 				{
-					result.PromoCode = new PromoCodeModel
+					result.PromoCode = new GetPromoCodeModel
 					{
 						Code = a.Code,
 						ExpiryDate = a.ExpiryDate,
@@ -35,7 +35,15 @@ namespace LP.WSC.Micro.ExternalApisV2
 				}
 				var redeemedQuery = db.RedeemedPromotion;
 				var bookedQuery = db.Booked_Numbers;
-				result.PromoCustomerEmails = (from r in redeemedQuery join aa in bookedQuery on r.BookedNumberID equals aa.ID where r.PromoCodeID == id select aa.Email).ToList();
+				result.PromoCode.ActualNumberOfUses = redeemedQuery.Where(x => x.PromoCodeID == id).Count();
+				result.PromoCode.PromoCustomers = (from r in redeemedQuery
+												   join aa in bookedQuery on r.BookedNumberID equals aa.ID
+												   where r.PromoCodeID == id
+												   select new PromoCustomerModel
+												   {
+													   Email = aa.Email,
+													   RedumptionTime = r.RedumptionTime
+												   }).ToList();
 			}
 			result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 			return result;
