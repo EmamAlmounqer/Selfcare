@@ -190,71 +190,30 @@ namespace LP.WSC.Micro.ExternalApisV2
 				}
 				result.RecordsCount = query.Count();
 				query = query.OrderBy(x => x.Code);
+				if (!string.IsNullOrEmpty(sortBy))
+				{
+					string sortMember = "id"; string sortDirection = "asc";
+					var sortingArray = sortBy.Split(new[] { '_' }, StringSplitOptions.RemoveEmptyEntries);
+					if (sortingArray.Length == 1) { sortMember = sortingArray[0].ToLower(); }
+					else if (sortingArray.Length == 2) { sortMember = sortingArray[0].ToLower(); sortDirection = sortingArray[1].ToLower(); }
+					bool isAscending = sortDirection == "asc";
+					switch (sortMember)
+					{
+						case "id": query = isAscending ? query.OrderBy(r => r.ID) : query.OrderByDescending(r => r.ID); break;
+						case "code": query = isAscending ? query.OrderBy(r => r.Code) : query.OrderByDescending(r => r.Code); break;
+						case "plugincode": query = isAscending ? query.OrderBy(r => r.PluginCode) : query.OrderByDescending(r => r.PluginCode); break;
+						case "promoid": query = isAscending ? query.OrderBy(r => r.PromoID) : query.OrderByDescending(r => r.PromoID); break;
+						case "expirydate": query = isAscending ? query.OrderBy(r => r.ExpiryDate) : query.OrderByDescending(r => r.ExpiryDate); break;
+						case "status": query = isAscending ? query.OrderBy(r => r.Status) : query.OrderByDescending(r => r.Status); break;
+						case "maxnumberofuses": query = isAscending ? query.OrderBy(r => r.MaxNumberOfUses) : query.OrderByDescending(r => r.MaxNumberOfUses); break;
+						default: query = query.OrderByDescending(r => r.ID); break;
+					}
+				}
 				if (pageSize > 0)
 				{
 					query = query.Skip(pageSize * pageIndex).Take(pageSize);
 				}
-				if (!string.IsNullOrEmpty(sortBy))
-				{
-					var sortingArray = sortBy.Split(new[] { '_' }, StringSplitOptions.RemoveEmptyEntries);
-					if (sortingArray.Length < 1 || sortingArray.Length > 2)
-					{
-						query = query.OrderByDescending(r => r.ID);
-					}
-					else
-					{
-						switch (sortingArray[0].ToLower())
-						{
-							case "id":
-								if (sortingArray.Length == 1 || sortingArray[1].ToLower() == "asc")
-								{
-									query = query.OrderBy(r => r.ID);
-								}
-								else if (sortingArray.Length == 2 || sortingArray[1].ToLower() == "desc")
-								{
-									query = query.OrderByDescending(r => r.ID);
-								}
-								break;
 
-							case "expirydate":
-								if (sortingArray.Length == 1 || sortingArray[1].ToLower() == "asc")
-								{
-									query = query.OrderBy(r => r.ExpiryDate);
-								}
-								else if (sortingArray.Length == 2 || sortingArray[1].ToLower() == "desc")
-								{
-									query = query.OrderByDescending(r => r.ExpiryDate);
-								}
-								break;
-
-							case "status":
-								if (sortingArray.Length == 1 || sortingArray[1].ToLower() == "asc")
-								{
-									query = query.OrderBy(r => r.Status);
-								}
-								else if (sortingArray.Length == 2 || sortingArray[1].ToLower() == "desc")
-								{
-									query = query.OrderByDescending(r => r.Status);
-								}
-								break;
-
-							case "maxnumberofuses":
-								if (sortingArray.Length == 1 || sortingArray[1].ToLower() == "asc")
-								{
-									query = query.OrderBy(r => r.MaxNumberOfUses);
-								}
-								else if (sortingArray.Length == 2 || sortingArray[1].ToLower() == "desc")
-								{
-									query = query.OrderByDescending(r => r.MaxNumberOfUses);
-								}
-								break;
-
-							default:
-								query = query.OrderByDescending(r => r.ID);
-								break;
-						}
-					}
-				}
 				IQueryable<RedeemedPromotion> usedPromoQuery = context.RedeemedPromotion;
 				result.PromoCodes = (from a in query
 									 select new PromoCodeModel
