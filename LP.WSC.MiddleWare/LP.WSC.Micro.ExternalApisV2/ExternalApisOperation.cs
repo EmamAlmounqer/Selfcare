@@ -16,9 +16,9 @@ namespace LP.WSC.Micro.ExternalApisV2
 		public static GetPromoCodeResponse GetPromoCodeByID(int id)
 		{
 			GetPromoCodeResponse result = new GetPromoCodeResponse();
-			using (WSCEntities context = new WSCEntities())
+			using (WSCEntities db = new WSCEntities())
 			{
-				PromoCode a = context.PromoCode.Where(x => x.ID == id).FirstOrDefault();
+				PromoCode a = db.PromoCode.Where(x => x.ID == id).FirstOrDefault();
 				if (a != null)
 				{
 					result.PromoCode = new PromoCodeModel
@@ -33,6 +33,9 @@ namespace LP.WSC.Micro.ExternalApisV2
 						StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status)
 					};
 				}
+				var redeemedQuery = db.RedeemedPromotion;
+				var bookedQuery = db.Booked_Numbers;
+				result.PromoCustomerEmails = (from r in redeemedQuery join aa in bookedQuery on r.BookedNumberID equals aa.ID where r.PromoCodeID == id select aa.Email).ToList();
 			}
 			result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 			return result;
@@ -46,58 +49,58 @@ namespace LP.WSC.Micro.ExternalApisV2
 				result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 				return result;
 			}
+			//----------------------------------------------------------------------------
 			result.DuplicatedCodes = new List<string>();
-			foreach (PromoCodeEditModel promoCode in promoCodes)
+			List<string> codes = promoCodes.Select(x => x.Code).ToList();
+			var duplicates = codes.GroupBy(i => i).Where(g => g.Count() > 1).Select(g => g.Key);
+			if (duplicates.Count() > 0)
 			{
-				if (promoCodes.Count(x => x.Code.ToLower() == promoCode.Code.ToLower()) > 1)
-				{
-					if (!result.DuplicatedCodes.Exists(x => x == promoCode.Code))
-						result.DuplicatedCodes.Add(promoCode.Code);
-				}
-			}
-			if (result.DuplicatedCodes.Count > 0)
-			{
+				result.DuplicatedCodes.AddRange(duplicates.ToList());
 				result.Response = (new ValidationMsg())[ResponseCode.ThereAreDuplicatedPromoCodes].Result;
 				return result;
 			}
+			//bool needReturnIDs = promoCodes.Count > 20;
 			//----------------------------------------------------------------------------
 			using (WSCEntities db = new WSCEntities())
 			{
-				result.DuplicatedCodes = new List<string>();
-				foreach (PromoCodeEditModel promoCode in promoCodes)
+				db.Configuration.AutoDetectChangesEnabled = false;
+				var dbQuery = db.PromoCode;
+				List<string> dbDuplicatedCodes = db.PromoCode.Where(x => codes.Contains(x.Code)).Select(x => x.Code).ToList();
+				if (dbDuplicatedCodes.Count > 0)
 				{
-					if (db.PromoCode.Any(x => x.Code.ToLower() == promoCode.Code.ToLower()))
-					{
-						if (!result.DuplicatedCodes.Exists(x => x == promoCode.Code))
-							result.DuplicatedCodes.Add(promoCode.Code);
-					}
-				}
-				if (result.DuplicatedCodes.Count == 0)
-				{
-					if (!db.PromoType.Any(x => x.ID == 1))
-					{
-						db.PromoType.Add(new PromoType { ID = 1, TypeDescription = "Code Promo" }); db.SaveChanges();
-					}
-					using (TransactionScope scope = new TransactionScope())
-					{
-						foreach (PromoCodeEditModel p in promoCodes)
-						{
-							PromoCode entity = new PromoCode { PromoTypeID = 1, Status = p.StatusID > 0 ? p.StatusID : 1, Code = p.Code, ExpiryDate = p.ExpiryDate, MaxNumberOfUses = p.NumberOfUses, PluginCode = p.PluginCode, PromoID = p.PluginID };//, PromoTypeID = 1
-							db.PromoCode.Add(entity); db.SaveChanges(); p.ID = entity.ID;
-						}
-						scope.Complete();
-						result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-					}
-				}
-				else
-				{
+					result.DuplicatedCodes.AddRange(dbDuplicatedCodes.ToList());
 					result.Response = (new ValidationMsg())[ResponseCode.ThereAreDuplicatedPromoCodes].Result;
 				}
+				else//start save
+				{
+					if (!db.PromoType.Any(x => x.ID == 1)) { db.PromoType.Add(new PromoType { ID = 1, TypeDescription = "Code Promo" }); db.SaveChanges(); }
+					List<List<PromoCodeEditModel>> promoCodeslist = new List<List<PromoCodeEditModel>>(); int nSize = 1000;
+					for (int i = 0; i < promoCodes.Count; i += nSize) { promoCodeslist.Add(promoCodes.GetRange(i, Math.Min(nSize, promoCodes.Count - i))); }
+					foreach (List<PromoCodeEditModel> list in promoCodeslist)
+					{
+						using (TransactionScope scope = new TransactionScope())
+						{
+							List<PromoCode> insertedList = new List<PromoCode>();
+							list.ForEach(p =>
+							{
+								insertedList.Add(new PromoCode
+								{
+									//PromoTypeID = 1,
+									Status = p.StatusID > 0 ? p.StatusID : 1,
+									Code = p.Code,
+									ExpiryDate = p.ExpiryDate,
+									MaxNumberOfUses = p.NumberOfUses,
+									PluginCode = p.PluginCode,
+									PromoID = p.PluginID
+								});
+							});
+							db.PromoCode.AddRange(insertedList); db.SaveChanges(); scope.Complete();
+						}
+					}
+					result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+				}
 			}
-			if (result.Response.IsSuccess == true)
-			{
-				result.InsertedCodes = promoCodes;
-			}
+			//if (result.Response.IsSuccess == true) result.InsertedCodes = promoCodes;
 			return result;
 		}
 
@@ -133,7 +136,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 			return result;
 		}
 
-		public static SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int?, string>> plugins, int? numberOfUses, string code, int pageSize, int pageIndex, string sortBy)
+		public static SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int?, string>> plugins, int? numberOfUses, string code, int pageSize, int pageIndex, string sortBy, DateTime? fromExpiryDate, DateTime? toExpiryDate, bool getActualNumberOfUses)
 		{
 			SearchPromoCodesResponse result = new SearchPromoCodesResponse();
 			using (WSCEntities context = new WSCEntities())
@@ -167,8 +170,17 @@ namespace LP.WSC.Micro.ExternalApisV2
 				}
 				if (!string.IsNullOrEmpty(code))
 				{
-					query = query.Where(x => x.Code.ToLower() == code.ToLower());
+					query = query.Where(x => x.Code.ToLower().Contains(code.ToLower()));
 				}
+				if (fromExpiryDate.HasValue)
+				{
+					query = query.Where(x => x.ExpiryDate >= fromExpiryDate.Value);
+				}
+				if (toExpiryDate.HasValue)
+				{
+					query = query.Where(x => x.ExpiryDate <= toExpiryDate.Value);
+				}
+				result.RecordsCount = query.Count();
 				query = query.OrderBy(x => x.Code);
 				if (pageSize > 0)
 				{
@@ -246,21 +258,9 @@ namespace LP.WSC.Micro.ExternalApisV2
 										 PluginCode = a.PluginCode,
 										 PluginID = a.PromoID,
 										 StatusID = a.Status,
-										 ActualNumberOfUses = usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count()
+										 ActualNumberOfUses = getActualNumberOfUses ? usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() : 0
 									 }).ToList();
 				result.PromoCodes.ForEach(x => x.StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)x.StatusID));
-				//StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status)
-				//.Select(a => new PromoCodeModel
-				// {
-				//	 Code = a.Code,
-				//	 ExpiryDate = a.ExpiryDate,
-				//	 ID = a.ID,
-				//	 NumberOfUses = a.MaxNumberOfUses,
-				//	 PluginCode = a.PluginCode,
-				//	 PluginID = a.PromoID,
-				//	 StatusID = a.Status,
-				//	 StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status)
-				// })
 			}
 			result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 			return result;

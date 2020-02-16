@@ -43,6 +43,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public List<PromoCodeModel> PromoCodes { set; get; }
+
+        [DataMember]
+        public int RecordsCount { set; get; }
     }
 
     [Serializable]
@@ -51,6 +54,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public PromoCodeModel PromoCode { set; get; }
+
+        [DataMember]
+        public List<string> PromoCustomerEmails { set; get; }
     }
 
     [Serializable]
