@@ -74,9 +74,20 @@ namespace LP.WSC.Micro.Family.Cart.V2
 
         public FamilyPendingReservationRsponse FamilyPendingReservation(string process)
         {
+            int regId = 0;
             FamilyPendingReservationRsponse Results = new FamilyPendingReservationRsponse();
+            //---------------------------------------------------------------Object reference fix Error------------------------------------------------------------------ -
+            try
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                return Results;
+            }
 
-            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            //--------------------------------------------------------------- Object reference fix Error -------------------------------------------------------------------
             if (regId != 0)
             {
                 using (WSCEntities db = new WSCEntities())
@@ -114,7 +125,7 @@ namespace LP.WSC.Micro.Family.Cart.V2
                         List<DeliveryRequest> deliveryDetails = db.DeliveryRequest.Where(x => DeliveryRequestId.Contains(x.ID)).ToList();
                         foreach (Booked_Numbers number in listOfNumberDetailsFilteredbasedonTheProcess)
                         {
-                            bool IsMain=true;
+                            bool IsMain = true;
                             ESimDetails SimDetails = _EismDetails.FirstOrDefault(x => x.BookedNumberID == number.ID);
                             DeliveryRequest deliveryDetail = deliveryDetails.FirstOrDefault(x => x.ID == number.DeliveryRequestId);
                             FamilyBookedNumber BookedNumber = new FamilyBookedNumber();
@@ -192,7 +203,7 @@ namespace LP.WSC.Micro.Family.Cart.V2
             {
                 StatusResult = (int)NumberBookingStatus.InitialNChange;
             }
-           
+
             return StatusResult;
         }
     }

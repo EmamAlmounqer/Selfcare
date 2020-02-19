@@ -25,17 +25,42 @@ namespace LP.WSC.Micro.Family.Cart.V3
             Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
             using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
             {
-                Dictionary<string, string> processDic = new Dictionary<string, string>();
-                processDic.Add("OnBoardingSubflowName", UIProcess);
-                if (UIProcess.ToLower() == "family")
+                if (UIProcess.Contains(','))
                 {
-                    product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
-                    productcodes = new List<string> { "1", "2" };
+
+                    List<string> ProcessList = UIProcess.Split(',').ToList();
+                  
+                        foreach (var Process in ProcessList)
+                        {
+                            if (Process.ToLower() == "family")
+                            {
+                                product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
+                                productcodes = new List<string> { "1", "2" };
+
+                            }
+                            else
+                            {
+                                product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == Process.ToLower());
+                                productcodes.Add(product.ProductCode.ToString());
+                            }
+                        }
+                    
+
                 }
                 else
                 {
-                    product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
-                    productcodes.Add(product.ProductCode.ToString());
+                    Dictionary<string, string> processDic = new Dictionary<string, string>();
+                    processDic.Add("OnBoardingSubflowName", UIProcess);
+                    if (UIProcess.ToLower() == "family")
+                    {
+                        product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
+                        productcodes = new List<string> { "1", "2" };
+                    }
+                    else
+                    {
+                        product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
+                        productcodes.Add(product.ProductCode.ToString());
+                    }
                 }
             }
 

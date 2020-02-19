@@ -28,7 +28,7 @@ namespace LP.WSC.Micro.Activation.API.v3
         private static int ExpectedTimeOfDelivery = Convert.ToInt32(ConfigurationManager.AppSettings["ExpectedTimeOfDeliveryInMin"]);
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static double ExpectedExpiryTimeOfAbsherInMin = Convert.ToDouble(ConfigurationManager.AppSettings["ExpectedExpiryTimeOfAbsherInMin"]);
-        private static bool IsEligibleForAbsher = Convert.ToBoolean(ConfigurationManager.AppSettings["IsEligibleForAbsher"]);
+        private static bool EligibleForAbsher = Convert.ToBoolean(ConfigurationManager.AppSettings["EligibleForAbsher"]);
 
 
         public ModulesResponse Modules(bool IncludeCustomerData)
@@ -140,7 +140,7 @@ namespace LP.WSC.Micro.Activation.API.v3
 
                     //-------------------------------------check Absher Status ------------------------------------------------------
                     IsEligibleForAbsher = user.CustomerEligibililty.IsEligibleForAbsher ?? false;
-                    if (!IsEligibleForAbsher)
+                    if (!IsEligibleForAbsher && EligibleForAbsher)
                     {
                         ActivationModules ModuleToHide = _activationModules.FirstOrDefault(x => x.Code == "FullD");
                         _activationModules.Remove(ModuleToHide);
@@ -363,7 +363,8 @@ namespace LP.WSC.Micro.Activation.API.v3
                                             }
                                             else if(DependencyDetail.DialogueId!=0 && DependencyFulfuilmentsDetails!=null)
                                             {
-                                                DependencyFulfuilmentsDetails.Data.dialogue = DependencyDetail.ModuleDialogues.Key;
+                                                DependencyFulfuilmentsDetails.Data.DialogType = DependencyDetail.ModuleDialogues.Type;
+                                                DependencyFulfuilmentsDetails.Data.DialogKey = DependencyDetail.ModuleDialogues.Key;
                                             }
                                             else { DependencyFulfuilmentsDetails.Mandatory = DependencyDetail.Mandatory ?? false; }
 

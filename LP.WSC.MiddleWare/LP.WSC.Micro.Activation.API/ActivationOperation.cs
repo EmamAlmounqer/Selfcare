@@ -28,6 +28,7 @@ namespace LP.WSC.Micro.Activation.API
         private static int ExpectedTimeOfDelivery = Convert.ToInt32(ConfigurationManager.AppSettings["ExpectedTimeOfDeliveryInMin"]);
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static double ExpectedExpiryTimeOfAbsherInMin = Convert.ToDouble(ConfigurationManager.AppSettings["ExpectedExpiryTimeOfAbsherInMin"]);
+        private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
 
         public DataContract.Activations.booleanResult token(string Token, string CreationDate)
         {
@@ -263,8 +264,17 @@ namespace LP.WSC.Micro.Activation.API
 
         public SIMResponse GetSIM()
         {
+            int regId = 0;
             SIMResponse GetSIMResult = new SIMResponse();
-            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            try
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch
+            {
+                GetSIMResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return GetSIMResult;
+            }
             if (regId != 0)
             {
                 using (WSCEntities db = new WSCEntities())
@@ -404,7 +414,7 @@ namespace LP.WSC.Micro.Activation.API
                         else if (!IsTripEnded && delivery != null && tripInfo != null && tripInfo.status != "CANCELED") DeliveryOperation = (int)eDelivery.DeliveryInProgress;
                         else DeliveryOperation = (int)eDelivery.NoDelivery;
                         EsimDetail = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
-                        AbsherDetail = db.AbsherDetails.OrderByDescending(x=>x.ExpiryTime).FirstOrDefault(x => x.RegID == regId && x.IsValid);
+                        AbsherDetail = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid && x.ExpiryTime > DateTime.Now);
                     }
 
                 }
@@ -506,10 +516,10 @@ namespace LP.WSC.Micro.Activation.API
                                             ExpiryDate = (AbsherDetail.ExpiryTime).ToWSCFormat() ?? "",
                                             IsValid = isValidToken,
                                         };
-                                        if (isfulfilledForAbsher && !(AbsherDetail.ExpiryTime <= DateTime.Now) && (AbsherDetail.Token!=null && AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Completed;
-                                        else if(AbsherDetail.ExpiryTime <= DateTime.Now && (AbsherDetail.Token != null&& AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Expired;
+                                        if (isfulfilledForAbsher && !(AbsherDetail.ExpiryTime <= DateTime.Now) && (AbsherDetail.Token != null && AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Completed;
+                                        // else if(AbsherDetail.ExpiryTime <= DateTime.Now && (AbsherDetail.Token != null&& AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Expired;
                                         else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
-                                       
+
                                     }
 
                                     else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery)
@@ -612,9 +622,9 @@ namespace LP.WSC.Micro.Activation.API
                                     else if (_fulfuilments.Id == (int)eFulfilment.Absher)
                                     {
                                         if (isfulfilledForAbsher && !(AbsherDetail.ExpiryTime <= DateTime.Now) && (AbsherDetail.Token != null && AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Completed;
-                                        else if (AbsherDetail.ExpiryTime <= DateTime.Now && (AbsherDetail.Token != null && AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Expired;
+                                        // else if (AbsherDetail.ExpiryTime <= DateTime.Now && (AbsherDetail.Token != null && AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Expired;
                                         else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
-                                       
+
                                     }
                                     else if (_fulfuilments.Id == (int)eFulfilment.ActivationDelivery && _activationModule.Code != "HomeDelivery" && _activationModule.ID != 2)
                                     {
@@ -782,7 +792,7 @@ namespace LP.WSC.Micro.Activation.API
                                                 Brand = ActivationService.BrandsEnum.Virgin,
                                                 CityID = Convert.ToInt32(customerEligibililtyDetails.CityID),
                                                 Address = string.Empty,
-                                                RatePlan = "PrePaid",
+                                                RatePlan = ratePlan,
                                                 IsDefaultSubscription = true,
                                                 Language = language,
                                                 KitID = userIMSI ?? null,

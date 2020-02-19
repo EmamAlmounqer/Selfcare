@@ -2253,6 +2253,8 @@ namespace LP.WSC.Micro.ExternalApis
         /// </summary>
         /// <param name="email">Email</param>
         /// <returns>Registered customer info</returns>
+        /// 
+        /// 
         public GetRegistrationInfoResponse GetRegistrationInfo(string email)
         {
             var outParam = new Dictionary<string, object>();

@@ -57,8 +57,7 @@ namespace LP.WSC.Micro.ActivationSIM.API
             }
 
         }
-
-
+        
         public LostSimOnlinePaymentResult LostSimOnlinePayment(string MSISDN, string CVV, string reason)
         {
             LostSimOnlinePaymentResult result = new LostSimOnlinePaymentResult();

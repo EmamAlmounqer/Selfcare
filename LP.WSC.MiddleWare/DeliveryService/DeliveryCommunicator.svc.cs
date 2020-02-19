@@ -590,8 +590,19 @@ namespace DeliveryService
                     deliveryrequest.DeliveryClosingReason = (int)ClosingReason.CanceledByCustomer;
                     deliveryrequest.DeliveryStatusId = (int)HomeDeliveryStatus.Closed;
                     deliveryrequest.ClosedDateTime = DateTime.Now;
+
+                    if (RequestStatus == DeliverBookingStatus.TRIP_ENDED)
+                    {
+
+                    }
+
+
                     db.SaveChanges();
+
+
                 }
+
+                
 
             }
         }

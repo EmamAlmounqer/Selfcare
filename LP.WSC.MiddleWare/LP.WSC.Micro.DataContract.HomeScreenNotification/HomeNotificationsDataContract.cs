@@ -72,6 +72,7 @@ namespace LP.WSC.Micro.DataContract.HomeNotifications
         public string Screen { set; get; }
         [DataMember]
         public Dictionary<string, string> ActionParams { set; get; }
+
     }
 
 
@@ -107,6 +108,7 @@ namespace LP.WSC.Micro.DataContract.HomeNotifications
         public string OtherText_AR { set; get; }
         [DataMember]
         public List<HomeNotificationButtons> Buttons { set; get; }
+
        
     }
 

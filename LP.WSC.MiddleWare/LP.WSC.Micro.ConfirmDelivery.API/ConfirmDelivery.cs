@@ -15,6 +15,7 @@ using LP.WSC.Core.TaxInvoiceSystemIntegration;
 using LP.WSC.Core.POPlanServices;
 using RestSharp;
 using LP.WSC.Micro.DataContract.Cart;
+using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
 
 namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
 {
@@ -32,7 +33,10 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
         private static int defaultProductID = Convert.ToInt32(ConfigurationManager.AppSettings["defaultProductID"] ?? "0");
         private static string SCAPIPendingReservationtURL = ConfigurationManager.AppSettings["SCAPIPendingReservationtURL"];
         private static string PendingReservationApiURL = ConfigurationManager.AppSettings["PendingReservationApiURL"];
-        public string PackageDescription=string.Empty;
+        private static string SCAPIConfirmationURL = ConfigurationManager.AppSettings["SCAPIConfirmationURL"];
+        private static string ConfirmationApiURL = ConfigurationManager.AppSettings["ConfirmationApiURL"];
+        private static Boolean AllowedCOD = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedCOD"]);
+        public string PackageDescription = string.Empty;
         public string PackageName = string.Empty;
 
         public ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, int regId, string email, bool customerHasSIM, out string Response_Code)
@@ -52,7 +56,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
             if (!customerHasSIM)
             {
 
-                if (operation != (int)Core.Utilites.OperationType.ActivationSIM && operation != (int)Core.Utilites.OperationType.VerificationOnly && operation != (int)Core.Utilites.OperationType.LostSIM && operation != (int)Core.Utilites.OperationType.SIMOnly)
+                if (operation != (int)Core.Utilites.OperationType.ActivationSIM && operation != (int)Core.Utilites.OperationType.VerificationOnly && operation != (int)Core.Utilites.OperationType.LostSIM && operation != (int)Core.Utilites.OperationType.SIMOnly )
                 {
                     LP.WSC.Core.Logs.Logs.CourierErrorLogs("ConfirmDeliverSIMNow", "Invalid operation Type.", null);
                     Response_Code = "-3";
@@ -64,12 +68,15 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     if (user != null && user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)
                     {
                         operation = (int)Core.Utilites.OperationType.ActivationSIM;
+                       
+
                     }
                     else
                     {
                         if (user != null && user.AccountStatus == (int)AccountStatus.AccountRecovery)
                         {
-                            operation = (int)Core.Utilites.OperationType.LostSIM;
+                           operation = (int)Core.Utilites.OperationType.LostSIM;
+                           
                         }
                     }
                 }
@@ -460,6 +467,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                 {
                     requestStatus = CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed;
                 }
+
+
                 if (SaveDeliveryRequest == null)
                 {
                     SaveDeliveryRequest = new DeliveryRequest()
@@ -492,6 +501,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     db.DeliveryRequest.Add(SaveDeliveryRequest);
                     db.SaveChanges();
                     //--------------------------------------------------------- getting the pending reservation for the Customer if he Ask for delivery for sub Accounts ---------------------------------------------------------
+
                     if (customerHasSIM)
                     {
                         List<string> ListOfMSISDN = new List<string>();
@@ -552,11 +562,66 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                                     SaveDeliveryRequest.PackageDescription = PackageDescription;
                                     SaveDeliveryRequest.PackageName = PackageName;
                                 }
+
+
                                 db.SaveChanges();
                             }
 
 
                         }
+                    }
+
+                    //--------------------------------------------------------New Change for adding the Amount To Collegt in the Delivery request for COD ----------------------------------
+                    if (!customerHasSIM && AllowedCOD)
+                    {
+                        List<string> ListOfMSISDN = new List<string>();
+                        ConfirmationResponse Results;
+                        //call pendingResirvation Api to get the Number That not Deliverd 
+
+                        RestClient ConfirmationClient = new RestClient(ConfigurationManager.AppSettings["SCAPIConfirmationURL"]);
+                        RestRequest ConfirmationRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
+                        ConfirmationRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                        ConfirmationRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                        ConfirmationRequest.AddHeader("Content-Type", "application/json");
+                        ConfirmationRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                        ConfirmationRequest.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                        ConfirmationRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                        ConfirmationRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                        ConfirmationRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                        IRestResponse ConfirmationResponse = ConfirmationClient.Execute(ConfirmationRequest);
+                        if (ConfirmationResponse.IsSuccessful)
+                        {
+                            Results = Newtonsoft.Json.JsonConvert.DeserializeObject<ConfirmationResponse>(ConfirmationResponse.Content);
+                            SaveDeliveryRequest.AmountToCollect = Results.TotalAmountVatIncluded;
+                        }
+                        db.SaveChanges();
+                    }
+                    else
+                    {
+                        List<string> ListOfMSISDN = new List<string>();
+                        CartSummary Results;
+                        //call pendingResirvation Api to get the Number That not Deliverd 
+
+                        RestClient SummaryClient = new RestClient(ConfigurationManager.AppSettings["PendingReservationApiURL"]);
+                        RestRequest SummaryRequest = new RestRequest(ConfigurationManager.AppSettings["SummaryApiURL"], Method.GET);
+                        SummaryRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                        SummaryRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                        SummaryRequest.AddHeader("Content-Type", "application/json");
+                        SummaryRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                        SummaryRequest.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                        SummaryRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                        SummaryRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                        SummaryRequest.AddParameter("UIProcess", "family,iot", ParameterType.QueryString);
+                        SummaryRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                        IRestResponse ConfirmationResponse = SummaryClient.Execute(SummaryRequest);
+                        if (ConfirmationResponse.IsSuccessful)
+                        {
+                            Results = Newtonsoft.Json.JsonConvert.DeserializeObject<CartSummary>(ConfirmationResponse.Content);
+                            SaveDeliveryRequest.AmountToCollect = Results.Payment.PaymnetAmount;
+                        }
+                        db.SaveChanges();
                     }
                     //------------------------------------------------------------------------------------------------------------------------------------------------
                 }

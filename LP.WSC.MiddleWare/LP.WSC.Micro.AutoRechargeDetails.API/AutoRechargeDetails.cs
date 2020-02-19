@@ -37,14 +37,21 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
             using (WSCEntities db = new WSCEntities())
             {
+                if (MSISDN == null)
+                {
+                    responseCode = -3;
+                    return GetAutoRechargeDetailsResponseObj;
+                }
+
                 if (!MSISDN.StartsWith(COUNTRY_CODE))
                 {
                     MSISDN = COUNTRY_CODE + MSISDN;
                 }
+
                 var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 if (Booked_Numbers != null)
                 {
-                    Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1 );
+                    Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1);
                     if (objThreshold != null)
                     {
 
@@ -731,18 +738,20 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                         responseCode = 0;
                                     }
                                 }
-                                else {
-                                    
+                                else
+                                {
+
                                     LP.WSC.Core.Logs.Logs.IntegrationError("AutomaticRechargeFromCard", "StatusCode: " + 100, "The Balance That Get From Nobill Is Bigger than Minimum Recharge Balance for the User.");
                                     responseCode = 100;
                                 }
-                               
+
                             }
-                            else {
+                            else
+                            {
                                 LP.WSC.Core.Logs.Logs.IntegrationError("AutomaticRechargeFromCard", "StatusCode: " + finalData, accountDetails.response_description);
                                 responseCode = 100;
                             }
-                            
+
                         }
                         else
                         {
