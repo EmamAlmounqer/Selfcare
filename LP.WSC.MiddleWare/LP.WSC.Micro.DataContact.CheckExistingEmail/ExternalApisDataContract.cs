@@ -43,6 +43,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public List<PromoCodeModel> PromoCodes { set; get; }
+
+        [DataMember]
+        public int RecordsCount { set; get; }
     }
 
     [Serializable]
@@ -50,7 +53,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     public class GetPromoCodeResponse : ReturnResponse
     {
         [DataMember]
-        public PromoCodeModel PromoCode { set; get; }
+        public GetPromoCodeModel PromoCode { set; get; }
     }
 
     [Serializable]
@@ -85,6 +88,52 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public int PluginID { get; set; }
     }
 
+    [Serializable]
+    [DataContract]
+    public class GetPromoCodeModel
+    {
+
+        [DataMember]
+        public int ID { get; set; }
+
+        [DataMember]
+        public string Code { get; set; }
+
+        [DataMember]
+        public int ActualNumberOfUses { get; set; }
+
+        [DataMember]
+        public int NumberOfUses { get; set; }
+
+        [DataMember]
+        public DateTime ExpiryDate { get; set; }
+
+        [DataMember]
+        public int StatusID { get; set; }
+
+        [DataMember]
+        public string StatusText { get; set; }
+
+        [DataMember]
+        public string PluginCode { get; set; }
+
+        [DataMember]
+        public int PluginID { get; set; }
+
+        [DataMember]
+        public List<PromoCustomerModel> PromoCustomers { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PromoCustomerModel
+    {
+        [DataMember]
+        public DateTime RedumptionTime { get; set; }
+
+        [DataMember]
+        public string Email { get; set; }
+    }
 
     [Serializable]
     [DataContract]
