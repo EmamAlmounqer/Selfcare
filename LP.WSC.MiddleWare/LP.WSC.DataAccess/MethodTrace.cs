@@ -23,5 +23,8 @@ namespace LP.WSC.DataAccess
         public string Application { get; set; }
         public int TimeElapsed { get; set; }
         public System.DateTime Timestamp { get; set; }
+        public bool IsSuccess { get; set; }
+        public Nullable<int> ResponseCode { get; set; }
+        public string ErrorMessage { get; set; }
     }
 }
