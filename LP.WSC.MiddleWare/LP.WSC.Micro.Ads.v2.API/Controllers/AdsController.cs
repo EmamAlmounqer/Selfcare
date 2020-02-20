@@ -154,7 +154,7 @@ namespace LP.WSC.Micro.Ads.v2.API.Controllers
                 }
 
                 if (returnParam.Response.Code == 8)
-                    if (returnParam.ListOfAds.FirstOrDefault(x=>x.UID!=0)!=null)
+                    if (returnParam.ListOfAds!=null)
                         return SendResponse(returnParam, HttpStatusCode.OK);
                     else
                     {

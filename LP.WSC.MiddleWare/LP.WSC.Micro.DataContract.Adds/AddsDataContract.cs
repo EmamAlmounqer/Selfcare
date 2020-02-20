@@ -35,6 +35,22 @@ namespace LP.WSC.Micro.DataContract.Ads
 
     [Serializable]
     [DataContract]
+    public class GetAdS
+    {
+        //[DataMember]
+        //public List<Ads> ads { set; get; }
+        [DataMember]
+        public int UID { set; get; }
+
+        [DataMember]
+        public string Action { set; get; }
+
+        [DataMember]
+        public Dictionary<string, string> Extras { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
     public class Ads
     {
 
@@ -57,7 +73,7 @@ namespace LP.WSC.Micro.DataContract.Ads
     {
       
         [DataMember]
-        public List<GetAdSResponse> ListOfAds { set; get; }
+        public List<GetAdS> ListOfAds { set; get; }
 
     }
 

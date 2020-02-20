@@ -321,6 +321,7 @@
         <AssociationConnector Association="WSCModel.FK_DeliveryRequest_ServicePayment" />
         <AssociationConnector Association="WSCModel.FK_DeliveryRequestTracking_DeliveryRequest" />
         <AssociationConnector Association="WSCModel.FK_DeliveryTrackingStatus_DeliveryRequest" />
+        <EntityTypeShape EntityType="WSCModel.VanityLevelsWithNoPromo" Width="1.5" PointX="19.375" PointY="30.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

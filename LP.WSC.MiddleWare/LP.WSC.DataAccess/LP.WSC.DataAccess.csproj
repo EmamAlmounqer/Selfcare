@@ -715,6 +715,9 @@
     <Compile Include="VanityLevels.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="VanityLevelsWithNoPromo.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="Verification.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

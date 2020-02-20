@@ -219,5 +219,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
         public virtual DbSet<ModuleDialogues> ModuleDialogues { get; set; }
         public virtual DbSet<DeliveryRequest> DeliveryRequest { get; set; }
+        public virtual DbSet<VanityLevelsWithNoPromo> VanityLevelsWithNoPromo { get; set; }
     }
 }

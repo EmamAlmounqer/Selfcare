@@ -25,6 +25,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         private string IsProductB = System.Configuration.ConfigurationManager.AppSettings["IsProductB"];
         private int NumberPlansCanBeSelectedFromUser = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberPlansCanBeSelectedFromUser"]);
         private int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
+        private Boolean IsVanityWithPromo = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsVanityWithPromo"]);
         /// Save User Selected Plans
         /// </summary>
         /// <param name="RegID"></param>
@@ -872,6 +873,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             List<BookedNumber> response = new List<BookedNumber>();
 
             VanityLevels vanity = new VanityLevels();
+            VanityLevelsWithNoPromo vanityWithNoPromo = new VanityLevelsWithNoPromo();
 
             List<SubscriptionType> plans = new List<SubscriptionType>();
 
@@ -889,17 +891,35 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                 foreach (Booked_Numbers number in numbers)
                 {
-                    vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
-                    BookedNumber bookedNumber = new BookedNumber()
+                    BookedNumber bookedNumber = new BookedNumber();
+                    if (IsVanityWithPromo)
                     {
-                        MSISDN = number.BookedNumber,
-                        VanityLevelID = vanity.VanityID,
-                        Cateogry = vanity.VanitLevel,
-                        Price = vanity.Price,
-                        PriceWithoutPlan = vanity.PriceWithoutPlan,
-                        SimPrice = vanity.PriceWithoutPlan - vanity.Price,
-                        IsMNP = number.IsMNP
-                    };
+                        vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
+                        bookedNumber = new BookedNumber()
+                        {
+                            MSISDN = number.BookedNumber,
+                            VanityLevelID = vanity.VanityID,
+                            Cateogry = vanity.VanitLevel,
+                            Price = vanity.Price,
+                            PriceWithoutPlan = vanity.PriceWithoutPlan,
+                            SimPrice = vanity.PriceWithoutPlan - vanity.Price,
+                            IsMNP = number.IsMNP
+                        };
+                    }
+                    else
+                    {
+                        vanityWithNoPromo = context.VanityLevelsWithNoPromo.Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
+                        bookedNumber = new BookedNumber()
+                        {
+                            MSISDN = number.BookedNumber,
+                            VanityLevelID = vanityWithNoPromo.VanityID,
+                            Cateogry = vanityWithNoPromo.VanitLevel,
+                            Price = vanityWithNoPromo.Price,
+                            PriceWithoutPlan = vanityWithNoPromo.PriceWithoutPlan,
+                            SimPrice = vanityWithNoPromo.PriceWithoutPlan - vanity.Price,
+                            IsMNP = number.IsMNP
+                        };
+                    }
 
                     if (vanity.PromotionID != 0)
                     {
@@ -934,23 +954,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         }
                     }
 
-                    //foreach (VanityLevelPromotions promo in vanity.VanityLevelPromotions)
-                    //{
-                    //    SubscriptionType plan = new SubscriptionType();
-                    //    plan.ID = promo.ID;
-                    //    plan.Name = promo.Name;
-                    //    plan.Price = float.Parse(promo.Price.ToString());
-                    //    plan.Type = promo.Type;
-                    //    plan.Unit = promo.Unit;
-                    //    plan.Validity = promo.Validity;
-                    //    plan.Value = double.Parse(promo.Value);
-                    //    plan.ChargingType = promo.ChargingType;
-                    //    plan.SubscriptionID = promo.SubscriptionID;
-                    //    plans.Add(plan);
-                    //}
+
 
                     response.Add(bookedNumber);
-                    //};
+
 
                 }
 
