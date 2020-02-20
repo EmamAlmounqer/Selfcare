@@ -66,7 +66,6 @@
         <EntityTypeShape EntityType="WSCModel.HDPGeneratedPin" Width="1.5" PointX="7" PointY="8" />
         <EntityTypeShape EntityType="WSCModel.HomeDeliveryStatus" Width="1.5" PointX="20.75" PointY="9.75" />
         <EntityTypeShape EntityType="WSCModel.HomeScreenNotification" Width="1.5" PointX="20.75" PointY="20.75" />
-        <EntityTypeShape EntityType="WSCModel.HomeScreenNotificationButton" Width="1.5" PointX="15" PointY="96.125" />
         <EntityTypeShape EntityType="WSCModel.IDType" Width="1.5" PointX="5.25" PointY="43.125" />
         <EntityTypeShape EntityType="WSCModel.IncreaseCreditLimitByCardLog" Width="1.5" PointX="20.25" PointY="44.125" />
         <EntityTypeShape EntityType="WSCModel.Latency" Width="1.5" PointX="22.75" PointY="0.75" />
@@ -217,7 +216,6 @@
         <AssociationConnector Association="WSCModel.FK_CustomerIdUpdate_Registration" />
         <AssociationConnector Association="WSCModel.FK_DenominationLog_DenominationLog" />
         <AssociationConnector Association="WSCModel.FK_HDPGeneratedPin_HDPAllowedPhoneNo" />
-        <AssociationConnector Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" />
         <AssociationConnector Association="WSCModel.FK_IncreaseCreditLimitByCardLog_PaymentTransactions" />
         <AssociationConnector Association="WSCModel.FK_IncreaseCreditLimitByCardLog_TransactionStatus" />
         <AssociationConnector Association="WSCModel.FK_RegistrationLoginProvider_LoginProvider" />
@@ -322,6 +320,8 @@
         <AssociationConnector Association="WSCModel.FK_DeliveryRequestTracking_DeliveryRequest" />
         <AssociationConnector Association="WSCModel.FK_DeliveryTrackingStatus_DeliveryRequest" />
         <EntityTypeShape EntityType="WSCModel.VanityLevelsWithNoPromo" Width="1.5" PointX="19.375" PointY="30.75" />
+        <EntityTypeShape EntityType="WSCModel.HomeScreenNotificationButton" Width="1.5" PointX="15" PointY="96" />
+        <AssociationConnector Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

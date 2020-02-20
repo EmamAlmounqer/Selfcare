@@ -34,3 +34,5 @@ GO
 ----osama---------------------------------------------------------------------------------------------
 ALTER TABLE CustomerPromoCodes ADD CONSTRAINT FK_CustomerPromoCodes_PromoCode FOREIGN KEY (PromoCodeID) REFERENCES PromoCode(ID)
 GO
+----------------------------------------------------------------------------------
+ALTER TABLE HomeScreenNotificationButton ADD ActionParams nvarchar(max) NULL
