@@ -11,59 +11,57 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
 {
     public class VanityManager
     {
-        private static Boolean IsVanityWithPromo = Convert.ToBoolean(ConfigurationManager.AppSettings["IsVanityWithPromo"]);
+        private static string VanityVersion = ConfigurationManager.AppSettings["VanityVersion"];
         internal List<VanityDetailsData> GetVanityDetails()
         {
             List<VanityDetailsData> result = new List<VanityDetailsData>();
             List<VanityLevels> levels = new List<VanityLevels>();
-            List<VanityLevelsWithNoPromo> levelsWithNoProm = new List<VanityLevelsWithNoPromo>();
             using (WSCEntities db = new WSCEntities())
             {
-                if (IsVanityWithPromo)
+               
+                levels = db.VanityLevels.Include("VanityLevelPromotions").Where(z => z.Version == VanityVersion || z.Version == null ).OrderBy(p => p.Ordinal).ToList();
+                foreach (VanityLevels level in levels)
                 {
-                    levels = db.VanityLevels.Include("VanityLevelPromotions").OrderBy(p => p.Ordinal).ToList();
-                    foreach (VanityLevels level in levels)
+                    VanityDetailsData vanity = new VanityDetailsData();
+
+                    vanity.Commitment = level.CommitmentPeriod;
+                    vanity.Price = level.Price;
+                    vanity.Name = level.VanitLevel;
+                    vanity.VanityID = level.VanityID;
+                    vanity.Vanity_Name = level.Description;
+
+                    if (level.PromotionID != 0)
                     {
-                        VanityDetailsData vanity = new VanityDetailsData();
-
-                        vanity.Commitment = level.CommitmentPeriod;
-                        vanity.Price = level.Price;
-                        vanity.Name = level.VanitLevel;
-                        vanity.VanityID = level.Id;
-                        vanity.Vanity_Name = level.Description;
-
-                        if (level.PromotionID != 0)
+                        using (POPlanServices planServices = new POPlanServices())
                         {
-                            using (POPlanServices planServices = new POPlanServices())
+                            ResultCode code = new ResultCode();
+                            List<Service> services = planServices.GetServices(new ServiceRequest { ProductCode = 1, Promotion = new PromotionRequest { PromotionId = level.PromotionID, PromotionDetails = new Dictionary<string, string> { { "VanityLevelID", level.Id.ToString() } }, } }, out code);
+                            if (services != null && services.Count > 0)
                             {
-                                ResultCode code = new ResultCode();
-                                List<Service> services = planServices.GetServices(new ServiceRequest { ProductCode = 1, Promotion = new PromotionRequest { PromotionId = level.PromotionID, PromotionDetails = new Dictionary<string, string> { { "VanityLevelID", level.Id.ToString() } }, } }, out code);
-                                if (services != null && services.Count > 0)
+                                string validty = services[0].Promotions[0].RenewablePackage.TotalRenewals.ToString() + " " + (services[0].DurationInDays == 30 ? "Month" : "Day");
+                                foreach (Service service in services)
                                 {
-                                    string validty = services[0].Promotions[0].RenewablePackage.TotalRenewals.ToString() + " " + (services[0].DurationInDays == 30 ? "Month" : "Day");
-                                    foreach (Service service in services)
-                                    {
 
-                                        VanityPlansDetails promotion = new VanityPlansDetails();
-                                        string unit = "";
-                                        int value = ConverterByUnit(service.Unit, service.InitialValue, out unit);
-                                        promotion.ID = service.Id;
-                                        promotion.Price = level.Price;
-                                        promotion.SubscriptionID = service.Id;
-                                        promotion.Validity = validty;
-                                        promotion.IsChangeBase = false;
-                                        promotion.Name = service.Name;
-                                        promotion.Type = service.ServiceType.ToString().Replace("_", "-");
-                                        promotion.Unit = unit;
-                                        promotion.Value = value;
-                                        promotion.ChargingType = service.ChargingType.ToString();
+                                    VanityPlansDetails promotion = new VanityPlansDetails();
+                                    string unit = "";
+                                    int value = ConverterByUnit(service.Unit, service.InitialValue, out unit);
+                                    promotion.ID = service.Id;
+                                    promotion.Price = level.Price;
+                                    promotion.SubscriptionID = service.Id;
+                                    promotion.Validity = validty;
+                                    promotion.IsChangeBase = false;
+                                    promotion.Name = service.Name;
+                                    promotion.Type = service.ServiceType.ToString().Replace("_", "-");
+                                    promotion.Unit = unit;
+                                    promotion.Value = value;
+                                    promotion.ChargingType = service.ChargingType.ToString();
 
-                                        vanity.Plans.Add(promotion);
-                                        //}
-                                    }
+                                    vanity.Plans.Add(promotion);
+                                    //}
                                 }
                             }
                         }
+
                         //foreach (VanityLevelPromotions promo in level.VanityLevelPromotions)
                         //{
                         //    VanityPlansDetails promotion = new VanityPlansDetails();
@@ -83,57 +81,12 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                         //}
                         result.Add(vanity);
                     }
-                }
-                else
-                {
-                    levelsWithNoProm = db.VanityLevelsWithNoPromo.OrderBy(p => p.Ordinal).ToList();
-                    foreach (VanityLevelsWithNoPromo level in levelsWithNoProm)
+                    else
                     {
-                        VanityDetailsData vanity = new VanityDetailsData();
-
-                        vanity.Commitment = level.CommitmentPeriod;
-                        vanity.Price = level.Price;
-                        vanity.Name = level.VanitLevel;
-                        vanity.VanityID = level.Id;
-                        vanity.Vanity_Name = level.Description;
-
-                        if (level.PromotionID != 0)
-                        {
-                            using (POPlanServices planServices = new POPlanServices())
-                            {
-                                ResultCode code = new ResultCode();
-                                List<Service> services = planServices.GetServices(new ServiceRequest { ProductCode = 1, Promotion = new PromotionRequest { PromotionId = level.PromotionID, PromotionDetails = new Dictionary<string, string> { { "VanityLevelID", level.Id.ToString() } }, } }, out code);
-                                if (services != null && services.Count > 0)
-                                {
-                                    string validty = services[0].Promotions[0].RenewablePackage.TotalRenewals.ToString() + " " + (services[0].DurationInDays == 30 ? "Month" : "Day");
-                                    foreach (Service service in services)
-                                    {
-
-                                        VanityPlansDetails promotion = new VanityPlansDetails();
-                                        string unit = "";
-                                        int value = ConverterByUnit(service.Unit, service.InitialValue, out unit);
-                                        promotion.ID = service.Id;
-                                        promotion.Price = level.Price;
-                                        promotion.SubscriptionID = service.Id;
-                                        promotion.Validity = validty;
-                                        promotion.IsChangeBase = false;
-                                        promotion.Name = service.Name;
-                                        promotion.Type = service.ServiceType.ToString().Replace("_", "-");
-                                        promotion.Unit = unit;
-                                        promotion.Value = value;
-                                        promotion.ChargingType = service.ChargingType.ToString();
-
-                                        vanity.Plans.Add(promotion);
-                                        //}
-                                    }
-                                }
-                            }
-                        }
-                        
                         result.Add(vanity);
                     }
-
                 }
+
             }
             //List<VanityDetailsData> result = new List<VanityDetailsData>();
             //VanityDetailsData vanityFree = new VanityDetailsData();

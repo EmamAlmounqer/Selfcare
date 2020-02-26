@@ -311,7 +311,7 @@ namespace LP.WSC.Micro.Family.V2
             }
             else if (result == 3)
             {
-                Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyReservedButNotCommited].Result;
+                Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyReserved].Result;
                 return Result;
             }
             else if (result == 4)

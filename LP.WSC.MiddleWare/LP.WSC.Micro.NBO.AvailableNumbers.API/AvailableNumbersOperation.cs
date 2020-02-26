@@ -26,8 +26,13 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
             using (DataAccess.WSCEntities context = new DataAccess.WSCEntities())
             {
                 List<string> vanityLevelIDsList = vanityLevelIDs.Split(',').ToList();
-                vanityLevelIDs = string.Join(", ", context.VanityLevels.Where(v => vanityLevelIDsList.Contains(v.Id.ToString())).Select(v => v.VanityID.ToString()));
+                vanityLevelIDs = string.Join(", ", context.VanityLevels.Where(v => vanityLevelIDsList.Contains(v.VanityID.ToString())).Select(v => v.VanityID.ToString()));
                 //context.VanityLevels.Where(v => vanityLevelIDsList.Contains(v.Id.ToString())).Select(v => v.VanityID.ToString()).ToList();
+                if(vanityLevelIDs== null || vanityLevelIDs =="")
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.InvalidvanityLevelIDsFormat].Result;
+                    return response;
+                }
             }
             NumberManager NumberManagerObj = new NumberManager();
             foreach (var numbers in NumberManagerObj.GetAvailableNumbers(pageSize,vanityLevelIDs, pageNumber).OrderByDescending(x => x.VanityLevel).ToList())

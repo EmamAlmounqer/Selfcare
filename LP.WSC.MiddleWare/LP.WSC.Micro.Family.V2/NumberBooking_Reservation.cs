@@ -24,6 +24,7 @@ namespace LP.WSC.Micro.Family.V2
 {
     public class NumberBooking_Reservation
     {
+        private static string VanityVersion = System.Configuration.ConfigurationManager.AppSettings["VanityVersion"];
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private string InitialReservePeriodBeforConfirm = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriodBeforConfirm"];
         private string InitialReserveUsingdeviceIdPeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReserveUsingdeviceIdPeriod"];
@@ -534,6 +535,10 @@ namespace LP.WSC.Micro.Family.V2
                 TageName = NumberDetails.TagName;
             }
             //-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+            //vanity change 
+            VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version ==null ));
+            //------------------------------
+
             Booked_Numbers booked_numbers = new Booked_Numbers();
             booked_numbers.RegId = registration.ID;
             booked_numbers.BookedNumber = MSISDN;
@@ -544,7 +549,7 @@ namespace LP.WSC.Micro.Family.V2
             booked_numbers.BookingExpiryDate = InitialexpiryDate;
             booked_numbers.Email = Email;
             booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
-            booked_numbers.VanityLevelId = numberResponse.Number.Category /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category*/;
+            booked_numbers.VanityLevelId = vanityDetails.Id /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category*/;
             booked_numbers.Language = lang;
             booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
 
@@ -987,7 +992,7 @@ namespace LP.WSC.Micro.Family.V2
                     bookednumber.SubscriptionStatus = 0;
                     bookednumber.SubscriptionStatusChangeDays = 0;
                     bookednumber.TransferStatus = 0;
-                    bookednumber.VanityLevelId = (int)bookednumbers.VanityLevelId;
+                    bookednumber.VanityLevelId = (int)bookednumbers.VanityLevels.VanityID;
                     bookednumber.MNPRecentStatus = (int)TransferStatus.noSubmitted;
                     bookednumber.ProductCode = bookednumbers.ProductCode;
 

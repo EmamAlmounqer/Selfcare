@@ -77,12 +77,9 @@ namespace LP.WSC.Micro.DataContract.HomeNotifications
 
 		[DataMember]
 		public string Screen { set; get; }
-
+        
 		[DataMember]
-		public Dictionary<string, string> ActionParams { set; get; }
-
-		[DataMember]
-		public string ActionParamsString { set; get; }
+		public string ActionParams { set; get; }
 	}
 
 	public class HomeNotificationRequest

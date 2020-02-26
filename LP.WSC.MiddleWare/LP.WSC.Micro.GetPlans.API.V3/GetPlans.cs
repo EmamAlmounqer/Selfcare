@@ -577,10 +577,10 @@ namespace LP.WSC.Micro.GetPlans.API
                         Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
                         CurrentPlansResponseobj.ProductCode = Convert.ToInt32(bookedNumber?.Registration?.ProductCode);
 
-                        if (bookedNumber != null && bookedNumber.VanityLevelId >= (int)VanityLevelId.Bronze)
+                        if (bookedNumber != null && bookedNumber.VanityLevels.VanityID >= (int)VanityLevelId.Bronze)
                         {
 
-                            availableAllPlansVanity = GetAvailableAllPlans(MSISDN, bookedNumber.VanityLevelId.ToString(), ServiceTypeID, regId, out Code);
+                            availableAllPlansVanity = GetAvailableAllPlans(MSISDN, bookedNumber.VanityLevels.VanityID.ToString(), ServiceTypeID, regId, out Code);
                             List<int> currentsListIDs = currents.CustomerServices.Where(x => !x.IsBonus && !x.IsBooster).Select(x => x.CurrentServiceID).ToList();
                             List<int> plansVanityListIDs = availableAllPlansVanity.AvailablePlans.Select(x => x.ID).ToList();
                             if (!currentsListIDs.Except(plansVanityListIDs).Any())

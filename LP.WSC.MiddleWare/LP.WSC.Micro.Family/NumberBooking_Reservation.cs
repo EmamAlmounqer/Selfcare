@@ -24,6 +24,7 @@ namespace LP.WSC.Micro.Family
 {
     public class NumberBooking_Reservation
     {
+        private static string VanityVersion = System.Configuration.ConfigurationManager.AppSettings["VanityVersion"];
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private string InitialReserveUsingdeviceIdPeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReserveUsingdeviceIdPeriod"];
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
@@ -423,7 +424,7 @@ namespace LP.WSC.Micro.Family
                 bookedNumber.BookingStatus = LP.WSC.Core.Utilites.ReservationType.initial;
                 bookedNumber.StatusDesc = LP.WSC.Core.Utilites.ReservationType.initial.ToString();
                 bookedNumber.OperatorId = operatorId;
-                bookedNumber.VanityLevelId = RandomNumbers.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)RandomNumbers.VanityLevelId;
+                bookedNumber.VanityLevelId = RandomNumbers.VanityLevels.VanityID/*.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)RandomNumbers.VanityLevelId*/;
                 bookedNumber.MNPRecentStatus = (int)TransferStatus.noSubmitted;
                 bookedNumber.ExpiryDate = Intervalfun(InitialReservePeriod).ToWSCFormat();
                 bookedNumber.Status = 1;
@@ -501,6 +502,7 @@ namespace LP.WSC.Micro.Family
                 HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
 
             }
+            VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version==null));
             HttpClientContext.Add("BookedNumber", MSISDN);
             POPlanServices client = new POPlanServices();
             List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
@@ -519,7 +521,7 @@ namespace LP.WSC.Micro.Family
             booked_numbers.BookingExpiryDate = InitialexpiryDate;
             booked_numbers.Email = Email;
             booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");
-            booked_numbers.VanityLevelId = numberResponse.Number.Category;
+            booked_numbers.VanityLevelId = vanityDetails.Id;
             booked_numbers.Language = lang;
 
             if (int.Parse(accessRegid) == registration.ID)
@@ -948,7 +950,7 @@ namespace LP.WSC.Micro.Family
                     bookednumber.SubscriptionStatus = 0;
                     bookednumber.SubscriptionStatusChangeDays = 0;
                     bookednumber.TransferStatus = 0;
-                    bookednumber.VanityLevelId = (int)bookednumbers.VanityLevelId;
+                    bookednumber.VanityLevelId = (int)bookednumbers.VanityLevels.VanityID;
                     bookednumber.MNPRecentStatus = (int)TransferStatus.noSubmitted;
                     if (int.Parse(accessRegid) == bookednumbers.RegId)
                     {

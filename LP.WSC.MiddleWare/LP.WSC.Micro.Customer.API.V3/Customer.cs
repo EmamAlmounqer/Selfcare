@@ -70,14 +70,14 @@ namespace LP.WSC.Micro.Customer.API
                 List<int> access = db.Access.Where(z => z.RegID == registration.ID).Select(b => b.BookedNumberID).ToList();
                 if (access != null)
                 {
-                    var numbersWitheAcces1 = db.Booked_Numbers.Include("Registration").Where(y => (access.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1));
+                    var numbersWitheAcces1 = db.Booked_Numbers.Include("Registration").Include("VanityLevels").Where(y => (access.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1));
                     if (numbersWitheAcces1 != null)
                     {
                         numbersWitheAcces.AddRange(numbersWitheAcces1);
                     }
                 }
 
-                List<Booked_Numbers> primaryNumber = db.Booked_Numbers.Where(y => y.RegId == registration.ID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1).ToList<Booked_Numbers>();
+                List<Booked_Numbers> primaryNumber = db.Booked_Numbers.Include("VanityLevels").Where(y => y.RegId == registration.ID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1).ToList<Booked_Numbers>();
                 if (primaryNumber == null)
                 {
                     responseCode = ResponseCode.PhoneNumberNotFound;
@@ -118,7 +118,7 @@ namespace LP.WSC.Micro.Customer.API
                         //numberwithfamilyDetails.RelatedNumber = numbers;
                         numberwithfamilyDetails.MSISDN = number.BookedNumber;
                         numberwithfamilyDetails.PUKCode = ViewPUKcode(number.BookedNumber);
-                        numberwithfamilyDetails.VanityLevelId = number.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId;
+                        numberwithfamilyDetails.VanityLevelId = number.VanityLevels.VanityID /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId*/;
                         if (registration.ID == number.RegId)
                         {
                             numberwithfamilyDetails.Name = number.TagName;

@@ -30,7 +30,7 @@ namespace LP.WSC.Micro.Activation.V2.API
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static double ExpectedExpiryTimeOfAbsherInMin = Convert.ToDouble(ConfigurationManager.AppSettings["ExpectedExpiryTimeOfAbsherInMin"]);
         private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
-        private static bool IsEligibleForAbsher = Convert.ToBoolean(ConfigurationManager.AppSettings["IsEligibleForAbsher"]);
+        //private static bool IsEligibleForAbsher = Convert.ToBoolean(ConfigurationManager.AppSettings["IsEligibleForAbsher"]);
 
         //public DataContract.Activations.booleanResult token(string Token, string CreationDate)
         //{
@@ -850,7 +850,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                                         IsESIMActivation = isESIM,
                                         Brand = ActivationService.BrandsEnum.Virgin,
                                         Address = string.Empty,
-                                        RatePlan = "ratePlan",
+                                        RatePlan = ratePlan,
                                         IsDefaultSubscription = true,
                                         Language = language,
                                         KitID = userIMSI ?? null,

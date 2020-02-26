@@ -91,7 +91,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
             bool isCustomerAssisted = false;
             using (WSCEntities context = new WSCEntities())
             {
-                numbers = context.Booked_Numbers.Include("Registration").Where(x => (x.RegId == RegId && x.ReservationStatus == (int)resType && x.BookingExpiryDate > DateTime.Now) || (x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && x.BookingStatus == 1)).ToList<Booked_Numbers>();
+                numbers = context.Booked_Numbers.Include("Registration").Include("VanityLevels").Where(x => (x.RegId == RegId && x.ReservationStatus == (int)resType && x.BookingExpiryDate > DateTime.Now) || (x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && x.BookingStatus == 1)).ToList<Booked_Numbers>();
                 numbersAfterDic = numbers.GroupBy(x => x.BookedNumber).Select(g => g.Last()).ToList<Booked_Numbers>();
                 //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
                 //if (!context.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) && numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1))
@@ -149,7 +149,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
                     SubscriptionStatusChangeDays = GetSubscriptionDataObj.SubscriptionStatusChangeDays,
                     Status = Numberstatus,
                     IsCustomerAllowedToChangeNumber = false,//IsCustomerAllowedToChangeNumber(number.BookedNumber, RegId),
-                    VanityLevelId = number.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId,
+                    VanityLevelId = number.VanityLevels.VanityID/* == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId*/,
                     InTransferTo = inTransferTo,
                     MNPRecentStatus = recentMNPStatus,
                     OperatorId = operatorId,
@@ -191,7 +191,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
             List<Booked_Numbers> externalNumbers = new List<Booked_Numbers>();
             using (WSCEntities context = new WSCEntities())
             {
-                numbers = context.Booked_Numbers.Include("Registration").Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber) && x.BookingExpiryDate > DateTime.Now).ToList<Booked_Numbers>();
+                numbers = context.Booked_Numbers.Include("Registration").Include("VanityLevels").Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber) && x.BookingExpiryDate > DateTime.Now).ToList<Booked_Numbers>();
                 // externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
             }
 
@@ -229,7 +229,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
                     SubscriptionStatusChangeDays = GetSubscriptionDataObj.SubscriptionStatusChangeDays,
                     Status = Numberstatus,
                     IsCustomerAllowedToChangeNumber = false,//IsCustomerAllowedToChangeNumber(number.BookedNumber, RegId),
-                    VanityLevelId = number.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId,
+                    VanityLevelId = number.VanityLevels.VanityID /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId*/,
                     InTransferTo = inTransferTo,
                     MNPRecentStatus = recentMNPStatus,
                     OperatorId = operatorId,
@@ -543,7 +543,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
                 //    status = (LP.WSC.Core.Utilites.ReservationType)reservationType;
                 List<Booked_Numbers> numbers = new List<Booked_Numbers>();
                 // numbers = context.Booked_Numbers.Include("Registration").Where(x => (x.RegId == RegId && x.ReservationStatus == (int)status)).ToList<Booked_Numbers>();
-                numbers = context.Booked_Numbers.Include("Registration").Where(x => (x.RegId == RegId && ListIDs.Contains(x.ReservationStatus ?? 0))).OrderBy(x => x.ReservationTime).Distinct().ToList<Booked_Numbers>();
+                numbers = context.Booked_Numbers.Include("Registration").Include("VanityLevels").Where(x => (x.RegId == RegId && ListIDs.Contains(x.ReservationStatus ?? 0))).OrderBy(x => x.ReservationTime).Distinct().ToList<Booked_Numbers>();
                 List<Booked_Numbers> numbersAfterDic = numbers.GroupBy(x => x.BookedNumber).Select(g => g.Last()).ToList<Booked_Numbers>();
 
                 foreach (var number in numbersAfterDic)
@@ -612,7 +612,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
                         SubscriptionStatusChangeDays = GetSubscriptionDataObj.SubscriptionStatusChangeDays,
                         Status = Numberstatus,
                         IsCustomerAllowedToChangeNumber = false,//IsCustomerAllowedToChangeNumber(number.BookedNumber, RegId),
-                        VanityLevelId = number.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId,
+                        VanityLevelId = number.VanityLevels.VanityID /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId*/,
                         MNPRecentStatus = recentMNPStatus,
                         InTransferTo = inTransferTo,
                         OperatorId = operatorId,

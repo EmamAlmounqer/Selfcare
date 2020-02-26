@@ -32,6 +32,7 @@ namespace LP.WSC.Core.General
 
     }
 
+   
 
     [Serializable]
     [DataContract]

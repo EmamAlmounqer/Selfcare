@@ -19,6 +19,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 {
     public class NumberBooking
     {
+        private static string VanityVersion = System.Configuration.ConfigurationManager.AppSettings["VanityVersion"];
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private string InitialReservePeriodBeforConfirmation = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriodBeforConfirmation"];
         private string InitialReserveAfterAccountCreation = System.Configuration.ConfigurationManager.AppSettings["InitialReserveAfterAccountCreation"];
@@ -311,7 +312,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 bookedNumber.BookingStatus = LP.WSC.Core.Utilites.ReservationType.initial;
                 bookedNumber.StatusDesc = LP.WSC.Core.Utilites.ReservationType.initial.ToString();
                 bookedNumber.OperatorId = operatorId;
-                bookedNumber.VanityLevelId = RandomNumbers.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)RandomNumbers.VanityLevelId;
+                bookedNumber.VanityLevelId = RandomNumbers.VanityLevels.VanityID /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)RandomNumbers.VanityLevelId*/;
                 bookedNumber.MNPRecentStatus = (int)TransferStatus.noSubmitted;
                 bookedNumber.ExpiryDate = Intervalfun(InitialReservePeriod).ToWSCFormat();
                 bookedNumber.Status = 1;
@@ -409,11 +410,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     HttpClientContext.Add("ResponseCode", "QuickActivation");
                 }
             }
-            //POPlanServices client = new POPlanServices();
-            //List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-            //Dictionary<string, string> customerDetails = new Dictionary<string, string>();
-            //customerDetails["VirginDigital"] = "true";
-            //productList = client.GetProducts(null);
+
+
+            //vanity change 
+            VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version== VanityVersion|| x.Version==null));
+            //------------------------------
             HttpClientContext.Add("BookedNumber", MSISDN);
             HttpClientContext.Add("uniqueDeviceId", registration?.DeviceId);
             Booked_Numbers booked_numbers = new Booked_Numbers();
@@ -426,7 +427,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             booked_numbers.BookingExpiryDate = InitialexpiryDate;
             booked_numbers.Email = Email;
             booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
-            booked_numbers.VanityLevelId = numberResponse.Number.Category /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category*/;
+            booked_numbers.VanityLevelId = vanityDetails.Id;  // change to save the vanitylevel Table Id insted of the vanity level ID 
             booked_numbers.Language = lang;
             booked_numbers.IsPrimary = true;
             booked_numbers.ProductCode = "1";

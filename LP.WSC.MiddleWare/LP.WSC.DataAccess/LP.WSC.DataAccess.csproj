@@ -252,6 +252,9 @@
     <Compile Include="CustomerVATDetails.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CVMPromo.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="DeepLinkingParams.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

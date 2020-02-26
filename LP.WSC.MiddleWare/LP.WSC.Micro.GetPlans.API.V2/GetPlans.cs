@@ -523,17 +523,17 @@ namespace LP.WSC.Micro.GetPlans.API
                     using (WSCEntities db = new WSCEntities())
                     {
                         List<CustomerService> CustomerServices = new List<CustomerService>();
-                        Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
+                        Booked_Numbers bookedNumber = db.Booked_Numbers.Include("VanityLevels").FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
                         CurrentPlansResponseobj.ProductCode = Convert.ToInt32(bookedNumber?.Registration?.ProductCode);
 
-                        if (bookedNumber != null && bookedNumber.VanityLevelId >= (int)VanityLevelId.Bronze)
+                        if (bookedNumber != null && bookedNumber.VanityLevels.VanityID >= (int)VanityLevelId.Bronze)
                         {
 
                             availableAllPlansVanity = availableAllPlans;//GetAvailableAllPlans(MSISDN, bookedNumber.VanityLevelId.ToString(), ServiceTypeID, regId, out Code);
                             List<int> currentsListIDs = currents.CustomerServices.Where(x => !x.IsBonus && !x.IsBooster).Select(x => x.CurrentServiceID).ToList();
                             List<int> plansVanityListIDs = availableAllPlansVanity.AvailablePlans.Select(x => x.ID).ToList();
                             if (!currentsListIDs.Except(plansVanityListIDs).Any())
-                                CurrentPlansResponseobj.PlanVanity = (int)bookedNumber.VanityLevelId;
+                                CurrentPlansResponseobj.PlanVanity = (int)bookedNumber.VanityLevels.VanityID;
                             else
                                 CurrentPlansResponseobj.PlanVanity = (int)VanityLevelId.Free;
                         }

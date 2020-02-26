@@ -574,6 +574,15 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="RegId" Type="int" />
           <Property Name="CreationDate" Type="datetime" />
         </EntityType>
+        <EntityType Name="CVMPromo">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Process" Type="int" />
+          <Property Name="CVMPromo" Type="nchar" MaxLength="20" />
+          <Property Name="PoPromo" Type="nchar" MaxLength="20" />
+        </EntityType>
         <EntityType Name="DeepLinkingParams">
           <Key>
             <PropertyRef Name="ID" />
@@ -2183,6 +2192,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="PromotionID" Type="int" Nullable="false" />
           <Property Name="NumberPrice" Type="decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="PlanCost" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="Version" Type="varchar" MaxLength="5" />
         </EntityType>
         <EntityType Name="VanityLevelsWithNoPromo">
           <Key>
@@ -3735,6 +3745,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="CustomerPromoCodes" EntityType="Self.CustomerPromoCodes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSurvey" EntityType="Self.CustomerSurvey" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerVATDetails" EntityType="Self.CustomerVATDetails" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CVMPromo" EntityType="Self.CVMPromo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeepLinkingParams" EntityType="Self.DeepLinkingParams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryCancellationReason" EntityType="Self.DeliveryCancellationReason" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryRequest" EntityType="Self.DeliveryRequest" Schema="dbo" store:Type="Tables" />
@@ -4510,6 +4521,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="HDPGeneratedPin" EntityType="WSCModel.HDPGeneratedPin" />
           <EntitySet Name="HomeDeliveryStatus" EntityType="WSCModel.HomeDeliveryStatus" />
           <EntitySet Name="HomeScreenNotification" EntityType="WSCModel.HomeScreenNotification" />
+          <EntitySet Name="HomeScreenNotificationButton" EntityType="WSCModel.HomeScreenNotificationButton" />
           <EntitySet Name="IDType" EntityType="WSCModel.IDType" />
           <EntitySet Name="IncreaseCreditLimitByCardLog" EntityType="WSCModel.IncreaseCreditLimitByCardLog" />
           <EntitySet Name="Latency" EntityType="WSCModel.Latency" />
@@ -4767,6 +4779,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_HDPGeneratedPin_HDPAllowedPhoneNo" Association="WSCModel.FK_HDPGeneratedPin_HDPAllowedPhoneNo">
             <End Role="HDPAllowedPhoneNo" EntitySet="HDPAllowedPhoneNo" />
             <End Role="HDPGeneratedPin" EntitySet="HDPGeneratedPin" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification">
+            <End Role="RegistrationHomeScreenNotification" EntitySet="RegistrationHomeScreenNotification" />
+            <End Role="HomeScreenNotificationButton" EntitySet="HomeScreenNotificationButton" />
           </AssociationSet>
           <AssociationSet Name="FK_IncreaseCreditLimitByCardLog_PaymentTransactions" Association="WSCModel.FK_IncreaseCreditLimitByCardLog_PaymentTransactions">
             <End Role="PaymentTransactions" EntitySet="PaymentTransactions" />
@@ -5126,12 +5142,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
             <End Role="DeliveryTrackingStatus" EntitySet="DeliveryTrackingStatus" />
           </AssociationSet>
-          <EntitySet Name="HomeScreenNotificationButton" EntityType="WSCModel.HomeScreenNotificationButton" />
-          <AssociationSet Name="FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification">
-            <End Role="RegistrationHomeScreenNotification" EntitySet="RegistrationHomeScreenNotification" />
-            <End Role="HomeScreenNotificationButton" EntitySet="HomeScreenNotificationButton" />
-          </AssociationSet>
           <EntitySet Name="VanityLevelsWithNoPromo" EntityType="WSCModel.VanityLevelsWithNoPromo" />
+          <EntitySet Name="CVMPromo" EntityType="WSCModel.CVMPromo" />
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -6555,8 +6567,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Title_AR" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="SubTitle_AR" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="OtherText_AR" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_RegistrationHomeScreenNotification_Registration" FromRole="RegistrationHomeScreenNotification" ToRole="Registration" />
           <NavigationProperty Name="HomeScreenNotificationButton" Relationship="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" FromRole="RegistrationHomeScreenNotification" ToRole="HomeScreenNotificationButton" />
+          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_RegistrationHomeScreenNotification_Registration" FromRole="RegistrationHomeScreenNotification" ToRole="Registration" />
         </EntityType>
         <EntityType Name="RegistrationLoginProvider">
           <Key>
@@ -7138,6 +7150,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="VanityLevelPromotions" Relationship="WSCModel.FK_VanityLevelPromotions_VanityLevels" FromRole="VanityLevels" ToRole="VanityLevelPromotions" />
           <NavigationProperty Name="VanityLevels1" Relationship="WSCModel.FK_VanityLevels_VanityLevels" FromRole="VanityLevels" ToRole="VanityLevels1" />
           <NavigationProperty Name="VanityLevels2" Relationship="WSCModel.FK_VanityLevels_VanityLevels" FromRole="VanityLevels1" ToRole="VanityLevels" />
+          <Property Name="Version" Type="String" MaxLength="5" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="Verification">
           <Key>
@@ -7815,6 +7828,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Principal>
             <Dependent Role="HDPGeneratedPin">
               <PropertyRef Name="HDPAllowedPhoneNoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification">
+          <End Type="WSCModel.RegistrationHomeScreenNotification" Role="RegistrationHomeScreenNotification" Multiplicity="0..1" />
+          <End Type="WSCModel.HomeScreenNotificationButton" Role="HomeScreenNotificationButton" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RegistrationHomeScreenNotification">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="HomeScreenNotificationButton">
+              <PropertyRef Name="HSNID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -9102,30 +9127,15 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="NumberPrice" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
           <Property Name="PlanCost" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
         </EntityType>
-        <EntityType Name="HomeScreenNotificationButton">
+        <EntityType Name="CVMPromo">
           <Key>
-            <PropertyRef Name="ID" />
+            <PropertyRef Name="Id" />
           </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="HSNID" Type="Int32" />
-          <Property Name="Text" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="Action" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="Screen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="ActionParams" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="RegistrationHomeScreenNotification" Relationship="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" FromRole="HomeScreenNotificationButton" ToRole="RegistrationHomeScreenNotification" />
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Process" Type="Int32" />
+          <Property Name="CVMPromo1" Type="String" MaxLength="20" FixedLength="true" Unicode="true" />
+          <Property Name="PoPromo" Type="String" MaxLength="20" FixedLength="true" Unicode="true" />
         </EntityType>
-        <Association Name="FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification">
-          <End Type="WSCModel.RegistrationHomeScreenNotification" Role="RegistrationHomeScreenNotification" Multiplicity="0..1" />
-          <End Type="WSCModel.HomeScreenNotificationButton" Role="HomeScreenNotificationButton" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="RegistrationHomeScreenNotification">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="HomeScreenNotificationButton">
-              <PropertyRef Name="HSNID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -11058,6 +11068,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="VanityLevels">
             <EntityTypeMapping TypeName="WSCModel.VanityLevels">
               <MappingFragment StoreEntitySet="VanityLevels">
+                <ScalarProperty Name="Version" ColumnName="Version" />
                 <ScalarProperty Name="PlanCost" ColumnName="PlanCost" />
                 <ScalarProperty Name="NumberPrice" ColumnName="NumberPrice" />
                 <ScalarProperty Name="PromotionID" ColumnName="PromotionID" />
@@ -11608,15 +11619,13 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="HomeScreenNotificationButton">
-            <EntityTypeMapping TypeName="WSCModel.HomeScreenNotificationButton">
-              <MappingFragment StoreEntitySet="HomeScreenNotificationButton">
-                <ScalarProperty Name="ActionParams" ColumnName="ActionParams" />
-                <ScalarProperty Name="Screen" ColumnName="Screen" />
-                <ScalarProperty Name="Action" ColumnName="Action" />
-                <ScalarProperty Name="Text" ColumnName="Text" />
-                <ScalarProperty Name="HSNID" ColumnName="HSNID" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
+          <EntitySetMapping Name="CVMPromo">
+            <EntityTypeMapping TypeName="WSCModel.CVMPromo">
+              <MappingFragment StoreEntitySet="CVMPromo">
+                <ScalarProperty Name="PoPromo" ColumnName="PoPromo" />
+                <ScalarProperty Name="CVMPromo1" ColumnName="CVMPromo" />
+                <ScalarProperty Name="Process" ColumnName="Process" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

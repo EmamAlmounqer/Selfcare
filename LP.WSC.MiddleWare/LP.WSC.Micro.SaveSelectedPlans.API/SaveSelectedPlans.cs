@@ -892,8 +892,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 foreach (Booked_Numbers number in numbers)
                 {
                     BookedNumber bookedNumber = new BookedNumber();
-                    if (IsVanityWithPromo)
-                    {
+                   
                         vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
                         bookedNumber = new BookedNumber()
                         {
@@ -905,21 +904,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             SimPrice = vanity.PriceWithoutPlan - vanity.Price,
                             IsMNP = number.IsMNP
                         };
-                    }
-                    else
-                    {
-                        vanityWithNoPromo = context.VanityLevelsWithNoPromo.Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
-                        bookedNumber = new BookedNumber()
-                        {
-                            MSISDN = number.BookedNumber,
-                            VanityLevelID = vanityWithNoPromo.VanityID,
-                            Cateogry = vanityWithNoPromo.VanitLevel,
-                            Price = vanityWithNoPromo.Price,
-                            PriceWithoutPlan = vanityWithNoPromo.PriceWithoutPlan,
-                            SimPrice = vanityWithNoPromo.PriceWithoutPlan - vanity.Price,
-                            IsMNP = number.IsMNP
-                        };
-                    }
+                   
 
                     if (vanity.PromotionID != 0)
                     {
@@ -1006,6 +991,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                 foreach (Booked_Numbers number in numbers)
                 {
+                   
                     vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
                     BookedNumber bookedNumber = new BookedNumber()
                     {
