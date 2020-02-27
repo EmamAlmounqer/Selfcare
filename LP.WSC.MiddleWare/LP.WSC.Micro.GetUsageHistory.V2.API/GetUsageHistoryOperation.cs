@@ -2037,7 +2037,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 //----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == number.RegId);
 
-                DateTime FromDate = UserActivationDateTime;
+                DateTime FromDate = /*UserActivationDateTime*/number.RedemptionTime??DateTime.Now;
                 DateTime FromDateNew = DateTime.Now;
                 DateTime ToDate = DateTime.Now;
                 ResultCode resultCode = new ResultCode();

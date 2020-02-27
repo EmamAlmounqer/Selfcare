@@ -16,6 +16,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
         public List<FamilySimCard> GetNumberDetails(int RegId, string UIProcess)
         {
+            string IOTProdactCode = string.Empty;
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
             List<FamilySimCard> response = new List<FamilySimCard>();
             List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
@@ -29,22 +30,23 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 {
 
                     List<string> ProcessList = UIProcess.Split(',').ToList();
-                  
-                        foreach (var Process in ProcessList)
-                        {
-                            if (Process.ToLower() == "family")
-                            {
-                                product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
-                                productcodes = new List<string> { "1", "2" };
 
-                            }
-                            else
-                            {
-                                product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == Process.ToLower());
-                                productcodes.Add(product.ProductCode.ToString());
-                            }
+                    foreach (var Process in ProcessList)
+                    {
+                        if (Process.ToLower() == "family")
+                        {
+                            product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
+                            productcodes = new List<string> { "1", "2" };
+
                         }
-                    
+                        else
+                        {
+                            product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == Process.ToLower());
+                            IOTProdactCode = product.ProductCode.ToString();
+                            productcodes.Add(product.ProductCode.ToString());
+                        }
+                    }
+
 
                 }
                 else
@@ -111,8 +113,12 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     bookedNumber.BookingCode = number.NumberBookingCode;
                     bookedNumber.VanityId = vanity.VanityID;
                     bookedNumber.ProductCategory = UIProcess;
-                    bookedNumber.DeviceToken = userReg.TrackingToken;
-                    bookedNumber.DevicePrice = isPaid ? 0 : (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0);
+                    if (IOTProdactCode!=string.Empty && number.ProductCode == IOTProdactCode)
+                    {
+                        bookedNumber.DeviceToken = userReg.TrackingToken;
+                        bookedNumber.DevicePrice = isPaid ? 0 : (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0);
+                    }
+
                     if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanity.Price == 0)
                     {
                         bookedNumber.NumberPrice = vanity.PriceWithoutPlan;

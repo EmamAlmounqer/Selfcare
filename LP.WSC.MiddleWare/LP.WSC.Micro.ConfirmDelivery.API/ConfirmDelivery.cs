@@ -527,7 +527,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
 
                             if (ListOfMSISDN.Count != 0)
                             {
-                                List<Booked_Numbers> BookedNumbersDetails = db.Booked_Numbers.Where(x => ListOfMSISDN.Contains(x.BookedNumber) && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) /*|| x.ReservationStatus == (int)ReservationType.initial*/)).ToList();
+                                List<Booked_Numbers> BookedNumbersDetails = db.Booked_Numbers.Where(x => ListOfMSISDN.Contains(x.BookedNumber) && x.RegId==regId && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial)).ToList();
                                 BookedNumbersDetails.ForEach(x => x.DeliveryRequestId = SaveDeliveryRequest.ID);
                                 //----------------------------------------Get Product Code From PO System ----------------------------------------------------------------------------------------
                                 //string process= "family_same_email_onboarding";
@@ -603,7 +603,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                         CartSummary Results;
                         //call pendingResirvation Api to get the Number That not Deliverd 
 
-                        RestClient SummaryClient = new RestClient(ConfigurationManager.AppSettings["PendingReservationApiURL"]);
+                        RestClient SummaryClient = new RestClient(ConfigurationManager.AppSettings["SCAPIPendingReservationtURL"]);
                         RestRequest SummaryRequest = new RestRequest(ConfigurationManager.AppSettings["SummaryApiURL"], Method.GET);
                         SummaryRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
                         SummaryRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
@@ -612,8 +612,9 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                         SummaryRequest.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
                         SummaryRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
                         SummaryRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                        SummaryRequest.AddParameter("UIProcess", "family,iot", ParameterType.QueryString);
                         SummaryRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                        SummaryRequest.AddParameter("UIProcess", "family,iot", ParameterType.QueryString);
+                        IRestResponse PendingReservationResponse = SummaryClient.Execute(SummaryRequest);
 
                         IRestResponse ConfirmationResponse = SummaryClient.Execute(SummaryRequest);
                         if (ConfirmationResponse.IsSuccessful)

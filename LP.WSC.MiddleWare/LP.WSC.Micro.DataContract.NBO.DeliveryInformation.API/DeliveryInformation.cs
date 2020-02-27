@@ -483,9 +483,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                     }
                     if (delivery.DriverHereDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower())
                     {
-                        //---------------------------------------------New COD part ------------------------------------------------------------------
-                        if (delivery.AmountToCollect > 0) logPaymentRecord(delivery);
-                        //-----------------------------------------------------------------------------------------------------------------------------
+                       
                         delivery.DriverHereDateTime = DateTime.Now;
                         delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverHere;
 
@@ -493,7 +491,9 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                     }
                     if (delivery.TripEndedDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
                     {
-
+                        //---------------------------------------------New COD part ------------------------------------------------------------------
+                        if (delivery.AmountToCollect > 0) logPaymentRecord(delivery);
+                        //-----------------------------------------------------------------------------------------------------------------------------
                         delivery.TripEndedDateTime = DateTime.Now;
                     }
                     if (delivery.DriverCancelationTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && IsCanceledByDriver)
@@ -601,7 +601,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                 {
                     List<string> ListOfMSISDN = new List<string>();
                     CartSummary Results;
-                    RestClient SummaryClient = new RestClient(ConfigurationManager.AppSettings["PendingReservationApiURL"]);
+                    RestClient SummaryClient = new RestClient(ConfigurationManager.AppSettings["SCAPIPendingReservationtURL"]);
                     RestRequest SummaryRequest = new RestRequest(ConfigurationManager.AppSettings["SummaryApiURL"], Method.GET);
                     SummaryRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
                     SummaryRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
@@ -671,7 +671,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                     PaymentClientResponse paymentLog = Client.LogPayment(UserInformation.AccountNumber + "-" + delivery.ID, LP.WSC.Core.wsPaymentGateWay.eMethodID.COD_PAYMENT, UserInformation.Email, string.Empty, string.Empty, string.Empty, UserInformation.AccountNumber, OrderDescription, lstpayment.ToArray(), string.Empty);
 
                     //-------------------------------------------------Add Service Payment ---------------------------------------------------------------------------
-                    if (paymentLog.response.IsSuccess)
+                    if (paymentLog.response.Code==0)
                     {
                         var servicePayment = new ServicePayment
                         {
