@@ -20,6 +20,7 @@ namespace LP.WSC.DataAccess
         public Nullable<bool> Mandatory { get; set; }
         public Nullable<bool> IsHidden { get; set; }
         public int ModuleFulfuilmentsID { get; set; }
+        public int DialogueId { get; set; }
     
         public virtual ActivationModuleFulfuilments ActivationModuleFulfuilments { get; set; }
     }

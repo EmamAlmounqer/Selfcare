@@ -17,6 +17,8 @@ using System.Data;
 using System.Diagnostics;
 using Newtonsoft.Json;
 using System.Runtime.Serialization.Formatters;
+using System.Web;
+using System.Collections;
 //using LP.WSC.Core.SessionsManagement;
 
 namespace VMSA.Common.AuditLog
@@ -41,8 +43,11 @@ namespace VMSA.Common.AuditLog
         private Dictionary<string, object> _headersParams = new Dictionary<string, object>();
         private Dictionary<string, object> _requestParams = new Dictionary<string, object>();
         private Dictionary<string, object> _responseParams = new Dictionary<string, object>();
-        private static List<string> _headersToLog = "Virgin-Device-Id,SessionId,UserIP,LoginId,SecTokn,ChannelID,AppVersion".Split(',').ToList();
+        private static List<string> _headersToLog = "Virgin-Device-Id,APISessionId,UserIP,LoginId,SecTokn,ChannelID,AppVersion".Split(',').ToList();
         private string _methodName = string.Empty;
+        bool IsSuccess = false;
+        int ResponseCode = 0;
+        string ErrorMessage = "";
         private string _conversationID = string.Empty;
         private Stopwatch processStopwatch = new Stopwatch();
 
@@ -77,25 +82,25 @@ namespace VMSA.Common.AuditLog
             _methodName = memberName;
             //if (System.Web.HttpContext.Current != null && System.Web.HttpContext.Current.Request != null)
             //{
-            //    if (_applicationRequiresAuthentication)
-            //    {
-            //        _headersParams.Add("Channel", System.Web.HttpContext.Current.Request.LogonUserIdentity.Name);
-            //    }
-            //    else
-            //    {
-            //        _headersParams.Add("Channel", System.Web.HttpContext.Current.Request.UserAgent);
-            //    }
-            //    _headersParams.Add("IPAddress", System.Web.HttpContext.Current.Request.UserHostAddress);
+            //    //if (_applicationRequiresAuthentication)
+            //    //{
+            //    //    _headersParams.Add("Channel", HttpContext.Current.Items["Channel"]);
+            //    //}
+            //    //else
+            //    //{
+            //    _headersParams.Add("Channel", HttpContext.Current.Items["Channel"]);
+            //    //}
+            //    _headersParams.Add("IPAddress", HttpContext.Current.Items["Channel"]);
             //}
 
-            //_headersToLog.ForEach(p => { _headersParams.Add(p, System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers[p] ?? ""); });
+            _headersToLog.ForEach(p => { _headersParams.Add(p, HttpContext.Current.Items[p] ?? ""); });
 
+            try
+            {
+                _conversationID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ConversationID"];
+            }
+            catch { }
 
-            //try
-            //{
-            //    _conversationID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ConversationID"];
-            //}
-            //catch { }
             _requestParams = parameters;
         }
 
@@ -119,6 +124,26 @@ namespace VMSA.Common.AuditLog
             if (!_auditEnabled) return;
             _methodName = memberName;
             _responseParams = parameters;
+
+            dynamic Params;
+            parameters.TryGetValue("returnParam", out Params);
+            IsSuccess = Params?.Response.IsSuccess;
+            if (!IsSuccess)
+                IsSuccess = Params?.Response.Code == 8 ? true : false;
+            ResponseCode = Params?.Response.Code;
+            ErrorMessage = Params?.Response.ErrorMessage;
+
+            dynamic result = JsonConvert.DeserializeObject(JsonConvert.SerializeObject(HttpContext.Current.Items[HttpContext.Current.Items["APISessionId"] + "Session"]));
+
+            for (int i = 0; i < result["WSCSession"].Count; i++)
+            {
+                if (result["WSCSession"][i]["Id"] == "RegId")
+                    _headersParams.Add("RegId", result["WSCSession"][i]["value"]);
+                else if (result["WSCSession"][i]["Id"] == "Email")
+                    _headersParams.Add("Email", result["WSCSession"][i]["value"]);
+            }
+
+
         }
 
         public void NotifyReturnParameter(Func<Object> getReturnParameter, string returnMmessage = "")
@@ -156,7 +181,10 @@ namespace VMSA.Common.AuditLog
                                 TimeElapsed = (int)processStopwatch.ElapsedMilliseconds,
                                 Timestamp = DateTime.Now,
                                 Application = _application,
-                              
+                                IsSuccess = IsSuccess,
+                                ResponseCode = ResponseCode,
+                                ErrorMessage = ErrorMessage,
+
                             });
                             context.SaveChanges();
                         }
@@ -188,5 +216,4 @@ namespace VMSA.Common.AuditLog
             return json;
         }
     }
-
 }

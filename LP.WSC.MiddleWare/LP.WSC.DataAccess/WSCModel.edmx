@@ -78,6 +78,7 @@ warning 6002: The table/view 'VMWSC.dbo.AccessTypeOptions' does not have a prima
           <Property Name="Mandatory" Type="bit" />
           <Property Name="IsHidden" Type="bit" />
           <Property Name="ModuleFulfuilmentsID" Type="int" Nullable="false" />
+          <Property Name="DialogueId" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="ActivationModuleFulfuilments">
           <Key>
@@ -633,7 +634,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="ServicePaymentId" Type="int" />
           <Property Name="PackageDescription" Type="nvarchar" MaxLength="50" />
           <Property Name="PackageName" Type="nvarchar" MaxLength="50" />
-          <Property Name="AmountToColect" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="AmountToCollect" Type="decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="DeliveryRequestStatus">
           <Key>
@@ -993,6 +994,9 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Application" Type="varchar" MaxLength="50" />
           <Property Name="TimeElapsed" Type="int" Nullable="false" />
           <Property Name="Timestamp" Type="datetime" Nullable="false" />
+          <Property Name="IsSuccess" Type="bit" Nullable="false" />
+          <Property Name="ResponseCode" Type="int" />
+          <Property Name="ErrorMessage" Type="nvarchar" MaxLength="200" />
         </EntityType>
         <EntityType Name="MNPChangeNumberLog">
           <Key>
@@ -2364,7 +2368,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments1">
+        <Association Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments">
           <End Role="ActivationModuleFulfuilments" Type="Self.ActivationModuleFulfuilments" Multiplicity="1" />
           <End Role="ActivationModuleDependency" Type="Self.ActivationModuleDependency" Multiplicity="*" />
           <ReferentialConstraint>
@@ -3960,7 +3964,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="Registration" EntitySet="Registration" />
             <End Role="AccountStatementHistory" EntitySet="AccountStatementHistory" />
           </AssociationSet>
-          <AssociationSet Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments1" Association="Self.FK_ActivationModuleDependency_ActivationModuleFulfuilments1">
+          <AssociationSet Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments" Association="Self.FK_ActivationModuleDependency_ActivationModuleFulfuilments">
             <End Role="ActivationModuleFulfuilments" EntitySet="ActivationModuleFulfuilments" />
             <End Role="ActivationModuleDependency" EntitySet="ActivationModuleDependency" />
           </AssociationSet>
@@ -5945,6 +5949,9 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Application" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="TimeElapsed" Type="Int32" Nullable="false" />
           <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsSuccess" Type="Boolean" Nullable="false" />
+          <Property Name="ResponseCode" Type="Int32" />
+          <Property Name="ErrorMessage" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="MNPChangeNumberLog">
           <Key>
@@ -8633,7 +8640,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="DeliveryTrackingStatus" Relationship="WSCModel.FK_DeliveryTrackingStatus_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryTrackingStatus" />
           <Property Name="PackageDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="PackageName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="AmountToColect" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="AmountToCollect" Type="Decimal" Precision="18" Scale="2" />
         </EntityType>
         <Association Name="FK_DeliveryRequest_Booked_Numbers">
           <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
@@ -8942,6 +8949,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="IsHidden" Type="Boolean" />
           <Property Name="ModuleFulfuilmentsID" Type="Int32" Nullable="false" />
           <NavigationProperty Name="ActivationModuleFulfuilments" Relationship="WSCModel.FK_ActivationModuleDependency_ActivationModuleFulfuilments1" FromRole="ActivationModuleDependency" ToRole="ActivationModuleFulfuilments" />
+          <Property Name="DialogueId" Type="Int32" Nullable="false" />
         </EntityType>
         <Association Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments1">
           <End Type="WSCModel.ActivationModuleFulfuilments" Role="ActivationModuleFulfuilments" Multiplicity="1" />
@@ -9875,6 +9883,9 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="MethodTrace">
             <EntityTypeMapping TypeName="WSCModel.MethodTrace">
               <MappingFragment StoreEntitySet="MethodTrace">
+                <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
+                <ScalarProperty Name="ResponseCode" ColumnName="ResponseCode" />
+                <ScalarProperty Name="IsSuccess" ColumnName="IsSuccess" />
                 <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
                 <ScalarProperty Name="TimeElapsed" ColumnName="TimeElapsed" />
                 <ScalarProperty Name="Application" ColumnName="Application" />
@@ -11256,7 +11267,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="DeliveryRequest">
             <EntityTypeMapping TypeName="WSCModel.DeliveryRequest">
               <MappingFragment StoreEntitySet="DeliveryRequest">
-                <ScalarProperty Name="AmountToColect" ColumnName="AmountToColect" />
+                <ScalarProperty Name="AmountToCollect" ColumnName="AmountToCollect" />
                 <ScalarProperty Name="PackageName" ColumnName="PackageName" />
                 <ScalarProperty Name="PackageDescription" ColumnName="PackageDescription" />
                 <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
@@ -11411,6 +11422,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="ActivationModuleDependency">
             <EntityTypeMapping TypeName="WSCModel.ActivationModuleDependency">
               <MappingFragment StoreEntitySet="ActivationModuleDependency">
+                <ScalarProperty Name="DialogueId" ColumnName="DialogueId" />
                 <ScalarProperty Name="ModuleFulfuilmentsID" ColumnName="ModuleFulfuilmentsID" />
                 <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
                 <ScalarProperty Name="Mandatory" ColumnName="Mandatory" />
