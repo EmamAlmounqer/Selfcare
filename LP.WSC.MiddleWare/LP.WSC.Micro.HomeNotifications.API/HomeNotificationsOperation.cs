@@ -118,13 +118,13 @@ namespace LP.WSC.Micro.HomeNotifications.API
                                 RegistrationHomeScreenNotification = obj,
                                 Screen = button.Screen,
                                 Text = button.Text,
+                                ActionParams = button.ActionParams
                             };
                             obj.HomeScreenNotificationButton.Add(dbButton);
                         }
-
-                        db.RegistrationHomeScreenNotification.Add(obj);
-                        db.SaveChanges();
                     }
+                    db.RegistrationHomeScreenNotification.Add(obj);
+                    db.SaveChanges();
                 }
             }
             return new booleanResult

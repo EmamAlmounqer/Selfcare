@@ -25,6 +25,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         private string IsProductB = System.Configuration.ConfigurationManager.AppSettings["IsProductB"];
         private int NumberPlansCanBeSelectedFromUser = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberPlansCanBeSelectedFromUser"]);
         private int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
+        private Boolean IsVanityWithPromo = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsVanityWithPromo"]);
         /// Save User Selected Plans
         /// </summary>
         /// <param name="RegID"></param>
@@ -54,87 +55,109 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             //    responseCode = 8;
             //    return saveSelectedPlanResponse;
             //}
-            if (string.IsNullOrEmpty(selectedSubscriptionTypeIDs) || selectedSubscriptionTypeIDs.StartsWith(",") || !(Regex.Match(selectedSubscriptionTypeIDs.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(selectedSubscriptionTypeIDs.Trim(), @"([0-9]){1}$").Success))
+            if (RegID != 0)
             {
-                responseCode = 1;
-                return saveSelectedPlanResponse;
-            }
+                if (string.IsNullOrEmpty(selectedSubscriptionTypeIDs) || selectedSubscriptionTypeIDs.StartsWith(",") || !(Regex.Match(selectedSubscriptionTypeIDs.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(selectedSubscriptionTypeIDs.Trim(), @"([0-9]){1}$").Success))
+                {
+                    responseCode = 1;
+                    return saveSelectedPlanResponse;
+                }
 
-            if (selectedSubscriptionTypeIDs.Split(',').Count() != NumberPlansCanBeSelectedFromUser)
-            {
-                responseCode = 5;
-                LP.WSC.Core.Logs.Logs.Error(null, string.Format("Invalid Number Of selectedSubscriptionTypeIDs regId={0},Plans={1},deviceId={2}", RegID.ToString(), selectedSubscriptionTypeIDs, deviceId));
-                return saveSelectedPlanResponse;
-            }
+                if (selectedSubscriptionTypeIDs.Split(',').Count() != NumberPlansCanBeSelectedFromUser)
+                {
+                    responseCode = 5;
+                    LP.WSC.Core.Logs.Logs.Error(null, string.Format("Invalid Number Of selectedSubscriptionTypeIDs regId={0},Plans={1},deviceId={2}", RegID.ToString(), selectedSubscriptionTypeIDs, deviceId));
+                    return saveSelectedPlanResponse;
+                }
 
-            using (WSCEntities db = new WSCEntities())
-            {
-                int bookedNumberId;
-                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.ReservationStatus == 1);
-                if (bookednumber == null)
+                using (WSCEntities db = new WSCEntities())
                 {
-                    bookedNumberId = 0;
-                }
-                else
-                {
-                    bookedNumberId = bookednumber.ID;
-                }
-                string StrRegID = RegID.ToString();
-                if (RegID != 0)
-                {
-                    var saveBundle = db.UserSelectedBundle.FirstOrDefault(x => x.DeviceId == deviceId && x.RegId == StrRegID);
-                    if (saveBundle != null)
+                    int bookedNumberId;
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.ReservationStatus == 1);
+                    if (bookednumber == null)
                     {
-                        db.UserSelectedBundle.RemoveRange(db.UserSelectedBundle.Where(x => x.RegId == StrRegID).ToList());
+                        bookedNumberId = 0;
                     }
-                }
-                else
-                {
-                    var saveBundle = db.UserSelectedBundle.FirstOrDefault(x => x.DeviceId == deviceId && x.RegId == "0");
-                    if (saveBundle != null)
+                    else
                     {
-                        db.UserSelectedBundle.RemoveRange(db.UserSelectedBundle.Where(x => x.DeviceId == deviceId).ToList());
+                        bookedNumberId = bookednumber.ID;
                     }
-                }
-                string free_balance_flag = db.BusinessSettings.FirstOrDefault(x => x.Key == "free_balance_flag").Value;
-                if (free_balance_flag == "True")
-                {
-                    DiscountFlag = true;
-                }
-                if (RegID != 0)
-                {
-                    UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == RegID);
-                    if (userOldPlan != null)
+                    string StrRegID = RegID.ToString();
+                    if (RegID != 0)
                     {
-                        if (userOldPlan.ServicePaymentId == null)
+                        var saveBundle = db.UserSelectedBundle.FirstOrDefault(x => x.DeviceId == deviceId && x.RegId == StrRegID);
+                        if (saveBundle != null)
                         {
-                            userOldPlan.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
-                            userOldPlan.IsDiscounted = DiscountFlag;
-                            userOldPlan.CreationDate = DateTime.Now;
-                            if (!string.IsNullOrEmpty(deviceId))
-                            {
-                                userOldPlan.DeviceId = deviceId;
-                            }
-                            userOldPlan.IsProductB = Convert.ToBoolean(IsProductB);
-                        }
-                        else
-                        {
-                            responseCode = 6;
-                            return saveSelectedPlanResponse;
+                            db.UserSelectedBundle.RemoveRange(db.UserSelectedBundle.Where(x => x.RegId == StrRegID).ToList());
                         }
                     }
                     else
                     {
-                        if (!string.IsNullOrEmpty(deviceId))
+                        var saveBundle = db.UserSelectedBundle.FirstOrDefault(x => x.DeviceId == deviceId && x.RegId == "0");
+                        if (saveBundle != null)
                         {
-                            UserSelectedPlan userOldPlanBydeviceId = db.UserSelectedPlan.FirstOrDefault(p => p.DeviceId == deviceId && p.RegId == 0);
-                            if (userOldPlanBydeviceId != null)
+                            db.UserSelectedBundle.RemoveRange(db.UserSelectedBundle.Where(x => x.DeviceId == deviceId).ToList());
+                        }
+                    }
+                    string free_balance_flag = db.BusinessSettings.FirstOrDefault(x => x.Key == "free_balance_flag").Value;
+                    if (free_balance_flag == "True")
+                    {
+                        DiscountFlag = true;
+                    }
+                    if (RegID != 0)
+                    {
+                        UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == RegID);
+                        if (userOldPlan != null)
+                        {
+                            if (userOldPlan.ServicePaymentId == null)
                             {
-                                userOldPlanBydeviceId.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
-                                userOldPlanBydeviceId.IsDiscounted = DiscountFlag;
-                                userOldPlanBydeviceId.CreationDate = DateTime.Now;
-                                userOldPlanBydeviceId.RegId = RegID;
-                                userOldPlanBydeviceId.IsProductB = Convert.ToBoolean(IsProductB);
+                                userOldPlan.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
+                                userOldPlan.IsDiscounted = DiscountFlag;
+                                userOldPlan.CreationDate = DateTime.Now;
+                                if (!string.IsNullOrEmpty(deviceId))
+                                {
+                                    userOldPlan.DeviceId = deviceId;
+                                }
+                                userOldPlan.IsProductB = Convert.ToBoolean(IsProductB);
+                            }
+                            else
+                            {
+                                responseCode = 6;
+                                return saveSelectedPlanResponse;
+                            }
+                        }
+                        else
+                        {
+                            if (!string.IsNullOrEmpty(deviceId))
+                            {
+                                UserSelectedPlan userOldPlanBydeviceId = db.UserSelectedPlan.FirstOrDefault(p => p.DeviceId == deviceId && p.RegId == 0);
+                                if (userOldPlanBydeviceId != null)
+                                {
+                                    userOldPlanBydeviceId.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
+                                    userOldPlanBydeviceId.IsDiscounted = DiscountFlag;
+                                    userOldPlanBydeviceId.CreationDate = DateTime.Now;
+                                    userOldPlanBydeviceId.RegId = RegID;
+                                    userOldPlanBydeviceId.IsProductB = Convert.ToBoolean(IsProductB);
+                                }
+                                else
+                                {
+                                    UserSelectedPlan UserSelectedPlanobj = new UserSelectedPlan
+                                    {
+                                        CreationDate = DateTime.Now,
+                                        IsDiscounted = DiscountFlag,
+                                        SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
+                                        RegId = RegID,
+                                        IsProductB = Convert.ToBoolean(IsProductB),
+                                        BookedNumberId = bookedNumberId,
+
+                                    };
+                                    if (!string.IsNullOrEmpty(deviceId))
+                                    {
+                                        UserSelectedPlanobj.DeviceId = deviceId;
+                                    }
+                                    db.UserSelectedPlan.Add(UserSelectedPlanobj);
+                                }
+
                             }
                             else
                             {
@@ -145,8 +168,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
                                     RegId = RegID,
                                     IsProductB = Convert.ToBoolean(IsProductB),
-                                    BookedNumberId = bookedNumberId,
-
+                                    BookedNumberId = bookednumber.ID,
                                 };
                                 if (!string.IsNullOrEmpty(deviceId))
                                 {
@@ -154,6 +176,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 }
                                 db.UserSelectedPlan.Add(UserSelectedPlanobj);
                             }
+                        }
+                        db.SaveChanges();
+                        responseCode = 0;
+                    }
+                    else if (!string.IsNullOrEmpty(deviceId))
+                    {
+                        UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.DeviceId == deviceId && p.RegId == -1);
+                        if (userOldPlan != null)
+                        {
+                            userOldPlan.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
+                            userOldPlan.IsDiscounted = DiscountFlag;
+                            userOldPlan.CreationDate = DateTime.Now;
+                            userOldPlan.IsProductB = Convert.ToBoolean(IsProductB);
 
                         }
                         else
@@ -163,73 +198,47 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 CreationDate = DateTime.Now,
                                 IsDiscounted = DiscountFlag,
                                 SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
-                                RegId = RegID,
+                                RegId = -1,
+                                DeviceId = deviceId,
                                 IsProductB = Convert.ToBoolean(IsProductB),
                                 BookedNumberId = bookednumber.ID,
+                                //ProductCode = productCode
+
+
                             };
-                            if (!string.IsNullOrEmpty(deviceId))
-                            {
-                                UserSelectedPlanobj.DeviceId = deviceId;
-                            }
+
                             db.UserSelectedPlan.Add(UserSelectedPlanobj);
                         }
-                    }
-                    db.SaveChanges();
-                    responseCode = 0;
-                }
-                else if (!string.IsNullOrEmpty(deviceId))
-                {
-                    UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.DeviceId == deviceId && p.RegId == -1);
-                    if (userOldPlan != null)
-                    {
-                        userOldPlan.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
-                        userOldPlan.IsDiscounted = DiscountFlag;
-                        userOldPlan.CreationDate = DateTime.Now;
-                        userOldPlan.IsProductB = Convert.ToBoolean(IsProductB);
-
+                        db.SaveChanges();
+                        responseCode = 0;
                     }
                     else
                     {
-                        UserSelectedPlan UserSelectedPlanobj = new UserSelectedPlan
-                        {
-                            CreationDate = DateTime.Now,
-                            IsDiscounted = DiscountFlag,
-                            SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
-                            RegId = -1,
-                            DeviceId = deviceId,
-                            IsProductB = Convert.ToBoolean(IsProductB),
-                            BookedNumberId = bookednumber.ID,
-                            //ProductCode = productCode
-
-
-                        };
-
-                        db.UserSelectedPlan.Add(UserSelectedPlanobj);
+                        responseCode = 3;
+                        return saveSelectedPlanResponse;
                     }
-                    db.SaveChanges();
-                    responseCode = 0;
-                }
-                else
-                {
-                    responseCode = 3;
+                    //if (responseCode == 0)
+                    //{
+                    //    string BookedNumber = string.Empty;
+                    //    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == RegID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                    //    if (number != null)
+                    //    {
+                    //        BookedNumber = number.BookedNumber;
+                    //        HttpClientContext.Add("BookedNumber", BookedNumber);
+                    //        LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
+                    //        LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = number.Registration.CustomerID, description = CRMFlowStatusSavePlan(RegID), customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                    //    }
+                    //}
+                    if (!string.IsNullOrEmpty(deviceId))
+                        HttpClientContext.Add("uniqueDeviceId", deviceId);
+                    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+                        param.Add(new @params { key = "email", value = ClientContext.Instance["Email"] });
                     return saveSelectedPlanResponse;
                 }
-                //if (responseCode == 0)
-                //{
-                //    string BookedNumber = string.Empty;
-                //    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == RegID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
-                //    if (number != null)
-                //    {
-                //        BookedNumber = number.BookedNumber;
-                //        HttpClientContext.Add("BookedNumber", BookedNumber);
-                //        LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
-                //        LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = number.Registration.CustomerID, description = CRMFlowStatusSavePlan(RegID), customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
-                //    }
-                //}
-                if (!string.IsNullOrEmpty(deviceId))
-                    HttpClientContext.Add("uniqueDeviceId", deviceId);
-                if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-                    param.Add(new @params { key = "email", value = ClientContext.Instance["Email"] });
+            }
+            else
+            {
+                responseCode = 9;
                 return saveSelectedPlanResponse;
             }
         }
@@ -864,6 +873,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             List<BookedNumber> response = new List<BookedNumber>();
 
             VanityLevels vanity = new VanityLevels();
+            VanityLevelsWithNoPromo vanityWithNoPromo = new VanityLevelsWithNoPromo();
 
             List<SubscriptionType> plans = new List<SubscriptionType>();
 
@@ -871,7 +881,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             {
                 //POPlanServices.ResultCode resultCode = new POPlanServices.ResultCode();
                 numbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit) && (x.BookingExpiryDate > DateTime.Now || x.BookingExpiryDate == null)).ToList<Booked_Numbers>();
-                if (context.UserSelectedPlan.Any(p => p.RegId == RegId && ((p.ServicePaymentId!=null && p.ServicePaymentId != 0) || (p.PromotionId!=null &&p.PromotionId!=0) )) /*|| Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(numbers.FirstOrDefault()?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value)*/)
+                if (context.UserSelectedPlan.Any(p => p.RegId == RegId && ((p.ServicePaymentId != null && p.ServicePaymentId != 0) || (p.PromotionId != null && p.PromotionId != 0))) /*|| Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(numbers.FirstOrDefault()?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value)*/)
                     isPlanPaid = true;
                 else
                     isPlanPaid = false;
@@ -881,17 +891,20 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                 foreach (Booked_Numbers number in numbers)
                 {
-                    vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
-                    BookedNumber bookedNumber = new BookedNumber()
-                    {
-                        MSISDN = number.BookedNumber,
-                        VanityLevelID = vanity.VanityID,
-                        Cateogry = vanity.VanitLevel,
-                        Price = vanity.Price,
-                        PriceWithoutPlan = vanity.PriceWithoutPlan,
-                        SimPrice = vanity.PriceWithoutPlan - vanity.Price,
-                        IsMNP = number.IsMNP
-                    };
+                    BookedNumber bookedNumber = new BookedNumber();
+                   
+                        vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
+                        bookedNumber = new BookedNumber()
+                        {
+                            MSISDN = number.BookedNumber,
+                            VanityLevelID = vanity.VanityID,
+                            Cateogry = vanity.VanitLevel,
+                            Price = vanity.Price,
+                            PriceWithoutPlan = vanity.PriceWithoutPlan,
+                            SimPrice = vanity.PriceWithoutPlan - vanity.Price,
+                            IsMNP = number.IsMNP
+                        };
+                   
 
                     if (vanity.PromotionID != 0)
                     {
@@ -926,23 +939,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         }
                     }
 
-                    //foreach (VanityLevelPromotions promo in vanity.VanityLevelPromotions)
-                    //{
-                    //    SubscriptionType plan = new SubscriptionType();
-                    //    plan.ID = promo.ID;
-                    //    plan.Name = promo.Name;
-                    //    plan.Price = float.Parse(promo.Price.ToString());
-                    //    plan.Type = promo.Type;
-                    //    plan.Unit = promo.Unit;
-                    //    plan.Validity = promo.Validity;
-                    //    plan.Value = double.Parse(promo.Value);
-                    //    plan.ChargingType = promo.ChargingType;
-                    //    plan.SubscriptionID = promo.SubscriptionID;
-                    //    plans.Add(plan);
-                    //}
+
 
                     response.Add(bookedNumber);
-                    //};
+
 
                 }
 
@@ -991,6 +991,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                 foreach (Booked_Numbers number in numbers)
                 {
+                   
                     vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
                     BookedNumber bookedNumber = new BookedNumber()
                     {

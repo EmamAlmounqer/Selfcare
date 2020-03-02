@@ -5,20 +5,21 @@ using System.Linq;
 using System.Web;
 using LP.WSC.DataAccess;
 using LP.WSC.Core.POPlanServices;
+using System.Configuration;
 
 namespace LP.WSC.Micro.NBO.VanityDetails.API
 {
     public class VanityManager
     {
-
+        private static string VanityVersion = ConfigurationManager.AppSettings["VanityVersion"];
         internal List<VanityDetailsData> GetVanityDetails()
         {
             List<VanityDetailsData> result = new List<VanityDetailsData>();
-
+            List<VanityLevels> levels = new List<VanityLevels>();
             using (WSCEntities db = new WSCEntities())
             {
-                List<VanityLevels> levels = db.VanityLevels.Include("VanityLevelPromotions").OrderBy(p => p.Ordinal).ToList();
-
+               
+                levels = db.VanityLevels.Include("VanityLevelPromotions").Where(z => z.Version == VanityVersion || z.Version == null ).OrderBy(p => p.Ordinal).ToList();
                 foreach (VanityLevels level in levels)
                 {
                     VanityDetailsData vanity = new VanityDetailsData();
@@ -26,7 +27,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                     vanity.Commitment = level.CommitmentPeriod;
                     vanity.Price = level.Price;
                     vanity.Name = level.VanitLevel;
-                    vanity.VanityID = level.Id;
+                    vanity.VanityID = level.VanityID;
                     vanity.Vanity_Name = level.Description;
 
                     if (level.PromotionID != 0)
@@ -60,26 +61,32 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                                 }
                             }
                         }
+
+                        //foreach (VanityLevelPromotions promo in level.VanityLevelPromotions)
+                        //{
+                        //    VanityPlansDetails promotion = new VanityPlansDetails();
+
+                        //    promotion.ID = promo.ID;
+                        //    promotion.Price = promo.Price;
+                        //    promotion.SubscriptionID = promo.SubscriptionID;
+                        //    promotion.Validity = promo.Validity;
+                        //    promotion.IsChangeBase = promo.IsChangeBase;
+                        //    promotion.Name = promo.Name;
+                        //    promotion.Type = promo.Type;
+                        //    promotion.Unit = promo.Unit;
+                        //    promotion.Value = int.Parse(promo.Value);
+                        //    promotion.ChargingType = promo.ChargingType;
+
+                        //    vanity.Plans.Add(promotion);
+                        //}
+                        result.Add(vanity);
                     }
-                    //foreach (VanityLevelPromotions promo in level.VanityLevelPromotions)
-                    //{
-                    //    VanityPlansDetails promotion = new VanityPlansDetails();
-
-                    //    promotion.ID = promo.ID;
-                    //    promotion.Price = promo.Price;
-                    //    promotion.SubscriptionID = promo.SubscriptionID;
-                    //    promotion.Validity = promo.Validity;
-                    //    promotion.IsChangeBase = promo.IsChangeBase;
-                    //    promotion.Name = promo.Name;
-                    //    promotion.Type = promo.Type;
-                    //    promotion.Unit = promo.Unit;
-                    //    promotion.Value = int.Parse(promo.Value);
-                    //    promotion.ChargingType = promo.ChargingType;
-
-                    //    vanity.Plans.Add(promotion);
-                    //}
-                    result.Add(vanity);
+                    else
+                    {
+                        result.Add(vanity);
+                    }
                 }
+
             }
             //List<VanityDetailsData> result = new List<VanityDetailsData>();
             //VanityDetailsData vanityFree = new VanityDetailsData();

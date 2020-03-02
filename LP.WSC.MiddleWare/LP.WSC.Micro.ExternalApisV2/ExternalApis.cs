@@ -24,7 +24,8 @@ namespace LP.WSC.Micro.ExternalApisV2
 {
 	public class ExternalApis
 	{
-		private string customerjourneystatus = ConfigurationManager.AppSettings["customerjourneystatus"];
+        private static string VanityVersion = System.Configuration.ConfigurationManager.AppSettings["VanityVersion"];
+        private string customerjourneystatus = ConfigurationManager.AppSettings["customerjourneystatus"];
 		private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
 		private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
 		private string Plan_Type = ConfigurationManager.AppSettings["Plan_Type"];
@@ -603,7 +604,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 						StatusDesc = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
 						StatusID = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
 						PromoCode = number?.PromoCode?.Code,
-						VanityID = number.VanityLevelId,
+						VanityID = number.VanityLevels.VanityID,
 						VanityDesc = vanitydetails.Description,
 						VanityPrice = vanitydetails.Price,
 						SimPrice = _simPrice,
@@ -669,7 +670,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 						StatusDesc = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
 						StatusID = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
 						PromoCode = access.Booked_Numbers?.PromoCode?.Code,
-						VanityID = access.Booked_Numbers.VanityLevelId,
+						VanityID = access.Booked_Numbers.VanityLevels.VanityID,
 						VanityDesc = vanitydetails.Description,
 						VanityPrice = _vanityPrice,// price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
 						SimPrice = _simPrice,
@@ -1721,7 +1722,10 @@ namespace LP.WSC.Micro.ExternalApisV2
 				}
 				using (var db = new WSCEntities())
 				{
-					var bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
+                    //vanity change 
+                    VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == getNumberInfoResponse.VanityLevel && x.Version == VanityVersion);
+                    //------------------------------
+                    var bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
 					var bookedNumber = new Booked_Numbers()
 					{
 						RegId = registrationId,
@@ -1733,7 +1737,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 						BookingExpiryDate = DateTime.Now.AddDays(PremiumNumbersReservationPeriodDays),
 						Email = email,
 						UserIP = "10.10.10.10",
-						VanityLevelId = getNumberInfoResponse.VanityLevel,
+						VanityLevelId = vanityDetails.Id,
 						Language = "en"
 					};
 					db.Booked_Numbers.Add(bookedNumber);

@@ -567,10 +567,8 @@ namespace LP.WSC.Micro.Login.API.Controllers
                         string Email = wscOperation.GetEmailByMSISD(MSISDN);
                         returnParam = wscOperation.Login(Email, Password, Lang);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "Login");
-                        // return returnParam;
-                        //var statusCode = returnParam.AvailableNumbers == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
-                        //return SendResponse(returnParam, statusCode);
+                        audit.NotifyOutputParameters(outParam, "", "LoginByMsisdn");
+                       
                     }
                 }
                 catch (FaultException ex)

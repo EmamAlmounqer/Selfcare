@@ -76,6 +76,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 Response.Response = (new ValidationMsg())[ResponseCode.ThePromoIsNotApplicableWithSocialPlan].Result;
                 return Response;
             }
+            if (responseCode == 9)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
             else
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;

@@ -74,16 +74,27 @@ namespace LP.WSC.Micro.Family.Cart.V2
 
         public FamilyPendingReservationRsponse FamilyPendingReservation(string process)
         {
+            int regId = 0;
             FamilyPendingReservationRsponse Results = new FamilyPendingReservationRsponse();
+            //---------------------------------------------------------------Object reference fix Error------------------------------------------------------------------ -
+            try
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                return Results;
+            }
 
-            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            //--------------------------------------------------------------- Object reference fix Error -------------------------------------------------------------------
             if (regId != 0)
             {
                 using (WSCEntities db = new WSCEntities())
                 {
                     Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
                     List<int> UserSubAccount = UserRegistrationDetails.Access.Select(x => x.BookedNumberID).ToList();
-                    List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0))).ToList();
+                    List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.Include("VanityLevels").Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0))).ToList();
 
                     List<string> productcodes = new List<string>();
                     Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
@@ -114,19 +125,19 @@ namespace LP.WSC.Micro.Family.Cart.V2
                         List<DeliveryRequest> deliveryDetails = db.DeliveryRequest.Where(x => DeliveryRequestId.Contains(x.ID)).ToList();
                         foreach (Booked_Numbers number in listOfNumberDetailsFilteredbasedonTheProcess)
                         {
-                            bool IsMain=true;
+                            bool IsMain = true;
                             ESimDetails SimDetails = _EismDetails.FirstOrDefault(x => x.BookedNumberID == number.ID);
                             DeliveryRequest deliveryDetail = deliveryDetails.FirstOrDefault(x => x.ID == number.DeliveryRequestId);
                             FamilyBookedNumber BookedNumber = new FamilyBookedNumber();
                             BookedNumber.MSISDN = number.BookedNumber;
                             if (number.RegId != regId) BookedNumber.Name = number.Access.FirstOrDefault(x => x.BookedNumberID == number.ID).TagName;
                             else BookedNumber.Name = number.TagName;
-                            BookedNumber.VanityLevelId = Convert.ToInt16(number.VanityLevelId);
+                            BookedNumber.VanityLevelId = number.VanityLevels.VanityID;
                             BookedNumber.Email = number.Email;
                             if (number.RegId != regId) IsMain = false;
                             BookedNumber.isMain = IsMain;
                             BookedNumber.Status = GetStatus(number);
-                            BookedNumber.VanityLevelId = Convert.ToInt16(number.VanityLevelId);
+                            BookedNumber.VanityLevelId = number.VanityLevels.VanityID;
                             if (SimDetails != null)
                             {
                                 BookedNumber.IMSI = SimDetails.IMSI ?? "";
@@ -143,6 +154,7 @@ namespace LP.WSC.Micro.Family.Cart.V2
                             else BookedNumber.IsDelivered = false;
                             Results.ListResult.Add(BookedNumber);
                         }
+                        
                         Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return Results;
 
@@ -192,7 +204,7 @@ namespace LP.WSC.Micro.Family.Cart.V2
             {
                 StatusResult = (int)NumberBookingStatus.InitialNChange;
             }
-           
+
             return StatusResult;
         }
     }

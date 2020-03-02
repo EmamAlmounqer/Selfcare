@@ -575,7 +575,7 @@ namespace LP.WSC.Micro.ExternalApis
                         StatusDesc = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
                         StatusID = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
                         PromoCode = number?.PromoCode?.Code,
-                        VanityID = number.VanityLevelId,
+                        VanityID = number.VanityLevels.VanityID,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = vanitydetails.Price,
                         SimPrice = _simPrice,
@@ -664,7 +664,7 @@ namespace LP.WSC.Micro.ExternalApis
                         StatusDesc = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
                         StatusID = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
                         PromoCode = access.Booked_Numbers?.PromoCode?.Code,
-                        VanityID = access.Booked_Numbers.VanityLevelId,
+                        VanityID = access.Booked_Numbers.VanityLevels.Id,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = _vanityPrice,//price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
                         SimPrice = _simPrice,
@@ -774,7 +774,7 @@ namespace LP.WSC.Micro.ExternalApis
                         StatusDesc = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
                         StatusID = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
                         PromoCode = number?.PromoCode?.Code,
-                        VanityID = number.VanityLevelId,
+                        VanityID = number.VanityLevels.VanityID,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = vanitydetails.Price,
                         SimPrice = _simPrice,
@@ -843,7 +843,7 @@ namespace LP.WSC.Micro.ExternalApis
                         StatusDesc = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
                         StatusID = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
                         PromoCode = access.Booked_Numbers?.PromoCode?.Code,
-                        VanityID = access.Booked_Numbers.VanityLevelId,
+                        VanityID = access.Booked_Numbers.VanityLevels.VanityID,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = _vanityPrice,// price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
                         SimPrice = _simPrice,
@@ -1321,13 +1321,20 @@ namespace LP.WSC.Micro.ExternalApis
                             OldNumber.ReservationStatus = (int)ReservationType.Termination;
                             OldNumber.TerminationTime = DateTime.Now;
                         }
-
-                        //number.PromotionID = OldNumber.PromotionID;
+                        
+                       
+                       
                         db.ChangeNumberLog.Add(obj);
                         db.SaveChanges();
 
                     }
-
+                    //---------------------------------------Duble check to hide the Cancel And Expired number for the Account if it is the First Activation ---------------------
+                    Boolean UserActiveBookedNumbers = db.Booked_Numbers.Any(x => x.RegId == number.RegId && x.BookingStatus == 1 && x.ReservationStatus != (int)ReservationType.Termination);
+                    if (!UserActiveBookedNumbers)
+                    {
+                        List<Booked_Numbers> UserExpiredAndCanceledNumbers = db.Booked_Numbers.Where(x => x.RegId == number.RegId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel)).ToList();
+                        UserExpiredAndCanceledNumbers.ForEach(z => z.IsHidden = true);
+                    }
                     if (!number.IsMNP)
                         number.BookingStatus = 1;
                     else number.MNPStatusID = (int)eMNPStatus.Submitted;
@@ -5250,7 +5257,7 @@ namespace LP.WSC.Micro.ExternalApis
                         StatusDesc = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
                         StatusID = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
                         PromoCode = number?.PromoCode?.Code,
-                        VanityID = number.VanityLevelId,
+                        VanityID = number.VanityLevels.VanityID,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = vanitydetails.Price,
                         SimPrice = _simPrice,
@@ -5337,7 +5344,7 @@ namespace LP.WSC.Micro.ExternalApis
                         StatusDesc = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
                         StatusID = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
                         PromoCode = access.Booked_Numbers?.PromoCode?.Code,
-                        VanityID = access.Booked_Numbers.VanityLevelId,
+                        VanityID = access.Booked_Numbers.VanityLevels.VanityID,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
                         SimPrice = _simPrice,

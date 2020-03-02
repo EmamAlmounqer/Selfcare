@@ -325,8 +325,18 @@ namespace LP.WSC.Micro.Login.API
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)
                             ClientContext.Instance = new APISession();
-                        ClientContext.Instance.Add("RegId", user.ID.ToString());
-
+                        //------------------------------ Object reference Error ------------------------------------------------------------
+                        try
+                        {
+                            ClientContext.Instance.Add("RegId", user.ID.ToString());
+                        }
+                        catch
+                        {
+                            Response.Email = null;
+                            Response.loginStatus = LoginStatus.EmailAddressNotVerfied;
+                            return Response;
+                        }
+                        //--------------------------------------------------------------------------------------------
                         if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
                         {
                             ClientContext.Instance.Add("ChannelID", (string)HttpClientContext.Get("ChannelID"));
@@ -780,7 +790,7 @@ namespace LP.WSC.Micro.Login.API
                     db.Registration.Add(registrationTbl);
                 }
                 else
-                {  
+                {
                     registrationTbl.Email = SocialLoginResult.email;
                     registrationTbl.DateTime = DateTime.Now;
                     registrationTbl.AcountStatus = 1;

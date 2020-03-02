@@ -92,7 +92,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
             if (ClientContext.Instance != null)
             {
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                Response = promotion.RedeemPromoCode(promoCode, RegID);
+                Response = promotion.RedeemPromoCode(promoCode, RegID, MSISDN);
                 // Response.Response = (new ValidationMsg())[responseCode].Result;
                 return Response;
             }

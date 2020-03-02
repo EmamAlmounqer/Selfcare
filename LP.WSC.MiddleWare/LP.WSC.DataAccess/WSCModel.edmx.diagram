@@ -66,7 +66,6 @@
         <EntityTypeShape EntityType="WSCModel.HDPGeneratedPin" Width="1.5" PointX="7" PointY="8" />
         <EntityTypeShape EntityType="WSCModel.HomeDeliveryStatus" Width="1.5" PointX="20.75" PointY="9.75" />
         <EntityTypeShape EntityType="WSCModel.HomeScreenNotification" Width="1.5" PointX="20.75" PointY="20.75" />
-        <EntityTypeShape EntityType="WSCModel.HomeScreenNotificationButton" Width="1.5" PointX="15" PointY="96.125" />
         <EntityTypeShape EntityType="WSCModel.IDType" Width="1.5" PointX="5.25" PointY="43.125" />
         <EntityTypeShape EntityType="WSCModel.IncreaseCreditLimitByCardLog" Width="1.5" PointX="20.25" PointY="44.125" />
         <EntityTypeShape EntityType="WSCModel.Latency" Width="1.5" PointX="22.75" PointY="0.75" />
@@ -217,7 +216,6 @@
         <AssociationConnector Association="WSCModel.FK_CustomerIdUpdate_Registration" />
         <AssociationConnector Association="WSCModel.FK_DenominationLog_DenominationLog" />
         <AssociationConnector Association="WSCModel.FK_HDPGeneratedPin_HDPAllowedPhoneNo" />
-        <AssociationConnector Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" />
         <AssociationConnector Association="WSCModel.FK_IncreaseCreditLimitByCardLog_PaymentTransactions" />
         <AssociationConnector Association="WSCModel.FK_IncreaseCreditLimitByCardLog_TransactionStatus" />
         <AssociationConnector Association="WSCModel.FK_RegistrationLoginProvider_LoginProvider" />
@@ -288,13 +286,6 @@
         <EntityTypeShape EntityType="WSCModel.PromoForLater" Width="1.5" PointX="5.375" PointY="30.75" />
         <EntityTypeShape EntityType="WSCModel.HippoVerifiedEmails" Width="1.5" PointX="15.375" PointY="30.75" />
         <EntityTypeShape EntityType="WSCModel.NETrigger" Width="1.5" PointX="25.375" PointY="29.75" />
-        <EntityTypeShape EntityType="WSCModel.DeliveryRequest" Width="1.5" PointX="18.75" PointY="54.25" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_DeliveryRequest" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Registration" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_ServicePayment" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryRequestTracking_DeliveryRequest" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryTrackingStatus_DeliveryRequest" />
         <EntityTypeShape EntityType="WSCModel.CustomerAdsConsumption" Width="1.5" PointX="21.75" PointY="51.875" />
         <EntityTypeShape EntityType="WSCModel.ProAdsParams" Width="1.5" PointX="21.75" PointY="41" />
         <EntityTypeShape EntityType="WSCModel.PromoDiscount" Width="1.5" PointX="31.625" PointY="27" />
@@ -319,6 +310,19 @@
         <EntityTypeShape EntityType="WSCModel.CustomerEligibililty" Width="1.5" PointX="8.25" PointY="47.5" />
         <AssociationConnector Association="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" />
         <AssociationConnector Association="WSCModel.FK_Registration_CustomerEligibililty" />
+        <EntityTypeShape EntityType="WSCModel.ModuleDialogues" Width="1.5" PointX="17.375" PointY="30.875" />
+        <AssociationConnector Association="WSCModel.FK_ActivationModuleDependency_ModuleDialogues" />
+        <EntityTypeShape EntityType="WSCModel.DeliveryRequest" Width="1.5" PointX="18.75" PointY="54" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_DeliveryRequest" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Registration" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_ServicePayment" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryRequestTracking_DeliveryRequest" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryTrackingStatus_DeliveryRequest" />
+        <EntityTypeShape EntityType="WSCModel.VanityLevelsWithNoPromo" Width="1.5" PointX="19.375" PointY="30.75" />
+        <EntityTypeShape EntityType="WSCModel.HomeScreenNotificationButton" Width="1.5" PointX="15" PointY="96" />
+        <AssociationConnector Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" />
+        <EntityTypeShape EntityType="WSCModel.CVMPromo" Width="1.5" PointX="21.375" PointY="30.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -44,6 +44,7 @@ namespace LP.WSC.DataAccess
         public int PromotionID { get; set; }
         public decimal NumberPrice { get; set; }
         public decimal PlanCost { get; set; }
+        public string Version { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }

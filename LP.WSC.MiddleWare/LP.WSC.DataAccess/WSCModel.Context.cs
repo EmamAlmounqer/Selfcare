@@ -205,7 +205,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<PromoForLater> PromoForLater { get; set; }
         public virtual DbSet<HippoVerifiedEmails> HippoVerifiedEmails { get; set; }
         public virtual DbSet<NETrigger> NETrigger { get; set; }
-        public virtual DbSet<DeliveryRequest> DeliveryRequest { get; set; }
         public virtual DbSet<CustomerAdsConsumption> CustomerAdsConsumption { get; set; }
         public virtual DbSet<ProAdsParams> ProAdsParams { get; set; }
         public virtual DbSet<PromoDiscount> PromoDiscount { get; set; }
@@ -218,5 +217,9 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<ActivationModuleFulfuilments> ActivationModuleFulfuilments { get; set; }
         public virtual DbSet<ActivationModuleDependency> ActivationModuleDependency { get; set; }
         public virtual DbSet<CustomerEligibililty> CustomerEligibililty { get; set; }
+        public virtual DbSet<ModuleDialogues> ModuleDialogues { get; set; }
+        public virtual DbSet<DeliveryRequest> DeliveryRequest { get; set; }
+        public virtual DbSet<VanityLevelsWithNoPromo> VanityLevelsWithNoPromo { get; set; }
+        public virtual DbSet<CVMPromo> CVMPromo { get; set; }
     }
 }

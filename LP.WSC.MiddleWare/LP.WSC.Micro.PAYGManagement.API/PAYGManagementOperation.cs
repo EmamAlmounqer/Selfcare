@@ -18,9 +18,19 @@ namespace LP.WSC.Micro.PAYGManagement.API
 
         public PAYGDataResult PAYGData()
         {
+            int regId = 0;
             int returnValue;
             PAYGDataResult Result = new PAYGDataResult();
-            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            try
+            {
+
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
+                return Result;
+            }
             if (regId != 0)
             {
 
@@ -46,7 +56,9 @@ namespace LP.WSC.Micro.PAYGManagement.API
                         Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
                         return Result;
                     }
+
                 }
+
             }
             else
             {

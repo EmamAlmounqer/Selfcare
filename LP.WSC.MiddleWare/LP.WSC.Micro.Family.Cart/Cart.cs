@@ -50,7 +50,7 @@ namespace LP.WSC.Micro.Family.Cart
                         var Access = context.Access.FirstOrDefault(x => x.BookedNumberID == number.ID);
 
                         threshold = context.Threshold.FirstOrDefault(x => x.BookedNumberID == number.ID);
-                        vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
+                        vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
                         UserSelectedAddOns userAddon = new UserSelectedAddOns();
                         UserSelectedAddOnsDetails userAddonDetails = null;
                         userAddon = context.UserSelectedAddOns.FirstOrDefault(x => x.RegID == number.RegId && x.ProcessID == 2 && number.ID == x.BookedNumberId);

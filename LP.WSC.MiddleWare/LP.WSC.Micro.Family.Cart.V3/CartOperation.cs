@@ -76,7 +76,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 {
                     Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
                     List<int> UserSubAccount = UserRegistrationDetails.Access.Select(x => x.BookedNumberID).ToList();
-                    List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) && ((x.ReservationStatus == (int)ReservationType.autoCancel) || x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit || (x.ReservationStatus == (int)ReservationType.cancel && x.IsMNP )))).ToList();
+                    List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.Include("VanityLevels").OrderByDescending(x => x.ReservationTime).Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) && ((x.ReservationStatus == (int)ReservationType.autoCancel) || x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit || (x.ReservationStatus == (int)ReservationType.cancel && x.IsMNP )))).ToList();
                     UserBookedNumbers = UserBookedNumbers.DistinctBy(x => x.BookedNumber).ToList();
                     
                     //--------------------------------------------------if the Account has expired number and the same number   re reserved Again and Activated , the Pending reservation must not return the Expired one ------------------------------
@@ -143,7 +143,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             BookedNumber.MSISDN = number.BookedNumber;
                             if (number.RegId != regId) BookedNumber.Name = number.Access.FirstOrDefault(x => x.BookedNumberID == number.ID).TagName;
                             else BookedNumber.Name = number.TagName;
-                            BookedNumber.VanityLevelId = Convert.ToInt16(number.VanityLevelId);
+                            BookedNumber.VanityLevelId = number.VanityLevels.VanityID;
                             BookedNumber.Email = number.Email;
                             BookedNumber.IsMNP = number.IsMNP;
                             BookedNumber.MNPStatus = number.MNPStatusID;
