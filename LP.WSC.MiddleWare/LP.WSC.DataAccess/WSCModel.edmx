@@ -1007,6 +1007,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="IsSuccess" Type="bit" Nullable="false" />
           <Property Name="ResponseCode" Type="int" />
           <Property Name="ErrorMessage" Type="nvarchar" MaxLength="200" />
+          <Property Name="RegID" Type="int" />
         </EntityType>
         <EntityType Name="MNPChangeNumberLog">
           <Key>
@@ -6026,6 +6027,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="IsSuccess" Type="Boolean" Nullable="false" />
           <Property Name="ResponseCode" Type="Int32" />
           <Property Name="ErrorMessage" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="RegID" Type="Int32" />
         </EntityType>
         <EntityType Name="MNPChangeNumberLog">
           <Key>
@@ -8664,7 +8666,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Datetime" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="ErrorDetails" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
-        <EntityType Name="DeliveryRequest">
+        <!--<EntityType Name="DeliveryRequest">
           <Key>
             <PropertyRef Name="ID" />
           </Key>
@@ -8788,7 +8790,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               <PropertyRef Name="DeliveryRequestId" />
             </Dependent>
           </ReferentialConstraint>
-        </Association>
+        </Association>-->
         <EntityType Name="CustomerAdsConsumption">
           <Key>
             <PropertyRef Name="RegID" />
@@ -10143,6 +10145,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="MethodTrace">
             <EntityTypeMapping TypeName="WSCModel.MethodTrace">
               <MappingFragment StoreEntitySet="MethodTrace">
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
                 <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
                 <ScalarProperty Name="ResponseCode" ColumnName="ResponseCode" />
                 <ScalarProperty Name="IsSuccess" ColumnName="IsSuccess" />
@@ -11525,7 +11528,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="DeliveryRequest">
+          <!--<EntitySetMapping Name="DeliveryRequest">
             <EntityTypeMapping TypeName="WSCModel.DeliveryRequest">
               <MappingFragment StoreEntitySet="DeliveryRequest">
                 <ScalarProperty Name="AmountToCollect" ColumnName="AmountToCollect" />
@@ -11571,7 +11574,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
-          </EntitySetMapping>
+          </EntitySetMapping>-->
           <EntitySetMapping Name="CustomerAdsConsumption">
             <EntityTypeMapping TypeName="WSCModel.CustomerAdsConsumption">
               <MappingFragment StoreEntitySet="CustomerAdsConsumption">

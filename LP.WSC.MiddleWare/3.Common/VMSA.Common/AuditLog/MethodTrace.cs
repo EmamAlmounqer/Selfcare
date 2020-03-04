@@ -11,7 +11,7 @@ namespace VMSA.Common.AuditLog
 {
     using System;
     using System.Collections.Generic;
-    
+
     public partial class MethodTrace
     {
         public int ID { get; set; }
@@ -26,5 +26,6 @@ namespace VMSA.Common.AuditLog
         public bool IsSuccess { get; set; }
         public Nullable<int> ResponseCode { get; set; }
         public string ErrorMessage { get; set; }
+        public int RegID { get; set; }
     }
 }
