@@ -50,6 +50,7 @@ namespace VMSA.Common.AuditLog
         string ErrorMessage = "";
         private string _conversationID = string.Empty;
         private Stopwatch processStopwatch = new Stopwatch();
+        private int _RegID;
 
 
         static Audit()
@@ -138,7 +139,10 @@ namespace VMSA.Common.AuditLog
             for (int i = 0; i < result["WSCSession"].Count; i++)
             {
                 if (result["WSCSession"][i]["Id"] == "RegId")
+                {
                     _headersParams.Add("RegId", result["WSCSession"][i]["value"]);
+                    _RegID = result["WSCSession"][i]["value"];
+                }
                 else if (result["WSCSession"][i]["Id"] == "Email")
                     _headersParams.Add("Email", result["WSCSession"][i]["value"]);
             }
@@ -184,6 +188,7 @@ namespace VMSA.Common.AuditLog
                                 IsSuccess = IsSuccess,
                                 ResponseCode = ResponseCode,
                                 ErrorMessage = ErrorMessage,
+                                RegID = _RegID
 
                             });
                             context.SaveChanges();
