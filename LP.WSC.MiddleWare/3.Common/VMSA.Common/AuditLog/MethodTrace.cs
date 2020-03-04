@@ -26,6 +26,6 @@ namespace VMSA.Common.AuditLog
         public bool IsSuccess { get; set; }
         public Nullable<int> ResponseCode { get; set; }
         public string ErrorMessage { get; set; }
-        public int RegID { get; set; }
+        public Nullable<int> RegID { get; set; }
     }
 }

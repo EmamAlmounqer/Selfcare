@@ -4532,7 +4532,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="LookUpsTypes" EntityType="WSCModel.LookUpsTypes" />
           <EntitySet Name="LostSIMsLogs" EntityType="WSCModel.LostSIMsLogs" />
           <EntitySet Name="MessagesTemplates" EntityType="WSCModel.MessagesTemplates" />
-          <EntitySet Name="MethodTrace" EntityType="WSCModel.MethodTrace" />
           <EntitySet Name="MNPChangeNumberLog" EntityType="WSCModel.MNPChangeNumberLog" />
           <EntitySet Name="MNPStaging" EntityType="WSCModel.MNPStaging" />
           <EntitySet Name="MNPStatuses" EntityType="WSCModel.MNPStatuses" />
@@ -5145,6 +5144,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </AssociationSet>
           <EntitySet Name="VanityLevelsWithNoPromo" EntityType="WSCModel.VanityLevelsWithNoPromo" />
           <EntitySet Name="CVMPromo" EntityType="WSCModel.CVMPromo" />
+          <EntitySet Name="MethodTrace" EntityType="WSCModel.MethodTrace" />
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -6010,24 +6010,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Message_Key" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="EnglishTemplet" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="ArabicTemplet" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="MethodTrace">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="ConversationID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="Headers" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
-          <Property Name="Request" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="Response" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="Application" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="TimeElapsed" Type="Int32" Nullable="false" />
-          <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="IsSuccess" Type="Boolean" Nullable="false" />
-          <Property Name="ResponseCode" Type="Int32" />
-          <Property Name="ErrorMessage" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="RegID" Type="Int32" />
         </EntityType>
         <EntityType Name="MNPChangeNumberLog">
           <Key>
@@ -9263,6 +9245,24 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="CVMPromo1" Type="String" MaxLength="20" FixedLength="true" Unicode="true" />
           <Property Name="PoPromo" Type="String" MaxLength="20" FixedLength="true" Unicode="true" />
         </EntityType>
+        <EntityType Name="MethodTrace">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ConversationID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Headers" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="Request" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Response" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Application" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TimeElapsed" Type="Int32" Nullable="false" />
+          <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsSuccess" Type="Boolean" Nullable="false" />
+          <Property Name="ResponseCode" Type="Int32" />
+          <Property Name="ErrorMessage" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="RegID" Type="Int32" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -10138,25 +10138,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="ArabicTemplet" ColumnName="ArabicTemplet" />
                 <ScalarProperty Name="EnglishTemplet" ColumnName="EnglishTemplet" />
                 <ScalarProperty Name="Message_Key" ColumnName="Message_Key" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="MethodTrace">
-            <EntityTypeMapping TypeName="WSCModel.MethodTrace">
-              <MappingFragment StoreEntitySet="MethodTrace">
-                <ScalarProperty Name="RegID" ColumnName="RegID" />
-                <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
-                <ScalarProperty Name="ResponseCode" ColumnName="ResponseCode" />
-                <ScalarProperty Name="IsSuccess" ColumnName="IsSuccess" />
-                <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
-                <ScalarProperty Name="TimeElapsed" ColumnName="TimeElapsed" />
-                <ScalarProperty Name="Application" ColumnName="Application" />
-                <ScalarProperty Name="Response" ColumnName="Response" />
-                <ScalarProperty Name="Request" ColumnName="Request" />
-                <ScalarProperty Name="Headers" ColumnName="Headers" />
-                <ScalarProperty Name="ConversationID" ColumnName="ConversationID" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -11801,6 +11782,25 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="CVMPromo1" ColumnName="CVMPromo" />
                 <ScalarProperty Name="Process" ColumnName="Process" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MethodTrace">
+            <EntityTypeMapping TypeName="WSCModel.MethodTrace">
+              <MappingFragment StoreEntitySet="MethodTrace">
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
+                <ScalarProperty Name="ResponseCode" ColumnName="ResponseCode" />
+                <ScalarProperty Name="IsSuccess" ColumnName="IsSuccess" />
+                <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
+                <ScalarProperty Name="TimeElapsed" ColumnName="TimeElapsed" />
+                <ScalarProperty Name="Application" ColumnName="Application" />
+                <ScalarProperty Name="Response" ColumnName="Response" />
+                <ScalarProperty Name="Request" ColumnName="Request" />
+                <ScalarProperty Name="Headers" ColumnName="Headers" />
+                <ScalarProperty Name="ConversationID" ColumnName="ConversationID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
