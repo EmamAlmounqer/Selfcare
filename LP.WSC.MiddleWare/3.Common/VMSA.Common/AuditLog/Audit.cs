@@ -128,11 +128,17 @@ namespace VMSA.Common.AuditLog
 
             dynamic Params;
             parameters.TryGetValue("returnParam", out Params);
-            IsSuccess = Params?.Response.IsSuccess;
-            if (!IsSuccess)
-                IsSuccess = Params?.Response.Code == 8 ? true : false;
-            ResponseCode = Params?.Response.Code;
-            ErrorMessage = Params?.Response.ErrorMessage;
+            if (_methodName != "FamilyPendingReservation" /*&& _methodName != "GetUserProfile"*/)
+            {
+                IsSuccess = Params?.Response?.IsSuccess ?? false;
+
+
+
+                if (!IsSuccess)
+                    IsSuccess = Params?.Response?.Code == 8 ? true : false;
+                ResponseCode = Params?.Response?.Code ?? 0;
+                ErrorMessage = Params?.Response?.ErrorMessage ?? null;
+            }
 
             dynamic result = JsonConvert.DeserializeObject(JsonConvert.SerializeObject(HttpContext.Current.Items[HttpContext.Current.Items["APISessionId"] + "Session"]));
 
@@ -177,6 +183,7 @@ namespace VMSA.Common.AuditLog
                         {
                             context.MethodTraces.Add(new MethodTrace()
                             {
+
                                 ConversationID = _conversationID,
                                 Headers = headers,
                                 Name = _methodName,
@@ -188,7 +195,9 @@ namespace VMSA.Common.AuditLog
                                 IsSuccess = IsSuccess,
                                 ResponseCode = ResponseCode,
                                 ErrorMessage = ErrorMessage,
-                                RegID = _RegID
+                                RegID = _RegID,
+
+
 
                             });
                             context.SaveChanges();

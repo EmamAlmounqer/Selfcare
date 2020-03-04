@@ -813,6 +813,17 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="ActionStateId" Type="int" />
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
+        <EntityType Name="HDPActivationArea">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Latitude" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Longtiude" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ThumbnailZoom" Type="int" Nullable="false" />
+          <Property Name="Zoom" Type="int" Nullable="false" />
+        </EntityType>
         <EntityType Name="HDPAllowedPhoneNo">
           <Key>
             <PropertyRef Name="ID" />
@@ -1256,12 +1267,6 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="operation" Type="varchar" MaxLength="50" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="OperationTypeDelivery">
-          <Property Name="id" Type="int" />
-          <Property Name="Operation" Type="varchar" MaxLength="50" />
-        </EntityType>-->
         <EntityType Name="PaymentBatchTransactions">
           <Key>
             <PropertyRef Name="Id" />
@@ -3770,6 +3775,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="ExchangePricePlan" EntityType="Self.ExchangePricePlan" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="FlowStatusFlags" EntityType="Self.FlowStatusFlags" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="FulfillmentPreRequisites" EntityType="Self.FulfillmentPreRequisites" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HDPActivationArea" EntityType="Self.HDPActivationArea" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HDPAllowedPhoneNo" EntityType="Self.HDPAllowedPhoneNo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HDPAuditLog" EntityType="Self.HDPAuditLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HDPConfiguration" EntityType="Self.HDPConfiguration" Schema="dbo" store:Type="Tables" />
@@ -5151,6 +5157,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </AssociationSet>
           <EntitySet Name="VanityLevelsWithNoPromo" EntityType="WSCModel.VanityLevelsWithNoPromo" />
           <EntitySet Name="CVMPromo" EntityType="WSCModel.CVMPromo" />
+          <EntitySet Name="HDPActivationArea" EntityType="WSCModel.HDPActivationArea" />
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -9144,6 +9151,17 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="CVMPromo1" Type="String" MaxLength="20" FixedLength="true" Unicode="true" />
           <Property Name="PoPromo" Type="String" MaxLength="20" FixedLength="true" Unicode="true" />
         </EntityType>
+        <EntityType Name="HDPActivationArea">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Latitude" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Longtiude" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ThumbnailZoom" Type="Int32" Nullable="false" />
+          <Property Name="Zoom" Type="Int32" Nullable="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -11634,6 +11652,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="PoPromo" ColumnName="PoPromo" />
                 <ScalarProperty Name="CVMPromo1" ColumnName="CVMPromo" />
                 <ScalarProperty Name="Process" ColumnName="Process" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HDPActivationArea">
+            <EntityTypeMapping TypeName="WSCModel.HDPActivationArea">
+              <MappingFragment StoreEntitySet="HDPActivationArea">
+                <ScalarProperty Name="Zoom" ColumnName="Zoom" />
+                <ScalarProperty Name="ThumbnailZoom" ColumnName="ThumbnailZoom" />
+                <ScalarProperty Name="Longtiude" ColumnName="Longtiude" />
+                <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>

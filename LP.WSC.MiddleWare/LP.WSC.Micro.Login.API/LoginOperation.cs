@@ -319,7 +319,7 @@ namespace LP.WSC.Micro.Login.API
                         }
                         else
                         {
-                            UserProfileData.RefererCode = user?.PromoCode?.Code;
+                            UserProfileData.RefererCode = null;//user?.PromoCode?.Code;
                         }
                         Response.SessionID = NewSessionId;
                         ClientContext.APISessionId(NewSessionId);
@@ -1215,7 +1215,7 @@ namespace LP.WSC.Micro.Login.API
                 }
                 userdata.JoiningDate = user.DateTime.ToWSCFormat();
                 userdata.force_3ds = Convert.ToBoolean(Force_3ds);
-                userdata.RefererCode = user?.PromoCode?.Code;
+                userdata.RefererCode = null; //user?.PromoCode?.Code;
                 //Core.CRMIntegration.ReadCustomerResponse CustomerData;
                 userdata.FlowStatus = (int)CommonUtilites.GetFlowStatusLight(user.ID/*, out CustomerData*/);
                 userdata.isSocialLogin = false;
