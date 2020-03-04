@@ -36,6 +36,9 @@
           <Property Name="Application" Type="varchar" MaxLength="50" />
           <Property Name="TimeElapsed" Type="int" Nullable="false" />
           <Property Name="Timestamp" Type="datetime" Nullable="false" />
+          <Property Name="IsSuccess" Type="bit" Nullable="false" />
+          <Property Name="ResponseCode" Type="int" />
+          <Property Name="ErrorMessage" Type="nvarchar" MaxLength="200" />
         </EntityType>
         <EntityContainer Name="AuditLogModelStoreContainer">
           <EntitySet Name="AuditLog" EntityType="Self.AuditLog" Schema="dbo" store:Type="Tables" />
@@ -80,6 +83,9 @@
           <Property Name="Application" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="TimeElapsed" Type="Int32" Nullable="false" />
           <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsSuccess" Type="Boolean" Nullable="false" />
+          <Property Name="ResponseCode" Type="Int32" />
+          <Property Name="ErrorMessage" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -109,6 +115,9 @@
           <EntitySetMapping Name="MethodTraces">
             <EntityTypeMapping TypeName="AuditLogModel.MethodTrace">
               <MappingFragment StoreEntitySet="MethodTrace">
+                <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
+                <ScalarProperty Name="ResponseCode" ColumnName="ResponseCode" />
+                <ScalarProperty Name="IsSuccess" ColumnName="IsSuccess" />
                 <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
                 <ScalarProperty Name="TimeElapsed" ColumnName="TimeElapsed" />
                 <ScalarProperty Name="Application" ColumnName="Application" />

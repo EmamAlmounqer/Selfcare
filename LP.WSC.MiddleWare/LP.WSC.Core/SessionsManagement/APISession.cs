@@ -5,6 +5,7 @@ namespace LP.WSC.Core.SessionsManagement
     [DataContract]
     public class APISession
     {
+        [DataMember]
         private DicCollection WSCSession = new DicCollection();
 
         public string this[string Name]

@@ -64,7 +64,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                     }
                     catch
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = "+""+ accountNumber +"Booked Number ="+"" + number.BookedNumber);
+                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
                         Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                         return Response;
                     }
@@ -482,7 +482,61 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             #region ---------DataUsage & SocialDataUsage----------
             if (planTypes == ((int)Core.Utilites.PlanType.DATA).ToString() || string.IsNullOrWhiteSpace(planTypes))
             {
-                Dictionary<string, long> GroupedData = (GetDWHData.Data.GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
+                Dictionary<string, long> GroupedData = (GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0)).GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
+                                                        .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new
+                                                        {
+                                                            arg1.Calls,
+                                                            ServiceType = c ?? (arg1.Calls.countertypename == "PAYG" ? new Service() { ChargingType = eServiceChargingType.PAYG } : new Service() { ChargingType = eServiceChargingType.RenewableBundle }) /*{ ChargingType = eServiceChargingType.NonRenewableBundle }*/
+                                                        }).ToList()
+                                                        .GroupBy(l => l.ServiceType.ChargingType)
+                                                        .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => v.Calls.usedquota).Value);
+
+                if (GroupedData.Count > 0)
+                {
+                    foreach (var item in GroupedData)
+                    {
+
+                        long Data_Sum_Duration = 0;
+                        //long SocialData_Sum_Duration = 0;
+                        if (GetDWHData.Data.Count > 0)
+                        {
+                            Data_Sum_Duration = long.Parse(item.Value.ToString());
+                            //    SocialData_Sum_Duration = long.Parse(GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.usedquota).ToString());
+                        }
+                        SizeType data = GetSizeType(Convert.ToDouble(Data_Sum_Duration));
+                        UsagePlan.Add(new UsageHistorySummary()
+                        {
+                            Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+                            Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+                            Unit = data.Type,
+                            Value = data.Size,
+                            Source = item.Key
+                        });
+                        //SizeType SocialData = GetSizeType(Convert.ToDouble(SocialData_Sum_Duration));
+                        //UsagePlan.Add(new UsageHistorySummary()
+                        //{
+                        //    Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
+                        //    Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
+                        //    Unit = SocialData.Type,
+                        //    Value = SocialData.Size
+                        //});
+                    }
+                }
+                else
+                {
+                    UsagePlan.Add(new UsageHistorySummary()
+                    {
+                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+                        Unit = "MB",
+                        Value = 0,
+                        Source = ""
+                    });
+                }
+            }
+            if (planTypes == ((int)Core.Utilites.PlanType.DATA_SOCIAL).ToString() || string.IsNullOrWhiteSpace(planTypes))
+            {
+                Dictionary<string, long> GroupedData = (GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
                                                         .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new
                                                         {
                                                             arg1.Calls,
@@ -803,14 +857,14 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                                                                 ChargingType = Enum.GetName(typeof(eServiceChargingType), p.Key.ChargingType),
                                                                 unit = "milliseconds",
                                                                 cost = p.Sum(x => x.Calls.amount),
-                                                               
-                                                                
+
+
                                                             }).ToList())
             {
 
                 var index = Calls_UsagePlan.FindIndex(p => p.Source == call.ChargingType);
-               
-                if (call.value > 0 )
+
+                if (call.value > 0)
                 {
                     if (index == -1)
                     {
@@ -844,7 +898,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                         });
                     }
                 }
-              
+
 
 
             }
@@ -1035,7 +1089,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
 
             #region ---------PAYG-NationalSMS----------
 
-            foreach (var call in GetDWHData.SMSHistory.Where(p => p.countertypename == "PAYG" && p.CallZone==5 ).ToList().GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types })
+            foreach (var call in GetDWHData.SMSHistory.Where(p => p.countertypename == "PAYG" && p.CallZone == 5).ToList().GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types })
                                                             .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new
                                                             {
                                                                 arg1.Calls,
@@ -1097,7 +1151,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             #endregion ---------PAYG-NationalSMS----------
             #region ---------PAYG-InternationalSMS----------
 
-            foreach (var call in GetDWHData.SMSHistory.Where(p => p.countertypename == "PAYG" && p.CallZone==6).ToList().GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types })
+            foreach (var call in GetDWHData.SMSHistory.Where(p => p.countertypename == "PAYG" && p.CallZone == 6).ToList().GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types })
                                                             .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new
                                                             {
                                                                 arg1.Calls,
@@ -1159,7 +1213,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             #endregion ---------PAYG-InternationalSMS----------
             #region ---------PAYG-SMSRom----------
 
-            foreach (var call in GetDWHData.SMSHistory.Where(p => p.countertypename == "PAYG" && p.CallZone==7).ToList().GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types })
+            foreach (var call in GetDWHData.SMSHistory.Where(p => p.countertypename == "PAYG" && p.CallZone == 7).ToList().GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types })
                                                             .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new
                                                             {
                                                                 arg1.Calls,
@@ -1276,7 +1330,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                             Timestamp = record.timestamp.ToWSCFormat(),
                             Unit = data.Type,
                             Value = data.Size,
-                            Cost = record.cost??0,
+                            Cost = record.cost ?? 0,
                             Type = Core.Utilites.PlanType.DATA.ToString()
                         });
                     }
@@ -1364,8 +1418,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                                                                 timestamp = p.Key.Date,
                                                                 value = p.Sum(X => X.Calls.usedquota),
                                                                 ChargingType = Enum.GetName(typeof(eServiceChargingType), p.Key.ChargingType),
-                                                                Cost=p.Sum(x=>x.Calls.amount)
-                                                                
+                                                                Cost = p.Sum(x => x.Calls.amount)
+
                                                             }).ToList())
             {
                 //SizeType RoamingData = GetSizeType(Convert.ToDouble(record.value));
