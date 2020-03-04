@@ -26,5 +26,6 @@ namespace LP.WSC.DataAccess
         public bool IsSuccess { get; set; }
         public Nullable<int> ResponseCode { get; set; }
         public string ErrorMessage { get; set; }
+        public Nullable<int> RegID { get; set; }
     }
 }
