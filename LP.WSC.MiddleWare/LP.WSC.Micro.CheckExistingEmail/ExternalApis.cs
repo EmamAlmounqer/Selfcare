@@ -30,6 +30,7 @@ namespace LP.WSC.Micro.ExternalApis
 
     public class ExternalApis
     {
+        private static string VanityVersion = System.Configuration.ConfigurationManager.AppSettings["VanityVersion"];
         private string customerjourneystatus = System.Configuration.ConfigurationManager.AppSettings["customerjourneystatus"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
@@ -563,7 +564,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         _eventId = vanitydetails.EventID;
                         _promoId = vanitydetails.PromotionID;
-                        _promoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } };
+                        _promoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.VanityID.ToString() } };
                     }
 
                     DataContact.ExternalApis.BookedNumberV2 bookedNumber = new DataContact.ExternalApis.BookedNumberV2()
@@ -653,7 +654,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         _eventId = vanitydetails.EventID;
                         _promoId = vanitydetails.PromotionID;
-                        _promoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.Id.ToString() } };
+                        _promoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.VanityID.ToString() } };
                     }
                     DataContact.ExternalApis.BookedNumberV2 bookedNumber = new DataContact.ExternalApis.BookedNumberV2()
                     {
@@ -1329,12 +1330,12 @@ namespace LP.WSC.Micro.ExternalApis
 
                     }
                     //---------------------------------------Duble check to hide the Cancel And Expired number for the Account if it is the First Activation ---------------------
-                    Boolean UserActiveBookedNumbers = db.Booked_Numbers.Any(x => x.RegId == number.RegId && x.BookingStatus == 1 && x.ReservationStatus != (int)ReservationType.Termination);
-                    if (!UserActiveBookedNumbers)
-                    {
-                        List<Booked_Numbers> UserExpiredAndCanceledNumbers = db.Booked_Numbers.Where(x => x.RegId == number.RegId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel)).ToList();
-                        UserExpiredAndCanceledNumbers.ForEach(z => z.IsHidden = true);
-                    }
+                    //Boolean UserActiveBookedNumbers = db.Booked_Numbers.Any(x => x.RegId == number.RegId && x.BookingStatus == 1 && x.ReservationStatus != (int)ReservationType.Termination);
+                    //if (!UserActiveBookedNumbers)
+                    //{
+                    //    List<Booked_Numbers> UserExpiredAndCanceledNumbers = db.Booked_Numbers.Where(x => x.RegId == number.RegId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel)).ToList();
+                    //    UserExpiredAndCanceledNumbers.ForEach(z => z.IsHidden = true);
+                    //}
                     if (!number.IsMNP)
                         number.BookingStatus = 1;
                     else number.MNPStatusID = (int)eMNPStatus.Submitted;
@@ -1544,7 +1545,7 @@ namespace LP.WSC.Micro.ExternalApis
         {
             using (WSCEntities db = new WSCEntities())
             {
-                var vanitLevel = db.VanityLevels.Where(v => v.IsActive == true).ToList();
+                var vanitLevel = db.VanityLevels.Where(v => v.IsActive == true && v.Version== VanityVersion).ToList();
                 return vanitLevel;
             }
         }
@@ -4745,6 +4746,11 @@ namespace LP.WSC.Micro.ExternalApis
             using (WSCEntities db = new WSCEntities())
             {
                 Registration user = db.Registration.OrderByDescending(p => p.DateTime).FirstOrDefault(p => p.Email == OldEmail);
+                if(user == null  )
+                {
+                    responseCode = -5;
+                    return ChangeEmail;
+                }
                 List<Booked_Numbers> bookednumber = user.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
                 bool iSEmailUpdatedInCAS = false;
                 bool iSEmailUpdatedInNotificationEngine = true;

@@ -61,6 +61,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     else
                     {
                         product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
+                        IOTProdactCode = product.ProductCode.ToString();
                         productcodes.Add(product.ProductCode.ToString());
                     }
                 }
