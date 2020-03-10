@@ -6,6 +6,7 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="CustomerInfo" nillable="true" type="tns:SRECustomerInfo" />
+      <xs:element minOccurs="0" name="PackCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PayId" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PostSubscriptionActions" nillable="true" type="tns:ArrayOfeSubscriptionAction" />
       <xs:element minOccurs="0" name="ProcessAction" type="tns:eProcessAction" />
@@ -123,6 +124,7 @@
       <xs:enumeration value="RedeemPromotion" />
       <xs:enumeration value="EarlyRenew" />
       <xs:enumeration value="SupportRenew" />
+      <xs:enumeration value="ClearPlan" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eProcessAction" nillable="true" type="tns:eProcessAction" />
@@ -389,6 +391,7 @@
   <xs:element name="ArrayOfCustomerService" nillable="true" type="tns:ArrayOfCustomerService" />
   <xs:complexType name="CustomerService">
     <xs:sequence>
+      <xs:element minOccurs="0" name="ActualRemainingBalance" type="xs:long" />
       <xs:element minOccurs="0" name="CanBeRefundedBySupport" type="xs:boolean" />
       <xs:element minOccurs="0" name="CounterID" type="xs:int" />
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
@@ -407,11 +410,13 @@
       <xs:element minOccurs="0" name="IsUnlimited" type="xs:boolean" />
       <xs:element minOccurs="0" name="LastRenewalDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="MeasurementUnit" type="tns:eMeasurementUnit" />
+      <xs:element minOccurs="0" name="PackCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PausedRenewal" type="xs:boolean" />
       <xs:element minOccurs="0" name="PlanRefundAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
       <xs:element minOccurs="0" name="RemainingBalance" type="xs:long" />
       <xs:element minOccurs="0" name="RenewalDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="RoamingPlanStatus" type="tns:ePlanStatus" />
       <xs:element minOccurs="0" name="ServiceChargingType" type="tns:eServiceChargingType" />
       <xs:element minOccurs="0" name="ServiceCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="ServiceCostVATExc" type="xs:decimal" />
@@ -439,6 +444,15 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eMeasurementUnit" nillable="true" type="tns:eMeasurementUnit" />
+  <xs:simpleType name="ePlanStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NA" />
+      <xs:enumeration value="InActive" />
+      <xs:enumeration value="Active" />
+      <xs:enumeration value="Expired" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ePlanStatus" nillable="true" type="tns:ePlanStatus" />
   <xs:simpleType name="eServiceChargingType">
     <xs:restriction base="xs:string">
       <xs:enumeration value="NonRenewableBundle">
@@ -600,6 +614,27 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="VOICE_OUT_ROM_LOCAL">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">15</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="VOICE_OUT_ROM_HOME">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">16</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="VOICE_OUT_ROM_INT">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">17</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
@@ -652,6 +687,8 @@
   <xs:element name="ArrayOfService" nillable="true" type="tns:ArrayOfService" />
   <xs:complexType name="Service">
     <xs:sequence>
+      <xs:element minOccurs="0" name="AccurateDurationInDays" type="xs:double" />
+      <xs:element minOccurs="0" name="ActualInitialValue" type="xs:long" />
       <xs:element minOccurs="0" name="AdjustmentReason" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="AllowMultiple" type="xs:boolean" />
       <xs:element minOccurs="0" name="ChargingType" type="tns:eServiceChargingType" />
@@ -670,6 +707,7 @@
       <xs:element minOccurs="0" name="InitialValue" type="xs:long" />
       <xs:element minOccurs="0" name="IsActive" type="xs:boolean" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PackCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Promotions" nillable="true" type="tns:ArrayOfPromotionBenefit" />
       <xs:element minOccurs="0" name="RoamingRateType" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceCategory" type="tns:eServiceCategory" />

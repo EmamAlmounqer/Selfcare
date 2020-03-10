@@ -1579,7 +1579,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     else { isfulfilledForAbsher = true; }
 
                     //-------------------------------------check Absher Status ------------------------------------------------------
-                    IsEligibleForAbsher = user.CustomerEligibililty.IsEligibleForAbsher ?? false;
+                    IsEligibleForAbsher = user.CustomerEligibililty.IsEligibleForAbsher ?? true;
                     if (!IsEligibleForAbsher)
                     {
                         ActivationModules ModuleToHide = _activationModules.FirstOrDefault(x => x.Code == "FullD");

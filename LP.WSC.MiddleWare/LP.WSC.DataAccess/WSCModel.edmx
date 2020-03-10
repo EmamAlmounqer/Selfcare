@@ -821,8 +821,8 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="Latitude" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="Longtiude" Type="varchar" MaxLength="50" Nullable="false" />
-          <Property Name="ThumbnailZoom" Type="int" Nullable="false" />
-          <Property Name="Zoom" Type="int" Nullable="false" />
+          <Property Name="ThumbnailZoom" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="Zoom" Type="decimal" Precision="18" Scale="2" Nullable="false" />
         </EntityType>
         <EntityType Name="HDPAllowedPhoneNo">
           <Key>

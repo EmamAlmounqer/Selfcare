@@ -38,15 +38,48 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
 		public object[] Translations { set; get; }
 	}
 
-	[Serializable]
+    [Serializable]
+    [DataContract]
+    public class GetCountryHistoryRatesResponse : ReturnResponse
+    {
+        [DataMember]
+        public string CountryCode { get; set; }
+        [DataMember]
+        public string CountryCodeISO2 { get; set; }
+        [DataMember]
+        public string DialCode { get; set; }
+        [DataMember]
+        public string CountryName { get; set; }
+
+        [DataMember]
+        public bool IsIncludedInInterPacks { get; set; }
+
+        [DataMember]
+        public Outgoingcallrates OutgoingCallRates { get; set; }
+
+        [DataMember]
+        public Roamingcallsrates RoamingCallsRates { get; set; }
+
+        [DataMember]
+        public object[] Translations { set; get; }
+    }
+
+    [Serializable]
 	[DataContract]
-	public class GetCountriesRatesResponse : ReturnResponse
+	public class GetSearchHistoryResponse : ReturnResponse
 	{
 		[DataMember]
-		public List<GetCountryRatesResponse> CountriesRates { get; set; }
+		public List<GetCountryHistoryRatesResponse> CountriesRates { get; set; }
 	}
+    [Serializable]
+    [DataContract]
+    public class GetCountriesRatesResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<GetCountryRatesResponse> CountriesRates { get; set; }
+    }
 
-	[Serializable]
+    [Serializable]
 	[DataContract]
 	public class includeCountry
 	{
@@ -158,4 +191,217 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
 		[EnumMember]
 		Receiving_SMS = 6
 	}
+
+    public class RegionsandCountries
+    {
+        public string Countries { get; set; }
+        public string RegionName { get; set; }
+        public int? RegionID { get; set; }
+    }
+
+    public class Regions
+    {
+        public List<string> Countries { get; set; }
+        public Region Region { get; set; }
+    }
+    public class Region
+    {
+        public string RegionName { get; set; }
+        public int? RegionID { get; set; }
+    }
+    public class InternationalPlan
+    {
+        public int ID { get; set; }
+        public float Price { get; set; }
+        public int SubscriptionID { get; set; }
+        public string Validity { get; set; }
+        public string Name { get; set; }
+        public string Type { get; set; }
+        public string Unit { get; set; }
+        public double Value { get; set; }
+        public Region Region { get; set; }
+
+
+    }
+
+    public class InternationalRatingResponse : ReturnResponse
+    {
+        public List<Regions> Regions { get; set; }
+        public List<InternationalPlan> InternationalPlans { get; set; }
+    }
+
+
+
+    public class CurrentPlan
+    {
+        public string ExpiryDate { get; set; }
+        public Region Region { get; set; }
+        public double Remaining { get; set; }
+        public string RemainingUnit { get; set; }
+        public int ID { get; set; }
+        public float Price { get; set; }
+        public int SubscriptionID { get; set; }
+        public string Validity { get; set; }
+        public string Name { get; set; }
+        public string Type { get; set; }
+        public string Unit { get; set; }
+        public double Value { get; set; }
+        public bool IsActive { get; set; }
+    }
+
+    public class CurrentPlansResponse : ReturnResponse
+    {
+        public List<CurrentPlan> CurrentPlans { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class InternationalPLan
+    {
+        [DataMember]
+        public decimal Price { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public int ID { get; set; }
+        [DataMember]
+        public decimal PriceVATExc { get; set; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public string ChargingType { get; set; }
+        [DataMember]
+        public List<int> ZoneIDs { get; set; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public long Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class InternationalPack
+    {
+        [DataMember]
+        public string Code { get; set; }
+        [DataMember]
+        public List<InternationalPLan> Services { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public List<int> ZonesIDs { get; set; }
+        [DataMember]
+        public List<string> Countries { get; set; }
+        [DataMember]
+        public decimal Price { get; set; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class AvailableInternationalPack : ReturnResponse
+    {
+        [DataMember]
+        public List<InternationalPack> InternationalPackages { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SubscripedInternationalPLan
+    {
+        [DataMember]
+        public float Price { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public int ID { get; set; }
+        [DataMember]
+        public decimal PriceVATExc { get; set; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public string ChargingType { get; set; }
+        [DataMember]
+        public int ZoneID { get; set; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public long Remaining { get; set; }
+        [DataMember]
+        public float Used { get; set; }
+        [DataMember]
+        public string RemainingUnit { get; set; }
+        [DataMember]
+        public string ExpiryDate { get; set; }
+        [DataMember]
+        public bool isBooster { get; set; }
+        [DataMember]
+        public int SubscriptionID { get; set; }
+        [DataMember]
+        public string ResetDate { get; set; }
+        [DataMember]
+        public string CountryCode { get; set; }
+        [DataMember]
+        public bool PausedRenewal { get; set; }
+        [DataMember]
+        public bool IsChangeBase { get; set; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SubscripedInternationalPack
+    {
+        [DataMember]
+        public string Code { get; set; }
+        [DataMember]
+        public List<SubscripedInternationalPLan> Services { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public List<int> ZonesIDs { get; set; }
+        [DataMember]
+        public List<string> Countries { get; set; }
+        [DataMember]
+        public decimal Price { get; set; }
+        [DataMember]
+        public string ExpiryDate { get; set; }
+        [DataMember]
+        public int packagestatus { get; set; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SubscripedInternationalPacks : ReturnResponse
+    {
+        [DataMember]
+        public List<SubscripedInternationalPack> SubscripedInternationalPack { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SubscripeInternationalResponse : ReturnResponse
+    {
+    }
+
+
+
+
+    public class SizeType
+    {
+        public string Type { set; get; }
+        public double Size { set; get; }
+    }
 }

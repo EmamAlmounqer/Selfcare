@@ -141,18 +141,19 @@ namespace VMSA.Common.AuditLog
             }
 
             dynamic result = JsonConvert.DeserializeObject(JsonConvert.SerializeObject(HttpContext.Current.Items[HttpContext.Current.Items["APISessionId"] + "Session"]));
-
-            for (int i = 0; i < result["WSCSession"].Count; i++)
+            if (result!=null)
             {
-                if (result["WSCSession"][i]["Id"] == "RegId")
+                for (int i = 0; i < result["WSCSession"].Count; i++)
                 {
-                    _headersParams.Add("RegId", result["WSCSession"][i]["value"]);
-                    _RegID = result["WSCSession"][i]["value"];
+                    if (result["WSCSession"][i]["Id"] == "RegId")
+                    {
+                        _headersParams.Add("RegId", result["WSCSession"][i]["value"]);
+                        _RegID = result["WSCSession"][i]["value"];
+                    }
+                    else if (result["WSCSession"][i]["Id"] == "Email")
+                        _headersParams.Add("Email", result["WSCSession"][i]["value"]);
                 }
-                else if (result["WSCSession"][i]["Id"] == "Email")
-                    _headersParams.Add("Email", result["WSCSession"][i]["value"]);
             }
-
 
         }
 

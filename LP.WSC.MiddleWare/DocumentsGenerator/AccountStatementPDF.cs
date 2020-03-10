@@ -496,7 +496,7 @@ namespace DocumentsGenerator
                         DataTBL.AddCell(PaymentAmount);
 
                         TotalVatInc += record.Amount;
-                        vatAmount = vat;
+                        vatAmount += vat;
                         TotalVatExc += record.Amount - vat;
                     }
 

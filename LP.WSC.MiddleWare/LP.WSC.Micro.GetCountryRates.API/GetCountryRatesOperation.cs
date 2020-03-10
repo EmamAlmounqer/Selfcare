@@ -64,5 +64,28 @@ namespace LP.WSC.Micro.GetCountryRates.API
             result.Response = (new ValidationMsg())[responseCode].Result;
             return result;
         }
+
+        public GetSearchHistoryResponse SearchHistory(string Process )
+        {
+            GetSearchHistoryResponse result = new GetSearchHistoryResponse();
+            GetCountryRates GetCountryRatesobj = new GetCountryRates();
+            int code;
+            result = GetCountryRatesobj.SearchHistory(Process,   out code);
+            if (code == 0)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return result;
+            }
+            else if (code == -1)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.InvalidISO3].Result;
+                return result;
+            }
+            else
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return result;
+            }
+        }
     }
 }

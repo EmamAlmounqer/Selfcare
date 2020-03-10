@@ -405,5 +405,194 @@ namespace LP.WSC.Micro.GetCountryRates.API
                 return includecountry;
             }
         }
+
+        public GetSearchHistoryResponse SearchHistory(string Process,  out int code)
+        {
+            GetSearchHistoryResponse GetSearchHistoryResponseobj = new GetSearchHistoryResponse();
+            GetSearchHistoryResponseobj.CountriesRates = new List<GetCountryHistoryRatesResponse>();
+            var PreferedCarriersRating = new CarrierRating();
+            var OutgoingCallRates = new Outgoingcallrates();
+            var otheroperators = new CarrierRating();
+            var OtherCarriers = new List<string>();
+            var PreferedCarriers = new List<string>();
+            List<Service> AvailableService = null;
+            string country = "CAN,JOR";
+            if (!string.IsNullOrEmpty(country))
+            {
+                country = country.ToUpper();
+            }
+            //else
+            //{
+            //    code = -1;
+            //    return new GetCountiesRatesResponse();
+            //}
+            List<Core.ExternalProductAPIs.Country> CountriesWithOperators = null;
+            using (POPlanServices client = new POPlanServices())
+            {
+                ResultCode resultCode;
+                CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
+                AvailableService = client.GetServices(new ServiceRequest { ProductCode = DefaultProduct, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RoamingPAYG } }, out resultCode);
+            }
+
+            var outgoingintlCountries = CountriesWithOperators.ToList();
+
+            if (!string.IsNullOrWhiteSpace(country))
+            {
+                var _isoCodes = country.Split(',').ToList();
+                outgoingintlCountries = CountriesWithOperators.Where(x => country.Contains(x.CountryCodeISO3)).ToList();
+            }
+
+            if (outgoingintlCountries != null && outgoingintlCountries.Count > 0)
+            {
+                //---------------------------------------------------------------------------------------------------
+                List<string> iso3List = outgoingintlCountries.Select(x => x.CountryCodeISO3.ToLower()).ToList();
+                List<CountryTranslation> CountryTranslations = new List<CountryTranslation>();
+                using (ContentManagementEntities db = new ContentManagementEntities())
+                {
+                    CountryTranslations = db.CountryDictionaries.Where(x => iso3List.Contains(x.CountryList.CountryISO3.ToLower()))
+                        .Select(a => new CountryTranslation
+                        {
+                            ISO3 = a.CountryList.CountryISO3.ToLower(),
+                            Language = a.SystemLanguage.LanguageCode.ToLower(),
+                            Name = a.LocalizedName
+                        }).ToList();
+                }
+                //---------------------------------------------------------------------------------------------------
+                foreach (var outgoingintlCountry in outgoingintlCountries)
+                {
+                    var OutgoingintlCallPricing = AvailableService.FirstOrDefault(x => x.ServiceType == eServiceType.VOICE_OUT_ROM && outgoingintlCountry.ZoneIds.Any(z => x.ZoneIds.Contains(z)));
+                    var OutgoingintlSmsPricing = AvailableService.FirstOrDefault(x => x.ServiceType == eServiceType.SMS_ROM && x.RoamingRateType == ((int)eRomingState.Sending_SMS).ToString() && outgoingintlCountry.ZoneIds.Any(z => x.ZoneIds.Contains(z)));
+
+                    if (OutgoingintlCallPricing != null)
+                    {
+                        OutgoingCallRates = new Outgoingcallrates
+                        {
+                            CallsPrice = new Price
+                            {
+                                Amount = (float)OutgoingintlCallPricing?.Cost,
+                                Currency = OutgoingintlCallPricing?.Currency,
+                                Unit = GetUnit(OutgoingintlCallPricing?.Unit)
+                            }
+                        };
+                    }
+                    else
+                    {
+                        OutgoingCallRates = new Outgoingcallrates
+                        {
+                            CallsPrice = new Price
+                            {
+                            }
+                        };
+                    }
+                    if (OutgoingintlSmsPricing == null)
+                    {
+                        OutgoingintlSmsPricing = AvailableService.FirstOrDefault(x => x.ServiceType == eServiceType.SMS_INT);
+                    }
+                    if (OutgoingintlSmsPricing != null)
+                    {
+                        OutgoingCallRates.SMSPrice = new Price
+                        {
+                            Amount = (float)OutgoingintlSmsPricing?.Cost,
+                            Currency = OutgoingintlSmsPricing?.Currency,
+                            Unit = GetUnit(OutgoingintlSmsPricing?.Unit)
+                        };
+                    }
+                    else
+                    {
+                        OutgoingCallRates.SMSPrice = new Price();
+                    }
+
+                    //if (outgoingintlCountries == null || outgoingintlCountries.Operators == null)
+                    //{
+                    //    code = -1;
+                    //    return GetCountryRatesResponseobj;
+                    //}
+                    var firstOperator = outgoingintlCountry.Operators.FirstOrDefault();
+                    if (firstOperator != null)
+                    {
+                        PreferedCarriers = outgoingintlCountry.Operators.Select(x => x.Name).Distinct().ToList();
+                        var CallbacktoUAE = AvailableService.FirstOrDefault(x => x.ZoneIds.Contains(firstOperator.ZoneId) && x.RoamingRateType == ((int)roamingratetype.CallbacktoUAE).ToString());
+                        var Callinsidevisitedcountry = AvailableService.FirstOrDefault(x => x.ZoneIds.Contains(firstOperator.ZoneId) && x.RoamingRateType == ((int)roamingratetype.Callinsidevisitedcountry).ToString());
+                        var Calltoanothercountry = AvailableService.FirstOrDefault(x => x.ZoneIds.Contains(firstOperator.ZoneId) && x.RoamingRateType == ((int)roamingratetype.Calltoanothercountry).ToString());
+                        var Inboundcalls = AvailableService.FirstOrDefault(x => x.ZoneIds.Contains(firstOperator.ZoneId) && x.RoamingRateType == ((int)roamingratetype.Inboundcalls).ToString());
+                        var ReceivingSMS = AvailableService.FirstOrDefault(x => x.ZoneIds.Contains(firstOperator.ZoneId) && x.RoamingRateType == ((int)roamingratetype.ReceivingSMS).ToString());
+                        var SendingSMS = AvailableService.FirstOrDefault(x => x.ZoneIds.Contains(firstOperator.ZoneId) && x.RoamingRateType == ((int)roamingratetype.SendingSMS).ToString());
+                        if (CallbacktoUAE != null)
+                        {
+                            PreferedCarriersRating = new CarrierRating
+                            {
+                                BackToHomePrice = new Price
+                                {
+                                    Amount = (float)CallbacktoUAE?.Cost,
+                                    Currency = CallbacktoUAE?.Currency,
+                                    Unit = GetUnit(CallbacktoUAE?.Unit)
+                                },
+                                CallReceivingPrice = new Price
+                                {
+                                    Amount = (float)Inboundcalls?.Cost,
+                                    Currency = Inboundcalls?.Currency,
+                                    Unit = GetUnit(Inboundcalls?.Unit)
+                                },
+                                InsideCountryPrice = new Price
+                                {
+                                    Amount = (float)Callinsidevisitedcountry?.Cost,
+                                    Currency = Callinsidevisitedcountry?.Currency,
+                                    Unit = GetUnit(Callinsidevisitedcountry?.Unit)
+                                },
+                                SMSReceivingPrice = new Price
+                                {
+                                    Amount = (float)ReceivingSMS?.Cost,
+                                    Currency = ReceivingSMS?.Currency,
+                                    Unit = GetUnit(ReceivingSMS?.Unit)
+                                },
+                                SMSSendingPrice = new Price
+                                {
+                                    Amount = (float)SendingSMS?.Cost,
+                                    Currency = SendingSMS?.Currency,
+                                    Unit = GetUnit(SendingSMS?.Unit)
+                                },
+                                ToAnotherCountryPrice = new Price
+                                {
+                                    Amount = (float)Calltoanothercountry?.Cost,
+                                    Currency = Calltoanothercountry?.Currency,
+                                    Unit = GetUnit(Calltoanothercountry?.Unit)
+                                },
+                            };
+                        }
+                    }
+
+                    GetCountryHistoryRatesResponse CountiesRates1 = new GetCountryHistoryRatesResponse
+                    {
+                        OutgoingCallRates = OutgoingCallRates,
+                        RoamingCallsRates = new Roamingcallsrates
+                        {
+                            OtherCarriers = OtherCarriers,
+                            OtherCarriersRating = otheroperators,
+                            PreferedCarriers = PreferedCarriers,
+                            PreferedCarriersRating = PreferedCarriersRating
+                        },
+                        CountryCode = outgoingintlCountry.CountryCodeISO3,
+                        CountryCodeISO2 = outgoingintlCountry.CountryCodeISO2,
+                        DialCode = outgoingintlCountry.DialCode,
+                        CountryName = outgoingintlCountry.Name,
+
+                        IsIncludedInInterPacks = outgoingintlCountries != null ? outgoingintlCountry.IncludeInInternationalPack : false,
+                        Translations = CountryTranslations.Where(x => x.ISO3 == outgoingintlCountry.CountryCodeISO3.ToLower()).Select(a => new { a.Name, a.Language }).ToArray<object>()
+                    };
+                    GetSearchHistoryResponseobj.CountriesRates.Add(CountiesRates1);
+                };
+                //if (outgoingintlCountries != null)
+                //{
+                //    GetCountryRatesResponseobj.CountryCode = outgoingintlCountry.CountryCodeISO3;
+                //    GetCountryRatesResponseobj.IsIncludedInInterPacks = outgoingintlCountry.IncludeInInternationalPack;
+                //}
+                //else
+                //{
+                //    GetCountryRatesResponseobj.CountryCode = outgoingintlCountry.CountryCodeISO3;
+                //}
+            }
+            code = 0;
+            return GetSearchHistoryResponseobj;
+        }
     }
 }

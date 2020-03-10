@@ -222,6 +222,20 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
     [Serializable]
     [DataContract]
+    public class CurrentPlansResponseV3 : ReturnResponse
+    {
+
+        [DataMember]
+        public CurrentPlansResponseV2 Local { set; get; }
+        [DataMember]
+        public SubscripedPacks international { set; get; }
+        [DataMember]
+        public SubscripedPacks roaming { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
     public class AvailablePlansResponse : ReturnResponse
     {
         [DataMember]
@@ -419,6 +433,84 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         Booster = 6,
         [EnumMember]
         DiscountAmount = 5,
+    }
+    [Serializable]
+    [DataContract]
+    public class SubscripedPacks : ReturnResponse
+    {
+        [DataMember]
+        public List<SubscripedPack> SubscripedPack { get; set; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class SubscripedPack
+    {
+        [DataMember]
+        public string Code { get; set; }
+        [DataMember]
+        public List<SubscripedPLan> Services { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public List<int> ZonesIDs { get; set; }
+        [DataMember]
+        public List<string> Countries { get; set; }
+        [DataMember]
+        public decimal Price { get; set; }
+        [DataMember]
+        public string ExpiryDate { get; set; }
+        [DataMember]
+        public int packagestatus { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SubscripedPLan
+    {
+        [DataMember]
+        public float Price { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public int ID { get; set; }
+        [DataMember]
+        public decimal PriceVATExc { get; set; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public string ChargingType { get; set; }
+        [DataMember]
+        public int ZoneID { get; set; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public long Remaining { get; set; }
+        [DataMember]
+        public float Used { get; set; }
+        [DataMember]
+        public string RemainingUnit { get; set; }
+        [DataMember]
+        public string ExpiryDate { get; set; }
+        [DataMember]
+        public bool isBooster { get; set; }
+        [DataMember]
+        public int SubscriptionID { get; set; }
+        [DataMember]
+        public string ResetDate { get; set; }
+        [DataMember]
+        public string CountryCode { get; set; }
+        [DataMember]
+        public bool PausedRenewal { get; set; }
+        [DataMember]
+        public bool IsChangeBase { get; set; }
     }
 
 
