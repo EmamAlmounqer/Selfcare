@@ -410,10 +410,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     HttpClientContext.Add("ResponseCode", "QuickActivation");
                 }
             }
-
+            POPlanServices client = new POPlanServices();
 
             //vanity change 
-            VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version== VanityVersion|| x.Version==null));
+            VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
             //------------------------------
             HttpClientContext.Add("BookedNumber", MSISDN);
             HttpClientContext.Add("uniqueDeviceId", registration?.DeviceId);
@@ -430,10 +430,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             booked_numbers.VanityLevelId = vanityDetails.Id;  // change to save the vanitylevel Table Id insted of the vanity level ID 
             booked_numbers.Language = lang;
             booked_numbers.IsPrimary = true;
-            booked_numbers.ProductCode = "1";
+            booked_numbers.ProductCode = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { }).FirstOrDefault().ProductCode.ToString();//"1";
 
             db.Booked_Numbers.Add(booked_numbers);
-            booked_numbers.Registration.ProductCode = "1";
+            booked_numbers.Registration.ProductCode = booked_numbers.ProductCode;
             db.SaveChanges();
             //if ((numberResponse.Number.Category == (int)VanityLevelId.Gold || numberResponse.Number.Category == (int)VanityLevelId.Silver))
             //{

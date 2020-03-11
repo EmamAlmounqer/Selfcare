@@ -1322,9 +1322,9 @@ namespace LP.WSC.Micro.ExternalApis
                             OldNumber.ReservationStatus = (int)ReservationType.Termination;
                             OldNumber.TerminationTime = DateTime.Now;
                         }
-                        
-                       
-                       
+
+
+
                         db.ChangeNumberLog.Add(obj);
                         db.SaveChanges();
 
@@ -1348,7 +1348,7 @@ namespace LP.WSC.Micro.ExternalApis
                         NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                         bool callNotification = UpdateCustomerPreferences.ToParent(number.Email, number.BookedNumber, false);
                     }
-                    catch(Exception ex)
+                    catch (Exception ex)
                     {
                         LP.WSC.Core.Logs.Logs.Error(ex, null);
                     }
@@ -1462,11 +1462,11 @@ namespace LP.WSC.Micro.ExternalApis
                                         {
                                             int PromoCurrentId = PromoDetails.PromotionBenefit.FreeServiceId;
                                             CustomerSubscriptionInfo CustomerSubscriptionDetails = client.GetCustomerSubscriptionInfo(number.BookedNumber, out resultCode);
-                                             promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
+                                            promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
                                         }
                                         List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode });
-                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString()??null });
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString() ?? null });
                                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
                                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
                                         HttpClientContext.Add("Redeem", param);
@@ -1545,7 +1545,7 @@ namespace LP.WSC.Micro.ExternalApis
         {
             using (WSCEntities db = new WSCEntities())
             {
-                var vanitLevel = db.VanityLevels.Where(v => v.IsActive == true && v.Version== VanityVersion).ToList();
+                var vanitLevel = db.VanityLevels.Where(v => v.IsActive == true && v.Version == VanityVersion).ToList();
                 return vanitLevel;
             }
         }
@@ -2403,8 +2403,8 @@ namespace LP.WSC.Micro.ExternalApis
                 List<DataAccess.DeliveryRequest> DeliveryRequest = db.DeliveryRequest.Where(p => p.RequestStatus == 3 && p.ClosedDateTime == null).ToList();
                 foreach (DataAccess.DeliveryRequest item in DeliveryRequest.Where(p => p.RequestDateTime.AddHours(goingDeliveryDataInHours) > DateTime.Now))
                 {
-                    List<DataAccess.DeliveryTrackingStatus> statuses = item.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).Where(p => p.RegId == item.RegID && p.CourierBookingID == item.CareemBookingID).ToList();
-                    DataAccess.DeliveryTrackingStatus LaststatusUpdated = statuses.FirstOrDefault();
+                    List<DataAccess.DeliveryRequestTracking> statuses = item.DeliveryRequestTracking.OrderByDescending(p => p.DateTime).ToList();
+                    DataAccess.DeliveryRequestTracking LaststatusUpdated = statuses.FirstOrDefault();
                     if (LaststatusUpdated != null)
                     {
                         if (!(LaststatusUpdated.Status == DeliverBookingStatus.CANCELED.ToString().ToLower() || LaststatusUpdated.Status == DeliverBookingStatus.TRIP_ENDED.ToString().ToLower() || LaststatusUpdated.Status == DeliverBookingStatus.REJECTED_DUE_TO_BLACK_OUT.ToString().ToLower() || LaststatusUpdated.Status == DeliverBookingStatus.REJECTED_DUE_TO_CAPACITY.ToString().ToLower() || LaststatusUpdated.Status == DeliverBookingStatus.REJECTED_DUE_TO_NO_DRIVERS.ToString().ToLower()))
@@ -3981,7 +3981,7 @@ namespace LP.WSC.Micro.ExternalApis
                 else
                 {
                     booleanResult.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
-                    return booleanResult; 
+                    return booleanResult;
                 }
                 regId = user.ID;
                 #endregion ---------Getting User Details----------
@@ -4746,7 +4746,7 @@ namespace LP.WSC.Micro.ExternalApis
             using (WSCEntities db = new WSCEntities())
             {
                 Registration user = db.Registration.OrderByDescending(p => p.DateTime).FirstOrDefault(p => p.Email == OldEmail);
-                if(user == null  )
+                if (user == null)
                 {
                     responseCode = -5;
                     return ChangeEmail;

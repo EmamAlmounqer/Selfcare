@@ -894,6 +894,14 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                 {
+                    if (CustomerParameters.ExtraData != null)
+                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin -Device-Id");
+                    else
+                    {
+                        CustomerParameters.ExtraData = new Dictionary<string, string>();
+                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin -Device-Id");
+                    }
+
                     product = client.SelectProducts(CustomerParameters);
                 }
             }
@@ -1044,11 +1052,11 @@ namespace LP.WSC.Core.POPlanServices
             }
         }
 
-        public int GetProductCodeByMSISDN(int regId , string MSISDN)
+        public int GetProductCodeByMSISDN(int regId, string MSISDN)
         {
             using (WSCEntities db = new WSCEntities())
             {
-                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber==MSISDN);
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN);
                 if (BookedNumberDetails != null && BookedNumberDetails.ProductCode != null)
                     return Convert.ToInt32(BookedNumberDetails.ProductCode);
                 else
@@ -1171,7 +1179,7 @@ namespace LP.WSC.Core.POPlanServices
             return _promotionBenefit;
         }
 
-        public PromotionDetails GetPromotionDetails(int ProductCode, int PromotionId, string pluginCode,out ResultCode resultCode)
+        public PromotionDetails GetPromotionDetails(int ProductCode, int PromotionId, string pluginCode, out ResultCode resultCode)
         {
             PromotionDetails _promotionDetails = new PromotionDetails();
             resultCode = _resultCode;
@@ -1222,7 +1230,7 @@ namespace LP.WSC.Core.POPlanServices
             return _addCustomerPromotion;
         }
 
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> EarlyRenew( string MSISDN, int TransactionId, int SubscriptionId, string PayID , out ResultCode resultCode)
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> EarlyRenew(string MSISDN, int TransactionId, int SubscriptionId, string PayID, out ResultCode resultCode)
         {
             System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> _earlyRenew = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory>();
             resultCode = _resultCode;
@@ -1248,7 +1256,7 @@ namespace LP.WSC.Core.POPlanServices
             return _earlyRenew;
         }
 
-        public List<PlanPrice> GetPackagePriceListByCustomer(int ProductCode,string MSISDN ,out ResultCode resultCode)
+        public List<PlanPrice> GetPackagePriceListByCustomer(int ProductCode, string MSISDN, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             List<PlanPrice> planPrice = new List<PlanPrice>();
@@ -1256,7 +1264,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    planPrice = client.GetPackagePriceListByCustomer(ProductCode,MSISDN);
+                    planPrice = client.GetPackagePriceListByCustomer(ProductCode, MSISDN);
                 }
             }
             catch (FaultException<ResultCode> ex)
