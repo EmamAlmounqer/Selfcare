@@ -91,45 +91,45 @@ namespace LP.WSC.Micro.Family
                 if (CheckForActiveNumberIfTheEmailForChild == false)
                 {
 
-                 List<Booked_Numbers> CheckingNumbers = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus==0))).ToList();
-                //Checking If the Son Had Other Number Initial or Committed in the database 
+                    List<Booked_Numbers> CheckingNumbers = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0))).ToList();
+                    //Checking If the Son Had Other Number Initial or Committed in the database 
 
-                if ((CheckingNumbers != null && CheckingNumbers.Count >=1) && FatherRegidInt != regId)
-                {
-                    List<int> CheckingNumbersId = CheckingNumbers.Select(x => x.ID).ToList<int>();
-                     List<Access> IfAccessFromAnotherFather = db.Access.Where(x => (CheckingNumbersId.Contains(x.BookedNumberID)) && x.RegID != FatherRegidInt).ToList<Access>();
-                    if (IfAccessFromAnotherFather == null || IfAccessFromAnotherFather.Count==0)
+                    if ((CheckingNumbers != null && CheckingNumbers.Count >= 1) && FatherRegidInt != regId)
                     {
-
-                        foreach (Booked_Numbers _CheckingNumbers in CheckingNumbers)
+                        List<int> CheckingNumbersId = CheckingNumbers.Select(x => x.ID).ToList<int>();
+                        List<Access> IfAccessFromAnotherFather = db.Access.Where(x => (CheckingNumbersId.Contains(x.BookedNumberID)) && x.RegID != FatherRegidInt).ToList<Access>();
+                        if (IfAccessFromAnotherFather == null || IfAccessFromAnotherFather.Count == 0)
                         {
 
-                            IRestResponse response = null;
-                            RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRemoveBookingURL"]);
-                            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RemoveBookingApiURL"], Method.POST);
-                            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                            request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-                            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-                            request.AddParameter("MSISDN", _CheckingNumbers.BookedNumber, ParameterType.QueryString);
+                            foreach (Booked_Numbers _CheckingNumbers in CheckingNumbers)
+                            {
+
+                                IRestResponse response = null;
+                                RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRemoveBookingURL"]);
+                                RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RemoveBookingApiURL"], Method.POST);
+                                request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                                request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                                request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                                request.AddParameter("MSISDN", _CheckingNumbers.BookedNumber, ParameterType.QueryString);
 
 
-                            response = client1.Execute(request);
+                                response = client1.Execute(request);
 
-                            var responseResult = new { ErrorCode = "", ErrorMessage = "" };
-                            dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+                                var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                                dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
 
+                            }
+                        }
+                        else
+                        {
+                            responseCode = 13;
+                            return false;
                         }
                     }
-                    else
-                    {
-                        responseCode = 13;
-                        return false;
-                    }
-                }
 
                 }
                 else
@@ -502,7 +502,7 @@ namespace LP.WSC.Micro.Family
                 HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
 
             }
-            VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version==null));
+            VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
             HttpClientContext.Add("BookedNumber", MSISDN);
             POPlanServices client = new POPlanServices();
             List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
@@ -524,16 +524,16 @@ namespace LP.WSC.Micro.Family
             booked_numbers.VanityLevelId = vanityDetails.Id;
             booked_numbers.Language = lang;
 
-            if (int.Parse(accessRegid) == registration.ID)
-            {
-                booked_numbers.ProductCode = "1";
+            //if (int.Parse(accessRegid) == registration.ID)
+            //{
+            //    booked_numbers.ProductCode = "1";
 
-            }
-            else
-            {
-                booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+            //}
+            //else
+            //{
+            booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
 
-            }
+            //}
 
             db.Booked_Numbers.Add(booked_numbers);
 
@@ -719,7 +719,7 @@ namespace LP.WSC.Micro.Family
                 string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 int FatherRegidInt = int.Parse(FatherRegid);
                 List<Registration> UserRegistrations = db.Registration.Where(x => x.ID == FatherRegidInt || x.Email == Email).ToList<Registration>();
-                var FatherRegistration = UserRegistrations.FirstOrDefault(x => x.ID == FatherRegidInt );
+                var FatherRegistration = UserRegistrations.FirstOrDefault(x => x.ID == FatherRegidInt);
                 var RegidByEmail = UserRegistrations.FirstOrDefault(x => x.Email == Email);
                 if (RegidByEmail == null)
                 {
@@ -792,7 +792,7 @@ namespace LP.WSC.Micro.Family
                     CheckIfDelaerReg.AddRange(numbersWitheAcces1);
                 }
 
-                if (CheckIfDelaerReg!=null && CheckIfDelaerReg.Count > 0)
+                if (CheckIfDelaerReg != null && CheckIfDelaerReg.Count > 0)
                 {
                     foreach (Booked_Numbers _checkIfDelaerReg in CheckIfDelaerReg)
                     {
@@ -815,7 +815,7 @@ namespace LP.WSC.Micro.Family
                         //dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
                         using (ExternalApis.SCExternalApisClient client = new ExternalApis.SCExternalApisClient())
                         {
-                           var check = client.CancelDelarRegistertion(_checkIfDelaerReg.BookedNumber);
+                            var check = client.CancelDelarRegistertion(_checkIfDelaerReg.BookedNumber);
                         }
 
                     }
@@ -952,15 +952,15 @@ namespace LP.WSC.Micro.Family
                     bookednumber.TransferStatus = 0;
                     bookednumber.VanityLevelId = (int)bookednumbers.VanityLevels.VanityID;
                     bookednumber.MNPRecentStatus = (int)TransferStatus.noSubmitted;
-                    if (int.Parse(accessRegid) == bookednumbers.RegId)
-                    {
-                        bookednumber.ProductCode = "1";
+                    //if (int.Parse(accessRegid) == bookednumbers.RegId)
+                    //{
+                    //    bookednumber.ProductCode = "1";
 
-                    }
-                    else
-                    {
-                        bookednumber.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
-                    }
+                    //}
+                    //else
+                    //{
+                    bookednumber.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                    //}
 
                 }
             }

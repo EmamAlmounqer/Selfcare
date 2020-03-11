@@ -347,7 +347,7 @@ namespace LP.WSC.Micro.Register.API.V2
                                             DeviceId = DeviceID,
                                             AccountNumber = CRMResp.AccountNo,
                                             CustomerID = CRMResp.ContactID,
-                                            ProductCode = "1",
+                                            ProductCode = "1",//the customer is already active no need to select the product
                                             IsEmailValidated = true,
                                         };
                                         reg.Booked_Numbers.Add(new Booked_Numbers
@@ -359,7 +359,7 @@ namespace LP.WSC.Micro.Register.API.V2
                                             RedemptionTime = DateTime.Now,
                                             UserIP = HttpClientContext.Get("UserIP"),
                                             VanityLevelId = 1,
-                                            ProductCode = "1",
+                                            ProductCode = "1",//the customer is already active no need to select the product
                                             IsPrimary = true
                                         });
                                         db.Registration.Add(reg); db.SaveChanges(); RegistarionId = reg.ID;

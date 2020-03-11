@@ -103,6 +103,7 @@ namespace LP.WSC.Micro.Register.API
                         }
 
                     }
+                    customerDetails["DeviceID"] = DeviceID;
                     productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
                     string prodactcode = productList.FirstOrDefault().ProductCode.ToString();
 
@@ -463,14 +464,14 @@ namespace LP.WSC.Micro.Register.API
                                             DeviceId = DeviceID,
                                             AccountNumber = CRMResp.AccountNo,
                                             CustomerID = CRMResp.ContactID,
-                                            ProductCode = "1",
+                                            ProductCode = "1", //the customer is already active no need to select the product
                                             IsEmailValidated = true,
                                         };
                                         reg.Booked_Numbers.Add(
                                             new Booked_Numbers()
                                             {
                                                 BookedNumber = MSISDN,
-                                                BookingStatus = 1,
+                                                BookingStatus = 1,//the customer is already active no need to select the product
                                                 ReservationStatus = (int)ReservationType.commit,
                                                 Email = Email,
                                                 RedemptionTime = DateTime.Now,

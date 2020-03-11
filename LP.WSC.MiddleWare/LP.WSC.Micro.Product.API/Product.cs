@@ -142,6 +142,7 @@ namespace LP.WSC.Micro.Product.API
             //    customerDetailsDic = customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
             using (POPlanServices client = new POPlanServices())
             {
+
                 List<Core.ExternalProductAPIs.Product> productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
                 if (productList != null && productList.Count > 0)
                 {
