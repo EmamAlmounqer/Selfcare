@@ -192,6 +192,19 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
 		Receiving_SMS = 6
 	}
 
+    [Serializable]
+    [DataContract]
+    public enum PackageTypeID
+    {
+        [EnumMember]
+        Roming = 5,
+
+        [EnumMember]
+       International = 6,
+
+        
+    }
+
     public class RegionsandCountries
     {
         public string Countries { get; set; }

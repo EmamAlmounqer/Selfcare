@@ -677,7 +677,15 @@ namespace LP.WSC.Micro.PaymentHistory.API
             //Get payment data 
 
             accountStatementData.PaymentTransactions = _GetPaymentTransactionsHistory(fromDate, toDate, MSISDN).PaymentTransaction;
+            //List<string> test=accountStatementData.PaymentTransactions.Select(x => x.Datetime).ToList();
+            //foreach(string test1 in test)
+            //{
+            //    var test3= Convert.ToDateTime(test1);
+            //    var KSATime=TimeZoneInfo.FindSystemTimeZoneById("Arabian Standard Time");
+            //    TimeZoneInfo.ConvertTimeFromUtc(test3, KSATime);
 
+            //}
+            
             //Get wallet balance for the period start from DWH
 
 

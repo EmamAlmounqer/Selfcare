@@ -899,171 +899,228 @@ namespace LP.WSC.Micro.GetPlans.API
                 responseCode = resultCode.ErrorCode;
                 CurrentPlansResponseobj.Local.IsPlanPaused = IsPlanPaused;
                 //--------------------------Add International and Roming Object ------------------------------------------------
-
-                //CurrentPlansResponseobj.international.SubscripedRoamingPack = new List<SubscripedRoamingPack>();
-                //CurrentPlansResponseobj.roaming.SubscripedRoamingPack = new List<SubscripedRoamingPack>();
+                List<DataAccess.PlanType> RomingandInternationalplantypes = null;
                 List<PredefinedPlan> PredefinedPlanList = new List<PredefinedPlan>();
                 List<Core.ExternalProductAPIs.Zone> zones = new List<Core.ExternalProductAPIs.Zone>();
                 Core.ExternalProductAPIs.ExternalProductAPIsClient clientExternal = new Core.ExternalProductAPIs.ExternalProductAPIsClient();
                 List<string> Splantypes = new List<string>();
-                //SubscripedRoamingPacks Results = new SubscripedRoamingPacks();
                 SubscripedPack RoamingPack = new SubscripedPack();
+                SubscripedPack InternationalPack = new SubscripedPack();
                 List<SubscripedPack> RoamingPacks = new List<SubscripedPack>();
-
+                List<SubscripedPack> InternationalPacks = new List<SubscripedPack>();
                 CustomerSubscriptionInfo _customerSubscriptionInfo = new CustomerSubscriptionInfo();
-                List<LP.WSC.Core.POPlanServices.CustomerService> ListOfCustomerServices = new List<LP.WSC.Core.POPlanServices.CustomerService>();
+                List<LP.WSC.Core.POPlanServices.CustomerService> ListOfRomingCustomerServices = new List<LP.WSC.Core.POPlanServices.CustomerService>();
+                List<LP.WSC.Core.POPlanServices.CustomerService> ListOfInternationalCustomerServices = new List<LP.WSC.Core.POPlanServices.CustomerService>();
                 SubscripedPLan Service = new SubscripedPLan();
                 List<SubscripedPLan> services = new List<SubscripedPLan>();
                 using (POPlanServices CurrentServicesclient = new POPlanServices())
                 {
                     _customerSubscriptionInfo = CurrentServicesclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                    ListOfCustomerServices = _customerSubscriptionInfo.CustomerServices.Where(x => x.ServiceType == eServiceType.DATA_ROM || x.ServiceType == eServiceType.VOICE_OUT_ROM || x.ServiceType == eServiceType.VOICE_IN_ROM).ToList<CustomerService>();
-                    List<int> planIds = ListOfCustomerServices.Select(x => x.CurrentServiceID).ToList();
-                    PredefinedPlanList = CurrentServicesclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = 5, ProductCode = CurrentServicesclient.GetProductCode(regId) }, out resultCode);
-                    PredefinedPlanList = PredefinedPlanList.Where(x => x.ServiceList.Any(z => planIds.Contains(z.Id))).ToList();
+                    //------------------RomingServes--------------------------------------------------------------------------------
+                    ListOfRomingCustomerServices = _customerSubscriptionInfo.CustomerServices.Where(x => x.ServiceType == eServiceType.VOICE_OUT_ROM_LOCAL || x.ServiceType == eServiceType.VOICE_OUT_ROM_HOME || x.ServiceType == eServiceType.VOICE_OUT_ROM_INT).ToList<CustomerService>();
+                    List<int> RomingplanIds = ListOfRomingCustomerServices.Select(x => x.CurrentServiceID).ToList();
+                    PredefinedPlanList = CurrentServicesclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = (int)PackageTypeID.Roming, ProductCode = CurrentServicesclient.GetProductCode(regId) }, out resultCode);
+                    PredefinedPlanList = PredefinedPlanList.Where(x => x.ServiceList.Any(z => RomingplanIds.Contains(z.Id))).ToList();
+                    //-----------------------------------------------------------------------------------------------------------------
+                    //----------------------InternationalServes------------------------------------------------------------------------
+                    ListOfInternationalCustomerServices = _customerSubscriptionInfo.CustomerServices.Where(x => x.ServiceType == eServiceType.VOICE_INT ).ToList<CustomerService>();
+                    List<int> InternationalplanIds = ListOfInternationalCustomerServices.Select(x => x.CurrentServiceID).ToList();
+                    PredefinedPlanList = CurrentServicesclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = (int)PackageTypeID.International, ProductCode = CurrentServicesclient.GetProductCode(regId) }, out resultCode);
+                    PredefinedPlanList = PredefinedPlanList.Where(x => x.ServiceList.Any(z => InternationalplanIds.Contains(z.Id))).ToList();
+                    //-----------------------------------------------------------------------------------------------------------------
+                    WSCEntities context = new WSCEntities();
+                    RomingandInternationalplantypes = context.PlanType.ToList();
                 }
 
                 zones = clientExternal.GetZones(null);
 
-                //if (ListOfCustomerServices.Count != 0)
-                //{
-                //    foreach (var PredefinedPlan in PredefinedPlanList)
-                //    {
-
-                //        foreach (var CustomerService in ListOfCustomerServices)
-                //        {
-                //            var preplanIds = PredefinedPlan.ServiceList.Select(x => x.Id);
-
-
-                //            if (preplanIds.Contains(CustomerService.CurrentServiceID))
-                //            {
-                //                if (CustomerService.ServiceType == eServiceType.DATA_ROM || CustomerService.ServiceType == eServiceType.DATA)
-                //                {
-                //                    orignalUnit = GetSizeType(CustomerService.InitialBalance).Type;
-                //                    RemainingUnit = GetSizeType(CustomerService.RemainingBalance).Type;
-                //                }
-                //                else
-                //                {
-                //                    CustomerService.RemainingBalance = ConvertMillisecondsToMinutes(CustomerService.RemainingBalance);
-                //                    RemainingUnit = "milliseconds";
-                //                }
-
-
-                //                double orignalSize = CustomerService.InitialBalance;
-                //                Service = new SubscripedPLan
-                //                {
-                //                    Price = (float)CustomerService.ServiceCost,
-                //                    Name = CustomerService.ServiceNameEn,
-                //                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), (CustomerService.ServiceChargingType == LP.WSC.Core.POPlanServices.eServiceChargingType.StandaloneRenewable ? LP.WSC.Core.POPlanServices.eServiceChargingType.Promotion : CustomerService.ServiceChargingType)),
-                //                    CountryCode = CustomerService.CountryCode ?? null,
-                //                    ID = CustomerService.CurrentServiceID,
-                //                    isBooster = CustomerService.IsBooster,
-                //                    ExpiryDate = CustomerService.ExpiresOn.ToWSCFormat(),
-                //                    PausedRenewal = CustomerService.PausedRenewal,
-                //                    PriceVATExc = CustomerService.ServiceCostVATExc,
-                //                    ZoneID = CustomerService.ZoneID ?? 0,
-                //                    Remaining = CustomerService.RemainingBalance,
-                //                    RemainingUnit = string.IsNullOrEmpty(RemainingUnit) ? CustomerService.MeasurementUnit.ToString() : RemainingUnit,
-                //                    ResetDate = CustomerService.RenewalDate.ToWSCFormat(),
-                //                    SubscriptionID = CustomerService.SubscriptionId,
-                //                    Type = (int)CustomerService.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)CustomerService.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)CustomerService.ServiceType).Name.ToString().Replace("_", "-") : CustomerService.ServiceType.ToString().Replace("_", "-"),
-                //                    Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(CustomerService.MeasurementUnit) : orignalUnit,
-                //                    Used = CustomerService.UsedBalance,
-                //                    Validity = CustomerService.ExpiresOn.ToWSCFormat(),
-                //                    VATPercentage = CustomerService.VATPercentage,
-                //                    Value = string.IsNullOrEmpty(orignalSize.ToString()) ? CustomerService.InitialBalance : orignalSize,
-                //                    IsChangeBase = false
-
-                //                };
-                //                services.Add(Service);
-                //                orignalUnit = string.Empty;
-                //            }
-
-
-
-                //        };
-                //        List<int> ZoneIds = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList();
-                //        RoamingPack = new SubscripedPack
-                //        {
-                //            Code = PredefinedPlan.PredefinedPlanNameEn,
-                //            Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
-                //            ExpiryDate = PredefinedPlan.Validity.ToWSCFormat(),
-                //            Validity = PredefinedPlan.Validity.ToWSCFormat(),
-                //            Price = PredefinedPlan.PlanPrice.NetCost,
-                //            ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList(),
-                //            Services = services,
-                //            packagestatus=1
-
-                //        };
-                //        RoamingPacks.Add(RoamingPack);
-                //        services = new List<SubscripedPLan>();
-                //    }
-                //    CurrentPlansResponseobj.international = new SubscripedPacks();
-                //    CurrentPlansResponseobj.roaming= new SubscripedPacks();
-
-                //    CurrentPlansResponseobj.international.SubscripedRoamingPack = RoamingPacks;
-                //    CurrentPlansResponseobj.roaming.SubscripedRoamingPack = RoamingPacks;
-                //    responseCode = "000";
-                //    return CurrentPlansResponseobj;
-
-                //}
-                //else
-                //{
-                DateTime test = DateTime.Now;
-                orignalUnit = null;
-                    RemainingUnit = null;
-                    Service = new SubscripedPLan
+                if (ListOfRomingCustomerServices.Count != 0)
+                {
+                    foreach (var PredefinedPlan in PredefinedPlanList)
                     {
-                        Price = 0,
-                        Name = null,
-                        ChargingType = null,
-                        CountryCode = null,
-                        ID = 1,
-                        isBooster = false,
-                        ExpiryDate = null,
-                        PausedRenewal = false,
-                        PriceVATExc = 10,
-                        ZoneID = 1,
-                        Remaining = 000,
-                        RemainingUnit = "000",
-                        ResetDate = test.ToWSCFormat(),
-                        SubscriptionID = 1,
-                        Type = "5",
-                        Unit = "Data",
-                        Used = 10,
-                        Validity = test.ToWSCFormat(),
-                        VATPercentage = 5,
-                        Value = 0,
-                        IsChangeBase = false
 
-                    };
-                    services.Add(Service);
-                  
-                    orignalUnit = string.Empty;
-                    
-                    RoamingPack = new SubscripedPack
-                    {
-                        Code = "1",
-                        Countries = null,
-                        ExpiryDate = test.ToWSCFormat(),
-                        Validity = test.ToWSCFormat(),
-                        Price = 10,
-                        ZonesIDs = null,
-                        Services = services,
-                        packagestatus = 1
+                        foreach (var CustomerService in ListOfRomingCustomerServices)
+                        {
+                            var preplanIds = PredefinedPlan.ServiceList.Select(x => x.Id);
 
-                    };
-                    RoamingPacks.Add(RoamingPack);
-                    services = new List<SubscripedPLan>();
-                    CurrentPlansResponseobj.international = new SubscripedPacks();
+
+                            if (preplanIds.Contains(CustomerService.CurrentServiceID))
+                            {
+                                if (CustomerService.ServiceType == eServiceType.DATA_ROM || CustomerService.ServiceType == eServiceType.DATA)
+                                {
+                                    orignalUnit = GetSizeType(CustomerService.InitialBalance).Type;
+                                    RemainingUnit = GetSizeType(CustomerService.RemainingBalance).Type;
+                                }
+                                else
+                                {
+                                    CustomerService.RemainingBalance = ConvertMillisecondsToMinutes(CustomerService.RemainingBalance);
+                                    RemainingUnit = "milliseconds";
+                                }
+
+
+                                double orignalSize = CustomerService.InitialBalance;
+                                Service = new SubscripedPLan
+                                {
+                                    Price = (float)CustomerService.ServiceCost,
+                                    Name = CustomerService.ServiceNameEn,
+                                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), (CustomerService.ServiceChargingType == LP.WSC.Core.POPlanServices.eServiceChargingType.StandaloneRenewable ? LP.WSC.Core.POPlanServices.eServiceChargingType.Promotion : CustomerService.ServiceChargingType)),
+                                    CountryCode = CustomerService.CountryCode ?? null,
+                                    ID = CustomerService.CurrentServiceID,
+                                    isBooster = CustomerService.IsBooster,
+                                    ExpiryDate = CustomerService.ExpiresOn.ToWSCFormat(),
+                                    PausedRenewal = CustomerService.PausedRenewal,
+                                    PriceVATExc = CustomerService.ServiceCostVATExc,
+                                    ZoneID = CustomerService.ZoneID ?? 0,
+                                    Remaining = CustomerService.RemainingBalance,
+                                    RemainingUnit = string.IsNullOrEmpty(RemainingUnit) ? CustomerService.MeasurementUnit.ToString() : RemainingUnit,
+                                    ResetDate = CustomerService.RenewalDate.ToWSCFormat(),
+                                    SubscriptionID = CustomerService.SubscriptionId,
+                                    Type = (int)CustomerService.ServiceType == RomingandInternationalplantypes.FirstOrDefault(p => p.ID == (int)CustomerService.ServiceType).ID ? RomingandInternationalplantypes.FirstOrDefault(p => p.ID == (int)CustomerService.ServiceType).Name.ToString().Replace("_", "-") : CustomerService.ServiceType.ToString().Replace("_", "-"),
+                                    Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(CustomerService.MeasurementUnit) : orignalUnit,
+                                    Used = CustomerService.UsedBalance,
+                                    Validity = CustomerService.ExpiresOn.ToWSCFormat(),
+                                    VATPercentage = CustomerService.VATPercentage,
+                                    Value = string.IsNullOrEmpty(orignalSize.ToString()) ? CustomerService.InitialBalance : orignalSize,
+                                    IsChangeBase = false
+
+                                };
+                                services.Add(Service);
+                                orignalUnit = string.Empty;
+                            }
+
+
+
+                        };
+                        //---------------------------------package status-----------------------------------------------------
+                        int PackageStatus = 0;
+                        if (Convert.ToDateTime(Service.Validity) <= DateTime.Now)
+                        {
+                            PackageStatus = (int)Packagestatus.Expired;
+                        }
+                        else if(Convert.ToDateTime(Service.Validity)>=DateTime.Now)
+                        {
+                            PackageStatus = (int)Packagestatus.Added;
+                        }
+                        else 
+                        {
+                            PackageStatus = (int)Packagestatus.Pending;
+                        }
+
+                        List<int> ZoneIds = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList();
+                        RoamingPack = new SubscripedPack
+                        {
+                            Code = PredefinedPlan.PredefinedPlanNameEn,
+                            Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
+                            ExpiryDate = PredefinedPlan.Validity.ToWSCFormat(),
+                            Validity = PredefinedPlan.Validity.ToWSCFormat(),
+                            Price = PredefinedPlan.PlanPrice.NetCost,
+                            ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList(),
+                            Services = services,
+                            packagestatus = PackageStatus
+
+                        };
+                        RoamingPacks.Add(RoamingPack);
+                        services = new List<SubscripedPLan>();
+                    }
+
                     CurrentPlansResponseobj.roaming = new SubscripedPacks();
-                    CurrentPlansResponseobj.international.SubscripedPack = RoamingPacks;
                     CurrentPlansResponseobj.roaming.SubscripedPack = RoamingPacks;
                     responseCode = "000";
-                    return CurrentPlansResponseobj;
-                //}
-               
-                
+
+                }
+                if (ListOfInternationalCustomerServices.Count != 0)
+                {
+                    foreach (var PredefinedPlan in PredefinedPlanList)
+                    {
+
+                        foreach (var CustomerService in ListOfInternationalCustomerServices)
+                        {
+                            var preplanIds = PredefinedPlan.ServiceList.Select(x => x.Id);
+
+
+                            if (preplanIds.Contains(CustomerService.CurrentServiceID))
+                            {
+                                if (CustomerService.ServiceType == eServiceType.DATA_ROM || CustomerService.ServiceType == eServiceType.DATA)
+                                {
+                                    orignalUnit = GetSizeType(CustomerService.InitialBalance).Type;
+                                    RemainingUnit = GetSizeType(CustomerService.RemainingBalance).Type;
+                                }
+                                else
+                                {
+                                    CustomerService.RemainingBalance = ConvertMillisecondsToMinutes(CustomerService.RemainingBalance);
+                                    RemainingUnit = "milliseconds";
+                                }
+
+
+                                double orignalSize = CustomerService.InitialBalance;
+                                Service = new SubscripedPLan
+                                {
+                                    Price = (float)CustomerService.ServiceCost,
+                                    Name = CustomerService.ServiceNameEn,
+                                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), (CustomerService.ServiceChargingType == LP.WSC.Core.POPlanServices.eServiceChargingType.StandaloneRenewable ? LP.WSC.Core.POPlanServices.eServiceChargingType.Promotion : CustomerService.ServiceChargingType)),
+                                    CountryCode = CustomerService.CountryCode ?? null,
+                                    ID = CustomerService.CurrentServiceID,
+                                    isBooster = CustomerService.IsBooster,
+                                    ExpiryDate = CustomerService.ExpiresOn.ToWSCFormat(),
+                                    PausedRenewal = CustomerService.PausedRenewal,
+                                    PriceVATExc = CustomerService.ServiceCostVATExc,
+                                    ZoneID = CustomerService.ZoneID ?? 0,
+                                    Remaining = CustomerService.RemainingBalance,
+                                    RemainingUnit = string.IsNullOrEmpty(RemainingUnit) ? CustomerService.MeasurementUnit.ToString() : RemainingUnit,
+                                    ResetDate = CustomerService.RenewalDate.ToWSCFormat(),
+                                    SubscriptionID = CustomerService.SubscriptionId,
+                                    Type = (int)CustomerService.ServiceType == RomingandInternationalplantypes.FirstOrDefault(p => p.ID == (int)CustomerService.ServiceType).ID ? RomingandInternationalplantypes.FirstOrDefault(p => p.ID == (int)CustomerService.ServiceType).Name.ToString().Replace("_", "-") : CustomerService.ServiceType.ToString().Replace("_", "-"),
+                                    Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(CustomerService.MeasurementUnit) : orignalUnit,
+                                    Used = CustomerService.UsedBalance,
+                                    Validity = CustomerService.ExpiresOn.ToWSCFormat(),
+                                    VATPercentage = CustomerService.VATPercentage,
+                                    Value = string.IsNullOrEmpty(orignalSize.ToString()) ? CustomerService.InitialBalance : orignalSize,
+                                    IsChangeBase = false
+
+                                };
+                                services.Add(Service);
+                                orignalUnit = string.Empty;
+                            }
+
+
+
+                        };
+                        int PackageStatus = 0;
+                        if (Convert.ToDateTime(Service.Validity) <= DateTime.Now)
+                        {
+                            PackageStatus = (int)Packagestatus.Expired;
+                        }
+                        else if (Convert.ToDateTime(Service.Validity) >= DateTime.Now)
+                        {
+                            PackageStatus = (int)Packagestatus.Added;
+                        }
+                        else
+                        {
+                            PackageStatus = (int)Packagestatus.Pending;
+                        }
+
+                        List<int> ZoneIds = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList();
+                        InternationalPack = new SubscripedPack
+                        {
+                            Code = PredefinedPlan.PredefinedPlanNameEn,
+                            Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
+                            ExpiryDate = PredefinedPlan.Validity.ToWSCFormat(),
+                            Validity = PredefinedPlan.Validity.ToWSCFormat(),
+                            Price = PredefinedPlan.PlanPrice.NetCost,
+                            ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList(),
+                            Services = services,
+                            packagestatus = PackageStatus
+
+                        };
+                        InternationalPacks.Add(RoamingPack);
+                        services = new List<SubscripedPLan>();
+                    }
+                    CurrentPlansResponseobj.international = new SubscripedPacks();
+                    CurrentPlansResponseobj.international.SubscripedPack = InternationalPacks;
+
+                    responseCode = "000";
+
+                }
 
                 return CurrentPlansResponseobj;
             }

@@ -616,9 +616,23 @@ namespace LP.WSC.Micro.GetCountryRates.API
             List<InternationalPLan> RoamingPLans = new List<InternationalPLan>();
             InternationalPLan RoamingPLan = new InternationalPLan();
             List<int> ZoneIds = new List<int>();
+            int _PackageTypeID = 0;
+
+            if (process!=null)
+            {
+                if (process.ToLower() == "roaming") _PackageTypeID = (int)PackageTypeID.Roming;
+                else _PackageTypeID = (int)PackageTypeID.International;
+
+            }
+            else
+            {
+                response.InternationalPackages = RoamingPackList;
+                responseCode = "000";
+                return response;
+            }
             using (POPlanServices planServicesclient = new POPlanServices())
             {
-                PredefinedPlanList = planServicesclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = 5, ProductCode = Convert.ToInt32(ProductCode) }, out resultCode);
+                PredefinedPlanList = planServicesclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = _PackageTypeID, ProductCode = Convert.ToInt32(ProductCode) }, out resultCode);
 
                 zones = clientExternal.GetZones(null);
 
@@ -694,9 +708,22 @@ namespace LP.WSC.Micro.GetCountryRates.API
             InternationalPLan RoamingPLan = new InternationalPLan();
             List<int> ZoneIds = new List<int>();
             //var  ZoneSByCountyCode ;
+            int _PackageTypeID = 0;
+            if (process != null)
+            {
+                if (process.ToLower() == "roaming") _PackageTypeID = (int)PackageTypeID.Roming;
+                else _PackageTypeID = (int)PackageTypeID.International;
+
+            }
+            else
+            {
+                response.InternationalPackages = RoamingPackList;
+                responseCode = "000";
+                return response;
+            }
             using (POPlanServices AvailablePlansclient = new POPlanServices())
             {
-                availablePlans = AvailablePlansclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = 5, ProductCode = Convert.ToInt32(ProductCode) }, out resultCode);
+                availablePlans = AvailablePlansclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = _PackageTypeID, ProductCode = Convert.ToInt32(ProductCode) }, out resultCode);
                 zones = clientExternal.GetZones(null);
                 var zoneIDsOfCountry = zones.Where(z => z.Countries.Any(y => y.CountryCodeISO3 == CountryCode)).Select(z => z.Id).ToList();
                 availablePlans = availablePlans.Where(p => p.ServiceList.Any(m => zoneIDsOfCountry.Any(z => m.ZoneIds.Contains(z)))).ToList();
@@ -760,7 +787,7 @@ namespace LP.WSC.Micro.GetCountryRates.API
             }
         }
         
-        public SubscripeInternationalResponse subscription(string packCode, string plansIds, string CountryCode,/*string  packCode,*/ out string responseCode)
+        public SubscripeInternationalResponse subscription(string packCode,  string CountryCode, out string responseCode)
         {
             List<int> PlanID = new List<int>();
             //PlanID = PlanID.Distinct().ToList();
@@ -780,9 +807,12 @@ namespace LP.WSC.Micro.GetCountryRates.API
                     return Results;
                 }
             }
+
+            List<int> PakegIds = new List<int>() { (int)PackageTypeID.Roming, (int)PackageTypeID.International};
+            
             using (POPlanServices subscriptionclient = new POPlanServices())
             {
-                PredefinedPlanList = subscriptionclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = 5, ProductCode = subscriptionclient.GetProductCode(regId) }, out resultCode);
+                PredefinedPlanList = subscriptionclient.GetPredefinedPlans(new ServiceRequest { PackageTypeIDs = PakegIds, ProductCode = subscriptionclient.GetProductCode(regId) }, out resultCode);
                 PredefinedPlan _predefinedPlan = PredefinedPlanList.FirstOrDefault(x => x.PredefinedPlanNameEn == packCode);
                 PlanID = _predefinedPlan.ServiceList.Select(x => x.Id).ToList();
 

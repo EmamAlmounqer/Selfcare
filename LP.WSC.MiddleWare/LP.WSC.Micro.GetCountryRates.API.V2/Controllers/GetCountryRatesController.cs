@@ -86,6 +86,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.Controllers
                 }
             }
         }
+
         /// <summary>
         /// Get list of Countries Rates With ISO3 Comma Separated.
         /// </summary>
@@ -164,6 +165,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.Controllers
                 }
             }
         }
+
         [Route("PlanCountries")]
         [HttpGet]
         public GetInternationalPlanCountriesResponse PlanCountries(string lang)
@@ -384,6 +386,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.Controllers
                 }
             }
         }
+
         [Route("Available")]
         [HttpGet]
         public AvailableInternationalPack Available(string process, string ProductCode, string CountryCode)
@@ -459,10 +462,10 @@ namespace LP.WSC.Micro.GetCountryRates.API.Controllers
 
         [Route("subscription")]
         [HttpPost]
-        public SubscripeInternationalResponse subscription(string packCode, string plansIds, string CountryCode)
+        public SubscripeInternationalResponse subscription(string packCode,  string CountryCode)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "packCode", packCode },{ "plansIds", plansIds }, { "CountryCode", CountryCode } };
+            var param = new Dictionary<string, object> { { "packCode", packCode }, { "CountryCode", CountryCode } };
             SubscripeInternationalResponse returnParam = new SubscripeInternationalResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -471,7 +474,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.Controllers
                 {
                     using (GetCountryRatesOperation opration = new GetCountryRatesOperation())
                     {
-                         returnParam.Response.Code = 8; //opration.subscription(PakId, plansIds, CountryCode = null);
+                         returnParam=opration.subscription(packCode,CountryCode = null);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "InternationalSubscription");
 

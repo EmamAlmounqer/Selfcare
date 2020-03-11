@@ -3782,7 +3782,10 @@ namespace LP.WSC.Core.Utilites
         VOICE_OUT_ROM = 9,
         DATA_SOCIAL = 10,
         VOICE_ON_NET = 13,
-        all = 0
+        all = 0,
+        VOICE_OUT_ROM_LOCAL=15,
+        VOICE_OUT_ROM_HOME = 16,
+        VOICE_OUT_ROM_INT = 17,
     }
 
     [Serializable]

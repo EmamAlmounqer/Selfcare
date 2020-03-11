@@ -8,8 +8,10 @@ using System.Collections.Generic;
 
 namespace LP.WSC.Micro.NBO.AvailableNumbers
 {
+  
     public class AvailableNumbersOperation : OperationBase
     {
+        private static string VanityVersion = System.Configuration.ConfigurationManager.AppSettings["VanityVersion"];
         internal AvailableNumbersWithVanityLevelResponse GetAvailableNumbers( int pageNumber, int pageSize, string vanityLevelIDs)
         {
             AvailableNumbersWithVanityLevelResponse response = new AvailableNumbersWithVanityLevelResponse();
@@ -26,7 +28,7 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
             using (DataAccess.WSCEntities context = new DataAccess.WSCEntities())
             {
                 List<string> vanityLevelIDsList = vanityLevelIDs.Split(',').ToList();
-                vanityLevelIDs = string.Join(", ", context.VanityLevels.Where(v => vanityLevelIDsList.Contains(v.VanityID.ToString())).Select(v => v.VanityID.ToString()));
+                vanityLevelIDs = string.Join(", ", context.VanityLevels.Where(v => vanityLevelIDsList.Contains(v.VanityID.ToString())&& v.Version == VanityVersion).Select(v => v.VanityID.ToString()));
                 //context.VanityLevels.Where(v => vanityLevelIDsList.Contains(v.Id.ToString())).Select(v => v.VanityID.ToString()).ToList();
                 if(vanityLevelIDs== null || vanityLevelIDs =="")
                 {

@@ -184,7 +184,7 @@ namespace DocumentsGenerator
 
                 infoTBL.HorizontalAlignment = Element.ALIGN_MIDDLE;
                 infoTBL.WidthPercentage = 95;
-               
+
 
                 //PdfPTable infoTBL = new PdfPTable(5);
 
@@ -201,7 +201,7 @@ namespace DocumentsGenerator
                 #endregion ---------Customer Name----------
 
                 #region ------------Account No------------
-              
+
 
                 PdfPCell AccountLabel = new PdfPCell(new Phrase("Account", labelFont));
                 AccountLabel.Colspan = 1;
@@ -233,8 +233,9 @@ namespace DocumentsGenerator
                 PdfPCell NameCell = new PdfPCell(new Phrase(CustomerName, Regex.IsMatch(accountStatementData.CustomerName, "^[a-zA-Z0-9]*$") ? customerNameFont : customerNameFontAR));
                 //accountStatementData.CustomerName = accountStatementData.CustomerName.Replace(" ", string.Empty);
                 if (!Regex.IsMatch(accountStatementData.CustomerName, "^[a-zA-Z0-9]*$"))
-                { NameCell.RunDirection = PdfWriter.RUN_DIRECTION_RTL;
-                  NameCell.HorizontalAlignment = Element.ALIGN_LEFT;
+                {
+                    NameCell.RunDirection = PdfWriter.RUN_DIRECTION_RTL;
+                    NameCell.HorizontalAlignment = Element.ALIGN_LEFT;
                 }
                 else
                 {
@@ -268,7 +269,7 @@ namespace DocumentsGenerator
 
                 //infoTBL.AddCell(NameCell4);
 
-                
+
 
 
                 PdfPCell EmialLabel = new PdfPCell(new Phrase("Email", labelFont));
@@ -349,7 +350,7 @@ namespace DocumentsGenerator
 
 
 
-               
+
 
                 #endregion ---------Date----------
 
@@ -465,7 +466,7 @@ namespace DocumentsGenerator
                         {
                             //if (!_PAYG.Any(s => s == (record.ServiceType)))
                             //{
-                                record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueEN;
+                            record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueEN;
                             //}
                             ////else
                             ////{
@@ -474,7 +475,7 @@ namespace DocumentsGenerator
                             ////}
 
                         }
-                        
+
 
 
 
@@ -590,7 +591,7 @@ namespace DocumentsGenerator
                         {
                             //if (!_PAYG.Any(s => s == (record.ServiceType)))
                             //{
-                                record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueEN;
+                            record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueEN;
                             //}
                             //else
                             //{
@@ -1079,7 +1080,7 @@ namespace DocumentsGenerator
                 infoTBL.WidthPercentage = 95;
 
 
-              
+
 
                 #endregion ---------Customer Name----------
 
@@ -1141,7 +1142,7 @@ namespace DocumentsGenerator
 
                 #region ---------Emial----------
 
-               
+
 
 
                 PdfPCell EmialLabel = new PdfPCell(new Phrase("البريد الألكتروني", labelFont));
@@ -1192,10 +1193,10 @@ namespace DocumentsGenerator
                 periodLabel.MinimumHeight = 20f;
                 infoTBL.AddCell(periodLabel);
 
-                PdfPCell periodCell = new PdfPCell(new Phrase( periodText , infoFont));
+                PdfPCell periodCell = new PdfPCell(new Phrase(periodText, infoFont));
                 periodCell.Colspan = 1;
                 periodCell.PaddingLeft = -70f;
-                
+
                 periodCell.VerticalAlignment = Element.ALIGN_TOP;
                 periodCell.HorizontalAlignment = Element.ALIGN_RIGHT;
                 periodCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
@@ -1220,7 +1221,7 @@ namespace DocumentsGenerator
                 emptyspace.MinimumHeight = 40f;
                 infoTBL.AddCell(emptyspace);
 
-                PdfPCell Header = new PdfPCell(new Paragraph(  "ملخص الرسوم"   +" "+accountStatementData.MSISDN   , Head));
+                PdfPCell Header = new PdfPCell(new Paragraph("ملخص الرسوم" + " " + accountStatementData.MSISDN, Head));
                 Header.Colspan = 3;
                 Header.PaddingRight = 40f;
                 Header.VerticalAlignment = Element.ALIGN_TOP;
@@ -1323,7 +1324,7 @@ namespace DocumentsGenerator
                         {
                             //if (!_PAYG.Any(s => s == (record.ServiceType)))
                             //{
-                                record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueAR;
+                            record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueAR;
                             //}
                             //else
                             //{
@@ -1334,7 +1335,7 @@ namespace DocumentsGenerator
 
 
                         }
-                       
+
                         PdfPCell PaymentDetails = new PdfPCell(new Phrase(record.ServiceType, infoFont));
                         PaymentDetails.Colspan = 3;
                         PaymentDetails.PaddingLeft = 5f;
@@ -1361,7 +1362,7 @@ namespace DocumentsGenerator
                     #endregion ---------Payments Data---------- 
 
 
-                    PdfPCell totalPaymentsVatCell = new PdfPCell(new Phrase("إجمالي المدفوعات (شاملة ال" + "VAT" +")", Head));
+                    PdfPCell totalPaymentsVatCell = new PdfPCell(new Phrase("إجمالي المدفوعات (شاملة ال" + "VAT" + ")", Head));
                     totalPaymentsVatCell.Colspan = 3;
                     totalPaymentsVatCell.PaddingRight = 40f;
                     totalPaymentsVatCell.PaddingTop = 10f;
@@ -1402,7 +1403,7 @@ namespace DocumentsGenerator
 
 
 
-                    PdfPCell totalPaymentsCell = new PdfPCell(new Phrase("إجمالي المدفوعات ( غير شاملة ال" + "VAT" +")" , Head));
+                    PdfPCell totalPaymentsCell = new PdfPCell(new Phrase("إجمالي المدفوعات ( غير شاملة ال" + "VAT" + ")", Head));
                     totalPaymentsCell.Colspan = 3;
                     totalPaymentsCell.PaddingRight = 40f;
                     totalPaymentsCell.VerticalAlignment = Element.ALIGN_TOP;
@@ -1452,7 +1453,7 @@ namespace DocumentsGenerator
                         {
                             //if (!_PAYG.Any(s => s == (record.ServiceType)))
                             //{
-                                record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueAR;
+                            record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueAR;
                             //}
                             //else
                             //{
@@ -1960,7 +1961,7 @@ namespace DocumentsGenerator
             //templatestatement.EndText();
         }
 
-      
+
     }
 
 

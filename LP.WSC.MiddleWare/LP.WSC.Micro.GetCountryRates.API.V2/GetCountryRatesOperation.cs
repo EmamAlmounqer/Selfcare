@@ -172,7 +172,7 @@ namespace LP.WSC.Micro.GetCountryRates.API
             return Response;
         }
 
-        public SubscripeInternationalResponse subscription(string packCode, string plansIds, string CountryCode/*, string packCode*/)
+        public SubscripeInternationalResponse subscription(string packCode,  string CountryCode/*, string packCode*/)
         {
             SubscripeInternationalResponse Response = new SubscripeInternationalResponse();
 
@@ -197,7 +197,7 @@ namespace LP.WSC.Micro.GetCountryRates.API
 
             GetCountryRates GetCountryRatesobj = new GetCountryRates();
             string responseCode = "0";
-            Response = GetCountryRatesobj.subscription(packCode, plansIds, CountryCode, out responseCode);
+            Response = GetCountryRatesobj.subscription(packCode,  CountryCode, out responseCode);
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else if (responseCode == "014")

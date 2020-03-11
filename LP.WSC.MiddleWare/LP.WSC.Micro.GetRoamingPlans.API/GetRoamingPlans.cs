@@ -499,6 +499,20 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
 
 
                     };
+                    int PackageStatus = 0;
+                    if (Convert.ToDateTime(Service.Validity) <= DateTime.Now)
+                    {
+                        PackageStatus = (int)Packagestatus.Expired;
+                    }
+                    else if (Convert.ToDateTime(Service.Validity) >= DateTime.Now)
+                    {
+                        PackageStatus = (int)Packagestatus.Added;
+                    }
+                    else
+                    {
+                        PackageStatus = (int)Packagestatus.Pending;
+                    }
+
                     List<int> ZoneIds = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList();
                     RoamingPack = new SubscripedRoamingPack
                     {
@@ -509,7 +523,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                         Price = PredefinedPlan.PlanPrice.NetCost,
                         ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList(),
                         Services = services,
-                        packagestatus = 1
+                        packagestatus = PackageStatus
 
                     };
                     RoamingPacks.Add(RoamingPack);

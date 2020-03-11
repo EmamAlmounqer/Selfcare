@@ -3223,6 +3223,9 @@ namespace LP.WSC.Core.POPlanServices {
         private int PackageTypeIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<int> PackageTypeIDsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ProductCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3308,6 +3311,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.PackageTypeIDField.Equals(value) != true)) {
                     this.PackageTypeIDField = value;
                     this.RaisePropertyChanged("PackageTypeID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<int> PackageTypeIDs {
+            get {
+                return this.PackageTypeIDsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PackageTypeIDsField, value) != true)) {
+                    this.PackageTypeIDsField = value;
+                    this.RaisePropertyChanged("PackageTypeIDs");
                 }
             }
         }

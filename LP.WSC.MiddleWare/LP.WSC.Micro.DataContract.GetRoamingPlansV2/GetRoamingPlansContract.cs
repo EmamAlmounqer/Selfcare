@@ -223,4 +223,16 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         public double Size { set; get; }
     }
 
+    [Serializable]
+    [DataContract]
+    public enum Packagestatus
+    {
+        [EnumMember]
+        Pending = 1,
+        [EnumMember]
+        Added = 2,
+        [EnumMember]
+        Expired = 3,
+
+    }
 }
