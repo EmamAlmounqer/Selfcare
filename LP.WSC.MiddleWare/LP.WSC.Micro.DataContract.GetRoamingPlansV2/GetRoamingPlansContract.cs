@@ -116,7 +116,7 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         public List<string> Countries { get; set; }
         [DataMember]
         public decimal Price { get; set; }
-        
+
     }
 
     [Serializable]
@@ -173,6 +173,8 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         public bool PausedRenewal { get; set; }
         [DataMember]
         public bool IsChangeBase { get; set; }
+
+
     }
 
     [Serializable]
@@ -193,6 +195,9 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         public decimal Price { get; set; }
         [DataMember]
         public string ExpiryDate { get; set; }
+        [DataMember]
+        public int packagestatus { get; set; }
+
     }
 
     [Serializable]

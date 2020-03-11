@@ -128,25 +128,32 @@ namespace VMSA.Common.AuditLog
 
             dynamic Params;
             parameters.TryGetValue("returnParam", out Params);
-            IsSuccess = Params?.Response.IsSuccess;
-            if (!IsSuccess)
-                IsSuccess = Params?.Response.Code == 8 ? true : false;
-            ResponseCode = Params?.Response.Code;
-            ErrorMessage = Params?.Response.ErrorMessage;
-
-            dynamic result = JsonConvert.DeserializeObject(JsonConvert.SerializeObject(HttpContext.Current.Items[HttpContext.Current.Items["APISessionId"] + "Session"]));
-
-            for (int i = 0; i < result["WSCSession"].Count; i++)
+            if (_methodName != "FamilyPendingReservation" /*&& _methodName != "GetUserProfile"*/)
             {
-                if (result["WSCSession"][i]["Id"] == "RegId")
-                {
-                    _headersParams.Add("RegId", result["WSCSession"][i]["value"]);
-                    _RegID = result["WSCSession"][i]["value"];
-                }
-                else if (result["WSCSession"][i]["Id"] == "Email")
-                    _headersParams.Add("Email", result["WSCSession"][i]["value"]);
+                IsSuccess = Params?.Response?.IsSuccess ?? false;
+
+
+
+                if (!IsSuccess)
+                    IsSuccess = Params?.Response?.Code == 8 ? true : false;
+                ResponseCode = Params?.Response?.Code ?? 0;
+                ErrorMessage = Params?.Response?.ErrorMessage ?? null;
             }
 
+            dynamic result = JsonConvert.DeserializeObject(JsonConvert.SerializeObject(HttpContext.Current.Items[HttpContext.Current.Items["APISessionId"] + "Session"]));
+            if (result!=null)
+            {
+                for (int i = 0; i < result["WSCSession"].Count; i++)
+                {
+                    if (result["WSCSession"][i]["Id"] == "RegId")
+                    {
+                        _headersParams.Add("RegId", result["WSCSession"][i]["value"]);
+                        _RegID = result["WSCSession"][i]["value"];
+                    }
+                    else if (result["WSCSession"][i]["Id"] == "Email")
+                        _headersParams.Add("Email", result["WSCSession"][i]["value"]);
+                }
+            }
 
         }
 
@@ -177,6 +184,7 @@ namespace VMSA.Common.AuditLog
                         {
                             context.MethodTraces.Add(new MethodTrace()
                             {
+
                                 ConversationID = _conversationID,
                                 Headers = headers,
                                 Name = _methodName,
@@ -188,7 +196,9 @@ namespace VMSA.Common.AuditLog
                                 IsSuccess = IsSuccess,
                                 ResponseCode = ResponseCode,
                                 ErrorMessage = ErrorMessage,
-                                RegID = _RegID
+                                RegID = _RegID,
+
+
 
                             });
                             context.SaveChanges();

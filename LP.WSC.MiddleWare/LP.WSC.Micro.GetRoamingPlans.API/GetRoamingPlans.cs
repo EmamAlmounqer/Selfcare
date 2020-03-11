@@ -350,7 +350,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
 
                 //var zoneIDsOfCountry = zones.SelectMany(z => new { (z.Countries.select(y => y.CountryCodeISO3 == CountryCode), z.Id});
                 // var zoneIDsOfCountry = zones.Where(z => z.Countries.SelectMany(x=>new {x.CountryCodeISO3.Contains(CountryCode) , x.Id}));
-                availablePlans = availablePlans.Where(p => p.ServiceList.Any(m => zoneIDsOfCountry.Any(z => m.ZoneIds.Contains(z)))).ToList();
+                //availablePlans = availablePlans.Where(p => p.ServiceList.Any(m => zoneIDsOfCountry.Any(z => m.ZoneIds.Contains(z)))).ToList();
 
                 if (availablePlans != null)
                 {
@@ -487,7 +487,9 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                                 Validity = CustomerService.ExpiresOn.ToWSCFormat(),
                                 VATPercentage = CustomerService.VATPercentage,
                                 Value = string.IsNullOrEmpty(orignalSize.ToString()) ? CustomerService.InitialBalance : orignalSize,
-                                IsChangeBase = false
+                                IsChangeBase = false,
+                               
+
 
                             };
                             services.Add(Service);
@@ -506,7 +508,8 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                         Validity = PredefinedPlan.Validity.ToWSCFormat(),
                         Price = PredefinedPlan.PlanPrice.NetCost,
                         ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList(),
-                        Services = services
+                        Services = services,
+                        packagestatus = 1
 
                     };
                     RoamingPacks.Add(RoamingPack);

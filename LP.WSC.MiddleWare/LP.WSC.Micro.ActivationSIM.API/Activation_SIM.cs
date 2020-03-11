@@ -13,7 +13,7 @@ using System.Configuration;
 using LP.WSC.Core.Integration;
 using LP.WSC.Core.CASService;
 using LP.WSC.Core.CRMIntegration;
-using LP.WSC.Micro.NBO.ReserveNumbers;
+//using LP.WSC.Micro.NBO.ReserveNumbers;
 using System.ServiceModel;
 using System.ServiceModel.Web;
 using LP.WSC.Core.POPlanServices;
@@ -391,7 +391,7 @@ namespace LP.WSC.Micro.ActivationSIM.API
                     {
                         CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
                         msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
-                        string bookingCode = BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
+                        string bookingCode = null;//BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
                         NobillCommunicator.NumberManagementCalls.NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(msisdn);
                         Booked_Numbers userNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == msisdn && p.RegId == user.ID);
                         var customerNumberStatus = cas_ServicesIntegration.GetCustomerNumberStatus(userNumber.BookedNumber, userNumber.Registration.CustomerID);

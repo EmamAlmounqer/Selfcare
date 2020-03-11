@@ -39,6 +39,7 @@
           <Property Name="IsSuccess" Type="bit" Nullable="false" />
           <Property Name="ResponseCode" Type="int" />
           <Property Name="ErrorMessage" Type="nvarchar" MaxLength="200" />
+          <Property Name="RegID" Type="int" />
         </EntityType>
         <EntityContainer Name="AuditLogModelStoreContainer">
           <EntitySet Name="AuditLog" EntityType="Self.AuditLog" Schema="dbo" store:Type="Tables" />
@@ -86,6 +87,7 @@
           <Property Name="IsSuccess" Type="Boolean" Nullable="false" />
           <Property Name="ResponseCode" Type="Int32" />
           <Property Name="ErrorMessage" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="RegID" Type="Int32" />
         </EntityType>
       </Schema>
     </edmx:ConceptualModels>
@@ -115,6 +117,7 @@
           <EntitySetMapping Name="MethodTraces">
             <EntityTypeMapping TypeName="AuditLogModel.MethodTrace">
               <MappingFragment StoreEntitySet="MethodTrace">
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
                 <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
                 <ScalarProperty Name="ResponseCode" ColumnName="ResponseCode" />
                 <ScalarProperty Name="IsSuccess" ColumnName="IsSuccess" />

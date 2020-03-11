@@ -383,6 +383,15 @@
   <wsdl:message name="IPlanService_GetPromotionDetails_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q40="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q40:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_ClearCustomerPlan_InputMessage">
+    <wsdl:part name="parameters" element="tns:ClearCustomerPlan" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ClearCustomerPlan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ClearCustomerPlanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ClearCustomerPlan_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q41="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q41:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -589,6 +598,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPromotionDetails" message="tns:IPlanService_GetPromotionDetails_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPromotionDetailsResponse" message="tns:IPlanService_GetPromotionDetails_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPromotionDetailsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPromotionDetails_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ClearCustomerPlan">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/ClearCustomerPlan" message="tns:IPlanService_ClearCustomerPlan_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/ClearCustomerPlanResponse" message="tns:IPlanService_ClearCustomerPlan_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/ClearCustomerPlanResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_ClearCustomerPlan_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -1076,6 +1090,18 @@
     </wsdl:operation>
     <wsdl:operation name="GetPromotionDetails">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPromotionDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ClearCustomerPlan">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/ClearCustomerPlan" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

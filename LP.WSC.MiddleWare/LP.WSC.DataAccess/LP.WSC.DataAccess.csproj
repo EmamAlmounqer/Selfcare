@@ -357,6 +357,9 @@
     <Compile Include="GetVoucherRefills_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
+    <Compile Include="HDPActivationArea.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="HDPAllowedPhoneNo.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

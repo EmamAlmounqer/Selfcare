@@ -237,7 +237,7 @@ namespace LP.WSC.Micro.DataContract.Cart
 
     [Serializable]
     [DataContract]
-    public class FamilyBookedNumber /*: ReturnResponse*/
+    public class FamilyBookedNumber : ReturnResponse
     {
         [DataMember]
         public string Name { set; get; }
