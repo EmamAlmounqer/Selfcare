@@ -16,9 +16,9 @@ namespace LP.WSC.Micro.GetPlans.API
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
 
-        public CurrentPlansResponseV3 GetCurrentPlans(string MSISDN)
+        public LocalAndRoamingAndInternationalResponse GetCurrentPlans(string MSISDN)
         {
-            CurrentPlansResponseV3 Response = new CurrentPlansResponseV3();
+            LocalAndRoamingAndInternationalResponse Response = new LocalAndRoamingAndInternationalResponse();
             string Email = string.Empty;
             int regId = -1;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)

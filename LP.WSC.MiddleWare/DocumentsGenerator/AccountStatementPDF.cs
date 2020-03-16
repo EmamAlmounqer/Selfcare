@@ -454,7 +454,8 @@ namespace DocumentsGenerator
                     double vatAmount = 0;
                     foreach (LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions record in accountStatementData.PaymentTransactions.Where(r => r.Amount > 0))
                     {
-                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day >= 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM") }", infoFont));
+                        DateTime cstTime = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(Convert.ToDateTime(record.Datetime), TimeZoneInfo.Local.Id, "Arabian Standard Time");
+                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (cstTime.Day >= 10 ? cstTime.Day.ToString() : "0" + cstTime.Day.ToString())} { Convert.ToDateTime(cstTime).ToString("MMM") }", infoFont));
                         PaymentDate.Colspan = 1;
                         PaymentDate.PaddingLeft = 60f;
                         PaymentDate.VerticalAlignment = Element.ALIGN_TOP;
@@ -580,7 +581,8 @@ namespace DocumentsGenerator
                     //double vatChargesAmount = 0;
                     foreach (LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions record in accountStatementData.PaymentTransactions.Where(r => r.Amount < 0))
                     {
-                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day >= 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM") }", infoFont));
+                        DateTime cstTime = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(Convert.ToDateTime(record.Datetime), TimeZoneInfo.Local.Id, "Arabian Standard Time");
+                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (cstTime.Day >= 10 ? cstTime.Day.ToString() : "0" + cstTime.Day.ToString())} {cstTime.ToString("MMM") }", infoFont));
                         PaymentDate.Colspan = 1;
                         PaymentDate.PaddingLeft = 60f;
                         PaymentDate.VerticalAlignment = Element.ALIGN_TOP;
@@ -1312,7 +1314,8 @@ namespace DocumentsGenerator
                 {
                     foreach (LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions record in accountStatementData.PaymentTransactions.Where(r => r.Amount > 0))
                     {
-                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day >= 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM", new CultureInfo("ar-AE")) }", infoFont));
+                        DateTime cstTime = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(Convert.ToDateTime(record.Datetime), TimeZoneInfo.Local.Id, "Arabian Standard Time");
+                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (cstTime.Day >= 10 ? cstTime.Day.ToString() : "0" + cstTime.Day.ToString())} { cstTime.ToString("MMM", new CultureInfo("ar-AE")) }", infoFont));
                         PaymentDate.Colspan = 1;
                         PaymentDate.PaddingRight = 60f;
                         PaymentDate.VerticalAlignment = Element.ALIGN_TOP;
@@ -1441,7 +1444,8 @@ namespace DocumentsGenerator
                     //double vatChargesAmount = 0;
                     foreach (LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions record in accountStatementData.PaymentTransactions.Where(r => r.Amount < 0))
                     {
-                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day >= 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM", new CultureInfo("ar-AE")) }", infoFont));
+                        DateTime cstTime = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(Convert.ToDateTime(record.Datetime), TimeZoneInfo.Local.Id, "Arabian Standard Time");
+                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (cstTime.Day >= 10 ? cstTime.Day.ToString() : "0" + cstTime.Day.ToString())} { cstTime.ToString("MMM", new CultureInfo("ar-AE")) }", infoFont));
                         PaymentDate.Colspan = 1;
                         PaymentDate.PaddingRight = 60f;
                         PaymentDate.VerticalAlignment = Element.ALIGN_TOP;

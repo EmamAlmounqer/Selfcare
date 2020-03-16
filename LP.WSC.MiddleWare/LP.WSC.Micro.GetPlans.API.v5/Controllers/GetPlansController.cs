@@ -20,13 +20,13 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
 
         [Route("Current")]
         [HttpGet]
-        public CurrentPlansResponseV3 Current(string MSISDN)
+        public LocalAndRoamingAndInternationalResponse Current(string MSISDN)
         {
 
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
 
-            CurrentPlansResponseV3 returnParam = new CurrentPlansResponseV3();
+            LocalAndRoamingAndInternationalResponse returnParam = new LocalAndRoamingAndInternationalResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {

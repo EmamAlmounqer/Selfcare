@@ -37,8 +37,17 @@ namespace LP.WSC.Micro.MNP.API
                 {
                     MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                 }
+
                 using (WSCEntities db = new WSCEntities())
                 {
+                    //-----------Check If Number Existing -------------------------------------------------------------------------------
+                    Booked_Numbers CheckIfMNPNumberExist = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                    if (CheckIfMNPNumberExist != null)
+                    {
+                        MNPResult.Response = (new ValidationMsg())[ResponseCode.MsisdnAlreadyRegistered].Result;
+                        return MNPResult;
+                    }
+                    //-------------------------------------------------------------------------------------------------------------------
                     VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1);
                     if (ExistVerification != null)
                         verficationCode = ExistVerification.Code;

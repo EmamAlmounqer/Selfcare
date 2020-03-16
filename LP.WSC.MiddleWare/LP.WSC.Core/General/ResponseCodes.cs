@@ -732,7 +732,7 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7090")]
         WaitingpreviousRequesttocomplete,
         [Description("Invalid amount.")]
-        [WSCEnumAttribute("-7091")]
+        [WSCEnumAttribute("-7180")]
         Invalidamount,
         [Description("Paid but not charged.")]
         [WSCEnumAttribute("-7091")]
@@ -2232,6 +2232,7 @@ namespace LP.WSC.Core.General
         [Description("This Functionality Is Restricted")]
         [WSCEnumAttribute("-575")]
         ThisFunctionalityIsRestricted,
+
         [Description("Transfer to is not a VM customer")]
         [WSCEnumAttribute("-575")]
         TransferToIsNOTVMCust,
@@ -2247,7 +2248,7 @@ namespace LP.WSC.Core.General
         InvalidCTSenderStatus,
 
         [Description("only 50% of your Credit can be transferred to other number.")]
-        [WSCEnumAttribute("-7105")]
+        [WSCEnumAttribute("-7181")]
         HalfOfBalanceExceeded,
 
         [Description("the selected number has no scheduled auto recharge.")]
@@ -2282,15 +2283,15 @@ namespace LP.WSC.Core.General
         ThereIsNoPlansForThisZonesIds,
 
         [Description("There Is No Active Absher Token. ")]
-        [WSCEnumAttribute("-7113")]
+        [WSCEnumAttribute("-7177")]
         ThereIsNoActiveAbsherToken,
 
         [Description("There Is No Active IMSI. ")]
-        [WSCEnumAttribute("-7113")]
+        [WSCEnumAttribute("-7178")]
         ThereIsNoActiveIMSI,
 
         [Description("Plans For This User is Not Paid. ")]
-        [WSCEnumAttribute("-7113")]
+        [WSCEnumAttribute("-7179")]
         PlansNotPaid,
 
         [Description("There Is No PAYG Serves For This Custoumer. ")]

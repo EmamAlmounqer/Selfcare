@@ -24,7 +24,9 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers.API.Controllers
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
             param.Add("pageSize", pageSize);
-            
+            param.Add("pageNumber", pageNumber);
+            param.Add("vanityLevelIDs", vanityLevelIDs);
+
             AvailableNumbersWithVanityLevelResponse returnParam = new AvailableNumbersWithVanityLevelResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))

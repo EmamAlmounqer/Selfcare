@@ -165,7 +165,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                                 //}
                                 //else
                                 //{
-                                userdata.RefererCode = user?.PromoCode?.Code;
+                                userdata.RefererCode = null;//user?.PromoCode?.Code;
                                 //}
                                 if (user.ScheduledActionDate != null)
                                 {

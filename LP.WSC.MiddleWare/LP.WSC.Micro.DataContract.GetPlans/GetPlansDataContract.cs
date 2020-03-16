@@ -10,7 +10,7 @@ using LP.WSC.Core.General;
 namespace LP.WSC.Micro.DataContract.GetPlans
 {
 
-   
+
     [Serializable]
     [DataContract]
     public class SubscribedPlan : PurchasablePlan
@@ -31,6 +31,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool isBooster { get; set; }
         [DataMember]
         public string ServiceStatus { get; set; }
+
         public SubscribedPlan()
         {
             Region = new Region();
@@ -84,11 +85,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public bool PausedRenewal { get; set; }
 
-
-
-
-
-
     }
     [Serializable]
     [DataContract]
@@ -98,6 +94,21 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<SubscribedPlan> CurrentPlans { set; get; }
         [DataMember]
         public PurchasablePlan NextRenew { set; get; }
+        [DataMember]
+        public string ServiceType { get; set; }
+        [DataMember]
+        public bool IsNextRenewalPlanSameToCurrent { get; set; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SubscriptionPlanV2
+    {
+        [DataMember]
+        public List<SubscribedPlan> CurrentPlans { set; get; }
+        [DataMember]
+        public List<PurchasablePlan> NextRenew { set; get; }
         [DataMember]
         public string ServiceType { get; set; }
         [DataMember]
@@ -145,7 +156,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         //public string Type { get; set; }
         //[DataMember]
         //public List<int> ZoneIDs { get; set; }
-	   
+
 
 
     }
@@ -215,18 +226,56 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool canBoost { get; set; }
         [DataMember]
         public string FetchTime { get; set; }
-
-
-
+       
     }
 
     [Serializable]
     [DataContract]
     public class CurrentPlansResponseV3 : ReturnResponse
     {
+        [DataMember]
+        public List<SubscriptionPlanV2> SubscriptionPlans { set; get; }
+        [DataMember]
+        public decimal PackagePrice { get; set; }
+        [DataMember]
+        public decimal NextRenewalPackagePrice { get; set; }
+        [DataMember]
+        public bool IsPlanPaused { get; set; }
+        [DataMember]
+        public int LimitedSpeedBalance { get; set; }
+        [DataMember]
+        public bool IsLimitedSpeed { get; set; }
+        [DataMember]
+        public string AutoResumePlanDate { get; set; }
+        [DataMember]
+        public string PlanPauseStartDate { get; set; }
+        [DataMember]
+        public int PlanVanity { get; set; }
+        [DataMember]
+        public int ProductCode { get; set; }
+        [DataMember]
+        public int RenewalStatus { get; set; }
+        [DataMember]
+        public string planReset { get; set; }
+        [DataMember]
+        public string expieryDates { get; set; }
+        [DataMember]
+        public bool canBoost { get; set; }
+        [DataMember]
+        public string FetchTime { get; set; }
+        [DataMember]
+        public NextPlansRenewalDetails NextPlansRenewalDetails { get; set; }
+       
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class LocalAndRoamingAndInternationalResponse : ReturnResponse
+    {
 
         [DataMember]
-        public CurrentPlansResponseV2 Local { set; get; }
+        public CurrentPlansResponseV3 Local { set; get; }
         [DataMember]
         public SubscripedPacks international { set; get; }
         [DataMember]
@@ -340,6 +389,21 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string NextPaymentDate { get; set; }
         [DataMember]
         public int NextRenewalProductCode { get; set; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class NextPlansRenewalDetails 
+    {
+        [DataMember]
+        public string RenewalDate { get; set; }
+        [DataMember]
+        public decimal PackagePrice { get; set; }
+        [DataMember]
+        public bool IsPlanPaused { get; set; }
+       
 
 
     }
@@ -511,6 +575,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool PausedRenewal { get; set; }
         [DataMember]
         public bool IsChangeBase { get; set; }
+        [DataMember]
+        public string NextRenewalDate { get; set; }
+
     }
     [Serializable]
     [DataContract]
@@ -522,7 +589,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         Added = 2,
         [EnumMember]
         Expired = 3,
-        
+
     }
 
     [Serializable]

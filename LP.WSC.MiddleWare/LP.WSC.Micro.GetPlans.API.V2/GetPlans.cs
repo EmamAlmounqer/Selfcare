@@ -553,6 +553,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.RenewalStatus = (int)currents.NextRenewalDetails.CurrentPlansStatus;
                         CurrentPlansResponseobj.canBoost = IfCanBoost;
                         CurrentPlansResponseobj.FetchTime = DateTime.Now.ToWSCFormat();
+                       
 
                         //List<PromotionDTO> lstPromotionDTOs = ListPromotion.Select(x => x.PromotionDTO).ToList();
 
@@ -852,6 +853,8 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (priceResultCode.ErrorCode == "000")
                     {
                         CurrentPlansResponseobj.PackagePrice = planPrice.NetCost;
+                       
+
                     }
 
                     if (IsChangeBaseList.Count > 0)
@@ -861,12 +864,14 @@ namespace LP.WSC.Micro.GetPlans.API
                                                       //if (priceResultCode.ErrorCode == "000")
                                                       //{
                         CurrentPlansResponseobj.NextRenewalPackagePrice = planPrice.NetCost;
+                       
                         //}
 
                     }
                     else
                     {
                         CurrentPlansResponseobj.NextRenewalPackagePrice = CurrentPlansResponseobj.PackagePrice;
+                        
                     }
                     CurrentPlansResponseobj.SubscriptionPlans = SubscriptionPlansList;
                     //check if the next renew has a free plan, that match a current month promo plan
