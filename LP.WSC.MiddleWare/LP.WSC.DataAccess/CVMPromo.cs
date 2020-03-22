@@ -12,13 +12,11 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class PromoCode_Backup_25jan
+    public partial class CVMPromo
     {
-        public int ID { get; set; }
-        public string Code { get; set; }
-        public int PromoDiscountID { get; set; }
-        public int MaxNumberOfUses { get; set; }
-        public System.DateTime ExpiryDate { get; set; }
-        public int Status { get; set; }
+        public int Id { get; set; }
+        public Nullable<int> Process { get; set; }
+        public string CVMPromo1 { get; set; }
+        public string PoPromo { get; set; }
     }
 }
