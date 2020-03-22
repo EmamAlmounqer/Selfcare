@@ -100,6 +100,12 @@
   <wsdl:message name="IExternalProductAPIs_GetZones_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetZonesResponse" />
   </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_SelectProduct_InputMessage">
+    <wsdl:part name="parameters" element="tns:SelectProduct" />
+  </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_SelectProduct_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SelectProductResponse" />
+  </wsdl:message>
   <wsdl:portType name="IExternalProductAPIs">
     <wsdl:operation name="GetActiveProducts">
       <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetActiveProducts" message="tns:IExternalProductAPIs_GetActiveProducts_InputMessage" />
@@ -156,6 +162,10 @@
     <wsdl:operation name="GetZones">
       <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetZones" message="tns:IExternalProductAPIs_GetZones_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetZonesResponse" message="tns:IExternalProductAPIs_GetZones_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SelectProduct">
+      <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/SelectProduct" message="tns:IExternalProductAPIs_SelectProduct_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/SelectProductResponse" message="tns:IExternalProductAPIs_SelectProduct_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IExternalProductAPIs" type="tns:IExternalProductAPIs">
@@ -280,6 +290,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetZones">
       <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetZones" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SelectProduct">
+      <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/SelectProduct" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

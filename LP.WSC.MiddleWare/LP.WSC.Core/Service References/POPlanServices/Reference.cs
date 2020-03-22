@@ -38,6 +38,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eSubscriptionAction> PostSubscriptionActionsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PredefinedPlanIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.eProcessAction ProcessActionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -135,6 +138,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.PostSubscriptionActionsField, value) != true)) {
                     this.PostSubscriptionActionsField = value;
                     this.RaisePropertyChanged("PostSubscriptionActions");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PredefinedPlanId {
+            get {
+                return this.PredefinedPlanIdField;
+            }
+            set {
+                if ((this.PredefinedPlanIdField.Equals(value) != true)) {
+                    this.PredefinedPlanIdField = value;
+                    this.RaisePropertyChanged("PredefinedPlanId");
                 }
             }
         }
@@ -685,6 +701,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ClearPlan = 38,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotifyBundleActivation = 39,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -3079,6 +3098,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         RoamingPAYG = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InternationalPAYG = 9,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -5270,6 +5292,20 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ClearCustomerPlan", ReplyAction="http://tempuri.org/IPlanService/ClearCustomerPlanResponse")]
         System.Threading.Tasks.Task ClearCustomerPlanAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlanById", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanById(int id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlanById", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetPredefinedPlanByIdAsync(int id);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlanByCode", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlanByCodeResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPredefinedPlanByCodeResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanByCode(string code);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlanByCode", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlanByCodeResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetPredefinedPlanByCodeAsync(string code);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -5641,6 +5677,22 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task ClearCustomerPlanAsync(string msisdn) {
             return base.Channel.ClearCustomerPlanAsync(msisdn);
+        }
+        
+        public LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanById(int id) {
+            return base.Channel.GetPredefinedPlanById(id);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetPredefinedPlanByIdAsync(int id) {
+            return base.Channel.GetPredefinedPlanByIdAsync(id);
+        }
+        
+        public LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanByCode(string code) {
+            return base.Channel.GetPredefinedPlanByCode(code);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetPredefinedPlanByCodeAsync(string code) {
+            return base.Channel.GetPredefinedPlanByCodeAsync(code);
         }
     }
 }

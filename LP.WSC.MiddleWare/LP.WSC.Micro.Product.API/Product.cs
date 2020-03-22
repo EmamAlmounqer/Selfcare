@@ -186,6 +186,7 @@ namespace LP.WSC.Micro.Product.API
         {
             DataContract.Product.Product productResult = new DataContract.Product.Product();
             List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
             //Dictionary<string, string> customerDetailsDic = new Dictionary<string, string>();
             //if (customerDetails != null)
             //    customerDetailsDic = customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
@@ -207,7 +208,8 @@ namespace LP.WSC.Micro.Product.API
                         }
                         else
                         {
-                            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels.Id.ToString() ?? "0" });
+                            product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels.Id.ToString() ?? "0" });
+
                         }
                         registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
                         //}
@@ -228,8 +230,9 @@ namespace LP.WSC.Micro.Product.API
                         responseCode = ResponseCode.Accountnotfound;
                         return productResult;
                     }
-                    foreach (var product in productList)
+                    if (productList.Count==0 || productList==null)
                     {
+
                         productResult = new DataContract.Product.Product()
                         {
                             CustomerProfile = product?.INProfile?.CustomerProfile,
@@ -254,6 +257,34 @@ namespace LP.WSC.Micro.Product.API
                         }
                     }
 
+                    else
+                    {
+                        foreach (var productL in productList)
+                        {
+                            productResult = new DataContract.Product.Product()
+                            {
+                                CustomerProfile = productL?.INProfile?.CustomerProfile,
+                                CurrencyDesc = "SAR",
+                                EndDateTime = productL?.EndDate.ToWSCFormat(),
+                                Name = productL.Name,
+                                ProductCode = productL.ProductCode,
+                                ProductId = productL.ProductId,
+                                StartDateTime = productL?.StartDate.ToWSCFormat(),
+                                StatusDesc = productL.StatusId.ToString(),
+                                StatusId = (int)productL.StatusId,
+                                VanityLevel = productL.INProfile?.VanityLevel ?? string.Empty,
+                                WithdrawalDateTime = productL?.WithdrawalDate.ToWSCFormat(),
+                                ProcessRestriction = productL?.ProcessRestriction,
+                                ProductCategory = productL?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
+                                CommitmentDiscountPercent = Convert.ToDouble(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentAvgDiscountPercent.ToString().ToLower())?.Value),
+                                CommitmentDuration = Convert.ToInt32(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value)
+                            };
+                            foreach (var item in productL.ProductPaymentMethods)
+                            {
+                                productResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
+                            }
+                        }
+                    }
                     responseCode = ResponseCode.Success;
                     return productResult;
                 }

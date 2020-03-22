@@ -623,7 +623,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     isBooster = subscription.IsBooster,
                                     PriceVATExc = subscription.ServiceCostVATExc,
                                     VATPercentage = subscription.VATPercentage,
-                                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), (subscription.ServiceChargingType == LP.WSC.Core.POPlanServices.eServiceChargingType.StandaloneRenewable ? LP.WSC.Core.POPlanServices.eServiceChargingType.Promotion : subscription.ServiceChargingType)), //Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), subscription.ServiceChargingType),
+                                    ChargingType = /*Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType),/*(subscription.ServiceChargingType == LP.WSC.Core.POPlanServices.eServiceChargingType.StandaloneRenewable ? LP.WSC.Core.POPlanServices.eServiceChargingType.Promotion : subscription.ServiceChargingType)), //*/Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), subscription.ServiceChargingType),
                                     ResetDate = subscription.RenewalDate.ToWSCFormat(),
                                     ZoneID = subscription.ZoneID ?? 0,
                                     CountryCode = subscription.CountryCode,

@@ -288,6 +288,10 @@ namespace LP.WSC.Micro.Activation.V2.API
                                 });
                                 db.ESimDetails.Add(eSimDetails);
                                 db.SaveChanges();
+
+                                //Special case for IOT If QR Code Scanned we will commit the number And mark As paid
+
+
                             }
                             else
                             {

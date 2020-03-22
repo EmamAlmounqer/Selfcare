@@ -129,6 +129,7 @@
   <xs:complexType name="PackagePriceDiscount">
     <xs:sequence>
       <xs:element minOccurs="0" name="DiscountValue" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ServiceChargingTypeId" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="ServiceTypeId" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
@@ -145,6 +146,7 @@
       <xs:element minOccurs="0" name="Plugin" nillable="true" type="tns:Plugin" />
       <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.ProductSelector" minOccurs="0" name="PluginBusinessParams" nillable="true" type="q4:ArrayOfPluginParameter" />
       <xs:element minOccurs="0" name="PluginCategoryId" type="tns:ePluginCategory" />
+      <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PluginId" type="xs:int" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
       <xs:element minOccurs="0" name="URL" nillable="true" type="xs:string" />
@@ -253,9 +255,11 @@
   <xs:complexType name="PredefinedPlan">
     <xs:sequence>
       <xs:element minOccurs="0" name="ChannelID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DisplayOrder" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="IsPopular" type="xs:boolean" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PackageTypeID" type="xs:int" />
       <xs:element minOccurs="0" name="PredefinedPlanService" nillable="true" type="tns:ArrayOfService" />
       <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PredefinedPlanServiceIds" nillable="true" type="q5:ArrayOfint" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
@@ -271,6 +275,7 @@
   <xs:element name="ArrayOfService" nillable="true" type="tns:ArrayOfService" />
   <xs:complexType name="Service">
     <xs:sequence>
+      <xs:element minOccurs="0" name="AccurateDurationInDays" type="xs:decimal" />
       <xs:element minOccurs="0" name="AdjustmentReason" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="AllowMultiple" type="xs:boolean" />
       <xs:element minOccurs="0" name="CounterId" type="xs:int" />
@@ -302,6 +307,7 @@
       <xs:element minOccurs="0" name="StatusId" type="xs:int" />
       <xs:element minOccurs="0" name="USSDCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Unit" type="xs:int" />
+      <xs:element minOccurs="0" name="Unlimited" type="xs:boolean" />
       <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
       <xs:element minOccurs="0" name="Weight" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Zone" nillable="true" type="tns:Zone" />
@@ -656,6 +662,48 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">11</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="NetFlix">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">12</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="VOICE_ON_NET">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">13</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SERVICE_CHARGE">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">14</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="VOICE_OUT_ROM_LOCAL">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">15</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="VOICE_OUT_ROM_HOME">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">16</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="VOICE_OUT_ROM_INT">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">17</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>

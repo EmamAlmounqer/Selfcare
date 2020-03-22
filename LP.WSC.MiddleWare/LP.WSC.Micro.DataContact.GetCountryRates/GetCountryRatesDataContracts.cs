@@ -200,7 +200,7 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
         Roming = 5,
 
         [EnumMember]
-       International = 6,
+        International = 6,
 
         
     }

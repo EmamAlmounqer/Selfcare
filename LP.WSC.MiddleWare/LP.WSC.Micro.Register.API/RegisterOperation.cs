@@ -533,6 +533,10 @@ namespace LP.WSC.Micro.Register.API
                     result = validationMsg[ResponseCode.LpGeneralerror].Result;
                     return result;
                 }
+                //------ validate customer promocodes -------------------------------------
+                RedeemCustomerPromosOnSignUp(db, MSISDN, RegistarionId);
+                //------end validate customer promocodes -------------------------------------
+
                 string BookedNumber = string.Empty;
                 if (regUsingDeviceID != null)
                 {
@@ -643,6 +647,40 @@ namespace LP.WSC.Micro.Register.API
         //    return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
 
         //}
+
+        private void RedeemCustomerPromosOnSignUp(WSCEntities db, string MSISDN, int RegistarionId)
+        {
+            try
+            {
+                Booked_Numbers bookednumber = db.Booked_Numbers.Where(x => x.BookedNumber == MSISDN && x.RegId == RegistarionId).FirstOrDefault();
+                if (bookednumber == null) return;
+                List<CustomerPromoCodes> customerPromoCodes = db.CustomerPromoCodes.Where(x => x.MSISDN == MSISDN && x.PromoCode.ExpiryDate > DateTime.Now && x.PromoCode.PromoTypeID == (int)PromoTypeEnums.SignUpPromo).ToList();
+                if (customerPromoCodes.Count == 0) return;
+                using (POPlanServices poPlanService = new POPlanServices())
+                {
+                    List<PromoCode> promoCodes = customerPromoCodes.Select(x => x.PromoCode).ToList();
+                    List<int> ServiceId = null; Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                    foreach (PromoCode promocode in promoCodes)
+                    {
+                        PromotionBenefit redeemPromotionResult = poPlanService.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, ServiceId, out resultCode);
+                        if (resultCode.ErrorCode == "000")
+                        {
+                            CustomerPromoCodes CustomerPromoCode = customerPromoCodes.Where(x => x.PromoCodeID == promocode.ID).First();
+                            CustomerPromoCode.IsUsed = true;
+                            db.SaveChanges();
+                        }
+                        else//log error that the promo code is not redeemed correctly.......................
+                        {
+                            Core.Logs.Logs.IntegrationError("RedeemPromotion", string.Format("Could not Redeem the Promotion PluginCode ({0}) during registration for the MSISDN ({1})", promocode.PluginCode, MSISDN), null);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("RedeemPromotion", string.Format("Could not Redeem the Promotion during registration for the MSISDN ({0}) due to this error: ({1})", MSISDN, (ex.InnerException != null ? ex.InnerException.Message : ex.Message)), null);
+            }
+        }
     }
 }
 

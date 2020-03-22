@@ -895,11 +895,11 @@ namespace LP.WSC.Core.POPlanServices
                 using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                 {
                     if (CustomerParameters.ExtraData != null)
-                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin -Device-Id");
+                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
                     else
                     {
                         CustomerParameters.ExtraData = new Dictionary<string, string>();
-                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin -Device-Id");
+                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
                     }
 
                     product = client.SelectProducts(CustomerParameters);
@@ -1279,6 +1279,37 @@ namespace LP.WSC.Core.POPlanServices
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceListByCustomer", "", ex);
             }
             return planPrice;
+        }
+
+        public ExternalProductAPIs.Product SelectProduct(CustomerParameters CustomerParameters)
+        {
+
+           ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
+            try
+            {
+                using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+                {
+                    if (CustomerParameters.ExtraData != null)
+                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
+                    else
+                    {
+                        CustomerParameters.ExtraData = new Dictionary<string, string>();
+                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
+                    }
+
+                    product = client.SelectProduct(CustomerParameters);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-SelectProducts", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-SelectProducts", "", ex);
+            }
+            return product;
         }
     }
 

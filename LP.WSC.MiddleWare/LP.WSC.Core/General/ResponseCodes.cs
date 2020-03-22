@@ -2256,7 +2256,7 @@ namespace LP.WSC.Core.General
         NoScheduledAutoRecharge,
 
         [Description("there is no upgrade plan for this user.")]
-        [WSCEnumAttribute("-7107")]
+        [WSCEnumAttribute("-7182")]
         NoUpGradePlan,
 
         [Description("there is no Activated Number For This User")]

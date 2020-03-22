@@ -9,12 +9,12 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
-      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
-      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
+      <xsd:import namespace="http://tempuri.org/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPlanService_Subscribe_InputMessage">
@@ -392,6 +392,24 @@
   <wsdl:message name="IPlanService_ClearCustomerPlan_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q41="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q41:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_GetPredefinedPlanById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPredefinedPlanById" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPredefinedPlanById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPredefinedPlanByIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPredefinedPlanById_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q42="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q42:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPredefinedPlanByCode_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPredefinedPlanByCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPredefinedPlanByCode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPredefinedPlanByCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPredefinedPlanByCode_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q43="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q43:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -603,6 +621,16 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/ClearCustomerPlan" message="tns:IPlanService_ClearCustomerPlan_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/ClearCustomerPlanResponse" message="tns:IPlanService_ClearCustomerPlan_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/ClearCustomerPlanResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_ClearCustomerPlan_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPredefinedPlanById">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPredefinedPlanById" message="tns:IPlanService_GetPredefinedPlanById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResponse" message="tns:IPlanService_GetPredefinedPlanById_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPredefinedPlanById_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPredefinedPlanByCode">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPredefinedPlanByCode" message="tns:IPlanService_GetPredefinedPlanByCode_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPredefinedPlanByCodeResponse" message="tns:IPlanService_GetPredefinedPlanByCode_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPredefinedPlanByCodeResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPredefinedPlanByCode_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -1102,6 +1130,30 @@
     </wsdl:operation>
     <wsdl:operation name="ClearCustomerPlan">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/ClearCustomerPlan" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPredefinedPlanById">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPredefinedPlanById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPredefinedPlanByCode">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPredefinedPlanByCode" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

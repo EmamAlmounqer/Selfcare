@@ -172,6 +172,7 @@ namespace LP.WSC.Micro.GetCountryRates.API
 
         public GetCountriesRatesResponse _GetCountiesRates(string isoCodes, out int code)
         {
+            int regId = 0;
             GetCountriesRatesResponse GetCountryRatesResponseobj = new GetCountriesRatesResponse();
             GetCountryRatesResponseobj.CountriesRates = new List<GetCountryRatesResponse>();
             var PreferedCarriersRating = new CarrierRating();
@@ -184,11 +185,18 @@ namespace LP.WSC.Micro.GetCountryRates.API
             {
                 isoCodes = isoCodes.ToUpper();
             }
-            //else
-            //{
-            //    code = -1;
-            //    return new GetCountiesRatesResponse();
-            //}
+
+            try
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch
+            {
+
+                GetCountryRatesResponseobj.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                code = 0;
+                return GetCountryRatesResponseobj;
+            }
             List<Core.ExternalProductAPIs.Country> CountriesWithOperators = null;
             using (POPlanServices client = new POPlanServices())
             {
@@ -355,6 +363,7 @@ namespace LP.WSC.Micro.GetCountryRates.API
                 //}
             }
             code = 0;
+
             return GetCountryRatesResponseobj;
         }
 
@@ -409,8 +418,10 @@ namespace LP.WSC.Micro.GetCountryRates.API
             }
         }
 
-        public GetSearchHistoryResponse SearchHistory(string Process,  out int code)
+        public GetSearchHistoryResponse SearchHistory(string Process, out int code)
         {
+            int regId = 0;
+            List<CustomerSearchedCountries> UserSearchedIsoCodes = new List<CustomerSearchedCountries>();
             GetSearchHistoryResponse GetSearchHistoryResponseobj = new GetSearchHistoryResponse();
             GetSearchHistoryResponseobj.CountriesRates = new List<GetCountryHistoryRatesResponse>();
             var PreferedCarriersRating = new CarrierRating();
@@ -419,31 +430,53 @@ namespace LP.WSC.Micro.GetCountryRates.API
             var OtherCarriers = new List<string>();
             var PreferedCarriers = new List<string>();
             List<Service> AvailableService = null;
-            string country = "CAN,JOR";
-            if (!string.IsNullOrEmpty(country))
-            {
-                country = country.ToUpper();
-            }
-            //else
+            //string country = "CAN,JOR";
+
+            //if (!string.IsNullOrEmpty(country))
             //{
-            //    code = -1;
-            //    return new GetCountiesRatesResponse();
+            //    country = country.ToUpper();
             //}
+            try
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch
+            {
+
+                GetSearchHistoryResponseobj.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                code = 0;
+                return GetSearchHistoryResponseobj;
+            }
+            using (WSCEntities context = new WSCEntities())
+            {
+                UserSearchedIsoCodes = context.CustomerSearchedCountries.Where(x => x.RegId == regId && x.process == Process.ToLower()).ToList();
+
+            }
+            if (UserSearchedIsoCodes == null)
+            {
+                GetSearchHistoryResponseobj.CountriesRates = new List<GetCountryHistoryRatesResponse>();
+                code = 0;
+                return GetSearchHistoryResponseobj;
+            }
+
+
+
             List<Core.ExternalProductAPIs.Country> CountriesWithOperators = null;
             using (POPlanServices client = new POPlanServices())
             {
+                
                 ResultCode resultCode;
                 CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
                 AvailableService = client.GetServices(new ServiceRequest { ProductCode = DefaultProduct, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RoamingPAYG } }, out resultCode);
+               
             }
 
             var outgoingintlCountries = CountriesWithOperators.ToList();
 
-            if (!string.IsNullOrWhiteSpace(country))
-            {
-                var _isoCodes = country.Split(',').ToList();
-                outgoingintlCountries = CountriesWithOperators.Where(x => country.Contains(x.CountryCodeISO3)).ToList();
-            }
+
+            //var _isoCodes = country.Split(',').ToList();
+            outgoingintlCountries = CountriesWithOperators.Where(x => UserSearchedIsoCodes.Select(y => y.isoCodes).Contains(x.CountryCodeISO3)).ToList();
+
 
             if (outgoingintlCountries != null && outgoingintlCountries.Count > 0)
             {
@@ -618,7 +651,7 @@ namespace LP.WSC.Micro.GetCountryRates.API
             List<int> ZoneIds = new List<int>();
             int _PackageTypeID = 0;
 
-            if (process!=null)
+            if (process != null)
             {
                 if (process.ToLower() == "roaming") _PackageTypeID = (int)PackageTypeID.Roming;
                 else _PackageTypeID = (int)PackageTypeID.International;
@@ -693,6 +726,7 @@ namespace LP.WSC.Micro.GetCountryRates.API
 
         public AvailableInternationalPack GetAvailablePlans(string process, string ProductCode, string CountryCode, out string responseCode)
         {
+            int regId = 0;
             Core.ExternalProductAPIs.ExternalProductAPIsClient clientExternal = new Core.ExternalProductAPIs.ExternalProductAPIsClient();
             List<Core.ExternalProductAPIs.Zone> zones = new List<Core.ExternalProductAPIs.Zone>();
             InternationalPlan RomaingPlanobj = new InternationalPlan();
@@ -708,6 +742,17 @@ namespace LP.WSC.Micro.GetCountryRates.API
             InternationalPLan RoamingPLan = new InternationalPLan();
             List<int> ZoneIds = new List<int>();
             //var  ZoneSByCountyCode ;
+            try
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch
+            {
+
+                response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                responseCode = "000";
+                return response;
+            }
             int _PackageTypeID = 0;
             if (process != null)
             {
@@ -770,6 +815,18 @@ namespace LP.WSC.Micro.GetCountryRates.API
                         RoamingPackList.Add(RoamingPack);
                         RoamingPLans = new List<InternationalPLan>();
                     }
+                    //Save Search History Five Countery Code For The User History 
+                    WSCEntities Context = new WSCEntities();
+                    var checkIfUserHasThisSearchBefore = Context.CustomerSearchedCountries.FirstOrDefault(x => x.RegId == regId && x.isoCodes == CountryCode && x.process == process);
+                    if (checkIfUserHasThisSearchBefore == null)
+                    {
+                        CustomerSearchedCountries UserHistory = new CustomerSearchedCountries();
+                        UserHistory.RegId = regId;
+                        UserHistory.isoCodes = CountryCode;
+                        UserHistory.process = process;
+                        Context.CustomerSearchedCountries.Add(UserHistory);
+                        Context.SaveChanges();
+                    }
                     response.InternationalPackages = RoamingPackList;
                     responseCode = "000";
                     return response;
@@ -786,8 +843,8 @@ namespace LP.WSC.Micro.GetCountryRates.API
                 return response;
             }
         }
-        
-        public SubscripeInternationalResponse subscription(string packCode,  string CountryCode, out string responseCode)
+
+        public SubscripeInternationalResponse subscription(string packCode, string CountryCode, out string responseCode)
         {
             List<int> PlanID = new List<int>();
             //PlanID = PlanID.Distinct().ToList();
@@ -808,8 +865,8 @@ namespace LP.WSC.Micro.GetCountryRates.API
                 }
             }
 
-            List<int> PakegIds = new List<int>() { (int)PackageTypeID.Roming, (int)PackageTypeID.International};
-            
+            List<int> PakegIds = new List<int>() { (int)PackageTypeID.Roming, (int)PackageTypeID.International };
+
             using (POPlanServices subscriptionclient = new POPlanServices())
             {
                 PredefinedPlanList = subscriptionclient.GetPredefinedPlans(new ServiceRequest { PackageTypeIDs = PakegIds, ProductCode = subscriptionclient.GetProductCode(regId) }, out resultCode);

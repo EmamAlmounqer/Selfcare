@@ -68,7 +68,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
         public List<FamilyBookedNumber> FamilyPendingReservation(string process, out ResponseResult ListResult)
         {
             List<FamilyBookedNumber> Results = new List<FamilyBookedNumber>();
-
+            string IOTProdactCode = string.Empty;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
@@ -98,6 +98,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             else
                             {
                                 product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == process.ToLower());
+                                IOTProdactCode = product.ProductCode.ToString();
                                 productcodes.Add(product.ProductCode.ToString());
                             }
                         }
@@ -136,7 +137,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         foreach (Booked_Numbers number in listOfNumberDetailsFilteredbasedonTheProcess)
                         {
                             bool IsMain = true;
-                            ESimDetails SimDetails = _EismDetails.FirstOrDefault(x => x.BookedNumberID == number.ID);
+                            ESimDetails SimDetails = _EismDetails.FirstOrDefault(x => x.BookedNumberID == number.ID && x.IsValid == true);
                             ServicePayment payment = number.ServicePayment;
                             DeliveryRequest deliveryDetail = deliveryDetails.FirstOrDefault(x => x.ID == number.DeliveryRequestId);
                             FamilyBookedNumber BookedNumber = new FamilyBookedNumber();
@@ -167,6 +168,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                 BookedNumber.IsPaid = true;
                             else
                                 BookedNumber.IsPaid = false;
+
+                         
 
                             if (deliveryDetail != null && deliveryDetail.DeliveryStatusId == 4 && number.ReservationStatus != (int)ReservationType.autoCancel) BookedNumber.IsDelivered = true;
                             else BookedNumber.IsDelivered = false;

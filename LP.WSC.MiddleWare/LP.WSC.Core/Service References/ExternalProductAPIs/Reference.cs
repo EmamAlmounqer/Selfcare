@@ -1212,6 +1212,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private LP.WSC.Core.ExternalProductAPIs.ePluginCategory PluginCategoryIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PluginCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PluginIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1283,6 +1286,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PluginCode {
+            get {
+                return this.PluginCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PluginCodeField, value) != true)) {
+                    this.PluginCodeField = value;
+                    this.RaisePropertyChanged("PluginCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int PluginId {
             get {
                 return this.PluginIdField;
@@ -1345,6 +1361,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private System.Nullable<int> ChannelIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> DisplayOrderField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1352,6 +1371,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PackageTypeIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Service> PredefinedPlanServiceField;
@@ -1384,6 +1406,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((this.ChannelIDField.Equals(value) != true)) {
                     this.ChannelIDField = value;
                     this.RaisePropertyChanged("ChannelID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> DisplayOrder {
+            get {
+                return this.DisplayOrderField;
+            }
+            set {
+                if ((this.DisplayOrderField.Equals(value) != true)) {
+                    this.DisplayOrderField = value;
+                    this.RaisePropertyChanged("DisplayOrder");
                 }
             }
         }
@@ -1423,6 +1458,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((object.ReferenceEquals(this.NameField, value) != true)) {
                     this.NameField = value;
                     this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PackageTypeID {
+            get {
+                return this.PackageTypeIDField;
+            }
+            set {
+                if ((this.PackageTypeIDField.Equals(value) != true)) {
+                    this.PackageTypeIDField = value;
+                    this.RaisePropertyChanged("PackageTypeID");
                 }
             }
         }
@@ -2372,6 +2420,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private decimal DiscountValueField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> ServiceChargingTypeIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ServiceTypeIdField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -2393,6 +2444,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((this.DiscountValueField.Equals(value) != true)) {
                     this.DiscountValueField = value;
                     this.RaisePropertyChanged("DiscountValue");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> ServiceChargingTypeId {
+            get {
+                return this.ServiceChargingTypeIdField;
+            }
+            set {
+                if ((this.ServiceChargingTypeIdField.Equals(value) != true)) {
+                    this.ServiceChargingTypeIdField = value;
+                    this.RaisePropertyChanged("ServiceChargingTypeId");
                 }
             }
         }
@@ -3111,6 +3175,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AccurateDurationInDaysField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string AdjustmentReasonField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3204,6 +3271,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private int UnitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool UnlimitedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal VATPercentageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3228,6 +3298,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal AccurateDurationInDays {
+            get {
+                return this.AccurateDurationInDaysField;
+            }
+            set {
+                if ((this.AccurateDurationInDaysField.Equals(value) != true)) {
+                    this.AccurateDurationInDaysField = value;
+                    this.RaisePropertyChanged("AccurateDurationInDays");
+                }
             }
         }
         
@@ -3630,6 +3713,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((this.UnitField.Equals(value) != true)) {
                     this.UnitField = value;
                     this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool Unlimited {
+            get {
+                return this.UnlimitedField;
+            }
+            set {
+                if ((this.UnlimitedField.Equals(value) != true)) {
+                    this.UnlimitedField = value;
+                    this.RaisePropertyChanged("Unlimited");
                 }
             }
         }
@@ -5339,6 +5435,24 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VOIP = 11,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NetFlix = 12,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_ON_NET = 13,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SERVICE_CHARGE = 14,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_OUT_ROM_LOCAL = 15,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_OUT_ROM_HOME = 16,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_OUT_ROM_INT = 17,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -5428,6 +5542,12 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetZones", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetZonesResponse")]
         System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone>> GetZonesAsync(string language);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/SelectProduct", ReplyAction="http://tempuri.org/IExternalProductAPIs/SelectProductResponse")]
+        LP.WSC.Core.ExternalProductAPIs.Product SelectProduct(LP.WSC.Core.ExternalProductAPIs.CustomerParameters CustomerParameters);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/SelectProduct", ReplyAction="http://tempuri.org/IExternalProductAPIs/SelectProductResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.ExternalProductAPIs.Product> SelectProductAsync(LP.WSC.Core.ExternalProductAPIs.CustomerParameters CustomerParameters);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -5567,6 +5687,14 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone>> GetZonesAsync(string language) {
             return base.Channel.GetZonesAsync(language);
+        }
+        
+        public LP.WSC.Core.ExternalProductAPIs.Product SelectProduct(LP.WSC.Core.ExternalProductAPIs.CustomerParameters CustomerParameters) {
+            return base.Channel.SelectProduct(CustomerParameters);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.ExternalProductAPIs.Product> SelectProductAsync(LP.WSC.Core.ExternalProductAPIs.CustomerParameters CustomerParameters) {
+            return base.Channel.SelectProductAsync(CustomerParameters);
         }
     }
 }
