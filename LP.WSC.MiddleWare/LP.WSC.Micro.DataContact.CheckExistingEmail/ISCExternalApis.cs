@@ -195,5 +195,11 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         BookedNumberResponseV2 GetUserBookedNumbersV2(string Email);
+
+        [OperationContract]
+        GetOnboardingFulfillmentsResponse GetOnboardingFulfillments(string email);
+
+        [OperationContract]
+        booleanResult InvalidateFulfilledOnboarding(string Email, string OnboardingItemType, string Key);
     }
 }

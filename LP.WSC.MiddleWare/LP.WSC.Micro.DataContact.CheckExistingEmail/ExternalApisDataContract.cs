@@ -1793,4 +1793,33 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         Submitted = 6,
         
     }
+    [Serializable]
+    [DataContract]
+    public class GetOnboardingFulfillmentsResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<OnboardingFulfillment> ListOf { set; get; }
+    }
+    [Serializable]
+    [DataContract]
+    public class OnboardingFulfillment
+    {
+
+        [DataMember]
+        public string OnboardingItemType { set; get; }
+
+        [DataMember]
+        public List<Item> ListOfItems { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Item
+    {
+        [DataMember]
+        public string Key { set; get; }
+        
+        [DataMember]
+        public Dictionary<string, string> ExtraData { set; get; }
+    }
 }

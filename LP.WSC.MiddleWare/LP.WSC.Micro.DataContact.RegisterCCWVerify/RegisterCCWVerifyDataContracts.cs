@@ -115,4 +115,28 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
         public string PaymentStatusDec { set; get; }
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class PaymentMethodsResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<PaymentMethod> PaymentMethods { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PaymentMethod
+    {
+
+        [DataMember]
+        public int Id  { set; get; }
+        [DataMember]
+        public string info { set; get; }
+        [DataMember]
+        public string method { set; get; }
+        [DataMember]
+        public bool Isdefault { set; get; }
+    }
 }

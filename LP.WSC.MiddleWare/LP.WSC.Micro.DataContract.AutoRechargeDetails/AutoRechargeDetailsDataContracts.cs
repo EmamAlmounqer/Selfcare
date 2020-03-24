@@ -22,6 +22,20 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
 
     [Serializable]
     [DataContract]
+    public class GetAutoRechargeDetailsV2Response : ReturnResponse
+    {
+        [DataMember]
+        public decimal? RechargeAmount { set; get; }
+        [DataMember]
+        public decimal? MinimumRechargeBalance { set; get; }
+        [DataMember]
+        public bool AutoRechargeStatus { set; get; }
+        [DataMember]
+        public bool? TopUpPlanAmount { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
     public class Scheduled: ReturnResponse { 
         [DataMember]
         public string MSISDN { set; get; }
