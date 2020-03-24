@@ -895,11 +895,11 @@ namespace LP.WSC.Core.POPlanServices
                 using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                 {
                     if (CustomerParameters.ExtraData != null)
-                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin -Device-Id");
+                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
                     else
                     {
                         CustomerParameters.ExtraData = new Dictionary<string, string>();
-                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin -Device-Id");
+                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
                     }
 
                     product = client.SelectProducts(CustomerParameters);

@@ -275,6 +275,17 @@ namespace LP.WSC.Micro.PaymentManagement.API
             CreditCardRegistrationResponse result = paymentGateWayAPIs.ConfirmUIPaymentAsync(orderId, status);
             if (result.ID != 0)
             {
+
+                //if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
+                //{
+                //    if (result?.Acquirer_Response_Code != "00")
+                //    {
+                //        responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(result.Acquirer_Response_Code);
+                //        return false;
+                //    }
+                //}
+
+
                 using (WSCEntities db = new WSCEntities())
                 {
                     ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.OrderID == orderId);
@@ -335,8 +346,18 @@ namespace LP.WSC.Micro.PaymentManagement.API
             {
                 if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
                 {
-                    responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(result.Acquirer_Response_Code);
-                    return false;
+                    //if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
+                    //{
+                    if (result?.Acquirer_Response_Code != "00")
+                    {
+                        responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(result.Acquirer_Response_Code);
+                        return false;
+                    }
+                    else
+                    {
+                        responseCode = 0;
+                        return true;
+                    }
                 }
                 else
                 {

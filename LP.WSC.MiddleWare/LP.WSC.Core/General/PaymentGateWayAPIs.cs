@@ -405,7 +405,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.LogPayment(orderID,  paymentMetodID, email, cardBrand, cardNo, alias,  uid,  orderDescription,  items,  callbackData);
+                    var response = client.LogPayment(orderID, paymentMetodID, email, cardBrand, cardNo, alias, uid, orderDescription, items, callbackData);
                     return response;
                 }
             }
@@ -432,7 +432,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
                     var response = client.GetPaymentTransactionById(paymenttransactionid);
-                  
+
                     //if (response != null && string.IsNullOrEmpty(response.CardNumber))
                     //{
                     //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionById", "paymenttransactionid=" + paymenttransactionid);
@@ -678,7 +678,7 @@ namespace LP.WSC.Core.General
             return response;
         }
 
-       
+
 
         public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatuses(int[] creditCardIDs, string uid, DateTime fromDate, System.DateTime toDate)
         {
@@ -844,6 +844,7 @@ namespace LP.WSC.Core.General
         {
             switch (Acurier_Response_Code)
             {
+                case "00":
                 case "0":
                     return 0; //Success
                 case "14":
@@ -856,10 +857,10 @@ namespace LP.WSC.Core.General
                     return -60; //Bank doesn't allow online transactions
                 case "96":
                     return -70; //Please Try Agin Later
-                case "1":
-                case "3":
-                case "4":
-                case "5":
+                case "01":
+                case "03":
+                case "04":
+                case "05":
                 case "12":
                 case "13":
                 case "15":
@@ -881,7 +882,7 @@ namespace LP.WSC.Core.General
             };
         }
 
-       
+
 
 
     }

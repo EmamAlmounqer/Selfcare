@@ -682,12 +682,41 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         {
                             ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
                         }
-                        HttpClientContext.Add("ResponseCode", responseCode.ToString());
+
                         //Generat QR Code For Email 
+                        HttpClientContext.Add("ResponseCode", responseCode.ToString());
 
-
+                        //if (!string.IsNullOrWhiteSpace(Response?.Acquirer_Response_Code))
+                        //{
+                        //    responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(Response.Acquirer_Response_Code);
+                        //    if (Response.Acquirer_Response_Code == "00")
+                        //        return true;
+                        //    else
+                        //        return false;
+                        //}
+                        //else
+                        //{
+                        //    if (Convert.ToInt32(status) == (int)ePaymentResponse.InsufficientFunds || Convert.ToInt32(status) == 3029)
+                        //    {
+                        //        responseCode = -10;
+                        //        HttpClientContext.Add("ResponseCode", "InsufficientFunds");
+                        //        return false;
+                        //    }
+                        //    else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                        //    {
+                        //        responseCode = -8;
+                        //        HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
+                        //        return false;
+                        //    }
+                        //    else
+                        //    {
+                        //        responseCode = -30;
+                        //        return Response.response.IsSuccess;
+                        //    }
+                        //}
                         responseCode = 0;
                         return Response.response.IsSuccess;
+                        //return Response.response.IsSuccess;
                     }
                     else
                     {
@@ -700,7 +729,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     if (!string.IsNullOrWhiteSpace(Response?.Acquirer_Response_Code))
                     {
                         responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(Response.Acquirer_Response_Code);
-                        return false;
+                        if (Response.Acquirer_Response_Code == "00")
+                            return true;
+                        else
+                            return false;
                     }
                     else
                     {
