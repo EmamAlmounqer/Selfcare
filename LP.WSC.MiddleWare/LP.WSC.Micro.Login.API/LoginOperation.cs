@@ -1181,6 +1181,9 @@ namespace LP.WSC.Micro.Login.API
                 }
                 if (user == null)
                 {
+                    POPlanServices client = new POPlanServices();
+                    List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+                    productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { });
                     user = new Registration()
                     {
                         Email = string.Empty,
@@ -1189,6 +1192,7 @@ namespace LP.WSC.Micro.Login.API
                         IsActive = true,
                         ChannelID = ChannelID,
                         DeviceId = deviceId,
+                        ProductCode = productList.FirstOrDefault().ProductCode.ToString()
                     };
                     db.Registration.Add(user);
                     db.SaveChanges();

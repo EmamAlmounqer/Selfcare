@@ -4855,25 +4855,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
 
 
-                        #region ---------Update email in selfCare DB----------
-
-                        user.Email = NewEmail;
-                        user.IsEmailVerified = false;
-                        foreach (var item in bookednumber)
-                        {
-                            item.Email = NewEmail;
-                        }
-                        string CurrentsessionID = ClientContext.APISessionId();
-                        CommonSession.ClearSessionsDBExceptSessionID(OldEmail, CurrentsessionID);
-
-                        var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == OldEmail) && z.WSCAPISessionID == CurrentsessionID);
-                        if (currentSession != null)
-                        {
-                            currentSession.APIValue = NewEmail;
-                        }
-                        db.SaveChanges();
-
-                        #endregion ---------Update email in TaxInvoiceSystem DB----------
+                        
 
                         #region ---------Update email in TaxInvoiceSystem----------
 
@@ -4926,6 +4908,26 @@ namespace LP.WSC.Micro.ExternalApis
 
 
                         #endregion ---------Update email in CRM----------
+
+                        #region ---------Update email in selfCare DB----------
+
+                        user.Email = NewEmail;
+                        user.IsEmailVerified = false;
+                        foreach (var item in bookednumber)
+                        {
+                            item.Email = NewEmail;
+                        }
+                        string CurrentsessionID = ClientContext.APISessionId();
+                        CommonSession.ClearSessionsDBExceptSessionID(OldEmail, CurrentsessionID);
+
+                        var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == OldEmail) && z.WSCAPISessionID == CurrentsessionID);
+                        if (currentSession != null)
+                        {
+                            currentSession.APIValue = NewEmail;
+                        }
+                        db.SaveChanges();
+
+                        #endregion ---------Update email in TaxInvoiceSystem DB----------
                     }
                     else
                     {
