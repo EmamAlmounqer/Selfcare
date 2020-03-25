@@ -553,6 +553,15 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="PromoCodeID" Type="int" Nullable="false" />
           <Property Name="IsUsed" Type="bit" Nullable="false" />
         </EntityType>
+        <EntityType Name="CustomerSearchedCountries">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RegId" Type="int" Nullable="false" />
+          <Property Name="isoCodes" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="process" Type="varchar" MaxLength="50" />
+        </EntityType>
         <EntityType Name="CustomerSurvey">
           <Key>
             <PropertyRef Name="Id" />
@@ -2020,6 +2029,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="RegId" Type="int" Nullable="false" />
           <Property Name="TypeID" Type="int" Nullable="false" />
           <Property Name="BookedNumberID" Type="int" />
+          <Property Name="TopUpPlanAmount" Type="bit" />
         </EntityType>
         <EntityType Name="ThresholdTransaction">
           <Key>
@@ -2078,6 +2088,8 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="IsActive" Type="bit" Nullable="false" />
           <Property Name="PaymentType" Type="int" />
           <Property Name="CreationDate" Type="datetime" />
+          <Property Name="IsDefault" Type="bit" Nullable="false" />
+          <Property Name="IsDefultforRecurringPayment" Type="bit" />
         </EntityType>
         <EntityType Name="UserDevices">
           <Key>
@@ -3755,6 +3767,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="CustomerIdUpdate" EntityType="Self.CustomerIdUpdate" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerPreferencesLogs" EntityType="Self.CustomerPreferencesLogs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerPromoCodes" EntityType="Self.CustomerPromoCodes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerSearchedCountries" EntityType="Self.CustomerSearchedCountries" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSurvey" EntityType="Self.CustomerSurvey" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerVATDetails" EntityType="Self.CustomerVATDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CVMPromo" EntityType="Self.CVMPromo" Schema="dbo" store:Type="Tables" />
@@ -5158,6 +5171,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="VanityLevelsWithNoPromo" EntityType="WSCModel.VanityLevelsWithNoPromo" />
           <EntitySet Name="CVMPromo" EntityType="WSCModel.CVMPromo" />
           <EntitySet Name="HDPActivationArea" EntityType="WSCModel.HDPActivationArea" />
+          <EntitySet Name="CustomerSearchedCountries" EntityType="WSCModel.CustomerSearchedCountries" />
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -6956,6 +6970,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Threshold" ToRole="Booked_Numbers" />
           <NavigationProperty Name="ThresholdType" Relationship="WSCModel.FK_Threshold_Registration" FromRole="Threshold" ToRole="ThresholdType" />
           <NavigationProperty Name="ThresholdTransaction" Relationship="WSCModel.FK_ThresholdTransaction_Threshold" FromRole="Threshold" ToRole="ThresholdTransaction" />
+          <Property Name="TopUpPlanAmount" Type="Boolean" />
         </EntityType>
         <EntityType Name="ThresholdTransaction">
           <Key>
@@ -7024,6 +7039,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="IsActive" Type="Boolean" Nullable="false" />
           <Property Name="PaymentType" Type="Int32" />
           <Property Name="CreationDate" Type="DateTime" Precision="3" />
+          <Property Name="IsDefault" Type="Boolean" Nullable="false" />
+          <Property Name="IsDefultforRecurringPayment" Type="Boolean" />
         </EntityType>
         <EntityType Name="UserDevices">
           <Key>
@@ -9162,6 +9179,15 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="ThumbnailZoom" Type="Int32" Nullable="false" />
           <Property Name="Zoom" Type="Int32" Nullable="false" />
         </EntityType>
+        <EntityType Name="CustomerSearchedCountries">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegId" Type="Int32" Nullable="false" />
+          <Property Name="isoCodes" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="process" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -10909,6 +10935,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="Threshold">
             <EntityTypeMapping TypeName="WSCModel.Threshold">
               <MappingFragment StoreEntitySet="Threshold">
+                <ScalarProperty Name="TopUpPlanAmount" ColumnName="TopUpPlanAmount" />
                 <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
                 <ScalarProperty Name="TypeID" ColumnName="TypeID" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
@@ -10977,6 +11004,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="UserCreditCard">
             <EntityTypeMapping TypeName="WSCModel.UserCreditCard">
               <MappingFragment StoreEntitySet="UserCreditCard">
+                <ScalarProperty Name="IsDefultforRecurringPayment" ColumnName="IsDefultforRecurringPayment" />
+                <ScalarProperty Name="IsDefault" ColumnName="IsDefault" />
                 <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
                 <ScalarProperty Name="PaymentType" ColumnName="PaymentType" />
                 <ScalarProperty Name="IsActive" ColumnName="IsActive" />
@@ -11665,6 +11694,16 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="Latitude" ColumnName="Latitude" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerSearchedCountries">
+            <EntityTypeMapping TypeName="WSCModel.CustomerSearchedCountries">
+              <MappingFragment StoreEntitySet="CustomerSearchedCountries">
+                <ScalarProperty Name="process" ColumnName="process" />
+                <ScalarProperty Name="isoCodes" ColumnName="isoCodes" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

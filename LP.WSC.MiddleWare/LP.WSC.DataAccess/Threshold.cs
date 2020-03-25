@@ -30,6 +30,7 @@ namespace LP.WSC.DataAccess
         public int RegId { get; set; }
         public int TypeID { get; set; }
         public Nullable<int> BookedNumberID { get; set; }
+        public Nullable<bool> TopUpPlanAmount { get; set; }
     
         public virtual Booked_Numbers Booked_Numbers { get; set; }
         public virtual ThresholdType ThresholdType { get; set; }

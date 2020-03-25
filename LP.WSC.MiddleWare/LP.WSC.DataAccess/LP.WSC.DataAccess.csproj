@@ -246,6 +246,9 @@
     <Compile Include="CustomerPromoCodes.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CustomerSearchedCountries.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="CustomerSurvey.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

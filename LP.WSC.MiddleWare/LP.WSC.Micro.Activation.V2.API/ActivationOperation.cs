@@ -1476,6 +1476,7 @@ namespace LP.WSC.Micro.Activation.V2.API
         //------------------------------------------Module API -------------------------------------------------
 
         public ModulesResponse Modules(bool IncludeCustomerData)
+
         {
             Registration user = new Registration();
             AbsherDetails AbsherDetail = null;
@@ -1563,7 +1564,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                         else if (!IsTripEnded && delivery != null && tripInfo != null && tripInfo.status != "CANCELED") DeliveryOperation = (int)eDelivery.DeliveryInProgress;
                         else DeliveryOperation = (int)eDelivery.NoDelivery;
                         EsimDetail = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
-                        AbsherDetail = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid);
+                        AbsherDetail = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && /*x.ExpiryTime >= DateTime.Now &&*/ x.IsValid);
                     }
 
                 }

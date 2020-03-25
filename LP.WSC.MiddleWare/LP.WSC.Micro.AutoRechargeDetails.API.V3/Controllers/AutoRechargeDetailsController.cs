@@ -34,7 +34,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                     using (AutoRechargeDetailsOperation opration = new AutoRechargeDetailsOperation())
                     {
 
-                        //returnParam = opration.GetAutoRechargeDetails(MSISDN);
+                        returnParam = opration.GetAutoRechargeDetails(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetAutoRechargeDetailsV2");
                         returnParam.Response.Code = 8;
@@ -96,7 +96,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
         }
         [Route("AutoRechargeDetails")]
         [HttpPost]
-        public SetAutoRechargeDetailsResponse AutoRechargeDetails(string MSISDN, float minimumRechargeBalance, decimal Amount, bool autoRechargeStatus, bool TopUpPlanAmount)
+        public SetAutoRechargeDetailsResponse AutoRechargeDetails(string MSISDN, float minimumRechargeBalance, decimal Amount, bool autoRechargeStatus, bool TopUpPlanAmount, int PaymentMethodId)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "minimumRechargeBalance", minimumRechargeBalance }, { "Amount", Amount }, { "AutoRechargeStatus", autoRechargeStatus }, { "TopUpPlanAmount", TopUpPlanAmount } };
@@ -111,11 +111,11 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                     using (AutoRechargeDetailsOperation opration = new AutoRechargeDetailsOperation())
                     {
 
-                        // returnParam = opration.SetAutoRechargeDetails(MSISDN, minimumRechargeBalance, Amount, autoRechargeStatus);
+                        returnParam = opration.SetAutoRechargeDetails(MSISDN, minimumRechargeBalance, Amount, autoRechargeStatus, TopUpPlanAmount);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SetAutoRechargeDetailsV2");
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)

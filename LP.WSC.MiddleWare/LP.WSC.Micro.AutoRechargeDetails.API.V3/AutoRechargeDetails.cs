@@ -30,9 +30,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public GetAutoRechargeDetailsResponse GetAutoRechargeDetails(string MSISDN, int regId, out int responseCode)
+        public GetAutoRechargeDetailsV2Response GetAutoRechargeDetails(string MSISDN, int regId, out int responseCode)
         {
-            GetAutoRechargeDetailsResponse GetAutoRechargeDetailsResponseObj = new GetAutoRechargeDetailsResponse();
+            GetAutoRechargeDetailsV2Response GetAutoRechargeDetailsResponseObj = new GetAutoRechargeDetailsV2Response();
             NobillCustomerDetails NobillCustomerDetailsObj = new NobillCustomerDetails();
 
             using (WSCEntities db = new WSCEntities())
@@ -73,13 +73,16 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = Convert.ToDecimal(Convert.ToDouble(10));
                             GetAutoRechargeDetailsResponseObj.RechargeAmount = objThreshold.Amount;
                             GetAutoRechargeDetailsResponseObj.AutoRechargeStatus = objThreshold.IsActive == 1 ? true : false;
+                            GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
                             GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
+                            
                         }
                         else
                         {
                             GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = 10;
                             GetAutoRechargeDetailsResponseObj.RechargeAmount = objThreshold.Amount;
                             GetAutoRechargeDetailsResponseObj.AutoRechargeStatus = objThreshold.IsActive == 1 ? true : false;
+                            GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
                             GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
                         }
                     }
@@ -112,7 +115,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         /// <param name="RegId"></param>
         /// <param name="response"></param>
         /// <returns></returns>
-        public bool SetAutoRechargeDetails(string MSISDN, float minimumRechargeBalance, decimal Amount, bool AutoRechargeStatus, int RegId, out int response)
+        public bool SetAutoRechargeDetails(string MSISDN, float minimumRechargeBalance, decimal Amount, bool AutoRechargeStatus, int RegId, bool TopUpPlanAmount, out int response)
         {
             NobillCustomerDetails NobillCustomerDetailsObj = new NobillCustomerDetails();
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
@@ -162,7 +165,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     LastUpdate = DateTime.Now,
                                     CardId = userCreditCard.CreditID,
                                     TypeID = 1,
-                                    BookedNumberID = Booked_Numbers.ID
+                                    BookedNumberID = Booked_Numbers.ID,
+                                    TopUpPlanAmount = TopUpPlanAmount
 
 
                                 };
@@ -170,41 +174,11 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 db.SaveChanges();
                                 response = 0;
                                 return true;
-                                //int result = NobillCustomerDetails.AddCustomerService(MSISDN, "CS.LBT_Ctr");
-                                //if (result == 0)
-                                //{
-                                //    resultFinal = NobillCustomerDetailsObj.AdjustCounterBalance(MSISDN, Convert.ToDecimal(minimumRechargeBalance), Convert.ToInt16(CounterID), adjustmentReason, "");
-                                //    if (resultFinal == true)
-                                //    {
 
-                                //        response = 0;
-                                //        resultFinal = true;
-                                //    }
-                                //    else
-                                //    {
-                                //        db.Threshold.Remove(objThreshold);
-                                //        db.SaveChanges();
-                                //        response = -1;
-                                //        resultFinal = false;
-                                //    }
-                                //}
-                                //else
-                                //{
-                                //    db.Threshold.Remove(objThreshold);
-                                //    db.SaveChanges();
-                                //    response = -13;
-                                //    resultFinal = false;
-                                //}
                             }
                             else
                             {
-                                //if (CheckThreshold.Amount == 0)
-                                //{
-                                //    int result = NobillCustomerDetails.AddCustomerService(MSISDN, "CS.LBT_Ctr");
-                                //}
-                                //string counterID = NobillCustomerDetailsObj.GetCounterValue(MSISDN, CounterID);
-                                //ChangeminimumRechargeBalance = Convert.ToDecimal(minimumRechargeBalance) - Convert.ToInt16(Convert.ToDouble(counterID));
-                                //resultFinal = NobillCustomerDetailsObj.AdjustCounterBalance(MSISDN, Convert.ToDecimal(ChangeminimumRechargeBalance), Convert.ToInt16(CounterID), adjustmentReason, "");
+
                                 if (AutoRechargeStatus == true && Amount != 0)
                                 {
                                     CheckThreshold.LastUpdate = DateTime.Now;
@@ -212,6 +186,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     CheckThreshold.IsActive = 1;
                                     CheckThreshold.CardId = userCreditCard.CreditID;
                                     CheckThreshold.MinimumRechargeBalance = Convert.ToDecimal(minimumRechargeBalance);
+                                    CheckThreshold.TopUpPlanAmount = TopUpPlanAmount;
                                     db.SaveChanges();
                                     response = 0;
                                     resultFinal = true;
@@ -219,32 +194,21 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 else
                                 {
 
-                                    //int result = NobillCustomerDetails.RemoveCustomerService(MSISDN, "CS.LBT_Ctr");
-                                    //if (result == 0)
-                                    //{
+
                                     CheckThreshold.LastUpdate = DateTime.Now;
                                     CheckThreshold.Amount = 0;
                                     CheckThreshold.MinimumRechargeBalance = 0;
                                     CheckThreshold.IsActive = 0;
+                                    CheckThreshold.TopUpPlanAmount = TopUpPlanAmount;
                                     HttpClientContext.Add("ResponseCode", "9");
                                     db.SaveChanges();
                                     response = 0;
                                     resultFinal = true;
-                                    //}
-                                    //else
-                                    //{
-                                    //    response = -14;
-                                    //    resultFinal = false;
-                                    //}
+
                                 }
                             }
 
-                            //        else
-                            //        {
-                            //        response = -1;
-                            //        resultFinal = false;
-                            //    }
-                            //}
+
 
                         }
                         else

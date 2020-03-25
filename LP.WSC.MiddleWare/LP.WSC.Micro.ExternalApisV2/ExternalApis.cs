@@ -2037,7 +2037,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                 if (iSEmailUpdatedInCAS)
                 {
-                    string InvokedMethodName = string.IsNullOrEmpty(ClientContext.InvokedMethodName()) ? System.Web.HttpContext.Current.Items["MethodName"].ToString() : ClientContext.InvokedMethodName();
+                   // string InvokedMethodName = string.IsNullOrEmpty(ClientContext.InvokedMethodName()) ? System.Web.HttpContext.Current.Items["MethodName"].ToString() : ClientContext.InvokedMethodName();
                     NotificationEngine notification = new NotificationEngine();
                     List<EventParam> parameterList = new List<EventParam>();
                     parameterList.Add(new EventParam() { Name = "uniqueDeviceId", Value = OldEmail });

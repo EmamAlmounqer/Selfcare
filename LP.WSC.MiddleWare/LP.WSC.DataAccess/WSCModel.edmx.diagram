@@ -324,6 +324,7 @@
         <EntityTypeShape EntityType="WSCModel.CVMPromo" Width="1.5" PointX="21.375" PointY="30.75" />
         <EntityTypeShape EntityType="WSCModel.MethodTrace" Width="1.5" PointX="31.375" PointY="0.75" />
         <EntityTypeShape EntityType="WSCModel.HDPActivationArea" Width="1.5" PointX="31.375" PointY="5.75" />
+        <EntityTypeShape EntityType="WSCModel.CustomerSearchedCountries" Width="1.5" PointX="31.375" PointY="8.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

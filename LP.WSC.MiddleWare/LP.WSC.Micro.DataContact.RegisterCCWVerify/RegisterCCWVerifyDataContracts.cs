@@ -138,5 +138,7 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
         public string method { set; get; }
         [DataMember]
         public bool Isdefault { set; get; }
+        [DataMember]
+        public bool IsDefultforRecurringPayment { set; get; }
     }
 }

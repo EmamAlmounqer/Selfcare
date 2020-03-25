@@ -222,5 +222,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<VanityLevelsWithNoPromo> VanityLevelsWithNoPromo { get; set; }
         public virtual DbSet<CVMPromo> CVMPromo { get; set; }
         public virtual DbSet<HDPActivationArea> HDPActivationArea { get; set; }
+        public virtual DbSet<CustomerSearchedCountries> CustomerSearchedCountries { get; set; }
     }
 }

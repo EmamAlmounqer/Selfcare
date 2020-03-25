@@ -32,6 +32,8 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
         public bool AutoRechargeStatus { set; get; }
         [DataMember]
         public bool? TopUpPlanAmount { set; get; }
+        [DataMember]
+        public int PaymentMethodId { set; get; }
     }
 
     [Serializable]

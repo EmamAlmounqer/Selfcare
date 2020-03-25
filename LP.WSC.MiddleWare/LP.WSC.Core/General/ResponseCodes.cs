@@ -2533,7 +2533,15 @@ namespace LP.WSC.Core.General
         [Description("New Number Not Available Any More. ")]
         [WSCEnumAttribute("-7176")]
         NewNumberNotAvailableAnyMore,
+        // ---------------------------------------------- Payment Method New Error -----------------------------------
 
+        [Description("Invalid Payment MethodId. ")]
+        [WSCEnumAttribute("-7185")]
+        InvalidPaymentMethodId,
+
+        //[Description("New Number Not Available Any More. ")]
+        //[WSCEnumAttribute("-7186")]
+        //NewNumberNotAvailableAnyMore,
     }
 
     public class ValidationMsg

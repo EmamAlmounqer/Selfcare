@@ -903,7 +903,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 if (Services != null && Services.Count > 0)
                                 {
                                     var groupedServices = Services.GroupBy(p => p.ServiceType).ToList();
-                                    SubscriptionPlanV2 current =  CurrentPlansResponseobj.Local.SubscriptionPlans.FirstOrDefault(p => p.ServiceType == groupedServices.Select(x => x.Key).ToString());
+                                    SubscriptionPlanV2 current = CurrentPlansResponseobj.Local.SubscriptionPlans.FirstOrDefault(p => p.ServiceType == groupedServices.Select(x => x.Key).ToString());
                                     foreach (var service in Services)
                                     {
                                         current.NextRenew.Add(new PurchasablePlan()
@@ -981,12 +981,10 @@ namespace LP.WSC.Micro.GetPlans.API
                 List<LP.WSC.Core.POPlanServices.CustomerService> ListOfInternationalCustomerServices = new List<LP.WSC.Core.POPlanServices.CustomerService>();
                 SubscripedPLan Service = new SubscripedPLan();
                 List<SubscripedPLan> services = new List<SubscripedPLan>();
+                CurrentPlansResponseobj.roaming = new SubscripedPacks();
                 CurrentPlansResponseobj.international = new SubscripedPacks();
                 CurrentPlansResponseobj.international.SubscripedPack = new List<SubscripedPack>();
-                CurrentPlansResponseobj.international.SubscripedPack.Add(new SubscripedPack());
-                CurrentPlansResponseobj.roaming = new SubscripedPacks();
                 CurrentPlansResponseobj.roaming.SubscripedPack = new List<SubscripedPack>();
-                CurrentPlansResponseobj.roaming.SubscripedPack.Add(new SubscripedPack());
                 using (POPlanServices CurrentServicesclient = new POPlanServices())
                 {
                     _customerSubscriptionInfo = CurrentServicesclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
@@ -1010,6 +1008,9 @@ namespace LP.WSC.Micro.GetPlans.API
 
                 if (ListOfRomingCustomerServices.Count != 0)
                 {
+                  
+                    
+                    CurrentPlansResponseobj.roaming.SubscripedPack.Add(new SubscripedPack());
                     foreach (var PredefinedPlan in PredefinedRoamingPlanList)
                     {
 
@@ -1104,6 +1105,9 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
                 if (ListOfInternationalCustomerServices.Count != 0)
                 {
+                  
+                  
+                    CurrentPlansResponseobj.international.SubscripedPack.Add(new SubscripedPack());
                     foreach (var PredefinedPlan in PredefinedInternationalPlanList)
                     {
 

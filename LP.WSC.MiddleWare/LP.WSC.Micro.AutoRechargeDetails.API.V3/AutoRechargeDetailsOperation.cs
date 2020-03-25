@@ -14,9 +14,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
 
 
-        public GetAutoRechargeDetailsResponse GetAutoRechargeDetails(string MSISDN)
+        public GetAutoRechargeDetailsV2Response GetAutoRechargeDetails(string MSISDN)
         {
-            GetAutoRechargeDetailsResponse result = new GetAutoRechargeDetailsResponse();
+            GetAutoRechargeDetailsV2Response result = new GetAutoRechargeDetailsV2Response();
             int responseCode = -1;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
@@ -43,14 +43,14 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             }
         }
 
-        public SetAutoRechargeDetailsResponse SetAutoRechargeDetails(string MSISDN, float minimumRechargeBalance, decimal Amount, bool AutoRechargeStatus)
+        public SetAutoRechargeDetailsResponse SetAutoRechargeDetails(string MSISDN, float minimumRechargeBalance, decimal Amount, bool AutoRechargeStatus,bool TopUpPlanAmount)
         {
             SetAutoRechargeDetailsResponse result = new SetAutoRechargeDetailsResponse();
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 int response = -1;
                 AutoRechargeDetails autoRechargeDetails = new AutoRechargeDetails();
-                result.Response.IsSuccess = autoRechargeDetails.SetAutoRechargeDetails(MSISDN, minimumRechargeBalance, Amount, AutoRechargeStatus, Convert.ToInt32(ClientContext.Instance["RegId"]), out response);
+                result.Response.IsSuccess = autoRechargeDetails.SetAutoRechargeDetails(MSISDN, minimumRechargeBalance, Amount, AutoRechargeStatus, Convert.ToInt32(ClientContext.Instance["RegId"]), TopUpPlanAmount, out response);
                 if (result.Response.IsSuccess = true && response == 0)
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

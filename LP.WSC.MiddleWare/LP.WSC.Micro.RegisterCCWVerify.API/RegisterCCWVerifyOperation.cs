@@ -231,5 +231,20 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             }
             return RegisterCreditCardWithVerificationResults;
         }
+
+        public DataContact.RegisterCCWVerify.booleanResult RemovePaymentMethod(int PaymentMethodID)
+        {
+            DataContact.RegisterCCWVerify.booleanResult booleanResult = new DataContact.RegisterCCWVerify.booleanResult();
+            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                return RegisterCCWVerify.RemovePaymentMethod(Convert.ToInt32(ClientContext.Instance["RegId"]), PaymentMethodID);
+            }
+            else
+            {
+                booleanResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return booleanResult;
+            }
+        }
     }
 }
