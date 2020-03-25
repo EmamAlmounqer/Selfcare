@@ -1266,67 +1266,67 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             }
         }
 
-        public booleanResult RemovePaymentMethod(int regId, int PaymentMethodID)
-        {
-            using (WSCEntities db = new WSCEntities())
-            {
-                //Core.POPlanServices.ResultCode resultCode;
-                //using (POPlanServices PO = new POPlanServices())
-                //{
-                Booked_Numbers bookedNumbers = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
-                List<UserCreditCard> userCreditCard = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive).ToList();
+        //public booleanResult RemovePaymentMethod(int regId, int PaymentMethodID)
+        //{
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        //Core.POPlanServices.ResultCode resultCode;
+        //        //using (POPlanServices PO = new POPlanServices())
+        //        //{
+        //        Booked_Numbers bookedNumbers = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
+        //        List<UserCreditCard> userCreditCard = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive).ToList();
 
-                UserCreditCard CardToRemove = userCreditCard.FirstOrDefault(x => x.CreditID == PaymentMethodID);
-                if (CardToRemove != null)
-                {
-                    CardToRemove.IsActive = false;
-                    CardToRemove.IsDefault = false;
-                    userCreditCard.Remove(CardToRemove);
-                    UserCreditCard CreditCard = userCreditCard.FirstOrDefault(x => x.IsActive == true);
-                    if (CreditCard != null)
-                    {
+        //        UserCreditCard CardToRemove = userCreditCard.FirstOrDefault(x => x.CreditID == PaymentMethodID);
+        //        if (CardToRemove != null)
+        //        {
+        //            CardToRemove.IsActive = false;
+        //            CardToRemove.IsDefault = false;
+        //            userCreditCard.Remove(CardToRemove);
+        //            UserCreditCard CreditCard = userCreditCard.FirstOrDefault(x => x.IsActive == true);
+        //            if (CreditCard != null)
+        //            {
                         
                        
 
-                    }
-                    else
-                    {
-                        Core.POPlanServices.ResultCode resultCode;
-                        using (POPlanServices PO = new POPlanServices())
-                        {
-                            PO.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = bookedNumbers?.BookedNumber, RemoveCreditCard = true }, out resultCode);
-                            if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
-                            {
-                                if (userCreditCard != null)
-                                {
-                                    if (db.Threshold.Any(x => x.RegId == regId && x.CardId == CardToRemove.CreditID && x.IsActive == 1))
-                                    {
-                                        db.Threshold.Where(x => x.RegId == regId && x.CardId == CardToRemove.CreditID && x.IsActive == 1).ToList().ForEach(x => { x.IsActive = 0; x.LastUpdate = DateTime.Now; });
-                                    }
+        //            }
+        //            else
+        //            {
+        //                Core.POPlanServices.ResultCode resultCode;
+        //                using (POPlanServices PO = new POPlanServices())
+        //                {
+        //                    PO.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = bookedNumbers?.BookedNumber, RemoveCreditCard = true }, out resultCode);
+        //                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+        //                    {
+        //                        if (userCreditCard != null)
+        //                        {
+        //                            if (db.Threshold.Any(x => x.RegId == regId && x.CardId == CardToRemove.CreditID && x.IsActive == 1))
+        //                            {
+        //                                db.Threshold.Where(x => x.RegId == regId && x.CardId == CardToRemove.CreditID && x.IsActive == 1).ToList().ForEach(x => { x.IsActive = 0; x.LastUpdate = DateTime.Now; });
+        //                            }
                                     
-                                    else
-                                    {
-                                        return new booleanResult { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
-                                    }
+        //                            else
+        //                            {
+        //                                return new booleanResult { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
+        //                            }
 
-                                }
-                            }
-                            else
-                            {
-                                return new booleanResult { Response = (new ValidationMsg())[ResponseCode.InvalidPaymentMethodId].Result };
-                            }
+        //                        }
+        //                    }
+        //                    else
+        //                    {
+        //                        return new booleanResult { Response = (new ValidationMsg())[ResponseCode.InvalidPaymentMethodId].Result };
+        //                    }
 
-                        }
-                        return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
-                    }
-                }
-
-
+        //                }
+        //                return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+        //            }
+        //        }
 
 
 
-            }
-        }
+
+
+        //    }
+        //}
 
     }
 }
