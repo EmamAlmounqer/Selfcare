@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
@@ -127,6 +127,7 @@
       <xs:enumeration value="SupportRenew" />
       <xs:enumeration value="ClearPlan" />
       <xs:enumeration value="NotifyBundleActivation" />
+      <xs:enumeration value="NotifyBundleExpiry" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eProcessAction" nillable="true" type="tns:eProcessAction" />
@@ -152,6 +153,7 @@
       <xs:enumeration value="SpecialWallet" />
       <xs:enumeration value="SponsorWallet" />
       <xs:enumeration value="PrepaidSIM" />
+      <xs:enumeration value="Refund" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="ePaymentMethod" nillable="true" type="tns:ePaymentMethod" />

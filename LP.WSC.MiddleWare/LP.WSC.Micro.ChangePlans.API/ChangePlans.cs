@@ -307,7 +307,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                 {
 
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                    Client.ChangePlanNowWithRefund(MSISDN, ListIDs, Client.GetProductCode(regId), out resultCode);
+                    Client.ChangePlanNowWithRefund(MSISDN, ListIDs, Client.GetProductCodeByMSISDN(regId, MSISDN), out resultCode);
 
                 }
                 result = resultCode;

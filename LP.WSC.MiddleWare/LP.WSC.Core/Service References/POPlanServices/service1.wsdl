@@ -9,12 +9,12 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import namespace="http://tempuri.org/" />
-      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
-      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
-      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-      <xsd:import namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
+      <xsd:import schemaLocation="" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
+      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPlanService_Subscribe_InputMessage">
@@ -410,6 +410,33 @@
   <wsdl:message name="IPlanService_GetPredefinedPlanByCode_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q43="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q43:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_NotifyRoamingPackBeforeExpiry_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyRoamingPackBeforeExpiry" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_NotifyRoamingPackBeforeExpiry_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyRoamingPackBeforeExpiryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_NotifyRoamingPackBeforeExpiry_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q44="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q44:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_NotifyBundleExpiry_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyBundleExpiry" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_NotifyBundleExpiry_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyBundleExpiryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_NotifyBundleExpiry_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q45="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q45:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_NotifyRenewalBeforeActualDate_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyRenewalBeforeActualDate" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_NotifyRenewalBeforeActualDate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyRenewalBeforeActualDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_NotifyRenewalBeforeActualDate_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q46="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q46:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -631,6 +658,21 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPredefinedPlanByCode" message="tns:IPlanService_GetPredefinedPlanByCode_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPredefinedPlanByCodeResponse" message="tns:IPlanService_GetPredefinedPlanByCode_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPredefinedPlanByCodeResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPredefinedPlanByCode_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyRoamingPackBeforeExpiry">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiry" message="tns:IPlanService_NotifyRoamingPackBeforeExpiry_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiryResponse" message="tns:IPlanService_NotifyRoamingPackBeforeExpiry_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiryResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_NotifyRoamingPackBeforeExpiry_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyBundleExpiry">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/NotifyBundleExpiry" message="tns:IPlanService_NotifyBundleExpiry_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/NotifyBundleExpiryResponse" message="tns:IPlanService_NotifyBundleExpiry_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/NotifyBundleExpiryResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_NotifyBundleExpiry_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyRenewalBeforeActualDate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDate" message="tns:IPlanService_NotifyRenewalBeforeActualDate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDateResponse" message="tns:IPlanService_NotifyRenewalBeforeActualDate_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDateResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_NotifyRenewalBeforeActualDate_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -1164,12 +1206,48 @@
         <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
+    <wsdl:operation name="NotifyRoamingPackBeforeExpiry">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiry" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyBundleExpiry">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/NotifyBundleExpiry" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyRenewalBeforeActualDate">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="PlanService">
     <wsdl:port name="WSHttpBinding_IPlanService" binding="tns:WSHttpBinding_IPlanService">
-      <soap12:address location="http://10.4.1.20/Virgin.SRE.Services/PlanService.svc" />
+      <soap12:address location="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc" />
       <wsa10:EndpointReference>
-        <wsa10:Address>http://10.4.1.20/Virgin.SRE.Services/PlanService.svc</wsa10:Address>
+        <wsa10:Address>http://10.4.1.38/Virgin.SRE.Services/PlanService.svc</wsa10:Address>
       </wsa10:EndpointReference>
     </wsdl:port>
   </wsdl:service>

@@ -129,16 +129,25 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
     [DataContract]
     public class PaymentMethod
     {
-
         [DataMember]
         public int Id  { set; get; }
+        [DataMember]
+        public string CARDNO { set; get; }
+        [DataMember]
+        public string HolderName { set; get; }
+        [DataMember]
+        public string CardType { set; get; }
         [DataMember]
         public string info { set; get; }
         [DataMember]
         public string method { set; get; }
         [DataMember]
-        public bool Isdefault { set; get; }
+        public bool IsDefaultForTopup { set; get; }
         [DataMember]
         public bool IsDefultforRecurringPayment { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public bool SupportRecurringPayment { set; get; }
     }
 }

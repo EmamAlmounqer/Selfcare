@@ -1266,67 +1266,146 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             }
         }
 
-        //public booleanResult RemovePaymentMethod(int regId, int PaymentMethodID)
-        //{
-        //    using (WSCEntities db = new WSCEntities())
-        //    {
-        //        //Core.POPlanServices.ResultCode resultCode;
-        //        //using (POPlanServices PO = new POPlanServices())
-        //        //{
-        //        Booked_Numbers bookedNumbers = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
-        //        List<UserCreditCard> userCreditCard = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive).ToList();
+        public booleanResult RemovePaymentMethod(int regId, int PaymentMethodID)
+        {
+            Core.POPlanServices.ResultCode resultCode;
+            var paymentgateway = new PaymentGateWayAPIs();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers bookedNumbers = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
+                List<UserCreditCard> userCreditCard = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive).ToList();
 
-        //        UserCreditCard CardToRemove = userCreditCard.FirstOrDefault(x => x.CreditID == PaymentMethodID);
-        //        if (CardToRemove != null)
-        //        {
-        //            CardToRemove.IsActive = false;
-        //            CardToRemove.IsDefault = false;
-        //            userCreditCard.Remove(CardToRemove);
-        //            UserCreditCard CreditCard = userCreditCard.FirstOrDefault(x => x.IsActive == true);
-        //            if (CreditCard != null)
-        //            {
-                        
-                       
+                UserCreditCard CardToRemove = userCreditCard.FirstOrDefault(x => x.CreditID == PaymentMethodID);
+                if (CardToRemove != null)
+                {
+                    CardToRemove.IsActive = false;
+                    CardToRemove.IsDefault = false;
+                    userCreditCard.Remove(CardToRemove);
+                    UserCreditCard CreditCard = userCreditCard.FirstOrDefault(x => x.IsActive == true);
+                    if (CreditCard != null)
+                    {
 
-        //            }
-        //            else
-        //            {
-        //                Core.POPlanServices.ResultCode resultCode;
-        //                using (POPlanServices PO = new POPlanServices())
-        //                {
-        //                    PO.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = bookedNumbers?.BookedNumber, RemoveCreditCard = true }, out resultCode);
-        //                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
-        //                    {
-        //                        if (userCreditCard != null)
-        //                        {
-        //                            if (db.Threshold.Any(x => x.RegId == regId && x.CardId == CardToRemove.CreditID && x.IsActive == 1))
-        //                            {
-        //                                db.Threshold.Where(x => x.RegId == regId && x.CardId == CardToRemove.CreditID && x.IsActive == 1).ToList().ForEach(x => { x.IsActive = 0; x.LastUpdate = DateTime.Now; });
-        //                            }
-                                    
-        //                            else
-        //                            {
-        //                                return new booleanResult { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
-        //                            }
+                        int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(CreditCard.CreditID);
+                        if (AllowedRecurringPayment == 0)
+                        {
+                            CreditCard.IsDefault = true;
+                            CreditCard.IsDefultforRecurringPayment = true;
+                            if (db.Threshold.Any(x => x.RegId == regId && x.CardId == CardToRemove.CreditID && x.IsActive == 1))
+                            {
+                                db.Threshold.Where(x => x.RegId == regId && x.CardId == CardToRemove.CreditID && x.IsActive == 1).ToList().ForEach(x => { x.IsActive = 1; x.LastUpdate = DateTime.Now; x.CardId = CreditCard.ID; });
+                            }
+                            return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+                        }
+                        else
+                        {
 
-        //                        }
-        //                    }
-        //                    else
-        //                    {
-        //                        return new booleanResult { Response = (new ValidationMsg())[ResponseCode.InvalidPaymentMethodId].Result };
-        //                    }
+                            using (POPlanServices PO = new POPlanServices())
+                            {
+                                PO.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = bookedNumbers?.BookedNumber, RemoveCreditCard = true }, out resultCode);
+                                if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                                {
+                                    if (userCreditCard != null)
+                                    {
+                                        if (db.Threshold.Any(x => x.RegId == regId && x.CardId == CardToRemove.CreditID && x.IsActive == 1))
+                                        {
+                                            db.Threshold.Where(x => x.RegId == regId && x.CardId == CardToRemove.CreditID && x.IsActive == 1).ToList().ForEach(x => { x.IsActive = 0; x.LastUpdate = DateTime.Now; });
+                                        }
 
-        //                }
-        //                return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
-        //            }
-        //        }
+                                    }
+                                    return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+
+                                }
+                                else
+                                {
+                                    return new booleanResult { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
+                                }
+                            }
+                        }
+                    }
+
+                    else
+                    {
+
+                        using (POPlanServices PO = new POPlanServices())
+                        {
+                            PO.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = bookedNumbers?.BookedNumber, RemoveCreditCard = true }, out resultCode);
+                            if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                            {
+                                if (userCreditCard != null)
+                                {
+                                    if (db.Threshold.Any(x => x.RegId == regId && x.CardId == CardToRemove.CreditID && x.IsActive == 1))
+                                    {
+                                        db.Threshold.Where(x => x.RegId == regId && x.CardId == CardToRemove.CreditID && x.IsActive == 1).ToList().ForEach(x => { x.IsActive = 0; x.LastUpdate = DateTime.Now; });
+                                    }
+
+                                }
+
+                            }
+                            else
+                            {
+                                return new booleanResult { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
+                            }
+
+
+                        }
+                        return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+                    }
+                }
+                else
+                {
+                    return new booleanResult { Response = (new ValidationMsg())[ResponseCode.InvalidPaymentMethodId].Result };
+                }
 
 
 
 
 
-        //    }
-        //}
+            }
+        }
+
+        public PaymentMethodsResponse UserPaymentMethods(int regId)
+        {
+            bool DefultforRecurringPayment = false;
+            var paymentgateway = new PaymentGateWayAPIs();
+            PaymentMethodsResponse Results = new PaymentMethodsResponse();
+            Results.PaymentMethods = new List<PaymentMethod>();
+            PaymentMethod _paymentmethode = new PaymentMethod();
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<UserCreditCard> UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).ToList();
+                if (UserPaymentMethod.Count != 0)
+                {
+                    foreach (var Paymentmethod in UserPaymentMethod)
+                    {
+                        LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
+                        int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(Paymentmethod.CreditID);
+                        if (AllowedRecurringPayment == 0) DefultforRecurringPayment = true;
+                        _paymentmethode.IsDefaultForTopup = Paymentmethod.IsDefault;
+                        _paymentmethode.IsDefultforRecurringPayment = Paymentmethod.IsDefultforRecurringPayment ?? false;
+                        _paymentmethode.info = "";
+                        _paymentmethode.method = creditCard.CardType;
+                        _paymentmethode.ExpiryDate = creditCard.ExpiryDate;
+                        _paymentmethode.SupportRecurringPayment = DefultforRecurringPayment;
+                        _paymentmethode.Id = Paymentmethod.CreditID;
+
+                        Results.PaymentMethods.Add(_paymentmethode);
+                    }
+
+                    
+                }
+                else
+                {
+                    Results.PaymentMethods = new List<PaymentMethod>();
+                }
+
+            }
+
+            return Results;
+        }
+
+
 
     }
 }
+
+

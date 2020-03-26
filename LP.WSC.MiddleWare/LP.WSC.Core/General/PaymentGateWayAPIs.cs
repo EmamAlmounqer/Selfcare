@@ -756,6 +756,28 @@ namespace LP.WSC.Core.General
             }
         }
 
+        public int GetCardBlockingById(int CardId)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    return client.GetCardBlockingByID(CardId);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ProcessPaymentResponseFromExternalPartySync, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetCardBlockingById", "cardBin=" + CardId);
+                return -1;
+            }
+        }
+
         public List<PaymentTransaction> GetPending3DSecurePaymentTransaction(int cardId)
         {
             List<PaymentTransaction> paymenttransactions = new List<PaymentTransaction>();

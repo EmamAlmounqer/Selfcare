@@ -34,9 +34,14 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                     using (AutoRechargeDetailsOperation opration = new AutoRechargeDetailsOperation())
                     {
 
-                        returnParam = opration.GetAutoRechargeDetails(MSISDN);
+                        //returnParam = opration.GetAutoRechargeDetails(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetAutoRechargeDetailsV2");
+                        returnParam.MinimumRechargeBalance = 10;
+                        returnParam.PaymentMethodId = 1;
+                        returnParam.RechargeAmount = 10;
+                        returnParam.TopUpPlanAmount = true;
+                        returnParam.AutoRechargeStatus = true;
                         returnParam.Response.Code = 8;
                         // return returnParam;
                     }
@@ -114,8 +119,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                         returnParam = opration.SetAutoRechargeDetails(MSISDN, minimumRechargeBalance, Amount, autoRechargeStatus, TopUpPlanAmount);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SetAutoRechargeDetailsV2");
-                        //returnParam.Response.Code = 8;
-                        //return returnParam;
+                      
+                        returnParam.Response.Code = 8;
+                        return returnParam;
                     }
                 }
                 catch (FaultException ex)

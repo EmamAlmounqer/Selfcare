@@ -170,7 +170,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         {
             CheckCCEligibilityResult CheckCCEligibilityResult = new CheckCCEligibilityResult();
             ResponseCode responseCode;
-         
+
 
             RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
@@ -232,19 +232,38 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             return RegisterCreditCardWithVerificationResults;
         }
 
-        //public DataContact.RegisterCCWVerify.booleanResult RemovePaymentMethod(int PaymentMethodID)
-        //{
-        //    DataContact.RegisterCCWVerify.booleanResult booleanResult = new DataContact.RegisterCCWVerify.booleanResult();
-        //    RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
-        //    if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
-        //    {
-        //        return RegisterCCWVerify.RemovePaymentMethod(Convert.ToInt32(ClientContext.Instance["RegId"]), PaymentMethodID);
-        //    }
-        //    else
-        //    {
-        //        booleanResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-        //        return booleanResult;
-        //    }
-        //}
+        public DataContact.RegisterCCWVerify.booleanResult RemovePaymentMethod(int PaymentMethodID)
+        {
+            DataContact.RegisterCCWVerify.booleanResult booleanResult = new DataContact.RegisterCCWVerify.booleanResult();
+            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                return RegisterCCWVerify.RemovePaymentMethod(Convert.ToInt32(ClientContext.Instance["RegId"]), PaymentMethodID);
+            }
+            else
+            {
+                booleanResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return booleanResult;
+            }
+        }
+
+        public PaymentMethodsResponse UserPaymentMethods()
+        {
+            int RegId = 0;
+            PaymentMethodsResponse Results = new PaymentMethodsResponse();
+            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                Results = RegisterCCWVerify.UserPaymentMethods(RegId);
+                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Results;
+            }
+            else
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Results;
+            }
+        }
     }
 }

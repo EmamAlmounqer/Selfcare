@@ -704,6 +704,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         NotifyBundleActivation = 39,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotifyBundleExpiry = 40,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -745,6 +748,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         PrepaidSIM = 11,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Refund = 12,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -5306,6 +5312,27 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlanByCode", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlanByCodeResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetPredefinedPlanByCodeAsync(string code);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiryResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiryResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void NotifyRoamingPackBeforeExpiry(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiryResponse")]
+        System.Threading.Tasks.Task NotifyRoamingPackBeforeExpiryAsync(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyBundleExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyBundleExpiryResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyBundleExpiryResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void NotifyBundleExpiry(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyBundleExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyBundleExpiryResponse")]
+        System.Threading.Tasks.Task NotifyBundleExpiryAsync(string MSISDN, int subscriptionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDate", ReplyAction="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDateResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDateResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void NotifyRenewalBeforeActualDate(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDate", ReplyAction="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDateResponse")]
+        System.Threading.Tasks.Task NotifyRenewalBeforeActualDateAsync(string MSISDN);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -5693,6 +5720,30 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetPredefinedPlanByCodeAsync(string code) {
             return base.Channel.GetPredefinedPlanByCodeAsync(code);
+        }
+        
+        public void NotifyRoamingPackBeforeExpiry(string MSISDN, int subscriptionId) {
+            base.Channel.NotifyRoamingPackBeforeExpiry(MSISDN, subscriptionId);
+        }
+        
+        public System.Threading.Tasks.Task NotifyRoamingPackBeforeExpiryAsync(string MSISDN, int subscriptionId) {
+            return base.Channel.NotifyRoamingPackBeforeExpiryAsync(MSISDN, subscriptionId);
+        }
+        
+        public void NotifyBundleExpiry(string MSISDN, int subscriptionId) {
+            base.Channel.NotifyBundleExpiry(MSISDN, subscriptionId);
+        }
+        
+        public System.Threading.Tasks.Task NotifyBundleExpiryAsync(string MSISDN, int subscriptionId) {
+            return base.Channel.NotifyBundleExpiryAsync(MSISDN, subscriptionId);
+        }
+        
+        public void NotifyRenewalBeforeActualDate(string MSISDN) {
+            base.Channel.NotifyRenewalBeforeActualDate(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task NotifyRenewalBeforeActualDateAsync(string MSISDN) {
+            return base.Channel.NotifyRenewalBeforeActualDateAsync(MSISDN);
         }
     }
 }
