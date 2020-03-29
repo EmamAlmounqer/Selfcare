@@ -734,6 +734,8 @@ namespace LP.WSC.Core.General
 
         }
 
+
+
         public int GetCardBlockingByBin(string cardBin)
         {
             try
@@ -904,7 +906,82 @@ namespace LP.WSC.Core.General
             };
         }
 
+        #region ApplePay
+        public PaymentClientResponse RegisterWithPayment(RegisterPaymentRequest request)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+                    //TODO:Adham to send the right values for skipcreditcard as callbackdata
+                    var response = client.RegisterWithPayment(request);
+                    //  if (response.STATUS != "9" && response.STATUS != "2")
+                    //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RegisterCreditCardWithVerification, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
 
+        public PaymentClientResponse RegisterWithVerification(RegisterPaymentRequest request)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+                    //TODO:Adham to send the right values for skipcreditcard as callbackdata
+                    var response = client.RegisterWithVerification(request);
+                    //  if (response.STATUS != "9" && response.STATUS != "2")
+                    //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RegisterCreditCardWithVerification, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+
+        public PaymentClientResponse Pay(PaymentRequest request)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+                    //TODO:Adham to send the right values for skipcreditcard as callbackdata
+                    var response = client.Pay(request);
+                    //  if (response.STATUS != "9" && response.STATUS != "2")
+                    //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RegisterCreditCardWithVerification, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+        #endregion ApplePay
 
 
     }

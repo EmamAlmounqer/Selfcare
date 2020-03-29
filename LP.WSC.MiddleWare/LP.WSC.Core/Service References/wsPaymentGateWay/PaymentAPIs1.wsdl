@@ -225,6 +225,18 @@
   <wsdl:message name="IPaymentAPIs_GetPaymentTransactionsAllStatusesEx_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetPaymentTransactionsAllStatusesExResponse" />
   </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GetPaymentTransactionsAllStatusesByUID_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPaymentTransactionsAllStatusesByUID" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GetPaymentTransactionsAllStatusesByUID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPaymentTransactionsAllStatusesByUIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GetPaymentTransactionsAllStatusesWithDetailsByUID_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPaymentTransactionsAllStatusesWithDetailsByUID" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GetPaymentTransactionsAllStatusesWithDetailsByUID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPaymentTransactionsAllStatusesWithDetailsByUIDResponse" />
+  </wsdl:message>
   <wsdl:message name="IPaymentAPIs_GetPaymentTransactionsByOrderIDs_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPaymentTransactionsByOrderIDs" />
   </wsdl:message>
@@ -242,6 +254,12 @@
   </wsdl:message>
   <wsdl:message name="IPaymentAPIs_ProcessPaymentResponseFromDirectFeedback_OutputMessage">
     <wsdl:part name="parameters" element="tns:ProcessPaymentResponseFromDirectFeedbackResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_ProcessPaymentResponseFromDirectFeedbackV2_InputMessage">
+    <wsdl:part name="parameters" element="tns:ProcessPaymentResponseFromDirectFeedbackV2" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_ProcessPaymentResponseFromDirectFeedbackV2_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ProcessPaymentResponseFromDirectFeedbackV2Response" />
   </wsdl:message>
   <wsdl:message name="IPaymentAPIs_GetPaymentTransaction_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPaymentTransaction" />
@@ -315,6 +333,12 @@
   <wsdl:message name="IPaymentAPIs_LogVoucherRecharge_OutputMessage">
     <wsdl:part name="parameters" element="tns:LogVoucherRechargeResponse" />
   </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_LogVoucherRechargeV2_InputMessage">
+    <wsdl:part name="parameters" element="tns:LogVoucherRechargeV2" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_LogVoucherRechargeV2_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LogVoucherRechargeV2Response" />
+  </wsdl:message>
   <wsdl:message name="IPaymentAPIs_GetVoucherTransactions_InputMessage">
     <wsdl:part name="parameters" element="tns:GetVoucherTransactions" />
   </wsdl:message>
@@ -356,6 +380,42 @@
   </wsdl:message>
   <wsdl:message name="IPaymentAPIs_GetRequestor_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetRequestorResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_RegisterWithPayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterWithPayment" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_RegisterWithPayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterWithPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_RegisterWithVerification_InputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterWithVerification" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_RegisterWithVerification_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterWithVerificationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_Pay_InputMessage">
+    <wsdl:part name="parameters" element="tns:Pay" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_Pay_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PayResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GeneratePublicKeyRequest_InputMessage">
+    <wsdl:part name="parameters" element="tns:GeneratePublicKeyRequest" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GeneratePublicKeyRequest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GeneratePublicKeyRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_ConfirmPayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:ConfirmPayment" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_ConfirmPayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ConfirmPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GenerateJWT_InputMessage">
+    <wsdl:part name="parameters" element="tns:GenerateJWT" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GenerateJWT_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GenerateJWTResponse" />
   </wsdl:message>
   <wsdl:portType name="IPaymentAPIs">
     <wsdl:operation name="GetSavedCardById">
@@ -498,6 +558,14 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesEx" message="tns:IPaymentAPIs_GetPaymentTransactionsAllStatusesEx_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesExResponse" message="tns:IPaymentAPIs_GetPaymentTransactionsAllStatusesEx_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsAllStatusesByUID">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesByUID" message="tns:IPaymentAPIs_GetPaymentTransactionsAllStatusesByUID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesByUIDResponse" message="tns:IPaymentAPIs_GetPaymentTransactionsAllStatusesByUID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsAllStatusesWithDetailsByUID">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesWithDetailsByUID" message="tns:IPaymentAPIs_GetPaymentTransactionsAllStatusesWithDetailsByUID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesWithDetailsByUIDResponse" message="tns:IPaymentAPIs_GetPaymentTransactionsAllStatusesWithDetailsByUID_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="GetPaymentTransactionsByOrderIDs">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsByOrderIDs" message="tns:IPaymentAPIs_GetPaymentTransactionsByOrderIDs_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsByOrderIDsResponse" message="tns:IPaymentAPIs_GetPaymentTransactionsByOrderIDs_OutputMessage" />
@@ -509,6 +577,10 @@
     <wsdl:operation name="ProcessPaymentResponseFromDirectFeedback">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedback" message="tns:IPaymentAPIs_ProcessPaymentResponseFromDirectFeedback_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackResponse" message="tns:IPaymentAPIs_ProcessPaymentResponseFromDirectFeedback_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcessPaymentResponseFromDirectFeedbackV2">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackV2" message="tns:IPaymentAPIs_ProcessPaymentResponseFromDirectFeedbackV2_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackV2Response" message="tns:IPaymentAPIs_ProcessPaymentResponseFromDirectFeedbackV2_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="GetPaymentTransaction">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransaction" message="tns:IPaymentAPIs_GetPaymentTransaction_InputMessage" />
@@ -558,6 +630,10 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/LogVoucherRecharge" message="tns:IPaymentAPIs_LogVoucherRecharge_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/LogVoucherRechargeResponse" message="tns:IPaymentAPIs_LogVoucherRecharge_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="LogVoucherRechargeV2">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/LogVoucherRechargeV2" message="tns:IPaymentAPIs_LogVoucherRechargeV2_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/LogVoucherRechargeV2Response" message="tns:IPaymentAPIs_LogVoucherRechargeV2_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="GetVoucherTransactions">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetVoucherTransactions" message="tns:IPaymentAPIs_GetVoucherTransactions_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetVoucherTransactionsResponse" message="tns:IPaymentAPIs_GetVoucherTransactions_OutputMessage" />
@@ -585,6 +661,30 @@
     <wsdl:operation name="GetRequestor">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetRequestor" message="tns:IPaymentAPIs_GetRequestor_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetRequestorResponse" message="tns:IPaymentAPIs_GetRequestor_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RegisterWithPayment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/RegisterWithPayment" message="tns:IPaymentAPIs_RegisterWithPayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/RegisterWithPaymentResponse" message="tns:IPaymentAPIs_RegisterWithPayment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RegisterWithVerification">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/RegisterWithVerification" message="tns:IPaymentAPIs_RegisterWithVerification_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/RegisterWithVerificationResponse" message="tns:IPaymentAPIs_RegisterWithVerification_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Pay">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/Pay" message="tns:IPaymentAPIs_Pay_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/PayResponse" message="tns:IPaymentAPIs_Pay_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GeneratePublicKeyRequest">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GeneratePublicKeyRequest" message="tns:IPaymentAPIs_GeneratePublicKeyRequest_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GeneratePublicKeyRequestResponse" message="tns:IPaymentAPIs_GeneratePublicKeyRequest_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmPayment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/ConfirmPayment" message="tns:IPaymentAPIs_ConfirmPayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/ConfirmPaymentResponse" message="tns:IPaymentAPIs_ConfirmPayment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GenerateJWT">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GenerateJWT" message="tns:IPaymentAPIs_GenerateJWT_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GenerateJWTResponse" message="tns:IPaymentAPIs_GenerateJWT_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IPaymentAPIs" type="tns:IPaymentAPIs">
@@ -905,6 +1005,24 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsAllStatusesByUID">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesByUID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsAllStatusesWithDetailsByUID">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesWithDetailsByUID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GetPaymentTransactionsByOrderIDs">
       <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsByOrderIDs" style="document" />
       <wsdl:input>
@@ -925,6 +1043,15 @@
     </wsdl:operation>
     <wsdl:operation name="ProcessPaymentResponseFromDirectFeedback">
       <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedback" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcessPaymentResponseFromDirectFeedbackV2">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/ProcessPaymentResponseFromDirectFeedbackV2" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -1040,6 +1167,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="LogVoucherRechargeV2">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/LogVoucherRechargeV2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GetVoucherTransactions">
       <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetVoucherTransactions" style="document" />
       <wsdl:input>
@@ -1096,6 +1232,60 @@
     </wsdl:operation>
     <wsdl:operation name="GetRequestor">
       <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetRequestor" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterWithPayment">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/RegisterWithPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterWithVerification">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/RegisterWithVerification" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Pay">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/Pay" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GeneratePublicKeyRequest">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GeneratePublicKeyRequest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmPayment">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/ConfirmPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GenerateJWT">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GenerateJWT" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
