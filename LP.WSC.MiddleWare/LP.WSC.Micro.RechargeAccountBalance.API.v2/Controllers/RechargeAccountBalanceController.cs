@@ -32,14 +32,14 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                     using (RechargeAccountBalanceOperation opration = new RechargeAccountBalanceOperation())
                     {
 
-                        //returnParam = opration.RechargeBalanceOnlinePayment(CVV, MSISDN, amount, skipPendingPaymentCheck);
+                        returnParam = opration.RechargeBalanceOnlinePayment(CVV, MSISDN, amount, skipPendingPaymentCheck, PaymentMethodId);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RechargeBalanceOnlinePayment");
-                        returnParam.Status = "2";
-                        returnParam.HTML_ANSWER= "HTML_ANSWER:https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
-                        returnParam.OrderID = "34332162247420203b61c632-ff1a-";
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        //returnParam.Status = "2";
+                        //returnParam.HTML_ANSWER= "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
+                        //returnParam.OrderID = "34332162247420203b61c632-ff1a-";
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)

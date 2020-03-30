@@ -147,7 +147,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
         }
 
-        public PaymentOneTimeResults RechargeBalanceOnlinePayment(string CVV, string MSISDN, decimal amount, bool skipPendingPaymentCheck)
+        public PaymentOneTimeResults RechargeBalanceOnlinePayment(string CVV, string MSISDN, decimal amount, bool skipPendingPaymentCheck, int PaymentMethodId)
         {
             PaymentOneTimeResults result = new PaymentOneTimeResults();
             int responseCode;
@@ -172,7 +172,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
 
-                result = RechargeAccountBalanceobj.OneTimeRechargeByCardOnline(CVV, MSISDN, amount, Convert.ToInt32(ClientContext.Instance["RegId"]), skipPendingPaymentCheck, out responseCode);
+                result = RechargeAccountBalanceobj.OneTimeRechargeByCardOnline(CVV, MSISDN, amount, Convert.ToInt32(ClientContext.Instance["RegId"]), skipPendingPaymentCheck, PaymentMethodId, out responseCode);
 
                 if (responseCode == 0)
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

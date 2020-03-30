@@ -687,7 +687,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public PaymentOneTimeResults OneTimeRechargeByCardOnline(string CVV, string MSISDN, decimal amount, int regId, bool skipPendingPaymentCheck, out int responseCode)
+        public PaymentOneTimeResults OneTimeRechargeByCardOnline(string CVV, string MSISDN, decimal amount, int regId, bool skipPendingPaymentCheck,int PaymentMethodId, out int responseCode)
         {
             PaymentOneTimeResults paymentonetimeresults = new PaymentOneTimeResults();
             string ChannelID = "Web";
@@ -762,8 +762,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         db.SaveChanges();
 
                         decimal AmountWithVat = amount + (amount * VATAmount);
-
-                        UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == 1);
+                        //------------------------Get The payment method by PaymentMethodId---------------------------
+                        UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == 1 && p.CreditID == PaymentMethodId);
                         if (userCreditCard == null)
                         {
                             responseCode = 25;
@@ -779,7 +779,12 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             responseCode = 31;
                             return paymentonetimeresults;
                         }
-
+                       
+                        //--------------------Extra check If the user Had IsDefultForTop and set it As False ---------------------------------------------
+                        db.UserCreditCard.Where(p => p.RegID == regId && p.IsActive && p.PaymentType == 1).ToList().ForEach(x=> { x.IsDefaultForTopUp = false;});
+                        //--------------------------------Set IsDefultForTop for the Payment method -------------------------------------------------
+                        userCreditCard.IsDefaultForTopUp = true;
+                        //--------------------------------------------------------------------------------------------------------------------------
                         var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
                         var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
                         int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);

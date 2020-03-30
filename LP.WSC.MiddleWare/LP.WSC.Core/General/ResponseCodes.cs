@@ -2539,9 +2539,9 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7185")]
         InvalidPaymentMethodId,
 
-        //[Description("New Number Not Available Any More. ")]
-        //[WSCEnumAttribute("-7186")]
-        //NewNumberNotAvailableAnyMore,
+        [Description("Payment Method Not Supporting the Recurring Payment. ")]
+        [WSCEnumAttribute("-7186")]
+        PaymentMethodNotSupportingtheRecurringPayment,
     }
 
     public class ValidationMsg

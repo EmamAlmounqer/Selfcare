@@ -310,12 +310,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
                         }
                     }
-                    //if (db.UserCreditCard.Any(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1))
-                    //{
-                    //    var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1); //option to link with parent card
-                    //    var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
-                    //    if (ExpiredCreditCard == 3)
-                    //    {
+
                     var CheckThreshold = db.Threshold.Where(x => x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 3);
                     if (CheckThreshold == null)
                     {
@@ -347,12 +342,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             //int periodInt = Int32.Parse(period);
                             bool scheduleResponse = client.ScheduleRecharge(objThreshold.Id, FirstDataOftheNextMonth);
                         }
-                        //using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())
-                        //{
-                        //    int periodInt = Int32.Parse(period);
-                        //    bool scheduleResponse = client.ScheduleRecharge(objThreshold.Id, DateTime.Now.AddMinutes(periodInt)); //make the period configured based on the recharge type 
-                        //                                                                                                      //TODO: log the response in the request context.
-                        //}
+
 
                     }
                     else
@@ -434,19 +424,6 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     }
 
                 }
-                //    else
-                //    {
-                //        response = -2;
-                //        resultFinal = false;
-                //    }
-                //}
-                //else
-                //{
-                //    response = -3;
-                //    resultFinal = false;
-                //}
-
-                //}
                 else
                 {
                     response = -5;

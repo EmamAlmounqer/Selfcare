@@ -74,8 +74,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.RechargeAmount = objThreshold.Amount;
                             GetAutoRechargeDetailsResponseObj.AutoRechargeStatus = objThreshold.IsActive == 1 ? true : false;
                             GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
+                            GetAutoRechargeDetailsResponseObj.PaymentMethodId = objThreshold.CardId ?? 0;
                             GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
-                            
+
                         }
                         else
                         {
@@ -83,6 +84,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.RechargeAmount = objThreshold.Amount;
                             GetAutoRechargeDetailsResponseObj.AutoRechargeStatus = objThreshold.IsActive == 1 ? true : false;
                             GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
+                            GetAutoRechargeDetailsResponseObj.PaymentMethodId = objThreshold.CardId ?? 0;
                             GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
                         }
                     }
@@ -115,8 +117,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         /// <param name="RegId"></param>
         /// <param name="response"></param>
         /// <returns></returns>
-        public bool SetAutoRechargeDetails(string MSISDN, float minimumRechargeBalance, decimal Amount, bool AutoRechargeStatus, int RegId, bool TopUpPlanAmount, out int response)
+        public bool SetAutoRechargeDetails(string MSISDN, float minimumRechargeBalance, decimal Amount, bool AutoRechargeStatus, int RegId, bool TopUpPlanAmount, int PaymentMethodId, out int response)
         {
+            var paymentgateway = new PaymentGateWayAPIs();
             NobillCustomerDetails NobillCustomerDetailsObj = new NobillCustomerDetails();
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
             Threshold objThreshold = new Threshold();
@@ -141,9 +144,12 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
                         }
                     }
-                    if (db.UserCreditCard.Any(x => x.RegID == Booked_Numbers.RegId && x.IsActive && x.PaymentType == 1))
+                    //----------------------------get credit card by payment method id ---------------------------------------------------------------------------------
+                    if (db.UserCreditCard.Any(x => x.RegID == Booked_Numbers.RegId && x.IsActive && x.PaymentType == 1 && x.CreditID == PaymentMethodId))
                     {
-                        var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == Booked_Numbers.RegId && x.IsActive && x.PaymentType == 1);
+                        var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == Booked_Numbers.RegId && x.IsActive && x.PaymentType == 1 && x.CreditID == PaymentMethodId);
+
+
                         var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
                         if (ExpiredCreditCard == 3)
                         {
@@ -156,6 +162,14 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     response = 0;
                                     return true;
                                 }
+                                int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                                if (AllowedRecurringPayment != 0)
+                                {
+                                    response = -15;
+                                    return false;
+                                }
+                                db.UserCreditCard.Where(x => x.IsActive == true && x.RegID == RegId).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
+                                userCreditCard.IsDefultforRecurringPayment = true;
                                 objThreshold = new Threshold()
                                 {
                                     RegId = RegId,
@@ -181,6 +195,12 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
                                 if (AutoRechargeStatus == true && Amount != 0)
                                 {
+                                    int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                                    if (AllowedRecurringPayment != 0)
+                                    {
+                                        response = -15;
+                                        return false;
+                                    }
                                     CheckThreshold.LastUpdate = DateTime.Now;
                                     CheckThreshold.Amount = Amount;
                                     CheckThreshold.IsActive = 1;
@@ -193,8 +213,6 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 }
                                 else
                                 {
-
-
                                     CheckThreshold.LastUpdate = DateTime.Now;
                                     CheckThreshold.Amount = 0;
                                     CheckThreshold.MinimumRechargeBalance = 0;

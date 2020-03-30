@@ -43,14 +43,14 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             }
         }
 
-        public SetAutoRechargeDetailsResponse SetAutoRechargeDetails(string MSISDN, float minimumRechargeBalance, decimal Amount, bool AutoRechargeStatus,bool TopUpPlanAmount)
+        public SetAutoRechargeDetailsResponse SetAutoRechargeDetails(string MSISDN, float minimumRechargeBalance, decimal Amount, bool AutoRechargeStatus, bool TopUpPlanAmount, int PaymentMethodId)
         {
             SetAutoRechargeDetailsResponse result = new SetAutoRechargeDetailsResponse();
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 int response = -1;
                 AutoRechargeDetails autoRechargeDetails = new AutoRechargeDetails();
-                result.Response.IsSuccess = autoRechargeDetails.SetAutoRechargeDetails(MSISDN, minimumRechargeBalance, Amount, AutoRechargeStatus, Convert.ToInt32(ClientContext.Instance["RegId"]), TopUpPlanAmount, out response);
+                result.Response.IsSuccess = autoRechargeDetails.SetAutoRechargeDetails(MSISDN, minimumRechargeBalance, Amount, AutoRechargeStatus, Convert.ToInt32(ClientContext.Instance["RegId"]), TopUpPlanAmount, PaymentMethodId, out response);
                 if (result.Response.IsSuccess = true && response == 0)
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -86,6 +86,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 else if (response == -14)
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.FailedtoRemoveAutoRechargeService].Result;
+                }
+                else if (response==-15)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.PaymentMethodNotSupportingtheRecurringPayment].Result;
                 }
                 else
                 {
@@ -239,7 +243,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         }
 
 
-        public AutomaticRechargeFromCardResponse AutomaticRechargeFromCard(string MSISDN )
+        public AutomaticRechargeFromCardResponse AutomaticRechargeFromCard(string MSISDN)
         {
             AutomaticRechargeFromCardResponse result = new AutomaticRechargeFromCardResponse();
             int responseCode = -1;
@@ -312,7 +316,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             {
                 result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             }
-          
+
             else
             {
                 return result;

@@ -621,7 +621,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
 
                     //    userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive);
                     // }
-                    UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive);
+                    List<UserCreditCard> ListOfUserCreditCard = db.UserCreditCard.Where(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive ).ToList();
+                    if (ListOfUserCreditCard.Count>0 &&  ListOfUserCreditCard!=null ) { 
+                    UserCreditCard userCreditCard = ListOfUserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive && ccr.IsDefultforRecurringPayment==true);
+                    if (userCreditCard == null) userCreditCard = ListOfUserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive && ccr.SupportRecurringPayment == true);
                     if (userCreditCard != null)
                     {
                         emailAddresss = user.Email;
@@ -749,6 +752,11 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
                             responseCode = -2;
 
                         }
+                    }
+                    else
+                    {
+                        responseCode = -16;
+                    }
                     }
                     else
                     {

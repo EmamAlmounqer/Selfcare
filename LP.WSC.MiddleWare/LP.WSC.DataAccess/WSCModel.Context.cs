@@ -172,7 +172,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<TransactionStatus> TransactionStatus { get; set; }
         public virtual DbSet<UniqueNumber> UniqueNumber { get; set; }
         public virtual DbSet<UpdateEmailRequest> UpdateEmailRequest { get; set; }
-        public virtual DbSet<UserCreditCard> UserCreditCard { get; set; }
         public virtual DbSet<UserDevices> UserDevices { get; set; }
         public virtual DbSet<UserNotificationPermissions> UserNotificationPermissions { get; set; }
         public virtual DbSet<UserSelectedAddOns> UserSelectedAddOns { get; set; }
@@ -223,5 +222,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CVMPromo> CVMPromo { get; set; }
         public virtual DbSet<HDPActivationArea> HDPActivationArea { get; set; }
         public virtual DbSet<CustomerSearchedCountries> CustomerSearchedCountries { get; set; }
+        public virtual DbSet<UserCreditCard> UserCreditCard { get; set; }
     }
 }

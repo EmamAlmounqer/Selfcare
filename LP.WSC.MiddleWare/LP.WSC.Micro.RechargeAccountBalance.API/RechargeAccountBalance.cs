@@ -129,7 +129,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
                         var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE, ExtraDetails = MSISDN } };
                         int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                        UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == RegID && p.IsActive && p.PaymentType == 1);
+                        UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == RegID && p.IsActive && p.PaymentType == 1 && p.IsDefaultForTopUp == true);
 
                         if (userCreditCard == null)
                         {
@@ -379,7 +379,12 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                 var _threshold = db.Threshold.FirstOrDefault(x => x.Id == thresholdID && x.BookedNumberID == BookedNumberForChild.ID);
 
-                 RegIdForCreditCardHolder = db.UserCreditCard.FirstOrDefault(x => x.CreditID == _threshold.CardId).RegID;
+                 RegIdForCreditCardHolder = db.UserCreditCard.FirstOrDefault(x => x.CreditID == _threshold.CardId && x.IsDefultforRecurringPayment == true).RegID;
+                if (RegIdForCreditCardHolder == 0)
+                {
+                    responseCode = 32;
+                    return false;
+                }
                  Registration CreditCardHolderRegistratioDetails = db.Registration.FirstOrDefault(x => x.ID == RegIdForCreditCardHolder);
 
                 var bookednumber = CreditCardHolderRegistratioDetails.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == RegIdForCreditCardHolder && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
@@ -456,11 +461,11 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     int RegID = _threshold.RegId;
 
 
-                    UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == RegIdForCreditCardHolder && p.IsActive && p.PaymentType == 1);
+                    UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == RegIdForCreditCardHolder && p.IsActive && p.PaymentType == 1 && p.IsDefultforRecurringPayment==true);
 
                     if (userCreditCard == null)
                     {
-                        responseCode = 25;
+                        responseCode = 32;
                         result = false;
                         return result;
                     }

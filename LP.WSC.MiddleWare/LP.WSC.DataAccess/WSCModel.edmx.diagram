@@ -150,7 +150,6 @@
         <EntityTypeShape EntityType="WSCModel.TransactionStatus" Width="1.5" PointX="18" PointY="75.625" />
         <EntityTypeShape EntityType="WSCModel.UniqueNumber" Width="1.5" PointX="8.75" PointY="26.75" />
         <EntityTypeShape EntityType="WSCModel.UpdateEmailRequest" Width="1.5" PointX="12.75" PointY="54" />
-        <EntityTypeShape EntityType="WSCModel.UserCreditCard" Width="1.5" PointX="26.75" PointY="11.75" />
         <EntityTypeShape EntityType="WSCModel.UserDevices" Width="1.5" PointX="12.75" PointY="71.5" />
         <EntityTypeShape EntityType="WSCModel.UserNotificationPermissions" Width="1.5" PointX="15.75" PointY="53.875" />
         <EntityTypeShape EntityType="WSCModel.UserSelectedAddOns" Width="1.5" PointX="12.75" PointY="81.625" />
@@ -325,6 +324,7 @@
         <EntityTypeShape EntityType="WSCModel.MethodTrace" Width="1.5" PointX="31.375" PointY="0.75" />
         <EntityTypeShape EntityType="WSCModel.HDPActivationArea" Width="1.5" PointX="31.375" PointY="5.75" />
         <EntityTypeShape EntityType="WSCModel.CustomerSearchedCountries" Width="1.5" PointX="31.375" PointY="8.75" />
+        <EntityTypeShape EntityType="WSCModel.UserCreditCard" Width="1.5" PointX="31.375" PointY="11.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

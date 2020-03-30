@@ -130,6 +130,18 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
                                 lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER, ExtraDetails = sim.MSISDN });
                             amount += NumberCostVatIncluded;
 
+
+                            if (sim.SimPrice != 0 && sim.DevicePrice == 0)
+                            {
+                                decimal SIMCost = !isPlansSelected ? (decimal)sim.SimPrice : 0;
+                                decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
+                                decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
+                                if (SIMCostVatIncluded > 0)
+                                    lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = sim.MSISDN });
+                                amount += SIMCost;
+                            }
+
                         }
                     }
 

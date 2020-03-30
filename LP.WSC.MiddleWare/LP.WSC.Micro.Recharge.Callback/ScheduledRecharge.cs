@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.Recharge.Callback
                             //}
 
                             int FatheRegId = bookedNumber.Access.Select(x => x.RegID).FirstOrDefault();
-                            FatherCreditCardId = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatheRegId && x.IsActive).CreditID;
+                            FatherCreditCardId = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatheRegId && x.IsActive && x.CreditID == objThreshold.CardId).CreditID;
                             if (FatherCreditCardId != 0)
                             {
                                 objThreshold.CardId = FatherCreditCardId;

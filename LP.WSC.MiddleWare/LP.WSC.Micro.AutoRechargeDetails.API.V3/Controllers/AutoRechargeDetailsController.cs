@@ -34,16 +34,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                     using (AutoRechargeDetailsOperation opration = new AutoRechargeDetailsOperation())
                     {
 
-                        //returnParam = opration.GetAutoRechargeDetails(MSISDN);
+                        returnParam = opration.GetAutoRechargeDetails(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetAutoRechargeDetailsV2");
-                        returnParam.MinimumRechargeBalance = 10;
-                        returnParam.PaymentMethodId = 1;
-                        returnParam.RechargeAmount = 10;
-                        returnParam.TopUpPlanAmount = true;
-                        returnParam.AutoRechargeStatus = true;
-                        returnParam.Response.Code = 8;
-                        // return returnParam;
+
                     }
                 }
                 catch (FaultException ex)
@@ -104,7 +98,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
         public SetAutoRechargeDetailsResponse AutoRechargeDetails(string MSISDN, float minimumRechargeBalance, decimal Amount, bool autoRechargeStatus, bool TopUpPlanAmount, int PaymentMethodId)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "minimumRechargeBalance", minimumRechargeBalance }, { "Amount", Amount }, { "AutoRechargeStatus", autoRechargeStatus }, { "TopUpPlanAmount", TopUpPlanAmount } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "minimumRechargeBalance", minimumRechargeBalance }, { "Amount", Amount }, { "AutoRechargeStatus", autoRechargeStatus }, { "TopUpPlanAmount", TopUpPlanAmount }, { "PaymentMethodId", PaymentMethodId } };
 
             SetAutoRechargeDetailsResponse returnParam = new SetAutoRechargeDetailsResponse();
             WebAPIResponse faildresponse;
@@ -116,12 +110,11 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                     using (AutoRechargeDetailsOperation opration = new AutoRechargeDetailsOperation())
                     {
 
-                        returnParam = opration.SetAutoRechargeDetails(MSISDN, minimumRechargeBalance, Amount, autoRechargeStatus, TopUpPlanAmount);
+                        returnParam = opration.SetAutoRechargeDetails(MSISDN, minimumRechargeBalance, Amount, autoRechargeStatus, TopUpPlanAmount, PaymentMethodId);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SetAutoRechargeDetailsV2");
-                      
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+
+
                     }
                 }
                 catch (FaultException ex)
@@ -179,10 +172,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
         }
         [Route("ApplePayTopup")]
         [HttpPost]
-        public SetAutoRechargeDetailsResponse ApplePayTopup(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Payment_type, decimal TopupAmount)
+        public SetAutoRechargeDetailsResponse ApplePayTopup(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal TopupAmount)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "apple_data", apple_data }, { "apple_signature", apple_signature }, { "apple_transactionId", apple_transactionId }, { "apple_ephemeralPublicKey", apple_ephemeralPublicKey }, { "apple_displayName", apple_displayName }, { "apple_network", apple_network }, { "apple_type", apple_type }, { "Payment_type", Payment_type }, { "TopupAmount", TopupAmount } };
+            var param = new Dictionary<string, object> { { "apple_data", apple_data }, { "apple_signature", apple_signature }, { "apple_transactionId", apple_transactionId }, { "apple_ephemeralPublicKey", apple_ephemeralPublicKey }, { "apple_displayName", apple_displayName }, { "apple_network", apple_network }, { "apple_type", apple_type }, { "Apple_ApplicationData", Apple_ApplicationData }, { "TopupAmount", TopupAmount } };
 
             SetAutoRechargeDetailsResponse returnParam = new SetAutoRechargeDetailsResponse();
             WebAPIResponse faildresponse;

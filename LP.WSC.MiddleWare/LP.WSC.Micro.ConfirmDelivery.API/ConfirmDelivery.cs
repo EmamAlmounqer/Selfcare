@@ -56,7 +56,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
             if (!customerHasSIM)
             {
 
-                if (operation != (int)Core.Utilites.OperationType.ActivationSIM && operation != (int)Core.Utilites.OperationType.VerificationOnly && operation != (int)Core.Utilites.OperationType.LostSIM && operation != (int)Core.Utilites.OperationType.SIMOnly )
+                if (operation != (int)Core.Utilites.OperationType.ActivationSIM && operation != (int)Core.Utilites.OperationType.VerificationOnly && operation != (int)Core.Utilites.OperationType.LostSIM && operation != (int)Core.Utilites.OperationType.SIMOnly)
                 {
                     LP.WSC.Core.Logs.Logs.CourierErrorLogs("ConfirmDeliverSIMNow", "Invalid operation Type.", null);
                     Response_Code = "-3";
@@ -68,15 +68,15 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     if (user != null && user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)
                     {
                         operation = (int)Core.Utilites.OperationType.ActivationSIM;
-                       
+
 
                     }
                     else
                     {
                         if (user != null && user.AccountStatus == (int)AccountStatus.AccountRecovery)
                         {
-                           operation = (int)Core.Utilites.OperationType.LostSIM;
-                           
+                            operation = (int)Core.Utilites.OperationType.LostSIM;
+
                         }
                     }
                 }
@@ -527,7 +527,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
 
                             if (ListOfMSISDN.Count != 0)
                             {
-                                List<Booked_Numbers> BookedNumbersDetails = db.Booked_Numbers.Where(x => ListOfMSISDN.Contains(x.BookedNumber) && x.RegId==regId && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial)).ToList();
+                                List<Booked_Numbers> BookedNumbersDetails = db.Booked_Numbers.Where(x => ListOfMSISDN.Contains(x.BookedNumber) && x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial)).ToList();
                                 BookedNumbersDetails.ForEach(x => x.DeliveryRequestId = SaveDeliveryRequest.ID);
                                 //----------------------------------------Get Product Code From PO System ----------------------------------------------------------------------------------------
                                 //string process= "family_same_email_onboarding";
@@ -596,6 +596,33 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                             SaveDeliveryRequest.AmountToCollect = Results.TotalAmountVatIncluded;
                         }
                         db.SaveChanges();
+                    }
+                    else if (customerHasSIM && AllowedCOD)
+                    {
+                        
+                            List<string> ListOfMSISDN = new List<string>();
+                            ConfirmationResponse Results;
+                            //call pendingResirvation Api to get the Number That not Deliverd 
+
+                            RestClient ConfirmationClient = new RestClient(ConfigurationManager.AppSettings["SCAPIConfirmationURL"]);
+                            RestRequest ConfirmationRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
+                            ConfirmationRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                            ConfirmationRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                            ConfirmationRequest.AddHeader("Content-Type", "application/json");
+                            ConfirmationRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                            ConfirmationRequest.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                            ConfirmationRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                            ConfirmationRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                            ConfirmationRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                            IRestResponse ConfirmationResponse = ConfirmationClient.Execute(ConfirmationRequest);
+                            if (ConfirmationResponse.IsSuccessful)
+                            {
+                                Results = Newtonsoft.Json.JsonConvert.DeserializeObject<ConfirmationResponse>(ConfirmationResponse.Content);
+                                SaveDeliveryRequest.AmountToCollect = Results.TotalAmountVatIncluded;
+                            }
+                            db.SaveChanges();
+                        
                     }
                     else
                     {

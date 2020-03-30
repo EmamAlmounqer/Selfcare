@@ -70,6 +70,15 @@ namespace LP.WSC.Micro.Family.DataContract.PaymentManagement
 
     }
 
+    [DataContract]
+    [Serializable]
+    public class SubmitFamilyTransOnlinePaymentResponse : ReturnResponse
+    {
+
+    }
+
+    
+
     [Serializable]
     public enum eTransactionType
     {

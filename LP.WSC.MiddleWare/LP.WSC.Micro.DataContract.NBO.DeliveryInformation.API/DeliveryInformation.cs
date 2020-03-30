@@ -489,7 +489,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
 
                         LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryDriverArrived");
                     }
-                    if (delivery.TripEndedDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
+                    if (/*delivery.TripEndedDateTime == null &&*/ status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
                     {
                         //---------------------------------------------New COD part ------------------------------------------------------------------
                         if (delivery.AmountToCollect > 0) logPaymentRecord(delivery);

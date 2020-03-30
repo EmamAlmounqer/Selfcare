@@ -293,6 +293,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
             {
                 result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
             }
+            else if (responseCode == -16)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.PaymentMethodNotSupportingtheRecurringPayment].Result;
+            }
             else
             {
                 result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;

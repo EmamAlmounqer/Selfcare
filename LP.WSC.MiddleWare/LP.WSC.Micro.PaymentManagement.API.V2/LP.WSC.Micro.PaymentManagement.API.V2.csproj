@@ -14,7 +14,7 @@
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>LP.WSC.Micro.PaymentManagement.API.V2</RootNamespace>
-    <AssemblyName>with</AssemblyName>
+    <AssemblyName>LP.WSC.Micro.PaymentManagement.API.V2</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
     <UseIISExpress>false</UseIISExpress>
     <IISExpressSSLPort />

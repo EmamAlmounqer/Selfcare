@@ -59,6 +59,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         /// <returns></returns>
         public RegisterCreditCardWithVerificationResults RegisterCCWVerificationPayFort(string regid, string ALIAS, string customerName, out ResponseCode responseCode)
         {
+            bool SupportRecurringPayment = false;
             int regId = Convert.ToInt32(regid);
             string userIp = (string)HttpClientContext.Get("UserIP")/*HttpContext.Current.Items["UserIP"].ToString()*/;
             string ChannelID = /*System.ServiceModel.Web.WebOperationContext.Current?.IncomingRequest?.Headers["ChannelID"]*/(string)HttpClientContext.Get("ChannelID") ?? "Web";
@@ -128,14 +129,19 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         responseCode = ResponseCode.Success;
                         CreditCard.OrderID = paymentresponse.orderID;
                         CreditCard.Note = string.Empty;
-
+                        //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
+                        int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(paymentresponse.CreditCardId);
+                        if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
+                        //-----------------------------------------------------------------------------------------------------------------
                         UserCreditCard Newcredit = new UserCreditCard
                         {
                             CreditID = paymentresponse.CreditCardId,
                             RegID = regId,
                             IsActive = true,
                             PaymentType = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
-                            CreationDate = DateTime.Now
+                            CreationDate = DateTime.Now,
+                            SupportRecurringPayment = SupportRecurringPayment
+
                         };
 
                         db.UserCreditCard.Add(Newcredit);
@@ -146,14 +152,15 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             db.ChangeSpendingLimitLog.Add(new ChangeSpendingLimitLog() { CardId = Newcredit.CreditID, DateTime = DateTime.Now, RegId = Convert.ToInt32(regid), OldSpendLimit = 0, NewSpendLimit = Convert.ToDecimal(SpendLimit) });
                             db.SaveChanges();
                         }
-                        if (credit != null)
-                        {
-                            credit.IsActive = false;
-                            paymentgateway.ReplaceCreditCard(credit.CreditID, Newcredit.CreditID);
-                            HttpClientContext.Add("ResponseCode", "10");//ReplaceCreditCard 
-                        }
-                        else
-                        {
+                        //-----------------------------------------------committed to allowing the user to register multiple Card------------
+                        //if (credit != null)
+                        //{
+                        //    credit.IsActive = false;
+                        //    paymentgateway.ReplaceCreditCard(credit.CreditID, Newcredit.CreditID);
+                        //    HttpClientContext.Add("ResponseCode", "10");//ReplaceCreditCard 
+                        //}
+                        //else
+                        //{
                             if (userReg.ChannelID.ToUpper() == "DST")
                             {
                                 if (number.PromotionID != null)
@@ -161,7 +168,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 else
                                     HttpClientContext.Add("ResponseCode", "11");
                             }
-                        }
+                        //}
                         CreditCardInfo CreditCardInfo = GetCreditCardInfo(userReg.ID);
                         if (CreditCardInfo != null)
                         {
@@ -1058,6 +1065,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
         public RegisterCreditCardWithVerificationResults RegisterCardWithRecharge(string ALIAS, string CVV, string customerName, int regId, out ResponseCode responseCode)
         {
+            bool SupportRecurringPayment = false;
             string deviceId = string.Empty;
             string Url = string.Empty;
             decimal amount = 0;
@@ -1150,6 +1158,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         responseCode = ResponseCode.Success;
                         CreditCard.OrderID = paymentresponse.OrderId;
                         CreditCard.Note = string.Empty;
+                        //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
+                        int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(paymentresponse.CARD_ID);
+                        if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
+                        //-----------------------------------------------------------------------------------------------------------------
 
                         UserCreditCard Newcredit = new UserCreditCard
                         {
@@ -1157,7 +1169,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             RegID = regId,
                             IsActive = true,
                             PaymentType = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
-                            CreationDate = DateTime.Now
+                            CreationDate = DateTime.Now,
+                            SupportRecurringPayment = SupportRecurringPayment
                         };
 
                         db.UserCreditCard.Add(Newcredit);
@@ -1279,7 +1292,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 if (CardToRemove != null)
                 {
                     CardToRemove.IsActive = false;
-                    CardToRemove.IsDefault = false;
+                    CardToRemove.IsDefaultForTopUp = false;
                     userCreditCard.Remove(CardToRemove);
                     UserCreditCard CreditCard = userCreditCard.FirstOrDefault(x => x.IsActive == true);
                     if (CreditCard != null)
@@ -1288,7 +1301,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(CreditCard.CreditID);
                         if (AllowedRecurringPayment == 0)
                         {
-                            CreditCard.IsDefault = true;
+                            CreditCard.IsDefaultForTopUp = true;
                             CreditCard.IsDefultforRecurringPayment = true;
                             if (db.Threshold.Any(x => x.RegId == regId && x.CardId == CardToRemove.CreditID && x.IsActive == 1))
                             {
@@ -1380,7 +1393,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
                         int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(Paymentmethod.CreditID);
                         if (AllowedRecurringPayment == 0) DefultforRecurringPayment = true;
-                        _paymentmethode.IsDefaultForTopup = Paymentmethod.IsDefault;
+                        _paymentmethode.IsDefaultForTopup = Paymentmethod.IsDefaultForTopUp;
                         _paymentmethode.IsDefultforRecurringPayment = Paymentmethod.IsDefultforRecurringPayment ?? false;
                         _paymentmethode.info = "";
                         _paymentmethode.method = creditCard.CardType;
@@ -1391,7 +1404,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         Results.PaymentMethods.Add(_paymentmethode);
                     }
 
-                    
+
                 }
                 else
                 {

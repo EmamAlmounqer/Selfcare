@@ -3662,5 +3662,219 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
+
+        public GetOnboardingFulfillmentsResponse GetOnboardingFulfillments(string email)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", email } };
+            var Extra = new Dictionary<string, string> { { "Numberselection", "96657123456" } };
+            GetOnboardingFulfillmentsResponse returnParam = new GetOnboardingFulfillmentsResponse();
+            using (Audit audit = new Audit(param, () => returnParam))
+                try
+                {
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "OnbordingRefund");
+
+                    returnParam.ListOf = new List<OnboardingFulfillment>();
+
+                    OnboardingFulfillment NumberSelection = new OnboardingFulfillment();
+                    NumberSelection.OnboardingItemType = "Number Selection";
+                    Item ListOfItems1 = new Item();
+                    ListOfItems1.Key = "60142";
+                    ListOfItems1.ExtraData = new Dictionary<string, string> { { "MSISDN", "966573890886" } };
+                    NumberSelection.ListOfItems = new List<Item>();
+                    NumberSelection.ListOfItems.Add(ListOfItems1);
+                    Item ListOfItems2 = new Item();
+                    ListOfItems2.ExtraData = new Dictionary<string, string> { { "Vanity level", "legendary" } };
+                    ListOfItems2.Key = "60142";
+                    NumberSelection.ListOfItems.Add(ListOfItems2);
+                    Item ListOfItems3 = new Item();
+                    ListOfItems3.ExtraData = new Dictionary<string, string> { { "Reservation Date", "2020-03-23 14:30:28.460" } };
+                    ListOfItems3.Key = "60142";
+                    NumberSelection.ListOfItems.Add(ListOfItems3);
+                    Item ListOfItems4 = new Item();
+                    ListOfItems4.ExtraData = new Dictionary<string, string> { { "Expiry Date", "2020-04-22 14:34:35.180" } };
+                    ListOfItems4.Key = "60142";
+                    NumberSelection.ListOfItems.Add(ListOfItems3);
+                    returnParam.ListOf.Add(NumberSelection);
+
+
+                    OnboardingFulfillment PlanSelection = new OnboardingFulfillment();
+                    PlanSelection.OnboardingItemType = "Plan Selection";
+                    Item ListOfItemsp = new Item();
+                    ListOfItemsp.Key = "78371";
+                    ListOfItemsp.ExtraData = new Dictionary<string, string> { { "plan Ids", "9,54" } };
+                    PlanSelection.ListOfItems = new List<Item>();
+                    PlanSelection.ListOfItems.Add(ListOfItemsp);
+
+                    Item ListOfItemsp2 = new Item();
+                    ListOfItemsp2.ExtraData = new Dictionary<string, string> { { "promo Id", "7" } };
+                    ListOfItemsp2.Key = "78371";
+                    PlanSelection.ListOfItems.Add(ListOfItemsp2);
+
+                    returnParam.ListOf.Add(PlanSelection);
+
+                    OnboardingFulfillment AccountCreated = new OnboardingFulfillment();
+                    AccountCreated.OnboardingItemType = "Account Created";
+                    Item ListOfItemsA = new Item();
+                    ListOfItemsA.Key = "78371";
+                    ListOfItemsA.ExtraData = new Dictionary<string, string> { { "Email", "plan1002@mailinator.com" } };
+                    AccountCreated.ListOfItems = new List<Item>();
+                    AccountCreated.ListOfItems.Add(ListOfItemsA);
+
+                    Item ListOfItemspA2 = new Item();
+                    ListOfItemspA2.ExtraData = new Dictionary<string, string> { { "Registration Date", "2020-03-23 14:31:59.700" } };
+                    ListOfItemspA2.Key = "78371";
+                    AccountCreated.ListOfItems.Add(ListOfItemspA2);
+
+                    Item ListOfItemspA3 = new Item();
+                    ListOfItemspA3.ExtraData = new Dictionary<string, string> { { "Account Type", "Main Account" } };
+                    ListOfItemspA3.Key = "78371";
+                    AccountCreated.ListOfItems.Add(ListOfItemspA3);
+
+                    returnParam.ListOf.Add(AccountCreated);
+
+                    OnboardingFulfillment Payment = new OnboardingFulfillment();
+                    Payment.OnboardingItemType = "Payment";
+                    Item ListOfItemsPayment = new Item();
+                    ListOfItemsPayment.Key = null;
+                    ListOfItemsPayment.ExtraData = new Dictionary<string, string> { { "Amount", "1000" } };
+                    Payment.ListOfItems = new List<Item>();
+                    Payment.ListOfItems.Add(ListOfItemsPayment);
+
+                    Item ListOfItemspPayment2 = new Item();
+                    ListOfItemspPayment2.ExtraData = new Dictionary<string, string> { { "Payment Date", "2020-03-23 14:31:59.700" } };
+                    ListOfItemspPayment2.Key = null;
+                    Payment.ListOfItems.Add(ListOfItemspPayment2);
+                    returnParam.ListOf.Add(Payment);
+
+                    OnboardingFulfillment Delivery = new OnboardingFulfillment();
+                    Delivery.OnboardingItemType = "Delivery";
+                    Item ListOfItemsDelivery = new Item();
+                    ListOfItemsDelivery.Key = "464dd531-208f-464d-bae5-b7f32caa1c32";
+                    ListOfItemsDelivery.ExtraData = new Dictionary<string, string> { { "Request Time", "2020-03-23 14:31:59.700" } };
+                    Delivery.ListOfItems = new List<Item>();
+                    Delivery.ListOfItems.Add(ListOfItemsDelivery);
+
+                    Item ListOfItemspDelivery2 = new Item();
+                    ListOfItemspDelivery2.ExtraData = new Dictionary<string, string> { { "Driver Name", "Ahmad" } };
+                    ListOfItemspDelivery2.Key = "464dd531-208f-464d-bae5-b7f32caa1c32";
+                    NumberSelection.ListOfItems.Add(ListOfItemspDelivery2);
+
+                    Item ListOfItemspDelivery3 = new Item();
+                    ListOfItemspDelivery3.ExtraData = new Dictionary<string, string> { { "Request Status", "Delivered" } };
+                    ListOfItemspDelivery3.Key = "464dd531-208f-464d-bae5-b7f32caa1c32";
+                    Delivery.ListOfItems.Add(ListOfItemspDelivery3);
+
+
+                    returnParam.ListOf.Add(Delivery);
+
+                    OnboardingFulfillment SIMScan = new OnboardingFulfillment();
+                    SIMScan.OnboardingItemType = "SIM Scan";
+                    Item ListOfItemsSIMScan = new Item();
+                    ListOfItemsSIMScan.Key = "60537";
+                    ListOfItemsSIMScan.ExtraData = new Dictionary<string, string> { { "IMSI", "1009389634" } };
+                    SIMScan.ListOfItems = new List<Item>();
+                    SIMScan.ListOfItems.Add(ListOfItemsSIMScan);
+
+                    Item ListOfItemspSIMScan2 = new Item();
+                    ListOfItemspSIMScan2.ExtraData = new Dictionary<string, string> { { "Sim Type", "Ahmad" } };
+                    ListOfItemspSIMScan2.Key = "60537";
+                    SIMScan.ListOfItems.Add(ListOfItemspDelivery2);
+
+
+
+
+                    returnParam.ListOf.Add(SIMScan);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                    return returnParam;
+
+
+
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+        }
+
+        public booleanResult InvalidateFulfilledOnboarding(string Email, string OnboardingItemType, string Key)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {
+            { "email", Email },{"OnboardingItemType",OnboardingItemType },{"Key",Key } };
+
+            booleanResult returnParam = new booleanResult();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    //ExternalApisOperation opration = new ExternalApisOperation();
+                    //returnParam = opration.ModifyCustomerScheduledAction(email, action, scheduledAction, autoResumePlanDate);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "ModifyCustomerScheduledAction");
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
     }
 }

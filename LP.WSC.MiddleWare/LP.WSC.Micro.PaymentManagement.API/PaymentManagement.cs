@@ -168,12 +168,19 @@ namespace LP.WSC.Micro.PaymentManagement.API
                                 responseCode = -3;
                                 return paymentonetimeresults;
                             }
-                            UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == 1);
-                            if (userCreditCard == null)
+                            UserCreditCard userCreditCard = new UserCreditCard();
+                            List<UserCreditCard> listOfUserCreditCard = db.UserCreditCard.Where(p => p.RegID == regId && p.IsActive && p.PaymentType == 1).ToList();
+                            if (listOfUserCreditCard.Count > 0 && listOfUserCreditCard != null)
+                            {
+                                userCreditCard = listOfUserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == 1 && p.IsDefaultForTopUp == true);
+                                if (userCreditCard == null) listOfUserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == 1);
+                            }
+                            else
                             {
                                 responseCode = -4;
                                 return paymentonetimeresults;
                             }
+
                             if (paymentgateway.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID) != 3)
                             {
                                 responseCode = -5;

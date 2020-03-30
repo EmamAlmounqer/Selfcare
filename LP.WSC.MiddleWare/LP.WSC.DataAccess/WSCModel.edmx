@@ -2088,8 +2088,9 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="IsActive" Type="bit" Nullable="false" />
           <Property Name="PaymentType" Type="int" />
           <Property Name="CreationDate" Type="datetime" />
-          <Property Name="IsDefault" Type="bit" Nullable="false" />
+          <Property Name="IsDefaultForTopUp" Type="bit" Nullable="false" />
           <Property Name="IsDefultforRecurringPayment" Type="bit" />
+          <Property Name="SupportRecurringPayment" Type="bit" />
         </EntityType>
         <EntityType Name="UserDevices">
           <Key>
@@ -4633,7 +4634,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="TransactionStatus" EntityType="WSCModel.TransactionStatus" />
           <EntitySet Name="UniqueNumber" EntityType="WSCModel.UniqueNumber" />
           <EntitySet Name="UpdateEmailRequest" EntityType="WSCModel.UpdateEmailRequest" />
-          <EntitySet Name="UserCreditCard" EntityType="WSCModel.UserCreditCard" />
           <EntitySet Name="UserDevices" EntityType="WSCModel.UserDevices" />
           <EntitySet Name="UserNotificationPermissions" EntityType="WSCModel.UserNotificationPermissions" />
           <EntitySet Name="UserSelectedAddOns" EntityType="WSCModel.UserSelectedAddOns" />
@@ -5172,6 +5172,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="CVMPromo" EntityType="WSCModel.CVMPromo" />
           <EntitySet Name="HDPActivationArea" EntityType="WSCModel.HDPActivationArea" />
           <EntitySet Name="CustomerSearchedCountries" EntityType="WSCModel.CustomerSearchedCountries" />
+          <EntitySet Name="UserCreditCard" EntityType="WSCModel.UserCreditCard" />
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -7028,19 +7029,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="RequestDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="UpdateEmailDate" Type="DateTime" Precision="3" />
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_UpdateEmailRequest_Registration" FromRole="UpdateEmailRequest" ToRole="Registration" />
-        </EntityType>
-        <EntityType Name="UserCreditCard">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="RegID" Type="Int32" Nullable="false" />
-          <Property Name="CreditID" Type="Int32" Nullable="false" />
-          <Property Name="IsActive" Type="Boolean" Nullable="false" />
-          <Property Name="PaymentType" Type="Int32" />
-          <Property Name="CreationDate" Type="DateTime" Precision="3" />
-          <Property Name="IsDefault" Type="Boolean" Nullable="false" />
-          <Property Name="IsDefultforRecurringPayment" Type="Boolean" />
         </EntityType>
         <EntityType Name="UserDevices">
           <Key>
@@ -9188,6 +9176,20 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="isoCodes" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="process" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
         </EntityType>
+        <EntityType Name="UserCreditCard">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="CreditID" Type="Int32" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="PaymentType" Type="Int32" />
+          <Property Name="CreationDate" Type="DateTime" Precision="3" />
+          <Property Name="IsDefaultForTopUp" Type="Boolean" Nullable="false" />
+          <Property Name="IsDefultforRecurringPayment" Type="Boolean" />
+          <Property Name="SupportRecurringPayment" Type="Boolean" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -11001,20 +11003,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="UserCreditCard">
-            <EntityTypeMapping TypeName="WSCModel.UserCreditCard">
-              <MappingFragment StoreEntitySet="UserCreditCard">
-                <ScalarProperty Name="IsDefultforRecurringPayment" ColumnName="IsDefultforRecurringPayment" />
-                <ScalarProperty Name="IsDefault" ColumnName="IsDefault" />
-                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
-                <ScalarProperty Name="PaymentType" ColumnName="PaymentType" />
-                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
-                <ScalarProperty Name="CreditID" ColumnName="CreditID" />
-                <ScalarProperty Name="RegID" ColumnName="RegID" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="UserDevices">
             <EntityTypeMapping TypeName="WSCModel.UserDevices">
               <MappingFragment StoreEntitySet="UserDevices">
@@ -11704,6 +11692,21 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="isoCodes" ColumnName="isoCodes" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserCreditCard">
+            <EntityTypeMapping TypeName="WSCModel.UserCreditCard">
+              <MappingFragment StoreEntitySet="UserCreditCard">
+                <ScalarProperty Name="SupportRecurringPayment" ColumnName="SupportRecurringPayment" />
+                <ScalarProperty Name="IsDefultforRecurringPayment" ColumnName="IsDefultforRecurringPayment" />
+                <ScalarProperty Name="IsDefaultForTopUp" ColumnName="IsDefaultForTopUp" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="PaymentType" ColumnName="PaymentType" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="CreditID" ColumnName="CreditID" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
