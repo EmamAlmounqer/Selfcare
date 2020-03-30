@@ -2037,7 +2037,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                 if (iSEmailUpdatedInCAS)
                 {
-                   // string InvokedMethodName = string.IsNullOrEmpty(ClientContext.InvokedMethodName()) ? System.Web.HttpContext.Current.Items["MethodName"].ToString() : ClientContext.InvokedMethodName();
+                    // string InvokedMethodName = string.IsNullOrEmpty(ClientContext.InvokedMethodName()) ? System.Web.HttpContext.Current.Items["MethodName"].ToString() : ClientContext.InvokedMethodName();
                     NotificationEngine notification = new NotificationEngine();
                     List<EventParam> parameterList = new List<EventParam>();
                     parameterList.Add(new EventParam() { Name = "uniqueDeviceId", Value = OldEmail });
@@ -2695,5 +2695,89 @@ namespace LP.WSC.Micro.ExternalApisV2
             }
             return result;
         }
+
+        public GetOnboardingFulfillmentsResponse GetOnboardingFulfillments(string email, out int result)
+        {
+
+            GetOnboardingFulfillmentsResponse Results = new GetOnboardingFulfillmentsResponse();
+            List<Booked_Numbers> UserBookedNumbers = new List<Booked_Numbers>();
+            Registration UserRegistrationDetails = new Registration();
+            UserSelectedPlan UserSelectedPlanDetails = new UserSelectedPlan();
+            ServicePayment UserPaymentDetails = new ServicePayment();
+            using (WSCEntities db = new WSCEntities())
+            {
+                UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                if(UserRegistrationDetails==null)
+                {
+                    result = -3;
+                    return Results;
+                }
+                UserBookedNumbers = UserRegistrationDetails.Booked_Numbers.Where(x => x.RegId == UserRegistrationDetails.ID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.BookingStatus == 0).ToList();
+                UserSelectedPlanDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == UserRegistrationDetails.ID);
+                UserPaymentDetails = db.ServicePayment.FirstOrDefault(x => x.RegId == UserRegistrationDetails.ID && x.PaymentStatus == 4 && x.IsConfirmed==true);
+                //---------------------------------------------Numbers Selection Details -------------------------------------------------------------
+                OnboardingFulfillment NumberSelctionDetails = new OnboardingFulfillment();
+                OnboardingFulfillment PlanSelection = new OnboardingFulfillment();
+                OnboardingFulfillment AccountCreated = new OnboardingFulfillment();
+                OnboardingFulfillment Payment = new OnboardingFulfillment();
+                OnboardingFulfillment Delivery = new OnboardingFulfillment();
+                OnboardingFulfillment SIMScan = new OnboardingFulfillment();
+                NumberSelctionDetails.OnboardingItemType = "Number Selection";
+                foreach (Booked_Numbers Number in UserBookedNumbers)
+                {
+                    NumberSelctionDetails.ListOfItems = new List<Item>();
+                    Item NumberItems = new Item();
+
+                    NumberItems.Key = Number.ID.ToString();
+                    NumberItems.ExtraData = new Dictionary<string, string>() { { "MSISDN", Number.BookedNumber }, { "Vanity level", Number.VanityLevels.Description }, { "Reservation Date", Number.ReservationTime.ToString() }, { "Expiry Date", Number.BookingExpiryDate.ToString() } };
+                    NumberSelctionDetails.ListOfItems.Add(NumberItems);
+                    Results.ListOf.Add(NumberSelctionDetails);
+
+
+                }
+                PlanSelection.OnboardingItemType = "Plan Selection";
+                PlanSelection.ListOfItems = new List<Item>();
+                Item PlanItems = new Item();
+                PlanItems.Key = UserRegistrationDetails.ID.ToString();
+                PlanItems.ExtraData = new Dictionary<string, string>() { { "plan Ids", UserSelectedPlanDetails.SubscriptionTypeIDs },{ "Promo Id" , "" } };
+                NumberSelctionDetails.ListOfItems.Add(PlanItems);
+                Results.ListOf.Add(PlanSelection);
+
+                string AccountType;
+                if (UserRegistrationDetails.ProductCode=="2")
+                {
+                     AccountType ="Family Account";
+                }
+                else
+                {
+                    AccountType ="Main Account";
+                }
+
+                AccountCreated.OnboardingItemType = "Account Created";
+                AccountCreated.ListOfItems = new List<Item>();
+                Item AccountItems = new Item();
+                AccountItems.Key = UserRegistrationDetails.ID.ToString();
+                AccountItems.ExtraData = new Dictionary<string, string>() { { "Email", UserRegistrationDetails.Email }, { "Registration Date", UserRegistrationDetails.DateTime.ToString() },{ "Account Type", AccountType } };
+                NumberSelctionDetails.ListOfItems.Add(AccountItems);
+                Results.ListOf.Add(AccountCreated);
+
+
+                Payment.OnboardingItemType = "Payment";
+                Payment.ListOfItems = new List<Item>();
+                Item PaymentItems = new Item();
+                PaymentItems.Key = null;
+                PaymentItems.ExtraData = new Dictionary<string, string>() { { "Amount", UserPaymentDetails.Amount.ToString()??null }, { "Payment Date", UserPaymentDetails.CreationDate.ToString()??null } };
+                NumberSelctionDetails.ListOfItems.Add(AccountItems);
+                Results.ListOf.Add(AccountCreated);
+
+
+                result = -3;
+                return Results;
+
+            }
+
+
+        }
+
     }
 }

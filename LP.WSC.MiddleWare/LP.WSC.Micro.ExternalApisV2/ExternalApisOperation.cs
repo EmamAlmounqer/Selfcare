@@ -11,595 +11,629 @@ using System.Transactions;
 
 namespace LP.WSC.Micro.ExternalApisV2
 {
-	public static class ExternalApisOperation
-	{
-		public static GetPromoCodeResponse GetPromoCodeByID(int id)
-		{
-			GetPromoCodeResponse result = new GetPromoCodeResponse();
-			using (WSCEntities db = new WSCEntities())
-			{
-				PromoCode a = db.PromoCode.Where(x => x.ID == id).FirstOrDefault();
-				if (a != null)
-				{
-					result.PromoCode = new GetPromoCodeModel
-					{
-						Code = a.Code,
-						ExpiryDate = a.ExpiryDate,
-						ID = a.ID,
-						NumberOfUses = a.MaxNumberOfUses,
-						PluginCode = a.PluginCode,
-						PluginID = a.PromoID,
-						StatusID = a.Status,
-						StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status)
-					};
-				}
-				var redeemedQuery = db.RedeemedPromotion;
-				var bookedQuery = db.Booked_Numbers;
-				result.PromoCode.ActualNumberOfUses = redeemedQuery.Where(x => x.PromoCodeID == id).Count();
-				result.PromoCode.PromoCustomers = (from r in redeemedQuery
-												   join aa in bookedQuery on r.BookedNumberID equals aa.ID
-												   where r.PromoCodeID == id
-												   select new PromoCustomerModel
-												   {
-													   Email = aa.Email,
-													   RedumptionTime = r.RedumptionTime
-												   }).ToList();
-			}
-			result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-			return result;
-		}
+    public static class ExternalApisOperation
+    {
+        public static GetPromoCodeResponse GetPromoCodeByID(int id)
+        {
+            GetPromoCodeResponse result = new GetPromoCodeResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+                PromoCode a = db.PromoCode.Where(x => x.ID == id).FirstOrDefault();
+                if (a != null)
+                {
+                    result.PromoCode = new GetPromoCodeModel
+                    {
+                        Code = a.Code,
+                        ExpiryDate = a.ExpiryDate,
+                        ID = a.ID,
+                        NumberOfUses = a.MaxNumberOfUses,
+                        PluginCode = a.PluginCode,
+                        PluginID = a.PromoID,
+                        StatusID = a.Status,
+                        StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)a.Status)
+                    };
+                }
+                var redeemedQuery = db.RedeemedPromotion;
+                var bookedQuery = db.Booked_Numbers;
+                result.PromoCode.ActualNumberOfUses = redeemedQuery.Where(x => x.PromoCodeID == id).Count();
+                result.PromoCode.PromoCustomers = (from r in redeemedQuery
+                                                   join aa in bookedQuery on r.BookedNumberID equals aa.ID
+                                                   where r.PromoCodeID == id
+                                                   select new PromoCustomerModel
+                                                   {
+                                                       Email = aa.Email,
+                                                       RedumptionTime = r.RedumptionTime
+                                                   }).ToList();
+            }
+            result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return result;
+        }
 
-		public static SavePromoCodesResponse SavePromoCodes(List<PromoCodeEditModel> promoCodes)
-		{
-			SavePromoCodesResponse result = new SavePromoCodesResponse();
-			if (promoCodes == null || promoCodes.Count == 0)
-			{
-				result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-				return result;
-			}
-			//----------------------------------------------------------------------------
-			result.DuplicatedCodes = new List<string>();
-			List<string> codes = promoCodes.Select(x => x.Code).ToList();
-			var duplicates = codes.GroupBy(i => i).Where(g => g.Count() > 1).Select(g => g.Key);
-			if (duplicates.Count() > 0)
-			{
-				result.DuplicatedCodes.AddRange(duplicates.ToList());
-				result.Response = (new ValidationMsg())[ResponseCode.ThereAreDuplicatedPromoCodes].Result;
-				return result;
-			}
-			//bool needReturnIDs = promoCodes.Count > 20;
-			//----------------------------------------------------------------------------
-			using (WSCEntities db = new WSCEntities())
-			{
-				db.Configuration.AutoDetectChangesEnabled = false;
-				var dbQuery = db.PromoCode;
-				List<string> dbDuplicatedCodes = db.PromoCode.Where(x => codes.Contains(x.Code)).Select(x => x.Code).ToList();
-				if (dbDuplicatedCodes.Count > 0)
-				{
-					result.DuplicatedCodes.AddRange(dbDuplicatedCodes.ToList());
-					result.Response = (new ValidationMsg())[ResponseCode.ThereAreDuplicatedPromoCodes].Result;
-				}
-				else//start save
-				{
-					if (!db.PromoType.Any(x => x.ID == 1)) { db.PromoType.Add(new PromoType { ID = 1, TypeDescription = "Code Promo" }); db.SaveChanges(); }
-					List<List<PromoCodeEditModel>> promoCodeslist = new List<List<PromoCodeEditModel>>(); int nSize = 1000;
-					for (int i = 0; i < promoCodes.Count; i += nSize) { promoCodeslist.Add(promoCodes.GetRange(i, Math.Min(nSize, promoCodes.Count - i))); }
-					foreach (List<PromoCodeEditModel> list in promoCodeslist)
-					{
-						using (TransactionScope scope = new TransactionScope())
-						{
-							List<PromoCode> insertedList = new List<PromoCode>();
-							list.ForEach(p =>
-							{
-								insertedList.Add(new PromoCode
-								{
-									//PromoTypeID = 1,
-									Status = p.StatusID > 0 ? p.StatusID : 1,
-									Code = p.Code,
-									ExpiryDate = p.ExpiryDate,
-									MaxNumberOfUses = p.NumberOfUses,
-									PluginCode = p.PluginCode,
-									PromoID = p.PluginID
-								});
-							});
-							db.PromoCode.AddRange(insertedList); db.SaveChanges(); scope.Complete();
-						}
-					}
-					result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-				}
-			}
-			//if (result.Response.IsSuccess == true) result.InsertedCodes = promoCodes;
-			return result;
-		}
+        public static SavePromoCodesResponse SavePromoCodes(List<PromoCodeEditModel> promoCodes)
+        {
+            SavePromoCodesResponse result = new SavePromoCodesResponse();
+            if (promoCodes == null || promoCodes.Count == 0)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return result;
+            }
+            //----------------------------------------------------------------------------
+            result.DuplicatedCodes = new List<string>();
+            List<string> codes = promoCodes.Select(x => x.Code).ToList();
+            var duplicates = codes.GroupBy(i => i).Where(g => g.Count() > 1).Select(g => g.Key);
+            if (duplicates.Count() > 0)
+            {
+                result.DuplicatedCodes.AddRange(duplicates.ToList());
+                result.Response = (new ValidationMsg())[ResponseCode.ThereAreDuplicatedPromoCodes].Result;
+                return result;
+            }
+            //bool needReturnIDs = promoCodes.Count > 20;
+            //----------------------------------------------------------------------------
+            using (WSCEntities db = new WSCEntities())
+            {
+                db.Configuration.AutoDetectChangesEnabled = false;
+                var dbQuery = db.PromoCode;
+                List<string> dbDuplicatedCodes = db.PromoCode.Where(x => codes.Contains(x.Code)).Select(x => x.Code).ToList();
+                if (dbDuplicatedCodes.Count > 0)
+                {
+                    result.DuplicatedCodes.AddRange(dbDuplicatedCodes.ToList());
+                    result.Response = (new ValidationMsg())[ResponseCode.ThereAreDuplicatedPromoCodes].Result;
+                }
+                else//start save
+                {
+                    if (!db.PromoType.Any(x => x.ID == 1)) { db.PromoType.Add(new PromoType { ID = 1, TypeDescription = "Code Promo" }); db.SaveChanges(); }
+                    List<List<PromoCodeEditModel>> promoCodeslist = new List<List<PromoCodeEditModel>>(); int nSize = 1000;
+                    for (int i = 0; i < promoCodes.Count; i += nSize) { promoCodeslist.Add(promoCodes.GetRange(i, Math.Min(nSize, promoCodes.Count - i))); }
+                    foreach (List<PromoCodeEditModel> list in promoCodeslist)
+                    {
+                        using (TransactionScope scope = new TransactionScope())
+                        {
+                            List<PromoCode> insertedList = new List<PromoCode>();
+                            list.ForEach(p =>
+                            {
+                                insertedList.Add(new PromoCode
+                                {
+                                    //PromoTypeID = 1,
+                                    Status = p.StatusID > 0 ? p.StatusID : 1,
+                                    Code = p.Code,
+                                    ExpiryDate = p.ExpiryDate,
+                                    MaxNumberOfUses = p.NumberOfUses,
+                                    PluginCode = p.PluginCode,
+                                    PromoID = p.PluginID
+                                });
+                            });
+                            db.PromoCode.AddRange(insertedList); db.SaveChanges(); scope.Complete();
+                        }
+                    }
+                    result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+            }
+            //if (result.Response.IsSuccess == true) result.InsertedCodes = promoCodes;
+            return result;
+        }
 
-		public static booleanResult EditPromoCode(PromoCodeEditModel promoCode)
-		{
-			booleanResult result = new booleanResult();
-			using (WSCEntities db = new WSCEntities())
-			{
-				if (db.PromoCode.Any(x => x.ID != promoCode.ID && x.Code.ToLower() == promoCode.Code.ToLower()))
-				{
-					result.Response = (new ValidationMsg())[ResponseCode.ThisPromoCodeIsAlreadyUsed].Result;
-				}
-				else
-				{
-					PromoCode entity = db.PromoCode.FirstOrDefault(x => x.ID == promoCode.ID);
-					if (entity == null)
-					{
-						result.Response = (new ValidationMsg())[ResponseCode.ThisPromoCodeWasDeleted].Result;
-					}
-					else
-					{
-						entity.Code = promoCode.Code;
-						entity.ExpiryDate = promoCode.ExpiryDate;
-						entity.PluginCode = promoCode.PluginCode;
-						entity.PromoID = promoCode.PluginID;
-						entity.MaxNumberOfUses = promoCode.NumberOfUses;
-						if (promoCode.StatusID > 0) entity.Status = promoCode.StatusID;
-						db.SaveChanges();
-						result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-					}
-				}
-			}
-			return result;
-		}
+        public static booleanResult EditPromoCode(PromoCodeEditModel promoCode)
+        {
+            booleanResult result = new booleanResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+                if (db.PromoCode.Any(x => x.ID != promoCode.ID && x.Code.ToLower() == promoCode.Code.ToLower()))
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.ThisPromoCodeIsAlreadyUsed].Result;
+                }
+                else
+                {
+                    PromoCode entity = db.PromoCode.FirstOrDefault(x => x.ID == promoCode.ID);
+                    if (entity == null)
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.ThisPromoCodeWasDeleted].Result;
+                    }
+                    else
+                    {
+                        entity.Code = promoCode.Code;
+                        entity.ExpiryDate = promoCode.ExpiryDate;
+                        entity.PluginCode = promoCode.PluginCode;
+                        entity.PromoID = promoCode.PluginID;
+                        entity.MaxNumberOfUses = promoCode.NumberOfUses;
+                        if (promoCode.StatusID > 0) entity.Status = promoCode.StatusID;
+                        db.SaveChanges();
+                        result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    }
+                }
+            }
+            return result;
+        }
 
-		public static SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int?, string>> plugins, int? numberOfUses, string code, int pageSize, int pageIndex, string sortBy, DateTime? fromExpiryDate, DateTime? toExpiryDate, bool getActualNumberOfUses)
-		{
-			SearchPromoCodesResponse result = new SearchPromoCodesResponse();
-			using (WSCEntities context = new WSCEntities())
-			{
-				IQueryable<PromoCode> query = context.PromoCode;
-				if (plugins != null && plugins.Count > 0)
-				{
-					List<Expression<Func<PromoCode, bool>>> predicates = new List<Expression<Func<PromoCode, bool>>>();
-					foreach (Tuple<int?, string> tuple in plugins)
-					{
-						if (tuple.Item1.HasValue && !string.IsNullOrEmpty(tuple.Item2)) predicates.Add(x => x.PromoID == tuple.Item1.Value && x.PluginCode == tuple.Item2);
-						else if (!tuple.Item1.HasValue && !string.IsNullOrEmpty(tuple.Item2)) predicates.Add(x => x.PluginCode == tuple.Item2);
-						else if (tuple.Item1.HasValue && string.IsNullOrEmpty(tuple.Item2)) predicates.Add(x => x.PromoID == tuple.Item1.Value);
-					}
-					if (predicates.Count > 0)
-					{
-						Expression<Func<PromoCode, bool>> firstPredicate = predicates[0];
-						if (predicates.Count > 1)
-						{
-							for (int i = 1; i < predicates.Count; i++)
-							{
-								firstPredicate = Expression.Lambda<Func<PromoCode, bool>>(Expression.Or(firstPredicate.Body, new ExpressionParameterReplacer(predicates[i].Parameters, firstPredicate.Parameters).Visit(predicates[i].Body)), firstPredicate.Parameters);
-							}
-						}
-						query = query.Where(firstPredicate);
-					}
-				}
-				if (numberOfUses.HasValue)
-				{
-					query = query.Where(x => x.MaxNumberOfUses == numberOfUses.Value);
-				}
-				if (!string.IsNullOrEmpty(code))
-				{
-					query = query.Where(x => x.Code.ToLower().Contains(code.ToLower()));
-				}
-				if (fromExpiryDate.HasValue)
-				{
-					query = query.Where(x => x.ExpiryDate >= fromExpiryDate.Value);
-				}
-				if (toExpiryDate.HasValue)
-				{
-					query = query.Where(x => x.ExpiryDate <= toExpiryDate.Value);
-				}
-				result.RecordsCount = query.Count();
-				query = query.OrderBy(x => x.Code);
-				if (!string.IsNullOrEmpty(sortBy))
-				{
-					string sortMember = "id"; string sortDirection = "asc";
-					var sortingArray = sortBy.Split(new[] { '_' }, StringSplitOptions.RemoveEmptyEntries);
-					if (sortingArray.Length == 1) { sortMember = sortingArray[0].ToLower(); }
-					else if (sortingArray.Length == 2) { sortMember = sortingArray[0].ToLower(); sortDirection = sortingArray[1].ToLower(); }
-					bool isAscending = sortDirection == "asc";
-					switch (sortMember)
-					{
-						case "id": query = isAscending ? query.OrderBy(r => r.ID) : query.OrderByDescending(r => r.ID); break;
-						case "code": query = isAscending ? query.OrderBy(r => r.Code) : query.OrderByDescending(r => r.Code); break;
-						case "plugincode": query = isAscending ? query.OrderBy(r => r.PluginCode) : query.OrderByDescending(r => r.PluginCode); break;
-						case "promoid": query = isAscending ? query.OrderBy(r => r.PromoID) : query.OrderByDescending(r => r.PromoID); break;
-						case "expirydate": query = isAscending ? query.OrderBy(r => r.ExpiryDate) : query.OrderByDescending(r => r.ExpiryDate); break;
-						case "status": query = isAscending ? query.OrderBy(r => r.Status) : query.OrderByDescending(r => r.Status); break;
-						case "maxnumberofuses": query = isAscending ? query.OrderBy(r => r.MaxNumberOfUses) : query.OrderByDescending(r => r.MaxNumberOfUses); break;
-						default: query = query.OrderByDescending(r => r.ID); break;
-					}
-				}
-				if (pageSize > 0)
-				{
-					query = query.Skip(pageSize * pageIndex).Take(pageSize);
-				}
+        public static SearchPromoCodesResponse SearchPromoCodes(List<Tuple<int?, string>> plugins, int? numberOfUses, string code, int pageSize, int pageIndex, string sortBy, DateTime? fromExpiryDate, DateTime? toExpiryDate, bool getActualNumberOfUses)
+        {
+            SearchPromoCodesResponse result = new SearchPromoCodesResponse();
+            using (WSCEntities context = new WSCEntities())
+            {
+                IQueryable<PromoCode> query = context.PromoCode;
+                if (plugins != null && plugins.Count > 0)
+                {
+                    List<Expression<Func<PromoCode, bool>>> predicates = new List<Expression<Func<PromoCode, bool>>>();
+                    foreach (Tuple<int?, string> tuple in plugins)
+                    {
+                        if (tuple.Item1.HasValue && !string.IsNullOrEmpty(tuple.Item2)) predicates.Add(x => x.PromoID == tuple.Item1.Value && x.PluginCode == tuple.Item2);
+                        else if (!tuple.Item1.HasValue && !string.IsNullOrEmpty(tuple.Item2)) predicates.Add(x => x.PluginCode == tuple.Item2);
+                        else if (tuple.Item1.HasValue && string.IsNullOrEmpty(tuple.Item2)) predicates.Add(x => x.PromoID == tuple.Item1.Value);
+                    }
+                    if (predicates.Count > 0)
+                    {
+                        Expression<Func<PromoCode, bool>> firstPredicate = predicates[0];
+                        if (predicates.Count > 1)
+                        {
+                            for (int i = 1; i < predicates.Count; i++)
+                            {
+                                firstPredicate = Expression.Lambda<Func<PromoCode, bool>>(Expression.Or(firstPredicate.Body, new ExpressionParameterReplacer(predicates[i].Parameters, firstPredicate.Parameters).Visit(predicates[i].Body)), firstPredicate.Parameters);
+                            }
+                        }
+                        query = query.Where(firstPredicate);
+                    }
+                }
+                if (numberOfUses.HasValue)
+                {
+                    query = query.Where(x => x.MaxNumberOfUses == numberOfUses.Value);
+                }
+                if (!string.IsNullOrEmpty(code))
+                {
+                    query = query.Where(x => x.Code.ToLower().Contains(code.ToLower()));
+                }
+                if (fromExpiryDate.HasValue)
+                {
+                    query = query.Where(x => x.ExpiryDate >= fromExpiryDate.Value);
+                }
+                if (toExpiryDate.HasValue)
+                {
+                    query = query.Where(x => x.ExpiryDate <= toExpiryDate.Value);
+                }
+                result.RecordsCount = query.Count();
+                query = query.OrderBy(x => x.Code);
+                if (!string.IsNullOrEmpty(sortBy))
+                {
+                    string sortMember = "id"; string sortDirection = "asc";
+                    var sortingArray = sortBy.Split(new[] { '_' }, StringSplitOptions.RemoveEmptyEntries);
+                    if (sortingArray.Length == 1) { sortMember = sortingArray[0].ToLower(); }
+                    else if (sortingArray.Length == 2) { sortMember = sortingArray[0].ToLower(); sortDirection = sortingArray[1].ToLower(); }
+                    bool isAscending = sortDirection == "asc";
+                    switch (sortMember)
+                    {
+                        case "id": query = isAscending ? query.OrderBy(r => r.ID) : query.OrderByDescending(r => r.ID); break;
+                        case "code": query = isAscending ? query.OrderBy(r => r.Code) : query.OrderByDescending(r => r.Code); break;
+                        case "plugincode": query = isAscending ? query.OrderBy(r => r.PluginCode) : query.OrderByDescending(r => r.PluginCode); break;
+                        case "promoid": query = isAscending ? query.OrderBy(r => r.PromoID) : query.OrderByDescending(r => r.PromoID); break;
+                        case "expirydate": query = isAscending ? query.OrderBy(r => r.ExpiryDate) : query.OrderByDescending(r => r.ExpiryDate); break;
+                        case "status": query = isAscending ? query.OrderBy(r => r.Status) : query.OrderByDescending(r => r.Status); break;
+                        case "maxnumberofuses": query = isAscending ? query.OrderBy(r => r.MaxNumberOfUses) : query.OrderByDescending(r => r.MaxNumberOfUses); break;
+                        default: query = query.OrderByDescending(r => r.ID); break;
+                    }
+                }
+                if (pageSize > 0)
+                {
+                    query = query.Skip(pageSize * pageIndex).Take(pageSize);
+                }
 
-				IQueryable<RedeemedPromotion> usedPromoQuery = context.RedeemedPromotion;
-				result.PromoCodes = (from a in query
-									 select new PromoCodeModel
-									 {
-										 Code = a.Code,
-										 ExpiryDate = a.ExpiryDate,
-										 ID = a.ID,
-										 NumberOfUses = a.MaxNumberOfUses,
-										 PluginCode = a.PluginCode,
-										 PluginID = a.PromoID,
-										 StatusID = a.Status,
-										 ActualNumberOfUses = getActualNumberOfUses ? usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() : 0
-									 }).ToList();
-				result.PromoCodes.ForEach(x => x.StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)x.StatusID));
-			}
-			result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-			return result;
-		}
+                IQueryable<RedeemedPromotion> usedPromoQuery = context.RedeemedPromotion;
+                result.PromoCodes = (from a in query
+                                     select new PromoCodeModel
+                                     {
+                                         Code = a.Code,
+                                         ExpiryDate = a.ExpiryDate,
+                                         ID = a.ID,
+                                         NumberOfUses = a.MaxNumberOfUses,
+                                         PluginCode = a.PluginCode,
+                                         PluginID = a.PromoID,
+                                         StatusID = a.Status,
+                                         ActualNumberOfUses = getActualNumberOfUses ? usedPromoQuery.Where(x => x.PromoCodeID == a.ID).Count() : 0
+                                     }).ToList();
+                result.PromoCodes.ForEach(x => x.StatusText = Enum.GetName(typeof(PromoStausEnum), (PromoStausEnum)x.StatusID));
+            }
+            result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return result;
+        }
 
-		public static BookedNumberResponseV2 GetUserBookedNumbersV2(string Email)
-		{
-			BookedNumberResponseV2 Response = new BookedNumberResponseV2();
-			ExternalApis ExternalApisObj = new ExternalApis();
-			int result = -1;
-			Response.ListResult = ExternalApisObj.GetUserBookedNumbersV2(Email, out result);
-			if (result == 0)
-			{
-				Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-			}
-			else
-			{
-				Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-			}
-			return Response;
-		}
+        public static BookedNumberResponseV2 GetUserBookedNumbersV2(string Email)
+        {
+            BookedNumberResponseV2 Response = new BookedNumberResponseV2();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int result = -1;
+            Response.ListResult = ExternalApisObj.GetUserBookedNumbersV2(Email, out result);
+            if (result == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
 
-		public static CustomerDetailsResponse GetCustomerDetails(string Email)
-		{
-			CustomerDetailsResponse Response = new CustomerDetailsResponse();
-			ExternalApis ExternalApisObj = new ExternalApis();
-			int responseCode = -1;
-			Response = ExternalApisObj.GetCustomerDetails(Email, out responseCode);
+        public static CustomerDetailsResponse GetCustomerDetails(string Email)
+        {
+            CustomerDetailsResponse Response = new CustomerDetailsResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            Response = ExternalApisObj.GetCustomerDetails(Email, out responseCode);
 
-			if (responseCode == 0)
-			{
-				Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-			}
-			else if (responseCode == -3)
-			{
-				Response.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
-			}
-			else
-			{
-				Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-			}
-			return Response;
-		}
+            if (responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
 
-		public static GetEmailByMsisdinResponse GetEmailByMsisdin(string MSISDN)
-		{
-			GetEmailByMsisdinResponse booleanResultobj = new GetEmailByMsisdinResponse();
-			ExternalApis ExternalApisObj = new ExternalApis();
-			int responseCode = -1;
-			booleanResultobj.email = ExternalApisObj.GetEmailByMsisdin(MSISDN, out responseCode);
-			if (responseCode == 0)
-			{
-				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-			}
-			else
-			{
-				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-			}
-			return booleanResultobj;
-		}
+        public static GetEmailByMsisdinResponse GetEmailByMsisdin(string MSISDN)
+        {
+            GetEmailByMsisdinResponse booleanResultobj = new GetEmailByMsisdinResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            booleanResultobj.email = ExternalApisObj.GetEmailByMsisdin(MSISDN, out responseCode);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
 
-		public static booleanResult CancelCommitedNumber(string MSISDN)
-		{
-			booleanResult booleanResultobj = new booleanResult();
-			ExternalApis ExternalApisObj = new ExternalApis();
-			int responseCode = -1;
+        public static booleanResult CancelCommitedNumber(string MSISDN)
+        {
+            booleanResult booleanResultobj = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
 
-			ExternalApisObj.CancelCommitedNumber(MSISDN, out responseCode);
-			if (responseCode == 0)
-			{
-				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-			}
-			else if (responseCode == -1)
-			{
-				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-			}
-			else
-			{
-				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-			}
-			return booleanResultobj;
-		}
+            ExternalApisObj.CancelCommitedNumber(MSISDN, out responseCode);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -1)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
 
-		public static booleanResult TerminationAccount(string email, string terminationReason = "")
-		{
-			booleanResult Response = new booleanResult();
-			ExternalApis ExternalApisObj = new ExternalApis();
-			int responseCode = -1;
-			bool result = ExternalApisObj.TerminationAccount(email, out responseCode, terminationReason);
-			if (responseCode == 0)
-			{
-				Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-			}
-			else if (responseCode == -1)
-			{
-				Response.Response = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
-			}
-			else if (responseCode == -2)
-			{
-				Response.Response = (new ValidationMsg())[ResponseCode.ActiveNumberWasNotTerminated].Result;
-			}
-			else
-			{
-				Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-			}
-			return Response;
-		}
+        public static booleanResult TerminationAccount(string email, string terminationReason = "")
+        {
+            booleanResult Response = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            bool result = ExternalApisObj.TerminationAccount(email, out responseCode, terminationReason);
+            if (responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.ActiveNumberWasNotTerminated].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
 
-		public static CustomerScheduledActionResponse GetCustomerScheduledActions(string email)
-		{
-			CustomerScheduledActionResponse customerScheduledActionObj = new CustomerScheduledActionResponse();
-			ResponseCode responseCode = new ResponseCode(); ExternalApis ExternalApisObj = new ExternalApis();
-			customerScheduledActionObj = ExternalApisObj.GetCustomerScheduledActions(email, out responseCode);
-			customerScheduledActionObj.Response = (new ValidationMsg())[responseCode].Result;
-			return customerScheduledActionObj;
-		}
+        public static CustomerScheduledActionResponse GetCustomerScheduledActions(string email)
+        {
+            CustomerScheduledActionResponse customerScheduledActionObj = new CustomerScheduledActionResponse();
+            ResponseCode responseCode = new ResponseCode(); ExternalApis ExternalApisObj = new ExternalApis();
+            customerScheduledActionObj = ExternalApisObj.GetCustomerScheduledActions(email, out responseCode);
+            customerScheduledActionObj.Response = (new ValidationMsg())[responseCode].Result;
+            return customerScheduledActionObj;
+        }
 
-		public static booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, string autoResumePlanDate)
-		{
-			booleanResult booleanResultObj = new booleanResult();
-			ResponseCode responseCode = new ResponseCode(); ExternalApis ExternalApisObj = new ExternalApis();
-			ExternalApisObj.ModifyCustomerScheduledAction(email, action, scheduledAction, autoResumePlanDate, out responseCode);
-			booleanResultObj.Response = (new ValidationMsg())[responseCode].Result;
+        public static booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, string autoResumePlanDate)
+        {
+            booleanResult booleanResultObj = new booleanResult();
+            ResponseCode responseCode = new ResponseCode(); ExternalApis ExternalApisObj = new ExternalApis();
+            ExternalApisObj.ModifyCustomerScheduledAction(email, action, scheduledAction, autoResumePlanDate, out responseCode);
+            booleanResultObj.Response = (new ValidationMsg())[responseCode].Result;
 
-			return booleanResultObj;
-		}
+            return booleanResultObj;
+        }
 
-		/// <summary>
-		/// Get registration info
-		/// If registration is not exist - register
-		/// </summary>
-		/// <param name="email">Email</param>
-		/// <returns>Registered customer info</returns>
-		public static GetRegistrationInfoResponse GetRegistrationInfo(string email)
-		{
-			var responseCode = new ResponseCode();
-			var externalApi = new ExternalApis();
-			var response = externalApi.GetRegistrationInfo(email, out responseCode);
-			response.Response = (new ValidationMsg())[responseCode].Result;
-			return response;
-		}
+        /// <summary>
+        /// Get registration info
+        /// If registration is not exist - register
+        /// </summary>
+        /// <param name="email">Email</param>
+        /// <returns>Registered customer info</returns>
+        public static GetRegistrationInfoResponse GetRegistrationInfo(string email)
+        {
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            var response = externalApi.GetRegistrationInfo(email, out responseCode);
+            response.Response = (new ValidationMsg())[responseCode].Result;
+            return response;
+        }
 
-		/// <summary>
-		/// Get number info
-		/// </summary>
-		/// <param name="msisdn">Phone number</param>
-		/// <returns>Phone number info</returns>
-		public static GetNumberInfoResponse GetNumberInfo(string msisdn)
-		{
-			var responseCode = new ResponseCode();
-			var externalApi = new ExternalApis();
-			var response = externalApi.GetNumberInfo(msisdn, out responseCode);
-			response.Response = (new ValidationMsg())[responseCode].Result;
-			return response;
-		}
+        /// <summary>
+        /// Get number info
+        /// </summary>
+        /// <param name="msisdn">Phone number</param>
+        /// <returns>Phone number info</returns>
+        public static GetNumberInfoResponse GetNumberInfo(string msisdn)
+        {
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            var response = externalApi.GetNumberInfo(msisdn, out responseCode);
+            response.Response = (new ValidationMsg())[responseCode].Result;
+            return response;
+        }
 
-		/// <summary>
-		/// Reserve special number for customer
-		/// </summary>
-		/// <param name="email">Email</param>
-		/// <param name="msisdn">Phone number</param>
-		/// <param name="vanityLevel">Vanity level</param>
-		/// <returns>Reservation response</returns>
-		public static ReserveNumberResponse ReserveNumber(string email, string msisdn, int vanityLevel)
-		{
-			var responseCode = new ResponseCode();
-			var externalApi = new ExternalApis();
-			externalApi.ReserveNumber(email, msisdn, vanityLevel, out responseCode);
-			var response = new ReserveNumberResponse
-			{
-				Response = (new ValidationMsg())[responseCode].Result
-			};
-			return response;
-		}
+        /// <summary>
+        /// Reserve special number for customer
+        /// </summary>
+        /// <param name="email">Email</param>
+        /// <param name="msisdn">Phone number</param>
+        /// <param name="vanityLevel">Vanity level</param>
+        /// <returns>Reservation response</returns>
+        public static ReserveNumberResponse ReserveNumber(string email, string msisdn, int vanityLevel)
+        {
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            externalApi.ReserveNumber(email, msisdn, vanityLevel, out responseCode);
+            var response = new ReserveNumberResponse
+            {
+                Response = (new ValidationMsg())[responseCode].Result
+            };
+            return response;
+        }
 
-		public static TerminationAccounts TerminationAccounts(List<AccountDetails> accounts)
-		{
-			var externalApi = new ExternalApis();
-			TerminationAccounts response = new TerminationAccounts();
-			response.TerminationResult = externalApi.TerminationAccounts(accounts);
-			response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-			return response;
-		}
+        public static TerminationAccounts TerminationAccounts(List<AccountDetails> accounts)
+        {
+            var externalApi = new ExternalApis();
+            TerminationAccounts response = new TerminationAccounts();
+            response.TerminationResult = externalApi.TerminationAccounts(accounts);
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
 
-		public static booleanResult CancelReservation(string MSISDN)
-		{
-			var responseCode = new ResponseCode();
-			var externalApi = new ExternalApis();
-			externalApi.CancelReservation(MSISDN);
-			booleanResult response = new booleanResult
-			{
-				Response = (new ValidationMsg())[responseCode].Result
-			};
-			return response;
-		}
+        public static booleanResult CancelReservation(string MSISDN)
+        {
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            externalApi.CancelReservation(MSISDN);
+            booleanResult response = new booleanResult
+            {
+                Response = (new ValidationMsg())[responseCode].Result
+            };
+            return response;
+        }
 
-		public static void OnbordingRefund(string email)
-		{
-			LP.WSC.Core.Integration.CAS_ServicesIntegration CAS_ServicesIntegrationobj = new Core.Integration.CAS_ServicesIntegration();
-			Core.CASService.BusinessBaseResponse NumberChangeResult = null;
-			using (WSCEntities db = new WSCEntities())
-			{
-				Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+        public static void OnbordingRefund(string email)
+        {
+            LP.WSC.Core.Integration.CAS_ServicesIntegration CAS_ServicesIntegrationobj = new Core.Integration.CAS_ServicesIntegration();
+            Core.CASService.BusinessBaseResponse NumberChangeResult = null;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
 
-				if (registration != null)
-				{
-					int regId = registration.ID;
+                if (registration != null)
+                {
+                    int regId = registration.ID;
 
-					var bookednumbers = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial).ToList();
-					if (bookednumbers.All(x => x.RegId == regId && x.BookingStatus == 1))
-					{
-						throw new Exception("NUmber is Active or in use");
-					}
-					var inActivenumbers = bookednumbers.Where(x => x.BookingStatus == 0);
+                    var bookednumbers = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial).ToList();
+                    if (bookednumbers.All(x => x.RegId == regId && x.BookingStatus == 1))
+                    {
+                        throw new Exception("NUmber is Active or in use");
+                    }
+                    var inActivenumbers = bookednumbers.Where(x => x.BookingStatus == 0);
 
-					foreach (var bookednumber in inActivenumbers)
-					{
-						if (bookednumber.ReservationStatus == (int)ReservationType.commit)
+                    foreach (var bookednumber in inActivenumbers)
+                    {
+                        if (bookednumber.ReservationStatus == (int)ReservationType.commit)
 
-							CancelCommitedNumber(bookednumber.BookedNumber);
-						else
-							CancelReservation(bookednumber.BookedNumber);
+                            CancelCommitedNumber(bookednumber.BookedNumber);
+                        else
+                            CancelReservation(bookednumber.BookedNumber);
 
-						//CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
-					}
+                        //CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
+                    }
 
-					if (!bookednumbers.Any(x => x.BookingStatus == 1))
-					{
-						UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
+                    if (!bookednumbers.Any(x => x.BookingStatus == 1))
+                    {
+                        UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
 
-						if (usercreditcard != null)
-							usercreditcard.IsActive = false;
+                        if (usercreditcard != null)
+                            usercreditcard.IsActive = false;
 
-						CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
+                        CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
 
-						registration.IsActive = false;
-						registration.TerminationDate = DateTime.Now;
-						registration.AccountStatus = (int)AccountStatus.Terminated;
-						db.SaveChanges();
-					}
-				}
-				else
-				{
-					throw new Exception("Email is not valid");
-				}
-			}
-		}
+                        registration.IsActive = false;
+                        registration.TerminationDate = DateTime.Now;
+                        registration.AccountStatus = (int)AccountStatus.Terminated;
+                        db.SaveChanges();
+                    }
+                }
+                else
+                {
+                    throw new Exception("Email is not valid");
+                }
+            }
+        }
 
-		public static booleanResult ChangeEmail(string OldEmail, string NewEmail)
-		{
-			booleanResult booleanResultobj = new booleanResult();
-			ExternalApis ExternalApisObj = new ExternalApis();
-			int responseCode = -1;
-			booleanResultobj = ExternalApisObj.ChangeEmail(OldEmail, NewEmail, out responseCode);
-			if (responseCode == 0)
-			{
-				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-			}
-			else if (responseCode == -2)
-			{
-				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.ThisEmailIsAlreadyInUse].Result;
-			}
-			else if (responseCode == -3)
-			{
-				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
-			}
-			else if (responseCode == -4)
-			{
-				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
-			}
-			else if (responseCode == -5)
-			{
-				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
-			}
-			else if (responseCode == -6)
-			{
-				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-			}
-			else if (responseCode == -7)
-			{
-				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
-			}
-			else
-			{
-				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-			}
-			return booleanResultobj;
-		}
+        public static booleanResult ChangeEmail(string OldEmail, string NewEmail)
+        {
+            booleanResult booleanResultobj = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            booleanResultobj = ExternalApisObj.ChangeEmail(OldEmail, NewEmail, out responseCode);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -2)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.ThisEmailIsAlreadyInUse].Result;
+            }
+            else if (responseCode == -3)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else if (responseCode == -4)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
+            }
+            else if (responseCode == -5)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+            }
+            else if (responseCode == -6)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            else if (responseCode == -7)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
 
-		public static booleanResult CancelInitialReservation(string MSISDN, string Email)
-		{
-			booleanResult response = new booleanResult();
-			var responseCode = new ResponseCode();
-			var externalApi = new ExternalApis();
-			response = externalApi.CancelInitialReservation(MSISDN, Email);
+        public static booleanResult CancelInitialReservation(string MSISDN, string Email)
+        {
+            booleanResult response = new booleanResult();
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            response = externalApi.CancelInitialReservation(MSISDN, Email);
 
-			return response;
-		}
+            return response;
+        }
 
-		public static booleanResult ExtendNumberReservation(string MSISDN, string Email, int ExtensionPeriodinDays)
-		{
-			booleanResult response = new booleanResult();
-			var responseCode = new ResponseCode();
-			var externalApi = new ExternalApis();
-			response = externalApi.ExtendNumberReservation(MSISDN, Email, ExtensionPeriodinDays);
+        public static booleanResult ExtendNumberReservation(string MSISDN, string Email, int ExtensionPeriodinDays)
+        {
+            booleanResult response = new booleanResult();
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            response = externalApi.ExtendNumberReservation(MSISDN, Email, ExtensionPeriodinDays);
 
-			return response;
-		}
+            return response;
+        }
 
-		public static BookedNumberResponseV2 GetAllUserBookedNumbers(string Email)
-		{
-			BookedNumberResponseV2 Response = new BookedNumberResponseV2();
-			ExternalApis ExternalApisObj = new ExternalApis();
-			int result = -1;
-			Response.ListResult = ExternalApisObj.GetAllUserBookedNumbers(Email, out result);
-			if (result == 0)
-			{
-				Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-			}
-			else
-			{
-				Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-			}
-			return Response;
-		}
+        public static BookedNumberResponseV2 GetAllUserBookedNumbers(string Email)
+        {
+            BookedNumberResponseV2 Response = new BookedNumberResponseV2();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int result = -1;
+            Response.ListResult = ExternalApisObj.GetAllUserBookedNumbers(Email, out result);
+            if (result == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
 
-		public static booleanResult ReBookExpiredNumber(string expiredNumber, string email, int extensionPeriodinDays)
-		{
-			booleanResult response = new booleanResult();
-			var responseCode = new ResponseCode();
-			var externalApi = new ExternalApis();
-			response = externalApi.ReBookExpiredNumber(expiredNumber, email, extensionPeriodinDays);
+        public static booleanResult ReBookExpiredNumber(string expiredNumber, string email, int extensionPeriodinDays)
+        {
+            booleanResult response = new booleanResult();
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            response = externalApi.ReBookExpiredNumber(expiredNumber, email, extensionPeriodinDays);
 
-			return response;
-		}
+            return response;
+        }
 
-		/// <summary>
-		/// Getting a credit cards ids by emails
-		/// </summary>
-		/// <param name="emails">Emails for searching</param>
-		/// <returns></returns>
-		public static GetCreditCardIDsByEmailsResponse GetCreditCardIDsByEmails(List<string> emails)
-		{
-			var externalApis = new ExternalApis();
-			var creditCardIDsWithEmails = externalApis.GetCreditCardIDsByEmails(emails);
-			var response = new GetCreditCardIDsByEmailsResponse()
-			{
-				CreditCardIDs = creditCardIDsWithEmails,
-				Response = new ValidationMsg()[ResponseCode.Success].Result
-			};
-			return response;
-		}
+        /// <summary>
+        /// Getting a credit cards ids by emails
+        /// </summary>
+        /// <param name="emails">Emails for searching</param>
+        /// <returns></returns>
+        public static GetCreditCardIDsByEmailsResponse GetCreditCardIDsByEmails(List<string> emails)
+        {
+            var externalApis = new ExternalApis();
+            var creditCardIDsWithEmails = externalApis.GetCreditCardIDsByEmails(emails);
+            var response = new GetCreditCardIDsByEmailsResponse()
+            {
+                CreditCardIDs = creditCardIDsWithEmails,
+                Response = new ValidationMsg()[ResponseCode.Success].Result
+            };
+            return response;
+        }
 
-		public static booleanResult CancelScheduledActions(string email, eScheduledAction ScheduledAction)
-		{
-			booleanResult booleanResultobj = new booleanResult();
-			ExternalApis ExternalApisObj = new ExternalApis();
-			int responseCode = -1;
-			responseCode = ExternalApisObj.CancelScheduledActions(email, ScheduledAction);
-			if (responseCode == 0)
-			{
-				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-			}
-			else if (responseCode == -2)
-			{
-				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
-			}
-			else
-			{
-				booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-			}
-			return booleanResultobj;
-		}
-	}
+        public static booleanResult CancelScheduledActions(string email, eScheduledAction ScheduledAction)
+        {
+            booleanResult booleanResultobj = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            responseCode = ExternalApisObj.CancelScheduledActions(email, ScheduledAction);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -2)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
+        public static GetOnboardingFulfillmentsResponse GetOnboardingFulfillments(string email)
+        {
+
+            GetOnboardingFulfillmentsResponse results = new GetOnboardingFulfillmentsResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            results = ExternalApisObj.GetOnboardingFulfillments(email, out responseCode);
+
+            if (responseCode == 0)
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -3)
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return results;
+
+
+
+        }
+
+        public static booleanResult InvalidateFulfilledOnboarding(string Email, string OnboardingItemType, string Key)
+        {
+            booleanResult results = new booleanResult();
+            results.Response = new ValidationMsg()[ResponseCode.Success].Result;
+            return results;
+        }
+
+    }
 }
