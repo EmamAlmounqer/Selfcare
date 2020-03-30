@@ -265,5 +265,41 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 return Results;
             }
         }
+
+        public DataContact.RegisterCCWVerify.booleanResult RegisterAndPayApple(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Payment_type, int paymentOperation)
+        {
+            ResponseCode responseCode;
+            string orderID;
+            string statusID;
+            string Email = null;
+            var responseResult = new DataContact.RegisterCCWVerify.booleanResult();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                responseResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return responseResult;
+            }
+
+            string MSISDN = ClientContext.Instance["MSISDN"];
+            int regId = int.Parse(ClientContext.Instance["RegId"]);
+            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            responseResult = RegisterCCWVerify.RegisterAndPayApple(regId, apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Payment_type, paymentOperation, out responseCode, out orderID, out statusID);
+            //if (responseCode == ResponseCode.WaitingPaymentIdentification)
+            //{
+            //    RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+            //    RegisterCreditCardWithVerificationResults.Response.IsSuccess = true;
+            //}
+            //else
+            //{
+            if (responseCode == ResponseCode.Success)
+                responseResult.Response = ConfirmRegisterCreditCardWithVerificationPayFort(orderID, statusID).Response;
+            else
+                responseResult.Response = (new ValidationMsg())[responseCode].Result;
+            //}
+            return responseResult;
+        }
     }
 }

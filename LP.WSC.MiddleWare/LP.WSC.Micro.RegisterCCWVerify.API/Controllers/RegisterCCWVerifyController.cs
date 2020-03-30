@@ -866,10 +866,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
                     {
 
-                        //returnParam = opration.RegisterCardWithRecharge(ALIAS, CVV, customerName);
+                        returnParam = opration.RegisterAndPayApple(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey,  apple_publicKeyHash, apple_displayName, apple_network, apple_type, Payment_type, paymentOperation);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RegisterAndPayApple");
-                        returnParam.Response.Code = 8;
+                        //returnParam.Response.Code = 8;
                         // return returnParam;
                     }
                 }

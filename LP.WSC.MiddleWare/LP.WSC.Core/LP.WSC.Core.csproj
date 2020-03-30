@@ -972,6 +972,9 @@
     <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.PaymentTransactionsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.PublicKeyDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
