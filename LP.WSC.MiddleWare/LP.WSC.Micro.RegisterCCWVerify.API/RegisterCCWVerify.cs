@@ -1422,7 +1422,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             return Results;
         }
 
-        public booleanResult RegisterAndPayApple(int regId, string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Payment_type, int paymentOperation, out ResponseCode responseCode, out string orderID, out string statusID)
+        public booleanResult RegisterAndPayApple(int regId, string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, int paymentOperation, out ResponseCode responseCode, out string orderID, out string statusID)
         {
 
             string deviceId = string.Empty;
@@ -1570,7 +1570,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     }
 
                     RegisterPaymentRequest paymentRequest = new RegisterPaymentRequest();
-                    paymentRequest.Apple_ApplicationData = apple_data;
+                    paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
                     paymentRequest.Apple_Data = apple_data;
                     paymentRequest.Apple_Signature = apple_signature;
                     paymentRequest.Apple_Header.apple_ephemeralPublicKey = apple_ephemeralPublicKey;

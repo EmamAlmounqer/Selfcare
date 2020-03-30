@@ -11,6 +11,7 @@ using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using System.Configuration;
+using LP.Core.Utilities.Logging;
 
 namespace LP.WSC.Micro.AutoRechargeDetails.API
 {
@@ -22,6 +23,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         private int CounterID = Convert.ToInt16(System.Configuration.ConfigurationManager.AppSettings["ThresholdCounterID"]);
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
         private int MinimumRechargeBalance = Convert.ToInt16(System.Configuration.ConfigurationManager.AppSettings["MinimumRechargeBalance"]);
+        private int MaximumAllowedWalletAmount = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAllowedWalletAmount"]);
+        private int _maximumAmountAllowedForOfflinePayment = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAmountAllowedForOfflinePayment"] ?? "200");
+        private decimal VATAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATAmount"]);
+
         private string period = System.Configuration.ConfigurationManager.AppSettings["period"];
         /// <summary>
         /// Get Auto Recharge Details
@@ -842,6 +847,327 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 }
             }
             return resultFinal;
+
+        }
+
+        public bool ApplePayTopup(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal TopupAmount, string MSISDN, int regId, out int responseCode)
+        {
+            bool paymentonetimeresults = false;
+            string ChannelID = "Web";
+            string comment = null;
+            string userIp = "10.10.10.10";
+            AccountData accountDetails = null;
+            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            string emailAddresss = ClientContext.Instance["Email"];
+            SubscribtionData subscribtionDetails = null;
+            PaymentClientResponse paymentresponse;
+            PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
+            PaymentsManagement paymentsmanagement = new PaymentsManagement();
+            if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
+            {
+                ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
+                userIp = HttpContext.Current.Items["UserIP"].ToString();
+            }
+            if (!string.IsNullOrEmpty(emailAddresss))
+            {
+                using (var db = new WSCEntities())
+                {
+                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Amount_From_Card);
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
+                    var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                    var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId);
+
+                    if (bookednumber == null && IfHaveAccess == null)
+                    {
+                        responseCode = 30;
+                        return paymentonetimeresults;
+                    }
+                    if (TopupAmount > 0)
+                    {
+                        int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+                        if (NumberDetails == 0)
+                        {
+                            if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
+                            {
+                                responseCode = 28;
+                                return paymentonetimeresults;
+                            }
+                        }
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetSubscribtionData", "MSISDN=" + MSISDN + ",responseCode=" + NumberDetails);
+                            responseCode = 29;
+                            return paymentonetimeresults;
+                        }
+
+                        int Code = CreditManagementAPIs.GetAccountData(MSISDN, out accountDetails);
+                        if (Code == CreditManagementAPIs.NobillSuccessCode)
+                        {
+                            if (Convert.ToDecimal(accountDetails.Balance) + TopupAmount > MaximumAllowedWalletAmount)
+                            {
+                                responseCode = 32;
+                                return paymentonetimeresults;
+                            }
+                        }
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetAccountData", "MSISDN=" + MSISDN + ",responseCode=" + Code);
+                        }
+                        var oneTimeRechargeByCardLog = new OneTimeRechargeByCardLog()
+                        {
+                            CreationDate = DateTime.Now,
+                            Amount = Convert.ToInt16(TopupAmount),
+                            MSISDN = MSISDN,
+                            Status = (int)RechargServiceStatus.Initial,
+                            CheckPaymentDate = DateTime.Now,
+                        };
+                        db.OneTimeRechargeByCardLog.Add(oneTimeRechargeByCardLog);
+                        db.SaveChanges();
+
+                        decimal AmountWithVat = TopupAmount + (TopupAmount * VATAmount);
+
+                        //UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == 1);
+                        //if (userCreditCard == null)
+                        //{
+                        //    responseCode = 25;
+                        //    return paymentonetimeresults;
+                        //}
+                        //if (paymentgateway.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID) != 3)
+                        //{
+                        //    responseCode = 26;
+                        //    return paymentonetimeresults;
+                        //}
+                        //if (paymentsmanagement.CheckPendingPayments((int)Services.OneTimeRecharge, regId, true))
+                        //{
+                        //    responseCode = 31;
+                        //    return paymentonetimeresults;
+                        //}
+
+                        var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
+                        var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
+                        int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                        var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                        var RegIdHaveAcsses = db.Access.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == RegIdForMSISDN.ID);
+
+                        if (regId == RegIdForMSISDN.RegId)
+                        {
+                            PaymentRequest paymentRequest = new PaymentRequest();
+                            paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
+                            paymentRequest.Apple_Data = apple_data;
+                            paymentRequest.Apple_Signature = apple_signature;
+                            paymentRequest.Apple_Header.apple_ephemeralPublicKey = apple_ephemeralPublicKey;
+                            paymentRequest.Apple_Header.apple_publicKeyHash = apple_publicKeyHash;
+                            paymentRequest.Apple_Header.apple_transactionId = apple_transactionId;
+                            paymentRequest.Apple_PaymentMethod.apple_displayName = apple_displayName;
+                            paymentRequest.Apple_PaymentMethod.apple_network = apple_network;
+                            paymentRequest.Apple_PaymentMethod.apple_type = apple_type;
+                            //paymentRequest.Apple_PaymentMethod = Payment_type;
+                            paymentRequest.Items = lstpayment.ToArray();
+                            paymentRequest.EmailAddresss = emailAddresss;
+                            paymentRequest.UserIp = userIp;
+                            paymentRequest.UID = bookednumber.Registration.AccountNumber;
+                            paymentRequest.Channel = ChannelID;
+                            paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+
+                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            if (Convert.ToInt32(paymentresponse.Status) == -100)
+                            {
+                                responseCode = 27;
+                                return paymentonetimeresults;
+                            }
+                            else if (Convert.ToInt32(paymentresponse.Status) == 13)
+                            {
+                                responseCode = -7;
+                                return paymentonetimeresults;
+                            }
+                            else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                            {
+                                responseCode = -8;
+                                return paymentonetimeresults;
+                            }
+                            var servicepayment = new ServicePayment
+                            {
+                                ServiceId = (int)Services.OneTimeRecharge,
+                                MSISDN = MSISDN,
+                                PaymentTransactionId = paymentresponse.PaymentTransactionsId,
+                                Amount = AmountWithVat,
+                                ChannelId = ChannelID,
+                                CreationDate = DateTime.Now,
+                                RegId = regId,
+                                PAYID = paymentresponse.PAYID,
+                                OrderID = paymentresponse.OrderId,
+                                PaymentStatus = (int)Core.Utilites.PaymentStatus.Initiated
+
+                            };
+                            db.ServicePayment.Add(servicepayment);
+                            db.SaveChanges();
+
+                            return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
+                        }
+                        else if (regId != RegIdForMSISDN.RegId && RegIdHaveAcsses != null)
+                        {
+                            var FatherMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
+                            string CRMAccountNumber;
+                            if (bookednumber == null)
+                            {
+                                CRMAccountNumber = Booked_NumbersForAccessNumber.CRMAccountID;
+                            }
+                            else
+                            {
+                                CRMAccountNumber = bookednumber.CRMAccountID;
+                            }
+
+                            //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
+                            PaymentRequest paymentRequest = new PaymentRequest();
+                            paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
+                            paymentRequest.Apple_Data = apple_data;
+                            paymentRequest.Apple_Signature = apple_signature;
+                            paymentRequest.Apple_Header.apple_ephemeralPublicKey = apple_ephemeralPublicKey;
+                            paymentRequest.Apple_Header.apple_publicKeyHash = apple_publicKeyHash;
+                            paymentRequest.Apple_Header.apple_transactionId = apple_transactionId;
+                            paymentRequest.Apple_PaymentMethod.apple_displayName = apple_displayName;
+                            paymentRequest.Apple_PaymentMethod.apple_network = apple_network;
+                            paymentRequest.Apple_PaymentMethod.apple_type = apple_type;
+                            //paymentRequest.Apple_PaymentMethod = Payment_type;
+                            paymentRequest.Items = lstpaymentForSubAccont.ToArray();
+                            paymentRequest.EmailAddresss = emailAddresss;
+                            paymentRequest.UserIp = userIp;
+                            paymentRequest.UID = CRMAccountNumber;
+                            paymentRequest.Channel = ChannelID;
+                            paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString();
+
+                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+
+                            if (Convert.ToInt32(paymentresponse.Status) == -100)
+                            {
+                                responseCode = 27;
+                                return paymentonetimeresults;
+                            }
+                            else if (Convert.ToInt32(paymentresponse.Status) == 13)
+                            {
+                                responseCode = -7;
+                                return paymentonetimeresults;
+                            }
+                            else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                            {
+                                responseCode = -8;
+                                return paymentonetimeresults;
+                            }
+                            var servicepayment = new ServicePayment
+                            {
+                                ServiceId = (int)Services.TopUpForSubAccount,
+                                MSISDN = MSISDN,
+                                PaymentTransactionId = paymentresponse.PaymentTransactionsId,
+                                Amount = AmountWithVat,
+                                ChannelId = ChannelID,
+                                CreationDate = DateTime.Now,
+                                RegId = regId,
+                                PAYID = paymentresponse.PAYID,
+                                OrderID = paymentresponse.OrderId,
+                                PaymentStatus = (int)Core.Utilites.PaymentStatus.Initiated
+
+                            };
+                            db.ServicePayment.Add(servicepayment);
+                            db.SaveChanges();
+                            return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
+                        }
+                    }
+                    else
+                    {
+                        responseCode = 17;
+                        return paymentonetimeresults;
+                    }
+                }
+            }
+            else
+            {
+                responseCode = 16;
+                return paymentonetimeresults;
+            }
+            responseCode = 0;
+            return paymentonetimeresults;
+        }
+
+        public bool ConfirmOnlinePaymentTransaction(string orderId, string status, out int responseCode)
+        {
+            PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+
+            CreditCardRegistrationResponse result = paymentGateWayAPIs.ConfirmUIPaymentAsync(orderId, status);
+            if (result.ID != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.OrderID == orderId);
+
+                    if (servicepayment != null)
+                    {
+
+                        servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
+
+                        RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp)
+                            rechargeaccountbalance.ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
+
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment)
+                        {
+                            servicepayment.IsConfirmed = true;
+                            servicepayment.IsServiceDelivered = true;
+                            List<OneTimeRechargeByCardLog> recharges = db.OneTimeRechargeByCardLog.Where(r => r.ServicePaymentId == servicepayment.ID).ToList();
+                            foreach (var recharge in recharges)
+                            {
+                                recharge.Status = 3;
+                            }
+                        }
+                    }
+                }
+                responseCode = 0;
+                return true;
+            }
+            else
+            {
+                if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
+                {
+                    //if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
+                    //{
+                    if (result?.Acquirer_Response_Code != "00")
+                    {
+                        responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(result.Acquirer_Response_Code);
+                        return false;
+                    }
+                    else
+                    {
+                        responseCode = 0;
+                        return true;
+                    }
+                }
+                else
+                {
+                    if (Convert.ToInt32(status) == (int)ePaymentResponse.InsufficientFunds)
+                        responseCode = -10;
+                    else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                        responseCode = -8;
+                    else
+                        responseCode = -2;
+                    return false;
+                }
+
+            }
+        }
+
+        [Serializable]
+        public enum Services
+        {
+            BookingNumber = 1,
+            OneTimeRecharge = 2,
+            RecurrentRecharge = 3,
+            ThresholdRecharge = 4,
+            subscribBilling = 5,
+            PayPostPaidBill = 6,
+            IncreaseCreditLimit = 7,
+            VerifyCC = 8,
+            ExchangePP = 9,
+            TopUpForSubAccount = 10
 
         }
     }

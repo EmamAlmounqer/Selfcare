@@ -957,7 +957,7 @@ namespace LP.WSC.Core.General
             }
         }
 
-        public PaymentClientResponse Pay(PaymentRequest request)
+        public PaymentClientResponse Pay(PaymentRequest request, string msisdn)
         {
             try
             {
@@ -970,6 +970,11 @@ namespace LP.WSC.Core.General
                     }
                     //TODO:Adham to send the right values for skipcreditcard as callbackdata
                     var response = client.Pay(request);
+                    if (response == null)
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-Pay", "msisdn=" + msisdn + "email=" + request.EmailAddresss);
+                    }
+                    return response;
                     //  if (response.STATUS != "9" && response.STATUS != "2")
                     //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
                     return response;
