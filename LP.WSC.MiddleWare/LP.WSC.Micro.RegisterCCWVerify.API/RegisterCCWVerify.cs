@@ -1390,16 +1390,22 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 {
                     foreach (var Paymentmethod in UserPaymentMethod)
                     {
+                       
+                      
                         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
+                        DateTime ExpiryDate = DateTime.Parse(creditCard.ExpiryDate);
                         int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(Paymentmethod.CreditID);
                         if (AllowedRecurringPayment == 0) DefultforRecurringPayment = true;
-                        _paymentmethode.IsDefaultForTopup = Paymentmethod.IsDefaultForTopUp;
+                        _paymentmethode.IsDefaultForNonRecurring = Paymentmethod.IsDefaultForTopUp;
                         _paymentmethode.IsDefultforRecurringPayment = Paymentmethod.IsDefultforRecurringPayment ?? false;
                         _paymentmethode.info = "";
-                        _paymentmethode.method = creditCard.CardType;
-                        _paymentmethode.ExpiryDate = creditCard.ExpiryDate;
-                        _paymentmethode.SupportRecurringPayment = DefultforRecurringPayment;
+                        _paymentmethode.method = creditCard.CardType;//Enum.GetName(typeof(eMethodID), Paymentmethod.PaymentType); 
+                        _paymentmethode.ExpiryDate = ExpiryDate.ToWSCFormat();
+                        _paymentmethode.SupportRecurringPayment = Paymentmethod.SupportRecurringPayment??false;
                         _paymentmethode.Id = Paymentmethod.CreditID;
+                        _paymentmethode.CARDNO = creditCard.CARDNO;
+                        _paymentmethode.HolderName = creditCard.HolderName;
+                        _paymentmethode.CardType = creditCard.CardType;
 
                         Results.PaymentMethods.Add(_paymentmethode);
                     }

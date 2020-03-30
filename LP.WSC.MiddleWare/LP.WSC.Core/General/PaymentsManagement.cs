@@ -168,6 +168,8 @@ namespace LP.WSC.Core.General
 
         public void SaveCreditCard_Payfort(WSCEntities db, string Alias, string CardNo, int RegId, string brand, string name, string uid)
         {
+
+            bool SupportRecurringPayment = false;
             var paymentgateway = new PaymentGateWayAPIs();
             var card = paymentgateway.RegisterCreditCard(Alias, CardNo, brand, name, "", uid);
             if (card.Status == "1" || card.Status == "3")
@@ -179,6 +181,10 @@ namespace LP.WSC.Core.General
                     oldCreditCard.IsActive = false;
                     paymentgateway.UnRegisterOldCreditCard(oldCreditCard.ID, card.CardId);
                 }
+                //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
+                int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(card.CardId);
+                if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
+                //-----------------------------------------------------------------------------------------------------------------
 
                 var cardinClient = db.UserCreditCard.FirstOrDefault(x => x.CreditID == card.CardId);
                 if (cardinClient == null)
@@ -188,7 +194,9 @@ namespace LP.WSC.Core.General
                         RegID = RegId,
                         CreditID = card.CardId,
                         IsActive = true,
-                        CreationDate = DateTime.Now
+                        CreationDate = DateTime.Now,
+                        PaymentType= (int)Enum.Parse(typeof(ePaymentTypes), brand),
+                        SupportRecurringPayment = SupportRecurringPayment
                     };
                     db.UserCreditCard.Add(newcreitcard);
                 }
@@ -245,6 +253,7 @@ namespace LP.WSC.Core.General
 
         public void SaveCreditCard_Payfort_(WSCEntities db, int cardid, int RegId, string brand, string name)
         {
+            bool SupportRecurringPayment = false;
             var paymentgateway = new PaymentGateWayAPIs();
             var oldCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == RegId && x.IsActive && x.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
             if (oldCreditCard != null)
@@ -252,6 +261,11 @@ namespace LP.WSC.Core.General
                 oldCreditCard.IsActive = false;
                 paymentgateway.UnRegisterOldCreditCard(oldCreditCard.ID, -99);
             }
+             
+            //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
+            int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(cardid);
+            if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
+            //-----------------------------------------------------------------------------------------------------------------
 
             var cardinClient = db.UserCreditCard.FirstOrDefault(x => x.CreditID == cardid);
             if (cardinClient == null)
@@ -261,8 +275,9 @@ namespace LP.WSC.Core.General
                     RegID = RegId,
                     CreditID = cardid,
                     IsActive = true,
-                    PaymentType = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
-                    CreationDate = DateTime.Now
+                    PaymentType = (int)Enum.Parse(typeof(ePaymentTypes), brand),
+                    CreationDate = DateTime.Now,
+                    SupportRecurringPayment = SupportRecurringPayment
                 };
                 db.UserCreditCard.Add(newcreitcard);
             }

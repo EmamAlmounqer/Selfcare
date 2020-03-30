@@ -142,7 +142,7 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
         [DataMember]
         public string method { set; get; }
         [DataMember]
-        public bool IsDefaultForTopup { set; get; }
+        public bool IsDefaultForNonRecurring { set; get; }
         [DataMember]
         public bool IsDefultforRecurringPayment { set; get; }
         [DataMember]

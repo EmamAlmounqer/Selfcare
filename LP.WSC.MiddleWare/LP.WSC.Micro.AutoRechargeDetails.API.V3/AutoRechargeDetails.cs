@@ -169,6 +169,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     return false;
                                 }
                                 db.UserCreditCard.Where(x => x.IsActive == true && x.RegID == RegId).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
+                                userCreditCard.SupportRecurringPayment = true;
                                 userCreditCard.IsDefultforRecurringPayment = true;
                                 objThreshold = new Threshold()
                                 {
@@ -201,6 +202,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                         response = -15;
                                         return false;
                                     }
+                                    db.UserCreditCard.Where(x => x.IsActive == true && x.RegID == RegId).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
+                                    userCreditCard.SupportRecurringPayment = true;
+                                    userCreditCard.IsDefultforRecurringPayment = true;
                                     CheckThreshold.LastUpdate = DateTime.Now;
                                     CheckThreshold.Amount = Amount;
                                     CheckThreshold.IsActive = 1;

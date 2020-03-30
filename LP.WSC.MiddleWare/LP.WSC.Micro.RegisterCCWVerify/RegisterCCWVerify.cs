@@ -48,6 +48,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
         /// <returns></returns>
         public RegisterCreditCardWithVerificationResults RegisterCCWVerificationPayFort(string regid, string ALIAS, string customerName, out int responseCode)
         {
+            bool SupportRecurringPayment = false;
             string deviceId = string.Empty;
             int regId = Convert.ToInt32(regid);
             customerName = HttpUtility.UrlDecode(customerName);
@@ -131,13 +132,15 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                         if (responseCode == 0)
                             CreditCard.OrderID = paymentresponse.orderID;
                         CreditCard.Note = Note;
+                     
                         UserCreditCard Newcredit = new UserCreditCard
                         {
                             CreditID = paymentresponse.CreditCardId,
                             RegID = regId,
                             IsActive = true,
                             PaymentType = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
-                            CreationDate = DateTime.Now
+                            CreationDate = DateTime.Now,
+                          
                         };
 
                         db.UserCreditCard.Add(Newcredit);

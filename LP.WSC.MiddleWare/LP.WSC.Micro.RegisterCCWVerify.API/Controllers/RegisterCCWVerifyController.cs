@@ -866,11 +866,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
                     {
 
-                        returnParam = opration.RegisterAndPayApple(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey,  apple_publicKeyHash, apple_displayName, apple_network, apple_type, Payment_type, paymentOperation);
+                        //returnParam = opration.RegisterAndPayApple(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey,  apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, paymentOperation);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RegisterAndPayApple");
-                        //returnParam.Response.Code = 8;
-                        // return returnParam;
+                        returnParam.Response.Code = 8;
+                        return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -943,40 +943,40 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
                     {
 
-                       // returnParam = opration.UserPaymentMethods();
+                       returnParam = opration.UserPaymentMethods();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "UserPaymentMethods");
-                        returnParam.PaymentMethods = new List<PaymentMethod>()
-                        {
-                            new PaymentMethod
-                            {
-                                Id=1,
-                                info="",
-                                method="CreditCard",
-                                IsDefaultForTopup=true,
-                                IsDefultforRecurringPayment=true,
-                                HolderName="Test",
-                                CARDNO="411111******1111",
-                                CardType="CreditCard",
-                                ExpiryDate="2021-03-26T06:37:21Z",
-                                SupportRecurringPayment=true
+                        //returnParam.PaymentMethods = new List<PaymentMethod>()
+                        //{
+                        //    new PaymentMethod
+                        //    {
+                        //        Id=1,
+                        //        info="",
+                        //        method="CreditCard",
+                        //        IsDefaultForNonRecurringPayment=true,
+                        //        IsDefultforRecurringPayment=true,
+                        //        HolderName="Test",
+                        //        CARDNO="411111******1111",
+                        //        CardType="CreditCard",
+                        //        ExpiryDate="2021-03-26T06:37:21Z",
+                        //        SupportRecurringPayment=true
 
-                            },
-                            new PaymentMethod
-                            {
-                                Id=12,
-                                info="",
-                                method="ApplePay",
-                                IsDefaultForTopup=false,
-                                IsDefultforRecurringPayment=false,
-                                HolderName="Test",
-                                CARDNO="",
-                                CardType="ApplePay",
-                                ExpiryDate="2022-03-26T06:37:21Z",
-                                SupportRecurringPayment=false
-                            }
-                        };
-                        returnParam.Response.Code = 8;
+                        //    },
+                        //    new PaymentMethod
+                        //    {
+                        //        Id=12,
+                        //        info="",
+                        //        method="ApplePay",
+                        //        IsDefaultForTopup=false,
+                        //        IsDefultforRecurringPayment=false,
+                        //        HolderName="Test",
+                        //        CARDNO="",
+                        //        CardType="ApplePay",
+                        //        ExpiryDate="2022-03-26T06:37:21Z",
+                        //        SupportRecurringPayment=false
+                        //    }
+                        //};
+                        //returnParam.Response.Code = 8;
                     }
                 }
                 catch (FaultException ex)
