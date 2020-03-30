@@ -866,7 +866,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
                     {
 
-                        //returnParam = opration.RegisterAndPayApple(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey,  apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, paymentOperation);
+                        returnParam = opration.RegisterAndPayApple(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey,  apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, paymentOperation);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RegisterAndPayApple");
                         returnParam.Response.Code = 8;

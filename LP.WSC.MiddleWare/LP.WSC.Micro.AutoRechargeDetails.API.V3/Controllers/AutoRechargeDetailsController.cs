@@ -172,12 +172,12 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
         }
         [Route("ApplePayTopup")]
         [HttpPost]
-        public SetAutoRechargeDetailsResponse ApplePayTopup(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal TopupAmount,string MSISDN)
+        public ConfirmRechargeResponse ApplePayTopup(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, decimal TopupAmount, string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "apple_data", apple_data }, { "apple_signature", apple_signature }, { "apple_transactionId", apple_transactionId }, { "apple_ephemeralPublicKey", apple_ephemeralPublicKey }, { "apple_displayName", apple_displayName }, { "apple_network", apple_network }, { "apple_type", apple_type }, { "Apple_ApplicationData", Apple_ApplicationData }, { "TopupAmount", TopupAmount },{ "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "apple_data", apple_data }, { "apple_signature", apple_signature }, { "apple_transactionId", apple_transactionId }, { "apple_ephemeralPublicKey", apple_ephemeralPublicKey }, { "apple_displayName", apple_displayName }, { "apple_network", apple_network }, { "apple_type", apple_type }, { "Apple_ApplicationData", Apple_ApplicationData }, { "TopupAmount", TopupAmount }, { "MSISDN", MSISDN } };
 
-            SetAutoRechargeDetailsResponse returnParam = new SetAutoRechargeDetailsResponse();
+            ConfirmRechargeResponse returnParam = new ConfirmRechargeResponse();
             WebAPIResponse faildresponse;
 
             using (Audit audit = new Audit(param, () => returnParam))
@@ -187,11 +187,11 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                     using (AutoRechargeDetailsOperation opration = new AutoRechargeDetailsOperation())
                     {
 
-                        // returnParam = opration.SetAutoRechargeDetails(MSISDN, minimumRechargeBalance, Amount, autoRechargeStatus);
+                        returnParam = opration.ApplePayTopup(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, TopupAmount, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ApplePayTopup");
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)
