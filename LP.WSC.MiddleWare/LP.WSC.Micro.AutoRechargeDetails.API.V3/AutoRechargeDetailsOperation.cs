@@ -379,7 +379,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
                 else if (responseCode == 29)
                     result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
-                else if (responseCode == 30)
+                else if (responseCode == 33)
                     result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                 else if (responseCode == 31)
                     result.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
@@ -401,8 +401,16 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
                     //return Response;
                 }
-                else if (responseCode == -3)
+                else if (responseCode == -30)
                     result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+                else if (responseCode == -10)
+                    result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                else if (responseCode == -40)
+                    result.Response = (new ValidationMsg())[ResponseCode.WrongCardInfo].Result;
+                else if (responseCode == -50)
+                    result.Response = (new ValidationMsg())[ResponseCode.CardExpired].Result;
+                else if (responseCode == -60)
+                    result.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
                 else
                     result.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
 

@@ -292,7 +292,6 @@ namespace LP.WSC.Micro.PaymentManagement.API
                 //    }
                 //}
 
-
                 using (WSCEntities db = new WSCEntities())
                 {
                     ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.OrderID == orderId);
