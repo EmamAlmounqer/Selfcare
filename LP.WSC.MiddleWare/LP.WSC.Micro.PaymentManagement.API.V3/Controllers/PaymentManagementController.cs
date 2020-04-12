@@ -393,7 +393,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3.Controllers
 
         [Route("SubmitFamilyTransApplePay")]
         [HttpPost]
-        public SubmitFamilyTransOnlinePaymentResponse SubmitFamilyTransApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData , string process)
+        public ConfirmOnlinePaymentTransactionResult SubmitFamilyTransApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData , string process)
         {
             var param = new Dictionary<string, object>();
            
@@ -411,7 +411,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3.Controllers
 
             Core.General.ResponseResult returnParam = new ResponseResult();
 
-            SubmitFamilyTransOnlinePaymentResponse boolResult = new SubmitFamilyTransOnlinePaymentResponse();
+            ConfirmOnlinePaymentTransactionResult boolResult = new ConfirmOnlinePaymentTransactionResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => boolResult))
             {
@@ -419,7 +419,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3.Controllers
                 {
                     using (PaymentManagementOperation subscribePlansOperation = new PaymentManagementOperation())
                     {
-                        //boolResult = subscribePlansOperation.SubmitFamilyTransactionOnlinePayment(CVV, process);/*new SubmitFamilyTransactionOnlinePaymentResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" }, PayLoad = new PayLoad { }, PaymentMethod = new List<PaymentMethod>(), };*/
+                        boolResult = subscribePlansOperation.SubmitFamilyTransApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, process);/*new SubmitFamilyTransactionOnlinePaymentResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" }, PayLoad = new PayLoad { }, PaymentMethod = new List<PaymentMethod>(), };*/
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "SubmitFamilyTransApplePay");
                         boolResult.Response.Code = 8;
@@ -480,9 +480,6 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3.Controllers
                 }
             }
         }
-
-
-
 
     }
 }

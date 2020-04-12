@@ -879,7 +879,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
                     if (bookednumber == null && IfHaveAccess == null)
                     {
-                        responseCode = 30;
+                        responseCode = 33;
                         return paymentonetimeresults;
                     }
                     if (TopupAmount > 0)
