@@ -108,9 +108,6 @@
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.disco" />
     <None Include="Connected Services\DeliveryCommunicator\configuration91.svcinfo" />
     <None Include="Connected Services\DeliveryCommunicator\configuration.svcinfo" />
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API.DeliveryCommunicator.BookingsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.activateOrderResult1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>

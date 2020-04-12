@@ -240,7 +240,7 @@ namespace LP.WSC.Micro.Boosters.API
                     return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
                 }
 
-                var usercrdit = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
+                var usercrdit = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive /*&& x.PaymentType == 1*/);
                 //if (usercrdit != null)
                 //{
                 using (POPlanServices Client = new POPlanServices())

@@ -789,11 +789,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
                     {
 
-                        //returnParam = opration.RegisterCardWithRecharge(ALIAS, CVV, customerName);
+                        returnParam = opration.RemovePaymentMethod(PaymentMethodID);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RemovePaymentMethod");
-                        returnParam.Response.Code = 8;
-                        // return returnParam;
+                       
                     }
                 }
                 catch (FaultException ex)
@@ -854,6 +853,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
         [HttpPost]
         public booleanResult RegisterAndPayApple(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, int paymentOperation)
         {
+
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "apple_data", apple_data }, { "apple_signature", apple_signature }, { "apple_transactionId", apple_transactionId }, { "apple_ephemeralPublicKey", apple_ephemeralPublicKey }, { "apple_displayName", apple_displayName }, { "apple_network", apple_network }, { "apple_type", apple_type }, { "Apple_ApplicationData", Apple_ApplicationData }, { "paymentOperation", paymentOperation } };
 
@@ -866,11 +866,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
                     {
 
-                        returnParam = opration.RegisterAndPayApple(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey,  apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, paymentOperation);
+                        returnParam = opration.RegisterAndPayApple(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, paymentOperation);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RegisterAndPayApple");
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+
                     }
                 }
                 catch (FaultException ex)
@@ -943,40 +942,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
                     {
 
-                       returnParam = opration.UserPaymentMethods();
+                        returnParam = opration.UserPaymentMethods();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "UserPaymentMethods");
-                        //returnParam.PaymentMethods = new List<PaymentMethod>()
-                        //{
-                        //    new PaymentMethod
-                        //    {
-                        //        Id=1,
-                        //        info="",
-                        //        method="CreditCard",
-                        //        IsDefaultForNonRecurringPayment=true,
-                        //        IsDefultforRecurringPayment=true,
-                        //        HolderName="Test",
-                        //        CARDNO="411111******1111",
-                        //        CardType="CreditCard",
-                        //        ExpiryDate="2021-03-26T06:37:21Z",
-                        //        SupportRecurringPayment=true
 
-                        //    },
-                        //    new PaymentMethod
-                        //    {
-                        //        Id=12,
-                        //        info="",
-                        //        method="ApplePay",
-                        //        IsDefaultForTopup=false,
-                        //        IsDefultforRecurringPayment=false,
-                        //        HolderName="Test",
-                        //        CARDNO="",
-                        //        CardType="ApplePay",
-                        //        ExpiryDate="2022-03-26T06:37:21Z",
-                        //        SupportRecurringPayment=false
-                        //    }
-                        //};
-                        //returnParam.Response.Code = 8;
                     }
                 }
                 catch (FaultException ex)

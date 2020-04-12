@@ -1468,10 +1468,13 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace = "http://tempuri.org/", Order = 13)]
         public string PackageName;
 
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace = "http://tempuri.org/", Order = 14)]
+        public decimal AmountToCollect;
+
         public BookingsRequest() {
         }
         
-        public BookingsRequest(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, string CustomerID,string PackageDescription,string PackageName) {
+        public BookingsRequest(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, string CustomerID,string PackageDescription,string PackageName,decimal AmountToCollect) {
             this.product_id = product_id;
             this.longitude = longitude;
             this.latitude = latitude;
@@ -1486,6 +1489,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator {
             this.CustomerID = CustomerID;
             this.PackageDescription = PackageDescription;
             this.PackageName = PackageName;
+            this.AmountToCollect = AmountToCollect;
         }
     }
     
@@ -1549,7 +1553,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator {
             return base.Channel.Bookings(request);
         }
         
-        public LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, string CustomerID,string PackageDescription ,string PackageName, out LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.TripInformationResponse TripInformation) {
+        public LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, string CustomerID,string PackageDescription ,string PackageName,decimal AmountToCollect, out LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.TripInformationResponse TripInformation) {
             LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.BookingsRequest inValue = new LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.BookingsRequest();
             inValue.product_id = product_id;
             inValue.longitude = longitude;
@@ -1565,6 +1569,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator {
             inValue.CustomerID = CustomerID;
             inValue.PackageDescription = PackageDescription;
             inValue.PackageName = PackageName;
+            inValue.AmountToCollect = AmountToCollect;
 
 
 

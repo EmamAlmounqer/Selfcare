@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public bool OneTimeRechargeByCard(string MSISDN, decimal amount, int regId, out int responseCode)
+        public bool OneTimeRechargeByCard(string MSISDN, decimal amount, int regId,int PaymentMethodId, out int responseCode)
         {
             //ePaymentStatus status1 = ePaymentStatus.COMPLETED;
             //ConfirmOneTimeRecharge(5185, "31652131598020190acd8d3c-6b92-", status1, out responseCode);
@@ -129,7 +129,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
                         var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE, ExtraDetails = MSISDN } };
                         int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                        UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == RegID && p.IsActive && p.PaymentType == 1);
+                        UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == RegID && p.IsActive && p.CreditID == PaymentMethodId /*&& p.PaymentType == 1*/);
 
                         if (userCreditCard == null)
                         {

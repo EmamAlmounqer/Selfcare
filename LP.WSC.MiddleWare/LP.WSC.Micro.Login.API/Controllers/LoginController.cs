@@ -122,9 +122,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "LogOut");
                         returnParam = wscOperation.LogOut(AllSessions);
-                        // return returnParam;
-                        //var statusCode = returnParam.AvailableNumbers == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
-                        //return SendResponse(returnParam, statusCode);
+                       
                     }
 
                 }

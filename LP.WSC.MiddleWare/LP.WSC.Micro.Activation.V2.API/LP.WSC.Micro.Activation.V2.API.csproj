@@ -55,6 +55,7 @@
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
+    <Reference Include="LP.WSC.Micro.NBO.DeliveryInformation, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL" />
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.3\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
     </Reference>
@@ -65,8 +66,8 @@
     <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.11.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
-      <HintPath>..\packages\RestSharp.106.6.10\lib\net452\RestSharp.dll</HintPath>
+    <Reference Include="RestSharp, Version=106.0.0.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.106.10.1\lib\net452\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="Swashbuckle.Core">
       <HintPath>..\LP.WSC.Micro.CreditTransfer.API\bin\Swashbuckle.Core.dll</HintPath>
@@ -352,28 +353,7 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator.activateOrderResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator.BookingsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator.BookingsResponse1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator.ProductsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator.ResponseResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator.TimeResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator.TrackInformationResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.Activation.V2.API.DeliveryCommunicator.TripInformationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Connected Services\DeliveryCommunicator\Reference.svcmap">
@@ -417,6 +397,13 @@
     <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator3.xsd">
       <SubType>Designer</SubType>
     </None>
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.activateOrderResult.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.BookingsResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.ProductsResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.ResponseResult.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TimeResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TrackInformationResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse.datasource" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -453,6 +440,14 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.Activations\LP.WSC.Micro.DataContract.Activations.csproj">
       <Project>{454e8603-5f56-4295-88e4-a2f6c06fe593}</Project>
       <Name>LP.WSC.Micro.DataContract.Activations</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj">
+      <Project>{2d00854d-d6bb-4bc6-bbee-4760b9c6f6e8}</Project>
+      <Name>LP.WSC.Micro.NBO.DeliveryInformation.API</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.NBO.DeliveryInformation\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.csproj">
+      <Project>{f0d471b9-2d0f-4842-8694-94f41819c603}</Project>
+      <Name>LP.WSC.Micro.DataContract.NBO.DeliveryInformation</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.SaveSelectedPlansV3\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.csproj">
       <Project>{87544bd9-094b-429b-9871-47e682dc4494}</Project>

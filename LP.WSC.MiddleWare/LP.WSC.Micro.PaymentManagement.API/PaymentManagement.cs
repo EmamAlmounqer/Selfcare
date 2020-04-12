@@ -169,7 +169,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                                 return paymentonetimeresults;
                             }
                             UserCreditCard userCreditCard = new UserCreditCard();
-                            List<UserCreditCard> listOfUserCreditCard = db.UserCreditCard.Where(p => p.RegID == regId && p.IsActive && p.PaymentType == 1).ToList();
+                            List<UserCreditCard> listOfUserCreditCard = db.UserCreditCard.Where(p => p.RegID == regId && p.IsActive /*&& p.PaymentType == 1*/).ToList();
                             if (listOfUserCreditCard.Count > 0 && listOfUserCreditCard != null)
                             {
                                 userCreditCard = listOfUserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == 1 && p.IsDefaultForTopUp == true);

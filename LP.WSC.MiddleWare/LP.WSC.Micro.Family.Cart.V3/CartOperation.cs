@@ -169,9 +169,14 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             else
                                 BookedNumber.IsPaid = false;
 
-                         
 
-                            if (deliveryDetail != null && deliveryDetail.DeliveryStatusId == 4 && number.ReservationStatus != (int)ReservationType.autoCancel) BookedNumber.IsDelivered = true;
+
+                            if (deliveryDetail != null /*&& deliveryDetail.DeliveryStatusId == 3*/ && number.ReservationStatus != (int)ReservationType.autoCancel)
+                            {
+                                DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient();
+                                bool  IsTripCompleted = Client.IsTripCompleted(deliveryDetail.CareemBookingID, deliveryDetail.RegID);
+                                BookedNumber.IsDelivered = IsTripCompleted;
+                            }
                             else BookedNumber.IsDelivered = false;
                             Results.Add(BookedNumber);
                         }

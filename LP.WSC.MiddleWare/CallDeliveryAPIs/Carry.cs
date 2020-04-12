@@ -70,7 +70,7 @@ namespace CallDeliveryAPIs
             return response;
         }
 
-        public override BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName,string PackageDescription,string PackageName)
+        public override BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName,string PackageDescription,string PackageName,decimal AmountToCollect)
         {
             string _package_description;
             string _package_name;
@@ -94,7 +94,7 @@ namespace CallDeliveryAPIs
                 data = new Data()
                 {
 
-                    amount_to_collect = 0,
+                    amount_to_collect = AmountToCollect,
                     dispatcher_address = NavigationInstruction,
                     dispatcher_contact_number = MobileNumber,
                     dispatcher_location = latitude.ToString() + "," + longitude.ToString(),

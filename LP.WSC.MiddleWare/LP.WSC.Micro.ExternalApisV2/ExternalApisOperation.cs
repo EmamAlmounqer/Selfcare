@@ -618,6 +618,14 @@ namespace LP.WSC.Micro.ExternalApisV2
             {
                 results.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
             }
+            else if (responseCode == -4)
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.thisNumberAlreadyActivated].Result;
+            }
+            else if (responseCode == -5)
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.NoReservedNumber].Result;
+            }
             else
             {
                 results.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
@@ -631,7 +639,26 @@ namespace LP.WSC.Micro.ExternalApisV2
         public static booleanResult InvalidateFulfilledOnboarding(string Email, string OnboardingItemType, string Key)
         {
             booleanResult results = new booleanResult();
-            results.Response = new ValidationMsg()[ResponseCode.Success].Result;
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            results = ExternalApisObj.InvalidateFulfilledOnboarding(Email, OnboardingItemType, Key, out responseCode);
+
+            if (responseCode == 0)
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -3)
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else if (responseCode == -4)
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.InvalidOnboardingItemType].Result;
+            }
+            else
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
             return results;
         }
 

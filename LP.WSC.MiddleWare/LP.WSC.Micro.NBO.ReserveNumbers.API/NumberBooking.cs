@@ -437,7 +437,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             db.SaveChanges();
             //if ((numberResponse.Number.Category == (int)VanityLevelId.Gold || numberResponse.Number.Category == (int)VanityLevelId.Silver))
             //{
-            //    //ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
+              //  ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
             //}
             var SavedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
 

@@ -14,7 +14,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
 
-        public booleanResult RechargeBalance(string MSISDN, decimal amount)
+        public booleanResult RechargeBalance(string MSISDN, decimal amount,int PaymentMethodId)
         {
             booleanResult result = new booleanResult();
             int responseCode;
@@ -39,7 +39,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
 
-                RechargeAccountBalanceobj.OneTimeRechargeByCard(MSISDN, amount, Convert.ToInt32(ClientContext.Instance["RegId"]), out responseCode);
+                RechargeAccountBalanceobj.OneTimeRechargeByCard(MSISDN, amount, Convert.ToInt32(ClientContext.Instance["RegId"]), PaymentMethodId, out responseCode);
 
                 if (responseCode == 0)
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

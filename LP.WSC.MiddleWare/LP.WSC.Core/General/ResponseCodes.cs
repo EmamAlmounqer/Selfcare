@@ -2542,6 +2542,10 @@ namespace LP.WSC.Core.General
         [Description("Payment Method Not Supporting the Recurring Payment. ")]
         [WSCEnumAttribute("-7186")]
         PaymentMethodNotSupportingtheRecurringPayment,
+
+        [Description("Invalid Onboarding Item Type.")]
+        [WSCEnumAttribute("-7187")]
+        InvalidOnboardingItemType,
     }
 
     public class ValidationMsg

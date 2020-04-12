@@ -6,7 +6,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.GetCountryRates;
 using LP.WSC.Core.SessionsManagement;
 
-namespace LP.WSC.Micro.GetCountryRates.API
+namespace LP.WSC.Micro.GetCountryRates.API.V2
 {
     public class GetCountryRatesOperation : OperationBase
     {
@@ -172,7 +172,7 @@ namespace LP.WSC.Micro.GetCountryRates.API
             return Response;
         }
 
-        public SubscripeInternationalResponse subscription(string packCode,  string CountryCode/*, string packCode*/)
+        public SubscripeInternationalResponse subscription(string packCode,  string CountryCode/*, string packCode*/, string MSISDN)
         {
             SubscripeInternationalResponse Response = new SubscripeInternationalResponse();
 
@@ -197,7 +197,7 @@ namespace LP.WSC.Micro.GetCountryRates.API
 
             GetCountryRates GetCountryRatesobj = new GetCountryRates();
             string responseCode = "0";
-            Response = GetCountryRatesobj.subscription(packCode,  CountryCode, out responseCode);
+            Response = GetCountryRatesobj.subscription(packCode,  CountryCode, MSISDN, out responseCode);
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else if (responseCode == "014")

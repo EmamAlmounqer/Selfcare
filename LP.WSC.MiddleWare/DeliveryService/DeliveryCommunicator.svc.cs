@@ -75,7 +75,7 @@ namespace DeliveryService
             }
             return objProductsResponse;
         }
-        public BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, out TripInformationResponse TripInformation, string CustomerID, string PackageDescription, string PackageName)
+        public BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, out TripInformationResponse TripInformation, string CustomerID, string PackageDescription, string PackageName,decimal AmountToCollect)
         {
             bool IsDummyDrive = false;
             string DummyDriveOrderId = string.Empty;
@@ -123,7 +123,7 @@ namespace DeliveryService
                                 }
                             }
 
-                            objBookingsResponse = courier.Bookings(productID, longitude, latitude, NavigationInstruction, MobileNumber, RegId, email, customerName, PackageDescription, PackageName);
+                            objBookingsResponse = courier.Bookings(productID, longitude, latitude, NavigationInstruction, MobileNumber, RegId, email, customerName, PackageDescription, PackageName, AmountToCollect);
                             objBookingsResponse.Courier = courier.ID;
                             if (objBookingsResponse != null && string.IsNullOrEmpty(objBookingsResponse.code) && !string.IsNullOrEmpty(objBookingsResponse.booking_id))
                             {
@@ -405,6 +405,33 @@ namespace DeliveryService
                 return true;
             }
             else if (DeliveryTracking != null && TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED))
+            {
+                return true;
+            }
+            return false;
+        }
+
+        public bool IsTripCompleted(string bookingId, int regId)
+        {
+            TrackInformationResponse TrackInformationResponseobj = null;
+
+            TrackInformationResponseobj = GetTrackInformation(bookingId, regId);
+            DeliveryRequestTracking DeliveryTracking = null;
+            //using (DeliveryServiceEntities db = new DeliveryServiceEntities())
+            //{
+            //    //DeliveryRequest deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.CareemBookingID == bookingId && p.RegID == regId);
+            //    //if (deliveryRequest != null)
+            //    //    DeliveryTracking = db.DeliveryRequestTracking.OrderByDescending(p => p.DateTime).FirstOrDefault(p => p.DeliveryRequestID == deliveryRequest.ID);//&& (p.Status.ToLower() == TRIP_ENDED || p.Status.ToLower() == TRIP_STARTED || p.Status.ToLower() == TRIP_STARTED));
+            //}
+            //if (TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == CANCELED || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_CAPACITY || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_BLACK_OUT || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_NO_DRIVERS))
+            //{
+            //    return true;
+            //}
+            //else if (DeliveryTracking != null && TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == DRIVER_HERE || TrackInformationResponseobj.status.ToLower() == TRIP_STARTED) && deliveryRequest.TripEndedDate.HasValue && DeliveryTracking.TripEndedDate.Value.AddMinutes(ExpectedTime_TripEndedInMin) < DateTime.Now)
+            //{
+            //    return true;
+            //}
+            if (/*DeliveryTracking != null &&*/ TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED))
             {
                 return true;
             }

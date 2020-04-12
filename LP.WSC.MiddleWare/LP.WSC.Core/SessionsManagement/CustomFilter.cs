@@ -24,7 +24,7 @@ namespace LP.WSC.Core.SessionsManagement
 
         private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
 
-        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "ResetPasswordOTP,Reservation,Set,CommitReservation,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF,RechargeFromOtherCard,RechargeOnlinePayment,RandomConfirmation,Verification,RechargeByVoucher,PAYGData,RegisterByMSISDN,OTP,FlowStatusFlag,Redeem";
+        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "ResetPasswordOTP,Reservation,Set,CommitReservation,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF,RechargeFromOtherCard,RechargeOnlinePayment,RandomConfirmation,Verification,RechargeByVoucher,PAYGData,RegisterByMSISDN,OTP,FlowStatusFlag,Redeem,CheckEmailVerification";
 
         public override void OnActionExecuting(System.Web.Http.Controllers.HttpActionContext filterContext)
         {
@@ -323,7 +323,7 @@ namespace LP.WSC.Core.SessionsManagement
 
 
             }
-            else if (MethodName.ToLower() == "login" || MethodName.ToLower() == "sociallogin" || MethodName.ToLower() == "sendresetpasswordemail" || MethodName.ToLower() == "loginbydeviceid" || MethodName.ToLower() == "deviceid")
+            else if (MethodName.ToLower() == "login" || MethodName.ToLower() == "sociallogin" || MethodName.ToLower() == "sendresetpasswordemail" || MethodName.ToLower() == "loginbydeviceid" || MethodName.ToLower() == "deviceid" || MethodName.ToLower() == "validatemsisdn")
             {
                 if (string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
                     HttpClientContext.Add("APISessionId", Guid.NewGuid().ToString());

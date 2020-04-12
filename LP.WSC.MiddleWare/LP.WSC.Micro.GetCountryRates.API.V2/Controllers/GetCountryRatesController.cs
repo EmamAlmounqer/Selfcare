@@ -8,7 +8,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.GetCountryRates;
 using System.ServiceModel;
 using VMSA.Common.AuditLog;
-namespace LP.WSC.Micro.GetCountryRates.API.Controllers
+namespace LP.WSC.Micro.GetCountryRates.API.V2.Controllers
 {
     [RoutePrefix("")]
     public class GetCountryRatesController : ApiControllerMaster
@@ -462,10 +462,10 @@ namespace LP.WSC.Micro.GetCountryRates.API.Controllers
 
         [Route("subscription")]
         [HttpPost]
-        public SubscripeInternationalResponse subscription(string packCode,  string CountryCode)
+        public SubscripeInternationalResponse subscription(string packCode,  string CountryCode,string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "packCode", packCode }, { "CountryCode", CountryCode } };
+            var param = new Dictionary<string, object> { { "packCode", packCode }, { "CountryCode", CountryCode },{ "MSISDN", MSISDN } };
             SubscripeInternationalResponse returnParam = new SubscripeInternationalResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -474,7 +474,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.Controllers
                 {
                     using (GetCountryRatesOperation opration = new GetCountryRatesOperation())
                     {
-                         returnParam=opration.subscription(packCode,CountryCode = null);
+                         returnParam=opration.subscription(packCode,CountryCode , MSISDN );
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "InternationalSubscription");
 

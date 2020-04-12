@@ -226,6 +226,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
                     else
                     {
                         Result.Response = (new ValidationMsg())[ResponseCode.EmailNotVerifyed].Result;
+                        HttpClientContext.Add("uniqueDeviceId", Email);
                         return Result;
                     }
 

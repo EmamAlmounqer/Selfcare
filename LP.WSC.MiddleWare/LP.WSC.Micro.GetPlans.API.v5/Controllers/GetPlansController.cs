@@ -474,7 +474,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "productCode", productCodes }, { "serviceTypes", serviceTypes }, { "includeVanityPlan", includeVanityPlan } };
+            var param = new Dictionary<string, object> { { "productCode", productCodes }, { "serviceTypes", serviceTypes }, { "includeVanityPlan", includeVanityPlan },{ "MSISDN", MSISDN } };
             AvailablePlansByProductCodeResponse returnParam = new AvailablePlansByProductCodeResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -483,7 +483,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan , MSISDN = null);
+                        returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan , MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetAvailablePlansByProductCode");
                         // return returnParam;

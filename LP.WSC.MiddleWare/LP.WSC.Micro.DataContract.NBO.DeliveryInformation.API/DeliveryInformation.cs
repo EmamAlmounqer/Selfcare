@@ -483,18 +483,24 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                     }
                     if (delivery.DriverHereDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower())
                     {
-                       
+
                         delivery.DriverHereDateTime = DateTime.Now;
                         delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverHere;
 
                         LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryDriverArrived");
+
+
                     }
-                    if (/*delivery.TripEndedDateTime == null &&*/ status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
+                    if (delivery.TripEndedDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
+                    {
+                        delivery.TripEndedDateTime = DateTime.Now;
+                    }
+                    if (status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
                     {
                         //---------------------------------------------New COD part ------------------------------------------------------------------
-                        if (delivery.AmountToCollect > 0) logPaymentRecord(delivery);
+                        bool UserServesPayment = db.ServicePayment.Any(x => x.ID == delivery.ServicePaymentId && x.IsConfirmed==true && x.PaymentStatus==4);
+                        if (delivery.AmountToCollect > 0 && !UserServesPayment ) logPaymentRecord(delivery);
                         //-----------------------------------------------------------------------------------------------------------------------------
-                        delivery.TripEndedDateTime = DateTime.Now;
                     }
                     if (delivery.DriverCancelationTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && IsCanceledByDriver)
                     {
@@ -509,7 +515,13 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             if (DriverCancelationReasonId != -1)
                                 delivery.DriverCancellationID = DriverCancelationReasonId;
                         }
+
                     }
+                    //if (status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && IsCanceledByDriver)
+                    //{
+                    //    ServicePayment UserServesPayment = db.ServicePayment.OrderByDescending(z => z.CreationDate).FirstOrDefault(x => x.PaymentTypeId == (int)LP.WSC.Core.Utilites.ePaymentTypes.COD && x.RegId == delivery.RegID);
+                    //    if (delivery.AmountToCollect > 0 && UserServesPayment != null && UserServesPayment.PaymentStatus == 4 && UserServesPayment.IsConfirmed == true) UpdatePaymentRecord(delivery, UserServesPayment);
+                    //}
                     db.SaveChanges();
                 }
             }
@@ -533,8 +545,9 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                 string OrderDescription = "ActivationType" + ":" + "Digital activation Cash On Delivery" + "MSISDN" + ":" + UserInformation.Booked_Numbers.FirstOrDefault(x => x.IsPrimary == true).BookedNumber + "TotalTransactionAmount" + ":" + delivery.AmountToCollect;
                 LP.WSC.Core.wsPaymentGateWay.PaymentItem[] PaymentItems = new Core.wsPaymentGateWay.PaymentItem[0];
                 Booked_Numbers number = UserInformation.Booked_Numbers.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit);
+                bool ActiveNumber = UserInformation.Booked_Numbers.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
 
-                if (delivery.OperationType != (int)Core.Utilites.OperationType.CustomerHasSIM)//------- Main Account to Activate ------------------------
+                if (!ActiveNumber)//------- Main Account to Activate ------------------------
                 {
                     List<string> ListOfMSISDN = new List<string>();
                     RestClient ConfirmationClient = new RestClient(ConfigurationManager.AppSettings["SCAPIConfirmationURL"]);
@@ -566,6 +579,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
 
                             if (plansCostVatIncluded > 0)
                                 lstpayment.Add(new PaymentItem() { Amount = plansCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION, ExtraDetails = number.BookedNumber });
+                            amount += plansCostVatIncluded;
                         }
                         if (Results.Extras != null && Results.Extras.Count > 0)
                         {
@@ -573,7 +587,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             decimal ExtrasFinalCost = Math.Ceiling((ExtrasCost * multiplier)) / multiplier;
                             decimal ExtrasVATAmount = Math.Ceiling(((ExtrasFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                             decimal ExtrasCostVatIncluded = Math.Ceiling((ExtrasFinalCost + ExtrasVATAmount) * multiplier) / multiplier;
-
+                            amount += ExtrasCostVatIncluded;
                             lstpayment.Add(new PaymentItem() { Amount = ExtrasCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP, ExtraDetails = number.BookedNumber });
 
                         }
@@ -582,7 +596,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
                         decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                         decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
-
+                        amount += NumberCostVatIncluded;
                         if (NumberCostVatIncluded > 0)
                             lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER, ExtraDetails = number.BookedNumber });
 
@@ -591,10 +605,12 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
                         decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                         decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
+                        amount += NumberCostVatIncluded;
                         if (SIMCostVatIncluded > 0)
                             lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
 
                     }
+                    serviceId = (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment;
 
                 }
                 else//------------------------------Sub Accounts to Activate-----------
@@ -667,11 +683,15 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
 
                 if (UserInformation != null)
                 {
+                    //ServicePayment UserServesPayment = db.ServicePayment.OrderByDescending(z => z.CreationDate).FirstOrDefault(x => x.PaymentTypeId == (int)LP.WSC.Core.Utilites.ePaymentTypes.COD && x.RegId == delivery.RegID);
+                    //if (UserServesPayment == null)
+                    //{
                     //--------------------------------------------------Add payment transactions ----------------------------------------------------------------------
-                    PaymentClientResponse paymentLog = Client.LogPayment(UserInformation.AccountNumber + "-" + delivery.ID, LP.WSC.Core.wsPaymentGateWay.eMethodID.COD_PAYMENT, UserInformation.Email, string.Empty, string.Empty, string.Empty, UserInformation.AccountNumber, OrderDescription, lstpayment.ToArray(), string.Empty);
+                    PaymentClientResponse paymentLog = Client.LogPayment(UserInformation.AccountNumber + "-" + delivery.ID, LP.WSC.Core.wsPaymentGateWay.eMethodID.COD_PAYMENT,
+                    UserInformation.Email, string.Empty, string.Empty, string.Empty, UserInformation.AccountNumber, OrderDescription, lstpayment.ToArray(), string.Empty);
 
                     //-------------------------------------------------Add Service Payment ---------------------------------------------------------------------------
-                    if (paymentLog.response.Code==0)
+                    if (paymentLog.response.Code == 0)
                     {
                         var servicePayment = new ServicePayment
                         {
@@ -680,39 +700,119 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             MSISDN = number.BookedNumber,
                             CreationDate = DateTime.Now,
                             RegId = UserInformation.ID,
-                            PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                            PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.COD,
                             Amount = amount,
                             PAYID = paymentLog.PAYID,
                             OrderID = UserInformation.AccountNumber + "-" + delivery.ID,
                             IsConfirmed = true,
                             IsServiceDelivered = true,
-                            PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed
+                            PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed,
+                           
                         };
                         db.ServicePayment.Add(servicePayment);
-                      
-                        if (delivery.OperationType == (int)Core.Utilites.OperationType.CustomerHasSIM)
+                        DeliveryRequest userdeliveryRequest = db.DeliveryRequest.FirstOrDefault(x => x.ID == delivery.ID);
+                        userdeliveryRequest.ServicePaymentId = servicePayment.ID;
+
+                        if (!ActiveNumber)
                         {
-                            number.ServicePayment = servicePayment;
                             var savedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId && x.BookedNumberId == number.ID);
-                            savedPlan.ServicePayment = servicePayment;
+                            if (savedPlan != null)
+                            {
+                                savedPlan.ServicePayment = servicePayment;
+                                number.ServicePayment = servicePayment;
+                               
+                                var vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == number.VanityLevelId);
+                                string commitPeriod = "";
+                                commitPeriod = vanitylevels.CommitPeriod;
+                                DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                                number.CommitReservationTime = DateTime.Now;
+                                number.BookingStatus = 0;
+                                number.ReservationStatus = (int)ReservationType.commit;
+                                number.BookingExpiryDate = commitexpiryDate;
+
+                            }
                         }
-                        else
+
+                        if (FamilyNumbers != null && FamilyNumbers.Count > 0)
                         {
+                            List<VanityLevels> vanitylevels = db.VanityLevels.ToList();
                             List<Booked_Numbers> paidNumbers = db.Booked_Numbers.Where(n => FamilyNumbers.Contains(n.BookedNumber) && n.ReservationStatus == 1 && n.BookingStatus == 0).ToList<Booked_Numbers>();
                             foreach (var paidNumber in paidNumbers)
                             {
                                 paidNumber.ServicePayment = servicePayment;
+                                var vanitylevel = vanitylevels.FirstOrDefault(x => x.Id == paidNumber.VanityLevelId);
+                                string commitPeriod = "";
+                                commitPeriod = vanitylevel.CommitPeriod;
+                                DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                                paidNumber.CommitReservationTime = DateTime.Now;
+                                paidNumber.BookingStatus = 0;
+                                paidNumber.ReservationStatus = (int)ReservationType.commit;
+                                paidNumber.BookingExpiryDate = commitexpiryDate;
                             }
-
                         }
+
+
                         db.SaveChanges();
                     }
                     else
                     {
-                       
-                      LP.WSC.Core.Logs.Logs.IntegrationError("PaymentGetWay-LogPayment", "ErrorCode: " + paymentLog.response.Code + " message: " + paymentLog.response.ErrorMessage);
-                       
+
+                        LP.WSC.Core.Logs.Logs.IntegrationError("PaymentGetWay-LogPayment", "ErrorCode: " + paymentLog.response.Code + " message: " + paymentLog.response.ErrorMessage);
+
                     }
+
+
+                }
+
+            }
+        }
+
+        public DateTime Intervalfun(string resarvationPeriod)
+        {
+            string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
+            string partOne = splitSpace[0];
+            string partTwo = splitSpace[1];
+            string[] splitColonPartOne = partOne.Split(new Char[] { ':' });
+            int MonthS = int.Parse(splitColonPartOne[0]);
+            int DayS = int.Parse(splitColonPartOne[1]);
+
+            string[] splitColonPartTwo = partTwo.Split(new Char[] { ':' });
+            int HourS = int.Parse(splitColonPartTwo[0]);
+            int MinuteS = int.Parse(splitColonPartTwo[1]);
+
+            DateTime ExpiryreservationDate = DateTime.Now;
+            ExpiryreservationDate = DateTime.Now.AddMinutes(MinuteS);
+            ExpiryreservationDate = ExpiryreservationDate.AddHours(HourS);
+            ExpiryreservationDate = ExpiryreservationDate.AddDays(DayS);
+            ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
+
+            return ExpiryreservationDate;
+        }
+        private void UpdatePaymentRecord(DeliveryRequest delivery, ServicePayment UserServesPaymentRecord)
+        {
+            using (PaymentGateWayAPIs Client = new PaymentGateWayAPIs())
+            {
+
+                WSCEntities db = new WSCEntities();
+
+                //ServicePayment UserServesPayment = db.ServicePayment.OrderByDescending(z => z.CreationDate).FirstOrDefault(x => x.PaymentTypeId == (int)LP.WSC.Core.Utilites.ePaymentTypes.COD && x.RegId == delivery.RegID);
+                if (UserServesPaymentRecord != null)
+                {
+                    //UserSelectedPlan userplan = db.UserSelectedPlan.FirstOrDefault(x => x.ServicePaymentId == UserServesPaymentRecord.ID);
+                    //if (userplan != null)
+                    //{
+                    //    userplan.ServicePaymentId = null;
+                    //}
+
+                    bool updatePaymentLog = Client.UpdatePaymentStatus(UserServesPaymentRecord.PaymentTransactionId ?? 0, LP.WSC.Core.wsPaymentGateWay.PaymentStatus.AuthorisedAndCancelled, UserServesPaymentRecord.PAYID, 0, "COD-Refound", "COD-Refound");
+                    if (updatePaymentLog)
+                    {
+                        UserServesPaymentRecord.IsConfirmed = false;
+                        UserServesPaymentRecord.PaymentStatus = 7;
+                        //db.ServicePayment.Remove(UserServesPaymentRecord);
+                    }
+
+                    db.SaveChanges();
 
                 }
 

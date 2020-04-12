@@ -78,4 +78,19 @@ namespace LP.WSC.Micro.DataContact.RechargeAccountBalance
         [DataMember]
         public string OrderID { get; set; }
     }
+
+    [DataContract]
+    [Serializable]
+    public class OnlineOneOffConfirmationResponse : ReturnResponse
+    {
+        [DataMember]
+        public double RechargeAmount { set; get; }
+
+        [DataMember]
+        public double RechargeAmountWithVat { get; set; }
+
+        [DataMember]
+        public double Balance { get; set; }
+    }
+   
 }

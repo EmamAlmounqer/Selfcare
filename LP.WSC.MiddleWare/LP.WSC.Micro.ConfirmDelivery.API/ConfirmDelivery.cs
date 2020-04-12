@@ -38,6 +38,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
         private static Boolean AllowedCOD = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedCOD"]);
         public string PackageDescription = string.Empty;
         public string PackageName = string.Empty;
+        public decimal AmountToCollect = 0;
 
         public ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, int regId, string email, bool customerHasSIM, out string Response_Code)
         {
@@ -184,7 +185,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
 
                         System.Diagnostics.Stopwatch sw_Bookings = System.Diagnostics.Stopwatch.StartNew();
 
-                        BookingsResponseobj = Client.Bookings(product_id, longitude, latitude, navigationInstruction, mobileNumber, regId, email, customerName, operation, booking.ID, SaveDeliveryRequestId, CustomerID, PackageDescription, PackageName, out TripInformationResponseobj);
+                        BookingsResponseobj = Client.Bookings(product_id, longitude, latitude, navigationInstruction, mobileNumber, regId, email, customerName, operation, booking.ID, SaveDeliveryRequestId, CustomerID, PackageDescription, PackageName, AmountToCollect, out TripInformationResponseobj);
 
                         sw_Bookings.Stop();
 
@@ -501,8 +502,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     db.DeliveryRequest.Add(SaveDeliveryRequest);
                     db.SaveChanges();
                     //--------------------------------------------------------- getting the pending reservation for the Customer if he Ask for delivery for sub Accounts ---------------------------------------------------------
-
-                    if (customerHasSIM)
+                    bool CustomerHasSIM = db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)ReservationType.commit);
+                    if (CustomerHasSIM)
                     {
                         List<string> ListOfMSISDN = new List<string>();
                         List<FamilyBookedNumber> Results;
@@ -572,7 +573,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     }
 
                     //--------------------------------------------------------New Change for adding the Amount To Collegt in the Delivery request for COD ----------------------------------
-                    if (!customerHasSIM && AllowedCOD)
+                    if (!CustomerHasSIM && AllowedCOD)
                     {
                         List<string> ListOfMSISDN = new List<string>();
                         ConfirmationResponse Results;
@@ -594,35 +595,13 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                         {
                             Results = Newtonsoft.Json.JsonConvert.DeserializeObject<ConfirmationResponse>(ConfirmationResponse.Content);
                             SaveDeliveryRequest.AmountToCollect = Results.TotalAmountVatIncluded;
+                            if (Results.isPlanPaid) AmountToCollect = 0;
+                            else AmountToCollect = Results.TotalAmountVatIncluded;
+
+                            Booked_Numbers userbookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == 1));
+                            if (userbookednumber != null) userbookednumber.DeliveryRequestId = SaveDeliveryRequest.ID;
                         }
                         db.SaveChanges();
-                    }
-                    else if (customerHasSIM && AllowedCOD)
-                    {
-                        
-                            List<string> ListOfMSISDN = new List<string>();
-                            ConfirmationResponse Results;
-                            //call pendingResirvation Api to get the Number That not Deliverd 
-
-                            RestClient ConfirmationClient = new RestClient(ConfigurationManager.AppSettings["SCAPIConfirmationURL"]);
-                            RestRequest ConfirmationRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
-                            ConfirmationRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                            ConfirmationRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                            ConfirmationRequest.AddHeader("Content-Type", "application/json");
-                            ConfirmationRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                            ConfirmationRequest.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-                            ConfirmationRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                            ConfirmationRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                            ConfirmationRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-
-                            IRestResponse ConfirmationResponse = ConfirmationClient.Execute(ConfirmationRequest);
-                            if (ConfirmationResponse.IsSuccessful)
-                            {
-                                Results = Newtonsoft.Json.JsonConvert.DeserializeObject<ConfirmationResponse>(ConfirmationResponse.Content);
-                                SaveDeliveryRequest.AmountToCollect = Results.TotalAmountVatIncluded;
-                            }
-                            db.SaveChanges();
-                        
                     }
                     else
                     {
@@ -648,6 +627,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                         {
                             Results = Newtonsoft.Json.JsonConvert.DeserializeObject<CartSummary>(ConfirmationResponse.Content);
                             SaveDeliveryRequest.AmountToCollect = Results.Payment.PaymnetAmount;
+
+                            AmountToCollect = Results.Payment.PaymnetAmount;
                         }
                         db.SaveChanges();
                     }

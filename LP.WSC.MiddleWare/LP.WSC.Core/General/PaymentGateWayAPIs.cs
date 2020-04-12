@@ -394,7 +394,8 @@ namespace LP.WSC.Core.General
         #endregion ------------------------------- Methods :: RefundByCreditCard -------------------------------
         #region ------------------------------- Methods :: LogPayment -------------------------------
 
-        public PaymentClientResponse LogPayment(string orderID, LP.WSC.Core.wsPaymentGateWay.eMethodID paymentMetodID, string email, string cardBrand, string cardNo, string alias, string uid, string orderDescription, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string callbackData)
+        public PaymentClientResponse LogPayment(string orderID, LP.WSC.Core.wsPaymentGateWay.eMethodID paymentMetodID, string email, string cardBrand, string cardNo, string alias, string uid, 
+            string orderDescription, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string callbackData)
         {
             try
             {
@@ -678,7 +679,27 @@ namespace LP.WSC.Core.General
             return response;
         }
 
-
+        public bool UpdatePaymentStatus(int paymentTransactionID, LP.WSC.Core.wsPaymentGateWay.PaymentStatus statusID , string paymentID , int errorID , string errorDesc , string PResponse)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.UpdatePaymentStatus(paymentTransactionID, statusID, paymentID, errorID, errorDesc, PResponse);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.UpdatePaymentStatus, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return false;
+            }
+        }
 
         public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatuses(int[] creditCardIDs, string uid, DateTime fromDate, System.DateTime toDate)
         {
@@ -828,6 +849,9 @@ namespace LP.WSC.Core.General
             }
             return paymenttransactions;
         }
+
+
+       
 
 
         #region Method :: GetValue

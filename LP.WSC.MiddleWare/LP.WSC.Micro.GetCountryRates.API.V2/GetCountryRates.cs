@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 
-namespace LP.WSC.Micro.GetCountryRates.API
+namespace LP.WSC.Micro.GetCountryRates.API.V2
 {
     public class GetCountryRates
     {
@@ -46,13 +46,13 @@ namespace LP.WSC.Micro.GetCountryRates.API
             {
                 ResultCode resultCode;
                 CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
-                AvailableService = client.GetServices(new ServiceRequest { ProductCode = DefaultProduct, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RoamingPAYG } }, out resultCode);
+                AvailableService = client.GetServices(new ServiceRequest { /*ProductCode = DefaultProduct,*/ ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RoamingPAYG, eServiceChargingType.InternationalPAYG } }, out resultCode);
             }
             var OutgoingintlCountry = CountriesWithOperators.FirstOrDefault(x => x.CountryCodeISO3 == iso3);
             if (OutgoingintlCountry != null)
             {
-                var OutgoingintlCallPricing = AvailableService.FirstOrDefault(x => x.ServiceType == eServiceType.VOICE_OUT_ROM && OutgoingintlCountry.ZoneIds.Any(z => x.ZoneIds.Contains(z)));
-                var OutgoingintlSmsPricing = AvailableService.FirstOrDefault(x => x.ServiceType == eServiceType.SMS_ROM && x.RoamingRateType == "5" && OutgoingintlCountry.ZoneIds.Any(z => x.ZoneIds.Contains(z)));
+                var OutgoingintlCallPricing = AvailableService.FirstOrDefault(x => x.ServiceType == eServiceType.VOICE_INT && OutgoingintlCountry.ZoneIds.Any(z => x.ZoneIds.Contains(z)));
+                var OutgoingintlSmsPricing = AvailableService.FirstOrDefault(x => x.ServiceType == eServiceType.SMS_INT && x.RoamingRateType == "5" && OutgoingintlCountry.ZoneIds.Any(z => x.ZoneIds.Contains(z)));
 
                 if (OutgoingintlCallPricing != null)
                 {
@@ -76,7 +76,7 @@ namespace LP.WSC.Micro.GetCountryRates.API
                     {
                         Amount = (float)OutgoingintlSmsPricing?.Cost,
                         Currency = OutgoingintlSmsPricing?.Currency,
-                        Unit = GetUnit(OutgoingintlSmsPricing?.Unit)
+                        Unit = GetUnit(eMeasurementUnit.SMSs)
                     };
                 }
             }
@@ -202,7 +202,7 @@ namespace LP.WSC.Micro.GetCountryRates.API
             {
                 ResultCode resultCode;
                 CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
-                AvailableService = client.GetServices(new ServiceRequest { ProductCode = DefaultProduct, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RoamingPAYG } }, out resultCode);
+                AvailableService = client.GetServices(new ServiceRequest { /*ProductCode = DefaultProduct,*/ ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RoamingPAYG, eServiceChargingType.InternationalPAYG } }, out resultCode);
             }
 
             var outgoingintlCountries = CountriesWithOperators.ToList();
@@ -231,8 +231,8 @@ namespace LP.WSC.Micro.GetCountryRates.API
                 //---------------------------------------------------------------------------------------------------
                 foreach (var outgoingintlCountry in outgoingintlCountries)
                 {
-                    var OutgoingintlCallPricing = AvailableService.FirstOrDefault(x => x.ServiceType == eServiceType.VOICE_OUT_ROM && outgoingintlCountry.ZoneIds.Any(z => x.ZoneIds.Contains(z)));
-                    var OutgoingintlSmsPricing = AvailableService.FirstOrDefault(x => x.ServiceType == eServiceType.SMS_ROM && x.RoamingRateType == ((int)eRomingState.Sending_SMS).ToString() && outgoingintlCountry.ZoneIds.Any(z => x.ZoneIds.Contains(z)));
+                    var OutgoingintlCallPricing = AvailableService.FirstOrDefault(x => x.ServiceType == eServiceType.VOICE_INT && outgoingintlCountry.ZoneIds.Any(z => x.ZoneIds.Contains(z)));
+                    var OutgoingintlSmsPricing = AvailableService.FirstOrDefault(x => x.ServiceType == eServiceType.SMS_INT && x.RoamingRateType == ((int)eRomingState.Sending_SMS).ToString() && outgoingintlCountry.ZoneIds.Any(z => x.ZoneIds.Contains(z)));
 
                     if (OutgoingintlCallPricing != null)
                     {
@@ -265,7 +265,7 @@ namespace LP.WSC.Micro.GetCountryRates.API
                         {
                             Amount = (float)OutgoingintlSmsPricing?.Cost,
                             Currency = OutgoingintlSmsPricing?.Currency,
-                            Unit = GetUnit(OutgoingintlSmsPricing?.Unit)
+                            Unit = GetUnit(eMeasurementUnit.SMSs)
                         };
                     }
                     else
@@ -371,6 +371,8 @@ namespace LP.WSC.Micro.GetCountryRates.API
         {
             if (unit == eMeasurementUnit.Minutes)
                 return "min";
+            if (unit == eMeasurementUnit.MilliSeconds)
+                return "min";
             if (unit == eMeasurementUnit.SMSs)
                 return "sms";
             return unit?.ToString().ToLower();
@@ -464,11 +466,11 @@ namespace LP.WSC.Micro.GetCountryRates.API
             List<Core.ExternalProductAPIs.Country> CountriesWithOperators = null;
             using (POPlanServices client = new POPlanServices())
             {
-                
+
                 ResultCode resultCode;
                 CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
                 AvailableService = client.GetServices(new ServiceRequest { ProductCode = DefaultProduct, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RoamingPAYG } }, out resultCode);
-               
+
             }
 
             var outgoingintlCountries = CountriesWithOperators.ToList();
@@ -694,13 +696,14 @@ namespace LP.WSC.Micro.GetCountryRates.API
                             ZoneIds.AddRange(Service.ZoneIds);
                             RoamingPLans.Add(RoamingPLan);
                         }
+                        List<int> DZoneIds = ZoneIds.Distinct().ToList();
                         RoamingPack = new InternationalPack
                         {
                             Code = PredefinedPlan.PredefinedPlanNameEn,
                             Validity = PredefinedPlan.Validity.ToWSCFormat(),
                             Price = PredefinedPlan.PlanPrice.TotalCost,
-                            ZonesIDs = ZoneIds.Distinct().ToList(),
-                            Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
+                            ZonesIDs = DZoneIds,
+                            Countries = zones.Where(x => DZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).Distinct().ToList(),
                             Services = RoamingPLans
 
                         };
@@ -844,7 +847,7 @@ namespace LP.WSC.Micro.GetCountryRates.API
             }
         }
 
-        public SubscripeInternationalResponse subscription(string packCode, string CountryCode, out string responseCode)
+        public SubscripeInternationalResponse subscription(string packCode, string CountryCode, string MSISDN, out string responseCode)
         {
             List<int> PlanID = new List<int>();
             //PlanID = PlanID.Distinct().ToList();
@@ -853,28 +856,35 @@ namespace LP.WSC.Micro.GetCountryRates.API
             List<PredefinedPlan> PredefinedPlanList = new List<PredefinedPlan>();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             SubscripeInternationalResponse Results = new SubscripeInternationalResponse();
-            string MSISDN = null;
-            using (WSCEntities db = new WSCEntities())
+            string PrimaryMSISDN = null;
+            if (MSISDN == null)
             {
-                MSISDN = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber;
-                if (MSISDN == null)
+                using (WSCEntities db = new WSCEntities())
                 {
-                    Results.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
-                    responseCode = "-2";
-                    return Results;
+                    PrimaryMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true).BookedNumber;
+                    if (PrimaryMSISDN == null)
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
+                        responseCode = "-2";
+                        return Results;
+                    }
                 }
+
+                MSISDN = PrimaryMSISDN;
             }
+
+
 
             List<int> PakegIds = new List<int>() { (int)PackageTypeID.Roming, (int)PackageTypeID.International };
 
             using (POPlanServices subscriptionclient = new POPlanServices())
             {
-                PredefinedPlanList = subscriptionclient.GetPredefinedPlans(new ServiceRequest { PackageTypeIDs = PakegIds, ProductCode = subscriptionclient.GetProductCode(regId) }, out resultCode);
+                PredefinedPlanList = subscriptionclient.GetPredefinedPlans(new ServiceRequest { PackageTypeIDs = PakegIds, ProductCode = subscriptionclient.GetProductCodeByMSISDN(regId, MSISDN) }, out resultCode);
                 PredefinedPlan _predefinedPlan = PredefinedPlanList.FirstOrDefault(x => x.PredefinedPlanNameEn == packCode);
                 PlanID = _predefinedPlan.ServiceList.Select(x => x.Id).ToList();
 
-                List<PaymentHistory> subscription = subscriptionclient.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { ProductCode = subscriptionclient.GetProductCode(regId), MSISDN = MSISDN }, ProcessAction = eProcessAction.DirectSubscribe, ServiceIds = PlanID, SkipSpendLimit = false, paymentMethod = Core.POPlanServices.ePaymentMethod.Wallet, CountryCode = CountryCode ?? null }, out resultCode);
-                if (resultCode.ErrorCode == "0")
+                List<PaymentHistory> subscription = subscriptionclient.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { ProductCode = subscriptionclient.GetProductCodeByMSISDN(regId, MSISDN), MSISDN = MSISDN }, ProcessAction = eProcessAction.DirectSubscribe, ServiceIds = PlanID, SkipSpendLimit = false, paymentMethod = Core.POPlanServices.ePaymentMethod.Wallet, CountryCode = CountryCode ?? null }, out resultCode);
+                if (resultCode.ErrorCode == "000")
                 {
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     responseCode = "000";
@@ -889,6 +899,23 @@ namespace LP.WSC.Micro.GetCountryRates.API
 
             }
 
+        }
+
+        private string UnitMaping(eMeasurementUnit unit)
+        {
+            if (unit == eMeasurementUnit.MilliSeconds)
+            {
+                return "milliseconds";
+            }
+            else if (unit == eMeasurementUnit.SMSs)
+            {
+                return "sms";
+            }
+            else if (unit == eMeasurementUnit.BYTES)
+            {
+                return "bytes";
+            }
+            return string.Empty;
         }
     }
 }

@@ -67,6 +67,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             RegisterCreditCardWithVerificationResults CreditCard = new RegisterCreditCardWithVerificationResults();
             using (WSCEntities db = new WSCEntities())
             {
+                var paymentgateway = new PaymentGateWayAPIs();
                 string BookedNumber = string.Empty;
                 Registration userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
                 Booked_Numbers number = userReg.Booked_Numbers.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit);
@@ -75,9 +76,27 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     BookedNumber = number.BookedNumber;
                     HttpClientContext.Add("BookedNumber", BookedNumber);
                 }
-                UserCreditCard credit = db.UserCreditCard.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
+                ////////////////////////////////////////////////////////Extra Check If the user try to register credit card already registered for him ////////////////////////////////////////////////////////////////////////////////////////////
+                var newCard = paymentgateway.GetSavedCard(ALIAS, eCardBy.Alias);
+                List<UserCreditCard> RegisterdCreditCard = db.UserCreditCard.Where(p => p.RegID == regId && p.IsActive).ToList();
+                if (newCard.response.IsSuccess == true && RegisterdCreditCard.Count > 0 && RegisterdCreditCard != null)
+                {
+                    foreach (var creditcard in RegisterdCreditCard)
+                    {
+                        var CurrentCard = paymentgateway.GetCreditCardInfo(creditcard.CreditID);
+
+                        if (CurrentCard.CARDNO == newCard.CARDNO && newCard.ExpiryDate == CurrentCard.ExpiryDate)
+                        {
+
+                            responseCode = ResponseCode.Thecardisalreadyinuse;
+                            return CreditCard;
+                        }
+                    }
+                }
+                //-------------------------------------------------------------------------------------------------------------------------------------------------
+                UserCreditCard credit = db.UserCreditCard.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == regId && p.IsActive /*&& p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort*/);
                 int currentCreditCardId = credit != null ? credit.CreditID : -99;
-                var paymentgateway = new PaymentGateWayAPIs();
+
                 var paymentresponse = paymentgateway.RegisterCreditCardWithVerification(currentCreditCardId, ALIAS, "-1", "", customerName, "", userReg.Email, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + BookedNumber, userReg.AccountNumber, ChannelID);
                 LPLogger.Information("STATUS=" + paymentresponse.STATUS ?? "STATUS is empty,error=" + paymentresponse.NCERRORPLUS ?? string.Empty);
                 var servicePayment = new ServicePayment
@@ -112,6 +131,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 responseCode = ResponseCode.TheCreditCardIsNotEligibile;
                                 return new RegisterCreditCardWithVerificationResults();
                             }
+
+
                         }
                         paymentgateway.ConfirmPaymentByOrderId(paymentresponse.orderID);
                         Booked_Numbers bookednumbers = db.Booked_Numbers.FirstOrDefault(c => c.RegId == regId && c.ReservationStatus == 3 && c.BookingStatus == 1);
@@ -129,18 +150,42 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         responseCode = ResponseCode.Success;
                         CreditCard.OrderID = paymentresponse.orderID;
                         CreditCard.Note = string.Empty;
+                        bool IsDefaultForTopUp = false;
+                        bool IsDefultforRecurringPayment = false;
                         //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
                         int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(paymentresponse.CreditCardId);
                         if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
+                        if (credit == null) IsDefaultForTopUp = true;
+                        if (credit == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;
+
+                        if (newCard.response.IsSuccess != true)
+                        {
+                            foreach (var usercreditcard in RegisterdCreditCard)
+                            {
+                                var CurrentCard = paymentgateway.GetCreditCardInfo(usercreditcard.CreditID);
+
+                                if (CurrentCard.CARDNO == CardInfo.CARDNO && CardInfo.ExpiryDate == CurrentCard.ExpiryDate)
+                                {
+
+                                    responseCode = ResponseCode.Thecardisalreadyinuse;
+                                    return CreditCard;
+                                }
+                            }
+                        }
                         //-----------------------------------------------------------------------------------------------------------------
+                        int _PaymentType = 0;
+                        if (CardInfo.CardType != "ApplePay") _PaymentType = (int)ePaymentTypes.CreditCardPayfort;
+                        else _PaymentType = (int)ePaymentTypes.ApplePay;
                         UserCreditCard Newcredit = new UserCreditCard
                         {
                             CreditID = paymentresponse.CreditCardId,
                             RegID = regId,
                             IsActive = true,
-                            PaymentType = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                            PaymentType = _PaymentType,
                             CreationDate = DateTime.Now,
-                            SupportRecurringPayment = SupportRecurringPayment
+                            SupportRecurringPayment = SupportRecurringPayment,
+                            IsDefaultForTopUp = IsDefaultForTopUp,
+                            IsDefultforRecurringPayment = IsDefultforRecurringPayment
 
                         };
 
@@ -161,13 +206,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         //}
                         //else
                         //{
-                            if (userReg.ChannelID.ToUpper() == "DST")
-                            {
-                                if (number.PromotionID != null)
-                                    HttpClientContext.Add("ResponseCode", "12");
-                                else
-                                    HttpClientContext.Add("ResponseCode", "11");
-                            }
+                        if (userReg.ChannelID.ToUpper() == "DST")
+                        {
+                            if (number.PromotionID != null)
+                                HttpClientContext.Add("ResponseCode", "12");
+                            else
+                                HttpClientContext.Add("ResponseCode", "11");
+                        }
                         //}
                         CreditCardInfo CreditCardInfo = GetCreditCardInfo(userReg.ID);
                         if (CreditCardInfo != null)
@@ -184,6 +229,21 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (db.UserCreditCard.Where(x => x.RegID == regId).Count() >= 1)
                         {
                             HttpClientContext.Add("ResponseCode", "10");//ReplaceCreditCard
+                        }
+                        if (newCard.response.IsSuccess != true)
+                        {
+                            var CardInfo = paymentgateway.GetCreditCardInfo(paymentresponse.CreditCardId);
+                            foreach (var usercreditcard in RegisterdCreditCard)
+                            {
+                                var CurrentCard = paymentgateway.GetCreditCardInfo(usercreditcard.CreditID);
+
+                                if (CurrentCard.CARDNO == CardInfo.CARDNO && CardInfo.ExpiryDate == CurrentCard.ExpiryDate)
+                                {
+
+                                    responseCode = ResponseCode.Thecardisalreadyinuse;
+                                    return CreditCard;
+                                }
+                            }
                         }
                         responseCode = ResponseCode.WaitingPaymentIdentification;
                         CreditCard.HTML_ANSWER = paymentresponse.HTML_ANSWER;
@@ -415,7 +475,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         return CreditCard;
                     }
                     int currentCreditCardId = -99;
-                    UserCreditCard credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
+                    UserCreditCard credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive /*&& p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort*/);
                     if (credit != null)
                     {
                         currentCreditCardId = credit.CreditID;
@@ -511,7 +571,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 var paymenttransaction = db.ServicePayment.OrderByDescending(p => p.ID).FirstOrDefault(x => x.PaymentTransactionId == payment.ID);
                                 if (cardid.ID != 0)
                                 {
-                                    var oldCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == (int)paymenttransaction.RegId && x.IsActive && x.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
+                                    var oldCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == (int)paymenttransaction.RegId && x.IsActive /*&& x.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort*/);
                                     Registration user = db.Registration.FirstOrDefault(p => p.ID == (int)paymenttransaction.RegId);
                                     Booked_Numbers bookednumber = user.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                                     UserSelectedPlan userselectedplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == servicePayment.RegId);
@@ -1092,7 +1152,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         BookedNumber = number.BookedNumber;
                         HttpClientContext.Add("BookedNumber", BookedNumber);
                     }
-                    UserCreditCard credit = db.UserCreditCard.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
+                    UserCreditCard credit = db.UserCreditCard.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == regId && p.IsActive /*&& p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort*/);
                     int currentCreditCardId = credit != null ? credit.CreditID : -99;
 
                     var lstpayment = new List<PaymentItem>();
@@ -1158,9 +1218,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         responseCode = ResponseCode.Success;
                         CreditCard.OrderID = paymentresponse.OrderId;
                         CreditCard.Note = string.Empty;
+                        bool IsDefaultForTopUp = false;
+                        bool IsDefultforRecurringPayment = false;
+
                         //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
                         int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(paymentresponse.CARD_ID);
                         if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
+                        if (credit == null) IsDefaultForTopUp = true;
+                        if (credit == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;
                         //-----------------------------------------------------------------------------------------------------------------
 
                         UserCreditCard Newcredit = new UserCreditCard
@@ -1170,7 +1235,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             IsActive = true,
                             PaymentType = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
                             CreationDate = DateTime.Now,
-                            SupportRecurringPayment = SupportRecurringPayment
+                            SupportRecurringPayment = SupportRecurringPayment,
+                            IsDefaultForTopUp = IsDefaultForTopUp,
+                            IsDefultforRecurringPayment = IsDefultforRecurringPayment
+
                         };
 
                         db.UserCreditCard.Add(Newcredit);
@@ -1307,6 +1375,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             {
                                 db.Threshold.Where(x => x.RegId == regId && x.CardId == CardToRemove.CreditID && x.IsActive == 1).ToList().ForEach(x => { x.IsActive = 1; x.LastUpdate = DateTime.Now; x.CardId = CreditCard.ID; });
                             }
+                            db.SaveChanges();
                             return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
                         }
                         else
@@ -1325,6 +1394,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                         }
 
                                     }
+                                    db.SaveChanges();
                                     return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
 
                                 }
@@ -1352,7 +1422,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     }
 
                                 }
-
+                                db.SaveChanges();
                             }
                             else
                             {
@@ -1382,7 +1452,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             var paymentgateway = new PaymentGateWayAPIs();
             PaymentMethodsResponse Results = new PaymentMethodsResponse();
             Results.PaymentMethods = new List<PaymentMethod>();
-            PaymentMethod _paymentmethode = new PaymentMethod();
+            //PaymentMethod _paymentmethode = new PaymentMethod();
             using (WSCEntities db = new WSCEntities())
             {
                 List<UserCreditCard> UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).ToList();
@@ -1390,18 +1460,20 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 {
                     foreach (var Paymentmethod in UserPaymentMethod)
                     {
-                       
-                      
+                        PaymentMethod _paymentmethode = new PaymentMethod();
+                        string _method = null;
                         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
+                        if (creditCard.CardType != "ApplePay") _method = "CreditCard";
+                        else _method = ePaymentTypes.ApplePay.ToString();
                         DateTime ExpiryDate = DateTime.Parse(creditCard.ExpiryDate);
                         int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(Paymentmethod.CreditID);
                         if (AllowedRecurringPayment == 0) DefultforRecurringPayment = true;
                         _paymentmethode.IsDefaultForNonRecurring = Paymentmethod.IsDefaultForTopUp;
                         _paymentmethode.IsDefultforRecurringPayment = Paymentmethod.IsDefultforRecurringPayment ?? false;
                         _paymentmethode.info = "";
-                        _paymentmethode.method = creditCard.CardType;//Enum.GetName(typeof(eMethodID), Paymentmethod.PaymentType); 
+                        _paymentmethode.method = _method;//Enum.GetName(typeof(eMethodID), Paymentmethod.PaymentType); 
                         _paymentmethode.ExpiryDate = ExpiryDate.ToWSCFormat();
-                        _paymentmethode.SupportRecurringPayment = Paymentmethod.SupportRecurringPayment??false;
+                        _paymentmethode.SupportRecurringPayment = Paymentmethod.SupportRecurringPayment ?? false;
                         _paymentmethode.Id = Paymentmethod.CreditID;
                         _paymentmethode.CARDNO = creditCard.CARDNO;
                         _paymentmethode.HolderName = creditCard.HolderName;
@@ -1570,6 +1642,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     }
 
                     RegisterPaymentRequest paymentRequest = new RegisterPaymentRequest();
+                    paymentRequest.Apple_Header = new AppleHeader();
+                    paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
                     paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
                     paymentRequest.Apple_Data = apple_data;
                     paymentRequest.Apple_Signature = apple_signature;

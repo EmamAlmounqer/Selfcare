@@ -3755,7 +3755,8 @@ namespace LP.WSC.Core.Utilites
         CreditCardPayfort = 1,
         Shop = 2,
         CreditCardPayPal = 3,
-        ApplePay = 4
+        ApplePay = 4,
+        COD=5
 
     }
 

@@ -1419,6 +1419,18 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeliveryCommunicator/IsTripEnded", ReplyAction="http://tempuri.org/IDeliveryCommunicator/IsTripEndedResponse")]
         System.Threading.Tasks.Task<bool> IsTripEndedAsync(string bookingId, int regId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeliveryCommunicator/UpdateDeliveryRequest", ReplyAction="http://tempuri.org/IDeliveryCommunicator/UpdateDeliveryRequestResponse")]
+        void UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeliveryCommunicator/UpdateDeliveryRequest", ReplyAction="http://tempuri.org/IDeliveryCommunicator/UpdateDeliveryRequestResponse")]
+        System.Threading.Tasks.Task UpdateDeliveryRequestAsync(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeliveryCommunicator/IsTripCompleted", ReplyAction="http://tempuri.org/IDeliveryCommunicator/IsTripCompletedResponse")]
+        bool IsTripCompleted(string bookingId, int regId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDeliveryCommunicator/IsTripCompleted", ReplyAction="http://tempuri.org/IDeliveryCommunicator/IsTripCompletedResponse")]
+        System.Threading.Tasks.Task<bool> IsTripCompletedAsync(string bookingId, int regId);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1468,10 +1480,13 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=13)]
         public string PackageName;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=14)]
+        public decimal AmountToCollect;
+        
         public BookingsRequest() {
         }
         
-        public BookingsRequest(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, string CustomerID, string PackageDescription, string PackageName) {
+        public BookingsRequest(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, string CustomerID, string PackageDescription, string PackageName, decimal AmountToCollect) {
             this.product_id = product_id;
             this.longitude = longitude;
             this.latitude = latitude;
@@ -1486,6 +1501,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator {
             this.CustomerID = CustomerID;
             this.PackageDescription = PackageDescription;
             this.PackageName = PackageName;
+            this.AmountToCollect = AmountToCollect;
         }
     }
     
@@ -1549,7 +1565,23 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator {
             return base.Channel.Bookings(request);
         }
         
-        public LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, string CustomerID, string PackageDescription, string PackageName, out LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse TripInformation) {
+        public LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.BookingsResponse Bookings(
+                    int product_id, 
+                    double longitude, 
+                    double latitude, 
+                    string NavigationInstruction, 
+                    string MobileNumber, 
+                    int RegId, 
+                    string email, 
+                    string customerName, 
+                    int operation, 
+                    int bookingId, 
+                    int SaveDeliveryRequestId, 
+                    string CustomerID, 
+                    string PackageDescription, 
+                    string PackageName, 
+                    decimal AmountToCollect, 
+                    out LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse TripInformation) {
             LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.BookingsRequest inValue = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.BookingsRequest();
             inValue.product_id = product_id;
             inValue.longitude = longitude;
@@ -1565,6 +1597,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator {
             inValue.CustomerID = CustomerID;
             inValue.PackageDescription = PackageDescription;
             inValue.PackageName = PackageName;
+            inValue.AmountToCollect = AmountToCollect;
             LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.BookingsResponse1 retVal = ((LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.IDeliveryCommunicator)(this)).Bookings(inValue);
             TripInformation = retVal.TripInformation;
             return retVal.BookingsResult;
@@ -1620,6 +1653,22 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator {
         
         public System.Threading.Tasks.Task<bool> IsTripEndedAsync(string bookingId, int regId) {
             return base.Channel.IsTripEndedAsync(bookingId, regId);
+        }
+        
+        public void UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected) {
+            base.Channel.UpdateDeliveryRequest(deliverybookingID, status, eta, Longitude, Latitude, CancellationReason, CODAmountCollected);
+        }
+        
+        public System.Threading.Tasks.Task UpdateDeliveryRequestAsync(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected) {
+            return base.Channel.UpdateDeliveryRequestAsync(deliverybookingID, status, eta, Longitude, Latitude, CancellationReason, CODAmountCollected);
+        }
+        
+        public bool IsTripCompleted(string bookingId, int regId) {
+            return base.Channel.IsTripCompleted(bookingId, regId);
+        }
+        
+        public System.Threading.Tasks.Task<bool> IsTripCompletedAsync(string bookingId, int regId) {
+            return base.Channel.IsTripCompletedAsync(bookingId, regId);
         }
     }
 }

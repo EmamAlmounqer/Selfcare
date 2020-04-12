@@ -19,12 +19,14 @@ using LP.WSC.Core.POPlanServices;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.Utilites;
+using LP.WSC.Micro.NBO.DeliveryInformation;
+
 
 namespace LP.WSC.Micro.Activation.V2.API
 {
     public class ActivationOperation : OperationBase
     {
-        private static string _confirmationAPIURL = ConfigurationManager.AppSettings["ConfirmationAPIURL"];
+        private static string _confirmationAPIURL = ConfigurationManager.AppSettings["ConfirmationAPIURLFull"];
         private static string _creditCardInfoAPIURL = ConfigurationManager.AppSettings["CreditCardInfoAPIURL"];
         private static int ExpectedTimeOfDelivery = Convert.ToInt32(ConfigurationManager.AppSettings["ExpectedTimeOfDeliveryInMin"]);
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
@@ -1530,17 +1532,20 @@ namespace LP.WSC.Micro.Activation.V2.API
 
                     using (WSCEntities db = new WSCEntities())
                     {
-                        bool IsTripEnded = false;
-                        DeliveryCommunicator.TripInformationResponse tripInfo = new DeliveryCommunicator.TripInformationResponse();
+                        bool IsTripCompleted = false;
+                        LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
                         DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
+
                         using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
                         {
-                            if (delivery != null && delivery.RequestDateTime.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now)
+                            if (delivery != null /*&& delivery.RequestDateTime.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now*/)
                                 if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID))
                                 {
                                     try
                                     {
-                                        IsTripEnded = Client.IsTripEnded(delivery.CareemBookingID, regId);
+
+
+                                        IsTripCompleted = Client.IsTripCompleted(delivery.CareemBookingID, regId);
                                         tripInfo = Client.GetTripInformation(delivery.CareemBookingID, regId);
                                     }
                                     catch (Exception ex)
@@ -1548,6 +1553,8 @@ namespace LP.WSC.Micro.Activation.V2.API
                                         delivery = null;
                                         LP.WSC.Core.Logs.Logs.Error(ex, null);
                                     }
+
+
                                 }
                         }
 
@@ -1556,12 +1563,48 @@ namespace LP.WSC.Micro.Activation.V2.API
                         {
                             isPlansPaid = db.ServicePayment.Any(x => x.ID == ifUserHadServicePaymentId.ServicePaymentId && x.IsConfirmed == true);
                         }
+
+                        if (!isPlansPaid && delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID) && IsTripCompleted)
+                        {
+                            try
+                            {
+                                string Results;
+                                LP.WSC.Micro.NBO.DeliveryInformation.API.DeliveryInformation clent = new NBO.DeliveryInformation.API.DeliveryInformation();
+                                clent.GetDeliverSIMTripTracking(delivery.CareemBookingID, regId, out Results);
+                                isPlansPaid = true;
+                            }
+                            catch (Exception ex)
+                            {
+                                delivery = null;
+                                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                            }
+
+                        }
+                        //--------------------------------------in case of delivery canceled
+                        //if (isPlansPaid && delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID) && tripInfo.status == "CANCELED")
+                        //{
+                        //    try
+                        //    {
+                        //        string Results;
+                        //        LP.WSC.Micro.NBO.DeliveryInformation.API.DeliveryInformation clent = new NBO.DeliveryInformation.API.DeliveryInformation();
+                        //        clent.GetDeliverSIMTripTracking(delivery.CareemBookingID, regId, out Results);
+                        //        //isPlansPaid = true;
+                        //    }
+                        //    catch (Exception ex)
+                        //    {
+                        //        delivery = null;
+                        //        LP.WSC.Core.Logs.Logs.Error(ex, null);
+                        //    }
+
+                        //}
+
+
                         ListOfFulfillmentPreRequisites = db.FulfillmentPreRequisites.Select(x => x).ToList<FulfillmentPreRequisites>();
                         user = db.Registration.Include("CustomerEligibililty").FirstOrDefault(p => p.ID == regId && p.IsActive);
 
                         List<Booked_Numbers> userbookedNumber = user.Booked_Numbers.Where(x => x.RegId == user.ID).ToList<Booked_Numbers>();
-                        if (IsTripEnded && tripInfo != null && tripInfo.status == "TRIP_ENDED") DeliveryOperation = (int)eDelivery.SIMDelivered;
-                        else if (!IsTripEnded && delivery != null && tripInfo != null && tripInfo.status != "CANCELED") DeliveryOperation = (int)eDelivery.DeliveryInProgress;
+                        if (IsTripCompleted && tripInfo != null && tripInfo.status == "TRIP_ENDED") DeliveryOperation = (int)eDelivery.SIMDelivered;
+                        else if (!IsTripCompleted && delivery != null && tripInfo != null && tripInfo.status != "CANCELED") DeliveryOperation = (int)eDelivery.DeliveryInProgress;
                         else DeliveryOperation = (int)eDelivery.NoDelivery;
                         EsimDetail = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
                         AbsherDetail = db.AbsherDetails.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegID == regId && /*x.ExpiryTime >= DateTime.Now &&*/ x.IsValid);
@@ -2107,7 +2150,7 @@ namespace LP.WSC.Micro.Activation.V2.API
             using (WSCEntities db = new WSCEntities())
             {
                 bool IsTripEnded = false;
-                DeliveryCommunicator.TripInformationResponse tripInfo = new DeliveryCommunicator.TripInformationResponse();
+                LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
                 DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(deliveryRequest => deliveryRequest.RequestDateTime)
                     .FirstOrDefault(deliveryRequest => deliveryRequest.RegID == regId && (deliveryRequest.RequestStatus == (int)eDeliveryRequestStatus.WaitingToAssignToDelivery || deliveryRequest.RequestStatus == (int)eDeliveryRequestStatus.Confirmed) && !string.IsNullOrEmpty(deliveryRequest.CareemBookingID));
 

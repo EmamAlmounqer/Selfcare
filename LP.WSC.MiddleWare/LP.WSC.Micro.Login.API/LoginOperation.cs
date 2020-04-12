@@ -1179,11 +1179,12 @@ namespace LP.WSC.Micro.Login.API
                     logindata.Response = validationMsg[ResponseCode.WrongUserNameOrPassword].Result;
                     return logindata;
                 }
+                POPlanServices client = new POPlanServices();
+                List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+                productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { });
                 if (user == null)
                 {
-                    POPlanServices client = new POPlanServices();
-                    List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-                    productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { });
+                   
                     user = new Registration()
                     {
                         Email = string.Empty,
@@ -1204,9 +1205,10 @@ namespace LP.WSC.Micro.Login.API
                     if (customerFlowStatusFlags.Count > 0)
                     {
                         db.CustomerFlowStatusFlags.RemoveRange(customerFlowStatusFlags);
-                        db.SaveChanges();
+                       
                     }
-
+                    if (user.ProductCode == null) user.ProductCode= productList.FirstOrDefault().ProductCode.ToString();
+                    db.SaveChanges();
                 }
                 ClientContext.Instance.Add("RegId", user.ID.ToString());
                 ClientContext.Instance.Add("ChannelID", ChannelID);

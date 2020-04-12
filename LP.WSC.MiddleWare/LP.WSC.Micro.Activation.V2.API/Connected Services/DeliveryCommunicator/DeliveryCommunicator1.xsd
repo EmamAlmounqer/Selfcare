@@ -33,6 +33,9 @@
         <xs:element minOccurs="0" name="bookingId" type="xs:int" />
         <xs:element minOccurs="0" name="SaveDeliveryRequestId" type="xs:int" />
         <xs:element minOccurs="0" name="CustomerID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="PackageDescription" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="PackageName" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="AmountToCollect" type="xs:decimal" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -136,6 +139,39 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="IsTripEndedResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateDeliveryRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="deliverybookingID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="status" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eta" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Longitude" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Latitude" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="CancellationReason" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="CODAmountCollected" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateDeliveryRequestResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsTripCompleted">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="bookingId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="regId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsTripCompletedResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IsTripCompletedResult" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

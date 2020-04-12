@@ -285,7 +285,7 @@ namespace CallDeliveryAPIs.CarryDataContracts
         public string package_description { get; set; }
         public string pickup_time { get; set; }
         public string dropoff_time { get; set; }
-        public int amount_to_collect { get; set; }
+        public decimal amount_to_collect { get; set; }
         public int vehicle_type { get; set; }
         public string handling_type { get; set; }
         public string cancellation_reason { get; set; }

@@ -150,9 +150,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         }
                     }
                     //----------------------------get credit card by payment method id ---------------------------------------------------------------------------------
-                    if (db.UserCreditCard.Any(x => x.RegID == Booked_Numbers.RegId && x.IsActive && x.PaymentType == 1 && x.CreditID == PaymentMethodId))
+                    if (db.UserCreditCard.Any(x => x.RegID == Booked_Numbers.RegId && x.IsActive && /*x.PaymentType == 1 &&*/ x.CreditID == PaymentMethodId))
                     {
-                        var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == Booked_Numbers.RegId && x.IsActive && x.PaymentType == 1 && x.CreditID == PaymentMethodId);
+                        var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == Booked_Numbers.RegId && x.IsActive /*&& x.PaymentType == 1*/ && x.CreditID == PaymentMethodId);
 
 
                         var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
@@ -952,6 +952,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         if (regId == RegIdForMSISDN.RegId)
                         {
                             PaymentRequest paymentRequest = new PaymentRequest();
+                            paymentRequest.Apple_Header = new AppleHeader();
+                            paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
                             paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
                             paymentRequest.Apple_Data = apple_data;
                             paymentRequest.Apple_Signature = apple_signature;
