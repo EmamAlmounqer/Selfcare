@@ -6,5 +6,5 @@
     cause the file to be unrecognizable by the program.
 -->
 <GenericObjectDataSource DisplayName="PublicKeyDetails" Version="1.0" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
-   <TypeInfo>LP.WSC.Core.wsPaymentGateWay.PublicKeyDetails</TypeInfo>
+   <TypeInfo>LP.WSC.Core.wsPaymentGateWay.PublicKeyDetails, LP.WSC.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</TypeInfo>
 </GenericObjectDataSource>

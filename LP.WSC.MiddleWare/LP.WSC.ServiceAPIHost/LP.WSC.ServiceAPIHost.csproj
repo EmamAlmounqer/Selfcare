@@ -238,10 +238,6 @@
       <Project>{8d07f40f-8c13-49ad-a52f-b18343b573d1}</Project>
       <Name>LP.WSC.Micro.DataContact.PasswordManagement</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.DataContact.RechargeAccountBalance\LP.WSC.Micro.DataContract.RechargeAccountBalance.csproj">
-      <Project>{c2a86888-c539-4ff1-a188-6312975096db}</Project>
-      <Name>LP.WSC.Micro.DataContract.RechargeAccountBalance</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.RegisterCCWVerify\LP.WSC.Micro.DataContract.RegisterCCWVerify.csproj">
       <Project>{88a9f1b6-d1de-4b13-abe3-7e6afa45abe4}</Project>
       <Name>LP.WSC.Micro.DataContract.RegisterCCWVerify</Name>
