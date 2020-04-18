@@ -326,16 +326,16 @@ namespace LP.WSC.Micro.Login.API
                         if (ClientContext.Instance == null)
                             ClientContext.Instance = new APISession();
                         //------------------------------ Object reference Error ------------------------------------------------------------
-                        try
-                        {
+                        //try
+                        //{
                             ClientContext.Instance.Add("RegId", user.ID.ToString());
-                        }
-                        catch
-                        {
-                            Response.Email = null;
-                            Response.loginStatus = LoginStatus.EmailAddressNotVerfied;
-                            return Response;
-                        }
+                        //}
+                        //catch
+                        //{
+                        //    Response.Email = null;
+                        //    Response.loginStatus = LoginStatus.EmailAddressNotVerfied;
+                        //    return Response;
+                        //}
                         //--------------------------------------------------------------------------------------------
                         if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
                         {

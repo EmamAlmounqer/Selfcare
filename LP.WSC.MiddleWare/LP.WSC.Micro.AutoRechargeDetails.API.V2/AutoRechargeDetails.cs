@@ -568,6 +568,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
         ///// <returns></returns>
         public bool AutomaticRechargeFromCard(string msisdn, out int responseCode)
         {
+            var paymentgateway = new PaymentGateWayAPIs();
             AccountData accountDetails = null;
             // UserCreditCard userCreditCard=null;
             string ChannelID = "Web";
@@ -621,142 +622,151 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
 
                     //    userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive);
                     // }
-                    List<UserCreditCard> ListOfUserCreditCard = db.UserCreditCard.Where(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive ).ToList();
-                    if (ListOfUserCreditCard.Count>0 &&  ListOfUserCreditCard!=null ) { 
-                    UserCreditCard userCreditCard = ListOfUserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive && ccr.IsDefultforRecurringPayment==true);
-                    if (userCreditCard == null) userCreditCard = ListOfUserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive && ccr.SupportRecurringPayment == true);
-                    if (userCreditCard != null)
+                    List<UserCreditCard> ListOfUserCreditCard = db.UserCreditCard.Where(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive).ToList();
+                    if (ListOfUserCreditCard.Count > 0 && ListOfUserCreditCard != null)
                     {
-                        emailAddresss = user.Email;
-                        Threshold itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.IsActive == 1);
-                        if (itemThreshold != null)
+                        UserCreditCard userCreditCard = ListOfUserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive /*&& ccr.IsDefultforRecurringPayment==true*/);
+                        // if (userCreditCard == null) userCreditCard = ListOfUserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive && ccr.SupportRecurringPayment == true);
+                        if (userCreditCard != null)
                         {
-                            //Check Nobill Balance 
-                            //int finalData = NobillCustomerDetails.GetAccountData(Booked_Numbers.BookedNumber, out accountDetails);
-                            //if (finalData == 0)
-                            //{
+                            int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                            if (AllowedRecurringPayment != 0)
+                            {
+                                HttpClientContext.Add("ResponseCode", "Payment Method Not Supporting the Recurring Payment");
+                                responseCode = -16;
+                                return false;
+                            }
+
+                            emailAddresss = user.Email;
+                            Threshold itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.IsActive == 1);
+                            if (itemThreshold != null)
+                            {
+                                //Check Nobill Balance 
+                                //int finalData = NobillCustomerDetails.GetAccountData(Booked_Numbers.BookedNumber, out accountDetails);
+                                //if (finalData == 0)
+                                //{
 
                                 //if (!(decimal.Parse(accountDetails.Balance) >= MinimumRechargeBalance))
                                 //{
-                                    itemThreshold.Status = WaitingpaymentconfirmationThresholdRecord;
-                                    decimal VATPercent = decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
-                                    decimal? amount = itemThreshold.Amount + (itemThreshold.Amount * VATPercent);
-                                    if (amount != 0)
+                                itemThreshold.Status = WaitingpaymentconfirmationThresholdRecord;
+                                decimal VATPercent = decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
+                                decimal? amount = itemThreshold.Amount + (itemThreshold.Amount * VATPercent);
+                                if (amount != 0)
+                                {
+
+                                    if (paymentgateway.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID) != 3)
                                     {
-                                        var paymentgateway = new PaymentGateWayAPIs();
-                                        if (paymentgateway.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID) != 3)
-                                        {
-                                            responseCode = -15;
-                                            HttpClientContext.Add("uniqueDeviceId", emailAddresss);
-                                            HttpClientContext.Add("ResponseCode", "-7100");
-                                            return false;
-                                        }
-                                        List<PaymentItem> lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = Convert.ToDecimal(amount), CallbackData = "", ServiceType = Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP } };
-                                        PaymentClientResponse paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP.ToString(), user.Email, -1, "", "", msisdn, "", "10.0.0.0", lstpayment.ToArray(), user.AccountNumber);
-                                        if (paymentresponse.Status == "-11")
-                                        {
-                                            responseCode = -11;
-                                            return false;
-                                        }
-                                        if (Convert.ToInt32(paymentresponse.Status) == -100)
-                                        {
-                                            responseCode = -12;
-                                            HttpClientContext.Add("ResponseCode", "-12");//INSUFFICIENTFUNDS
-                                            return false;
-                                        }
-                                        else if (Convert.ToInt32(paymentresponse.Status) == 13)
-                                        {
-                                            responseCode = -7;
-                                            HttpClientContext.Add("ResponseCode", "-7");//Spendlimitreached
-                                            return false;
-                                        }
-                                        ThresholdTransaction thresholdTransaction = AddNewThresholdTransaction(itemThreshold.Id, paymentresponse.PaymentTransactionsId, db);
-                                        var obj = new ServicePayment
-                                        {
-                                            ServiceId = (int)eServiceTypes.THRESHOLD_TOPUP,
-                                            IsServiceDelivered = false,
-                                            MSISDN = msisdn,
-                                            PaymentTransactionId = paymentresponse.PaymentTransactionsId,
-                                            Amount = amount,
-                                            ChannelId = ChannelID,
-                                            CreationDate = DateTime.Now,
-                                            RegId = Booked_Numbers.RegId
-                                        };
-                                        db.ServicePayment.Add(obj);
-                                        db.SaveChanges();
+                                        responseCode = -15;
+                                        HttpClientContext.Add("uniqueDeviceId", emailAddresss);
+                                        HttpClientContext.Add("ResponseCode", "-7100");
+                                        return false;
+                                    }
+                                    List<PaymentItem> lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = Convert.ToDecimal(amount), CallbackData = "", ServiceType = Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP } };
+                                    PaymentClientResponse paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP.ToString(), user.Email, -1, "", "", msisdn, "", "10.0.0.0", lstpayment.ToArray(), user.AccountNumber);
+                                    if (paymentresponse.Status == "-11")
+                                    {
+                                        responseCode = -11;
+                                        return false;
+                                    }
+                                    if (Convert.ToInt32(paymentresponse.Status) == -100)
+                                    {
+                                        responseCode = -12;
+                                        HttpClientContext.Add("ResponseCode", "-12");//INSUFFICIENTFUNDS
+                                        return false;
+                                    }
+                                    else if (Convert.ToInt32(paymentresponse.Status) == 13)
+                                    {
+                                        responseCode = -7;
+                                        HttpClientContext.Add("ResponseCode", "-7");//Spendlimitreached
+                                        return false;
+                                    }
+                                    ThresholdTransaction thresholdTransaction = AddNewThresholdTransaction(itemThreshold.Id, paymentresponse.PaymentTransactionsId, db);
+                                    var obj = new ServicePayment
+                                    {
+                                        ServiceId = (int)eServiceTypes.THRESHOLD_TOPUP,
+                                        IsServiceDelivered = false,
+                                        MSISDN = msisdn,
+                                        PaymentTransactionId = paymentresponse.PaymentTransactionsId,
+                                        Amount = amount,
+                                        ChannelId = ChannelID,
+                                        CreationDate = DateTime.Now,
+                                        RegId = Booked_Numbers.RegId
+                                    };
+                                    db.ServicePayment.Add(obj);
+                                    db.SaveChanges();
 
-                                        if (paymentresponse.Status.Equals("9", StringComparison.OrdinalIgnoreCase))
+                                    if (paymentresponse.Status.Equals("9", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        var paymentsManagement = new PaymentsManagement();
+                                        if (paymentsManagement.ConfirmPaymentByPaymentTransactionId(paymentresponse.PaymentTransactionsId, db))
                                         {
-                                            var paymentsManagement = new PaymentsManagement();
-                                            if (paymentsManagement.ConfirmPaymentByPaymentTransactionId(paymentresponse.PaymentTransactionsId, db))
+                                            paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
+
+                                            var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                                            DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
+                                            string comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
+                                            int accountAdjustment = responseCode = CreditManagementAPIs.AccountAdjustment(msisdn, Convert.ToDecimal(amount), Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+                                            if (accountAdjustment == 0)
                                             {
-                                                paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
-
-                                                var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
-                                                DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
-                                                string comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
-                                                int accountAdjustment = responseCode = CreditManagementAPIs.AccountAdjustment(msisdn, Convert.ToDecimal(amount), Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
-                                                if (accountAdjustment == 0)
-                                                {
-                                                    obj.IsServiceDelivered = true;
-                                                    itemThreshold.Status = (int)RechargServiceStatus.Confirmcharged;
-                                                    thresholdTransaction.StatusId = (int)RechargServiceStatus.Confirmcharged;
-                                                    db.SaveChanges();
-                                                    responseCode = 0;
-                                                    operationStatus = true;
-
-                                                }
-                                                else
-                                                {
-                                                    obj.IsServiceDelivered = false;
-                                                    thresholdTransaction.StatusId = (int)RechargServiceStatus.PaidNotCharged;
-                                                    itemThreshold.Status = (int)RechargServiceStatus.PaidNotCharged;
-                                                    db.SaveChanges();
-                                                    responseCode = -6;
-                                                }
+                                                obj.IsServiceDelivered = true;
+                                                itemThreshold.Status = (int)RechargServiceStatus.Confirmcharged;
+                                                thresholdTransaction.StatusId = (int)RechargServiceStatus.Confirmcharged;
+                                                db.SaveChanges();
+                                                responseCode = 0;
+                                                operationStatus = true;
 
                                             }
-                                            else if (paymentresponse.Status.Equals("0", StringComparison.OrdinalIgnoreCase))
+                                            else
                                             {
                                                 obj.IsServiceDelivered = false;
-                                                itemThreshold.Status = (int)RechargServiceStatus.Failed;
-                                                thresholdTransaction.StatusId = (int)RechargServiceStatus.Failed;
+                                                thresholdTransaction.StatusId = (int)RechargServiceStatus.PaidNotCharged;
+                                                itemThreshold.Status = (int)RechargServiceStatus.PaidNotCharged;
                                                 db.SaveChanges();
-                                                responseCode = -7;
+                                                responseCode = -6;
                                             }
-                                            db.SaveChanges();
-                                        }
 
+                                        }
+                                        else if (paymentresponse.Status.Equals("0", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            obj.IsServiceDelivered = false;
+                                            itemThreshold.Status = (int)RechargServiceStatus.Failed;
+                                            thresholdTransaction.StatusId = (int)RechargServiceStatus.Failed;
+                                            db.SaveChanges();
+                                            responseCode = -7;
+                                        }
+                                        db.SaveChanges();
                                     }
-                                    else
-                                    {
-                                        operationStatus = true;
-                                        responseCode = 0;
-                                    }
+
+                                }
+                                else
+                                {
+                                    operationStatus = true;
+                                    responseCode = 0;
+                                }
                                 //}
                                 //else {
-                                    
+
                                 //    LP.WSC.Core.Logs.Logs.IntegrationError("AutomaticRechargeFromCard", "StatusCode: " + 100, "The Balance That Get From Nobill Is Bigger than Minimum Recharge Balance for the User.");
                                 //    responseCode = 100;
                                 //}
-                               
+
                             }
                             //else {
                             //    LP.WSC.Core.Logs.Logs.IntegrationError("AutomaticRechargeFromCard", "StatusCode: " + finalData, accountDetails.response_description);
                             //    responseCode = 100;
                             //}
-                            
-                       
+
+
+                            else
+                            {
+                                responseCode = -2;
+
+                            }
+                        }
                         else
                         {
-                            responseCode = -2;
-
+                            responseCode = -16;
                         }
-                    }
-                    else
-                    {
-                        responseCode = -16;
-                    }
                     }
                     else
                     {

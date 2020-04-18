@@ -100,6 +100,9 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [DataMember]
         public decimal SimPrice { set; get; }
 
+        [DataMember]
+        public decimal eSimPrice { set; get; }
+
         public decimal PriceWithoutPlan { set; get; }
 
         [DataMember]

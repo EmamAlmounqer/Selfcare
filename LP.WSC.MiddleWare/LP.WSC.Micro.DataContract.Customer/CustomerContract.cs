@@ -233,7 +233,11 @@ namespace LP.WSC.Micro.DataContract.Customer
         [DataMember]
         public string PUKCode { set; get; }
         [DataMember]
+        public string eSIMUrl  { set; get; }
+        [DataMember]
         public int VanityLevelId { set; get; }
+
+
 
     }
 

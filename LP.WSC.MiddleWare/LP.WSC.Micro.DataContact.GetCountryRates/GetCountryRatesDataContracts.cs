@@ -306,6 +306,8 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
         [DataMember]
         public string Validity { get; set; }
         [DataMember]
+        public Decimal ValidityInDays { get; set; }
+        [DataMember]
         public List<int> ZonesIDs { get; set; }
         [DataMember]
         public List<string> Countries { get; set; }

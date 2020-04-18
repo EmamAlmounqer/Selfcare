@@ -292,7 +292,23 @@ namespace LP.WSC.Micro.Activation.V2.API
                                 db.SaveChanges();
 
                                 //Special case for IOT If QR Code Scanned we will commit the number And mark As paid
+                                string UIProcess = "iot";
+                                Core.ExternalProductAPIs.ExternalProductAPIsClient ExternalProductclient = new Core.ExternalProductAPIs.ExternalProductAPIsClient();
+                                Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+                                product = ExternalProductclient.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
+                                string IOTProdactCode = product.ProductCode.ToString();
+                                if (UserBookedNumber.ReservationStatus == (int)ReservationType.initial && UserBookedNumber.ProductCode== IOTProdactCode)
+                                {
 
+                                    var vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == UserBookedNumber.VanityLevelId);
+                                    string commitPeriod = "";
+                                    commitPeriod = vanitylevels.CommitPeriod;
+                                    DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                                    UserBookedNumber.CommitReservationTime = DateTime.Now;
+                                    UserBookedNumber.BookingStatus = 0;
+                                    UserBookedNumber.ReservationStatus = (int)ReservationType.commit;
+                                    UserBookedNumber.BookingExpiryDate = commitexpiryDate;
+                                }
 
                             }
                             else
@@ -400,6 +416,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     {
                         GetSIMResult.IMSI = UserSimDetails.IMSI;
                         GetSIMResult.IsESIM = UserSimDetails.IsESIM ?? false;
+                        GetSIMResult.eSimPrice = GetSIMResult.IsESIM  ? decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]) : 0;
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }
@@ -1608,6 +1625,18 @@ namespace LP.WSC.Micro.Activation.V2.API
                         else DeliveryOperation = (int)eDelivery.NoDelivery;
                         EsimDetail = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
                         AbsherDetail = db.AbsherDetails.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegID == regId && /*x.ExpiryTime >= DateTime.Now &&*/ x.IsValid);
+                        //------------------------------Notification For Delivery it will remove After ShipCallBack Deployed-------------------------------------------------------
+                        if (tripInfo.status == "DRIVER_HERE")
+                        {
+                            NotificationEngine notification = new NotificationEngine();
+                            notification.CallNotification("CheckStatus", user.Email, new PostEventData() { }, "DeliveryDriverArrived").GetAwaiter().GetResult();
+                        }
+                        if (tripInfo.status == "CANCELED" && delivery.DriverCancellationID != null)
+                        {
+                            Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == delivery.RegID);
+                            NotificationEngine notification = new NotificationEngine();
+                            notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryCancelledByDriver").GetAwaiter().GetResult();
+                        }
                     }
 
                 }
@@ -2241,6 +2270,28 @@ namespace LP.WSC.Micro.Activation.V2.API
                 }
             }
             return creditCardInfo;
+        }
+
+        public DateTime Intervalfun(string resarvationPeriod)
+        {
+            string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
+            string partOne = splitSpace[0];
+            string partTwo = splitSpace[1];
+            string[] splitColonPartOne = partOne.Split(new Char[] { ':' });
+            int MonthS = int.Parse(splitColonPartOne[0]);
+            int DayS = int.Parse(splitColonPartOne[1]);
+
+            string[] splitColonPartTwo = partTwo.Split(new Char[] { ':' });
+            int HourS = int.Parse(splitColonPartTwo[0]);
+            int MinuteS = int.Parse(splitColonPartTwo[1]);
+
+            DateTime ExpiryreservationDate = DateTime.Now;
+            ExpiryreservationDate = DateTime.Now.AddMinutes(MinuteS);
+            ExpiryreservationDate = ExpiryreservationDate.AddHours(HourS);
+            ExpiryreservationDate = ExpiryreservationDate.AddDays(DayS);
+            ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
+
+            return ExpiryreservationDate;
         }
 
     }

@@ -264,6 +264,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string FetchTime { get; set; }
         [DataMember]
+        public string PackName { get; set; }
+        [DataMember]
         public NextPlansRenewalDetails NextPlansRenewalDetails { get; set; }
        
 

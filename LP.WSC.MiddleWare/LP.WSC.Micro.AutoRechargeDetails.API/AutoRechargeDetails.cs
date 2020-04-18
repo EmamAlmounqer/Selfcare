@@ -552,6 +552,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         /// <returns></returns>
         public bool AutomaticRechargeFromCard(string msisdn, out int responseCode)
         {
+            var paymentgateway = new PaymentGateWayAPIs();
             AccountData accountDetails = null;
             // UserCreditCard userCreditCard=null;
             string ChannelID = "Web";
@@ -608,6 +609,16 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive);
                     if (userCreditCard != null)
                     {
+                        
+                        int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                        if (AllowedRecurringPayment != 0)
+                        {
+                            HttpClientContext.Add("uniqueDeviceId", emailAddresss);
+                            HttpClientContext.Add("ResponseCode", "Payment Method Not Supporting the Recurring Payment");
+                            responseCode = -16;
+                            return false;
+
+                        }
                         emailAddresss = user.Email;
                         Threshold itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.IsActive == 1);
                         if (itemThreshold != null)
@@ -624,7 +635,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     decimal? amount = itemThreshold.Amount + (itemThreshold.Amount * VATPercent);
                                     if (amount != 0)
                                     {
-                                        var paymentgateway = new PaymentGateWayAPIs();
+                                       // var paymentgateway = new PaymentGateWayAPIs();
                                         if (paymentgateway.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID) != 3)
                                         {
                                             responseCode = -15;

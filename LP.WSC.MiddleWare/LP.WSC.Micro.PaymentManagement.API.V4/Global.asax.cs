@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.Http;
 using System.Web.Routing;
 
-namespace LP.WSC.Micro.PaymentManagement.API.V3
+namespace LP.WSC.Micro.PaymentManagement.API.V4
 {
     public class WebApiApplication : System.Web.HttpApplication
     {

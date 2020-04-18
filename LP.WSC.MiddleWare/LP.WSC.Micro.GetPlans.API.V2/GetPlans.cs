@@ -945,7 +945,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     {
                                         if (ser.NextRenew != null)
                                         {
-                                            ser.NextRenew.Value += services.Where(s => ser.ServiceType == s.ServiceType.ToString()).Sum(p => p.InitialValue);
+                                            ser.NextRenew.Value += services.Where(s => ser.ServiceType.Replace("-", "_") == s.ServiceType.ToString()).Sum(p => p.InitialValue);
 
                                         }
                                     });

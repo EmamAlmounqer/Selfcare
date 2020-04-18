@@ -1,0 +1,103 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.ServiceModel.Web;
+using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
+using LP.WSC.Core.wsPaymentGateWay;
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContact.RegisterCCWVerify;
+using System.Configuration;
+using System.Globalization;
+using LP.WSC.Core.Integration;
+using LP.Core.Utilities.Logging;
+using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.PlanServices;
+using System.Runtime.Remoting.Messaging;
+using RestSharp;
+using Newtonsoft.Json;
+using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
+using LP.WSC.Micro.DataContract.Extras;
+using System.Threading.Tasks;
+using Gma.QrCodeNet.Encoding;
+using Gma.QrCodeNet.Encoding.Windows.Render;
+using System.IO;
+using System.Drawing;
+using System.Drawing.Imaging;
+
+namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
+{
+    public class RegisterCCWVerify
+    {
+        private string customerjourneystatus_CCregistration = System.Configuration.ConfigurationManager.AppSettings["CRM_CCRegistration"];
+        private string customerjourneystatus_PaymentMethod = System.Configuration.ConfigurationManager.AppSettings["CRM_PaymentMethod"];
+        private string DefaultSpendLimit = System.Configuration.ConfigurationManager.AppSettings["DefaultSpendLimit"];
+        private string IsEligibileFlag = ConfigurationManager.AppSettings.Get("IsEligibileFlag");
+        private string VATApplied = ConfigurationManager.AppSettings.Get("VATApplied");
+        private int NumberofCreditCard = Convert.ToInt16(ConfigurationManager.AppSettings.Get("NumberofCreditCard"));
+        private string WhiteListedEmailCreditCard = ConfigurationManager.AppSettings.Get("WhiteListedEmailCreditCard");
+        private int ConfirmSleep = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ConfirmSleep"));
+        private bool ActivationCompletion = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("ActivationCompletion"));
+        private int ActivationCompletionTime = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ActivationCompletionTime"));
+        private bool CreditCardExpiryFormatFromBusinessSettings = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("CreditCardExpiryFormatFromBusinessSettings"));
+        private static int BusinessSettingsIDforTheGoldPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheGoldPlanIDs"]);
+        private static int BusinessSettingsIDforTheSilverPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheSilverPlanIDs"]);
+        private int ExtendBookingExpiryDate = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ExtendBookingExpiryDate"));
+        private int ImageWidth = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageWidth"));
+        private int ImageHeight = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageHeight"));
+
+        public PaymentMethodsResponse UserPaymentMethods(string MSISDN ,int regId)
+        {
+            bool DefultforRecurringPayment = false;
+            var paymentgateway = new PaymentGateWayAPIs();
+            PaymentMethodsResponse Results = new PaymentMethodsResponse();
+            Results.PaymentMethods = new List<PaymentMethod>();
+            //PaymentMethod _paymentmethode = new PaymentMethod();
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<UserCreditCard> UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).ToList();
+                if (UserPaymentMethod.Count != 0)
+                {
+                    foreach (var Paymentmethod in UserPaymentMethod)
+                    {
+                        PaymentMethod _paymentmethode = new PaymentMethod();
+                        string _method = null;
+                        LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
+                        if (creditCard.CardType != "ApplePay") _method = "CreditCard";
+                        else _method = ePaymentTypes.ApplePay.ToString();
+                        DateTime ExpiryDate = DateTime.Parse(creditCard.ExpiryDate);
+                        int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(Paymentmethod.CreditID);
+                        if (AllowedRecurringPayment == 0) DefultforRecurringPayment = true;
+                        _paymentmethode.IsDefaultForNonRecurring = Paymentmethod.IsDefaultForTopUp;
+                        _paymentmethode.IsDefultforRecurringPayment = Paymentmethod.IsDefultforRecurringPayment ?? false;
+                        _paymentmethode.info = "";
+                        _paymentmethode.method = _method;//Enum.GetName(typeof(eMethodID), Paymentmethod.PaymentType); 
+                        _paymentmethode.ExpiryDate = ExpiryDate.ToWSCFormat();
+                        _paymentmethode.SupportRecurringPayment = Paymentmethod.SupportRecurringPayment ?? false;
+                        _paymentmethode.Id = Paymentmethod.CreditID;
+                        _paymentmethode.CARDNO = creditCard.CARDNO;
+                        _paymentmethode.HolderName = creditCard.HolderName;
+                        _paymentmethode.CardType = creditCard.CardType;
+
+                        Results.PaymentMethods.Add(_paymentmethode);
+                    }
+
+
+                }
+                else
+                {
+                    Results.PaymentMethods = new List<PaymentMethod>();
+                }
+
+            }
+
+            return Results;
+        }
+
+       
+    }
+}
+
+

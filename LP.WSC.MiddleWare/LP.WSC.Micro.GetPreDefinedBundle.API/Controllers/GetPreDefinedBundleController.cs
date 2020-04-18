@@ -79,17 +79,15 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API.Controllers
             }
         }
 
-        public GetPreDefinedBundlesByProductCodeResponse GetPreDefinedBundlesByProductCode(int productCode)
-        {
-            throw new NotImplementedException();
-        }
+       
         [Route("PreDefined")]
         [HttpGet]
-        public GetPreDefinedBundlesByProductCodeResponse PreDefined(string productCodes /*, string zonesIds*/)
+        public GetPreDefinedBundlesByProductCodeResponse PreDefined(string productCodes, string MSISDN )
         {
             var param = new Dictionary<string, object>();
 
             param.Add("productCode", productCodes);
+            param.Add("MSISDN", MSISDN);
             var outParam = new Dictionary<string, object>();
             GetPreDefinedBundlesByProductCodeResponse getPreDefinedBundlesResponse = new GetPreDefinedBundlesByProductCodeResponse();
             WebAPIResponse faildresponse;
@@ -99,7 +97,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API.Controllers
                 {
                     using (GetPreDefinedBundleOperation getPreDefinedBundleOperation = new GetPreDefinedBundleOperation())
                     {
-                        getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes/*, zonesIds??null*/);
+                        getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes,MSISDN);
                         outParam.Add("getPreDefinedBundlesResponse", getPreDefinedBundlesResponse);
                         audit.NotifyOutputParameters(outParam, "", "GetPreDefinedBundlesByProductCode");
                       //  return getPreDefinedBundlesResponse;

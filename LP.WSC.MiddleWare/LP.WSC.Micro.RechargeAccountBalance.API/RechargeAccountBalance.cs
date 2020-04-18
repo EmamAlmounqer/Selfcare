@@ -129,11 +129,19 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
                         var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE, ExtraDetails = MSISDN } };
                         int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                        UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == RegID && p.IsActive && p.PaymentType == 1 && p.IsDefaultForTopUp == true);
+                        UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == RegID && p.IsActive && p.PaymentType == 1/* && p.IsDefaultForTopUp == true*/);
 
                         if (userCreditCard == null)
                         {
                             responseCode = 25;
+                            result = false;
+                            return result;
+                        }
+                        int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                        if (AllowedRecurringPayment != 0)
+                        {
+                            HttpClientContext.Add("ResponseCode", "Payment Method Not Supporting the Recurring Payment");
+                            responseCode = 32;
                             result = false;
                             return result;
                         }

@@ -538,7 +538,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             CurrentPlansResponseobj.Local.PlanVanity = (int)VanityLevelId.Free;
                         }
-                        plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL/*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM*/).ToList();
+                        plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA /*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT*/ || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL/*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM*/).ToList();
                         IsPlanPaused = currents.IsHibernateRequested ? currents.IsHibernateRequested : currents.NextRenewalDetails.IsPaused;
                         if (currents.FUPDetails != null)
                         {
@@ -549,10 +549,12 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.Local.PlanPauseStartDate = currents.HibernateStartDate?.ToWSCFormat();
                         CurrentPlansResponseobj.Local.RenewalStatus = (int)currents.NextRenewalDetails.CurrentPlansStatus;
                         CurrentPlansResponseobj.Local.canBoost = IfCanBoost;
+                       
                         CurrentPlansResponseobj.Local.FetchTime = DateTime.Now.ToWSCFormat();
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails = new NextPlansRenewalDetails();
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.IsPlanPaused = currents.NextRenewalDetails.IsPaused;
                         CurrentPlansResponseobj.Local.NextPlansRenewalDetails.RenewalDate = currents.NextRenewalDetails.NextRenewalDate.ToWSCFormat();
+                        CurrentPlansResponseobj.Local.PackName = "";
 
                         foreach (var current in currents.CustomerServices)
                         {
@@ -1013,7 +1015,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 if (ListOfRomingCustomerServices.Count != 0)
                 {
 
-
+                    orignalUnit = string.Empty;
                     CurrentPlansResponseobj.roaming.SubscripedPack.Add(new SubscripedPack());
                     foreach (var PredefinedPlan in PredefinedRoamingPlanList)
                     {
@@ -1110,7 +1112,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 if (ListOfInternationalCustomerServices.Count != 0)
                 {
 
-
+                    orignalUnit = string.Empty;
                     CurrentPlansResponseobj.international.SubscripedPack.Add(new SubscripedPack());
                     foreach (var PredefinedPlan in PredefinedInternationalPlanList)
                     {
@@ -1162,40 +1164,40 @@ namespace LP.WSC.Micro.GetPlans.API
                                 };
                                 services.Add(Service);
                                 orignalUnit = string.Empty;
+
+                                int PackageStatus = 0;
+                                if (Convert.ToDateTime(Service.Validity) <= DateTime.Now)
+                                {
+                                    PackageStatus = (int)Packagestatus.Expired;
+                                }
+                                else if (Convert.ToDateTime(Service.Validity) >= DateTime.Now)
+                                {
+                                    PackageStatus = (int)Packagestatus.Added;
+                                }
+                                else
+                                {
+                                    PackageStatus = (int)Packagestatus.Pending;
+                                }
+
+                                List<int> ZoneIds = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList();
+                                InternationalPack = new SubscripedPack
+                                {
+                                    Code = PredefinedPlan.PredefinedPlanNameEn,
+                                    Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
+                                    ExpiryDate = PredefinedPlan.Validity.ToWSCFormat(),
+                                    Validity = PredefinedPlan.Validity.ToWSCFormat(),
+                                    Price = PredefinedPlan.PlanPrice.NetCost,
+                                    ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList(),
+                                    Services = services,
+                                    packagestatus = PackageStatus
+
+                                };
+                                InternationalPacks.Add(InternationalPack);
+                                services = new List<SubscripedPLan>();
                             }
 
-
-
                         };
-                        int PackageStatus = 0;
-                        if (Convert.ToDateTime(Service.Validity) <= DateTime.Now)
-                        {
-                            PackageStatus = (int)Packagestatus.Expired;
-                        }
-                        else if (Convert.ToDateTime(Service.Validity) >= DateTime.Now)
-                        {
-                            PackageStatus = (int)Packagestatus.Added;
-                        }
-                        else
-                        {
-                            PackageStatus = (int)Packagestatus.Pending;
-                        }
 
-                        List<int> ZoneIds = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList();
-                        InternationalPack = new SubscripedPack
-                        {
-                            Code = PredefinedPlan.PredefinedPlanNameEn,
-                            Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
-                            ExpiryDate = PredefinedPlan.Validity.ToWSCFormat(),
-                            Validity = PredefinedPlan.Validity.ToWSCFormat(),
-                            Price = PredefinedPlan.PlanPrice.NetCost,
-                            ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList(),
-                            Services = services,
-                            packagestatus = PackageStatus
-
-                        };
-                        InternationalPacks.Add(InternationalPack);
-                        services = new List<SubscripedPLan>();
                     }
                     CurrentPlansResponseobj.international = new SubscripedPacks();
                     CurrentPlansResponseobj.international.SubscripedPack = InternationalPacks;

@@ -202,7 +202,7 @@ namespace LP.WSC.Core.General
                         CreationDate = DateTime.Now,
                         PaymentType = _PaymentType,
                         SupportRecurringPayment = SupportRecurringPayment,
-                        IsDefaultForTopUp= IsDefaultForTopUp,
+                        IsDefaultForTopUp = IsDefaultForTopUp,
                         IsDefultforRecurringPayment = IsDefultforRecurringPayment
                     };
                     db.UserCreditCard.Add(newcreitcard);
@@ -292,7 +292,7 @@ namespace LP.WSC.Core.General
                     PaymentType = _PaymentType,
                     CreationDate = DateTime.Now,
                     SupportRecurringPayment = SupportRecurringPayment,
-                    IsDefaultForTopUp= IsDefaultForTopUp,
+                    IsDefaultForTopUp = IsDefaultForTopUp,
                     IsDefultforRecurringPayment = IsDefultforRecurringPayment
                 };
                 db.UserCreditCard.Add(newcreitcard);
