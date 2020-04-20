@@ -871,6 +871,16 @@ namespace LP.WSC.Micro.Family
 
                         HttpClientContext.Add("AlternativeEmail", FatherMSISDN.Email);
                         HttpClientContext.Add("RequestTopUP", param);
+
+                        List<@params> Deeplinkparam = new List<@params>();
+
+                        Deeplinkparam.Add(new @params { key = "Amount", value = Amount.ToString() });
+                        Deeplinkparam.Add(new @params { key = "MSISDN", value = MSISDN });
+                        Deeplinkparam.Add(new @params { key = "Type", value = "AutoAllawans" });
+
+                        DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+                        string Url = deepLinkingGeneration.GetDeepLinking("profile","AutoAllowance", Deeplinkparam);
+                        HttpClientContext.Add("URl_VerificationCode_DP", Url);
                         result.Response = validationMsg[ResponseCode.Success].Result;
                     }
                     else

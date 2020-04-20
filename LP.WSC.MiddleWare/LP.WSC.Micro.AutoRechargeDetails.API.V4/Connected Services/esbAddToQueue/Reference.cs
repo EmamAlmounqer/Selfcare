@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LP.WSC.Micro.AutoRechargeDetails.API.v2.esbAddToQueue {
+namespace LP.WSC.Micro.AutoRechargeDetails.API.v4.esbAddToQueue {
     
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -35,12 +35,12 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2.esbAddToQueue {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public interface ICSesbAddToQueueChannel : LP.WSC.Micro.AutoRechargeDetails.API.v2.esbAddToQueue.ICSesbAddToQueue, System.ServiceModel.IClientChannel {
+    public interface ICSesbAddToQueueChannel : LP.WSC.Micro.AutoRechargeDetails.API.v4.esbAddToQueue.ICSesbAddToQueue, System.ServiceModel.IClientChannel {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public partial class CSesbAddToQueueClient : System.ServiceModel.ClientBase<LP.WSC.Micro.AutoRechargeDetails.API.v2.esbAddToQueue.ICSesbAddToQueue>, LP.WSC.Micro.AutoRechargeDetails.API.v2.esbAddToQueue.ICSesbAddToQueue {
+    public partial class CSesbAddToQueueClient : System.ServiceModel.ClientBase<LP.WSC.Micro.AutoRechargeDetails.API.v4.esbAddToQueue.ICSesbAddToQueue>, LP.WSC.Micro.AutoRechargeDetails.API.v4.esbAddToQueue.ICSesbAddToQueue {
         
         public CSesbAddToQueueClient() {
         }

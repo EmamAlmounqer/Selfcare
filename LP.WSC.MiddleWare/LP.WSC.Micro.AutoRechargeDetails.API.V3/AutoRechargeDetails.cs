@@ -259,7 +259,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 return resultFinal;
             }
         }
-        public bool SetScheduleRechargeDetails(string MSISDN, decimal amount, out int response)
+        public bool SetScheduleRechargeDetails(string MSISDN, decimal amount,int PaymentMethodId, out int response)
         {
             NobillCustomerDetails NobillCustomerDetailsObj = new NobillCustomerDetails();
             //PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
@@ -271,7 +271,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             }
             using (WSCEntities db = new WSCEntities())
             {
-
+                PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+                UserCreditCard CreditCardInformation = new UserCreditCard();
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                 string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 int FatherRegidInt = int.Parse(FatherRegid);
@@ -301,13 +302,24 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
                         }
                     }
-                    //if (db.UserCreditCard.Any(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1))
-                    //{
-                    //    var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1); //option to link with parent card
-                    //    var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
-                    //    if (ExpiredCreditCard == 3)
-                    //    {
-                    var CheckThreshold = db.Threshold.Where(x => x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 3);
+                    if (PaymentMethodId != 0)
+                    {
+                        CreditCardInformation = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.CreditID == PaymentMethodId);
+                        int AllowedRecurringPayment = paymentGateWayAPIs.GetCardBlockingById(CreditCardInformation.CreditID);
+                        if (AllowedRecurringPayment != 0)
+                        {
+                            response = -15;
+                            return false;
+                        }
+
+                    }
+                    else
+                    {
+                        CreditCardInformation = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.IsDefultforRecurringPayment==true);
+                    }
+                  
+
+                        var CheckThreshold = db.Threshold.Where(x => x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 3);
                     if (CheckThreshold == null)
                     {
                         if (amount == 0)
@@ -323,7 +335,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             MinimumRechargeBalance = 0,
                             IsActive = 1,
                             LastUpdate = DateTime.Now,
-                            //CardId = userCreditCard.CreditID,
+                            CardId = CreditCardInformation.CreditID,
                             TypeID = 3,
                             BookedNumberID = Booked_Numbers.ID
                         };
@@ -374,7 +386,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             MinimumRechargeBalance = 0,
                             IsActive = 1,
                             LastUpdate = DateTime.Now,
-                            //CardId = userCreditCard.CreditID,
+                            CardId = CreditCardInformation.CreditID,
                             TypeID = 3,
                             BookedNumberID = Booked_Numbers.ID
                         };

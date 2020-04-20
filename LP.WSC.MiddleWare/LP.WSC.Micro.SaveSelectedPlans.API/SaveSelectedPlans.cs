@@ -895,7 +895,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     BookedNumber bookedNumber = new BookedNumber();
 
                     vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
-                    IsEsim = context.ESimDetails.Any(x => x.BookedNumberID == number.ID && x.RegID == number.RegId && x.IsESIM == true);
+                    IsEsim = context.ESimDetails.Any(x => x.BookedNumberID == number.ID && x.RegID == number.RegId && x.IsESIM == true && x.IsValid==true);
                     bookedNumber = new BookedNumber()
                     {
                         MSISDN = number.BookedNumber,
@@ -903,9 +903,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         Cateogry = vanity.VanitLevel,
                         Price = vanity.Price,
                         PriceWithoutPlan = vanity.PriceWithoutPlan,
-                        SimPrice = vanity.PriceWithoutPlan - vanity.Price,
+                        SimPrice = IsEsim ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : vanity.PriceWithoutPlan - vanity.Price,
                         IsMNP = number.IsMNP,
-                        eSimPrice = IsEsim ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : 0
+                        IsEsim = IsEsim
                     };
 
 

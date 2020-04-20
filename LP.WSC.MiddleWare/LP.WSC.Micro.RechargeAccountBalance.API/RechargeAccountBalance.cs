@@ -142,6 +142,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         {
                             HttpClientContext.Add("ResponseCode", "Payment Method Not Supporting the Recurring Payment");
                             responseCode = 32;
+                            oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Failed;
+                            db.SaveChanges();
                             result = false;
                             return result;
                         }
@@ -387,13 +389,13 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                 var _threshold = db.Threshold.FirstOrDefault(x => x.Id == thresholdID && x.BookedNumberID == BookedNumberForChild.ID);
 
-                 RegIdForCreditCardHolder = db.UserCreditCard.FirstOrDefault(x => x.CreditID == _threshold.CardId && x.IsDefultforRecurringPayment == true).RegID;
+                RegIdForCreditCardHolder = db.UserCreditCard.FirstOrDefault(x => x.CreditID == _threshold.CardId/* && x.IsDefultforRecurringPayment == true*/).RegID;
                 if (RegIdForCreditCardHolder == 0)
                 {
                     responseCode = 32;
                     return false;
                 }
-                 Registration CreditCardHolderRegistratioDetails = db.Registration.FirstOrDefault(x => x.ID == RegIdForCreditCardHolder);
+                Registration CreditCardHolderRegistratioDetails = db.Registration.FirstOrDefault(x => x.ID == RegIdForCreditCardHolder);
 
                 var bookednumber = CreditCardHolderRegistratioDetails.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == RegIdForCreditCardHolder && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 //var BookedNumberForChild = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
@@ -469,7 +471,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     int RegID = _threshold.RegId;
 
 
-                    UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == RegIdForCreditCardHolder && p.IsActive && p.PaymentType == 1 && p.IsDefultforRecurringPayment==true);
+                    UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == RegIdForCreditCardHolder && p.IsActive && p.PaymentType == 1);
 
                     if (userCreditCard == null)
                     {
@@ -488,6 +490,18 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                     if (_threshold.TypeID == 1)
                     {
+                        int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                        if (AllowedRecurringPayment != 0)
+                        {
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            HttpClientContext.Add("ResponseCode", "Payment Method Not Supporting the Recurring Payment");
+                            _threshold.IsActive = 0;
+                            oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Failed;
+                            db.SaveChanges();
+                            responseCode = -16;
+                            return false;
+
+                        }
                         paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), CreditCardHolderRegistratioDetails.Email, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
                         if (Convert.ToInt32(paymentresponse.Status) == -100)
                         {
@@ -573,6 +587,18 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                     else if (BookedNumberForChild.RegId != RegIdForCreditCardHolder && IfHaveAccess != null)
                     {
+                        int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                        if (AllowedRecurringPayment != 0)
+                        {
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            HttpClientContext.Add("ResponseCode", "Payment Method Not Supporting the Recurring Payment");
+                            _threshold.IsActive = 0;
+                            oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Failed;
+                            db.SaveChanges();
+                            responseCode = -16;
+                            return false;
+
+                        }
                         string CRMAccountNumber;
                         if (bookednumber == null)
                         {

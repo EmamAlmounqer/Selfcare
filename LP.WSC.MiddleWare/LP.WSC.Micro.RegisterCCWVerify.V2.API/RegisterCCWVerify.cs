@@ -47,17 +47,52 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
         private int ExtendBookingExpiryDate = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ExtendBookingExpiryDate"));
         private int ImageWidth = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageWidth"));
         private int ImageHeight = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageHeight"));
+        private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
 
-        public PaymentMethodsResponse UserPaymentMethods(string MSISDN ,int regId)
+        public PaymentMethodsResponse UserPaymentMethods(string MSISDN, int regId)
         {
+            int PaymentMethodId = 0;
             bool DefultforRecurringPayment = false;
             var paymentgateway = new PaymentGateWayAPIs();
             PaymentMethodsResponse Results = new PaymentMethodsResponse();
             Results.PaymentMethods = new List<PaymentMethod>();
+            List<UserCreditCard> UserPaymentMethod = new List<UserCreditCard>();
             //PaymentMethod _paymentmethode = new PaymentMethod();
             using (WSCEntities db = new WSCEntities())
             {
-                List<UserCreditCard> UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).ToList();
+                if (MSISDN != null)
+                {
+                    if (!MSISDN.StartsWith(COUNTRY_CODE))
+                    {
+                        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    }
+
+                    Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                    Access AccessDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.RegID == regId);
+                    if (BookedNumberDetails.RegId == regId || AccessDetails != null)
+                    {
+                        Threshold ThresholdDetails = db.Threshold.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.IsActive == 1);
+                        if (ThresholdDetails != null)
+                        {
+                            PaymentMethodId = ThresholdDetails.CardId ?? 0;
+                            if (PaymentMethodId != 0) UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true && x.CreditID == PaymentMethodId).ToList();
+                            else UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true && x.IsDefultforRecurringPayment == true).ToList();
+
+                        }
+                        else
+                        {
+                            UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true && x.IsDefultforRecurringPayment == true).ToList();
+                        }
+
+                    }
+
+                    else
+                    {
+                        Results.PaymentMethods = new List<PaymentMethod>();
+                    }
+                }
+                else UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).ToList();
+
                 if (UserPaymentMethod.Count != 0)
                 {
                     foreach (var Paymentmethod in UserPaymentMethod)
@@ -96,7 +131,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
             return Results;
         }
 
-       
+
     }
 }
 

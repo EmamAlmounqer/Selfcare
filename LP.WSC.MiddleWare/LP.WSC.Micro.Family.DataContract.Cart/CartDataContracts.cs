@@ -58,7 +58,7 @@ namespace LP.WSC.Micro.DataContract.Cart
         public decimal SimPrice { set; get; }
 
         [DataMember]
-        public decimal eSimPrice { set; get; }
+        public bool IsEsim { set; get; }
 
 
     }

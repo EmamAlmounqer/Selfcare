@@ -416,7 +416,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     {
                         GetSIMResult.IMSI = UserSimDetails.IMSI;
                         GetSIMResult.IsESIM = UserSimDetails.IsESIM ?? false;
-                        GetSIMResult.eSimPrice = GetSIMResult.IsESIM  ? decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]) : 0;
+                        GetSIMResult.SimPrice = GetSIMResult.IsESIM  ? decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]) : decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }
@@ -424,6 +424,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     {
                         GetSIMResult.IMSI = null;
                         GetSIMResult.IsESIM = false;
+                        GetSIMResult.SimPrice = 0;
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }

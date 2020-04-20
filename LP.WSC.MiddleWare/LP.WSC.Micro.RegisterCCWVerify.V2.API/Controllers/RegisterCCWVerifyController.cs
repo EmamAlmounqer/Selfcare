@@ -32,26 +32,26 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API.Controllers
                     using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
                     {
 
-                        //returnParam = opration.UserPaymentMethods(MSISDN);
+                        returnParam = opration.UserPaymentMethods(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "UserPaymentMethods");
-                        returnParam.PaymentMethods = new List<PaymentMethod>();
-                        returnParam.PaymentMethods.Add(new PaymentMethod
-                        {
-                            Id = 6235,
-                            CARDNO = "455701******8902",
-                            HolderName = "Test",
-                            CardType = "VISA",
-                            info = "",
-                            method = "CreditCard",
-                            IsDefaultForNonRecurring = true,
-                            IsDefultforRecurringPayment = true,
-                            ExpiryDate = "2021-05-30T21:00:00Z",
-                            SupportRecurringPayment = true
-                        }
-                        );
+                        //returnParam.PaymentMethods = new List<PaymentMethod>();
+                        //returnParam.PaymentMethods.Add(new PaymentMethod
+                        //{
+                        //    Id = 6235,
+                        //    CARDNO = "455701******8902",
+                        //    HolderName = "Test",
+                        //    CardType = "VISA",
+                        //    info = "",
+                        //    method = "CreditCard",
+                        //    IsDefaultForNonRecurring = true,
+                        //    IsDefultforRecurringPayment = true,
+                        //    ExpiryDate = "2021-05-30T21:00:00Z",
+                        //    SupportRecurringPayment = true
+                        //}
+                        //);
 
-                        returnParam.Response.Code = 8;
+                        //returnParam.Response.Code = 8;
                     }
                 }
                 catch (FaultException ex)

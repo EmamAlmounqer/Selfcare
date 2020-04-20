@@ -629,25 +629,21 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
                         // if (userCreditCard == null) userCreditCard = ListOfUserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive && ccr.SupportRecurringPayment == true);
                         if (userCreditCard != null)
                         {
-                            int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
-                            if (AllowedRecurringPayment != 0)
-                            {
-                                HttpClientContext.Add("ResponseCode", "Payment Method Not Supporting the Recurring Payment");
-                                responseCode = -16;
-                                return false;
-                            }
+                            
 
                             emailAddresss = user.Email;
                             Threshold itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.IsActive == 1);
                             if (itemThreshold != null)
                             {
-                                //Check Nobill Balance 
-                                //int finalData = NobillCustomerDetails.GetAccountData(Booked_Numbers.BookedNumber, out accountDetails);
-                                //if (finalData == 0)
-                                //{
-
-                                //if (!(decimal.Parse(accountDetails.Balance) >= MinimumRechargeBalance))
-                                //{
+                                int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                                if (AllowedRecurringPayment != 0)
+                                {
+                                    HttpClientContext.Add("ResponseCode", "Payment Method Not Supporting the Recurring Payment");
+                                    itemThreshold.IsActive = 0;
+                                    db.SaveChanges();
+                                    responseCode = -16;
+                                    return false;
+                                }
                                 itemThreshold.Status = WaitingpaymentconfirmationThresholdRecord;
                                 decimal VATPercent = decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
                                 decimal? amount = itemThreshold.Amount + (itemThreshold.Amount * VATPercent);
