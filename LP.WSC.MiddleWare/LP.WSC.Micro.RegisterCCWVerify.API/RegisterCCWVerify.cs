@@ -1739,6 +1739,145 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             }
 
         }
+
+        public PayForEsimResponse PayForEsim(string ALIAS, string CVV, string customerName, int regId, string MSISDN, out ResponseCode responseCode)
+        {
+            string deviceId = string.Empty;
+            string Url = string.Empty;
+            decimal amount = 0;
+            var paymentgateway = new PaymentGateWayAPIs();
+            customerName = HttpUtility.UrlDecode(customerName);
+            string userIp = (string)HttpClientContext.Get("UserIP");
+            string emailAddresss = ClientContext.Instance["Email"];
+            string ChannelID = (string)HttpClientContext.Get("ChannelID")?? "Web";
+            string PlanVanityIDs = string.Empty;
+            PaymentClientResponse paymentresponse;
+            Booked_Numbers initialToChangeNumber = null;
+            POPlanServices planServices = new POPlanServices();
+            PayForEsimResponse CreditCard = new PayForEsimResponse();
+            Registration userReg = new Registration();
+            Booked_Numbers numberDetails = new Booked_Numbers();
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    if (MSISDN == null)
+                    {
+                        userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
+                        numberDetails = userReg.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                        if (numberDetails != null)
+                        {
+                            initialToChangeNumber = userReg.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
+                        }
+                        else
+                        {
+                            responseCode = ResponseCode.NoReservedNumber;
+                            return CreditCard;
+                        }
+                        if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive))
+                        {
+                            responseCode = ResponseCode.YourCreditCardAlreadyRegistered;
+                            return CreditCard;
+                        }
+                        if (numberDetails != null)
+                        {
+                            if (initialToChangeNumber == null)
+                                numberDetails.BookingExpiryDate = numberDetails.BookingExpiryDate.Value.AddMinutes(ExtendBookingExpiryDate);
+                            else
+                                initialToChangeNumber.BookingExpiryDate = initialToChangeNumber.BookingExpiryDate.Value.AddMinutes(ExtendBookingExpiryDate);
+                            db.SaveChanges();
+                        }
+                    }
+                    else
+                    {
+
+                        numberDetails = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                        if (numberDetails.RegId != regId)
+                        {
+                            bool AccessDetails = db.Access.Any(x => x.BookedNumberID == numberDetails.ID && x.RegID == regId);
+                            if (!AccessDetails)
+                            {
+                                responseCode = ResponseCode.InvalidMSISDN;
+                                return CreditCard;
+                            }
+                        }
+                    }
+                    string DeviceID = string.Empty;
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+                    {
+                        DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+                    }
+                    decimal EsimPrice = decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]);
+                    var lstpayment = new List<PaymentItem>();
+                    lstpayment.Add(new PaymentItem() { Amount = EsimPrice, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = numberDetails.BookedNumber });
+                    if (string.IsNullOrEmpty(emailAddresss))
+                    {
+                        responseCode = ResponseCode.EmailIsNullOrEmpty;
+                        return CreditCard;
+                    }
+                    int currentCreditCardId = -99;
+                    UserCreditCard credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
+                    if (credit != null)
+                    {
+                        currentCreditCardId = credit.CreditID;
+                    }
+
+                    paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), numberDetails.CRMAccountID);
+                    var servicePayment = new ServicePayment
+                    {
+                        PaymentTransactionId = paymentresponse.PaymentTransactionsId,
+                        ServiceId = (int)LP.WSC.Core.Utilites.Services.EsimPayment,
+                        MSISDN = numberDetails.BookedNumber,
+                        CreationDate = DateTime.Now,
+                        RegId = regId,
+                        PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                        Amount = EsimPrice,
+                        PAYID = paymentresponse.PAYID,
+                        OrderID = paymentresponse.OrderId
+                    };
+                    db.ServicePayment.Add(servicePayment);
+                    db.SaveChanges();
+
+                    if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
+                    {
+                        responseCode = 0;
+                        return CreditCard;
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 20)
+                    {
+                        CreditCard.HTML_ANSWER = paymentresponse.HtmlAnswer;
+                        CreditCard.OrderID = paymentresponse.OrderId;
+                        CreditCard.Status = "2";
+                        db.SaveChanges();
+                        responseCode = ResponseCode.WaitingPaymentIdentification;
+                        return CreditCard;
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 5)
+                    {
+                        CreditCard.Response.ErrorMessage = paymentresponse.NCERROR;
+                        db.SaveChanges();
+                        responseCode = ResponseCode.Thecardisalreadyinuse;
+                        return CreditCard;
+                    }
+                    else
+                    {
+                        CreditCard.Response.ErrorMessage = paymentresponse.NCERROR;
+                        db.SaveChanges();
+                        responseCode = ResponseCode.PaymentError;
+                        HttpClientContext.Add("ResponseCode", "PaymentError");
+                        return CreditCard;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, "PayForEsim");
+                    responseCode = ResponseCode.FAILED;
+                    return CreditCard;
+                }
+
+            }
+
+        }
     }
 }
 

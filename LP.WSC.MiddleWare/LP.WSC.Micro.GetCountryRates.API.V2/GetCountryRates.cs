@@ -702,7 +702,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                         {
                             Code = PredefinedPlan.PredefinedPlanNameEn,
                             Validity = string.Empty,
-                            ValidityInDays = PredefinedPlan.ServiceList.FirstOrDefault().DurationInDays,
+                            ValidityInDays = Convert.ToDecimal(PredefinedPlan.ServiceList.FirstOrDefault().AccurateDurationInDays),
                             Price = PredefinedPlan.PlanPrice.TotalCost,
                             ZonesIDs = DZoneIds,
                             Countries = zones.Where(x => DZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).Distinct().ToList(),

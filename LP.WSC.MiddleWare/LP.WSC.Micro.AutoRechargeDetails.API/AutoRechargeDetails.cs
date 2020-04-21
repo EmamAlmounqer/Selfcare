@@ -604,7 +604,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             if (AllowedRecurringPayment != 0)
                             {
                                 HttpClientContext.Add("uniqueDeviceId", emailAddresss);
-                                HttpClientContext.Add("ResponseCode", "Payment Method Not Supporting the Recurring Payment");
+                                HttpClientContext.Add("ResponseCode", "CreditCardNotSupportRecurringPayment");
                                 itemThreshold.IsActive = 0;
                                 db.SaveChanges();
                                 responseCode = -16;

@@ -3635,7 +3635,8 @@ namespace LP.WSC.Core.Utilites
         VerifyCCWithPayment = 20,
         ExtrasPayment = 21,
         FamilyPayment = 22,
-        VerifyCCWithRecharge = 23
+        VerifyCCWithRecharge = 23,
+        EsimPayment = 24
 
     }
 

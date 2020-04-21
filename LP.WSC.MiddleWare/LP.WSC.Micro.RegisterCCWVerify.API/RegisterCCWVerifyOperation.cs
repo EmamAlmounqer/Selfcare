@@ -301,5 +301,39 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             //}
             return responseResult;
         }
+
+        public PayForEsimResponse PayForEsim(string ALIAS, string CVV, string customerName,string MSISDN)
+        {
+            ResponseCode responseCode;
+            string Email = null;
+            var RegisterCreditCardWithVerificationResults = new PayForEsimResponse();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return RegisterCreditCardWithVerificationResults;
+            }
+            if(MSISDN == null)
+            {
+               MSISDN = ClientContext.Instance["MSISDN"];
+            }
+           
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            RegisterCreditCardWithVerificationResults = RegisterCCWVerify.PayForPlansWithCCRegistration(ALIAS, CVV, customerName, regId, MSISDN , out responseCode);
+            if (responseCode == ResponseCode.WaitingPaymentIdentification)
+            {
+                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+                RegisterCreditCardWithVerificationResults.Response.IsSuccess = true;
+            }
+            else
+            {
+                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[responseCode].Result;
+            }
+            return RegisterCreditCardWithVerificationResults;
+        }
     }
 }

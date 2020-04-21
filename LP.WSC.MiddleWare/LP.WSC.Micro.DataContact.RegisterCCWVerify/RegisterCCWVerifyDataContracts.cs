@@ -38,6 +38,26 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
 
     [DataContract]
     [Serializable]
+    public class PayForEsimResponse : ReturnResponse
+    {
+        [DataMember]
+        public string Status { set; get; }
+
+        [DataMember]
+        public string HTML_ANSWER { get; set; }
+
+        [DataMember]
+        public string OrderID { get; set; }
+
+        [DataMember]
+        public string PAYPAL_REDIRECT_URL { get; set; }
+
+        [DataMember]
+        public string Note { get; set; }
+    }
+
+    [DataContract]
+    [Serializable]
     public class ConfirmRegisterCreditCardWithVerificationResult : ReturnResponse
     {
         [DataMember]

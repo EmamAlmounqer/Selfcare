@@ -280,7 +280,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v2.API
                                 Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
                                 Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
                                 Value = string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
-                                PlanID = (int)plan.Id
+                                PlanID = (int)plan.Id,
+                                ChargingType= Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType)
+
                             });
 
                         }
@@ -299,6 +301,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v2.API
                             OriginalPriceVATExc = service.PlanPrice.TotalCostVATExc,
                             VATPercentage = service.PlanPrice.VATPercentage,
                             Plan = plans
+                            
+
 
                         });
                     }
