@@ -128,7 +128,7 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
                             deliveryrequest.DeliveryClosingReason = (int)ClosingReason.ActivationDone;
 
                             bool UserServesPayment = db.ServicePayment.Any(x => x.ID == deliveryrequest.ServicePaymentId && x.IsConfirmed == true && x.PaymentStatus == 4);
-                            if (deliveryrequest.AmountToCollect > 0 && !UserServesPayment && CODAmountCollected) logPaymentRecord(deliveryrequest);
+                            if (deliveryrequest.AmountToCollect > 0 && !UserServesPayment/* && CODAmountCollected*/) logPaymentRecord(deliveryrequest);
                         }
                         if (deliveryrequest.DriverCancelationTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() /*&& IsCanceledByDriver*/)
                         {
