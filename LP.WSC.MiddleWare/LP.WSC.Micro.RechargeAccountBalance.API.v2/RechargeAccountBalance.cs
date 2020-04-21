@@ -24,6 +24,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         private int _maximumAmountAllowedForOfflinePayment = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAmountAllowedForOfflinePayment"] ?? "200");
         private decimal VATAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATAmount"]);
         private string defaultRecordforUnreigesterdUsers = System.Configuration.ConfigurationManager.AppSettings["defaultRecordforUnreigesterdUsers"] ?? "966000000000";
+        private string FriendiFreeDataCS = System.Configuration.ConfigurationManager.AppSettings["FriendiFreeDataCS"] ?? "CS_FA_0_Data_Bonus_3DSecure_10MB";
+        private string VirginFreeDataCS = System.Configuration.ConfigurationManager.AppSettings["VirginFreeDataCS"] ?? "CS_VM_0_Data_Bonus_3DSecure_10MB";
 
         /// <summary>
         /// One Time Recharge By Card In the wallet
@@ -1522,8 +1524,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     //--------------------------------Set IsDefultForTop for the Payment method -------------------------------------------------
                     //userCreditCard.IsDefaultForTopUp = true;
                     //--------------------------------------------------------------------------------------------------------------------------
-                    var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
-                    var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
+                    var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.QUICK_RECHARGE, ExtraDetails = MSISDN } };
+                    var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.QUICK_RECHARGE, ExtraDetails = MSISDN } };
                     int? RegID = bookednumber.RegId;
                     //var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                     //var RegIdHaveAcsses = db.Access.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == RegIdForMSISDN.ID);
@@ -1537,7 +1539,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     else
                         uid = accountDetails.AccountNum;
 
-                    paymentresponse = paymentgateway.PaymentV2(alias, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, "ECOMMERCE", string.Empty, string.Empty, MSISDN, string.Empty, userIp, string.Empty, lstpayment.ToArray(), uid, ChannelID.ToLower() == "web" ? "WebTopup" : ChannelID);
+                    paymentresponse = paymentgateway.PaymentV2(alias, Core.wsPaymentGateWay.eServiceTypes.QUICK_RECHARGE.ToString(), emailAddresss, -1, "ECOMMERCE", string.Empty, string.Empty, MSISDN, string.Empty, userIp, string.Empty, lstpayment.ToArray(), uid, ChannelID.ToLower() == "web" ? "WebTopup" : ChannelID);
                     if (Convert.ToInt32(paymentresponse.Status) == -100)
                     {
                         responseCode = 27;
@@ -1555,7 +1557,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     }
                     var servicepayment = new ServicePayment
                     {
-                        ServiceId = (int)DataContact.RechargeAccountBalance.Services.OneTimeRecharge,
+                        ServiceId = (int)Core.Utilites.Services.QuickRecharge,
                         MSISDN = MSISDN,
                         PaymentTransactionId = paymentresponse.PaymentTransactionsId,
                         Amount = AmountWithVat,
@@ -1617,6 +1619,13 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.WaitingPINVerification;
                             db.SaveChanges();
 
+                            if (subscribtionDetails.subscriptiontype.ToLower().Contains("virgin"))
+                                NobillCustomerDetails.AddCustomerService(MSISDN, VirginFreeDataCS);
+                            else
+                                NobillCustomerDetails.AddCustomerService(MSISDN, FriendiFreeDataCS);
+
+                            // add delay to be sure that the service is added 
+                            System.Threading.Thread.Sleep(2000);
 
                             return paymentonetimeresults;
                         }
@@ -1786,7 +1795,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
 
                         // RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
-                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp)
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
                             ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
 
                         //if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment)

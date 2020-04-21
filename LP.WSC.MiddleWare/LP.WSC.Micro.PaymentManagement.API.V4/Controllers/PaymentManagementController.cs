@@ -8,7 +8,7 @@ using System.ServiceModel;
 using System.Web.Http;
 using VMSA.Common.AuditLog;
 
-namespace LP.WSC.Micro.PaymentManagement.API.V3.Controllers
+namespace LP.WSC.Micro.PaymentManagement.API.V4.Controllers
 {
 	[RoutePrefix("")]
 	public class PaymentManagementController : ApiControllerMaster
@@ -37,13 +37,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3.Controllers
 						boolResult = subscribePlansOperation.SubmitFamilyTransactionOnlinePayment(CVV, process, PaymentMethodId);/*new SubmitFamilyTransactionOnlinePaymentResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" }, PayLoad = new PayLoad { }, PaymentMethod = new List<PaymentMethod>(), };*/
 						outParam.Add("boolResult", boolResult);
 						audit.NotifyOutputParameters(outParam, "", "SubmitFamilyTransOnlinePayment");
-                        //boolResult.Status = "2";
-                        //boolResult.HTML_ANSWER= "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
-                        //boolResult.OrderID = "34332162247420203b61c632-ff1a-";
                        
-
-                        //boolResult.Response.Code = 8;
-                        //return returnParam;
                     }
                 }
 				catch (FaultException ex)
@@ -128,7 +122,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3.Controllers
                 {
                     using (PaymentManagementOperation subscribePlansOperation = new PaymentManagementOperation())
                     {
-                        //boolResult = subscribePlansOperation.SubmitFamilyTransactionOnlinePayment(CVV, process);/*new SubmitFamilyTransactionOnlinePaymentResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" }, PayLoad = new PayLoad { }, PaymentMethod = new List<PaymentMethod>(), };*/
+                        boolResult = subscribePlansOperation.SubmitFamilyTransApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, process);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "SubmitFamilyTransApplePay");
                         boolResult.Response.Code = 8;

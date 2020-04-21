@@ -223,15 +223,16 @@ namespace LP.WSC.Micro.Customer.API
                     responseCode = ResponseCode.Success;
                 }
             }
-            public Product GetCustomerSavedProduct(int regID, out ResponseCode responseCode)
+        public LP.WSC.Micro.DataContract.Customer.Product GetCustomerSavedProduct(int regID, out ResponseCode responseCode)
             {
-                Product ProductResult = new Product();
+            LP.WSC.Micro.DataContract.Customer.Product ProductResult = new LP.WSC.Micro.DataContract.Customer.Product();
                 Core.POPlanServices.ResultCode resultCode;
                 using (POPlanServices client = new POPlanServices())
                 {
                     using (WSCEntities db = new WSCEntities())
                     {
                         Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID);
+                    if (registration.ProductCode == null) registration.ProductCode = "1";
                         if (registration != null && registration.ProductCode != null)
                         {
                             Core.ExternalProductAPIs.Product product = client.GetProductByCode(Convert.ToInt32(registration.ProductCode), out resultCode);
@@ -255,7 +256,7 @@ namespace LP.WSC.Micro.Customer.API
                                 }
                             }
 
-                            ProductResult = new Product()
+                            ProductResult = new LP.WSC.Micro.DataContract.Customer.Product()
                                 {
                                     CustomerProfile = product?.INProfile?.CustomerProfile,
                                     CurrencyDesc = "SAR",

@@ -14,7 +14,7 @@ namespace DeliveryService
     public interface IDeliveryCallback
     {
         [OperationContract]
-        void UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected);
+        void UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, int CancellationReasonID, bool CODAmountCollected);
     }
 
 }

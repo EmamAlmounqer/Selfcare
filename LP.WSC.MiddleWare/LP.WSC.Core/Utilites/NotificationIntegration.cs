@@ -19,7 +19,7 @@ namespace LP.WSC.Core.Utilites
             postEventData = postEventData == null ? new PostEventData() : postEventData;
            
             // CallNotification(operationName, postEventData, uniqueDeviceId, responseStatusCode).GetAwaiter().GetResult();
-            Task.Run(async () => await CallNotification(operationName + operationName, postEventData, uniqueDeviceId, responseStatusCode));
+            Task.Run(async () => await CallNotification(operationName /*+ operationName*/, postEventData, uniqueDeviceId, responseStatusCode));
         }
 
         public void Dispose()

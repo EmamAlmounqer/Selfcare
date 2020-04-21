@@ -56,6 +56,11 @@ namespace LP.WSC.Micro.DataContract.Cart
 
         [DataMember]
         public decimal SimPrice { set; get; }
+
+        [DataMember]
+        public decimal eSimPrice { set; get; }
+
+
     }
 
     public class SimPlan

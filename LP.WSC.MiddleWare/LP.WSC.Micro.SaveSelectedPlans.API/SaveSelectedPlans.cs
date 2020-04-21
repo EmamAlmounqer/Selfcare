@@ -869,6 +869,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
         public List<BookedNumber> GetNumberDetails(int RegId, out List<SubscriptionType> promotions, out bool isPlanPaid)
         {
+            bool IsEsim;
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
             List<BookedNumber> response = new List<BookedNumber>();
 
@@ -892,19 +893,21 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 foreach (Booked_Numbers number in numbers)
                 {
                     BookedNumber bookedNumber = new BookedNumber();
-                   
-                        vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
-                        bookedNumber = new BookedNumber()
-                        {
-                            MSISDN = number.BookedNumber,
-                            VanityLevelID = vanity.VanityID,
-                            Cateogry = vanity.VanitLevel,
-                            Price = vanity.Price,
-                            PriceWithoutPlan = vanity.PriceWithoutPlan,
-                            SimPrice = vanity.PriceWithoutPlan - vanity.Price,
-                            IsMNP = number.IsMNP
-                        };
-                   
+
+                    vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
+                    IsEsim = context.ESimDetails.Any(x => x.BookedNumberID == number.ID && x.RegID == number.RegId && x.IsESIM == true);
+                    bookedNumber = new BookedNumber()
+                    {
+                        MSISDN = number.BookedNumber,
+                        VanityLevelID = vanity.VanityID,
+                        Cateogry = vanity.VanitLevel,
+                        Price = vanity.Price,
+                        PriceWithoutPlan = vanity.PriceWithoutPlan,
+                        SimPrice = vanity.PriceWithoutPlan - vanity.Price,
+                        IsMNP = number.IsMNP,
+                        eSimPrice = IsEsim ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : 0
+                    };
+
 
                     if (vanity.PromotionID != 0)
                     {
@@ -991,7 +994,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                 foreach (Booked_Numbers number in numbers)
                 {
-                   
+
                     vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
                     BookedNumber bookedNumber = new BookedNumber()
                     {

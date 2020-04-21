@@ -693,6 +693,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                                 Value = Service.InitialValue,
 
                             };
+                           
                             ZoneIds.AddRange(Service.ZoneIds);
                             RoamingPLans.Add(RoamingPLan);
                         }
@@ -700,7 +701,8 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                         RoamingPack = new InternationalPack
                         {
                             Code = PredefinedPlan.PredefinedPlanNameEn,
-                            Validity = PredefinedPlan.Validity.ToWSCFormat(),
+                            Validity = string.Empty,
+                            ValidityInDays = PredefinedPlan.ServiceList.FirstOrDefault().DurationInDays,
                             Price = PredefinedPlan.PlanPrice.TotalCost,
                             ZonesIDs = DZoneIds,
                             Countries = zones.Where(x => DZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).Distinct().ToList(),

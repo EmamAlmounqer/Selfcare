@@ -3635,7 +3635,8 @@ namespace LP.WSC.Core.Utilites
         VerifyCCWithPayment = 20,
         ExtrasPayment = 21,
         FamilyPayment = 22,
-        VerifyCCWithRecharge = 23
+        VerifyCCWithRecharge = 23,
+        QuickRecharge = 24
 
     }
 
@@ -3756,7 +3757,7 @@ namespace LP.WSC.Core.Utilites
         Shop = 2,
         CreditCardPayPal = 3,
         ApplePay = 4,
-        COD=5
+        COD = 5
 
     }
 
@@ -3785,7 +3786,7 @@ namespace LP.WSC.Core.Utilites
         DATA_SOCIAL = 10,
         VOICE_ON_NET = 13,
         all = 0,
-        VOICE_OUT_ROM_LOCAL=15,
+        VOICE_OUT_ROM_LOCAL = 15,
         VOICE_OUT_ROM_HOME = 16,
         VOICE_OUT_ROM_INT = 17,
     }
@@ -3847,7 +3848,7 @@ namespace LP.WSC.Core.Utilites
         CustomerHasSIM = 7,
         [EnumMember]
         LostSIMAndReactivate = 8,
-       
+
 
     }
 

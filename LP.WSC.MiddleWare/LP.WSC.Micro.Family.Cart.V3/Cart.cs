@@ -13,6 +13,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
     {
         private string AddOnExpiryDate = ConfigurationManager.AppSettings["AddOnExpiryDate"];
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
+        private string FamilyESIMPrice = ConfigurationManager.AppSettings.Get("FamilyESIMPrice");
+        
 
         public List<FamilySimCard> GetNumberDetails(int RegId, string UIProcess)
         {
@@ -109,7 +111,9 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     bookedNumber.Plans = GetPlans(number.BookedNumber, number.ProductCode);
                     //if isPaid is true , the SimPrice must = 0 and DevicePrice = 0 //isPaid it true if ESimDetails.IsValid = true where BookedNumberID = number.ID
                     bool isPaid = context.ESimDetails.Any(x => (x.IsValid == true && x.BookedNumberID == number.ID) || (x.IsESIM == true && x.BookedNumberID == number.ID));
+                    bool IsEsim= context.ESimDetails.Any(x=> x.IsESIM == true && x.BookedNumberID == number.ID);
                     bookedNumber.SimPrice = isPaid ? 0 : decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);//vanity.PriceWithoutPlan;
+                    bookedNumber.eSimPrice = IsEsim ? decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]) : 0;
                     bookedNumber.MSISDN = number.BookedNumber;
                     bookedNumber.BookingCode = number.NumberBookingCode;
                     bookedNumber.VanityId = vanity.VanityID;
@@ -187,7 +191,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
         {
             int RenewalPolicyServiceTypesCounter = 0;
             ExternalProductAPIsClient ProductClinet = new ExternalProductAPIsClient();
-            Product ProductDtails = ProductClinet.GetProductDetailsByCode(int.Parse(ProductCode));
+            LP.WSC.Core.ExternalProductAPIs.Product ProductDtails = ProductClinet.GetProductDetailsByCode(int.Parse(ProductCode));
             foreach (var renewalPolicy in ProductDtails.RenewalPolicy)
             {
                 RenewalPolicyServiceTypesCounter = renewalPolicy.RenewalPolicyServiceTypes.Count();

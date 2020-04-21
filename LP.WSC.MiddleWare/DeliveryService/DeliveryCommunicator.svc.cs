@@ -7,6 +7,7 @@ using System.ServiceModel;
 using System.Text;
 using CallDeliveryAPIs;
 using CallDeliveryAPIs.CarryDataContracts;
+//using LP.WSC.DataAccess;
 
 namespace DeliveryService
 {
@@ -75,7 +76,7 @@ namespace DeliveryService
             }
             return objProductsResponse;
         }
-        public BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, out TripInformationResponse TripInformation, string CustomerID, string PackageDescription, string PackageName,decimal AmountToCollect)
+        public BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, out TripInformationResponse TripInformation, string CustomerID, string PackageDescription, string PackageName, decimal AmountToCollect)
         {
             bool IsDummyDrive = false;
             string DummyDriveOrderId = string.Empty;
@@ -563,7 +564,7 @@ namespace DeliveryService
             }
         }
 
-        public void UpdateDeliveryRequest(string deliverybookingID, string reason, DeliveryRequestStatus RequestStatus = DeliveryRequestStatus.Canceled)
+        public void UpdateDeliveryRequest(string deliverybookingID, string reason, CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus RequestStatus = CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Canceled)
         {
             using (DeliveryServiceEntities db = new DeliveryServiceEntities())
             {
@@ -574,7 +575,7 @@ namespace DeliveryService
                     deliveryrequest.CustomerCancelationReason = reason;
                     deliveryrequest.RequestStatus = (int)RequestStatus;
                     deliveryrequest.DeliveryClosingReason = (int)ClosingReason.CanceledByCustomer;
-                    deliveryrequest.DeliveryStatusId = (int)HomeDeliveryStatus.Closed;
+                    deliveryrequest.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Closed;
                     deliveryrequest.ClosedDateTime = DateTime.Now;
                     db.SaveChanges();
                 }
@@ -582,56 +583,5 @@ namespace DeliveryService
             }
         }
 
-        public void UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected)
-        {
-            DeliverBookingStatus RequestStatus = DeliverBookingStatus.DRIVER_COMING;
-            if (status.ToLower() == "dropoff started")
-                RequestStatus = DeliverBookingStatus.DRIVER_COMING;
-            if (status.ToLower() == "dropoff arrived")
-                RequestStatus = DeliverBookingStatus.DRIVER_HERE;
-            if (status.ToLower() == "delivered")
-                RequestStatus = DeliverBookingStatus.TRIP_ENDED;
-            if (status.ToLower() == "cancel" || status.ToLower() == "cancelled")
-                RequestStatus = DeliverBookingStatus.CANCELED; 
-
-            using (DeliveryServiceEntities db = new DeliveryServiceEntities())
-            {
-                var deliveryrequest = db.DeliveryRequest.FirstOrDefault(x => x.CareemBookingID == deliverybookingID);
-                if (deliveryrequest != null && deliveryrequest.RequestStatus != (int)RequestStatus)
-                {
-
-                    var SaveDeliveryRequest = new DeliveryRequestTracking()
-                    {
-                        DateTime = DateTime.Now,
-                        DeliveryRequestID = deliveryrequest.ID,
-                        Status = RequestStatus.ToString(),
-                        ETA = eta,
-                        Latitude = Latitude,
-                        Longitude = Longitude
-                    };
-
-
-                    deliveryrequest.CustomerCancelationTime = DateTime.Now;
-                    deliveryrequest.CustomerCancelationReason = !string.IsNullOrWhiteSpace(CancellationReason) ? CancellationReason : null;
-                    deliveryrequest.RequestStatus = (int)RequestStatus;
-                    deliveryrequest.DeliveryClosingReason = (int)ClosingReason.CanceledByCustomer;
-                    deliveryrequest.DeliveryStatusId = (int)HomeDeliveryStatus.Closed;
-                    deliveryrequest.ClosedDateTime = DateTime.Now;
-
-                    if (RequestStatus == DeliverBookingStatus.TRIP_ENDED)
-                    {
-
-                    }
-
-
-                    db.SaveChanges();
-
-
-                }
-
-                
-
-            }
-        }
     }
 }

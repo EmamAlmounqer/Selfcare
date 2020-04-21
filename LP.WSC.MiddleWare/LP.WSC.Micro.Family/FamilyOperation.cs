@@ -523,7 +523,7 @@ namespace LP.WSC.Micro.Family
 
         public booleanResult SetPrimary(string MSISDN)
         {
-
+            ResultCode resultCode;
             List<Access> access = new List<Access>();
             booleanResult result = new booleanResult();
             if (!MSISDN.StartsWith(COUNTRY_CODE))
@@ -567,6 +567,10 @@ namespace LP.WSC.Micro.Family
                                 //----------------------Update Notification engine with new Primary Number ---------------------------------------------
                                 NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                                 bool callNotification = UpdateCustomerPreferences.ToParent(bookednumber.Email, MSISDN, false);
+                                //---------------------Update Prodact Offering with new Primary Number--------------------------------------------------
+                                POPlanServices POPlanClient = new POPlanServices();
+                                POPlanClient.UpdateCustomerInfo(new SRECustomerInfo() { Email= bookednumber.Email , SponsorCustomerMSISDN = MSISDN }, out resultCode);
+
                             }
                             else
                             {

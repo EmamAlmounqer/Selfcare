@@ -284,7 +284,7 @@ namespace LP.WSC.Micro.Activation.API
                     {
                         GetSIMResult.IMSI = usereSimDetails.IMSI;
                         GetSIMResult.IsESIM = usereSimDetails.IsESIM ?? false;
-
+                        GetSIMResult.eSimPrice = GetSIMResult.IsESIM  ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : 0;
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }

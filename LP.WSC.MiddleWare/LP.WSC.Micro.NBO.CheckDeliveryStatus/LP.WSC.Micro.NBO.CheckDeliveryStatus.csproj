@@ -102,6 +102,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>bin\Newtonsoft.Json.dll</HintPath>
     </Reference>
+    <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\LP.WSC.Micro.ExternalApisV2\bin\RestSharp.dll</HintPath>
+    </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Net.Http.Formatting, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
@@ -228,9 +232,21 @@
       <Project>{50C844D6-C547-4863-8BB6-4B629B58ACF5}</Project>
       <Name>LP.WSC.DataContracts</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.Extras\LP.WSC.Micro.DataContract.Extras.csproj">
+      <Project>{088e8ed4-502b-43cb-90f5-1735258243d3}</Project>
+      <Name>LP.WSC.Micro.DataContract.Extras</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.NBO.CheckDeliveryStatus\LP.WSC.Micro.DataContract.NBO.CheckDeliveryStatus.csproj">
       <Project>{132e888f-90d1-4d32-9292-8c1c5c6b97b7}</Project>
       <Name>LP.WSC.Micro.DataContract.NBO.CheckDeliveryStatus</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.SaveSelectedPlansV3\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.csproj">
+      <Project>{87544bd9-094b-429b-9871-47e682dc4494}</Project>
+      <Name>LP.WSC.Micro.DataContract.SaveSelectedPlansV3</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.Family.DataContract.Cart\LP.WSC.Micro.Family.DataContract.Cart.csproj">
+      <Project>{b6e5d33c-9ff3-4800-bf69-516189d9ef04}</Project>
+      <Name>LP.WSC.Micro.Family.DataContract.Cart</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33ACDE7E-0EC4-4EE0-B628-678A4311F011}</Project>

@@ -1097,6 +1097,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         REGISTER_CARD_WITH_PLAN_PAYMENT = 46,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        QUICK_RECHARGE = 47,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -2434,6 +2437,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         REGISTER_CARD_WITH_PLAN_PAYMENT = 46,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        QUICK_RECHARGE = 47,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]

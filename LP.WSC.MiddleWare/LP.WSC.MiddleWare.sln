@@ -878,7 +878,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "v1", "v1", "{9C217236-A450-
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DeliveryShipaCallBackService", "DeliveryShipaCallBackService", "{FB49EFC6-247C-4868-A6C1-049A6D3C5C12}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DeliveryShipaCallBackService.cs", "LP.WSC.Micro.ShipaDeliveryCallBack\LP.WSC.Micro.DeliveryShipaCallBackService.cs.csproj", "{CEDDFD20-382F-4E67-AEA6-746DE695B60D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DeliveryShipaCallBackService", "LP.WSC.Micro.ShipaDeliveryCallBack\LP.WSC.Micro.DeliveryShipaCallBackService.csproj", "{CEDDFD20-382F-4E67-AEA6-746DE695B60D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DataContact.DeliveryShipaCallBackService", "LP.WSC.Micro.DataContact.DeliveryShipaCallBackService\LP.WSC.Micro.DataContact.DeliveryShipaCallBackService.csproj", "{6242EC5F-CCFD-4B96-A0A8-B01BB6B2745B}"
 EndProject
@@ -919,6 +919,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DataContract.RechargeAccountBalance", "LP.WSC.Micro.DataContact.RechargeAccountBalance\LP.WSC.Micro.DataContract.RechargeAccountBalance.csproj", "{C2A86888-C539-4FF1-A188-6312975096DB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.RechargeAccountBalance", "LP.WSC.Micro.RechargeAccountBalance\LP.WSC.Micro.RechargeAccountBalance.csproj", "{572CC5DD-2895-48C1-98EE-E3749BCE14B7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DeliveryCallBackService", "DeliveryCallbackService\DeliveryCallBackService.csproj", "{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -4090,6 +4092,18 @@ Global
 		{572CC5DD-2895-48C1-98EE-E3749BCE14B7}.Release|x64.Build.0 = Release|Any CPU
 		{572CC5DD-2895-48C1-98EE-E3749BCE14B7}.Release|x86.ActiveCfg = Release|x86
 		{572CC5DD-2895-48C1-98EE-E3749BCE14B7}.Release|x86.Build.0 = Release|x86
+		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}.Debug|x64.Build.0 = Debug|Any CPU
+		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}.Debug|x86.ActiveCfg = Debug|x86
+		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}.Debug|x86.Build.0 = Debug|x86
+		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}.Release|x64.ActiveCfg = Release|Any CPU
+		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}.Release|x64.Build.0 = Release|Any CPU
+		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}.Release|x86.ActiveCfg = Release|x86
+		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}.Release|x86.Build.0 = Release|x86
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -4527,10 +4541,11 @@ Global
 		{865C4878-1F7F-4F9A-942E-36E2E0D36373} = {85BEC656-7E3C-431A-AF1A-D5CEE4E4473A}
 		{C2A86888-C539-4FF1-A188-6312975096DB} = {85BEC656-7E3C-431A-AF1A-D5CEE4E4473A}
 		{572CC5DD-2895-48C1-98EE-E3749BCE14B7} = {85BEC656-7E3C-431A-AF1A-D5CEE4E4473A}
+		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D} = {5DE2201E-A414-4D74-8555-E9141F170259}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
 	EndGlobalSection
 EndGlobal

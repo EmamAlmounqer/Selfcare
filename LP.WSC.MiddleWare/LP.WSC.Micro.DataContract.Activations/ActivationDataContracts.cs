@@ -128,6 +128,10 @@ namespace LP.WSC.Micro.DataContract.Activations
         [DataMember]
         public string IMSI { get; set; }
 
+        [DataMember]
+        public decimal eSimPrice { get; set; }
+         
+
 
 
     }

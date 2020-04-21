@@ -7,6 +7,7 @@ using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
 using System.Configuration;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.Utilites;
 
 namespace LP.WSC.Micro.GetPreDefinedBundle.API
 {
@@ -154,14 +155,14 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
 
 
 
-        public List<GetPreDefinedBundlesByProductCode> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, /*string zonesIds,*/ out string responseCode)
+        public List<GetPreDefinedBundlesByProductCode> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, string MSISDN, out string responseCode)
         {
             string responseCode1 = "000";
             List<GetPreDefinedBundlesByProductCode> PreDefinedBundlesByProductCode = new List<GetPreDefinedBundlesByProductCode>();
 
             foreach (var item in productCodes.Split(','))
             {
-                PreDefinedBundlesByProductCode.Add(GetPreDefinedBundlesByProductCode(int.Parse(item),regId, /*zonesIds,*/ out responseCode1));
+                PreDefinedBundlesByProductCode.Add(GetPreDefinedBundlesByProductCode(int.Parse(item),regId, MSISDN, out responseCode1));
             }
             responseCode = responseCode1;
             return PreDefinedBundlesByProductCode;
@@ -174,8 +175,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
         /// <param name="MSISDN">optional</param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public GetPreDefinedBundlesByProductCode GetPreDefinedBundlesByProductCode(int productCode, int regId, /*string  zonesIds,*/ out string responseCode1)
+        public GetPreDefinedBundlesByProductCode GetPreDefinedBundlesByProductCode(int productCode, int regId,string MSISDN, out string responseCode1)
         {
+            int Channel = 1;
             responseCode1 = "000";
             List<PredefinedPlan> PredefinedPlanService = null;
             GetPreDefinedBundlesByProductCode getPreDefinedBundlesResponse = new GetPreDefinedBundlesByProductCode();
@@ -184,6 +186,20 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
             List<PredefinedPlan> PredefinedPlanService2 = new List<PredefinedPlan>();
             using (WSCEntities db = new WSCEntities())
             {
+                //-----------------------Check If the MSISDN Active Or Not ------------------------------
+                if(MSISDN!=null)
+                {
+                    Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                    if(NumberDetails!=null && NumberDetails.BookingStatus == 1)
+                    {
+                        Channel = 4;
+                    }
+                    else 
+                    {
+                        Channel = 1;
+                    }
+
+                }
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
                 ResultCode resultCode;
                 using (POPlanServices client = new POPlanServices())
@@ -192,12 +208,12 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
                     string free_balance_flag = db.BusinessSettings.FirstOrDefault(x => x.Key == "free_balance_flag").Value;
                     if (free_balance_flag == "True")
                     {
-                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode }, out resultCode);
+                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode , ChannelID = Channel }, out resultCode);
                         responseCode1 = resultCode.ErrorCode;
                     }
                     else
                     {
-                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode }, out resultCode);
+                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode , ChannelID = Channel }, out resultCode);
                         responseCode1 = resultCode.ErrorCode;
                     }
                 }

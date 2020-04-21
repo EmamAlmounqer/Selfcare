@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
 
-namespace LP.WSC.Micro.PaymentManagement.API.V3
+namespace LP.WSC.Micro.PaymentManagement.API.V4
 {
     public static class WebApiConfig
     {

@@ -73,7 +73,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DeliveryShipaCallBackServiceContract.cs" />
-    <Compile Include="ISCSupportService.cs" />
     <Compile Include="ISCDeliveryShipaCallBackServicecs.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

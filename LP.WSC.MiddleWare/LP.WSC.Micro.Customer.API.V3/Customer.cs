@@ -103,6 +103,7 @@ namespace LP.WSC.Micro.Customer.API
 
                     foreach (Booked_Numbers number in numbersWitheAcces)
                     {
+
                         int productId = int.Parse(number.ProductCode);
                         if (productId == 0)
                         {
@@ -118,6 +119,7 @@ namespace LP.WSC.Micro.Customer.API
                         //numberwithfamilyDetails.RelatedNumber = numbers;
                         numberwithfamilyDetails.MSISDN = number.BookedNumber;
                         numberwithfamilyDetails.PUKCode = ViewPUKcode(number.BookedNumber);
+                        numberwithfamilyDetails.eSIMUrl = "";
                         numberwithfamilyDetails.VanityLevelId = number.VanityLevels.VanityID /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId*/;
                         if (registration.ID == number.RegId)
                         {
@@ -351,9 +353,9 @@ namespace LP.WSC.Micro.Customer.API
             }
         }
 
-        public Product GetCustomerSavedProduct(int regID, out ResponseCode responseCode)
+        public LP.WSC.Micro.DataContract.Customer.Product GetCustomerSavedProduct(int regID, out ResponseCode responseCode)
         {
-            Product ProductResult = new Product();
+            LP.WSC.Micro.DataContract.Customer.Product ProductResult = new LP.WSC.Micro.DataContract.Customer.Product();
             Core.POPlanServices.ResultCode resultCode;
             using (POPlanServices client = new POPlanServices())
             {
@@ -365,7 +367,7 @@ namespace LP.WSC.Micro.Customer.API
                         Core.ExternalProductAPIs.Product product = client.GetProductByCode(Convert.ToInt32(registration.ProductCode), out resultCode);
                         if (product != null)
                         {
-                            ProductResult = new Product()
+                            ProductResult = new LP.WSC.Micro.DataContract.Customer.Product()
                             {
                                 CustomerProfile = product?.INProfile?.CustomerProfile,
                                 CurrencyDesc = "SAR",

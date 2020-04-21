@@ -2700,9 +2700,11 @@ namespace LP.WSC.Micro.ExternalApisV2
 
         public GetOnboardingFulfillmentsResponse GetOnboardingFulfillments(string email, out int result)
         {
-
+            List<string> Promotions = new List<string>();
+            PromoForLater userPromo = new PromoForLater();
+            PromoCode UserPromoCode = new PromoCode();
             GetOnboardingFulfillmentsResponse Results = new GetOnboardingFulfillmentsResponse();
-            Results.ListOf = new List<OnboardingFulfillment>();
+            Results.Fulfilments = new List<Fulfilment>();
             Booked_Numbers UserBookedNumbers = new Booked_Numbers();
             Registration UserRegistrationDetails = new Registration();
             UserSelectedPlan UserSelectedPlanDetails = new UserSelectedPlan();
@@ -2719,63 +2721,81 @@ namespace LP.WSC.Micro.ExternalApisV2
                     return Results;
                 }
                 UserBookedNumbers = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == UserRegistrationDetails.ID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.BookingStatus == 0);
-                if(UserBookedNumbers==null && UserRegistrationDetails.Booked_Numbers.Any(x=>x.RegId == UserRegistrationDetails.ID && x.BookingStatus==1))
+                if (UserBookedNumbers == null && UserRegistrationDetails.Booked_Numbers.Any(x => x.RegId == UserRegistrationDetails.ID && x.BookingStatus == 1))
                 {
                     result = -4;
                     return Results;
                 }
-                else if(UserBookedNumbers == null)
-                {
-                    result = -5;
-                    return Results;
-                }
+                //else if (UserBookedNumbers == null)
+                //{
+                //    result = -5;
+                //    return Results;
+                //}
                 UserSelectedPlanDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == UserRegistrationDetails.ID);
                 UserPaymentDetails = db.ServicePayment.FirstOrDefault(x => x.RegId == UserRegistrationDetails.ID /*&& x.PaymentStatus == 4*/ && x.IsConfirmed == true);
                 SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.IsValid == true);
-
+                userPromo = db.PromoForLater.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID);
+                //if(userPromo!=null)
+                //{
+                //    UserPromoCode = db.PromoCode.FirstOrDefault(x => x.ID == userPromo.PromoCodeID);
+                //}
                 DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == UserRegistrationDetails.ID && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
 
                 //---------------------------------------------Numbers Selection Details -------------------------------------------------------------
-                OnboardingFulfillment NumberSelctionDetails = new OnboardingFulfillment();
-                OnboardingFulfillment PlanSelection = new OnboardingFulfillment();
-                OnboardingFulfillment AccountCreated = new OnboardingFulfillment();
-                OnboardingFulfillment Payment = new OnboardingFulfillment();
-                OnboardingFulfillment Delivery = new OnboardingFulfillment();
-                OnboardingFulfillment SIMScan = new OnboardingFulfillment();
+                Fulfilment NumberSelctionDetails = new Fulfilment();
+                Fulfilment PlanSelection = new Fulfilment();
+                Fulfilment AccountCreated = new Fulfilment();
+                Fulfilment Payment = new Fulfilment();
+                Fulfilment Delivery = new Fulfilment();
+                Fulfilment SIMScan = new Fulfilment();
 
                 if (UserBookedNumbers != null)
                 {
 
                     NumberSelctionDetails.OnboardingItemType = "Number Selection";
-                    NumberSelctionDetails.ListOfItems = new List<Item>();
-                    Item NumberItems = new Item();
-                    if (UserBookedNumbers.ReservationStatus == (int)ReservationType.commit) NumberItems.Key = null;
-                    else NumberItems.Key = UserBookedNumbers.ID.ToString();
-                    NumberItems.ExtraData = new Dictionary<string, string>() { { "MSISDN", UserBookedNumbers.BookedNumber }, { "Vanity level", UserBookedNumbers.VanityLevels.Description }, { "Reservation Date", UserBookedNumbers.ReservationTime.ToString() }, { "Expiry Date", UserBookedNumbers.BookingExpiryDate.ToString() } };
-                    NumberSelctionDetails.ListOfItems.Add(NumberItems);
-                    Results.ListOf.Add(NumberSelctionDetails);
+
+                    if (UserBookedNumbers.ReservationStatus == (int)ReservationType.commit) NumberSelctionDetails.Key = null;
+                    else NumberSelctionDetails.Key = UserBookedNumbers.ID.ToString();
+                    NumberSelctionDetails.ExtraData = new Dictionary<string, string>() { { "MSISDN", UserBookedNumbers.BookedNumber }, { "Vanity level", UserBookedNumbers.VanityLevels.Description }, { "Reservation Date", UserBookedNumbers.ReservationTime.ToString() }, { "Expiry Date", UserBookedNumbers.BookingExpiryDate.ToString() } };
+                    NumberSelctionDetails.IsFulfilled = true;
+                    Results.Fulfilments.Add(NumberSelctionDetails);
                 }
                 else
                 {
                     NumberSelctionDetails.OnboardingItemType = "Number Selection";
-                    Results.ListOf.Add(NumberSelctionDetails);
+                    NumberSelctionDetails.IsFulfilled = false;
+                    Results.Fulfilments.Add(NumberSelctionDetails);
+
                 }
 
                 if (UserSelectedPlanDetails != null)
                 {
+                    ResultCode resultCode;
+                    List<int> ListIDs = UserSelectedPlanDetails.SubscriptionTypeIDs.ToIntegerList();
+                    POPlanServices clinet = new POPlanServices();
+                    PlanPrice planPrice;
+                    planPrice = clinet.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = clinet.GetProductCode(UserRegistrationDetails.ID) } }, out resultCode);
+                    var promotions= planPrice.Promotions.Select(x => x.PromotionDTO).ToList<PromotionDTO>();
+                    if(promotions!=null)
+                    {
+                      foreach(var promotion in promotions)
+                        {
+                            Promotions.Add ( promotion.Type + "-" + promotion.Value );
+                        }
+                    }
                     PlanSelection.OnboardingItemType = "Plan Selection";
-                    PlanSelection.ListOfItems = new List<Item>();
-                    Item PlanItems = new Item();
-                    if (UserBookedNumbers.ReservationStatus == (int)ReservationType.commit) PlanItems.Key = null;
-                    else PlanItems.Key = UserRegistrationDetails.ID.ToString();
-                    PlanItems.ExtraData = new Dictionary<string, string>() { { "plan Ids", UserSelectedPlanDetails.SubscriptionTypeIDs }, { "Promo Id", "" } };
-                    PlanSelection.ListOfItems.Add(PlanItems);
-                    Results.ListOf.Add(PlanSelection);
+                    if (UserBookedNumbers.ReservationStatus == (int)ReservationType.commit) PlanSelection.Key = null;
+                    else PlanSelection.Key = UserRegistrationDetails.ID.ToString();
+                    double dplanPrice = (double)planPrice.NetCostVATExc;
+                    PlanSelection.ExtraData = new Dictionary<string, string>() { { "Plans", planPrice.PaymentComment }, { "Price", string.Format("{0:0.00}", dplanPrice) +" "+"SAR" }, { "Promotions",  string.Join("/", Promotions)},{ "Promo Id", userPromo?.PromoCodeID.ToString()??null } };
+                    PlanSelection.IsFulfilled = true;
+                    Results.Fulfilments.Add(PlanSelection);
                 }
                 else
                 {
                     PlanSelection.OnboardingItemType = "Plan Selection";
-                    Results.ListOf.Add(PlanSelection);
+                    PlanSelection.IsFulfilled = false;
+                    Results.Fulfilments.Add(PlanSelection);
                 }
 
                 string AccountType;
@@ -2789,28 +2809,27 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
 
                 AccountCreated.OnboardingItemType = "Account Created";
-                AccountCreated.ListOfItems = new List<Item>();
-                Item AccountItems = new Item();
-                if (UserBookedNumbers.ReservationStatus == (int)ReservationType.commit) AccountItems.Key = null;
-                else AccountItems.Key = UserRegistrationDetails.ID.ToString();
-                AccountItems.ExtraData = new Dictionary<string, string>() { { "Email", UserRegistrationDetails.Email }, { "Registration Date", UserRegistrationDetails.DateTime.ToString() }, { "Account Type", AccountType } };
-                AccountCreated.ListOfItems.Add(AccountItems);
-                Results.ListOf.Add(AccountCreated);
+                if (UserBookedNumbers.ReservationStatus == (int)ReservationType.commit) AccountCreated.Key = null;
+                else AccountCreated.Key = UserRegistrationDetails.ID.ToString();
+                AccountCreated.ExtraData = new Dictionary<string, string>() { { "Email", UserRegistrationDetails.Email }, { "Registration Date", UserRegistrationDetails.DateTime.ToString() }, { "Account Type", AccountType } };
+                AccountCreated.IsFulfilled = true;
+                Results.Fulfilments.Add(AccountCreated);
 
                 if (UserPaymentDetails != null)
                 {
+                    
                     Payment.OnboardingItemType = "Payment";
-                    Payment.ListOfItems = new List<Item>();
-                    Item PaymentItems = new Item();
-                    PaymentItems.Key = null;
-                    PaymentItems.ExtraData = new Dictionary<string, string>() { { "Amount", UserPaymentDetails.Amount.ToString() ?? null }, { "Payment Date", UserPaymentDetails.CreationDate.ToString() ?? null } };
-                    Payment.ListOfItems.Add(PaymentItems);
-                    Results.ListOf.Add(Payment);
+                    Payment.Key = null;
+                    double DAmount = (double)UserPaymentDetails?.Amount;
+                    Payment.ExtraData = new Dictionary<string, string>() { { "Amount", string.Format("{0:0.00}", DAmount) + " " + "SAR" ?? null }, { "Payment Date", UserPaymentDetails.CreationDate.ToString() ?? null } };
+                    Payment.IsFulfilled = true;
+                    Results.Fulfilments.Add(Payment);
                 }
                 else
                 {
                     Payment.OnboardingItemType = "Payment";
-                    Results.ListOf.Add(Payment);
+                    Payment.IsFulfilled = false;
+                    Results.Fulfilments.Add(Payment);
                 }
                 if (delivery != null)
                 {
@@ -2819,19 +2838,17 @@ namespace LP.WSC.Micro.ExternalApisV2
                         trackinformation = Client.GetTrackInformation(delivery.CareemBookingID, delivery.RegID);
                     }
                     Delivery.OnboardingItemType = "Delivery";
-                    Delivery.ListOfItems = new List<Item>();
-                    Item DeliveryItems = new Item();
-                    if (UserBookedNumbers.ReservationStatus == (int)ReservationType.commit) DeliveryItems.Key = null;
-
-                    else DeliveryItems.Key = delivery.CareemBookingID;
-                    DeliveryItems.ExtraData = new Dictionary<string, string>() { { "Request Time", delivery.RequestDateTime.ToString() }, { "Driver Name", delivery.DriverName }, { "Request Status", trackinformation.status } };
-                    NumberSelctionDetails.ListOfItems.Add(DeliveryItems);
-                    Results.ListOf.Add(Delivery);
+                    if (UserBookedNumbers.ReservationStatus == (int)ReservationType.commit) Delivery.Key = null;
+                    else Delivery.Key = delivery.CareemBookingID;
+                    Delivery.ExtraData = new Dictionary<string, string>() { { "Request Time", delivery.RequestDateTime.ToString() }, { "Driver Name", delivery.DriverName }, { "Request Status", trackinformation.status } };
+                    Delivery.IsFulfilled = true;
+                    Results.Fulfilments.Add(Delivery);
                 }
                 else
                 {
                     Delivery.OnboardingItemType = "Delivery";
-                    Results.ListOf.Add(Delivery);
+                    Delivery.IsFulfilled = false;
+                    Results.Fulfilments.Add(Delivery);
                 }
 
                 if (SimDetails != null)
@@ -2847,17 +2864,16 @@ namespace LP.WSC.Micro.ExternalApisV2
                     }
 
                     SIMScan.OnboardingItemType = "SIM Scan";
-                    SIMScan.ListOfItems = new List<Item>();
-                    Item SIMScanItems = new Item();
-                    SIMScanItems.Key = UserRegistrationDetails.ID.ToString();
-                    SIMScanItems.ExtraData = new Dictionary<string, string>() { { "IMSI", SimDetails.IMSI }, { "Sim Type", SimType } };
-                    NumberSelctionDetails.ListOfItems.Add(SIMScanItems);
-                    Results.ListOf.Add(SIMScan);
+                    SIMScan.Key = UserRegistrationDetails.ID.ToString();
+                    SIMScan.ExtraData = new Dictionary<string, string>() { { "IMSI", SimDetails.IMSI }, { "Sim Type", SimType } };
+                    SIMScan.IsFulfilled = true;
+                    Results.Fulfilments.Add(SIMScan);
                 }
                 else
                 {
                     SIMScan.OnboardingItemType = "SIM Scan";
-                    Results.ListOf.Add(SIMScan);
+                    SIMScan.IsFulfilled = false;
+                    Results.Fulfilments.Add(SIMScan);
                 }
 
                 result = 0;
