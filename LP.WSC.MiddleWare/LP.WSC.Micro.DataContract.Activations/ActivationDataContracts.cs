@@ -129,7 +129,7 @@ namespace LP.WSC.Micro.DataContract.Activations
         public string IMSI { get; set; }
 
         [DataMember]
-        public decimal eSimPrice { get; set; }
+        public decimal SimPrice { get; set; }
          
 
 

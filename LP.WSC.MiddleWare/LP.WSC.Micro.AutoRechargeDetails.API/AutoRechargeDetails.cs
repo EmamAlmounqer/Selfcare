@@ -591,39 +591,26 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     }
                     var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Automatic_Recharge_From_Card);
                     const int WaitingpaymentconfirmationThresholdRecord = (int)RechargServiceStatus.Waitingpaymentconfirmation;
-                    // if(paymentTypeId == 3)
-                    // {
-                    //     var Access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID);
-                    //     if (Access!=null)
-
-                    //         {
-                    //         userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == Access.RegID && ccr.IsActive);
-                    //         }
-                    // }
-
-                    //else
-                    // {
-
-                    //    userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive);
-                    // }
                     UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive);
                     if (userCreditCard != null)
                     {
-                        
-                        int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
-                        if (AllowedRecurringPayment != 0)
-                        {
-                            HttpClientContext.Add("uniqueDeviceId", emailAddresss);
-                            HttpClientContext.Add("ResponseCode", "Payment Method Not Supporting the Recurring Payment");
-                            responseCode = -16;
-                            return false;
 
-                        }
+                        
                         emailAddresss = user.Email;
                         Threshold itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.IsActive == 1);
                         if (itemThreshold != null)
                         {
-                            //Check Nobill Balance 
+                            int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                            if (AllowedRecurringPayment != 0)
+                            {
+                                HttpClientContext.Add("uniqueDeviceId", emailAddresss);
+                                HttpClientContext.Add("ResponseCode", "Payment Method Not Supporting the Recurring Payment");
+                                itemThreshold.IsActive = 0;
+                                db.SaveChanges();
+                                responseCode = -16;
+                                return false;
+
+                            }
                             int finalData = NobillCustomerDetails.GetAccountData(Booked_Numbers.BookedNumber, out accountDetails);
                             if (finalData == 0)
                             {
@@ -635,7 +622,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     decimal? amount = itemThreshold.Amount + (itemThreshold.Amount * VATPercent);
                                     if (amount != 0)
                                     {
-                                       // var paymentgateway = new PaymentGateWayAPIs();
+                                        // var paymentgateway = new PaymentGateWayAPIs();
                                         if (paymentgateway.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID) != 3)
                                         {
                                             responseCode = -15;

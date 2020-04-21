@@ -166,14 +166,14 @@ namespace LP.WSC.Micro.MNP.V2.API
 
                         if (UserRegistration != null)
                         {
-                            if (process.ToLower() == "regular")
+                            if (process.ToLower() == Enum.GetName(typeof(eprocess),eprocess.regular))
                             {
 
                                 process = "family_same_email_onboarding";
 
 
                             }
-                            else if (process.ToLower() == "family")
+                            else if (process.ToLower() == Enum.GetName(typeof(eprocess), eprocess.family))
                             {
                                 if(UserRegistration.ID == regId)
                                 {
@@ -278,6 +278,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                             else
                             {
                                 Result.Response = (new ValidationMsg())[ResponseCode.UserHasAlreadyBookedANumber].Result;
+                                return Result;
                             }
                         }
                         else

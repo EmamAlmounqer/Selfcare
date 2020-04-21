@@ -103,14 +103,14 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 return result;
             }
         }
-        public SetAutoRechargeDetailsResponse SetScheduledRecharge(string MSISDN, decimal amount)
+        public SetAutoRechargeDetailsResponse SetScheduledRecharge(string MSISDN, decimal amount,int PaymentMethodId)
         {
             SetAutoRechargeDetailsResponse result = new SetAutoRechargeDetailsResponse();
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 int response = -1;
                 AutoRechargeDetails autoRechargeDetails = new AutoRechargeDetails();
-                result.Response.IsSuccess = autoRechargeDetails.SetScheduleRechargeDetails(MSISDN, amount, out response);
+                result.Response.IsSuccess = autoRechargeDetails.SetScheduleRechargeDetails(MSISDN, amount, PaymentMethodId, out response);
                 if (result.Response.IsSuccess = true && response == 0)
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -146,6 +146,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 else if (response == -14)
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.FailedtoRemoveAutoRechargeService].Result;
+                }
+                else if (response == -15)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.PaymentMethodNotSupportingtheRecurringPayment].Result;
                 }
                 else
                 {

@@ -568,6 +568,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
         ///// <returns></returns>
         public bool AutomaticRechargeFromCard(string msisdn, decimal Amount, out int responseCode)
         {
+            var paymentgateway = new PaymentGateWayAPIs();
             AccountData accountDetails = null;
             // UserCreditCard userCreditCard=null;
             string ChannelID = "Web";
@@ -625,20 +626,24 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
                     if (ListOfUserCreditCard.Count > 0 && ListOfUserCreditCard != null)
                     {
                         UserCreditCard userCreditCard = ListOfUserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive && ccr.IsDefultforRecurringPayment == true);
-                        if (userCreditCard == null) userCreditCard = ListOfUserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive && ccr.SupportRecurringPayment == true);
+                        if (userCreditCard == null) userCreditCard = ListOfUserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive );
                         if (userCreditCard != null)
                         {
                             emailAddresss = user.Email;
                             Threshold itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.IsActive == 1);
                             if (itemThreshold != null)
                             {
-                                //Check Nobill Balance 
-                                //int finalData = NobillCustomerDetails.GetAccountData(Booked_Numbers.BookedNumber, out accountDetails);
-                                //if (finalData == 0)
-                                //{
+                                int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
+                                if (AllowedRecurringPayment != 0)
+                                {
+                                    HttpClientContext.Add("uniqueDeviceId", emailAddresss);
+                                    HttpClientContext.Add("ResponseCode", "Payment Method Not Supporting the Recurring Payment");
+                                    itemThreshold.IsActive = 0;
+                                    db.SaveChanges();
+                                    responseCode = -16;
+                                    return false;
 
-                                //if (!(decimal.Parse(accountDetails.Balance) >= MinimumRechargeBalance))
-                                //{
+                                }
                                 itemThreshold.Status = WaitingpaymentconfirmationThresholdRecord;
                                 decimal VATPercent = decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
                                 decimal? amount = itemThreshold.Amount + (itemThreshold.Amount * VATPercent);
@@ -650,7 +655,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
                                 //--------------------------------------------------------------------------------------------------------------------------------------------------------
                                 if (amount != 0)
                                 {
-                                    var paymentgateway = new PaymentGateWayAPIs();
+                                    
                                     if (paymentgateway.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID) != 3)
                                     {
                                         responseCode = -15;

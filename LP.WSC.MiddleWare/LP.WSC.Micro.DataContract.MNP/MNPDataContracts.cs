@@ -78,5 +78,18 @@ namespace LP.WSC.Micro.DataContract.MNP
 
     }
 
-   
+
+    [Serializable]
+    [DataContract]
+    public enum eprocess
+    {
+        [EnumMember]
+        regular = 1,
+        [EnumMember]
+        family = 2,
+        
+
+    }
+
+
 }

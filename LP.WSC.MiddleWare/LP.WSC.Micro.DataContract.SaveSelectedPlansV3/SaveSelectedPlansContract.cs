@@ -45,7 +45,7 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public Promotion Promotion { set; get; }
         [DataMember]
         public List<Promotions> PlanPromotions { set; get; }
-    
+
 
     }
 
@@ -99,9 +99,9 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public decimal Price { set; get; }
         [DataMember]
         public decimal SimPrice { set; get; }
-
         [DataMember]
-        public decimal eSimPrice { set; get; }
+        public bool IsEsim { set; get; }
+
 
         public decimal PriceWithoutPlan { set; get; }
 
@@ -308,8 +308,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
     {
         [DataMember]
         public int CartItemsCount { set; get; }
-        
+
     }
 
-   
+
 }

@@ -277,6 +277,7 @@ namespace LP.WSC.Micro.MNP.API
             Registration UserRegistration = new Registration();
             string bookingCode = BookingCodeGenerator.GetBookingCode(MNPNumber.Substring(MNPNumber.Length - 7, 7));
             DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
+            DateTime InitialexpiryDateAfterCreationEmail = Intervalfun(InitialReserveAfterAccountCreation);
             SubmitFormAndVerifyResponse Result = new SubmitFormAndVerifyResponse();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
@@ -300,16 +301,24 @@ namespace LP.WSC.Micro.MNP.API
 
                         if (UserRegistration != null)
                         {
-                            if (process.ToLower() == "normal")
+                            if (process.ToLower() == Enum.GetName(typeof(eprocess), eprocess.regular))
                             {
 
                                 process = "family_same_email_onboarding";
 
 
                             }
-                            else if (process.ToLower() == "family")
+                            else if (process.ToLower() == Enum.GetName(typeof(eprocess), eprocess.family))
                             {
-                                process = "family_new_email_onboarding";
+                                if (UserRegistration.ID == regId)
+                                {
+                                    process = "family_same_email_onboarding";
+                                }
+                                else
+                                {
+                                    process = "family_new_email_onboarding";
+                                }
+
                             }
                             else
                             {
@@ -322,6 +331,8 @@ namespace LP.WSC.Micro.MNP.API
                             Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
                             dicSelectorConfig["OnBoardingSubflowName"] = process;
                             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+
+
                             if (process == "family_new_email_onboarding") IfUserHasBookedNumber = UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == 1 || x.ReservationStatus == 3);
                             if (!IfUserHasBookedNumber || Email == null)
                             {
@@ -351,7 +362,11 @@ namespace LP.WSC.Micro.MNP.API
                                             NumberBookingCode = bookingCode,
 
                                         };
-                                        if (UserRegistration.Email != null && UserRegistration.Email != "") MNPBookedNumber.Email = UserRegistration.Email;
+                                        if (UserRegistration.Email != null && UserRegistration.Email != "")
+                                        {
+                                            MNPBookedNumber.Email = UserRegistration.Email;
+                                            MNPBookedNumber.BookingExpiryDate = InitialexpiryDateAfterCreationEmail;
+                                        };
                                         db.Booked_Numbers.Add(MNPBookedNumber);
                                         if (process == "family_new_email_onboarding")
                                         {
@@ -365,7 +380,23 @@ namespace LP.WSC.Micro.MNP.API
                                             db.Access.Add(MNPAccessDetails);
                                         }
                                         db.SaveChanges();
+                                        //--------------------------------------------If It is A Main Account And had plan Connect to Expired Number--------------------------------------
+                                        if (process == "family_same_email_onboarding")
+                                        {
+                                            UserSelectedPlan UserplansDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == UserRegistration.ID && x.ServicePayment == null);
+                                            //-------------------------------------Extra check if the booked number in Userplans is Expired------------------------------------------------
+                                            if (UserplansDetails != null)
+                                            {
+                                                bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                                if (!IsNumberExpired)
+                                                {
+                                                    UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
+                                                    db.SaveChanges();
+                                                }
+                                            }
+                                        }
 
+                                        //--------------------------------------------------------------------------------------------------------------------------------------------------
                                     }
                                     else
                                     {
@@ -382,14 +413,17 @@ namespace LP.WSC.Micro.MNP.API
                             else
                             {
                                 Result.Response = (new ValidationMsg())[ResponseCode.UserHasAlreadyBookedANumber].Result;
+                                return Result;
                             }
                         }
                         else
                         {
                             Result.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                            return Result;
                         }
                     }
-
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
                 }
                 else
                 {
@@ -402,8 +436,7 @@ namespace LP.WSC.Micro.MNP.API
                 Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Result;
             }
-            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            return Result;
+            
         }
 
         public RebookMNPResponse RebookMNP(string MSISDN, string Email, string process)
@@ -416,17 +449,17 @@ namespace LP.WSC.Micro.MNP.API
             {
                 using (WSCEntities db = new WSCEntities())
                 {
-                    if (process.ToLower() == "normal")
+                    if (process.ToLower() == Enum.GetName(typeof(eprocess), eprocess.regular))
                     {
 
                         process = "family_same_email_onboarding";
 
 
                     }
-                    else if (process.ToLower() == "family")
+                    else if (process.ToLower() == Enum.GetName(typeof(eprocess), eprocess.family))
                     {
                         bool isfamilysameEmail = db.Registration.Any(x => x.ID == MainAccountRegId && x.Email == Email);
-                        if(isfamilysameEmail) process = "family_same_email_onboarding";
+                        if (isfamilysameEmail) process = "family_same_email_onboarding";
                         else process = "family_new_email_onboarding";
 
                     }
@@ -448,20 +481,20 @@ namespace LP.WSC.Micro.MNP.API
                     {
                         //-------------------------------------------------------------------------------------------------------------------------------------------------------
                         List<int> SubAccountsConnectedWithMainAccount = db.Access.Where(x => x.RegID == MainAccountRegId).Select(x => x.BookedNumberID).ToList();//-----Check if the number is Reserved for Sub Account With Different Email Account  
-                        if (SubAccountsConnectedWithMainAccount != null || process == "family_same_email_onboarding" )
+                        if (SubAccountsConnectedWithMainAccount != null || process == "family_same_email_onboarding")
                         {
-                            if(process == "family_same_email_onboarding" )
+                            if (process == "family_same_email_onboarding")
                             {
-                                ReBookingNumberDetails = db.Booked_Numbers.FirstOrDefault(z => z.RegId==MainAccountRegId && ((z.ReservationStatus == (int)ReservationType.autoCancel || z.ReservationStatus == (int)ReservationType.cancel) && !z.IsHidden) && z.IsMNP == true && z.Email == Email);
+                                ReBookingNumberDetails = db.Booked_Numbers.FirstOrDefault(z => z.RegId == MainAccountRegId && ((z.ReservationStatus == (int)ReservationType.autoCancel || z.ReservationStatus == (int)ReservationType.cancel) && !z.IsHidden) && z.IsMNP == true && z.Email == Email);
                             }
                             else
                             {
-                                ReBookingNumberDetails = db.Booked_Numbers.FirstOrDefault( z=> SubAccountsConnectedWithMainAccount.Contains(z.ID) &&( (z.ReservationStatus == (int)ReservationType.autoCancel|| z.ReservationStatus == (int)ReservationType.cancel)&& !z.IsHidden) && z.IsMNP == true && z.Email== Email);
+                                ReBookingNumberDetails = db.Booked_Numbers.FirstOrDefault(z => SubAccountsConnectedWithMainAccount.Contains(z.ID) && ((z.ReservationStatus == (int)ReservationType.autoCancel || z.ReservationStatus == (int)ReservationType.cancel) && !z.IsHidden) && z.IsMNP == true && z.Email == Email);
                             }
-                           
+
 
                             //------------------------------Modify Booked Number Details To ReReserve The Number   ----------------------------------------------------------------
-                            
+
                             if (ReBookingNumberDetails.CommitReservationTime != null)//------in case of the number Was Committed before Going Expired -------------------------------
                             {
                                 VanityLevels vanitylevels = new VanityLevels();
@@ -516,8 +549,8 @@ namespace LP.WSC.Micro.MNP.API
                 using (WSCEntities db = new WSCEntities())
                 {
                     List<Booked_Numbers> NumberDetails = db.Booked_Numbers.Where(x => x.IsMNP == true && x.BookedNumber == MSISDN
-                    && (x.ReservationStatus == (int)ReservationType.autoCancel|| x.ReservationStatus == (int)ReservationType.cancel|| x.ReservationStatus == (int)ReservationType.initial 
-                    || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) 
+                    && (x.ReservationStatus == (int)ReservationType.autoCancel || x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.initial
+                    || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0)
                     || (x.ReservationStatus == (int)ReservationType.commit && x.IsDealerReg == true))).ToList();
                     //-----------------------------------------------MainAccount Numbers-----------------------------------------------------------------
                     List<Booked_Numbers> MainAccountNumbersDetails = NumberDetails.Where(x => x.RegId == MainRegId).ToList();
@@ -533,7 +566,7 @@ namespace LP.WSC.Micro.MNP.API
                                     MainAccountNumber.ReservationStatus = (int)ReservationType.cancel;
                                     MainAccountNumber.CancelReservationTime = DateTime.Now;
                                     MainAccountNumber.IsHidden = true;
-                                   
+
                                 }
                             }
                             else MainAccountNumber.IsHidden = true;
