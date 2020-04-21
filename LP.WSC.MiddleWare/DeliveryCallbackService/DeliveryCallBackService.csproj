@@ -100,31 +100,9 @@
     <Content Include="Properties\DataSources\CallDeliveryAPIs.TrackInformationResponse.datasource" />
     <Content Include="Properties\DataSources\CallDeliveryAPIs.TripInformationResponse.datasource" />
     <None Include="Properties\PublishProfiles\DeliveryCallback.pubxml" />
-    <None Include="Service References\DeliveryService\DeliveryCalls.wsdl" />
-    <None Include="Service References\DeliveryService\DeliveryCommunicator.disco" />
+    <None Include="Service References\DeliveryService\DeliveryShipaCallBackService.disco" />
     <None Include="Service References\DeliveryService\configuration91.svcinfo" />
     <None Include="Service References\DeliveryService\configuration.svcinfo" />
-    <Content Include="Service References\DeliveryService\DeliveryService.DeliveryService.activateOrderResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\DeliveryService\DeliveryService.DeliveryService.BookingsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\DeliveryService\DeliveryService.DeliveryService.ProductsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\DeliveryService\DeliveryService.DeliveryService.ResponseResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\DeliveryService\DeliveryService.DeliveryService.TimeResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\DeliveryService\DeliveryService.DeliveryService.TrackInformationResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\DeliveryService\DeliveryService.DeliveryService.TripInformationResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <None Include="Service References\DeliveryService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -146,18 +124,13 @@
   <ItemGroup>
     <None Include="Properties\PublishProfiles\DeliveryProxy.pubxml" />
     <None Include="Properties\PublishProfiles\DeliveryService.pubxml" />
-    <None Include="Service References\DeliveryService\DeliveryCommunicator.xsd">
+    <None Include="Service References\DeliveryService\DeliveryShipaCallBackService.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\DeliveryService\DeliveryCommunicator1.xsd">
+    <None Include="Service References\DeliveryService\DeliveryShipaCallBackService1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\DeliveryService\DeliveryCommunicator2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DeliveryService\DeliveryCommunicator3.xsd">
-      <SubType>Designer</SubType>
-    </None>
+    <None Include="Service References\DeliveryService\SCDeliveryShipaCallBackService.wsdl" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

@@ -323,7 +323,7 @@ namespace LP.WSC.Core.SessionsManagement
 
 
             }
-            else if (MethodName.ToLower() == "login" || MethodName.ToLower() == "sociallogin" || MethodName.ToLower() == "sendresetpasswordemail" || MethodName.ToLower() == "loginbydeviceid" || MethodName.ToLower() == "deviceid" || MethodName.ToLower() == "validatemsisdn")
+            else if (MethodName.ToLower() == "login" || MethodName.ToLower() == "sociallogin" || MethodName.ToLower() == "sendresetpasswordemail" || MethodName.ToLower() == "loginbydeviceid" || MethodName.ToLower() == "deviceid" || MethodName.ToLower() == "validatemsisdn" || MethodName.ToLower() == "onlineoneoff" || MethodName.ToLower() == "onlineoneoffconfirmation")
             {
                 if (string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
                     HttpClientContext.Add("APISessionId", Guid.NewGuid().ToString());

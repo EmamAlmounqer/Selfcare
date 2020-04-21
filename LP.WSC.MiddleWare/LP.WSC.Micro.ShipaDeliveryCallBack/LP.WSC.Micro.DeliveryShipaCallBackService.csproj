@@ -53,6 +53,14 @@
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\LP.WSC.Micro.GetUserProfile.API\bin\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\External - Backup\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+    </Reference>
     <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
@@ -94,29 +102,8 @@
     <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.activateOrderResult.datasource" />
     <Content Include="packages.config" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
-    <None Include="Service References\AddToQueue\esbAddToQueue2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AddToQueue\esbAddToQueue21.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\AddToQueue\SCesbAddToQueue1.wsdl" />
-    <None Include="Service References\AddToQueue\configuration91.svcinfo" />
-    <None Include="Service References\AddToQueue\configuration.svcinfo" />
-    <None Include="Service References\AddToQueue\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
     <Content Include="Properties\DataSources\LP.WSC.Core.wsPaymentGateWay.CardLimit.datasource" />
     <None Include="Properties\PublishProfiles\ExternalApis.pubxml" />
-    <None Include="Service References\AddToQueue\esbAddToQueue1.disco" />
-    <None Include="Service References\DeliveryCallBack\DeliveryCallBack.disco" />
-    <None Include="Service References\DeliveryCallBack\configuration91.svcinfo" />
-    <None Include="Service References\DeliveryCallBack\configuration.svcinfo" />
-    <None Include="Service References\DeliveryCallBack\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -124,27 +111,11 @@
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SCDeliveryShipaCallBackService.cs" />
-    <Compile Include="Service References\AddToQueue\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
-    <Compile Include="Service References\DeliveryCallBack\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="LoggingConfiguration.config" />
     <None Include="Properties\PublishProfiles\CheckExistingEmail.pubxml" />
-    <None Include="Service References\DeliveryCallBack\DeliveryCallBack.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DeliveryCallBack\DeliveryCallBack1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DeliveryCallBack\DeliveryCalls.wsdl" />
+    <None Include="Properties\PublishProfiles\shipacallback.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -204,10 +175,6 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Service References\AddToQueue\" />
-    <WCFMetadataStorage Include="Service References\DeliveryCallBack\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

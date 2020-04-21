@@ -102,6 +102,30 @@ namespace LP.WSC.Core.General
             }
         }
 
+        public PaymentClientResponse PaymentV2(string alias, string com, string email, int paymenttransactionid, string eci, string name, string device, string msisdn, string
+town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string uid, string channel)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
+                    }
+                    var response = client.PayByCreditCardV2(alias, com, email, paymenttransactionid, eci, name, device, msisdn, town, userip, cardno, listpaymenttypeItems, uid, channel);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.PayByCreditCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
+
         #endregion ------------------------------- Methods :: Payment -------------------------------
 
 
@@ -394,7 +418,7 @@ namespace LP.WSC.Core.General
         #endregion ------------------------------- Methods :: RefundByCreditCard -------------------------------
         #region ------------------------------- Methods :: LogPayment -------------------------------
 
-        public PaymentClientResponse LogPayment(string orderID, LP.WSC.Core.wsPaymentGateWay.eMethodID paymentMetodID, string email, string cardBrand, string cardNo, string alias, string uid, 
+        public PaymentClientResponse LogPayment(string orderID, LP.WSC.Core.wsPaymentGateWay.eMethodID paymentMetodID, string email, string cardBrand, string cardNo, string alias, string uid,
             string orderDescription, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string callbackData)
         {
             try
@@ -679,7 +703,7 @@ namespace LP.WSC.Core.General
             return response;
         }
 
-        public bool UpdatePaymentStatus(int paymentTransactionID, LP.WSC.Core.wsPaymentGateWay.PaymentStatus statusID , string paymentID , int errorID , string errorDesc , string PResponse)
+        public bool UpdatePaymentStatus(int paymentTransactionID, LP.WSC.Core.wsPaymentGateWay.PaymentStatus statusID, string paymentID, int errorID, string errorDesc, string PResponse)
         {
             try
             {
@@ -851,7 +875,7 @@ namespace LP.WSC.Core.General
         }
 
 
-       
+
 
 
         #region Method :: GetValue

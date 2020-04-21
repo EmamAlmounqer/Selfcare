@@ -33,13 +33,13 @@ namespace DeliveryService
         //private string REJECTED_DUE_TO_BLACK_OUT = DeliverBookingStatus.REJECTED_DUE_TO_BLACK_OUT.ToString().ToLower();
         //private string REJECTED_DUE_TO_NO_DRIVERS = DeliverBookingStatus.REJECTED_DUE_TO_NO_DRIVERS.ToString().ToLower();
 
-        public void UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected)
+        public void UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, int CancellationReasonID, bool CODAmountCollected)
         {
-            using (DeliveryService.DeliveryCommunicatorClient client = new DeliveryService.DeliveryCommunicatorClient())
+            using (DeliveryService.SCDeliveryShipaCallBackServicecsClient client = new DeliveryService.SCDeliveryShipaCallBackServicecsClient())
             {
                 int ETA = -1;
                 int.TryParse(eta, out ETA);
-                client.UpdateDeliveryRequest(deliverybookingID, status, ETA.ToString(), Longitude, Latitude, CancellationReason, CODAmountCollected);
+                client.UpdateDeliveryRequest(deliverybookingID, status, ETA.ToString(), Longitude, Latitude, CancellationReason, CancellationReasonID, CODAmountCollected);
             }
         }
 

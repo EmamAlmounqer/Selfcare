@@ -15,13 +15,13 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
     [RoutePrefix("")]
     public class RechargeAccountBalanceController : ApiControllerMaster
     {
-   
+
         [Route("RechargeOnlinePayment")]
         [HttpPost]
-        public PaymentOneTimeResults RechargeOnlinePayment(string CVV, string MSISDN, decimal amount, bool skipPendingPaymentCheck,int PaymentMethodId)
+        public PaymentOneTimeResults RechargeOnlinePayment(string CVV, string MSISDN, decimal amount, bool skipPendingPaymentCheck, int PaymentMethodId)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "amount", amount }, { "skipPendingPaymentCheck", skipPendingPaymentCheck },{ "PaymentMethodId", PaymentMethodId } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "amount", amount }, { "skipPendingPaymentCheck", skipPendingPaymentCheck }, { "PaymentMethodId", PaymentMethodId } };
 
             PaymentOneTimeResults returnParam = new PaymentOneTimeResults();
             WebAPIResponse faildresponse;
@@ -106,7 +106,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
         public booleanResult Recharge(string MSISDN, decimal amount, int PaymentMethodId)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "amount", amount },{ "PaymentMethodId", PaymentMethodId } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "amount", amount }, { "PaymentMethodId", PaymentMethodId } };
 
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
@@ -195,14 +195,14 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                     using (RechargeAccountBalanceOperation opration = new RechargeAccountBalanceOperation())
                     {
 
-                       // returnParam = opration.RechargeBalanceOnlinePayment(CVV, MSISDN, amount, skipPendingPaymentCheck, PaymentMethodId);
+                        returnParam = opration.OnlineOneOff(alias, amount, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "OnlineOneOff");
-                        returnParam.Status = "2";
-                        returnParam.HTML_ANSWER= "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
-                        returnParam.OrderID = "34332162247420203b61c632-ff1a-";
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        ////returnParam.Status = "2";
+                        ////returnParam.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
+                        ////returnParam.OrderID = "34332162247420203b61c632-ff1a-";
+                        ////returnParam.Response.Code = 8;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -280,14 +280,14 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                     using (RechargeAccountBalanceOperation opration = new RechargeAccountBalanceOperation())
                     {
 
-                        // returnParam = opration.RechargeBalanceOnlinePayment(CVV, MSISDN, amount, skipPendingPaymentCheck, PaymentMethodId);
+                        returnParam = opration.OnlineOneOffConfirmation(Orderid, Statusid, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "OnlineOneOffConfirmation");
-                        returnParam.RechargeAmount = 10;
-                        returnParam.RechargeAmountWithVat = 10.5;
-                        returnParam.Balance = 110;
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        //returnParam.RechargeAmount = 10;
+                        //returnParam.RechargeAmountWithVat = 10.5;
+                        //returnParam.Balance = 110;
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -331,7 +331,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.IsSuccess)
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
                 {
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;

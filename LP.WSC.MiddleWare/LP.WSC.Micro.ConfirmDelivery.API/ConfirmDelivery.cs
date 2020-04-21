@@ -551,14 +551,14 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                                 }
                                 else if (IOTDeviceNumbetCount != 0)
                                 {
-                                    PackageName = "Device";
+                                    PackageName = "DeviceOnly";
                                     PackageDescription = "Devices Count =" + "" + IOTDeviceNumbetCount;
                                     SaveDeliveryRequest.PackageDescription = PackageDescription;
                                     SaveDeliveryRequest.PackageName = PackageName;
                                 }
                                 else if (FamilySimNumbetCount != 0)
                                 {
-                                    PackageName = "Sim";
+                                    PackageName = "SimOnly";
                                     PackageDescription = "Sims Count = " + "" + FamilySimNumbetCount;
                                     SaveDeliveryRequest.PackageDescription = PackageDescription;
                                     SaveDeliveryRequest.PackageName = PackageName;
@@ -594,9 +594,18 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                         if (ConfirmationResponse.IsSuccessful)
                         {
                             Results = Newtonsoft.Json.JsonConvert.DeserializeObject<ConfirmationResponse>(ConfirmationResponse.Content);
-                            SaveDeliveryRequest.AmountToCollect = Results.TotalAmountVatIncluded;
-                            if (Results.isPlanPaid) AmountToCollect = 0;
-                            else AmountToCollect = Results.TotalAmountVatIncluded;
+
+                            if (Results.isPlanPaid)
+                            {
+                                SaveDeliveryRequest.AmountToCollect = 0;
+                                AmountToCollect = 0;
+                            }
+                            else
+                            {
+
+                                SaveDeliveryRequest.AmountToCollect = Results.TotalAmountVatIncluded;
+                                AmountToCollect = Results.TotalAmountVatIncluded;
+                            }
 
                             Booked_Numbers userbookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == 1));
                             if (userbookednumber != null) userbookednumber.DeliveryRequestId = SaveDeliveryRequest.ID;

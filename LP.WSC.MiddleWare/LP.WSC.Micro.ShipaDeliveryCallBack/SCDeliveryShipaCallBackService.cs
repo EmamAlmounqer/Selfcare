@@ -18,6 +18,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.Cart;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
 
+
 namespace LP.WSC.Micro.DeliveryShipaCallBackService
 {
 
@@ -31,44 +32,128 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
 
         public Boolean ShipaCallBackService(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected)
         {
-            using (cs.DeliveryCallBack.DeliveryCallbackClient client = new cs.DeliveryCallBack.DeliveryCallbackClient())
-            {
-                client.ClientCredentials.UserName.UserName = "Shipa";
-                client.ClientCredentials.UserName.Password = "$=9u,F#v";
-                client.UpdateDeliveryRequest(deliverybookingID, status, eta, Longitude, Latitude, CancellationReason, CODAmountCollected);
-            }
-            DeliveryRequest DeliveryDetails = new DeliveryRequest();
-            WSCEntities db = new WSCEntities();
-            if (deliverybookingID!=null && deliverybookingID!=string.Empty ) DeliveryDetails = db.DeliveryRequest.FirstOrDefault(x => x.CareemBookingID == deliverybookingID);
+            //using (cs.DeliveryCallBack.DeliveryCallbackClient client = new cs.DeliveryCallBack.DeliveryCallbackClient())
+            //{
+            //    client.ClientCredentials.UserName.UserName = "Shipa";
+            //    client.ClientCredentials.UserName.Password = "$=9u,F#v";
+            //    client.UpdateDeliveryRequest(deliverybookingID, status, eta, Longitude, Latitude, CancellationReason, CODAmountCollected);
+            //}
+            //DeliveryRequest DeliveryDetails = new DeliveryRequest();
+            //WSCEntities db = new WSCEntities();
+            //if (deliverybookingID!=null && deliverybookingID!=string.Empty ) DeliveryDetails = db.DeliveryRequest.FirstOrDefault(x => x.CareemBookingID == deliverybookingID);
 
-            if (status == "DRIVER_HERE")
-            {
-                Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == DeliveryDetails.RegID);
-                NotificationEngine notification = new NotificationEngine();
-                notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryDriverArrived").GetAwaiter().GetResult();
-            }
+            //if (status == "DRIVER_HERE")
+            //{
+            //    Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == DeliveryDetails.RegID);
+            //    NotificationEngine notification = new NotificationEngine();
+            //    notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryDriverArrived").GetAwaiter().GetResult();
+            //}
 
-            if (status == "CANCELED" && DeliveryDetails.DriverCancellationID!=null)
-            {
-                Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == DeliveryDetails.RegID);
-                NotificationEngine notification = new NotificationEngine();
-                notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryCancelledByDriver").GetAwaiter().GetResult();
-            }
+            //if (status == "CANCELED" && DeliveryDetails.DriverCancellationID!=null)
+            //{
+            //    Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == DeliveryDetails.RegID);
+            //    NotificationEngine notification = new NotificationEngine();
+            //    notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryCancelledByDriver").GetAwaiter().GetResult();
+            //}
 
-            //------------------------------------Add payment record in Delivery Arrived And it is COD ----------------------------------------------------
+            ////------------------------------------Add payment record in Delivery Arrived And it is COD ----------------------------------------------------
 
-            if (status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
-            {
-                //---------------------------------------------New COD part ------------------------------------------------------------------
-                bool UserServesPayment = db.ServicePayment.Any(x => x.ID == DeliveryDetails.ServicePaymentId && x.IsConfirmed == true && x.PaymentStatus == 4);
-                if (DeliveryDetails.AmountToCollect > 0 && !UserServesPayment) logPaymentRecord(DeliveryDetails);
-                //-----------------------------------------------------------------------------------------------------------------------------
-            }
-
+            //if (status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
+            //{
+            //    //---------------------------------------------New COD part ------------------------------------------------------------------
+            //    bool UserServesPayment = db.ServicePayment.Any(x => x.ID == DeliveryDetails.ServicePaymentId && x.IsConfirmed == true && x.PaymentStatus == 4);
+            //    if (DeliveryDetails.AmountToCollect > 0 && !UserServesPayment) logPaymentRecord(DeliveryDetails);
+            //    //-----------------------------------------------------------------------------------------------------------------------------
+            //}
 
             return true;
-
         }
+
+        public void UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, int cancellationReasonID, bool CODAmountCollected)
+        {
+            DeliverBookingStatus RequestStatus = DeliverBookingStatus.DRIVER_COMING;
+            if (status.ToLower() == "dropoff started")
+                RequestStatus = DeliverBookingStatus.DRIVER_COMING;
+            if (status.ToLower() == "dropoff arrived")
+                RequestStatus = DeliverBookingStatus.DRIVER_HERE;
+            if (status.ToLower() == "delivered")
+                RequestStatus = DeliverBookingStatus.TRIP_ENDED;
+            if (status.ToLower() == "cancel" || status.ToLower() == "cancelled")
+                RequestStatus = DeliverBookingStatus.CANCELED;
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var deliveryrequest = db.DeliveryRequest.FirstOrDefault(x => x.CareemBookingID == deliverybookingID);
+                if (deliveryrequest != null && deliveryrequest.RequestStatus != (int)RequestStatus)
+                {
+
+                    var SaveDeliveryRequest = new DataAccess.DeliveryRequestTracking()
+                    {
+                        DateTime = DateTime.Now,
+                        DeliveryRequestID = deliveryrequest.ID,
+                        Status = RequestStatus.ToString(),
+                        ETA = eta,
+                        Latitude = Latitude,
+                        Longitude = Longitude
+                    };
+
+                    if (deliveryrequest != null)
+                    {
+                        if (deliveryrequest.DriverComingDateTime == null && deliveryrequest.DriverArrivingETA == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING.ToString().ToLower())
+                        {
+                            deliveryrequest.DriverComingDateTime = DateTime.Now;
+
+                            if (int.Parse(eta) > 0)
+                            {
+                                deliveryrequest.DriverArrivingETA = DateTime.Now.AddSeconds(int.Parse(eta));
+                            }
+
+                            deliveryrequest.DeliveryStatusId = (int)DataContact.DeliveryShipaCallBackService.HomeDeliveryStatus.DriverComing;
+                        }
+                        if (deliveryrequest.DriverHereDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower())
+                        {
+                            deliveryrequest.DriverHereDateTime = DateTime.Now;
+                            deliveryrequest.DeliveryStatusId = (int)DataContact.DeliveryShipaCallBackService.HomeDeliveryStatus.DriverHere;
+
+
+                            Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == deliveryrequest.RegID);
+                            NotificationEngine notification = new NotificationEngine();
+                            notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryDriverArrived").GetAwaiter().GetResult();
+                            //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryDriverArrived");
+                        }
+                        if (deliveryrequest.TripEndedDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
+                        {
+                            deliveryrequest.TripEndedDateTime = DateTime.Now;
+                            deliveryrequest.DeliveryStatusId = (int)DataContact.DeliveryShipaCallBackService.HomeDeliveryStatus.Closed;
+                            deliveryrequest.DeliveryClosingReason = (int)ClosingReason.ActivationDone;
+
+                            bool UserServesPayment = db.ServicePayment.Any(x => x.ID == deliveryrequest.ServicePaymentId && x.IsConfirmed == true && x.PaymentStatus == 4);
+                            if (deliveryrequest.AmountToCollect > 0 && !UserServesPayment/* && CODAmountCollected*/) logPaymentRecord(deliveryrequest);
+                        }
+                        if (deliveryrequest.DriverCancelationTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() /*&& IsCanceledByDriver*/)
+                        {
+                            deliveryrequest.DriverCancelationTime = DateTime.Now;
+                            deliveryrequest.DeliveryClosingReason = (int)ClosingReason.CanceledByDriver;
+                            deliveryrequest.ClosedDateTime = DateTime.Now;
+                            deliveryrequest.DeliveryStatusId = (int)DataContact.DeliveryShipaCallBackService.HomeDeliveryStatus.Closed;
+                            //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryCancelledByDriver");
+                            if (!string.IsNullOrEmpty(CancellationReason))
+                            {
+                                deliveryrequest.DriverCancelationReason = CancellationReason;
+                                if (cancellationReasonID != -1)
+                                    deliveryrequest.DriverCancellationID = cancellationReasonID;
+                            }
+
+                            Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == deliveryrequest.RegID);
+                            NotificationEngine notification = new NotificationEngine();
+                            notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryCancelledByDriver").GetAwaiter().GetResult();
+                        }
+                        db.SaveChanges();
+                    }
+                }
+            }
+        }
+
         private void logPaymentRecord(DeliveryRequest delivery)
         {
             using (PaymentGateWayAPIs Client = new PaymentGateWayAPIs())
@@ -89,18 +174,24 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
                 Booked_Numbers number = UserInformation.Booked_Numbers.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit);
                 bool ActiveNumber = UserInformation.Booked_Numbers.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
 
+                string RequestSecTokn = db.SCChannels.FirstOrDefault(c => c.ChannelName == "Android").ChannelToken;
+                string RequestLoginid = db.ConnectedUsers.OrderByDescending(c => c.ExpiryTime).FirstOrDefault().LoginID;
+                string RequestSessionid = db.WSCAPISession.OrderByDescending(s => s.ID).FirstOrDefault(s => s.APIValue == UserInformation.ID.ToString() && s.APIKey == "RegId").WSCAPISessionID;
+                string RequestDevice = db.WSCAPISession.FirstOrDefault(s => s.WSCAPISessionID == RequestSessionid && s.APIKey == "DeviceID").APIValue;
+
+
                 if (!ActiveNumber)//------- Main Account to Activate ------------------------
                 {
                     List<string> ListOfMSISDN = new List<string>();
                     RestClient ConfirmationClient = new RestClient(ConfigurationManager.AppSettings["SCAPIConfirmationURL"]);
                     RestRequest ConfirmationRequest = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
-                    ConfirmationRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                    ConfirmationRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                    ConfirmationRequest.AddHeader("Sectokn", RequestSecTokn/* HttpClientContext.Get("SecTokn")*/);
+                    ConfirmationRequest.AddHeader("Loginid", RequestLoginid/*HttpClientContext.Get("LoginId")*/);
                     ConfirmationRequest.AddHeader("Content-Type", "application/json");
-                    ConfirmationRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                    ConfirmationRequest.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-                    ConfirmationRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                    ConfirmationRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                    ConfirmationRequest.AddHeader("Virgin-Device-Id", RequestDevice /*HttpClientContext.Get("Virgin-Device-Id")*/);
+                    ConfirmationRequest.AddHeader("Channelid", "Android" /*HttpClientContext.Get("ChannelID")*/);
+                    ConfirmationRequest.AddHeader("Sessionid", RequestSessionid /*HttpClientContext.Get("APISessionId")*/);
+                    ConfirmationRequest.AddHeader("Userip", "1.1.1.1"/*HttpClientContext.Get("UserIP")*/);
                     ConfirmationRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                     IRestResponse ConfirmationResponse = ConfirmationClient.Execute(ConfirmationRequest);
@@ -161,13 +252,13 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
                     CartSummary Results;
                     RestClient SummaryClient = new RestClient(ConfigurationManager.AppSettings["SCAPIPendingReservationtURL"]);
                     RestRequest SummaryRequest = new RestRequest(ConfigurationManager.AppSettings["SummaryApiURL"], Method.GET);
-                    SummaryRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                    SummaryRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                    SummaryRequest.AddHeader("Sectokn", RequestSecTokn /*HttpClientContext.Get("SecTokn")*/);
+                    SummaryRequest.AddHeader("Loginid", RequestLoginid/*HttpClientContext.Get("LoginId")*/);
                     SummaryRequest.AddHeader("Content-Type", "application/json");
-                    SummaryRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                    SummaryRequest.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-                    SummaryRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                    SummaryRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                    SummaryRequest.AddHeader("Virgin-Device-Id", RequestDevice/*HttpClientContext.Get("Virgin-Device-Id")*/);
+                    SummaryRequest.AddHeader("Channelid", "Android"/* HttpClientContext.Get("ChannelID")*/);
+                    SummaryRequest.AddHeader("Sessionid", RequestSessionid/*HttpClientContext.Get("APISessionId")*/);
+                    SummaryRequest.AddHeader("Userip", "1.1.1.1"/*HttpClientContext.Get("UserIP")*/);
                     SummaryRequest.AddParameter("UIProcess", "family,iot", ParameterType.QueryString);
                     SummaryRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
@@ -330,5 +421,6 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
 
             return ExpiryreservationDate;
         }
+
     }
 }

@@ -21,8 +21,8 @@ using Newtonsoft.Json;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
 using LP.WSC.Micro.DataContract.Extras;
 using System.Threading.Tasks;
-using Gma.QrCodeNet.Encoding;
-using Gma.QrCodeNet.Encoding.Windows.Render;
+//using Gma.QrCodeNet.Encoding;
+//using Gma.QrCodeNet.Encoding.Windows.Render;
 using System.IO;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -1533,13 +1533,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             statusID = null;
                             return result;
                         }
-                        if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive))
-                        {
-                            responseCode = ResponseCode.YourCreditCardAlreadyRegistered;
-                            orderID = null;
-                            statusID = null;
-                            return result;
-                        }
+                        //if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive))
+                        //{
+                        //    responseCode = ResponseCode.YourCreditCardAlreadyRegistered;
+                        //    orderID = null;
+                        //    statusID = null;
+                        //    return result;
+                        //}
                         if (number != null)
                         {
                             if (initialToChangeNumber == null)
@@ -1634,12 +1634,12 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         statusID = null;
                         return result;
                     }
-                    int currentCreditCardId = -99;
-                    UserCreditCard credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
-                    if (credit != null)
-                    {
-                        currentCreditCardId = credit.CreditID;
-                    }
+                    //int currentCreditCardId = -99;
+                    //UserCreditCard credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
+                    //if (credit != null)
+                    //{
+                    //    currentCreditCardId = credit.CreditID;
+                    //}
 
                     RegisterPaymentRequest paymentRequest = new RegisterPaymentRequest();
                     paymentRequest.Apple_Header = new AppleHeader();
@@ -1665,19 +1665,19 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                     if (paymentAmount <= 0 || isPlanPaid || paymentRequest.PaymentMethodID != eMethodID.AUTH_WITH_PAYMENT)
                     {
-                        paymentresponse = paymentgateway.RegisterWithVerification(paymentRequest);
                         paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_APPLEPAY.ToString();
+                        paymentresponse = paymentgateway.RegisterWithVerification(paymentRequest);
                     }
                     else
                     {
-                        paymentresponse = paymentgateway.RegisterWithPayment(paymentRequest);
                         paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_APPLEPAY_WITH_PLAN_PAYMENT.ToString() + "_" + number.BookedNumber + "_" + plansList;
+                        paymentresponse = paymentgateway.RegisterWithPayment(paymentRequest);
                     }
 
                     var servicePayment = new ServicePayment
                     {
                         PaymentTransactionId = paymentresponse.PaymentTransactionsId,
-                        ServiceId = (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment,
+                        ServiceId = (paymentAmount <= 0 || isPlanPaid || paymentRequest.PaymentMethodID != eMethodID.AUTH_WITH_PAYMENT) ? (int)LP.WSC.Core.Utilites.Services.VerifyCC : (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment,
                         MSISDN = number.BookedNumber,
                         CreationDate = DateTime.Now,
                         RegId = regId,

@@ -14,7 +14,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
 
-        public booleanResult RechargeBalance(string MSISDN, decimal amount,int PaymentMethodId)
+        public booleanResult RechargeBalance(string MSISDN, decimal amount, int PaymentMethodId)
         {
             booleanResult result = new booleanResult();
             int responseCode;
@@ -80,7 +80,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             return result;
 
         }
-        public booleanResult RechargeFromOtherCard(string MSISDN, decimal amount,  int thresholdID)
+        public booleanResult RechargeFromOtherCard(string MSISDN, decimal amount, int thresholdID)
         {
             booleanResult result = new booleanResult();
             int responseCode;
@@ -101,42 +101,42 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     }
                 }
             }
-           
+
             //    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             //{
 
-                RechargeAccountBalanceobj.OneTimeRechargeByOtherCard(MSISDN, amount, thresholdID , out responseCode);
+            RechargeAccountBalanceobj.OneTimeRechargeByOtherCard(MSISDN, amount, thresholdID, out responseCode);
 
-                if (responseCode == 0)
-                    result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                else if (responseCode == 5)
-                    result.Response = (new ValidationMsg())[ResponseCode.OfflinePaymentFailed].Result;
-                else if (responseCode == 6)
-                    result.Response = (new ValidationMsg())[ResponseCode.OfflinePaymentFailed].Result;
-                else if (responseCode == -7)
-                    result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
-                else if (responseCode == -8)
-                    result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
-                else if (responseCode == 16)
-                    result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
-                else if (responseCode == 17)
-                    result.Response = (new ValidationMsg())[ResponseCode.Invalidamount].Result;
-                else if (responseCode == 25)
-                    result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
-                else if (responseCode == 26)
-                    result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
-                else if (responseCode == 27)
-                    result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
-                else if (responseCode == 28)
-                    result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
-                else if (responseCode == 29)
-                    result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
-                else if (responseCode == 30)
-                    result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-                else if (responseCode == 31)
-                    result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-                else
-                    result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
+            if (responseCode == 0)
+                result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else if (responseCode == 5)
+                result.Response = (new ValidationMsg())[ResponseCode.OfflinePaymentFailed].Result;
+            else if (responseCode == 6)
+                result.Response = (new ValidationMsg())[ResponseCode.OfflinePaymentFailed].Result;
+            else if (responseCode == -7)
+                result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+            else if (responseCode == -8)
+                result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+            else if (responseCode == 16)
+                result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
+            else if (responseCode == 17)
+                result.Response = (new ValidationMsg())[ResponseCode.Invalidamount].Result;
+            else if (responseCode == 25)
+                result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+            else if (responseCode == 26)
+                result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
+            else if (responseCode == 27)
+                result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+            else if (responseCode == 28)
+                result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
+            else if (responseCode == 29)
+                result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+            else if (responseCode == 30)
+                result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            else if (responseCode == 31)
+                result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            else
+                result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
             //}
             //else
             //{
@@ -303,6 +303,166 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             return result;
         }
 
+        public PaymentOneTimeResults OnlineOneOff(string alias, decimal amount, string MSISDN)
+        {
+            PaymentOneTimeResults result = new PaymentOneTimeResults();
+            int responseCode;
+            RechargeAccountBalance RechargeAccountBalanceobj = new RechargeAccountBalance();
 
+            string TestPhoneNumber = System.Configuration.ConfigurationManager.AppSettings["TestPhoneNumber"];
+
+            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            List<string> strList = WhiteListNumber.Split(',').ToList();
+            if (strList != null)
+            {
+                string items = strList.Find(item => item == MSISDN);
+                if (items == null)
+                {
+                    if (!string.IsNullOrWhiteSpace(TestPhoneNumber))
+                    {
+                        MSISDN = TestPhoneNumber;
+                    }
+                }
+            }
+
+            //if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            //{
+
+            result = RechargeAccountBalanceobj.OnlineOneOff(alias, amount, MSISDN, out responseCode);
+
+            if (responseCode == 0)
+                result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            if (responseCode == 1)
+                result.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+            else if (responseCode == 5)
+                result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+            else if (responseCode == 6)
+                result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+            else if (responseCode == -7)
+                result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+            else if (responseCode == -8)
+                result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+            else if (responseCode == 16)
+                result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
+            else if (responseCode == 17)
+                result.Response = (new ValidationMsg())[ResponseCode.Invalidamount].Result;
+            else if (responseCode == 25)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+            }
+            else if (responseCode == 26)
+                result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
+            else if (responseCode == 27)
+                result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+            else if (responseCode == 28)
+                result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
+            else if (responseCode == 29)
+                result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+            else if (responseCode == 30)
+                result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            else if (responseCode == 31)
+                result.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
+            else if (responseCode == 32)
+                result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
+            else
+                result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            //}
+            //else
+            //{
+            //    result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            //    return result;
+            //}
+            return result;
+
+        }
+
+        public OnlineOneOffConfirmationResponse OnlineOneOffConfirmation(string Orderid, string Statusid, string MSISDN)
+        {
+            RechargeAccountBalance RechargeAccountBalanceobj = new RechargeAccountBalance();
+
+            int responseCode;
+            decimal? rechargeAmount;
+            decimal? rechargeAmountWithVAT;
+            decimal? balance;
+            OnlineOneOffConfirmationResponse result = new OnlineOneOffConfirmationResponse();
+
+            string TestPhoneNumber = System.Configuration.ConfigurationManager.AppSettings["TestPhoneNumber"];
+
+            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+
+            RechargeAccountBalanceobj.ConfirmOnlinePaymentTransaction(Orderid, Statusid, out responseCode, out rechargeAmount, out rechargeAmountWithVAT, out balance);
+            result.RechargeAmount = Convert.ToDouble(rechargeAmount);
+            result.RechargeAmountWithVat = Convert.ToDouble(rechargeAmountWithVAT);
+            result.Balance = Convert.ToDouble(balance);
+
+
+            if (responseCode == 0)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                result.Response.IsSuccess = true;
+            }
+            else if (responseCode == 1)
+                result.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+            else if (responseCode == 5)
+                result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+            else if (responseCode == 6)
+                result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+            else if (responseCode == -7)
+                result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+            else if (responseCode == -8)
+                result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+            else if (responseCode == 16)
+                result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
+            else if (responseCode == 17)
+                result.Response = (new ValidationMsg())[ResponseCode.Invalidamount].Result;
+            else if (responseCode == 25)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+            }
+            else if (responseCode == 26)
+                result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
+            else if (responseCode == 27)
+                result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+            else if (responseCode == 28)
+                result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
+            else if (responseCode == 29)
+                result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+            else if (responseCode == 33)
+                result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            else if (responseCode == 31)
+                result.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
+            else if (responseCode == 32)
+                result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
+            else if (responseCode == -1)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                //return Response;
+            }
+            else if (responseCode == -4)
+                result.Response = (new ValidationMsg())[ResponseCode.WrongCardInfo].Result;
+            else if (responseCode == -5)
+                result.Response = (new ValidationMsg())[ResponseCode.CardExpired].Result;
+            else if (responseCode == -6)
+                result.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
+            else if (responseCode == -8)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                //return Response;
+            }
+            else if (responseCode == -30)
+                result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+            else if (responseCode == -10)
+                result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+            else if (responseCode == -40)
+                result.Response = (new ValidationMsg())[ResponseCode.WrongCardInfo].Result;
+            else if (responseCode == -50)
+                result.Response = (new ValidationMsg())[ResponseCode.CardExpired].Result;
+            else if (responseCode == -60)
+                result.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
+            else
+                result.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
+
+            return result;
+        }
     }
 }

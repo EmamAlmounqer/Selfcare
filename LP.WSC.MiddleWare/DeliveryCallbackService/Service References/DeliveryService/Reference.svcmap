@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="0977dc10-2f86-47e7-8aa5-15c6dcea3b4f" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="d06cc93f-e38f-4168-aa82-6ef6f0c44dbc" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
   <ClientOptions>
     <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
     <EnableDataBinding>true</EnableDataBinding>
     <ExcludedTypes />
     <ImportXmlTypes>false</ImportXmlTypes>
@@ -18,15 +19,13 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://localhost/DeliveryService/DeliveryCommunicator.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://localhost/LP.WSC.Micro.DeliveryShipaCallBackService.cs/DeliveryShipaCallBackService.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="DeliveryCommunicator.disco" MetadataType="Disco" ID="b0362d99-5801-439b-89df-a1f09a62f3a9" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?disco" />
-    <MetadataFile FileName="DeliveryCalls.wsdl" MetadataType="Wsdl" ID="8890d056-41a4-49a2-b182-1b6007cad27d" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?wsdl" />
-    <MetadataFile FileName="DeliveryCommunicator.xsd" MetadataType="Schema" ID="a31ff915-b185-451c-a046-f69f35d5b9ef" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?xsd=xsd1" />
-    <MetadataFile FileName="DeliveryCommunicator1.xsd" MetadataType="Schema" ID="12afefdc-2f0b-4381-aedd-803a7bb88a18" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?xsd=xsd0" />
-    <MetadataFile FileName="DeliveryCommunicator2.xsd" MetadataType="Schema" ID="23b5789c-6139-4acf-bb51-36a4be8f1ac9" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?xsd=xsd3" />
-    <MetadataFile FileName="DeliveryCommunicator3.xsd" MetadataType="Schema" ID="45ac1371-4050-4be3-a366-eef28f9712c0" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?xsd=xsd2" />
+    <MetadataFile FileName="DeliveryShipaCallBackService.xsd" MetadataType="Schema" ID="a071665a-c102-4e80-bd50-9fc811fbc211" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.DeliveryShipaCallBackService.cs/DeliveryShipaCallBackService.svc?xsd=xsd1" />
+    <MetadataFile FileName="SCDeliveryShipaCallBackService.wsdl" MetadataType="Wsdl" ID="abde12a4-cf40-46c4-b968-548cf1967af7" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.DeliveryShipaCallBackService.cs/DeliveryShipaCallBackService.svc?wsdl" />
+    <MetadataFile FileName="DeliveryShipaCallBackService1.xsd" MetadataType="Schema" ID="9e8112b6-7c52-44c0-86cc-8ff366199f3e" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.DeliveryShipaCallBackService.cs/DeliveryShipaCallBackService.svc?xsd=xsd0" />
+    <MetadataFile FileName="DeliveryShipaCallBackService.disco" MetadataType="Disco" ID="d4ec0367-bbf2-4f38-9b9d-c15655c18dad" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.DeliveryShipaCallBackService.cs/DeliveryShipaCallBackService.svc?disco" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

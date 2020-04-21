@@ -27,7 +27,7 @@ namespace LP.WSC.Micro.DataContact.RechargeAccountBalance
         public decimal Currentspending { set; get; }
         [DataMember]
         public decimal Minspendlimit { set; get; }
-        
+
     }
 
     public enum RechargServiceStatus
@@ -92,5 +92,5 @@ namespace LP.WSC.Micro.DataContact.RechargeAccountBalance
         [DataMember]
         public double Balance { get; set; }
     }
-   
+
 }

@@ -33,6 +33,12 @@
   <wsdl:message name="IPaymentAPIs_PayByCreditCard_OutputMessage">
     <wsdl:part name="parameters" element="tns:PayByCreditCardResponse" />
   </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_PayByCreditCardV2_InputMessage">
+    <wsdl:part name="parameters" element="tns:PayByCreditCardV2" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_PayByCreditCardV2_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PayByCreditCardV2Response" />
+  </wsdl:message>
   <wsdl:message name="IPaymentAPIs_PayByCreditCardOnLine_InputMessage">
     <wsdl:part name="parameters" element="tns:PayByCreditCardOnLine" />
   </wsdl:message>
@@ -430,6 +436,10 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/PayByCreditCard" message="tns:IPaymentAPIs_PayByCreditCard_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardResponse" message="tns:IPaymentAPIs_PayByCreditCard_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="PayByCreditCardV2">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardV2" message="tns:IPaymentAPIs_PayByCreditCardV2_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardV2Response" message="tns:IPaymentAPIs_PayByCreditCardV2_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="PayByCreditCardOnLine">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLine" message="tns:IPaymentAPIs_PayByCreditCardOnLine_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLineResponse" message="tns:IPaymentAPIs_PayByCreditCardOnLine_OutputMessage" />
@@ -710,6 +720,15 @@
     </wsdl:operation>
     <wsdl:operation name="PayByCreditCard">
       <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/PayByCreditCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PayByCreditCardV2">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardV2" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

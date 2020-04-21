@@ -29,8 +29,8 @@ namespace DeliveryService
         activateOrderResult ActivateOrder(string bookingId, string IMSI, string DealerCode, int regId);
         [OperationContract]
         bool IsTripEnded(string bookingId, int regId);
-        [OperationContract]
-        void UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected);
+        //[OperationContract]
+        //void UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected);
         [OperationContract]
         bool IsTripCompleted(string bookingId, int regId);
 
