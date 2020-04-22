@@ -134,7 +134,6 @@ D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\b
 D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Web.Http.dll
 D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Web.Http.WebHost.dll
 D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\VMSA.Common.dll
-D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Logging.dll
 D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\WinSCPnet.dll
 D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Caching.dll
 D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\WebActivatorEx.dll
