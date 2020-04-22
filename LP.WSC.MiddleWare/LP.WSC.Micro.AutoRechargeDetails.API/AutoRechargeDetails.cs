@@ -809,7 +809,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         resultFinal = new Scheduled()
                         {
                             Amount = (decimal)_threshold.Amount,
-                            MSISDN = MSISDN
+                            MSISDN = MSISDN,
+                            PaymentMethodId = _threshold.CardId ?? 0
 
 
                         };
@@ -822,7 +823,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         resultFinal = new Scheduled()
                         {
                             Amount = 0,
-                            MSISDN = MSISDN
+                            MSISDN = MSISDN,
+                            PaymentMethodId = _threshold.CardId ?? 0
 
 
                         };

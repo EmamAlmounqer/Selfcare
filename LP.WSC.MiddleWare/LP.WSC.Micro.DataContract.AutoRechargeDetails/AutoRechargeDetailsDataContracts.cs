@@ -43,6 +43,8 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
         public string MSISDN { set; get; }
         [DataMember]
         public decimal Amount { set; get; }
+        [DataMember]
+        public int PaymentMethodId { set; get; }
         
     }
 
