@@ -99,7 +99,6 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
 
                     if (deliveryrequest != null)
                     {
-                        deliveryrequest.RequestStatus = (int)RequestStatus;
                         if (deliveryrequest.DriverComingDateTime == null && deliveryrequest.DriverArrivingETA == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING.ToString().ToLower())
                         {
                             deliveryrequest.DriverComingDateTime = DateTime.Now;
@@ -110,9 +109,8 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
                             }
 
                             deliveryrequest.DeliveryStatusId = (int)DataContact.DeliveryShipaCallBackService.HomeDeliveryStatus.DriverComing;
-                            
                         }
-                        if (deliveryrequest.DriverHereDateTime == null && RequestStatus == DeliverBookingStatus.DRIVER_HERE)
+                        if (deliveryrequest.DriverHereDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower())
                         {
                             deliveryrequest.DriverHereDateTime = DateTime.Now;
                             deliveryrequest.DeliveryStatusId = (int)DataContact.DeliveryShipaCallBackService.HomeDeliveryStatus.DriverHere;
@@ -123,7 +121,7 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
                             notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryDriverArrived").GetAwaiter().GetResult();
                             //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryDriverArrived");
                         }
-                        if (deliveryrequest.TripEndedDateTime == null && RequestStatus == DeliverBookingStatus.TRIP_ENDED)
+                        if (deliveryrequest.TripEndedDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
                         {
                             deliveryrequest.TripEndedDateTime = DateTime.Now;
                             deliveryrequest.DeliveryStatusId = (int)DataContact.DeliveryShipaCallBackService.HomeDeliveryStatus.Closed;
@@ -132,7 +130,7 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
                             bool UserServesPayment = db.ServicePayment.Any(x => x.ID == deliveryrequest.ServicePaymentId && x.IsConfirmed == true && x.PaymentStatus == 4);
                             if (deliveryrequest.AmountToCollect > 0 && !UserServesPayment/* && CODAmountCollected*/) logPaymentRecord(deliveryrequest);
                         }
-                        if (deliveryrequest.DriverCancelationTime == null && RequestStatus == DeliverBookingStatus.CANCELED /*&& IsCanceledByDriver*/)
+                        if (deliveryrequest.DriverCancelationTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() /*&& IsCanceledByDriver*/)
                         {
                             deliveryrequest.DriverCancelationTime = DateTime.Now;
                             deliveryrequest.DeliveryClosingReason = (int)ClosingReason.CanceledByDriver;

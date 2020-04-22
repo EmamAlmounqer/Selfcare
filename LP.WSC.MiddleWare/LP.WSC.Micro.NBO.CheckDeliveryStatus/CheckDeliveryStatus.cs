@@ -16,7 +16,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.Extras;
 using LP.WSC.Micro.DataContract.Cart;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
-using CallDeliveryAPIs;
+
 
 namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
 {
@@ -33,8 +33,8 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
             DeliveryCommunicator.TrackInformationResponse TrackInformationResponseobj = new DeliveryCommunicator.TrackInformationResponse();
             using (WSCEntities db = new WSCEntities())
             {
-                DataAccess.DeliveryRequest deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.CareemBookingID == bookingID);
-                DataAccess.DeliveryTrackingStatus status = db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == bookingID);
+                DeliveryRequest deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.CareemBookingID == bookingID);
+                DeliveryTrackingStatus status = db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == bookingID);
                 using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
                 {
                     bool isTripEnded = IsTripEnded(bookingID, RegID, out isActivationPending);
@@ -71,7 +71,7 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
                             {
                                 TrackInformationResponseobj.driver_location_details = new DeliveryCommunicator.DriverLocationDetails();
                             }
-                            status = new DataAccess.DeliveryTrackingStatus() { CourierBookingID = bookingID, IsTripEnded = isTripEnded, LastUpdateDate = DateTime.Now, Status = TrackInformationResponseobj.status, ETA = TrackInformationResponseobj.eta.ToString(), Latitude = TrackInformationResponseobj.driver_location_details.latitude.ToString(), Longitude = TrackInformationResponseobj.driver_location_details.longitude.ToString(), RegId = RegID, DeliveryRequestId = deliveryRequest.ID };
+                            status = new DeliveryTrackingStatus() { CourierBookingID = bookingID, IsTripEnded = isTripEnded, LastUpdateDate = DateTime.Now, Status = TrackInformationResponseobj.status, ETA = TrackInformationResponseobj.eta.ToString(), Latitude = TrackInformationResponseobj.driver_location_details.latitude.ToString(), Longitude = TrackInformationResponseobj.driver_location_details.longitude.ToString(), RegId = RegID, DeliveryRequestId = deliveryRequest.ID };
                             db.DeliveryTrackingStatus.Add(status);
                             UpdateDeliveryRequest(deliveryRequest.ID, TrackInformationResponseobj.status, TrackInformationResponseobj.eta, false);
                         }
@@ -99,7 +99,7 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
                                     {
                                         TrackInformationResponseobj.driver_location_details = new DeliveryCommunicator.DriverLocationDetails();
                                     }
-                                    status = new DataAccess.DeliveryTrackingStatus() { CourierBookingID = bookingID, IsTripEnded = isTripEnded, LastUpdateDate = DateTime.Now, Status = TrackInformationResponseobj.status, ETA = TrackInformationResponseobj.eta.ToString(), Latitude = TrackInformationResponseobj.driver_location_details.latitude.ToString(), Longitude = TrackInformationResponseobj.driver_location_details.longitude.ToString(), RegId = RegID, DeliveryRequestId = deliveryRequest.ID };
+                                    status = new DeliveryTrackingStatus() { CourierBookingID = bookingID, IsTripEnded = isTripEnded, LastUpdateDate = DateTime.Now, Status = TrackInformationResponseobj.status, ETA = TrackInformationResponseobj.eta.ToString(), Latitude = TrackInformationResponseobj.driver_location_details.latitude.ToString(), Longitude = TrackInformationResponseobj.driver_location_details.longitude.ToString(), RegId = RegID, DeliveryRequestId = deliveryRequest.ID };
                                     UpdateDeliveryRequest(deliveryRequest.ID, TrackInformationResponseobj.status, TrackInformationResponseobj.eta, false);
                                     db.DeliveryTrackingStatus.Add(status);
                                 }
@@ -148,7 +148,7 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
                     {
                         if (TrackInformationResponseobj.code == "BK-0013")
                         {
-                            status = new DataAccess.DeliveryTrackingStatus() { CourierBookingID = bookingID, IsTripEnded = true, LastUpdateDate = DateTime.Now, Status = "CANCELED", ETA = "-1", Latitude = "0", Longitude = "0", RegId = RegID, DeliveryRequestId = deliveryRequest.ID };
+                            status = new DeliveryTrackingStatus() { CourierBookingID = bookingID, IsTripEnded = true, LastUpdateDate = DateTime.Now, Status = "CANCELED", ETA = "-1", Latitude = "0", Longitude = "0", RegId = RegID, DeliveryRequestId = deliveryRequest.ID };
                             db.DeliveryTrackingStatus.Add(status);
                             db.SaveChanges();
                             UpdateDeliveryRequest(deliveryRequest.ID, "CANCELED", -1, true);
@@ -165,10 +165,10 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
         public bool IsTripEnded(string bookingId, int regId, out bool isActivationPending)
         {
             isActivationPending = false;
-            DataAccess.DeliveryTrackingStatus DeliveryTracking = null;
+            DeliveryTrackingStatus DeliveryTracking = null;
             using (WSCEntities db = new WSCEntities())
             {
-                DataAccess.DeliveryRequest deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.CareemBookingID == bookingId);
+                DeliveryRequest deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.CareemBookingID == bookingId);
                 if (deliveryRequest != null)
                     DeliveryTracking = db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == bookingId);//&& (p.Status.ToLower() == "trip_ended" || p.Status.ToLower() == "trip_started"));
 
@@ -188,23 +188,12 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
 
         private void UpdateDeliveryRequest(int id, string status, int ETA = -1, bool IsCanceledByDriver = false, string DriverCancelationReason = "", int DriverCancelationReasonId = -1)
         {
-            DeliverBookingStatus RequestStatus = DeliverBookingStatus.DRIVER_COMING;
-            if (status.ToLower() == "dropoff started")
-                RequestStatus = DeliverBookingStatus.DRIVER_COMING;
-            if (status.ToLower() == "dropoff arrived")
-                RequestStatus = DeliverBookingStatus.DRIVER_HERE;
-            if (status.ToLower() == "delivered")
-                RequestStatus = DeliverBookingStatus.TRIP_ENDED;
-            if (status.ToLower() == "cancel" || status.ToLower() == "cancelled")
-                RequestStatus = DeliverBookingStatus.CANCELED;
-
             using (WSCEntities db = new WSCEntities())
             {
-                DataAccess.DeliveryRequest delivery = db.DeliveryRequest.FirstOrDefault(p => p.ID == id);
+                DeliveryRequest delivery = db.DeliveryRequest.FirstOrDefault(p => p.ID == id);
                 if (delivery != null)
                 {
-                    delivery.RequestStatus = (int)RequestStatus;
-                    if (delivery.DriverComingDateTime == null && delivery.DriverArrivingETA == null && RequestStatus == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING)
+                    if (delivery.DriverComingDateTime == null && delivery.DriverArrivingETA == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING.ToString().ToLower())
                     {
                         delivery.DriverComingDateTime = DateTime.Now;
 
@@ -215,14 +204,14 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
 
                         delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverComing;
                     }
-                    if (delivery.DriverHereDateTime == null && RequestStatus == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE)
+                    if (delivery.DriverHereDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower())
                     {
                         delivery.DriverHereDateTime = DateTime.Now;
                         delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverHere;
 
                         LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryDriverArrived");
                     }
-                    if (delivery.TripEndedDateTime == null && RequestStatus == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED)
+                    if (delivery.TripEndedDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
                     {
                         delivery.TripEndedDateTime = DateTime.Now;
                         delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Closed;
@@ -231,7 +220,7 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
                         bool UserServesPayment = db.ServicePayment.Any(x => x.ID == delivery.ServicePaymentId && x.IsConfirmed == true && x.PaymentStatus == 4);
                         if (delivery.AmountToCollect > 0 && !UserServesPayment) logPaymentRecord(delivery);
                     }
-                    if (delivery.DriverCancelationTime == null && RequestStatus == CallDeliveryAPIs.DeliverBookingStatus.CANCELED && IsCanceledByDriver)
+                    if (delivery.DriverCancelationTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && IsCanceledByDriver)
                     {
                         delivery.DriverCancelationTime = DateTime.Now;
                         delivery.DeliveryClosingReason = (int)ClosingReason.CanceledByDriver;
@@ -255,7 +244,7 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
             bool IsPending = true;
             using (WSCEntities db = new WSCEntities())
             {
-                DataAccess.DeliveryRequest delivery = db.DeliveryRequest.FirstOrDefault(p => p.ID == id);
+                DeliveryRequest delivery = db.DeliveryRequest.FirstOrDefault(p => p.ID == id);
 
                 int CommitReservationStatus = (int)ReservationType.commit;
                 if (delivery.OperationType == (int)Core.Utilites.OperationType.ActivationSIM || delivery.OperationType == (int)Core.Utilites.OperationType.CustomerHasSIM)
@@ -318,7 +307,7 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
             }
         }
 
-        private void logPaymentRecord(DataAccess.DeliveryRequest delivery)
+        private void logPaymentRecord(DeliveryRequest delivery)
         {
             using (PaymentGateWayAPIs Client = new PaymentGateWayAPIs())
             {
@@ -507,7 +496,7 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
 
                         };
                         db.ServicePayment.Add(servicePayment);
-                        DataAccess.DeliveryRequest userdeliveryRequest = db.DeliveryRequest.FirstOrDefault(x => x.ID == delivery.ID);
+                        DeliveryRequest userdeliveryRequest = db.DeliveryRequest.FirstOrDefault(x => x.ID == delivery.ID);
                         userdeliveryRequest.ServicePaymentId = servicePayment.ID;
 
                         if (!ActiveNumber)
