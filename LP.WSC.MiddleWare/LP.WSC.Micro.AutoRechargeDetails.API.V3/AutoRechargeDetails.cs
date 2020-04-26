@@ -1120,7 +1120,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
 
                         RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
-                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge )
                             rechargeaccountbalance.ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
 
                         if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment)

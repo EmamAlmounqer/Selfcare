@@ -188,3 +188,4 @@ D:\MVP\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csprojRes
 D:\MVP\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.dll
 D:\MVP\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.pdb
 D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Documentation.xml
+D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Logging.dll

@@ -140,9 +140,18 @@ namespace LP.WSC.Micro.Activation.API
                                 return SIMResult;
                             }
                         }
-
-
+                        
                         List<ESimDetails> usereSimDetails = db.ESimDetails.Where(x => x.RegID == regId).ToList();
+                        if (IMSI != null && IMSI != null && IMSI != string.Empty)
+                        {
+                            bool IMSIUsed = db.ESimDetails.Any(x => x.IMSI == IMSI && x.IsValid == true);
+                            if (IMSIUsed)
+                            {
+                                SIMResult.Response = (new ValidationMsg())[ResponseCode.IMSIUsed].Result;
+                                return SIMResult;
+                            }
+                        }
+
                         usereSimDetails.ForEach(x => x.IsValid = false);
                         if (IsESIM == true && IMSI == null)
                         {
@@ -293,7 +302,7 @@ namespace LP.WSC.Micro.Activation.API
                         //GetSIMResult.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveIMSI].Result;
                         GetSIMResult.IMSI = null;
                         GetSIMResult.IsESIM = false;
-                        GetSIMResult.SimPrice = 0;
+                        GetSIMResult.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]);
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }

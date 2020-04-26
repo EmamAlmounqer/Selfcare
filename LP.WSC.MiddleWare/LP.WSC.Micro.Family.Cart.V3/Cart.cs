@@ -149,7 +149,9 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     {
                         bookedNumber.IsMonthlyTopup = false;
                         bookedNumber.Allowance = 0;
-                        bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.DevicePrice + 0;
+                        if(IsEsim) bookedNumber.total = bookedNumber.SimPrice + bookedNumber.DevicePrice + 0;
+                        else bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.DevicePrice + 0;
+
                     }
                     DateTime ModifyBookingExpiryDate = (DateTime)number.BookingExpiryDate;
                     ModifyBookingExpiryDate = Intervalfun(AddOnExpiryDate, (DateTime)number.BookingExpiryDate);

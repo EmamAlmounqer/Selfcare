@@ -231,7 +231,7 @@ namespace LP.WSC.Micro.Activation.V2.API
             //int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             using (WSCEntities db = new WSCEntities())
             {
-                if (IMSI != null)
+                if (IMSI != null && IMSI!=null && IMSI!=string.Empty)
                 {
                     bool IMSIUsed = db.ESimDetails.Any(x => x.IMSI == IMSI && x.IsValid == true);
                     if (IMSIUsed)
@@ -424,7 +424,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     {
                         GetSIMResult.IMSI = null;
                         GetSIMResult.IsESIM = false;
-                        GetSIMResult.SimPrice = 0;
+                        GetSIMResult.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]);
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }
@@ -1620,11 +1620,11 @@ namespace LP.WSC.Micro.Activation.V2.API
                         ListOfFulfillmentPreRequisites = db.FulfillmentPreRequisites.Select(x => x).ToList<FulfillmentPreRequisites>();
                         user = db.Registration.Include("CustomerEligibililty").FirstOrDefault(p => p.ID == regId && p.IsActive);
 
-                        List<Booked_Numbers> userbookedNumber = user.Booked_Numbers.Where(x => x.RegId == user.ID).ToList<Booked_Numbers>();
+                        Booked_Numbers userbookedNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID &&((x.ReservationStatus==(int)ReservationType.commit && x.BookingStatus==0)||x.ReservationStatus==1));
                         if (IsTripCompleted && tripInfo != null && tripInfo.status == "TRIP_ENDED") DeliveryOperation = (int)eDelivery.SIMDelivered;
                         else if (!IsTripCompleted && delivery != null && tripInfo != null && tripInfo.status != "CANCELED") DeliveryOperation = (int)eDelivery.DeliveryInProgress;
                         else DeliveryOperation = (int)eDelivery.NoDelivery;
-                        EsimDetail = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
+                        if(userbookedNumber!=null)EsimDetail = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == userbookedNumber.ID);
                         AbsherDetail = db.AbsherDetails.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegID == regId && /*x.ExpiryTime >= DateTime.Now &&*/ x.IsValid);
                         //------------------------------Notification For Delivery it will remove After ShipCallBack Deployed-------------------------------------------------------
                         if (tripInfo.status == "DRIVER_HERE")

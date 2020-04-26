@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.RegisterDevice.V2.API
         /// <param name="Token"></param>
         /// <param name="DeviceID"></param>
         /// <returns></returns>
-        public bool DeviceRegistration(string Token, string DeviceID)
+        public bool DeviceRegistration(string Token, string DeviceID, DeviceDetails DeviceDetails)
         {
             string ChannelID = "";
             if ((string)HttpClientContext.Get("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/ != null)
@@ -54,6 +54,7 @@ namespace LP.WSC.Micro.RegisterDevice.V2.API
                     userDevices = new UserDevices { IsActive = true, Token = Token, ID = DeviceID, RegID = regId, ChannelID = ChannelID, CreationDate = DateTime.Now };
                     db.UserDevices.Add(userDevices);
                     db.SaveChanges();
+
                     return UpdateCustomerPreferences(Token, DeviceID, ChannelID);
                 }
                 else

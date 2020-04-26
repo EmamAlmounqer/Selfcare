@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 14
-VisualStudioVersion = 14.0.23107.0
+# Visual Studio 15
+VisualStudioVersion = 15.0.26430.15
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.DataAccess", "LP.WSC.DataAccess\LP.WSC.DataAccess.csproj", "{96215213-995D-4B4E-A81D-F3D983A5CAB0}"
 EndProject
@@ -921,6 +921,14 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.RechargeAccountBalance", "LP.WSC.Micro.RechargeAccountBalance\LP.WSC.Micro.RechargeAccountBalance.csproj", "{572CC5DD-2895-48C1-98EE-E3749BCE14B7}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DeliveryCallBackService", "DeliveryCallbackService\DeliveryCallBackService.csproj", "{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "v2", "v2", "{BCDBEE98-140B-4A11-9B1C-5B1400C2D84F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.RegisterCCWVerify.V2.API", "LP.WSC.Micro.RegisterCCWVerify.V2.API\LP.WSC.Micro.RegisterCCWVerify.V2.API.csproj", "{0253794E-3B04-444A-B85F-E05DADD20581}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "v2", "v2", "{8A1278EC-02FC-4BE2-A65A-D23B6249419F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.RegisterDevice.V2.API", "LP.WSC.Micro.RegisterDevice.V2.API\LP.WSC.Micro.RegisterDevice.V2.API.csproj", "{753BFDB2-4404-4F4D-886B-0FB90A1C0001}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -4104,6 +4112,30 @@ Global
 		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}.Release|x64.Build.0 = Release|Any CPU
 		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}.Release|x86.ActiveCfg = Release|x86
 		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D}.Release|x86.Build.0 = Release|x86
+		{0253794E-3B04-444A-B85F-E05DADD20581}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0253794E-3B04-444A-B85F-E05DADD20581}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0253794E-3B04-444A-B85F-E05DADD20581}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{0253794E-3B04-444A-B85F-E05DADD20581}.Debug|x64.Build.0 = Debug|Any CPU
+		{0253794E-3B04-444A-B85F-E05DADD20581}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{0253794E-3B04-444A-B85F-E05DADD20581}.Debug|x86.Build.0 = Debug|Any CPU
+		{0253794E-3B04-444A-B85F-E05DADD20581}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0253794E-3B04-444A-B85F-E05DADD20581}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0253794E-3B04-444A-B85F-E05DADD20581}.Release|x64.ActiveCfg = Release|Any CPU
+		{0253794E-3B04-444A-B85F-E05DADD20581}.Release|x64.Build.0 = Release|Any CPU
+		{0253794E-3B04-444A-B85F-E05DADD20581}.Release|x86.ActiveCfg = Release|Any CPU
+		{0253794E-3B04-444A-B85F-E05DADD20581}.Release|x86.Build.0 = Release|Any CPU
+		{753BFDB2-4404-4F4D-886B-0FB90A1C0001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{753BFDB2-4404-4F4D-886B-0FB90A1C0001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{753BFDB2-4404-4F4D-886B-0FB90A1C0001}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{753BFDB2-4404-4F4D-886B-0FB90A1C0001}.Debug|x64.Build.0 = Debug|Any CPU
+		{753BFDB2-4404-4F4D-886B-0FB90A1C0001}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{753BFDB2-4404-4F4D-886B-0FB90A1C0001}.Debug|x86.Build.0 = Debug|Any CPU
+		{753BFDB2-4404-4F4D-886B-0FB90A1C0001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{753BFDB2-4404-4F4D-886B-0FB90A1C0001}.Release|Any CPU.Build.0 = Release|Any CPU
+		{753BFDB2-4404-4F4D-886B-0FB90A1C0001}.Release|x64.ActiveCfg = Release|Any CPU
+		{753BFDB2-4404-4F4D-886B-0FB90A1C0001}.Release|x64.Build.0 = Release|Any CPU
+		{753BFDB2-4404-4F4D-886B-0FB90A1C0001}.Release|x86.ActiveCfg = Release|Any CPU
+		{753BFDB2-4404-4F4D-886B-0FB90A1C0001}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -4542,10 +4574,14 @@ Global
 		{C2A86888-C539-4FF1-A188-6312975096DB} = {85BEC656-7E3C-431A-AF1A-D5CEE4E4473A}
 		{572CC5DD-2895-48C1-98EE-E3749BCE14B7} = {85BEC656-7E3C-431A-AF1A-D5CEE4E4473A}
 		{D8DF3ECE-6CB2-4ADE-B24F-6DC0DDF9B87D} = {5DE2201E-A414-4D74-8555-E9141F170259}
+		{BCDBEE98-140B-4A11-9B1C-5B1400C2D84F} = {0CE716D6-3A6A-4FB3-A1FF-C68E02B2050A}
+		{0253794E-3B04-444A-B85F-E05DADD20581} = {BCDBEE98-140B-4A11-9B1C-5B1400C2D84F}
+		{8A1278EC-02FC-4BE2-A65A-D23B6249419F} = {250468E5-F0FA-4546-96CA-57534C92BEE5}
+		{753BFDB2-4404-4F4D-886B-0FB90A1C0001} = {8A1278EC-02FC-4BE2-A65A-D23B6249419F}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
 	EndGlobalSection
 EndGlobal

@@ -78,7 +78,7 @@ warning 6002: The table/view 'VMWSC.dbo.AccessTypeOptions' does not have a prima
           <Property Name="Mandatory" Type="bit" />
           <Property Name="IsHidden" Type="bit" />
           <Property Name="ModuleFulfuilmentsID" Type="int" Nullable="false" />
-          <Property Name="DialogueId" Type="int" Nullable="false" />
+          <Property Name="DialogueId" Type="int" />
         </EntityType>
         <EntityType Name="ActivationModuleFulfuilments">
           <Key>
@@ -720,6 +720,13 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Amount" Type="int" Nullable="false" />
           <Property Name="PaymentTransactionId" Type="int" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'VMWSC.dbo.DeviceProperty' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="DeviceProperty">
+          <Property Name="Key" Type="varchar" MaxLength="50" />
+          <Property Name="Value" Type="varchar" MaxLength="50" />
+          <Property Name="DeviceId" Type="int" />
+        </EntityType>-->
         <EntityType Name="DeviceRegistration">
           <Key>
             <PropertyRef Name="Id" />
@@ -1137,7 +1144,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="APIName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="APIName" Type="nvarchar(max)" Nullable="false" />
           <Property Name="ResponseStatusCode" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="UniqueDeviceId" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="SystemCallerId" Type="int" Nullable="false" />
@@ -2453,7 +2460,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_ActivationModuleDependency_ModuleDialogues">
-          <End Role="ModuleDialogues" Type="Self.ModuleDialogues" Multiplicity="1" />
+          <End Role="ModuleDialogues" Type="Self.ModuleDialogues" Multiplicity="0..1" />
           <End Role="ActivationModuleDependency" Type="Self.ActivationModuleDependency" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="ModuleDialogues">
@@ -8672,7 +8679,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="APIName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="APIName" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="ResponseStatusCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="UniqueDeviceId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="SystemCallerId" Type="Int32" Nullable="false" />
@@ -8919,7 +8926,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="IsHidden" Type="Boolean" />
           <Property Name="ModuleFulfuilmentsID" Type="Int32" Nullable="false" />
           <NavigationProperty Name="ActivationModuleFulfuilments" Relationship="WSCModel.FK_ActivationModuleDependency_ActivationModuleFulfuilments1" FromRole="ActivationModuleDependency" ToRole="ActivationModuleFulfuilments" />
-          <Property Name="DialogueId" Type="Int32" Nullable="false" />
+          <Property Name="DialogueId" Type="Int32" />
           <NavigationProperty Name="ModuleDialogues" Relationship="WSCModel.FK_ActivationModuleDependency_ModuleDialogues" FromRole="ActivationModuleDependency" ToRole="ModuleDialogues" />
         </EntityType>
         <Association Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments1">

@@ -1019,10 +1019,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
                     {
 
-                        //returnParam = opration.RegisterAndPayApple(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, paymentOperation);
+                        returnParam = opration.PayForEsimApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData,MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PayForEsimApplePay");
-                        returnParam.Response.Code = 8;
+                        //returnParam.Response.Code = 8;
 
                     }
                 }
@@ -1082,10 +1082,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
         
         [Route("PayForEsim")]
         [HttpPost]
-        public PayForEsimResponse PayForEsim(string ALIAS, string CVV, string customerName, string MSISDN)
+        public PayForEsimResponse PayForEsim( string CVV, int PaymentMethodId, string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "ALIAS", ALIAS }, { "CVV", CVV }, { "CustomerName", customerName } };
+            var param = new Dictionary<string, object> { { "CVV", CVV }, { "PaymentMethodId", PaymentMethodId }, { "MSISDN", MSISDN } };
 
             PayForEsimResponse returnParam = new PayForEsimResponse();
             WebAPIResponse faildresponse;
@@ -1096,14 +1096,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
                     {
 
-                        returnParam = opration.PayForEsim(ALIAS, CVV, customerName,MSISDN);
+                        returnParam = opration.PayForEsim(CVV, PaymentMethodId, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PayForEsim");
-                        returnParam.Status = "2";
-                        returnParam.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
-                        returnParam.OrderID = "34332162247420203b61c632-ff1a-";
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        //returnParam.Status = "2";
+                        //returnParam.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
+                        //returnParam.OrderID = "34332162247420203b61c632-ff1a-";
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)

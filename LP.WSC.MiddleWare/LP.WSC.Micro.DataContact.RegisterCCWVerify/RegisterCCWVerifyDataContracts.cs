@@ -170,4 +170,13 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
         [DataMember]
         public bool SupportRecurringPayment { set; get; }
     }
+
+    public enum RechargServiceStatus
+    {
+        Initial = 1,
+        Waitingpaymentconfirmation = 2,
+        Confirmcharged = 3,
+        Failed = 4,
+        PaidNotCharged = 5,
+    }
 }

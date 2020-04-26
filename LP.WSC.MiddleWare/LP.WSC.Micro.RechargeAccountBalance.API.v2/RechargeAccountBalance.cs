@@ -715,6 +715,11 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Amount_From_Card);
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
                     var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                    if(Booked_NumbersForAccessNumber==null)
+                    {
+                        responseCode = 33;
+                        return paymentonetimeresults;
+                    }
                     var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId);
 
                     if (bookednumber == null && IfHaveAccess == null)
