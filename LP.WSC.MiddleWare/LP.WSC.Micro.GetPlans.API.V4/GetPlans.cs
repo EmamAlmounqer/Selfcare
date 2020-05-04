@@ -822,7 +822,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     ResultCode priceResultCode;
                     if (IsChangeBaseList.Count() == 0)
                         IsChangeBaseList = terminatedlist;
-                    planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out priceResultCode);
+                    planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) , MSISDN = MSISDN } }, out priceResultCode);
                     if (priceResultCode.ErrorCode == "000")
                     {
                         CurrentPlansResponseobj.PackagePrice = planPrice.NetCost;
@@ -831,7 +831,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (IsChangeBaseList.Count > 0)
                     {
                         ResultCode renewPriceResultCode;
-                        planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = NextPlansList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out renewPriceResultCode);
+                        planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = NextPlansList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) ,MSISDN = MSISDN} }, out renewPriceResultCode);
                         if (priceResultCode.ErrorCode == "000")
                         {
                             CurrentPlansResponseobj.NextRenewalPackagePrice = planPrice.NetCost;

@@ -1749,7 +1749,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                                                             {
                                                                 arg1.Calls,
                                                                 ServiceType = c ?? (arg1.Calls.countertypename == "PAYG" ? new Service() { ChargingType = eServiceChargingType.PAYG } : new Service() { ChargingType = eServiceChargingType.RenewableBundle }) /*{ ChargingType = eServiceChargingType.NonRenewableBundle }*/
-                                                            }).ToList()
+        }).ToList()
                                                             .GroupBy(p => new { p.ServiceType.ChargingType, p.Calls.localtimestamp.Date }).Select(p => new
                                                             {
                                                                 timestamp = p.Key.Date,
@@ -1793,6 +1793,8 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
 
             }
+
+           
             #endregion ---------Calls History----------
 
             #region ---------SMS----------
@@ -1971,6 +1973,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     //});
                 }
             }
+          
             #endregion ---------DataUsage & SocialDataUsage----------
 
             #region ---------GetRoamingDataUsage----------

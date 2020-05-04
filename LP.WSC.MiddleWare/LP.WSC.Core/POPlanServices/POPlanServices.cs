@@ -9,6 +9,7 @@ using System.ServiceModel;
 using System.Text;
 using System.Threading.Tasks;
 using LP.WSC.Core.PlanServices;
+using LP.WSC.Core.SessionsManagement;
 
 namespace LP.WSC.Core.POPlanServices
 {
@@ -895,7 +896,7 @@ namespace LP.WSC.Core.POPlanServices
                 using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                 {
                     if (CustomerParameters.ExtraData != null)
-                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
+                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id"); //(string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
                     else
                     {
                         CustomerParameters.ExtraData = new Dictionary<string, string>();

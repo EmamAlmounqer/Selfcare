@@ -78,7 +78,7 @@ warning 6002: The table/view 'VMWSC.dbo.AccessTypeOptions' does not have a prima
           <Property Name="Mandatory" Type="bit" />
           <Property Name="IsHidden" Type="bit" />
           <Property Name="ModuleFulfuilmentsID" Type="int" Nullable="false" />
-          <Property Name="DialogueId" Type="int" />
+          <Property Name="DialogueId" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="ActivationModuleFulfuilments">
           <Key>
@@ -726,7 +726,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           </Key>
           <Property Name="Key" Type="varchar" MaxLength="50" />
           <Property Name="Value" Type="varchar" MaxLength="50" />
-          <Property Name="DeviceId" Type="int" />
+          <Property Name="DeviceId" Type="nvarchar" MaxLength="200" />
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
         <EntityType Name="DeviceRegistration">
@@ -925,6 +925,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Action" Type="nvarchar" MaxLength="250" />
           <Property Name="Screen" Type="nvarchar" MaxLength="100" />
           <Property Name="ActionParams" Type="nvarchar(max)" />
+          <Property Name="ActionParamsMap" Type="nvarchar(max)" />
         </EntityType>
         <EntityType Name="IDType">
           <Key>
@@ -2462,7 +2463,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_ActivationModuleDependency_ModuleDialogues">
-          <End Role="ModuleDialogues" Type="Self.ModuleDialogues" Multiplicity="0..1" />
+          <End Role="ModuleDialogues" Type="Self.ModuleDialogues" Multiplicity="1" />
           <End Role="ActivationModuleDependency" Type="Self.ActivationModuleDependency" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="ModuleDialogues">
@@ -5948,6 +5949,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Screen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="RegistrationHomeScreenNotification" Relationship="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" FromRole="HomeScreenNotificationButton" ToRole="RegistrationHomeScreenNotification" />
           <Property Name="ActionParams" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ActionParamsMap" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="IDType">
           <Key>
@@ -8930,7 +8932,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="IsHidden" Type="Boolean" />
           <Property Name="ModuleFulfuilmentsID" Type="Int32" Nullable="false" />
           <NavigationProperty Name="ActivationModuleFulfuilments" Relationship="WSCModel.FK_ActivationModuleDependency_ActivationModuleFulfuilments1" FromRole="ActivationModuleDependency" ToRole="ActivationModuleFulfuilments" />
-          <Property Name="DialogueId" Type="Int32" />
+          <Property Name="DialogueId" Type="Int32" Nullable="false" />
           <NavigationProperty Name="ModuleDialogues" Relationship="WSCModel.FK_ActivationModuleDependency_ModuleDialogues" FromRole="ActivationModuleDependency" ToRole="ModuleDialogues" />
         </EntityType>
         <Association Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments1">
@@ -9207,7 +9209,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </Key>
           <Property Name="Key" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <Property Name="DeviceId" Type="Int32" />
+          <Property Name="DeviceId" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
         </EntityType>
         </Schema>
@@ -9978,6 +9980,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="HomeScreenNotificationButton">
             <EntityTypeMapping TypeName="WSCModel.HomeScreenNotificationButton">
               <MappingFragment StoreEntitySet="HomeScreenNotificationButton">
+                <ScalarProperty Name="ActionParamsMap" ColumnName="ActionParamsMap" />
                 <ScalarProperty Name="ActionParams" ColumnName="ActionParams" />
                 <ScalarProperty Name="Screen" ColumnName="Screen" />
                 <ScalarProperty Name="Action" ColumnName="Action" />

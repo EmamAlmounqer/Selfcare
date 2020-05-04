@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <xs:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
-  <xs:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" />
+  <xs:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Extras" />
+  <xs:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" />
   <xs:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="booleanResult">
     <xs:complexContent mixed="false">
@@ -38,12 +39,13 @@
           <xs:element minOccurs="0" name="Bundle" nillable="true" type="tns:Bundle" />
           <xs:element minOccurs="0" name="CardNumber" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="CreditID" type="xs:int" />
+          <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Extras" minOccurs="0" name="ExtrasSummary" nillable="true" type="q5:SummaryResult" />
           <xs:element minOccurs="0" name="IsProductB" nillable="true" type="xs:boolean" />
           <xs:element minOccurs="0" name="NumberToChange" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="PaymentTransactionId" nillable="true" type="xs:int" />
           <xs:element minOccurs="0" name="Plan" nillable="true" type="tns:Plan" />
           <xs:element minOccurs="0" name="ProductCode" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="Promotion" nillable="true" type="tns:Promotion" />
+          <xs:element minOccurs="0" name="Promotion" nillable="true" type="tns:ArrayOfPromotion" />
           <xs:element minOccurs="0" name="RefererCustomer" nillable="true" type="tns:RefererCustomer" />
         </xs:sequence>
       </xs:extension>
@@ -61,12 +63,19 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="Ids" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="IsDiscounted" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="Plan" nillable="true" type="tns:Plan" />
+  <xs:complexType name="ArrayOfPromotion">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Promotion" nillable="true" type="tns:Promotion" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPromotion" nillable="true" type="tns:ArrayOfPromotion" />
   <xs:complexType name="Promotion">
     <xs:sequence>
-      <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PromotionDetails" nillable="true" type="q5:ArrayOfKeyValueOfstringstring" />
+      <xs:element xmlns:q6="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PromotionDetails" nillable="true" type="q6:ArrayOfKeyValueOfstringstring" />
       <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Value" type="xs:int" />
     </xs:sequence>
@@ -81,7 +90,7 @@
   <xs:element name="RefererCustomer" nillable="true" type="tns:RefererCustomer" />
   <xs:complexType name="BookedNumberResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q6="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q6:ReturnResponse">
+      <xs:extension xmlns:q7="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q7:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="ListResult" nillable="true" type="tns:ArrayOfBookedNumber" />
         </xs:sequence>
@@ -98,25 +107,57 @@
   <xs:complexType name="BookedNumber">
     <xs:sequence>
       <xs:element minOccurs="0" name="BookingCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CRMAccountNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CancelReservationTime" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DevicePrice" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsDealerReg" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsPrimary" type="xs:boolean" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PaymentTransactionID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PromoCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PromotionalPlans" nillable="true" type="tns:ArrayOfPromotionalPlan" />
       <xs:element minOccurs="0" name="ReservationDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SimPrice" type="xs:decimal" />
       <xs:element minOccurs="0" name="StatusDesc" nillable="true" type="xs:string" />
-      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" minOccurs="0" name="StatusID" type="q7:ReservationType" />
+      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" minOccurs="0" name="StatusID" type="q8:ReservationType" />
+      <xs:element minOccurs="0" name="TagName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TopupAmount" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="VanityCommitmentPeriod" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VanityDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VanityID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="VanityNobillCS" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VanityPrice" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="BookedNumber" nillable="true" type="tns:BookedNumber" />
+  <xs:complexType name="ArrayOfPromotionalPlan">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PromotionalPlan" nillable="true" type="tns:PromotionalPlan" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPromotionalPlan" nillable="true" type="tns:ArrayOfPromotionalPlan" />
+  <xs:complexType name="PromotionalPlan">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PromotionalPlan" nillable="true" type="tns:PromotionalPlan" />
   <xs:complexType name="GetSavedRequestMNPResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q8="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q8:ReturnResponse">
+      <xs:extension xmlns:q9="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q9:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="BookedNumber" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="CreationDate" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="CustomerID" nillable="true" type="xs:string" />
-          <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" minOccurs="0" name="Opreator" type="q9:OperatorType" />
+          <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" minOccurs="0" name="Opreator" type="q10:OperatorType" />
           <xs:element minOccurs="0" name="SignatureId" nillable="true" type="xs:string" />
-          <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" minOccurs="0" name="Status" type="q10:MNPStatus" />
+          <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" minOccurs="0" name="Status" type="q11:MNPStatus" />
           <xs:element minOccurs="0" name="externalNumber" nillable="true" type="xs:string" />
         </xs:sequence>
       </xs:extension>
@@ -125,8 +166,10 @@
   <xs:element name="GetSavedRequestMNPResponse" nillable="true" type="tns:GetSavedRequestMNPResponse" />
   <xs:complexType name="CustomerDetailsResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q11="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q11:ReturnResponse">
+      <xs:extension xmlns:q12="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q12:ReturnResponse">
         <xs:sequence>
+          <xs:element minOccurs="0" name="AccountID" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="AccountNo" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="CardId" type="xs:int" />
           <xs:element minOccurs="0" name="CardNo" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="ChannelId" nillable="true" type="xs:string" />
@@ -139,14 +182,81 @@
           <xs:element minOccurs="0" name="IsAccountRecovery" type="xs:boolean" />
           <xs:element minOccurs="0" name="ProductCode" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="RegistrationDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="Relatives" nillable="true" type="tns:ArrayOfRelative" />
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>
   <xs:element name="CustomerDetailsResponse" nillable="true" type="tns:CustomerDetailsResponse" />
+  <xs:complexType name="ArrayOfRelative">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Relative" nillable="true" type="tns:Relative" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRelative" nillable="true" type="tns:ArrayOfRelative" />
+  <xs:complexType name="Relative">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Status" type="tns:RelativeStatus" />
+      <xs:element minOccurs="0" name="Type" type="tns:RelativeType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Relative" nillable="true" type="tns:Relative" />
+  <xs:simpleType name="RelativeStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Active">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Pending">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Canceled">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="RelativeStatus" nillable="true" type="tns:RelativeStatus" />
+  <xs:simpleType name="RelativeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Parent">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SubAccount">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Regular">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="RelativeType" nillable="true" type="tns:RelativeType" />
   <xs:complexType name="CheckOperation">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q12="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q12:ReturnResponse">
+      <xs:extension xmlns:q13="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q13:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="CustomerHasSIM" type="xs:boolean" />
           <xs:element minOccurs="0" name="Opreation" type="xs:int" />
@@ -158,7 +268,7 @@
   <xs:element name="CheckOperation" nillable="true" type="tns:CheckOperation" />
   <xs:complexType name="RandomNumberResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q13="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q13:ReturnResponse">
+      <xs:extension xmlns:q14="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q14:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="RandomNumber" nillable="true" type="xs:string" />
         </xs:sequence>
@@ -168,8 +278,9 @@
   <xs:element name="RandomNumberResponse" nillable="true" type="tns:RandomNumberResponse" />
   <xs:complexType name="RegisterResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q14="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q14:ReturnResponse">
+      <xs:extension xmlns:q15="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q15:ReturnResponse">
         <xs:sequence>
+          <xs:element minOccurs="0" name="AccountNo" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="CustomerId" nillable="true" type="xs:string" />
         </xs:sequence>
       </xs:extension>
@@ -178,7 +289,7 @@
   <xs:element name="RegisterResponse" nillable="true" type="tns:RegisterResponse" />
   <xs:complexType name="GetEmailByMsisdinResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q15="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q15:ReturnResponse">
+      <xs:extension xmlns:q16="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q16:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
         </xs:sequence>
@@ -188,7 +299,7 @@
   <xs:element name="GetEmailByMsisdinResponse" nillable="true" type="tns:GetEmailByMsisdinResponse" />
   <xs:complexType name="FlowStatusesResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q16="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q16:ReturnResponse">
+      <xs:extension xmlns:q17="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q17:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="CreditCardRegistered" type="tns:flages" />
           <xs:element minOccurs="0" name="CustomerValidated" type="tns:flages" />
@@ -254,7 +365,7 @@
   <xs:element name="DeepLinkingParam" nillable="true" type="tns:DeepLinkingParam" />
   <xs:complexType name="NotifiDLGeneratorResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q17="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q17:ReturnResponse">
+      <xs:extension xmlns:q18="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q18:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="DeepLinking" nillable="true" type="tns:ArrayOfNotifiDLGeneratorResult" />
         </xs:sequence>
@@ -277,7 +388,7 @@
   <xs:element name="NotifiDLGeneratorResult" nillable="true" type="tns:NotifiDLGeneratorResult" />
   <xs:complexType name="GetActiveCreditCardIDsByMSISDNsResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q18="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q18:ReturnResponse">
+      <xs:extension xmlns:q19="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q19:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="CreditCardIDs" nillable="true" type="tns:ArrayOfCreditCardIDAndMSISDN" />
         </xs:sequence>
@@ -300,7 +411,7 @@
   <xs:element name="CreditCardIDAndMSISDN" nillable="true" type="tns:CreditCardIDAndMSISDN" />
   <xs:complexType name="DeepLinkingGeneratorByIdResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q19="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q19:ReturnResponse">
+      <xs:extension xmlns:q20="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q20:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="URL" nillable="true" type="xs:string" />
         </xs:sequence>
@@ -310,7 +421,7 @@
   <xs:element name="DeepLinkingGeneratorByIdResponse" nillable="true" type="tns:DeepLinkingGeneratorByIdResponse" />
   <xs:complexType name="GetMSISDNsByCreditCardIDsResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q20="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q20:ReturnResponse">
+      <xs:extension xmlns:q21="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q21:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="CreditCardIDs" nillable="true" type="tns:ArrayOfCreditCardIDAndMSISDN" />
         </xs:sequence>
@@ -320,7 +431,7 @@
   <xs:element name="GetMSISDNsByCreditCardIDsResponse" nillable="true" type="tns:GetMSISDNsByCreditCardIDsResponse" />
   <xs:complexType name="GetDeiveryInfoResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q21="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q21:ReturnResponse">
+      <xs:extension xmlns:q22="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q22:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="GetDeiveryInfo" nillable="true" type="tns:ArrayOfGetDeiveryInfo" />
         </xs:sequence>
@@ -379,7 +490,7 @@
   <xs:element name="AccountDetails" nillable="true" type="tns:AccountDetails" />
   <xs:complexType name="TerminationAccounts">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q22="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q22:ReturnResponse">
+      <xs:extension xmlns:q23="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q23:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="TerminationResult" nillable="true" type="tns:ArrayOfTerminationResult" />
         </xs:sequence>
@@ -395,7 +506,7 @@
   <xs:element name="ArrayOfTerminationResult" nillable="true" type="tns:ArrayOfTerminationResult" />
   <xs:complexType name="TerminationResult">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q23="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q23:ReturnResponse">
+      <xs:extension xmlns:q24="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q24:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
         </xs:sequence>
@@ -405,7 +516,7 @@
   <xs:element name="TerminationResult" nillable="true" type="tns:TerminationResult" />
   <xs:complexType name="GetOngoingDeliveryResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q24="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q24:ReturnResponse">
+      <xs:extension xmlns:q25="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q25:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="OngoingDeliverys" nillable="true" type="tns:ArrayOfOngoingDelivery" />
         </xs:sequence>
@@ -461,14 +572,6 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="OngoingDriverDetails" nillable="true" type="tns:OngoingDriverDetails" />
-  <xs:complexType name="UpdateIDRequest">
-    <xs:sequence>
-      <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" minOccurs="0" name="Action" type="q25:eReviewType" />
-      <xs:element minOccurs="0" name="ActionDate" type="xs:dateTime" />
-      <xs:element minOccurs="0" name="refernceCode" nillable="true" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="UpdateIDRequest" nillable="true" type="tns:UpdateIDRequest" />
   <xs:complexType name="UsageHistoryResponse">
     <xs:complexContent mixed="false">
       <xs:extension xmlns:q26="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q26:ReturnResponse">
@@ -695,4 +798,107 @@
     </xs:complexContent>
   </xs:complexType>
   <xs:element name="SendVerificationCodeForVVIPCustomerResponse" nillable="true" type="tns:SendVerificationCodeForVVIPCustomerResponse" />
+  <xs:complexType name="FatherAccountId">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q38="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q38:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="RelativeNumbers" nillable="true" type="tns:ArrayOfRelativesNumbers" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="FatherAccountId" nillable="true" type="tns:FatherAccountId" />
+  <xs:complexType name="ArrayOfRelativesNumbers">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RelativesNumbers" nillable="true" type="tns:RelativesNumbers" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRelativesNumbers" nillable="true" type="tns:ArrayOfRelativesNumbers" />
+  <xs:complexType name="RelativesNumbers">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="number" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RelativesNumbers" nillable="true" type="tns:RelativesNumbers" />
+  <xs:complexType name="ValidateAndRegisterFMRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AllowanceAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="IsMonthlyAllowance" type="xs:boolean" />
+      <xs:element minOccurs="0" name="MainAccountEmail" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubAccountEmail" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TagName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ValidateAndRegisterFMRequest" nillable="true" type="tns:ValidateAndRegisterFMRequest" />
+  <xs:complexType name="CreditCardDetailsResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q39="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q39:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CARDNO" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CardType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CheckPaymentDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="CreationDate" nillable="true" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="ExpiryDate" type="xs:dateTime" />
+          <xs:element minOccurs="0" name="HolderName" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CreditCardDetailsResponse" nillable="true" type="tns:CreditCardDetailsResponse" />
+  <xs:complexType name="BookedNumberResponseV2">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q40="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q40:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ListResult" nillable="true" type="tns:ArrayOfBookedNumberV2" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="BookedNumberResponseV2" nillable="true" type="tns:BookedNumberResponseV2" />
+  <xs:complexType name="ArrayOfBookedNumberV2">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="BookedNumberV2" nillable="true" type="tns:BookedNumberV2" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfBookedNumberV2" nillable="true" type="tns:ArrayOfBookedNumberV2" />
+  <xs:complexType name="BookedNumberV2">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BookingCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CRMAccountNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CancelReservationTime" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DevicePrice" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EventId" type="xs:int" />
+      <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsDealerReg" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsEsim" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsMNP" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsNumberPaid" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsPlanPaid" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsPrimary" type="xs:boolean" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperatorId" type="xs:int" />
+      <xs:element minOccurs="0" name="PaymentTransactionID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PromoCode" nillable="true" type="xs:string" />
+      <xs:element xmlns:q41="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PromoDetails" nillable="true" type="q41:ArrayOfKeyValueOfstringstring" />
+      <xs:element minOccurs="0" name="PromoId" type="xs:int" />
+      <xs:element minOccurs="0" name="PromotionalPlans" nillable="true" type="tns:ArrayOfPromotionalPlan" />
+      <xs:element minOccurs="0" name="ReservationDate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SimPrice" type="xs:decimal" />
+      <xs:element minOccurs="0" name="StatusDesc" nillable="true" type="xs:string" />
+      <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" minOccurs="0" name="StatusID" type="q42:ReservationType" />
+      <xs:element minOccurs="0" name="TagName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TopupAmount" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="VanityCommitmentPeriod" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VanityDesc" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VanityID" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="VanityNobillCS" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VanityPrice" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="BookedNumberV2" nillable="true" type="tns:BookedNumberV2" />
 </xs:schema>

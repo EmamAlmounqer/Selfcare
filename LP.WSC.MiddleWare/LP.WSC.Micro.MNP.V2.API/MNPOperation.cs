@@ -204,7 +204,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                 Booked_Numbers CheckIfMNPNumberExist = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MNPNumber && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                                 if (CheckIfMNPNumberExist == null)
                                 {
-                                    var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
+                                    var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP &&x.MSISDN==MNPNumber && x.ExpiryDate >= DateTime.Now);
                                     if (ValidateOTP || OTP == TestingOTP)
                                     {
                                         Booked_Numbers MNPBookedNumber = new Booked_Numbers

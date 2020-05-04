@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="15a4cc01-3070-47e6-972c-0dad44ffed2d" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.67/WSCRestAPI/Register/v1/Register.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="Register4.xsd" MetadataType="Schema" ID="0a75fbac-a3d8-4249-8a1e-293ecf9bd48e" SourceId="1" SourceUrl="http://10.6.1.67/WSCRestAPI/Register/v1/Register.svc?xsd=xsd1" />
+    <MetadataFile FileName="Register41.xsd" MetadataType="Schema" ID="f1e0fc20-c057-4ed9-8b62-19e00b663492" SourceId="1" SourceUrl="http://10.6.1.67/WSCRestAPI/Register/v1/Register.svc?xsd=xsd0" />
+    <MetadataFile FileName="Register42.xsd" MetadataType="Schema" ID="256d14d1-20bd-473b-9bb7-12052685e3e5" SourceId="1" SourceUrl="http://10.6.1.67/WSCRestAPI/Register/v1/Register.svc?xsd=xsd3" />
+    <MetadataFile FileName="Register43.xsd" MetadataType="Schema" ID="781b533a-7649-4a4e-b142-f8c4d45a360e" SourceId="1" SourceUrl="http://10.6.1.67/WSCRestAPI/Register/v1/Register.svc?xsd=xsd2" />
+    <MetadataFile FileName="Register1.disco" MetadataType="Disco" ID="4e69e588-0bae-48e7-91b6-a38ff183466e" SourceId="1" SourceUrl="http://10.6.1.67/WSCRestAPI/Register/v1/Register.svc?disco" />
+    <MetadataFile FileName="SCRegister1.wsdl" MetadataType="Wsdl" ID="6b25667f-3d26-4c41-a23b-33864032478e" SourceId="1" SourceUrl="http://10.6.1.67/WSCRestAPI/Register/v1/Register.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

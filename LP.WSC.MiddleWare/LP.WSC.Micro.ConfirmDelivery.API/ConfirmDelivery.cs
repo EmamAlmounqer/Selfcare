@@ -635,8 +635,9 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                         if (ConfirmationResponse.IsSuccessful)
                         {
                             Results = Newtonsoft.Json.JsonConvert.DeserializeObject<CartSummary>(ConfirmationResponse.Content);
+                            
                             SaveDeliveryRequest.AmountToCollect = Results.Payment.PaymnetAmount;
-
+                          
                             AmountToCollect = Results.Payment.PaymnetAmount;
                         }
                         db.SaveChanges();

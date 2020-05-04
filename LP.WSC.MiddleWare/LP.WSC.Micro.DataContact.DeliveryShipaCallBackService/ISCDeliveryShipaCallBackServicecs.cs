@@ -15,6 +15,6 @@ namespace LP.WSC.Micro.DataContact.DeliveryShipaCallBackService
         Boolean ShipaCallBackService(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected);
 
         [OperationContract]
-        void UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, int cancellationReasonID, bool CODAmountCollected);
+        DataContact.DeliveryShipaCallBackService.booleanResult UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, int cancellationReasonID, bool CODAmountCollected);
     }
 }
