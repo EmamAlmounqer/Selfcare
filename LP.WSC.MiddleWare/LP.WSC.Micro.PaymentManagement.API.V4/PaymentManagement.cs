@@ -557,6 +557,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                     paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString();
                     paymentRequest.Device = DeviceID;
                     paymentRequest.UserIp = userIp;
+                    paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
 
                     paymentresponse = paymentgateway.Pay(paymentRequest, number.BookedNumber);
                     //paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), emailAddresss, -1, string.Empty, DeviceID, number.BookedNumber, string.Empty, string.Empty, userIp, lstpayment.ToArray(), userReg.AccountNumber);

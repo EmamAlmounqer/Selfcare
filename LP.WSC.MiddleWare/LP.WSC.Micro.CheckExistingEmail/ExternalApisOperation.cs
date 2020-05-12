@@ -710,7 +710,7 @@ namespace LP.WSC.Micro.ExternalApis
         {
             booleanResult response = new booleanResult();
             ResponseCode responseCode = ResponseCode.Success;
-            //ExternalApisObj.UpdateServiceStatus(serviceStatusObj.transactionID, serviceStatusObj.status, out responseCode);
+            ExternalApisObj.UpdateServiceStatus(serviceStatusObj.transactionID, serviceStatusObj.status, out responseCode);
             response.Response = (new ValidationMsg())[responseCode].Result;
             return response;
         }

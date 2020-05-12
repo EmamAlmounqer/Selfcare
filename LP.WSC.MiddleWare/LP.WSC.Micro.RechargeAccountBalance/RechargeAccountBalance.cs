@@ -455,8 +455,15 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                 Registration userReg = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId && x.IsActive);
                                 paymentgateway.ConfirmPaymentByOrderId(payment.OrderID);
                                 var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
-                                DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
-                                comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
+                                if (cardInfo.CARDNO != null)
+                                {
+                                    DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
+                                    comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
+                                }
+                                else
+                                {
+                                    comment = "ApplePay;" + servicepayment.PAYID;
+                                }
                                 responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                 if (responseCode == 0)
                                 {

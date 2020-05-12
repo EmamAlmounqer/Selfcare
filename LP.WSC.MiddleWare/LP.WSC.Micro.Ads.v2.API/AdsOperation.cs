@@ -74,7 +74,7 @@ namespace LP.WSC.Micro.Ads.v2.API
         {
             int RegId = 0;
             GetListOfAdSResponse Results = new GetListOfAdSResponse();
-            GetAdS _listOfAds = new GetAdS();
+            
             try { RegId = Convert.ToInt32(ClientContext.Instance["RegId"]); }
             catch
             {
@@ -103,18 +103,21 @@ namespace LP.WSC.Micro.Ads.v2.API
                     return Results;
                 }
 
-                List<int> consumedAds = db.CustomerAdsConsumption.Where(conAds => conAds.RegID == RegId && conAds.BookedNumberID==number.ID).Select(p => p.ProAdID).ToList();
+                List<int> consumedAds = db.CustomerAdsConsumption.Where(conAds => conAds.RegID == RegId && conAds.BookedNumberID == number.ID).Select(p => p.ProAdID).ToList();
                 List<PromotionalAds> ads = db.PromotionalAds.Include("ProAdsParams").Where(p => p.EndDate > DateTime.Now & p.StartDate <= DateTime.Now && !consumedAds.Contains(p.ID)).OrderByDescending(p => p.ID).ToList();
                 Results.ListOfAds = new List<GetAdS>();
-                Dictionary<string, string> Params = new Dictionary<string, string>();
+                Dictionary<string, string> Params;
                 if (ads != null && ads.Count >= 1)
                 {
                     foreach (PromotionalAds ad in ads)
                     {
+                        Params = new Dictionary<string, string>();
                         foreach (ProAdsParams Param in ad.ProAdsParams)
                         {
                             Params.Add(Param.ParamKey, Param.ParamValue);
                         }
+
+                        GetAdS _listOfAds = new GetAdS();
 
                         _listOfAds.UID = ad.ID;
                         _listOfAds.Action = ad.Action;

@@ -1660,6 +1660,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     paymentRequest.UID = userReg.AccountNumber;
                     paymentRequest.Channel = ChannelID;
                     paymentRequest.PaymentMethodID = (eMethodID)paymentOperation;
+                    paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
 
 
 

@@ -373,12 +373,15 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
 
 
                     PaymentRequest paymentRequest = new PaymentRequest();
+
                     paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
                     paymentRequest.Apple_Data = apple_data;
                     paymentRequest.Apple_Signature = apple_signature;
+                    paymentRequest.Apple_Header = new AppleHeader();
                     paymentRequest.Apple_Header.apple_ephemeralPublicKey = apple_ephemeralPublicKey;
                     paymentRequest.Apple_Header.apple_publicKeyHash = apple_publicKeyHash;
                     paymentRequest.Apple_Header.apple_transactionId = apple_transactionId;
+                    paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
                     paymentRequest.Apple_PaymentMethod.apple_displayName = apple_displayName;
                     paymentRequest.Apple_PaymentMethod.apple_network = apple_network;
                     paymentRequest.Apple_PaymentMethod.apple_type = apple_type;
@@ -392,6 +395,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                     paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString();
                     paymentRequest.Device = DeviceID;
                     paymentRequest.UserIp = userIp;
+                    paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
 
                     paymentresponse = paymentgateway.Pay(paymentRequest, number.BookedNumber);
                     //paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), emailAddresss, -1, string.Empty, DeviceID, number.BookedNumber, string.Empty, string.Empty, userIp, lstpayment.ToArray(), userReg.AccountNumber);
@@ -673,6 +677,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                                 recharge.Status = 3;
                             }
                         }
+                        db.SaveChanges();
                     }
                 }
                 responseCode = 0;
