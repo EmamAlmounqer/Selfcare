@@ -15,6 +15,14 @@ namespace LP.WSC.Micro.DataContact.CheckEmail
         [DataMember]
         public CheckEmailStatus Status { set; get; }
     }
+
+
+    [Serializable]
+    [DataContract]
+    public class CheckCredentialsResponse : ReturnResponse
+    {
+
+    }
     [Serializable]
     [DataContract]
     public class CheckEmailStatus

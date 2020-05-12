@@ -685,6 +685,36 @@ namespace LP.WSC.Micro.UpdateEmail.API
                             }
                            );
 
+                            string InvokedMethodName = string.IsNullOrEmpty(ClientContext.InvokedMethodName()) ? System.Web.HttpContext.Current.Items["MethodName"].ToString() : ClientContext.InvokedMethodName();
+                            NotificationEngine notification = new NotificationEngine();
+                            List<EventParam> parameterList = new List<EventParam>();
+                            parameterList.Add(new EventParam() { Name = "uniqueDeviceId", Value = CurrentEmail });
+                            parameterList.Add(new EventParam() { Name = "IsNewEmail", Value = "FALSE" });
+                            parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "TRUE" });
+                            parameterList.Add(new EventParam() { Name = "NewEmail", Value = newEmail });
+                            notification.CallNotification("UpdateEmail/ConfirmUpdateEmail", CurrentEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.OldEmail").GetAwaiter().GetResult();
+
+                            if (!CommonUtilites.UpdateNotification(user.ID, deviceId, "UpdateEmail", null, newEmail))
+                            {
+                                LP.Core.Utilities.Logging.LPLogger.Error("UpdateNotificationFailed,UpdateEmail");
+                                iSEmailUpdatedInNotificationEngine = false;
+                            }
+
+                            DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+                            List<@params> param = new List<@params>();
+                            param.Add(new @params { key = "email", value = newEmail });
+                            param.Add(new @params { key = "code", value = verficationCode });
+                            string Url = deepLinkingGeneration.GetDeepLinking("profile", "verify_email_only", param);
+
+                            parameterList = new List<EventParam>();
+                            parameterList.Add(new EventParam() { Name = "URL_VerificationCode_DP", Value = Url });
+                            parameterList.Add(new EventParam() { Name = "uniqueDeviceId", Value = newEmail });
+                            parameterList.Add(new EventParam() { Name = "IsNewEmail", Value = "TRUE" });
+                            parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "FALSE" });
+                            parameterList.Add(new EventParam() { Name = "ScheduleTime", Value = "0.00:00:01" });
+                            parameterList.Add(new EventParam() { Name = "NewEmail", Value = newEmail });
+                            notification.CallNotification("UpdateEmail/ConfirmUpdateEmail", newEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.NewEmail").GetAwaiter().GetResult();
+
                             #endregion ---------Update email in NE----------
 
                         }

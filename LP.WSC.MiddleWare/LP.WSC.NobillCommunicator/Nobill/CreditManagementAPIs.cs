@@ -74,7 +74,7 @@ namespace LP.WSC.NobillCommunicator
             using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                result = serviceInstance.ChargeEvent(MSISDN, eventId);
+                result = serviceInstance.ChargeEvent(MSISDN, eventId, null);
             }
             return result;
         }

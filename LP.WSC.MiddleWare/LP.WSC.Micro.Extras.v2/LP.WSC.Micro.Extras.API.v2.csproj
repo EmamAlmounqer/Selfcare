@@ -139,6 +139,10 @@
       <Project>{088e8ed4-502b-43cb-90f5-1735258243d3}</Project>
       <Name>LP.WSC.Micro.DataContract.Extras</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.RechargeAccountBalance\LP.WSC.Micro.RechargeAccountBalance.csproj">
+      <Project>{572CC5DD-2895-48C1-98EE-E3749BCE14B7}</Project>
+      <Name>LP.WSC.Micro.RechargeAccountBalance</Name>
+    </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

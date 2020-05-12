@@ -305,7 +305,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     else
                     {
-                        client.RetryRenewal(MSISDN);
+                        client.RetrySubsriptionSync(MSISDN);
                     }
                     
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

@@ -100,7 +100,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         PaymentMethod _paymentmethode = new PaymentMethod();
                         string _method = null;
                         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
-                        if (creditCard.CardType != "ApplePay") _method = "CreditCard";
+                        if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";
                         else _method = ePaymentTypes.ApplePay.ToString();
                         DateTime ExpiryDate = DateTime.Parse(creditCard.ExpiryDate);
                         int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(Paymentmethod.CreditID);
@@ -114,7 +114,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         _paymentmethode.Id = Paymentmethod.CreditID;
                         _paymentmethode.CARDNO = creditCard.CARDNO;
                         _paymentmethode.HolderName = creditCard.HolderName;
-                        _paymentmethode.CardType = creditCard.CardType;
+
+                        if (creditCard.PaymentChannel == ePaymentChannelID.ApplePayPayFort) _paymentmethode.CardType = _method;
+                        else _paymentmethode.CardType = creditCard.CardType;
 
                         Results.PaymentMethods.Add(_paymentmethode);
                     }

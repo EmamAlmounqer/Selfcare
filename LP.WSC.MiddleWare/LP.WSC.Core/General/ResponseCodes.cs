@@ -2546,6 +2546,10 @@ namespace LP.WSC.Core.General
         [Description("Invalid Onboarding Item Type.")]
         [WSCEnumAttribute("-7187")]
         InvalidOnboardingItemType,
+
+        [Description("Primary Terminated And Had Another Active Number")]
+        [WSCEnumAttribute("-7188")]
+        PrimayTermienatedAndhadAnotherActiveNumber,
     }
 
     public class ValidationMsg

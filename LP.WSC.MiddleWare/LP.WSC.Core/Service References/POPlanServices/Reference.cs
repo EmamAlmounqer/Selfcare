@@ -579,6 +579,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Terminate = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        EarlyRenew = 5,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -707,6 +710,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         NotifyBundleExpiry = 40,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DealerRenew = 41,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1251,6 +1257,9 @@ namespace LP.WSC.Core.POPlanServices {
         private decimal DiscountValueField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool ExcludedFromRefundField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> ServiceChargingTypeIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1275,6 +1284,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.DiscountValueField.Equals(value) != true)) {
                     this.DiscountValueField = value;
                     this.RaisePropertyChanged("DiscountValue");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool ExcludedFromRefund {
+            get {
+                return this.ExcludedFromRefundField;
+            }
+            set {
+                if ((this.ExcludedFromRefundField.Equals(value) != true)) {
+                    this.ExcludedFromRefundField = value;
+                    this.RaisePropertyChanged("ExcludedFromRefund");
                 }
             }
         }
@@ -5008,6 +5030,13 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetrySubsription", ReplyAction="http://tempuri.org/IPlanService/RetrySubsriptionResponse")]
         System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory>> RetrySubsriptionAsync(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest, int actionHistoryId);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetrySubsriptionSync", ReplyAction="http://tempuri.org/IPlanService/RetrySubsriptionSyncResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/RetrySubsriptionSyncResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> RetrySubsriptionSync(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest, int actionHistoryId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetrySubsriptionSync", ReplyAction="http://tempuri.org/IPlanService/RetrySubsriptionSyncResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory>> RetrySubsriptionSyncAsync(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest, int actionHistoryId);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/Renew", ReplyAction="http://tempuri.org/IPlanService/RenewResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/RenewResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
         System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> Renew(string MSISDN, int TransactionId, int SubscriptionId, string PayID);
@@ -5333,6 +5362,13 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDate", ReplyAction="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDateResponse")]
         System.Threading.Tasks.Task NotifyRenewalBeforeActualDateAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/DealerRenew", ReplyAction="http://tempuri.org/IPlanService/DealerRenewResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/DealerRenewResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> DealerRenew(string MSISDN, int TransactionId, int SubscriptionId, string PayID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/DealerRenew", ReplyAction="http://tempuri.org/IPlanService/DealerRenewResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory>> DealerRenewAsync(string MSISDN, int TransactionId, int SubscriptionId, string PayID);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -5376,6 +5412,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory>> RetrySubsriptionAsync(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest, int actionHistoryId) {
             return base.Channel.RetrySubsriptionAsync(subscribeRequest, actionHistoryId);
+        }
+        
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> RetrySubsriptionSync(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest, int actionHistoryId) {
+            return base.Channel.RetrySubsriptionSync(subscribeRequest, actionHistoryId);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory>> RetrySubsriptionSyncAsync(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest, int actionHistoryId) {
+            return base.Channel.RetrySubsriptionSyncAsync(subscribeRequest, actionHistoryId);
         }
         
         public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> Renew(string MSISDN, int TransactionId, int SubscriptionId, string PayID) {
@@ -5744,6 +5788,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task NotifyRenewalBeforeActualDateAsync(string MSISDN) {
             return base.Channel.NotifyRenewalBeforeActualDateAsync(MSISDN);
+        }
+        
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> DealerRenew(string MSISDN, int TransactionId, int SubscriptionId, string PayID) {
+            return base.Channel.DealerRenew(MSISDN, TransactionId, SubscriptionId, PayID);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory>> DealerRenewAsync(string MSISDN, int TransactionId, int SubscriptionId, string PayID) {
+            return base.Channel.DealerRenewAsync(MSISDN, TransactionId, SubscriptionId, PayID);
         }
     }
 }

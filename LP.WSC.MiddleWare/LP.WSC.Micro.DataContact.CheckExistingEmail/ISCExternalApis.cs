@@ -201,5 +201,12 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         booleanResult InvalidateFulfilledOnboarding(string Email, string OnboardingItemType, string Key);
+
+        [OperationContract]
+        DevicePropertiesResponse GetDevicePropertyByDeviceId(string deviceId);
+
+        [OperationContract]
+        DevicePropertiesResponse GetDevicePropertyByEmail(string Email);
+
     }
 }

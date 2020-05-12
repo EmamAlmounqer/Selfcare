@@ -231,7 +231,7 @@ namespace LP.WSC.Micro.Activation.V2.API
             //int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             using (WSCEntities db = new WSCEntities())
             {
-                if (IMSI != null && IMSI!=null && IMSI!=string.Empty)
+                if (IMSI != null && IMSI != null && IMSI != string.Empty)
                 {
                     bool IMSIUsed = db.ESimDetails.Any(x => x.IMSI == IMSI && x.IsValid == true);
                     if (IMSIUsed)
@@ -297,7 +297,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                                 Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
                                 product = ExternalProductclient.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
                                 string IOTProdactCode = product.ProductCode.ToString();
-                                if (UserBookedNumber.ReservationStatus == (int)ReservationType.initial && UserBookedNumber.ProductCode== IOTProdactCode)
+                                if (UserBookedNumber.ReservationStatus == (int)ReservationType.initial && UserBookedNumber.ProductCode == IOTProdactCode)
                                 {
 
                                     var vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == UserBookedNumber.VanityLevelId);
@@ -416,7 +416,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     {
                         GetSIMResult.IMSI = UserSimDetails.IMSI;
                         GetSIMResult.IsESIM = UserSimDetails.IsESIM ?? false;
-                        GetSIMResult.SimPrice = GetSIMResult.IsESIM  ? decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]) : decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);
+                        GetSIMResult.SimPrice = GetSIMResult.IsESIM ? decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]) : decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }
@@ -1620,11 +1620,11 @@ namespace LP.WSC.Micro.Activation.V2.API
                         ListOfFulfillmentPreRequisites = db.FulfillmentPreRequisites.Select(x => x).ToList<FulfillmentPreRequisites>();
                         user = db.Registration.Include("CustomerEligibililty").FirstOrDefault(p => p.ID == regId && p.IsActive);
 
-                        Booked_Numbers userbookedNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID &&((x.ReservationStatus==(int)ReservationType.commit && x.BookingStatus==0)||x.ReservationStatus==1));
+                        Booked_Numbers userbookedNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == 1));
                         if (IsTripCompleted && tripInfo != null && tripInfo.status == "TRIP_ENDED") DeliveryOperation = (int)eDelivery.SIMDelivered;
                         else if (!IsTripCompleted && delivery != null && tripInfo != null && tripInfo.status != "CANCELED") DeliveryOperation = (int)eDelivery.DeliveryInProgress;
                         else DeliveryOperation = (int)eDelivery.NoDelivery;
-                        if(userbookedNumber!=null)EsimDetail = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == userbookedNumber.ID);
+                        if (userbookedNumber != null) EsimDetail = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == userbookedNumber.ID);
                         AbsherDetail = db.AbsherDetails.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegID == regId && /*x.ExpiryTime >= DateTime.Now &&*/ x.IsValid);
                         //------------------------------Notification For Delivery it will remove After ShipCallBack Deployed-------------------------------------------------------
                         if (tripInfo.status == "DRIVER_HERE")
@@ -2293,6 +2293,39 @@ namespace LP.WSC.Micro.Activation.V2.API
             ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
 
             return ExpiryreservationDate;
+        }
+
+        public DataContract.Activations.booleanResult SendeSIMQR(string MSISDN)
+        {
+            Registration UserRegistration=new Registration();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            NotificationEngine notification = new NotificationEngine();
+            List<EventParam> parameterList = new List<EventParam>();
+            string _esimQR = string.Empty;
+            DataContract.Activations.booleanResult Results = new DataContract.Activations.booleanResult();
+            using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+            {
+                try
+                {
+                  
+                    _esimQR = client.GetSMDPByMSISDN(MSISDN);
+                    WSCEntities db = new WSCEntities();
+                    if (regId != 0) UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
+                     parameterList = new List<EventParam>();
+                    parameterList.Add(new EventParam() { Name = "MSISDN", Value = MSISDN });
+                    parameterList.Add(new EventParam() { Name = "EsimQR", Value = _esimQR });
+
+                    notification.CallNotification("Activation/SendeSIMQR", UserRegistration.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+
+                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Results;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, "SendeSIMQR");
+                }
+            }
+            return Results;
         }
 
     }

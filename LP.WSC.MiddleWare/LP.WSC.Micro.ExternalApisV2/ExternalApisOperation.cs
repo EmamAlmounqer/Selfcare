@@ -662,5 +662,57 @@ namespace LP.WSC.Micro.ExternalApisV2
             return results;
         }
 
+        public static DevicePropertiesResponse GetDevicePropertyByDeviceId(string deviceId)
+        {
+            DevicePropertiesResponse results = new DevicePropertiesResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            results = ExternalApisObj.GetDevicePropertyByDeviceId(deviceId, out responseCode);
+
+            if (responseCode == 0)
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -3)
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else if (responseCode == -4)
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.InvalidOnboardingItemType].Result;
+            }
+            else
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return results;
+        }
+
+        public static DevicePropertiesResponse GetDevicePropertyByEmail(string Email)
+        {
+            DevicePropertiesResponse results = new DevicePropertiesResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            results = ExternalApisObj.GetDevicePropertyByEmail(Email, out responseCode);
+
+            if (responseCode == 0)
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -3)
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else if (responseCode == -4)
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.InvalidOnboardingItemType].Result;
+            }
+            else
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return results;
+        }
+
     }
 }

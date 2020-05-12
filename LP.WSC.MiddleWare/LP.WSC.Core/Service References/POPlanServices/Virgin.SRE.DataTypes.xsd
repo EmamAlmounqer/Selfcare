@@ -82,6 +82,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="EarlyRenew">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eSubscriptionAction" nillable="true" type="tns:eSubscriptionAction" />
@@ -128,6 +135,7 @@
       <xs:enumeration value="ClearPlan" />
       <xs:enumeration value="NotifyBundleActivation" />
       <xs:enumeration value="NotifyBundleExpiry" />
+      <xs:enumeration value="DealerRenew" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eProcessAction" nillable="true" type="tns:eProcessAction" />
@@ -203,6 +211,7 @@
   <xs:complexType name="PlanPriceDiscount">
     <xs:sequence>
       <xs:element minOccurs="0" name="DiscountValue" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ExcludedFromRefund" type="xs:boolean" />
       <xs:element minOccurs="0" name="ServiceChargingTypeId" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="ServiceTypeId" type="xs:int" />
     </xs:sequence>

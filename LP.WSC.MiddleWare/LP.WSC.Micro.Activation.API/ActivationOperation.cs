@@ -820,6 +820,7 @@ namespace LP.WSC.Micro.Activation.API
                                                 if (isESIM)
                                                 {
                                                     selfActivation.SMDP_URL = Results.ESIMData.SMDP_URL;
+
                                                 }
                                                 else
                                                 {

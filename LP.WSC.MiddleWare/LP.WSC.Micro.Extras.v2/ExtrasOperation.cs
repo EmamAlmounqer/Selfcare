@@ -173,9 +173,10 @@ namespace LP.WSC.Micro.Extras
             {
                 HttpClientContext.Add("ResponseCode", "9");
             }
-            try {
+            try
+            {
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                }
+            }
             catch
             {
                 summary.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
@@ -183,7 +184,7 @@ namespace LP.WSC.Micro.Extras
             }
 
             if (regId != 0)
-            { 
+            {
                 summary.Extras = new List<Extra>();
                 using (WSCEntities db = new WSCEntities())
                 {
@@ -231,7 +232,7 @@ namespace LP.WSC.Micro.Extras
             return summary;
         }
 
-        internal static PaymentResult Payment(string cvv)
+        internal static PaymentResult Payment(string cvv, int PaymentMethodId)
         {
 
             PaymentResult result = new PaymentResult();
@@ -255,7 +256,7 @@ namespace LP.WSC.Micro.Extras
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
 
-                result = Extras.PayForExtras(cvv, amount, Convert.ToInt32(ClientContext.Instance["RegId"]), false, out responseCode);
+                result = Extras.PayForExtras(cvv, amount, Convert.ToInt32(ClientContext.Instance["RegId"]), false, PaymentMethodId, out responseCode);
 
                 if (responseCode == 0)
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -313,7 +314,7 @@ namespace LP.WSC.Micro.Extras
             {
                 if (ServesPaymentId != 0)
                 {
-                    var _serverpayment = db.ServicePayment.FirstOrDefault(x => x.ID == ServesPaymentId && (x.PaymentStatus == 4||x.IsConfirmed==true ));
+                    var _serverpayment = db.ServicePayment.FirstOrDefault(x => x.ID == ServesPaymentId && (x.PaymentStatus == 4 || x.IsConfirmed == true));
                     if (_serverpayment != null)
                     {
                         return true;
@@ -329,6 +330,102 @@ namespace LP.WSC.Micro.Extras
                 }
 
             }
+
+        }
+
+        internal static booleanResult PayForExtraApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, int paymentOperation)
+        {
+            booleanResult result = new booleanResult();
+            int responseCode;
+            decimal amount = 0.0m;
+
+            var summaryResponse = Summary();
+            if (!summaryResponse.Response.IsSuccess)
+            {
+                result.Response = summaryResponse.Response;
+                return result;
+            }
+            if (summaryResponse != null)
+            {
+                amount = summaryResponse.TotalCost;
+            }
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+
+                Extras.PayForExtraApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, paymentOperation, Convert.ToInt32(ClientContext.Instance["RegId"]), amount,false, out responseCode);
+
+                if (responseCode == 0)
+                    result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                else if (responseCode == 1)
+                    result.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+                else if (responseCode == 5)
+                    result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+                else if (responseCode == 6)
+                    result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+                else if (responseCode == -7)
+                    result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                else if (responseCode == -8)
+                    result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                else if (responseCode == 16)
+                    result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
+                else if (responseCode == 17)
+                    result.Response = (new ValidationMsg())[ResponseCode.Invalidamount].Result;
+                else if (responseCode == 25)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+                }
+                else if (responseCode == 26)
+                    result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
+                else if (responseCode == 27)
+                    result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                else if (responseCode == 28)
+                    result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
+                else if (responseCode == 29)
+                    result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                else if (responseCode == 33)
+                    result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                else if (responseCode == 31)
+                    result.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
+                else if (responseCode == 32)
+                    result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
+                else if (responseCode == -1)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                    //return Response;
+                }
+                else if (responseCode == -4)
+                    result.Response = (new ValidationMsg())[ResponseCode.WrongCardInfo].Result;
+                else if (responseCode == -5)
+                    result.Response = (new ValidationMsg())[ResponseCode.CardExpired].Result;
+                else if (responseCode == -6)
+                    result.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
+                else if (responseCode == -8)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                    //return Response;
+                }
+                else if (responseCode == -30)
+                    result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+                else if (responseCode == -10)
+                    result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                else if (responseCode == -40)
+                    result.Response = (new ValidationMsg())[ResponseCode.WrongCardInfo].Result;
+                else if (responseCode == -50)
+                    result.Response = (new ValidationMsg())[ResponseCode.CardExpired].Result;
+                else if (responseCode == -60)
+                    result.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
+                else
+                    result.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
+
+                return result;
+            }
+            else
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return result;
+            }
+            return result;
+
 
         }
 

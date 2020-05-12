@@ -207,6 +207,11 @@ namespace LP.WSC.Micro.MNP.V2.API
                                     var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP &&x.MSISDN==MNPNumber && x.ExpiryDate >= DateTime.Now);
                                     if (ValidateOTP || OTP == TestingOTP)
                                     {
+                                        if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x=>x.BookingStatus==1)))
+                                        {
+                                            Result.Response = (new ValidationMsg())[ResponseCode.youhavependingreservations].Result;
+                                            return Result;
+                                        }
                                         Booked_Numbers MNPBookedNumber = new Booked_Numbers
                                         {
                                             RegId = UserRegistration.ID,

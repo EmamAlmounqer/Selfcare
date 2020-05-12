@@ -55,6 +55,8 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                     result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
                 else if (resultCode == -6)
                     result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                else if (resultCode == -8)
+                    result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
                 else if (resultCode == -10)
                     result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
                 else if (resultCode == -12)

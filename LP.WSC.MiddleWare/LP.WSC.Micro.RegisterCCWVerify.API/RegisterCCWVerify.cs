@@ -1318,7 +1318,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
         }
 
-        public booleanResult RemoveCreditCard(int regId)
+        public DataContact.RegisterCCWVerify.booleanResult RemoveCreditCard(int regId)
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -1343,14 +1343,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     }
                     else
                     {
-                        return new booleanResult { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
+                        return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
                     }
                 }
-                return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+                return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
             }
         }
 
-        public booleanResult RemovePaymentMethod(int regId, int PaymentMethodID)
+        public DataContact.RegisterCCWVerify.booleanResult RemovePaymentMethod(int regId, int PaymentMethodID)
         {
             Core.POPlanServices.ResultCode resultCode;
             var paymentgateway = new PaymentGateWayAPIs();
@@ -1379,7 +1379,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 db.Threshold.Where(x => x.RegId == regId && x.CardId == CardToRemove.CreditID && x.IsActive == 1).ToList().ForEach(x => { x.IsActive = 1; x.LastUpdate = DateTime.Now; x.CardId = CreditCard.ID; });
                             }
                             db.SaveChanges();
-                            return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+                            return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
                         }
                         else
                         {
@@ -1398,12 +1398,12 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                                     }
                                     db.SaveChanges();
-                                    return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+                                    return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
 
                                 }
                                 else
                                 {
-                                    return new booleanResult { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
+                                    return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
                                 }
                             }
                         }
@@ -1429,17 +1429,17 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             }
                             else
                             {
-                                return new booleanResult { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
+                                return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
                             }
 
 
                         }
-                        return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+                        return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
                     }
                 }
                 else
                 {
-                    return new booleanResult { Response = (new ValidationMsg())[ResponseCode.InvalidPaymentMethodId].Result };
+                    return new DataContact.RegisterCCWVerify.booleanResult { Response = (new ValidationMsg())[ResponseCode.InvalidPaymentMethodId].Result };
                 }
 
 
@@ -1497,7 +1497,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             return Results;
         }
 
-        public booleanResult RegisterAndPayApple(int regId, string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, int paymentOperation, out ResponseCode responseCode, out string orderID, out string statusID)
+        public DataContact.RegisterCCWVerify.booleanResult RegisterAndPayApple(int regId, string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, int paymentOperation, out ResponseCode responseCode, out string orderID, out string statusID)
         {
 
             string deviceId = string.Empty;
@@ -1511,7 +1511,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             PaymentClientResponse paymentresponse;
             Booked_Numbers initialToChangeNumber = null;
             POPlanServices planServices = new POPlanServices();
-            booleanResult result = new booleanResult();
+            DataContact.RegisterCCWVerify.booleanResult result = new DataContact.RegisterCCWVerify.booleanResult();
             var lstpayment = new List<PaymentItem>();
             decimal paymentAmount = 0;
             bool isPlanPaid = false;
@@ -1663,7 +1663,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     paymentRequest.UID = userReg.AccountNumber;
                     paymentRequest.Channel = ChannelID;
                     paymentRequest.PaymentMethodID = (eMethodID)paymentOperation;
-
+                    paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
 
 
                     if (paymentAmount <= 0 || isPlanPaid || paymentRequest.PaymentMethodID != eMethodID.AUTH_WITH_PAYMENT)
@@ -1986,6 +1986,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         paymentRequest.UID = bookednumber.Registration.AccountNumber;
                         paymentRequest.Channel = ChannelID;
                         paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+                        paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
 
                         paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
                         if (Convert.ToInt32(paymentresponse.Status) == -100)
@@ -2064,6 +2065,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         paymentRequest.Channel = ChannelID;
                         paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                         paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString();
+                        paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
 
                         paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
 
@@ -2127,7 +2129,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     if (servicepayment != null)
                     {
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
-                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.EsimPayment)
+                        db.SaveChanges();
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge /*|| servicepayment.ServiceId == (int)Core.Utilites.Services.EsimPayment*/)
                             ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
                     }
                 }

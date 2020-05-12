@@ -55,7 +55,7 @@ namespace LP.WSC.Micro.Customer.API
 
         public List<NumberwithFamilyDetails> GetCustomerNumbers(int regID, out ResponseCode responseCode)
         {
-
+            string _eSIMUrl = string.Empty;
             List<string> numbers = new List<string>();
             List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
 
@@ -89,20 +89,20 @@ namespace LP.WSC.Micro.Customer.API
                     POPlanServices client = new POPlanServices();
                     Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                     List<Core.ExternalProductAPIs.Product> products = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
-
-                    //var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registration.CustomerID);
-                    //if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
-                    //{
-                    //    numbers.Add(bookedNumber.Remove(6, 3).Insert(6, "***"));
-                    //    foreach (var item in numberList.ActivatedSIMs)
-                    //    {
-                    //        if (item.MSISDN != bookedNumber)
-                    //            numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
-                    //    }
-                    //}
+                    //-----------------------Fitch The Esim Details From Database ------------------------------------------
+                    List<int> userBookedNumberId = numbersWitheAcces.Select(e => e.ID).ToList();
+                    List<ESimDetails> UserEsimDetails = db.ESimDetails.Where(x => userBookedNumberId.Contains(x.BookedNumberID ?? 0)).ToList();
 
                     foreach (Booked_Numbers number in numbersWitheAcces)
                     {
+                        bool IsEsim = UserEsimDetails.Any(x => x.BookedNumberID == number.ID && x.IsESIM == true);
+                        if (IsEsim)
+                        {
+                            using (ActivationService.ActivationServiceClient Activationclient = new ActivationService.ActivationServiceClient())
+                            {
+                                _eSIMUrl = Activationclient.GetSMDPByMSISDN(number.BookedNumber);
+                            }
+                        }
 
                         int productId = int.Parse(number.ProductCode);
                         if (productId == 0)
@@ -119,7 +119,7 @@ namespace LP.WSC.Micro.Customer.API
                         //numberwithfamilyDetails.RelatedNumber = numbers;
                         numberwithfamilyDetails.MSISDN = number.BookedNumber;
                         numberwithfamilyDetails.PUKCode = ViewPUKcode(number.BookedNumber);
-                        numberwithfamilyDetails.eSIMUrl = "";
+                        numberwithfamilyDetails.eSIMUrl = _eSIMUrl;
                         numberwithfamilyDetails.VanityLevelId = number.VanityLevels.VanityID /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId*/;
                         if (registration.ID == number.RegId)
                         {

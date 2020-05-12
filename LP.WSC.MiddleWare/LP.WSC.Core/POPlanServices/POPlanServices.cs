@@ -800,7 +800,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.RetrySubsription(new SubscribeRequest() { CustomerInfo = new SRECustomerInfo() { MSISDN = msisdn }, ProcessAction = eProcessAction.Renew }, 0);
+                    client.RetrySubsription(new SubscribeRequest() { CustomerInfo = new SRECustomerInfo() { MSISDN = msisdn }, ProcessAction = eProcessAction.AutoRenew }, 0);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -813,6 +813,53 @@ namespace LP.WSC.Core.POPlanServices
                 LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductById", "", ex);
             }
         }
+
+
+        public void RetrySubsriptionAsync(string msisdn)
+        {
+
+            ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    client.RetrySubsriptionAsync(new SubscribeRequest() { CustomerInfo = new SRECustomerInfo() { MSISDN = msisdn }, ProcessAction = eProcessAction.AutoRenew }, 0);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductById", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductById", "", ex);
+            }
+        }
+
+        public void RetrySubsriptionSync(string msisdn)
+        {
+
+            ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    client.RetrySubsriptionSync(new SubscribeRequest() { CustomerInfo = new SRECustomerInfo() { MSISDN = msisdn }, ProcessAction = eProcessAction.AutoRenew }, 0);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductById", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductById", "", ex);
+            }
+        }
+
+
 
         public List<ExternalProductAPIs.Product> GetProducts(CustomerParameters CustomerParameters)
         {

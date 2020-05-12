@@ -125,8 +125,8 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
                 {
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
-                    if((returnParam.Response.ErrorMessage==null|| returnParam.Response.ErrorMessage==string.Empty) && (returnParam.Response.SuccessMessage!=null || returnParam.Response.ErrorMessage != string.Empty)) faildresponse.ErrorMessage = returnParam.Response.SuccessMessage;
-                   else faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    if ((returnParam.Response.ErrorMessage == null || returnParam.Response.ErrorMessage == string.Empty) && (returnParam.Response.SuccessMessage != null || returnParam.Response.ErrorMessage != string.Empty)) faildresponse.ErrorMessage = returnParam.Response.SuccessMessage;
+                    else faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }
@@ -543,14 +543,12 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
                 try
                 {
 
-                    //returnParam.Response.Code = 8;
-                    //return returnParam;
                     using (ActivationOperation activationOperation = new ActivationOperation())
                     {
-                        //returnParam = activationOperation.UserCity(CityId);
+                        returnParam = activationOperation.SendeSIMQR(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "SendeSIMQR");
-                        returnParam.Response.Code = 8;
+
                     }
 
                 }

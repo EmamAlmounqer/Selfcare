@@ -41,14 +41,14 @@ namespace LP.WSC.Micro.Extras.Controllers
                     using (ExtrasOperation List = new ExtrasOperation())
                     {
 
-                        //boolResult = ExtrasOperation.Payment(cvv);
+                        boolResult = ExtrasOperation.Payment(cvv , PaymentMethodId);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "Payment");
-                        boolResult.Status = "2";
-                        boolResult.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
-                        boolResult.OrderID = "34332162247420203b61c632-ff1a-";
-                        boolResult.Response.Code = 8;
-                        return boolResult;
+                        //boolResult.Status = "2";
+                        //boolResult.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
+                        //boolResult.OrderID = "34332162247420203b61c632-ff1a-";
+                        //boolResult.Response.Code = 8;
+                        //return boolResult;
                     }
 
                 }
@@ -115,7 +115,7 @@ namespace LP.WSC.Micro.Extras.Controllers
 
         [Route("PayForExtraApplePay")]
         [HttpPost]
-        public booleanResult PayForEsimApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, int paymentOperation)
+        public booleanResult PayForExtraApplePay(string apple_data, string apple_signature, string apple_transactionId, string apple_ephemeralPublicKey, string apple_publicKeyHash, string apple_displayName, string apple_network, string apple_type, string Apple_ApplicationData, int paymentOperation)
         {
 
             var outParam = new Dictionary<string, object>();
@@ -130,10 +130,10 @@ namespace LP.WSC.Micro.Extras.Controllers
                     using (ExtrasOperation List = new ExtrasOperation())
                     {
 
-                        //returnParam = opration.PayForEsimApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, MSISDN);
+                        returnParam = ExtrasOperation.PayForExtraApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, paymentOperation);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PayForExtraApplePay");
-                        returnParam.Response.Code = 8;
+                       // returnParam.Response.Code = 8;
 
                     }
                 }

@@ -166,6 +166,23 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     public class booleanResult : ReturnResponse
     {
     }
+    [Serializable]
+    [DataContract]
+    public class DevicePropertiesResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<DeviceProperty> DeviceProperties { set; get; }
+    }
+    [Serializable]
+    [DataContract]
+    public class DeviceProperty
+    {
+        [DataMember]
+        public string Type { set; get; }
+
+        [DataMember]
+        public string Value { set; get; }
+    }
 
     [Serializable]
     [DataContract]

@@ -178,12 +178,18 @@ namespace LP.WSC.Micro.MNP.API
 
                     using (WSCEntities db = new WSCEntities())
                     {
+                        Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
                         Booked_Numbers CheckIfMNPNumberExist = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MNPNumber && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                         if (CheckIfMNPNumberExist == null)
                         {
                             var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
                             if (ValidateOTP || OTP == TestingOTP)
                             {
+                                if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x => x.BookingStatus == 1)))
+                                {
+                                    Result.Response = (new ValidationMsg())[ResponseCode.youhavependingreservations].Result;
+                                    return Result;
+                                }
                                 Booked_Numbers MNPBookedNumber = new Booked_Numbers
                                 {
                                     RegId = regId,
@@ -342,6 +348,11 @@ namespace LP.WSC.Micro.MNP.API
                                     var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
                                     if (ValidateOTP || OTP == TestingOTP)
                                     {
+                                        if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x => x.BookingStatus == 1)))
+                                        {
+                                            Result.Response = (new ValidationMsg())[ResponseCode.youhavependingreservations].Result;
+                                            return Result;
+                                        }
                                         Booked_Numbers MNPBookedNumber = new Booked_Numbers
                                         {
                                             RegId = UserRegistration.ID,

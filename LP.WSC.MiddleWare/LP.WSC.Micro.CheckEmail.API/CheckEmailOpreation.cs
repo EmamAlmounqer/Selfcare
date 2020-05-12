@@ -79,24 +79,18 @@ namespace LP.WSC.Micro.CheckEmail.API
                     {
                         status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                     }
+                    
+
+                   //------------------------------Check if primary terminated And Account Had Anouther number 
+                   else if (db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination )) && db.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit &&y.BookingStatus==1)))
+                    {
+                        status = (new ValidationMsg())[ResponseCode.PrimayTermienatedAndhadAnotherActiveNumber].Result;
+                    }
                     else if (!string.IsNullOrEmpty(user.Password))
                     //|| db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)))
                     {
                         status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
                     }
-
-                    //else if (!string.IsNullOrEmpty(user.Password))
-                    //{
-                    //    if (user != null && user.TerminationDate != null && user.IsActive == false)
-                    //    {
-                    //        status = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
-                    //    }
-                    //    else
-                    //    {
-                    //        status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
-                    //    }
-
-                    //}
                     else
                     {
                         if (_SREWrapperFlag)
@@ -127,6 +121,8 @@ namespace LP.WSC.Micro.CheckEmail.API
                 }
                 else
                 {
+                    //-----------------------------
+
                     VerifiEmailAddress(email);
                     user = db.Registration.OrderByDescending(p => p.DateTime).FirstOrDefault(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase));
 

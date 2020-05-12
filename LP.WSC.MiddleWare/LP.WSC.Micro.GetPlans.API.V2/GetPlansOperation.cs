@@ -296,7 +296,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 if (bookedNumber != null)
                 {
                     POPlanServices client = new POPlanServices();
-                    client.RetryRenewal(MSISDN);
+                    client.RetrySubsriptionSync(MSISDN);
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Response;
                 }

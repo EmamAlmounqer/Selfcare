@@ -35,7 +35,7 @@ namespace LP.WSC.NobillCommunicator
             using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                result = serviceInstance.ReserveEvent(MSISDN, eventID, out  reservedID);
+                result = serviceInstance.ReserveEvent(MSISDN, eventID,null, out  reservedID);
             }
             return result;
         }
@@ -46,7 +46,7 @@ namespace LP.WSC.NobillCommunicator
             using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
             {
                 serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                result = serviceInstance.ChargeReservedEvent(MSISDN, reservedID);
+                result = serviceInstance.ChargeReservedEvent(MSISDN, reservedID,null);
             }
 
             return result;
