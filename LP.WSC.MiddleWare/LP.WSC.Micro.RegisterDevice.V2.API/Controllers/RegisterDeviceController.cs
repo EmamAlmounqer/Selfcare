@@ -39,10 +39,10 @@ namespace LP.WSC.Micro.RegisterDevice.V2.API.Controllers
                     using (RegisterDeviceOperation opration = new RegisterDeviceOperation())
                     {
 
-                        returnParam = opration.DeviceRegistration(Token, DeviceID);
+                        returnParam = opration.DeviceRegistration(Token, DeviceID, DeviceDetails);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "DeviceRegistration");
-                         returnParam.Response.Code=8;
+                         //returnParam.Response.Code=8;
                         ////var statusCode = returnParam.AvailableNumbers == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
                         //return SendResponse(returnParam, HttpStatusCode.OK);
                     }

@@ -82,6 +82,7 @@
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.6\lib\net45\System.Net.Http.Formatting.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.ServiceModel.Activation" />
     <Reference Include="System.ServiceModel.Web" />
@@ -112,6 +113,112 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Connected Services\ExternalApis\ExternalApis.disco" />
+    <None Include="Connected Services\ExternalApis\configuration91.svcinfo" />
+    <None Include="Connected Services\ExternalApis\configuration.svcinfo" />
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.BookedNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.BookedNumberResponseV2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.booleanResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.CheckOperation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.CreditCardDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.CustomerAge.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.CustomerDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.CustomerPromoCodesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.CustomerScheduledActionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.DeepLinkingGeneratorByIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.DetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.FatherAccountId.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.FlowStatusesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetActiveCreditCardIDsByMSISDNsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetCreditCardIDsByEmailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetCustomerChannelResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetDeiveryInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetEmailByMsisdinResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetMSISDNsByCreditCardIDsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetNumberInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetOngoingDeliveryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetRegistrationInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.GetSavedRequestMNPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.NotifiDLGeneratorResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.PaymentHistoryLogs.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.RandomNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.RegisterResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.ReserveNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.SavedPlanResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.SendVerificationCodeForVVIPCustomerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.TerminationAccounts.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.UpdateEmailRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.UsageHistoryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\ExternalApis\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Global.asax" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
@@ -119,6 +226,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Connected Services\ExternalApis\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Controllers\RegisterCCWVerifyController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -133,6 +245,28 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="LoggingConfiguration.config" />
+    <None Include="Connected Services\ExternalApis\ExternalApis.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ExternalApis\ExternalApis1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ExternalApis\ExternalApis2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ExternalApis\ExternalApis3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ExternalApis\ExternalApis4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ExternalApis\ExternalApis5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ExternalApis\ExternalApis6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\ExternalApis\SCExternalApis.wsdl" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -162,6 +296,10 @@
       <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
       <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.CheckExistingEmail\LP.WSC.Micro.ExternalApis.csproj">
+      <Project>{256C8144-251B-471C-B1F6-3AA2447C9A30}</Project>
+      <Name>LP.WSC.Micro.ExternalApis</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.RegisterCCWVerify\LP.WSC.Micro.DataContract.RegisterCCWVerify.csproj">
       <Project>{88a9f1b6-d1de-4b13-abe3-7e6afa45abe4}</Project>
       <Name>LP.WSC.Micro.DataContract.RegisterCCWVerify</Name>
@@ -178,6 +316,12 @@
       <Project>{87544bd9-094b-429b-9871-47e682dc4494}</Project>
       <Name>LP.WSC.Micro.DataContract.SaveSelectedPlansV3</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\ExternalApis\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

@@ -74,4 +74,12 @@ namespace LP.WSC.Micro.DataContract.Extras
         public bool Ispaid { get; set; }
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class booleanResult : ReturnResponse
+    {
+        //[DataMember]
+        //public bool result { set; get; }
+    }
 }

@@ -11,7 +11,7 @@ namespace LP.WSC.Micro.RegisterDevice.V2.API
 {
     public class RegisterDeviceOperation : OperationBase
     {
-        public booleanResult DeviceRegistration(string Token, string DeviceID)
+        public booleanResult DeviceRegistration(string Token, string DeviceID, DeviceDetails DeviceDetails)
         {
             booleanResult Result = new booleanResult();
             RegisterDevice registerDevice = new LP.WSC.Micro.RegisterDevice.V2.API.RegisterDevice();
@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.RegisterDevice.V2.API
                 Result.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
                 return Result;
             }
-            if (registerDevice.DeviceRegistration(Token, DeviceID))
+            if (registerDevice.DeviceRegistration(Token, DeviceID, DeviceDetails))
             {
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             }

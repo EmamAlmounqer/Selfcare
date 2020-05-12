@@ -3672,8 +3672,8 @@ namespace LP.WSC.Micro.ExternalApis
             using (Audit audit = new Audit(param, () => returnParam))
                 try
                 {
-                    //outParam.Add("returnParam", returnParam);
-                    //audit.NotifyOutputParameters(outParam, "", "OnbordingRefund");
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "OnbordingRefund");
 
                     //returnParam.ListOf = new List<OnboardingFulfillment>();
 
@@ -3837,8 +3837,8 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 try
                 {
-                    ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = new booleanResult(); //opration.ModifyCustomerScheduledAction(email, action, scheduledAction, autoResumePlanDate);
+                    //ExternalApisOperation opration = new ExternalApisOperation();
+                    //returnParam = opration.ModifyCustomerScheduledAction(email, action, scheduledAction, autoResumePlanDate);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "ModifyCustomerScheduledAction");
                     returnParam.Response = (new ValidationMsg())[ResponseCode.Success].Result;

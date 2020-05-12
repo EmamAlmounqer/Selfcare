@@ -23,6 +23,9 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string[] ActivationPackageServiceDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ActivationPlanCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -95,6 +98,9 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         private int RechargeAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ReferenceNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ReferralCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -116,6 +122,19 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string[] ActivationPackageServiceDetails {
+            get {
+                return this.ActivationPackageServiceDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ActivationPackageServiceDetailsField, value) != true)) {
+                    this.ActivationPackageServiceDetailsField = value;
+                    this.RaisePropertyChanged("ActivationPackageServiceDetails");
+                }
             }
         }
         
@@ -427,6 +446,19 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
                 if ((this.RechargeAmountField.Equals(value) != true)) {
                     this.RechargeAmountField = value;
                     this.RaisePropertyChanged("RechargeAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ReferenceNo {
+            get {
+                return this.ReferenceNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ReferenceNoField, value) != true)) {
+                    this.ReferenceNoField = value;
+                    this.RaisePropertyChanged("ReferenceNo");
                 }
             }
         }
@@ -1085,6 +1117,12 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Basic = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DigitalPrePaid = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DigitalPostPaidBasic = 10,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -2987,6 +3025,65 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TupleOfdateTimedateTime", Namespace="http://schemas.datacontract.org/2004/07/System")]
+    [System.SerializableAttribute()]
+    public partial class TupleOfdateTimedateTime : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        private System.DateTime m_Item1Field;
+        
+        private System.DateTime m_Item2Field;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
+        public System.DateTime m_Item1 {
+            get {
+                return this.m_Item1Field;
+            }
+            set {
+                if ((this.m_Item1Field.Equals(value) != true)) {
+                    this.m_Item1Field = value;
+                    this.RaisePropertyChanged("m_Item1");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
+        public System.DateTime m_Item2 {
+            get {
+                return this.m_Item2Field;
+            }
+            set {
+                if ((this.m_Item2Field.Equals(value) != true)) {
+                    this.m_Item2Field = value;
+                    this.RaisePropertyChanged("m_Item2");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="CommissionReport", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
     [System.SerializableAttribute()]
     public partial class CommissionReport : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -3561,6 +3658,9 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool ForceSubscribeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string IDNumberField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3579,6 +3679,12 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         private int ProductIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProductSellingTransactionIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ReferenceNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum SourceBrandField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3591,6 +3697,19 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool ForceSubscribe {
+            get {
+                return this.ForceSubscribeField;
+            }
+            set {
+                if ((this.ForceSubscribeField.Equals(value) != true)) {
+                    this.ForceSubscribeField = value;
+                    this.RaisePropertyChanged("ForceSubscribe");
+                }
             }
         }
         
@@ -3673,6 +3792,32 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ProductSellingTransactionId {
+            get {
+                return this.ProductSellingTransactionIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProductSellingTransactionIdField, value) != true)) {
+                    this.ProductSellingTransactionIdField = value;
+                    this.RaisePropertyChanged("ProductSellingTransactionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ReferenceNo {
+            get {
+                return this.ReferenceNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ReferenceNoField, value) != true)) {
+                    this.ReferenceNoField = value;
+                    this.RaisePropertyChanged("ReferenceNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum SourceBrand {
             get {
                 return this.SourceBrandField;
@@ -3745,6 +3890,9 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         private int IDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsNewPropositionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3769,6 +3917,19 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
                 if ((this.IDField.Equals(value) != true)) {
                     this.IDField = value;
                     this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsNewProposition {
+            get {
+                return this.IsNewPropositionField;
+            }
+            set {
+                if ((this.IsNewPropositionField.Equals(value) != true)) {
+                    this.IsNewPropositionField = value;
+                    this.RaisePropertyChanged("IsNewProposition");
                 }
             }
         }
@@ -3831,10 +3992,19 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.PlanInfo[] NewPropositionDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double OldPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private double PriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string[] PromotionsField;
+        private double PriceWithoutVATField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.PlanInfo[] PromotionsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ValidityField;
@@ -3902,6 +4072,32 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.PlanInfo[] NewPropositionDetails {
+            get {
+                return this.NewPropositionDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NewPropositionDetailsField, value) != true)) {
+                    this.NewPropositionDetailsField = value;
+                    this.RaisePropertyChanged("NewPropositionDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double OldPrice {
+            get {
+                return this.OldPriceField;
+            }
+            set {
+                if ((this.OldPriceField.Equals(value) != true)) {
+                    this.OldPriceField = value;
+                    this.RaisePropertyChanged("OldPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public double Price {
             get {
                 return this.PriceField;
@@ -3915,7 +4111,20 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string[] Promotions {
+        public double PriceWithoutVAT {
+            get {
+                return this.PriceWithoutVATField;
+            }
+            set {
+                if ((this.PriceWithoutVATField.Equals(value) != true)) {
+                    this.PriceWithoutVATField = value;
+                    this.RaisePropertyChanged("PriceWithoutVAT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.PlanInfo[] Promotions {
             get {
                 return this.PromotionsField;
             }
@@ -3948,6 +4157,147 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanInfo", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts.ProductSelling")]
+    [System.SerializableAttribute()]
+    public partial class PlanInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DescriptionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.ServiceType TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Description {
+            get {
+                return this.DescriptionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DescriptionField, value) != true)) {
+                    this.DescriptionField = value;
+                    this.RaisePropertyChanged("Description");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.ServiceType Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((this.TypeField.Equals(value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Unit {
+            get {
+                return this.UnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UnitField, value) != true)) {
+                    this.UnitField = value;
+                    this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ValueField, value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceType", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
+    public enum ServiceType : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_LCL = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SMS_LCL = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DATA = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_INT = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SMS_INT = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DATA_ROM = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SMS_ROM = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_IN_ROM = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_OUT_ROM = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DATA_SOCIAL = 10,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOIP = 11,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NetFlix = 12,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_ON_NET = 13,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SERVICE_CHARGE = 14,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -4571,6 +4921,9 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         private string IDTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsESIMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string LatitudeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4578,6 +4931,9 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SIMCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum SourceBrandField;
@@ -4658,6 +5014,19 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsESIM {
+            get {
+                return this.IsESIMField;
+            }
+            set {
+                if ((this.IsESIMField.Equals(value) != true)) {
+                    this.IsESIMField = value;
+                    this.RaisePropertyChanged("IsESIM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string Latitude {
             get {
                 return this.LatitudeField;
@@ -4697,6 +5066,19 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SIMCode {
+            get {
+                return this.SIMCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SIMCodeField, value) != true)) {
+                    this.SIMCodeField = value;
+                    this.RaisePropertyChanged("SIMCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum SourceBrand {
             get {
                 return this.SourceBrandField;
@@ -4723,10 +5105,7 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ErrorLog", Namespace="http://schemas.datacontract.org/2004/07/DataAccess.Models", IsReference=true)]
     [System.SerializableAttribute()]
-    public partial class ErrorLog : System.Data.Entity.Core.Objects.DataClasses.EntityObject, System.Runtime.Serialization.IExtensibleDataObject {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+    public partial class ErrorLog : LP.WSC.Micro.MNP.API.ActivationService.EntityObject {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ChannelField;
@@ -4755,6 +5134,137 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string SourceField;
         
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Channel {
+            get {
+                return this.ChannelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChannelField, value) != true)) {
+                    this.ChannelField = value;
+                    this.RaisePropertyChanged("Channel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime DateTime {
+            get {
+                return this.DateTimeField;
+            }
+            set {
+                if ((this.DateTimeField.Equals(value) != true)) {
+                    this.DateTimeField = value;
+                    this.RaisePropertyChanged("DateTime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string DealerCode {
+            get {
+                return this.DealerCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DealerCodeField, value) != true)) {
+                    this.DealerCodeField = value;
+                    this.RaisePropertyChanged("DealerCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ErrorDescription {
+            get {
+                return this.ErrorDescriptionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ErrorDescriptionField, value) != true)) {
+                    this.ErrorDescriptionField = value;
+                    this.RaisePropertyChanged("ErrorDescription");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ErrorType {
+            get {
+                return this.ErrorTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ErrorTypeField, value) != true)) {
+                    this.ErrorTypeField = value;
+                    this.RaisePropertyChanged("ErrorType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ExtraDetails {
+            get {
+                return this.ExtraDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ExtraDetailsField, value) != true)) {
+                    this.ExtraDetailsField = value;
+                    this.RaisePropertyChanged("ExtraDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ID {
+            get {
+                return this.IDField;
+            }
+            set {
+                if ((this.IDField.Equals(value) != true)) {
+                    this.IDField = value;
+                    this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Server {
+            get {
+                return this.ServerField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServerField, value) != true)) {
+                    this.ServerField = value;
+                    this.RaisePropertyChanged("Server");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Source {
+            get {
+                return this.SourceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SourceField, value) != true)) {
+                    this.SourceField = value;
+                    this.RaisePropertyChanged("Source");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="StructuralObject", Namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClass" +
+        "es", IsReference=true)]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EntityObject))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.City))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ErrorLog))]
+    public partial class StructuralObject : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -4765,93 +5275,38 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
             }
         }
         
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Channel {
-            get {
-                return this.ChannelField;
-            }
-            set {
-                this.ChannelField = value;
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EntityObject", Namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClass" +
+        "es", IsReference=true)]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.City))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ErrorLog))]
+    public partial class EntityObject : LP.WSC.Micro.MNP.API.ActivationService.StructuralObject {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.EntityKey EntityKeyField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime DateTime {
+        public LP.WSC.Micro.MNP.API.ActivationService.EntityKey EntityKey {
             get {
-                return this.DateTimeField;
+                return this.EntityKeyField;
             }
             set {
-                this.DateTimeField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string DealerCode {
-            get {
-                return this.DealerCodeField;
-            }
-            set {
-                this.DealerCodeField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string ErrorDescription {
-            get {
-                return this.ErrorDescriptionField;
-            }
-            set {
-                this.ErrorDescriptionField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string ErrorType {
-            get {
-                return this.ErrorTypeField;
-            }
-            set {
-                this.ErrorTypeField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string ExtraDetails {
-            get {
-                return this.ExtraDetailsField;
-            }
-            set {
-                this.ExtraDetailsField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int ID {
-            get {
-                return this.IDField;
-            }
-            set {
-                this.IDField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Server {
-            get {
-                return this.ServerField;
-            }
-            set {
-                this.ServerField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Source {
-            get {
-                return this.SourceField;
-            }
-            set {
-                this.SourceField = value;
+                if ((object.ReferenceEquals(this.EntityKeyField, value) != true)) {
+                    this.EntityKeyField = value;
+                    this.RaisePropertyChanged("EntityKey");
+                }
             }
         }
     }
@@ -4860,10 +5315,7 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="City", Namespace="http://schemas.datacontract.org/2004/07/DataAccess.Models", IsReference=true)]
     [System.SerializableAttribute()]
-    public partial class City : System.Data.Entity.Core.Objects.DataClasses.EntityObject, System.Runtime.Serialization.IExtensibleDataObject {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+    public partial class City : LP.WSC.Micro.MNP.API.ActivationService.EntityObject {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IDField;
@@ -4874,23 +5326,16 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string NameEnField;
         
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public int ID {
             get {
                 return this.IDField;
             }
             set {
-                this.IDField = value;
+                if ((this.IDField.Equals(value) != true)) {
+                    this.IDField = value;
+                    this.RaisePropertyChanged("ID");
+                }
             }
         }
         
@@ -4900,7 +5345,10 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
                 return this.NameArField;
             }
             set {
-                this.NameArField = value;
+                if ((object.ReferenceEquals(this.NameArField, value) != true)) {
+                    this.NameArField = value;
+                    this.RaisePropertyChanged("NameAr");
+                }
             }
         }
         
@@ -4910,126 +5358,268 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
                 return this.NameEnField;
             }
             set {
-                this.NameEnField = value;
+                if ((object.ReferenceEquals(this.NameEnField, value) != true)) {
+                    this.NameEnField = value;
+                    this.RaisePropertyChanged("NameEn");
+                }
             }
         }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="AbstractAddOn", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstrac" +
-        "ts")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EntityKey", Namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core", IsReference=true)]
     [System.SerializableAttribute()]
+    public partial class EntityKey : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EntityContainerNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.EntityKeyMember[] EntityKeyValuesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EntitySetNameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string EntityContainerName {
+            get {
+                return this.EntityContainerNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EntityContainerNameField, value) != true)) {
+                    this.EntityContainerNameField = value;
+                    this.RaisePropertyChanged("EntityContainerName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.EntityKeyMember[] EntityKeyValues {
+            get {
+                return this.EntityKeyValuesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EntityKeyValuesField, value) != true)) {
+                    this.EntityKeyValuesField = value;
+                    this.RaisePropertyChanged("EntityKeyValues");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string EntitySetName {
+            get {
+                return this.EntitySetNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EntitySetNameField, value) != true)) {
+                    this.EntitySetNameField = value;
+                    this.RaisePropertyChanged("EntitySetName");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EntityKeyMember", Namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EntityKey))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EntityKeyMember[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ReservationInfo))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.AvailableSubscription[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.AvailableSubscription))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PortInRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CustomerInfo))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Document[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Document))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.FingerPrint))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationPlanDetails))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VASCOActivationRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CustomerSubscription[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CustomerSubscription))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DeliveryContract[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DeliveryContract))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DealerActivation[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DealerActivation))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.IdTypeContract[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.IdTypeContract))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CountryContract[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CountryContract))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.GenderContract[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.GenderContract))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationContract[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationContract))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CommissionReport[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CommissionReport))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ChangeOfOwnerResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ChangeOfOwnerRequest[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ChangeOfOwnerRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ProductSellingRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ProductCategoryDC[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ProductCategoryDC))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ProductDC[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ProductDC))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VASCOActivationDetail))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.SematiLoginRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.FingerprintNFIQTrialInfo[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.FingerprintNFIQTrialInfo))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.SubscriptionInfo))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.QualityMetrics))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.SIMReplacementRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.OwnerChangeRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.UmrahActivationRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.UmrahIMSIActivationResponse[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.UmrahIMSIActivationResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VerifyVirginVanityNumber))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.IMSIStatus[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.IMSIStatus))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VerifyCustomerSubscription[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VerifyCustomerSubscription))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VerifyVirginCustomerId))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.AddOns))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.LoadedSIMDetails))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.IdVerificationResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.MainResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationDetailsResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.TelecomProvider[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.TelecomProvider))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CancelPortInRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CancelPortInResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationGradeReportSummary))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationSummaryReportFPE))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationDetailsReport[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationDetailsReport))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.UpdateSematiServiceRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.BaseResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.NotifyCustomerActionResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PersonResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ShopSimAssociationRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PagedResultBase))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ShopAssociatedSIMs[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ShopAssociatedSIMs))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivateByIAMTokenRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivateByIAMTokenResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ValidateSimCardRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ValidateSimCardResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PromotionDetails))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CustomerActivePlanDetailsResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.GenericCustomerService[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.GenericCustomerService))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PlanInfo[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PlanInfo))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ProductSellingResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ProductSellingBySubscriptionTypeRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.MNPPortIn))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ESIMData))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Subscription[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Subscription))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.None))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ProductAddOn))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Topup))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VoucherAddOn))]
-    public partial class AbstractAddOn : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string DescriptionField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsAllowedField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Description {
-            get {
-                return this.DescriptionField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.DescriptionField, value) != true)) {
-                    this.DescriptionField = value;
-                    this.RaisePropertyChanged("Description");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool IsAllowed {
-            get {
-                return this.IsAllowedField;
-            }
-            set {
-                if ((this.IsAllowedField.Equals(value) != true)) {
-                    this.IsAllowedField = value;
-                    this.RaisePropertyChanged("IsAllowed");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="None", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    [System.SerializableAttribute()]
-    public partial class None : LP.WSC.Micro.MNP.API.ActivationService.AbstractAddOn {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ProductAddOn", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    [System.SerializableAttribute()]
-    public partial class ProductAddOn : LP.WSC.Micro.MNP.API.ActivationService.AbstractAddOn {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Topup", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    [System.SerializableAttribute()]
-    public partial class Topup : LP.WSC.Micro.MNP.API.ActivationService.AbstractAddOn {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="VoucherAddOn", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    [System.SerializableAttribute()]
-    public partial class VoucherAddOn : LP.WSC.Micro.MNP.API.ActivationService.AbstractAddOn {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="AbstractFields", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstrac" +
-        "ts")]
-    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Fields))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Email))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Promotion))]
-    public partial class AbstractFields : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VanityRatePlan[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VanityRatePlan))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DealerActivationByCreationDate[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DealerActivationByCreationDate))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EsimReservationRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EligibilityServiceRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EligibilityServiceResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CheckEligibilityServiceByMSISDNRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CheckEligibilityServiceByMSISDNResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.NumberInfo[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.NumberInfo))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.OTPRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ProductDetails))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.TerminationRequest))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.OTPResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.TerminationResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.TerminationReasonModel[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.TerminationReasonModel))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.AbstractAddOn))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.AbstractFields))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.TupleOfdateTimedateTime[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.TupleOfdateTimedateTime))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationSource))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VirginSubscriptionType))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DocumentType))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.FingerPosition))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.IdentityVerificationStatus))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationSubscriptionType))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PhysicalFormStatus))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DeliveryDateFilter))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.SortDeliveryOrder))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.RequesterClass))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VirginKitStatus))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ServiceType))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DropFileAction))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.RequestAction))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.QualityGrade))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.OwnerShipProcess))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.UmrahOperationResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PropositionType))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.OnboardingType))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationTypePrivilege))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DisplayBasedOnBrand))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.SearchCriteria))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.SelfActivationProcess))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.NEPostEventData))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EventParam[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EventParam))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ErrorLog[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ErrorLog))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.City[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.City))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.SubscriptionMigrationProcess))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ChangeSubscriptionTypeResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(string[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(byte[][]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(System.Collections.Generic.Dictionary<string, string>))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(int[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(decimal[]))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EntityObject))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.StructuralObject))]
+    public partial class EntityKeyMember : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsMandatoryField;
+        private string KeyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsVisibleField;
+        private object ValueField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -5042,142 +5632,20 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool IsMandatory {
+        public string Key {
             get {
-                return this.IsMandatoryField;
+                return this.KeyField;
             }
             set {
-                if ((this.IsMandatoryField.Equals(value) != true)) {
-                    this.IsMandatoryField = value;
-                    this.RaisePropertyChanged("IsMandatory");
+                if ((object.ReferenceEquals(this.KeyField, value) != true)) {
+                    this.KeyField = value;
+                    this.RaisePropertyChanged("Key");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool IsVisible {
-            get {
-                return this.IsVisibleField;
-            }
-            set {
-                if ((this.IsVisibleField.Equals(value) != true)) {
-                    this.IsVisibleField = value;
-                    this.RaisePropertyChanged("IsVisible");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Email", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    [System.SerializableAttribute()]
-    public partial class Email : LP.WSC.Micro.MNP.API.ActivationService.AbstractFields {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Promotion", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    [System.SerializableAttribute()]
-    public partial class Promotion : LP.WSC.Micro.MNP.API.ActivationService.AbstractFields {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="NEPostEventData", Namespace="http://schemas.datacontract.org/2004/07/Integration")]
-    [System.SerializableAttribute()]
-    public partial class NEPostEventData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MNP.API.ActivationService.EventParam[] EventParamField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MNP.API.ActivationService.EventParam[] EventParam {
-            get {
-                return this.EventParamField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.EventParamField, value) != true)) {
-                    this.EventParamField = value;
-                    this.RaisePropertyChanged("EventParam");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EventParam", Namespace="http://schemas.datacontract.org/2004/07/Integration")]
-    [System.SerializableAttribute()]
-    public partial class EventParam : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string NameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string ValueField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Name {
-            get {
-                return this.NameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.NameField, value) != true)) {
-                    this.NameField = value;
-                    this.RaisePropertyChanged("Name");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Value {
+        public object Value {
             get {
                 return this.ValueField;
             }
@@ -5197,783 +5665,6 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Subscription", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    [System.SerializableAttribute()]
-    public partial class Subscription : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MNP.API.ActivationService.AddOns AddOnsField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MNP.API.ActivationService.Fields FieldsField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsDataTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsForceRechargeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string SubscriptionNameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int SubscriptionTypeIdField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MNP.API.ActivationService.AddOns AddOns {
-            get {
-                return this.AddOnsField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.AddOnsField, value) != true)) {
-                    this.AddOnsField = value;
-                    this.RaisePropertyChanged("AddOns");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MNP.API.ActivationService.Fields Fields {
-            get {
-                return this.FieldsField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.FieldsField, value) != true)) {
-                    this.FieldsField = value;
-                    this.RaisePropertyChanged("Fields");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool IsDataType {
-            get {
-                return this.IsDataTypeField;
-            }
-            set {
-                if ((this.IsDataTypeField.Equals(value) != true)) {
-                    this.IsDataTypeField = value;
-                    this.RaisePropertyChanged("IsDataType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool IsForceRecharge {
-            get {
-                return this.IsForceRechargeField;
-            }
-            set {
-                if ((this.IsForceRechargeField.Equals(value) != true)) {
-                    this.IsForceRechargeField = value;
-                    this.RaisePropertyChanged("IsForceRecharge");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string SubscriptionName {
-            get {
-                return this.SubscriptionNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.SubscriptionNameField, value) != true)) {
-                    this.SubscriptionNameField = value;
-                    this.RaisePropertyChanged("SubscriptionName");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int SubscriptionTypeId {
-            get {
-                return this.SubscriptionTypeIdField;
-            }
-            set {
-                if ((this.SubscriptionTypeIdField.Equals(value) != true)) {
-                    this.SubscriptionTypeIdField = value;
-                    this.RaisePropertyChanged("SubscriptionTypeId");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="AddOns", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
-    [System.SerializableAttribute()]
-    public partial class AddOns : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MNP.API.ActivationService.None NoneField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MNP.API.ActivationService.ProductAddOn ProductField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MNP.API.ActivationService.Topup TopupField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MNP.API.ActivationService.VoucherAddOn VoucherField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MNP.API.ActivationService.None None {
-            get {
-                return this.NoneField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.NoneField, value) != true)) {
-                    this.NoneField = value;
-                    this.RaisePropertyChanged("None");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MNP.API.ActivationService.ProductAddOn Product {
-            get {
-                return this.ProductField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.ProductField, value) != true)) {
-                    this.ProductField = value;
-                    this.RaisePropertyChanged("Product");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MNP.API.ActivationService.Topup Topup {
-            get {
-                return this.TopupField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.TopupField, value) != true)) {
-                    this.TopupField = value;
-                    this.RaisePropertyChanged("Topup");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MNP.API.ActivationService.VoucherAddOn Voucher {
-            get {
-                return this.VoucherField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.VoucherField, value) != true)) {
-                    this.VoucherField = value;
-                    this.RaisePropertyChanged("Voucher");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Fields", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    [System.SerializableAttribute()]
-    public partial class Fields : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MNP.API.ActivationService.Email EmailField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MNP.API.ActivationService.Promotion PromotionField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MNP.API.ActivationService.Email Email {
-            get {
-                return this.EmailField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
-                    this.EmailField = value;
-                    this.RaisePropertyChanged("Email");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MNP.API.ActivationService.Promotion Promotion {
-            get {
-                return this.PromotionField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.PromotionField, value) != true)) {
-                    this.PromotionField = value;
-                    this.RaisePropertyChanged("Promotion");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="VanityRatePlan", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    [System.SerializableAttribute()]
-    public partial class VanityRatePlan : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int RatePlanIdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RatePlanNameARField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RatePlanNameENField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int RatePlanId {
-            get {
-                return this.RatePlanIdField;
-            }
-            set {
-                if ((this.RatePlanIdField.Equals(value) != true)) {
-                    this.RatePlanIdField = value;
-                    this.RaisePropertyChanged("RatePlanId");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RatePlanNameAR {
-            get {
-                return this.RatePlanNameARField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RatePlanNameARField, value) != true)) {
-                    this.RatePlanNameARField = value;
-                    this.RaisePropertyChanged("RatePlanNameAR");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RatePlanNameEN {
-            get {
-                return this.RatePlanNameENField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.RatePlanNameENField, value) != true)) {
-                    this.RatePlanNameENField = value;
-                    this.RaisePropertyChanged("RatePlanNameEN");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="DealerActivationByCreationDate", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    [System.SerializableAttribute()]
-    public partial class DealerActivationByCreationDate : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime CreationDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string DealerCodeField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime CreationDate {
-            get {
-                return this.CreationDateField;
-            }
-            set {
-                if ((this.CreationDateField.Equals(value) != true)) {
-                    this.CreationDateField = value;
-                    this.RaisePropertyChanged("CreationDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string DealerCode {
-            get {
-                return this.DealerCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.DealerCodeField, value) != true)) {
-                    this.DealerCodeField = value;
-                    this.RaisePropertyChanged("DealerCode");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EsimReservationRequest", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    [System.SerializableAttribute()]
-    public partial class EsimReservationRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string ProductCodeField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string ProductCode {
-            get {
-                return this.ProductCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.ProductCodeField, value) != true)) {
-                    this.ProductCodeField = value;
-                    this.RaisePropertyChanged("ProductCode");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EligibilityServiceRequest", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    [System.SerializableAttribute()]
-    public partial class EligibilityServiceRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string IDNumberField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string IDTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string NationalityCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.MNP.API.ActivationService.ActivationSubscriptionType SubscriptionTypeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string TokenField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string IDNumber {
-            get {
-                return this.IDNumberField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.IDNumberField, value) != true)) {
-                    this.IDNumberField = value;
-                    this.RaisePropertyChanged("IDNumber");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string IDType {
-            get {
-                return this.IDTypeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.IDTypeField, value) != true)) {
-                    this.IDTypeField = value;
-                    this.RaisePropertyChanged("IDType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string NationalityCode {
-            get {
-                return this.NationalityCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.NationalityCodeField, value) != true)) {
-                    this.NationalityCodeField = value;
-                    this.RaisePropertyChanged("NationalityCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.MNP.API.ActivationService.ActivationSubscriptionType SubscriptionType {
-            get {
-                return this.SubscriptionTypeField;
-            }
-            set {
-                if ((this.SubscriptionTypeField.Equals(value) != true)) {
-                    this.SubscriptionTypeField = value;
-                    this.RaisePropertyChanged("SubscriptionType");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Token {
-            get {
-                return this.TokenField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.TokenField, value) != true)) {
-                    this.TokenField = value;
-                    this.RaisePropertyChanged("Token");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EligibilityServiceResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
-        "ionEngineDataContracts")]
-    [System.SerializableAttribute()]
-    public partial class EligibilityServiceResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsEligibleField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string ResponseCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string ResponseMessageField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool IsEligible {
-            get {
-                return this.IsEligibleField;
-            }
-            set {
-                if ((this.IsEligibleField.Equals(value) != true)) {
-                    this.IsEligibleField = value;
-                    this.RaisePropertyChanged("IsEligible");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string ResponseCode {
-            get {
-                return this.ResponseCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.ResponseCodeField, value) != true)) {
-                    this.ResponseCodeField = value;
-                    this.RaisePropertyChanged("ResponseCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string ResponseMessage {
-            get {
-                return this.ResponseMessageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.ResponseMessageField, value) != true)) {
-                    this.ResponseMessageField = value;
-                    this.RaisePropertyChanged("ResponseMessage");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="OwnerShipProcess", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
-    public enum OwnerShipProcess : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ChangeOwnership = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UpdateID = 2,
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="UmrahOperationResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
-    public enum UmrahOperationResponse : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Validation = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Activation = 2,
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PropositionType", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
-    public enum PropositionType : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Compatibility = 0,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        OldProposition = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NewProposition = 2,
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="OnboardingType", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
-    public enum OnboardingType : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NotSet = 0,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Normal = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Digital = 2,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        FamilySIMOnly = 3,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        FamilySIMWithDevice = 4,
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ActivationTypePrivilege", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
-    public enum ActivationTypePrivilege : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NotSet = 0,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        FRiENDiNormal = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VirginNormal = 2,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        FRiENDiPremium = 3,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VirginPremium = 4,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NotRestricted = 5,
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="DisplayBasedOnBrand", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
-    public enum DisplayBasedOnBrand : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        FRiENDi = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Virgin = 2,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Both = 3,
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SearchCriteria", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
-    public enum SearchCriteria : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ByFPE = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ByNotFPE = 2,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        AllActivations = 3,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ByGradeA = 4,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ByGradeB = 5,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ByGradeC = 6,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ByGradeD = 7,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ByNoneGrade = 8,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -6035,6 +5726,9 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.MNP.API.ActivationService.OwnerShipProcess ProcessField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ReferenceNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string SourceBrandField;
@@ -6271,6 +5965,19 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ReferenceNo {
+            get {
+                return this.ReferenceNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ReferenceNoField, value) != true)) {
+                    this.ReferenceNoField = value;
+                    this.RaisePropertyChanged("ReferenceNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string SourceBrand {
             get {
                 return this.SourceBrandField;
@@ -6279,216 +5986,6 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
                 if ((object.ReferenceEquals(this.SourceBrandField, value) != true)) {
                     this.SourceBrandField = value;
                     this.RaisePropertyChanged("SourceBrand");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BaseRequest", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
-    [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.UpdateSematiServiceRequest))]
-    public partial class BaseRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="UpdateSematiServiceRequest", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
-    [System.SerializableAttribute()]
-    public partial class UpdateSematiServiceRequest : LP.WSC.Micro.MNP.API.ActivationService.BaseRequest {
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int CodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int NotificationCodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string OperatorTCNField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string PersonIdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int StatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string TccTCNField;
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Code {
-            get {
-                return this.CodeField;
-            }
-            set {
-                if ((this.CodeField.Equals(value) != true)) {
-                    this.CodeField = value;
-                    this.RaisePropertyChanged("Code");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int NotificationCode {
-            get {
-                return this.NotificationCodeField;
-            }
-            set {
-                if ((this.NotificationCodeField.Equals(value) != true)) {
-                    this.NotificationCodeField = value;
-                    this.RaisePropertyChanged("NotificationCode");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string OperatorTCN {
-            get {
-                return this.OperatorTCNField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.OperatorTCNField, value) != true)) {
-                    this.OperatorTCNField = value;
-                    this.RaisePropertyChanged("OperatorTCN");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string PersonId {
-            get {
-                return this.PersonIdField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.PersonIdField, value) != true)) {
-                    this.PersonIdField = value;
-                    this.RaisePropertyChanged("PersonId");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Status {
-            get {
-                return this.StatusField;
-            }
-            set {
-                if ((this.StatusField.Equals(value) != true)) {
-                    this.StatusField = value;
-                    this.RaisePropertyChanged("Status");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string TccTCN {
-            get {
-                return this.TccTCNField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.TccTCNField, value) != true)) {
-                    this.TccTCNField = value;
-                    this.RaisePropertyChanged("TccTCN");
-                }
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BaseResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
-    [System.SerializableAttribute()]
-    public partial class BaseResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int codeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string messageField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string tcnField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int code {
-            get {
-                return this.codeField;
-            }
-            set {
-                if ((this.codeField.Equals(value) != true)) {
-                    this.codeField = value;
-                    this.RaisePropertyChanged("code");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string message {
-            get {
-                return this.messageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.messageField, value) != true)) {
-                    this.messageField = value;
-                    this.RaisePropertyChanged("message");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string tcn {
-            get {
-                return this.tcnField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.tcnField, value) != true)) {
-                    this.tcnField = value;
-                    this.RaisePropertyChanged("tcn");
                 }
             }
         }
@@ -7159,19 +6656,24 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="MainResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="AddOns", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.IdVerificationResponse))]
-    public partial class MainResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class AddOns : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CodeField;
+        private LP.WSC.Micro.MNP.API.ActivationService.None NoneField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string MessageField;
+        private LP.WSC.Micro.MNP.API.ActivationService.ProductAddOn ProductField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.Topup TopupField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.VoucherAddOn VoucherField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -7184,27 +6686,114 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Code {
+        public LP.WSC.Micro.MNP.API.ActivationService.None None {
             get {
-                return this.CodeField;
+                return this.NoneField;
             }
             set {
-                if ((object.ReferenceEquals(this.CodeField, value) != true)) {
-                    this.CodeField = value;
-                    this.RaisePropertyChanged("Code");
+                if ((object.ReferenceEquals(this.NoneField, value) != true)) {
+                    this.NoneField = value;
+                    this.RaisePropertyChanged("None");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Message {
+        public LP.WSC.Micro.MNP.API.ActivationService.ProductAddOn Product {
             get {
-                return this.MessageField;
+                return this.ProductField;
             }
             set {
-                if ((object.ReferenceEquals(this.MessageField, value) != true)) {
-                    this.MessageField = value;
-                    this.RaisePropertyChanged("Message");
+                if ((object.ReferenceEquals(this.ProductField, value) != true)) {
+                    this.ProductField = value;
+                    this.RaisePropertyChanged("Product");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.Topup Topup {
+            get {
+                return this.TopupField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TopupField, value) != true)) {
+                    this.TopupField = value;
+                    this.RaisePropertyChanged("Topup");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.VoucherAddOn Voucher {
+            get {
+                return this.VoucherField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.VoucherField, value) != true)) {
+                    this.VoucherField = value;
+                    this.RaisePropertyChanged("Voucher");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="LoadedSIMDetails", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class LoadedSIMDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal InitialBalanceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsLoadedSIMField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal InitialBalance {
+            get {
+                return this.InitialBalanceField;
+            }
+            set {
+                if ((this.InitialBalanceField.Equals(value) != true)) {
+                    this.InitialBalanceField = value;
+                    this.RaisePropertyChanged("InitialBalance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsLoadedSIM {
+            get {
+                return this.IsLoadedSIMField;
+            }
+            set {
+                if ((this.IsLoadedSIMField.Equals(value) != true)) {
+                    this.IsLoadedSIMField = value;
+                    this.RaisePropertyChanged("IsLoadedSIM");
                 }
             }
         }
@@ -7270,6 +6859,68 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
                     this.LastDateField = value;
                     this.RaisePropertyChanged("LastDate");
                 }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="MainResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.IdVerificationResponse))]
+    public partial class MainResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MessageField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CodeField, value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Message {
+            get {
+                return this.MessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MessageField, value) != true)) {
+                    this.MessageField = value;
+                    this.RaisePropertyChanged("Message");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
     }
@@ -7879,6 +7530,852 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="UpdateSematiServiceRequest", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class UpdateSematiServiceRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string apiKeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int notificationCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string operatorTCNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string personIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int statusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string tccTCNField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string apiKey {
+            get {
+                return this.apiKeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.apiKeyField, value) != true)) {
+                    this.apiKeyField = value;
+                    this.RaisePropertyChanged("apiKey");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int notificationCode {
+            get {
+                return this.notificationCodeField;
+            }
+            set {
+                if ((this.notificationCodeField.Equals(value) != true)) {
+                    this.notificationCodeField = value;
+                    this.RaisePropertyChanged("notificationCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string operatorTCN {
+            get {
+                return this.operatorTCNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.operatorTCNField, value) != true)) {
+                    this.operatorTCNField = value;
+                    this.RaisePropertyChanged("operatorTCN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string personId {
+            get {
+                return this.personIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.personIdField, value) != true)) {
+                    this.personIdField = value;
+                    this.RaisePropertyChanged("personId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int status {
+            get {
+                return this.statusField;
+            }
+            set {
+                if ((this.statusField.Equals(value) != true)) {
+                    this.statusField = value;
+                    this.RaisePropertyChanged("status");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string tccTCN {
+            get {
+                return this.tccTCNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.tccTCNField, value) != true)) {
+                    this.tccTCNField = value;
+                    this.RaisePropertyChanged("tccTCN");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BaseResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.NotifyCustomerActionResponse))]
+    public partial class BaseResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ErrorCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int codeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string messageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string tcnField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ErrorCode {
+            get {
+                return this.ErrorCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ErrorCodeField, value) != true)) {
+                    this.ErrorCodeField = value;
+                    this.RaisePropertyChanged("ErrorCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int code {
+            get {
+                return this.codeField;
+            }
+            set {
+                if ((this.codeField.Equals(value) != true)) {
+                    this.codeField = value;
+                    this.RaisePropertyChanged("code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string message {
+            get {
+                return this.messageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.messageField, value) != true)) {
+                    this.messageField = value;
+                    this.RaisePropertyChanged("message");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string tcn {
+            get {
+                return this.tcnField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.tcnField, value) != true)) {
+                    this.tcnField = value;
+                    this.RaisePropertyChanged("tcn");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="NotifyCustomerActionResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class NotifyCustomerActionResponse : LP.WSC.Micro.MNP.API.ActivationService.BaseResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.PersonResponse personField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.PersonResponse person {
+            get {
+                return this.personField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.personField, value) != true)) {
+                    this.personField = value;
+                    this.RaisePropertyChanged("person");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PersonResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class PersonResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string birthdateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string borderNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string familyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string fatherField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string firstField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string genderField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string grandfatherField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string idExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string idIssueDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string maritalStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int nationalityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int occupationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long sponsorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string trFamilyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string trFatherField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string trFirstField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string trGrandfatherField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string birthdate {
+            get {
+                return this.birthdateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.birthdateField, value) != true)) {
+                    this.birthdateField = value;
+                    this.RaisePropertyChanged("birthdate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string borderNumber {
+            get {
+                return this.borderNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.borderNumberField, value) != true)) {
+                    this.borderNumberField = value;
+                    this.RaisePropertyChanged("borderNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string family {
+            get {
+                return this.familyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.familyField, value) != true)) {
+                    this.familyField = value;
+                    this.RaisePropertyChanged("family");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string father {
+            get {
+                return this.fatherField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.fatherField, value) != true)) {
+                    this.fatherField = value;
+                    this.RaisePropertyChanged("father");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string first {
+            get {
+                return this.firstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.firstField, value) != true)) {
+                    this.firstField = value;
+                    this.RaisePropertyChanged("first");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string gender {
+            get {
+                return this.genderField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.genderField, value) != true)) {
+                    this.genderField = value;
+                    this.RaisePropertyChanged("gender");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string grandfather {
+            get {
+                return this.grandfatherField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.grandfatherField, value) != true)) {
+                    this.grandfatherField = value;
+                    this.RaisePropertyChanged("grandfather");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string idExpiryDate {
+            get {
+                return this.idExpiryDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.idExpiryDateField, value) != true)) {
+                    this.idExpiryDateField = value;
+                    this.RaisePropertyChanged("idExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string idIssueDate {
+            get {
+                return this.idIssueDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.idIssueDateField, value) != true)) {
+                    this.idIssueDateField = value;
+                    this.RaisePropertyChanged("idIssueDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string maritalStatus {
+            get {
+                return this.maritalStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.maritalStatusField, value) != true)) {
+                    this.maritalStatusField = value;
+                    this.RaisePropertyChanged("maritalStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int nationality {
+            get {
+                return this.nationalityField;
+            }
+            set {
+                if ((this.nationalityField.Equals(value) != true)) {
+                    this.nationalityField = value;
+                    this.RaisePropertyChanged("nationality");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int occupation {
+            get {
+                return this.occupationField;
+            }
+            set {
+                if ((this.occupationField.Equals(value) != true)) {
+                    this.occupationField = value;
+                    this.RaisePropertyChanged("occupation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long sponsor {
+            get {
+                return this.sponsorField;
+            }
+            set {
+                if ((this.sponsorField.Equals(value) != true)) {
+                    this.sponsorField = value;
+                    this.RaisePropertyChanged("sponsor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string trFamily {
+            get {
+                return this.trFamilyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.trFamilyField, value) != true)) {
+                    this.trFamilyField = value;
+                    this.RaisePropertyChanged("trFamily");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string trFather {
+            get {
+                return this.trFatherField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.trFatherField, value) != true)) {
+                    this.trFatherField = value;
+                    this.RaisePropertyChanged("trFather");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string trFirst {
+            get {
+                return this.trFirstField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.trFirstField, value) != true)) {
+                    this.trFirstField = value;
+                    this.RaisePropertyChanged("trFirst");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string trGrandfather {
+            get {
+                return this.trGrandfatherField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.trGrandfatherField, value) != true)) {
+                    this.trGrandfatherField = value;
+                    this.RaisePropertyChanged("trGrandfather");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ShopSimAssociationRequest", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class ShopSimAssociationRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum BrandField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DealerCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string FromKitIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ToKitIdField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum Brand {
+            get {
+                return this.BrandField;
+            }
+            set {
+                if ((this.BrandField.Equals(value) != true)) {
+                    this.BrandField = value;
+                    this.RaisePropertyChanged("Brand");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string DealerCode {
+            get {
+                return this.DealerCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DealerCodeField, value) != true)) {
+                    this.DealerCodeField = value;
+                    this.RaisePropertyChanged("DealerCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string FromKitId {
+            get {
+                return this.FromKitIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FromKitIdField, value) != true)) {
+                    this.FromKitIdField = value;
+                    this.RaisePropertyChanged("FromKitId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ToKitId {
+            get {
+                return this.ToKitIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ToKitIdField, value) != true)) {
+                    this.ToKitIdField = value;
+                    this.RaisePropertyChanged("ToKitId");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PagedResultOfShopAssociatedSIMsCHzowRbZ", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class PagedResultOfShopAssociatedSIMsCHzowRbZ : LP.WSC.Micro.MNP.API.ActivationService.PagedResultBase {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.ShopAssociatedSIMs[] ResultsField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.ShopAssociatedSIMs[] Results {
+            get {
+                return this.ResultsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ResultsField, value) != true)) {
+                    this.ResultsField = value;
+                    this.RaisePropertyChanged("Results");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PagedResultBase", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ))]
+    public partial class PagedResultBase : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CurrentPageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PageCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PageSizeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RowCountField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CurrentPage {
+            get {
+                return this.CurrentPageField;
+            }
+            set {
+                if ((this.CurrentPageField.Equals(value) != true)) {
+                    this.CurrentPageField = value;
+                    this.RaisePropertyChanged("CurrentPage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PageCount {
+            get {
+                return this.PageCountField;
+            }
+            set {
+                if ((this.PageCountField.Equals(value) != true)) {
+                    this.PageCountField = value;
+                    this.RaisePropertyChanged("PageCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PageSize {
+            get {
+                return this.PageSizeField;
+            }
+            set {
+                if ((this.PageSizeField.Equals(value) != true)) {
+                    this.PageSizeField = value;
+                    this.RaisePropertyChanged("PageSize");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RowCount {
+            get {
+                return this.RowCountField;
+            }
+            set {
+                if ((this.RowCountField.Equals(value) != true)) {
+                    this.RowCountField = value;
+                    this.RaisePropertyChanged("RowCount");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ShopAssociatedSIMs", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class ShopAssociatedSIMs : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string brandField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string iMSIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int idField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> timeStampField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string brand {
+            get {
+                return this.brandField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.brandField, value) != true)) {
+                    this.brandField = value;
+                    this.RaisePropertyChanged("brand");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string iMSI {
+            get {
+                return this.iMSIField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.iMSIField, value) != true)) {
+                    this.iMSIField = value;
+                    this.RaisePropertyChanged("iMSI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int id {
+            get {
+                return this.idField;
+            }
+            set {
+                if ((this.idField.Equals(value) != true)) {
+                    this.idField = value;
+                    this.RaisePropertyChanged("id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> timeStamp {
+            get {
+                return this.timeStampField;
+            }
+            set {
+                if ((this.timeStampField.Equals(value) != true)) {
+                    this.timeStampField = value;
+                    this.RaisePropertyChanged("timeStamp");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ActivateByIAMTokenRequest", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
     [System.SerializableAttribute()]
     public partial class ActivateByIAMTokenRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -7891,6 +8388,9 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum BrandField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CityIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CountryCodeField;
@@ -7924,6 +8424,12 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ParentCRMAccountIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.SelfActivationProcess ProcessField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RatePlanField;
@@ -7960,6 +8466,19 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
                 if ((this.BrandField.Equals(value) != true)) {
                     this.BrandField = value;
                     this.RaisePropertyChanged("Brand");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CityID {
+            get {
+                return this.CityIDField;
+            }
+            set {
+                if ((this.CityIDField.Equals(value) != true)) {
+                    this.CityIDField = value;
+                    this.RaisePropertyChanged("CityID");
                 }
             }
         }
@@ -8108,6 +8627,32 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ParentCRMAccountId {
+            get {
+                return this.ParentCRMAccountIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ParentCRMAccountIdField, value) != true)) {
+                    this.ParentCRMAccountIdField = value;
+                    this.RaisePropertyChanged("ParentCRMAccountId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.SelfActivationProcess Process {
+            get {
+                return this.ProcessField;
+            }
+            set {
+                if ((this.ProcessField.Equals(value) != true)) {
+                    this.ProcessField = value;
+                    this.RaisePropertyChanged("Process");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string RatePlan {
             get {
                 return this.RatePlanField;
@@ -8147,6 +8692,9 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ResponseCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ResponseMessageField;
@@ -8196,6 +8744,19 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
                 if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
                     this.MSISDNField = value;
                     this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ResponseCode {
+            get {
+                return this.ResponseCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ResponseCodeField, value) != true)) {
+                    this.ResponseCodeField = value;
+                    this.RaisePropertyChanged("ResponseCode");
                 }
             }
         }
@@ -8313,6 +8874,9 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         private bool IsValidField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.PromotionDetails PromotionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ResponseCodeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -8334,6 +8898,19 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
                 if ((this.IsValidField.Equals(value) != true)) {
                     this.IsValidField = value;
                     this.RaisePropertyChanged("IsValid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.PromotionDetails Promotion {
+            get {
+                return this.PromotionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionField, value) != true)) {
+                    this.PromotionField = value;
+                    this.RaisePropertyChanged("Promotion");
                 }
             }
         }
@@ -8361,15 +8938,2371 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionDetails", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class PromotionDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PromotionIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int[] ServicesField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PromotionID {
+            get {
+                return this.PromotionIDField;
+            }
+            set {
+                if ((this.PromotionIDField.Equals(value) != true)) {
+                    this.PromotionIDField = value;
+                    this.RaisePropertyChanged("PromotionID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int[] Services {
+            get {
+                return this.ServicesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServicesField, value) != true)) {
+                    this.ServicesField = value;
+                    this.RaisePropertyChanged("Services");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CustomerActivePlanDetailsResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class CustomerActivePlanDetailsResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.GenericCustomerService[] CustomerServicesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RenewalDateField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.GenericCustomerService[] CustomerServices {
+            get {
+                return this.CustomerServicesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CustomerServicesField, value) != true)) {
+                    this.CustomerServicesField = value;
+                    this.RaisePropertyChanged("CustomerServices");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RenewalDate {
+            get {
+                return this.RenewalDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RenewalDateField, value) != true)) {
+                    this.RenewalDateField = value;
+                    this.RaisePropertyChanged("RenewalDate");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GenericCustomerService", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class GenericCustomerService : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long InitialField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long RemainingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ServiceNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ServiceTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UnitField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long Initial {
+            get {
+                return this.InitialField;
+            }
+            set {
+                if ((this.InitialField.Equals(value) != true)) {
+                    this.InitialField = value;
+                    this.RaisePropertyChanged("Initial");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long Remaining {
+            get {
+                return this.RemainingField;
+            }
+            set {
+                if ((this.RemainingField.Equals(value) != true)) {
+                    this.RemainingField = value;
+                    this.RaisePropertyChanged("Remaining");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ServiceName {
+            get {
+                return this.ServiceNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceNameField, value) != true)) {
+                    this.ServiceNameField = value;
+                    this.RaisePropertyChanged("ServiceName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ServiceType {
+            get {
+                return this.ServiceTypeField;
+            }
+            set {
+                if ((this.ServiceTypeField.Equals(value) != true)) {
+                    this.ServiceTypeField = value;
+                    this.RaisePropertyChanged("ServiceType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Unit {
+            get {
+                return this.UnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UnitField, value) != true)) {
+                    this.UnitField = value;
+                    this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ProductSellingResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts.ProductSelling")]
+    [System.SerializableAttribute()]
+    public partial class ProductSellingResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSuccessField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProductSellingTransactionIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool ShowChangePlanConfirmationPageField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSuccess {
+            get {
+                return this.IsSuccessField;
+            }
+            set {
+                if ((this.IsSuccessField.Equals(value) != true)) {
+                    this.IsSuccessField = value;
+                    this.RaisePropertyChanged("IsSuccess");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ProductSellingTransactionId {
+            get {
+                return this.ProductSellingTransactionIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProductSellingTransactionIdField, value) != true)) {
+                    this.ProductSellingTransactionIdField = value;
+                    this.RaisePropertyChanged("ProductSellingTransactionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool ShowChangePlanConfirmationPage {
+            get {
+                return this.ShowChangePlanConfirmationPageField;
+            }
+            set {
+                if ((this.ShowChangePlanConfirmationPageField.Equals(value) != true)) {
+                    this.ShowChangePlanConfirmationPageField = value;
+                    this.RaisePropertyChanged("ShowChangePlanConfirmationPage");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Subscription", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class Subscription : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.AddOns AddOnsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.Fields FieldsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsDataTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsForceRechargeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsPrepaidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.LoadedSIMDetails LoadedSIMDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SubscriptionNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SubscriptionTypeIdField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.AddOns AddOns {
+            get {
+                return this.AddOnsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AddOnsField, value) != true)) {
+                    this.AddOnsField = value;
+                    this.RaisePropertyChanged("AddOns");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.Fields Fields {
+            get {
+                return this.FieldsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FieldsField, value) != true)) {
+                    this.FieldsField = value;
+                    this.RaisePropertyChanged("Fields");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsDataType {
+            get {
+                return this.IsDataTypeField;
+            }
+            set {
+                if ((this.IsDataTypeField.Equals(value) != true)) {
+                    this.IsDataTypeField = value;
+                    this.RaisePropertyChanged("IsDataType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsForceRecharge {
+            get {
+                return this.IsForceRechargeField;
+            }
+            set {
+                if ((this.IsForceRechargeField.Equals(value) != true)) {
+                    this.IsForceRechargeField = value;
+                    this.RaisePropertyChanged("IsForceRecharge");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsPrepaid {
+            get {
+                return this.IsPrepaidField;
+            }
+            set {
+                if ((this.IsPrepaidField.Equals(value) != true)) {
+                    this.IsPrepaidField = value;
+                    this.RaisePropertyChanged("IsPrepaid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.LoadedSIMDetails LoadedSIMDetails {
+            get {
+                return this.LoadedSIMDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.LoadedSIMDetailsField, value) != true)) {
+                    this.LoadedSIMDetailsField = value;
+                    this.RaisePropertyChanged("LoadedSIMDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SubscriptionName {
+            get {
+                return this.SubscriptionNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SubscriptionNameField, value) != true)) {
+                    this.SubscriptionNameField = value;
+                    this.RaisePropertyChanged("SubscriptionName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SubscriptionTypeId {
+            get {
+                return this.SubscriptionTypeIdField;
+            }
+            set {
+                if ((this.SubscriptionTypeIdField.Equals(value) != true)) {
+                    this.SubscriptionTypeIdField = value;
+                    this.RaisePropertyChanged("SubscriptionTypeId");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="None", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class None : LP.WSC.Micro.MNP.API.ActivationService.AbstractAddOn {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ProductAddOn", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class ProductAddOn : LP.WSC.Micro.MNP.API.ActivationService.AbstractAddOn {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Topup", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class Topup : LP.WSC.Micro.MNP.API.ActivationService.AbstractAddOn {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="VoucherAddOn", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class VoucherAddOn : LP.WSC.Micro.MNP.API.ActivationService.AbstractAddOn {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Fields", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class Fields : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.Email EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.Promotion PromotionField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.Email Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.Promotion Promotion {
+            get {
+                return this.PromotionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionField, value) != true)) {
+                    this.PromotionField = value;
+                    this.RaisePropertyChanged("Promotion");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Email", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class Email : LP.WSC.Micro.MNP.API.ActivationService.AbstractFields {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Promotion", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class Promotion : LP.WSC.Micro.MNP.API.ActivationService.AbstractFields {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="VanityRatePlan", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class VanityRatePlan : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsPrePaidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RatePlanIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RatePlanNameARField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RatePlanNameENField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsPrePaid {
+            get {
+                return this.IsPrePaidField;
+            }
+            set {
+                if ((this.IsPrePaidField.Equals(value) != true)) {
+                    this.IsPrePaidField = value;
+                    this.RaisePropertyChanged("IsPrePaid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RatePlanId {
+            get {
+                return this.RatePlanIdField;
+            }
+            set {
+                if ((this.RatePlanIdField.Equals(value) != true)) {
+                    this.RatePlanIdField = value;
+                    this.RaisePropertyChanged("RatePlanId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RatePlanNameAR {
+            get {
+                return this.RatePlanNameARField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RatePlanNameARField, value) != true)) {
+                    this.RatePlanNameARField = value;
+                    this.RaisePropertyChanged("RatePlanNameAR");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RatePlanNameEN {
+            get {
+                return this.RatePlanNameENField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RatePlanNameENField, value) != true)) {
+                    this.RatePlanNameENField = value;
+                    this.RaisePropertyChanged("RatePlanNameEN");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="DealerActivationByCreationDate", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class DealerActivationByCreationDate : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CreationDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DealerCodeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CreationDate {
+            get {
+                return this.CreationDateField;
+            }
+            set {
+                if ((this.CreationDateField.Equals(value) != true)) {
+                    this.CreationDateField = value;
+                    this.RaisePropertyChanged("CreationDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string DealerCode {
+            get {
+                return this.DealerCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DealerCodeField, value) != true)) {
+                    this.DealerCodeField = value;
+                    this.RaisePropertyChanged("DealerCode");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EsimReservationRequest", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class EsimReservationRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProductCodeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ProductCode {
+            get {
+                return this.ProductCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProductCodeField, value) != true)) {
+                    this.ProductCodeField = value;
+                    this.RaisePropertyChanged("ProductCode");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EligibilityServiceRequest", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class EligibilityServiceRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CityIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IDNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IDTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NationalityCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.ActivationSubscriptionType SubscriptionTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TokenField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CityId {
+            get {
+                return this.CityIdField;
+            }
+            set {
+                if ((this.CityIdField.Equals(value) != true)) {
+                    this.CityIdField = value;
+                    this.RaisePropertyChanged("CityId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IDNumber {
+            get {
+                return this.IDNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IDNumberField, value) != true)) {
+                    this.IDNumberField = value;
+                    this.RaisePropertyChanged("IDNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IDType {
+            get {
+                return this.IDTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IDTypeField, value) != true)) {
+                    this.IDTypeField = value;
+                    this.RaisePropertyChanged("IDType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string NationalityCode {
+            get {
+                return this.NationalityCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NationalityCodeField, value) != true)) {
+                    this.NationalityCodeField = value;
+                    this.RaisePropertyChanged("NationalityCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.ActivationSubscriptionType SubscriptionType {
+            get {
+                return this.SubscriptionTypeField;
+            }
+            set {
+                if ((this.SubscriptionTypeField.Equals(value) != true)) {
+                    this.SubscriptionTypeField = value;
+                    this.RaisePropertyChanged("SubscriptionType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Token {
+            get {
+                return this.TokenField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TokenField, value) != true)) {
+                    this.TokenField = value;
+                    this.RaisePropertyChanged("Token");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EligibilityServiceResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CheckEligibilityServiceByMSISDNResponse))]
+    public partial class EligibilityServiceResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsEligibleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ResponseCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ResponseMessageField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsEligible {
+            get {
+                return this.IsEligibleField;
+            }
+            set {
+                if ((this.IsEligibleField.Equals(value) != true)) {
+                    this.IsEligibleField = value;
+                    this.RaisePropertyChanged("IsEligible");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ResponseCode {
+            get {
+                return this.ResponseCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ResponseCodeField, value) != true)) {
+                    this.ResponseCodeField = value;
+                    this.RaisePropertyChanged("ResponseCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ResponseMessage {
+            get {
+                return this.ResponseMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ResponseMessageField, value) != true)) {
+                    this.ResponseMessageField = value;
+                    this.RaisePropertyChanged("ResponseMessage");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CheckEligibilityServiceByMSISDNRequest", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class CheckEligibilityServiceByMSISDNRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage LanguageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NobillAccountNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.ActivationSubscriptionType SubscriptionTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage Language {
+            get {
+                return this.LanguageField;
+            }
+            set {
+                if ((this.LanguageField.Equals(value) != true)) {
+                    this.LanguageField = value;
+                    this.RaisePropertyChanged("Language");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string NobillAccountNumber {
+            get {
+                return this.NobillAccountNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NobillAccountNumberField, value) != true)) {
+                    this.NobillAccountNumberField = value;
+                    this.RaisePropertyChanged("NobillAccountNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.ActivationSubscriptionType SubscriptionType {
+            get {
+                return this.SubscriptionTypeField;
+            }
+            set {
+                if ((this.SubscriptionTypeField.Equals(value) != true)) {
+                    this.SubscriptionTypeField = value;
+                    this.RaisePropertyChanged("SubscriptionType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CheckEligibilityServiceByMSISDNResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class CheckEligibilityServiceByMSISDNResponse : LP.WSC.Micro.MNP.API.ActivationService.EligibilityServiceResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CityIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IDNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IDTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NationalityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NationalityCodeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string City {
+            get {
+                return this.CityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CityField, value) != true)) {
+                    this.CityField = value;
+                    this.RaisePropertyChanged("City");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CityID {
+            get {
+                return this.CityIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CityIDField, value) != true)) {
+                    this.CityIDField = value;
+                    this.RaisePropertyChanged("CityID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IDNumber {
+            get {
+                return this.IDNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IDNumberField, value) != true)) {
+                    this.IDNumberField = value;
+                    this.RaisePropertyChanged("IDNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IDType {
+            get {
+                return this.IDTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IDTypeField, value) != true)) {
+                    this.IDTypeField = value;
+                    this.RaisePropertyChanged("IDType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Nationality {
+            get {
+                return this.NationalityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NationalityField, value) != true)) {
+                    this.NationalityField = value;
+                    this.RaisePropertyChanged("Nationality");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string NationalityCode {
+            get {
+                return this.NationalityCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NationalityCodeField, value) != true)) {
+                    this.NationalityCodeField = value;
+                    this.RaisePropertyChanged("NationalityCode");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="NumberInfo", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class NumberInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int BrandIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int BrandId {
+            get {
+                return this.BrandIdField;
+            }
+            set {
+                if ((this.BrandIdField.Equals(value) != true)) {
+                    this.BrandIdField = value;
+                    this.RaisePropertyChanged("BrandId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OTPRequest", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class OTPRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string BookingCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int BrandIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DealerCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsPortInActivationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string KitCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int OTPTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.ProductDetails ProductDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ProductIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SubscriptionTypeIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.TerminationRequest TerminationRequestField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UserEmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string idNumberField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string BookingCode {
+            get {
+                return this.BookingCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BookingCodeField, value) != true)) {
+                    this.BookingCodeField = value;
+                    this.RaisePropertyChanged("BookingCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int BrandId {
+            get {
+                return this.BrandIdField;
+            }
+            set {
+                if ((this.BrandIdField.Equals(value) != true)) {
+                    this.BrandIdField = value;
+                    this.RaisePropertyChanged("BrandId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string DealerCode {
+            get {
+                return this.DealerCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DealerCodeField, value) != true)) {
+                    this.DealerCodeField = value;
+                    this.RaisePropertyChanged("DealerCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsPortInActivation {
+            get {
+                return this.IsPortInActivationField;
+            }
+            set {
+                if ((this.IsPortInActivationField.Equals(value) != true)) {
+                    this.IsPortInActivationField = value;
+                    this.RaisePropertyChanged("IsPortInActivation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string KitCode {
+            get {
+                return this.KitCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.KitCodeField, value) != true)) {
+                    this.KitCodeField = value;
+                    this.RaisePropertyChanged("KitCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int OTPType {
+            get {
+                return this.OTPTypeField;
+            }
+            set {
+                if ((this.OTPTypeField.Equals(value) != true)) {
+                    this.OTPTypeField = value;
+                    this.RaisePropertyChanged("OTPType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.ProductDetails ProductDetails {
+            get {
+                return this.ProductDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProductDetailsField, value) != true)) {
+                    this.ProductDetailsField = value;
+                    this.RaisePropertyChanged("ProductDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ProductId {
+            get {
+                return this.ProductIdField;
+            }
+            set {
+                if ((this.ProductIdField.Equals(value) != true)) {
+                    this.ProductIdField = value;
+                    this.RaisePropertyChanged("ProductId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SubscriptionTypeId {
+            get {
+                return this.SubscriptionTypeIdField;
+            }
+            set {
+                if ((this.SubscriptionTypeIdField.Equals(value) != true)) {
+                    this.SubscriptionTypeIdField = value;
+                    this.RaisePropertyChanged("SubscriptionTypeId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.TerminationRequest TerminationRequest {
+            get {
+                return this.TerminationRequestField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TerminationRequestField, value) != true)) {
+                    this.TerminationRequestField = value;
+                    this.RaisePropertyChanged("TerminationRequest");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UserEmail {
+            get {
+                return this.UserEmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UserEmailField, value) != true)) {
+                    this.UserEmailField = value;
+                    this.RaisePropertyChanged("UserEmail");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string idNumber {
+            get {
+                return this.idNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.idNumberField, value) != true)) {
+                    this.idNumberField = value;
+                    this.RaisePropertyChanged("idNumber");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ProductDetails", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class ProductDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProductPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ServiceDetailsField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ProductPrice {
+            get {
+                return this.ProductPriceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProductPriceField, value) != true)) {
+                    this.ProductPriceField = value;
+                    this.RaisePropertyChanged("ProductPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ServiceDetails {
+            get {
+                return this.ServiceDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceDetailsField, value) != true)) {
+                    this.ServiceDetailsField = value;
+                    this.RaisePropertyChanged("ServiceDetails");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TerminationRequest", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class TerminationRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.FingerPrint FingerprintField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IdNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IdTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string LatitudeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string LongitudeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NationalityCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string OTPField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ReferenceNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TerminationReasonIdField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.FingerPrint Fingerprint {
+            get {
+                return this.FingerprintField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FingerprintField, value) != true)) {
+                    this.FingerprintField = value;
+                    this.RaisePropertyChanged("Fingerprint");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IdNumber {
+            get {
+                return this.IdNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IdNumberField, value) != true)) {
+                    this.IdNumberField = value;
+                    this.RaisePropertyChanged("IdNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IdType {
+            get {
+                return this.IdTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IdTypeField, value) != true)) {
+                    this.IdTypeField = value;
+                    this.RaisePropertyChanged("IdType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Latitude {
+            get {
+                return this.LatitudeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.LatitudeField, value) != true)) {
+                    this.LatitudeField = value;
+                    this.RaisePropertyChanged("Latitude");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Longitude {
+            get {
+                return this.LongitudeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.LongitudeField, value) != true)) {
+                    this.LongitudeField = value;
+                    this.RaisePropertyChanged("Longitude");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string NationalityCode {
+            get {
+                return this.NationalityCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NationalityCodeField, value) != true)) {
+                    this.NationalityCodeField = value;
+                    this.RaisePropertyChanged("NationalityCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string OTP {
+            get {
+                return this.OTPField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.OTPField, value) != true)) {
+                    this.OTPField = value;
+                    this.RaisePropertyChanged("OTP");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ReferenceNo {
+            get {
+                return this.ReferenceNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ReferenceNoField, value) != true)) {
+                    this.ReferenceNoField = value;
+                    this.RaisePropertyChanged("ReferenceNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TerminationReasonId {
+            get {
+                return this.TerminationReasonIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TerminationReasonIdField, value) != true)) {
+                    this.TerminationReasonIdField = value;
+                    this.RaisePropertyChanged("TerminationReasonId");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OTPResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class OTPResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ReferenceNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool isValidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string responseMessageField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ReferenceNo {
+            get {
+                return this.ReferenceNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ReferenceNoField, value) != true)) {
+                    this.ReferenceNoField = value;
+                    this.RaisePropertyChanged("ReferenceNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool isValid {
+            get {
+                return this.isValidField;
+            }
+            set {
+                if ((this.isValidField.Equals(value) != true)) {
+                    this.isValidField = value;
+                    this.RaisePropertyChanged("isValid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string responseMessage {
+            get {
+                return this.responseMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.responseMessageField, value) != true)) {
+                    this.responseMessageField = value;
+                    this.RaisePropertyChanged("responseMessage");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TerminationResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class TerminationResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool isValidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string responseMessageField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool isValid {
+            get {
+                return this.isValidField;
+            }
+            set {
+                if ((this.isValidField.Equals(value) != true)) {
+                    this.isValidField = value;
+                    this.RaisePropertyChanged("isValid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string responseMessage {
+            get {
+                return this.responseMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.responseMessageField, value) != true)) {
+                    this.responseMessageField = value;
+                    this.RaisePropertyChanged("responseMessage");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TerminationReasonModel", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts")]
+    [System.SerializableAttribute()]
+    public partial class TerminationReasonModel : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ReasonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ReasonArField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ID {
+            get {
+                return this.IDField;
+            }
+            set {
+                if ((this.IDField.Equals(value) != true)) {
+                    this.IDField = value;
+                    this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Reason {
+            get {
+                return this.ReasonField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ReasonField, value) != true)) {
+                    this.ReasonField = value;
+                    this.RaisePropertyChanged("Reason");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ReasonAr {
+            get {
+                return this.ReasonArField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ReasonArField, value) != true)) {
+                    this.ReasonArField = value;
+                    this.RaisePropertyChanged("ReasonAr");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="AbstractAddOn", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstrac" +
+        "ts")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ProductAddOn))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Topup))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VoucherAddOn))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.None))]
+    public partial class AbstractAddOn : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DescriptionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsAllowedField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Description {
+            get {
+                return this.DescriptionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DescriptionField, value) != true)) {
+                    this.DescriptionField = value;
+                    this.RaisePropertyChanged("Description");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsAllowed {
+            get {
+                return this.IsAllowedField;
+            }
+            set {
+                if ((this.IsAllowedField.Equals(value) != true)) {
+                    this.IsAllowedField = value;
+                    this.RaisePropertyChanged("IsAllowed");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="AbstractFields", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstrac" +
+        "ts")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Promotion))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Email))]
+    public partial class AbstractFields : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsMandatoryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsVisibleField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsMandatory {
+            get {
+                return this.IsMandatoryField;
+            }
+            set {
+                if ((this.IsMandatoryField.Equals(value) != true)) {
+                    this.IsMandatoryField = value;
+                    this.RaisePropertyChanged("IsMandatory");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsVisible {
+            get {
+                return this.IsVisibleField;
+            }
+            set {
+                if ((this.IsVisibleField.Equals(value) != true)) {
+                    this.IsVisibleField = value;
+                    this.RaisePropertyChanged("IsVisible");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OwnerShipProcess", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
+    public enum OwnerShipProcess : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ChangeOwnership = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UpdateID = 2,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="UmrahOperationResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
+    public enum UmrahOperationResponse : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Validation = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Activation = 2,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PropositionType", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
+    public enum PropositionType : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Compatibility = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        OldProposition = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NewProposition = 2,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="OnboardingType", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
+    public enum OnboardingType : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotSet = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Normal = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Digital = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FamilySIMOnly = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FamilySIMWithDevice = 4,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ActivationTypePrivilege", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
+    public enum ActivationTypePrivilege : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotSet = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FRiENDiNormal = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VirginNormal = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FRiENDiPremium = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VirginPremium = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotRestricted = 5,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="DisplayBasedOnBrand", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
+    public enum DisplayBasedOnBrand : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FRiENDi = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Virgin = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Both = 3,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SearchCriteria", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
+    public enum SearchCriteria : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ByFPE = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ByNotFPE = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AllActivations = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ByGradeA = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ByGradeB = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ByGradeC = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ByGradeD = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ByNoneGrade = 8,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SelfActivationProcess", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums")]
+    public enum SelfActivationProcess : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Normal = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Family = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        IOT = 2,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="NEPostEventData", Namespace="http://schemas.datacontract.org/2004/07/Integration")]
+    [System.SerializableAttribute()]
+    public partial class NEPostEventData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.MNP.API.ActivationService.EventParam[] EventParamField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.MNP.API.ActivationService.EventParam[] EventParam {
+            get {
+                return this.EventParamField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EventParamField, value) != true)) {
+                    this.EventParamField = value;
+                    this.RaisePropertyChanged("EventParam");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EventParam", Namespace="http://schemas.datacontract.org/2004/07/Integration")]
+    [System.SerializableAttribute()]
+    public partial class EventParam : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ValueField, value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="ActivationService.IActivationService")]
     public interface IActivationService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/Activate", ReplyAction="http://tempuri.org/IActivationService/ActivateResponse")]
-        string Activate(LP.WSC.Micro.MNP.API.ActivationService.ActivationRequest activationRequest);
+        LP.WSC.Micro.MNP.API.ActivationService.ActivationResponse Activate(LP.WSC.Micro.MNP.API.ActivationService.ActivationRequest activationRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/Activate", ReplyAction="http://tempuri.org/IActivationService/ActivateResponse")]
-        System.Threading.Tasks.Task<string> ActivateAsync(LP.WSC.Micro.MNP.API.ActivationService.ActivationRequest activationRequest);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.ActivationResponse> ActivateAsync(LP.WSC.Micro.MNP.API.ActivationService.ActivationRequest activationRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateMerchant", ReplyAction="http://tempuri.org/IActivationService/ActivateMerchantResponse")]
         string ActivateMerchant(string imsi, string msisdn);
@@ -8475,12 +11408,6 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCountryList", ReplyAction="http://tempuri.org/IActivationService/GetCountryListResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.CountryContract[]> GetCountryListAsync(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetGulfCounries", ReplyAction="http://tempuri.org/IActivationService/GetGulfCounriesResponse")]
-        LP.WSC.Micro.MNP.API.ActivationService.CountryContract[] GetGulfCounries(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetGulfCounries", ReplyAction="http://tempuri.org/IActivationService/GetGulfCounriesResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.CountryContract[]> GetGulfCounriesAsync(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetGenderList", ReplyAction="http://tempuri.org/IActivationService/GetGenderListResponse")]
         LP.WSC.Micro.MNP.API.ActivationService.GenderContract[] GetGenderList(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language);
         
@@ -8500,10 +11427,10 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.ActivationContract[]> GetActivationsAsync(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationCounters", ReplyAction="http://tempuri.org/IActivationService/GetActivationCountersResponse")]
-        int[] GetActivationCounters(System.Tuple<System.DateTime, System.DateTime>[] Dates, string DealerCode);
+        int[] GetActivationCounters(LP.WSC.Micro.MNP.API.ActivationService.TupleOfdateTimedateTime[] Dates, string DealerCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationCounters", ReplyAction="http://tempuri.org/IActivationService/GetActivationCountersResponse")]
-        System.Threading.Tasks.Task<int[]> GetActivationCountersAsync(System.Tuple<System.DateTime, System.DateTime>[] Dates, string DealerCode);
+        System.Threading.Tasks.Task<int[]> GetActivationCountersAsync(LP.WSC.Micro.MNP.API.ActivationService.TupleOfdateTimedateTime[] Dates, string DealerCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCommissionReport", ReplyAction="http://tempuri.org/IActivationService/GetCommissionReportResponse")]
         LP.WSC.Micro.MNP.API.ActivationService.CommissionReport[] GetCommissionReport(System.DateTime dtFrom, System.DateTime dtTo);
@@ -8535,12 +11462,6 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetNationalityList", ReplyAction="http://tempuri.org/IActivationService/GetNationalityListResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.CountryContract[]> GetNationalityListAsync(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetNationalityListByIDType", ReplyAction="http://tempuri.org/IActivationService/GetNationalityListByIDTypeResponse")]
-        LP.WSC.Micro.MNP.API.ActivationService.CountryContract[] GetNationalityListByIDType(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language, string idType);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetNationalityListByIDType", ReplyAction="http://tempuri.org/IActivationService/GetNationalityListByIDTypeResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.CountryContract[]> GetNationalityListByIDTypeAsync(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language, string idType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetFailedOwnerChangeRequest", ReplyAction="http://tempuri.org/IActivationService/GetFailedOwnerChangeRequestResponse")]
         LP.WSC.Micro.MNP.API.ActivationService.ChangeOfOwnerResponse GetFailedOwnerChangeRequest(int PageNumber, int PageSize, string DealerCode, string MSISDN, System.Nullable<int> Brand);
@@ -8686,10 +11607,10 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         System.Threading.Tasks.Task<bool> SubmitOwnershipChangeAsync(LP.WSC.Micro.MNP.API.ActivationService.OwnerChangeRequest request, bool throwBizException);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SubmitProductSelling", ReplyAction="http://tempuri.org/IActivationService/SubmitProductSellingResponse")]
-        bool SubmitProductSelling(LP.WSC.Micro.MNP.API.ActivationService.ProductSellingRequest request);
+        LP.WSC.Micro.MNP.API.ActivationService.ProductSellingResponse SubmitProductSelling(LP.WSC.Micro.MNP.API.ActivationService.ProductSellingRequest request, bool isDealerHasPlanChangeRight);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SubmitProductSelling", ReplyAction="http://tempuri.org/IActivationService/SubmitProductSellingResponse")]
-        System.Threading.Tasks.Task<bool> SubmitProductSellingAsync(LP.WSC.Micro.MNP.API.ActivationService.ProductSellingRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.ProductSellingResponse> SubmitProductSellingAsync(LP.WSC.Micro.MNP.API.ActivationService.ProductSellingRequest request, bool isDealerHasPlanChangeRight);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscription", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionResponse")]
         bool TerminateSubscription(string imsi);
@@ -8702,12 +11623,6 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscriptionEX", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionEXResponse")]
         System.Threading.Tasks.Task<bool> TerminateSubscriptionEXAsync(string imsi, string msisdn);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateNotification", ReplyAction="http://tempuri.org/IActivationService/UpdateNotificationResponse")]
-        LP.WSC.Micro.MNP.API.ActivationService.BaseResponse UpdateNotification(LP.WSC.Micro.MNP.API.ActivationService.UpdateSematiServiceRequest request);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateNotification", ReplyAction="http://tempuri.org/IActivationService/UpdateNotificationResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.BaseResponse> UpdateNotificationAsync(LP.WSC.Micro.MNP.API.ActivationService.UpdateSematiServiceRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UmrahBatchActivation", ReplyAction="http://tempuri.org/IActivationService/UmrahBatchActivationResponse")]
         LP.WSC.Micro.MNP.API.ActivationService.UmrahBatchActivationResponse UmrahBatchActivation(LP.WSC.Micro.MNP.API.ActivationService.UmrahBatchActivationRequest request);
@@ -8763,75 +11678,12 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         System.Threading.Tasks.Task<bool> VerifyOwnershipChangeAsync(LP.WSC.Micro.MNP.API.ActivationService.OwnerChangeRequest request, bool throwBizException);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateGeoLocationTest", ReplyAction="http://tempuri.org/IActivationService/ValidateGeoLocationTestResponse")]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.AbstractAddOn))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.AbstractFields))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EntityKey))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EntityKeyMember[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EntityKeyMember))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ReservationInfo))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.AvailableSubscription[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.AvailableSubscription))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.NEPostEventData))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EventParam[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EventParam))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Tuple<System.DateTime, System.DateTime>[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Tuple<System.DateTime, System.DateTime>))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.MNPPortIn))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ESIMData))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Subscription[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Subscription))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.None))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ProductAddOn))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Topup))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VoucherAddOn))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Fields))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Email))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Promotion))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VanityRatePlan[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VanityRatePlan))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DealerActivationByCreationDate[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DealerActivationByCreationDate))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EsimReservationRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EligibilityServiceRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EligibilityServiceResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Data.Entity.Core.EntityKey))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Data.Entity.Core.EntityKeyMember[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Data.Entity.Core.EntityKeyMember))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ProductSellingBySubscriptionTypeRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Data.Entity.Core.Objects.DataClasses.EntityObject))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Data.Entity.Core.Objects.DataClasses.StructuralObject))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.SubscriptionMigrationProcess))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ChangeSubscriptionTypeResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationSource))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VirginSubscriptionType))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DocumentType))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.FingerPosition))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.IdentityVerificationStatus))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationSubscriptionType))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PhysicalFormStatus))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DeliveryDateFilter))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.SortDeliveryOrder))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.RequesterClass))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VirginKitStatus))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DropFileAction))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.RequestAction))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.QualityGrade))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.OwnerShipProcess))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.UmrahOperationResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PropositionType))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.OnboardingType))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationTypePrivilege))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DisplayBasedOnBrand))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.SearchCriteria))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ErrorLog[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ErrorLog))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.City[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.City))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(byte[][]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.Dictionary<string, string>))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(int[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(string[]))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(decimal[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationRequest))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PortInRequest))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CustomerInfo))]
@@ -8872,9 +11724,6 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.QualityMetrics))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.SIMReplacementRequest))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.OwnerChangeRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.UpdateSematiServiceRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.BaseRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.BaseResponse))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.UmrahActivationRequest))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.UmrahIMSIActivationResponse[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.UmrahIMSIActivationResponse))]
@@ -8885,6 +11734,7 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VerifyCustomerSubscription))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VerifyVirginCustomerId))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.AddOns))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.LoadedSIMDetails))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.IdVerificationResponse))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.MainResponse))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationDetailsResponse))]
@@ -8896,10 +11746,102 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationSummaryReportFPE))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationDetailsReport[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationDetailsReport))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.UpdateSematiServiceRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.BaseResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.NotifyCustomerActionResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PersonResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ShopSimAssociationRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PagedResultBase))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ShopAssociatedSIMs[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ShopAssociatedSIMs))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivateByIAMTokenRequest))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivateByIAMTokenResponse))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ValidateSimCardRequest))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ValidateSimCardResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PromotionDetails))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CustomerActivePlanDetailsResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.GenericCustomerService[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.GenericCustomerService))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PlanInfo[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PlanInfo))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ProductSellingResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ProductSellingBySubscriptionTypeRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.MNPPortIn))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ESIMData))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Subscription[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Subscription))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.None))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ProductAddOn))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Topup))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VoucherAddOn))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Fields))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Email))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.Promotion))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VanityRatePlan[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VanityRatePlan))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DealerActivationByCreationDate[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DealerActivationByCreationDate))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EsimReservationRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EligibilityServiceRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EligibilityServiceResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CheckEligibilityServiceByMSISDNRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.CheckEligibilityServiceByMSISDNResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.NumberInfo[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.NumberInfo))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.OTPRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ProductDetails))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.TerminationRequest))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.OTPResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.TerminationResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.TerminationReasonModel[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.TerminationReasonModel))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.AbstractAddOn))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.AbstractFields))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.TupleOfdateTimedateTime[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.TupleOfdateTimedateTime))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationSource))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VirginSubscriptionType))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DocumentType))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.FingerPosition))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.IdentityVerificationStatus))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationSubscriptionType))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PhysicalFormStatus))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DeliveryDateFilter))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.SortDeliveryOrder))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.RequesterClass))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.VirginKitStatus))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ServiceType))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DropFileAction))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.RequestAction))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.QualityGrade))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.OwnerShipProcess))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.UmrahOperationResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.PropositionType))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.OnboardingType))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ActivationTypePrivilege))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.DisplayBasedOnBrand))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.SearchCriteria))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.SelfActivationProcess))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.NEPostEventData))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EventParam[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EventParam))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ErrorLog[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ErrorLog))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.City[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.City))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.SubscriptionMigrationProcess))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.ChangeSubscriptionTypeResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(string[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(byte[][]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.Dictionary<string, string>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(int[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(decimal[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.EntityObject))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.MNP.API.ActivationService.StructuralObject))]
         string ValidateGeoLocationTest(string dealerCode, object request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateGeoLocationTest", ReplyAction="http://tempuri.org/IActivationService/ValidateGeoLocationTestResponse")]
@@ -8918,10 +11860,10 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         System.Threading.Tasks.Task<string> WriteToLocalFolderAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSI", ReplyAction="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSIResponse")]
-        LP.WSC.Micro.MNP.API.ActivationService.IdTypeContract[] GetAllowedIDTypesByIMSI(string IMSI, LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language, LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.MNP.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation);
+        LP.WSC.Micro.MNP.API.ActivationService.IdTypeContract[] GetAllowedIDTypesByIMSI(string IMSI, LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language, LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.MNP.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation, string productCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSI", ReplyAction="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSIResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.IdTypeContract[]> GetAllowedIDTypesByIMSIAsync(string IMSI, LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language, LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.MNP.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation);
+        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.IdTypeContract[]> GetAllowedIDTypesByIMSIAsync(string IMSI, LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language, LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.MNP.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation, string productCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionType", ReplyAction="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionTypeRespo" +
             "nse")]
@@ -9048,6 +11990,40 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsCustomerEligibleForDSTOnboarding", ReplyAction="http://tempuri.org/IActivationService/IsCustomerEligibleForDSTOnboardingResponse")]
         System.Threading.Tasks.Task<bool> IsCustomerEligibleForDSTOnboardingAsync(string email);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateNotification", ReplyAction="http://tempuri.org/IActivationService/UpdateNotificationResponse")]
+        LP.WSC.Micro.MNP.API.ActivationService.BaseResponse UpdateNotification(LP.WSC.Micro.MNP.API.ActivationService.UpdateSematiServiceRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateNotification", ReplyAction="http://tempuri.org/IActivationService/UpdateNotificationResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.BaseResponse> UpdateNotificationAsync(LP.WSC.Micro.MNP.API.ActivationService.UpdateSematiServiceRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscriptionWithDetailedResponse", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionWithDetailedResponseRe" +
+            "sponse")]
+        LP.WSC.Micro.MNP.API.ActivationService.NotifyCustomerActionResponse TerminateSubscriptionWithDetailedResponse(string imsi, string msisdn, string channel);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscriptionWithDetailedResponse", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionWithDetailedResponseRe" +
+            "sponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.NotifyCustomerActionResponse> TerminateSubscriptionWithDetailedResponseAsync(string imsi, string msisdn, string channel);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/AssociateScannedSim", ReplyAction="http://tempuri.org/IActivationService/AssociateScannedSimResponse")]
+        bool AssociateScannedSim(LP.WSC.Micro.MNP.API.ActivationService.ShopSimAssociationRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/AssociateScannedSim", ReplyAction="http://tempuri.org/IActivationService/AssociateScannedSimResponse")]
+        System.Threading.Tasks.Task<bool> AssociateScannedSimAsync(LP.WSC.Micro.MNP.API.ActivationService.ShopSimAssociationRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAssociatedShops", ReplyAction="http://tempuri.org/IActivationService/GetAssociatedShopsResponse")]
+        LP.WSC.Micro.MNP.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ GetAssociatedShops(int page, int pageSize, string dealerCode, string KitID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAssociatedShops", ReplyAction="http://tempuri.org/IActivationService/GetAssociatedShopsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ> GetAssociatedShopsAsync(int page, int pageSize, string dealerCode, string KitID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscriptionUponPortInCancelation", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionUponPortInCancelationR" +
+            "esponse")]
+        bool TerminateSubscriptionUponPortInCancelation(string imsi);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/TerminateSubscriptionUponPortInCancelation", ReplyAction="http://tempuri.org/IActivationService/TerminateSubscriptionUponPortInCancelationR" +
+            "esponse")]
+        System.Threading.Tasks.Task<bool> TerminateSubscriptionUponPortInCancelationAsync(string imsi);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ActivateByIAMToken", ReplyAction="http://tempuri.org/IActivationService/ActivateByIAMTokenResponse")]
         LP.WSC.Micro.MNP.API.ActivationService.ActivateByIAMTokenResponse ActivateByIAMToken(LP.WSC.Micro.MNP.API.ActivationService.ActivateByIAMTokenRequest request);
         
@@ -9089,6 +12065,91 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckEligibilityService", ReplyAction="http://tempuri.org/IActivationService/CheckEligibilityServiceResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.EligibilityServiceResponse> CheckEligibilityServiceAsync(LP.WSC.Micro.MNP.API.ActivationService.EligibilityServiceRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDN", ReplyAction="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDNResponse")]
+        LP.WSC.Micro.MNP.API.ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityServiceByMSISDN(LP.WSC.Micro.MNP.API.ActivationService.CheckEligibilityServiceByMSISDNRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDN", ReplyAction="http://tempuri.org/IActivationService/CheckEligibilityServiceByMSISDNResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.CheckEligibilityServiceByMSISDNResponse> CheckEligibilityServiceByMSISDNAsync(LP.WSC.Micro.MNP.API.ActivationService.CheckEligibilityServiceByMSISDNRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateCity", ReplyAction="http://tempuri.org/IActivationService/ValidateCityResponse")]
+        bool ValidateCity(string MSISDN, string NobillAccountNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateCity", ReplyAction="http://tempuri.org/IActivationService/ValidateCityResponse")]
+        System.Threading.Tasks.Task<bool> ValidateCityAsync(string MSISDN, string NobillAccountNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateCity", ReplyAction="http://tempuri.org/IActivationService/UpdateCityResponse")]
+        bool UpdateCity(string MSISDN, string NobillAccountNumber, int CityId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateCity", ReplyAction="http://tempuri.org/IActivationService/UpdateCityResponse")]
+        System.Threading.Tasks.Task<bool> UpdateCityAsync(string MSISDN, string NobillAccountNumber, int CityId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetNationalityListByIDType", ReplyAction="http://tempuri.org/IActivationService/GetNationalityListByIDTypeResponse")]
+        LP.WSC.Micro.MNP.API.ActivationService.CountryContract[] GetNationalityListByIDType(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language, string idType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetNationalityListByIDType", ReplyAction="http://tempuri.org/IActivationService/GetNationalityListByIDTypeResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.CountryContract[]> GetNationalityListByIDTypeAsync(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language, string idType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetBorderNumber", ReplyAction="http://tempuri.org/IActivationService/GetBorderNumberResponse")]
+        string GetBorderNumber(string idNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetBorderNumber", ReplyAction="http://tempuri.org/IActivationService/GetBorderNumberResponse")]
+        System.Threading.Tasks.Task<string> GetBorderNumberAsync(string idNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDateByAccountNo", ReplyAction="http://tempuri.org/IActivationService/GetActivationDateByAccountNoResponse")]
+        System.Nullable<System.DateTime> GetActivationDateByAccountNo(string NobillAccountNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDateByAccountNo", ReplyAction="http://tempuri.org/IActivationService/GetActivationDateByAccountNoResponse")]
+        System.Threading.Tasks.Task<System.Nullable<System.DateTime>> GetActivationDateByAccountNoAsync(string NobillAccountNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAllNumbersRealtedByNumberId", ReplyAction="http://tempuri.org/IActivationService/GetAllNumbersRealtedByNumberIdResponse")]
+        LP.WSC.Micro.MNP.API.ActivationService.NumberInfo[] GetAllNumbersRealtedByNumberId(string idNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAllNumbersRealtedByNumberId", ReplyAction="http://tempuri.org/IActivationService/GetAllNumbersRealtedByNumberIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.NumberInfo[]> GetAllNumbersRealtedByNumberIdAsync(string idNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SendOTP", ReplyAction="http://tempuri.org/IActivationService/SendOTPResponse")]
+        LP.WSC.Micro.MNP.API.ActivationService.OTPResponse SendOTP(LP.WSC.Micro.MNP.API.ActivationService.OTPRequest OTPRequest);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SendOTP", ReplyAction="http://tempuri.org/IActivationService/SendOTPResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.OTPResponse> SendOTPAsync(LP.WSC.Micro.MNP.API.ActivationService.OTPRequest OTPRequest);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateOTP", ReplyAction="http://tempuri.org/IActivationService/ValidateOTPResponse")]
+        LP.WSC.Micro.MNP.API.ActivationService.OTPResponse ValidateOTP(string OTP, string referanceNo, int OTPType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateOTP", ReplyAction="http://tempuri.org/IActivationService/ValidateOTPResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.OTPResponse> ValidateOTPAsync(string OTP, string referanceNo, int OTPType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsIdTypeEligibleForAbsher", ReplyAction="http://tempuri.org/IActivationService/IsIdTypeEligibleForAbsherResponse")]
+        bool IsIdTypeEligibleForAbsher(string idType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsIdTypeEligibleForAbsher", ReplyAction="http://tempuri.org/IActivationService/IsIdTypeEligibleForAbsherResponse")]
+        System.Threading.Tasks.Task<bool> IsIdTypeEligibleForAbsherAsync(string idType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SIMTermination", ReplyAction="http://tempuri.org/IActivationService/SIMTerminationResponse")]
+        LP.WSC.Micro.MNP.API.ActivationService.TerminationResponse SIMTermination(LP.WSC.Micro.MNP.API.ActivationService.TerminationRequest terminationRequest);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SIMTermination", ReplyAction="http://tempuri.org/IActivationService/SIMTerminationResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.TerminationResponse> SIMTerminationAsync(LP.WSC.Micro.MNP.API.ActivationService.TerminationRequest terminationRequest);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetTerminationReasonsList", ReplyAction="http://tempuri.org/IActivationService/GetTerminationReasonsListResponse")]
+        LP.WSC.Micro.MNP.API.ActivationService.TerminationReasonModel[] GetTerminationReasonsList();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetTerminationReasonsList", ReplyAction="http://tempuri.org/IActivationService/GetTerminationReasonsListResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.TerminationReasonModel[]> GetTerminationReasonsListAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ChangeActivationSubtypeInSemati", ReplyAction="http://tempuri.org/IActivationService/ChangeActivationSubtypeInSematiResponse")]
+        LP.WSC.Micro.MNP.API.ActivationService.ChangeActivationSubtypeInSematiResponse ChangeActivationSubtypeInSemati(LP.WSC.Micro.MNP.API.ActivationService.ChangeActivationSubtypeInSematiRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ChangeActivationSubtypeInSemati", ReplyAction="http://tempuri.org/IActivationService/ChangeActivationSubtypeInSematiResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.ChangeActivationSubtypeInSematiResponse> ChangeActivationSubtypeInSematiAsync(LP.WSC.Micro.MNP.API.ActivationService.ChangeActivationSubtypeInSematiRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCustomerSubscriptionInfo", ReplyAction="http://tempuri.org/IActivationService/GetCustomerSubscriptionInfoResponse")]
+        LP.WSC.Micro.MNP.API.ActivationService.CustomerActivePlanDetailsResponse GetCustomerSubscriptionInfo(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCustomerSubscriptionInfo", ReplyAction="http://tempuri.org/IActivationService/GetCustomerSubscriptionInfoResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.CustomerActivePlanDetailsResponse> GetCustomerSubscriptionInfoAsync(string MSISDN);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -9514,12 +12575,16 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public bool needResubmission;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public string SMDB;
+        
         public ReplaceSIMResponse() {
         }
         
-        public ReplaceSIMResponse(bool ReplaceSIMResult, bool needResubmission) {
+        public ReplaceSIMResponse(bool ReplaceSIMResult, bool needResubmission, string SMDB) {
             this.ReplaceSIMResult = ReplaceSIMResult;
             this.needResubmission = needResubmission;
+            this.SMDB = SMDB;
         }
     }
     
@@ -9847,6 +12912,58 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="ChangeActivationSubtypeInSemati", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class ChangeActivationSubtypeInSematiRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string idNumber;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string idTypeCode;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public string ActivationMSISDN;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
+        public string CurrentMSISDN;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
+        public string nationalityCode;
+        
+        public ChangeActivationSubtypeInSematiRequest() {
+        }
+        
+        public ChangeActivationSubtypeInSematiRequest(string idNumber, string idTypeCode, string ActivationMSISDN, string CurrentMSISDN, string nationalityCode) {
+            this.idNumber = idNumber;
+            this.idTypeCode = idTypeCode;
+            this.ActivationMSISDN = ActivationMSISDN;
+            this.CurrentMSISDN = CurrentMSISDN;
+            this.nationalityCode = nationalityCode;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="ChangeActivationSubtypeInSematiResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class ChangeActivationSubtypeInSematiResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string ChangeActivationSubtypeInSematiResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string ErrorMessage;
+        
+        public ChangeActivationSubtypeInSematiResponse() {
+        }
+        
+        public ChangeActivationSubtypeInSematiResponse(string ChangeActivationSubtypeInSematiResult, string ErrorMessage) {
+            this.ChangeActivationSubtypeInSematiResult = ChangeActivationSubtypeInSematiResult;
+            this.ErrorMessage = ErrorMessage;
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface IActivationServiceChannel : LP.WSC.Micro.MNP.API.ActivationService.IActivationService, System.ServiceModel.IClientChannel {
     }
@@ -9874,11 +12991,11 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
                 base(binding, remoteAddress) {
         }
         
-        public string Activate(LP.WSC.Micro.MNP.API.ActivationService.ActivationRequest activationRequest) {
+        public LP.WSC.Micro.MNP.API.ActivationService.ActivationResponse Activate(LP.WSC.Micro.MNP.API.ActivationService.ActivationRequest activationRequest) {
             return base.Channel.Activate(activationRequest);
         }
         
-        public System.Threading.Tasks.Task<string> ActivateAsync(LP.WSC.Micro.MNP.API.ActivationService.ActivationRequest activationRequest) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.ActivationResponse> ActivateAsync(LP.WSC.Micro.MNP.API.ActivationService.ActivationRequest activationRequest) {
             return base.Channel.ActivateAsync(activationRequest);
         }
         
@@ -10082,14 +13199,6 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
             return base.Channel.GetCountryListAsync(language);
         }
         
-        public LP.WSC.Micro.MNP.API.ActivationService.CountryContract[] GetGulfCounries(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language) {
-            return base.Channel.GetGulfCounries(language);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.CountryContract[]> GetGulfCounriesAsync(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language) {
-            return base.Channel.GetGulfCounriesAsync(language);
-        }
-        
         public LP.WSC.Micro.MNP.API.ActivationService.GenderContract[] GetGenderList(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language) {
             return base.Channel.GetGenderList(language);
         }
@@ -10114,11 +13223,11 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
             return base.Channel.GetActivationsAsync(DealerCode, dtFrom, dtTo);
         }
         
-        public int[] GetActivationCounters(System.Tuple<System.DateTime, System.DateTime>[] Dates, string DealerCode) {
+        public int[] GetActivationCounters(LP.WSC.Micro.MNP.API.ActivationService.TupleOfdateTimedateTime[] Dates, string DealerCode) {
             return base.Channel.GetActivationCounters(Dates, DealerCode);
         }
         
-        public System.Threading.Tasks.Task<int[]> GetActivationCountersAsync(System.Tuple<System.DateTime, System.DateTime>[] Dates, string DealerCode) {
+        public System.Threading.Tasks.Task<int[]> GetActivationCountersAsync(LP.WSC.Micro.MNP.API.ActivationService.TupleOfdateTimedateTime[] Dates, string DealerCode) {
             return base.Channel.GetActivationCountersAsync(Dates, DealerCode);
         }
         
@@ -10169,14 +13278,6 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.CountryContract[]> GetNationalityListAsync(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language) {
             return base.Channel.GetNationalityListAsync(language);
-        }
-        
-        public LP.WSC.Micro.MNP.API.ActivationService.CountryContract[] GetNationalityListByIDType(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language, string idType) {
-            return base.Channel.GetNationalityListByIDType(language, idType);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.CountryContract[]> GetNationalityListByIDTypeAsync(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language, string idType) {
-            return base.Channel.GetNationalityListByIDTypeAsync(language, idType);
         }
         
         public LP.WSC.Micro.MNP.API.ActivationService.ChangeOfOwnerResponse GetFailedOwnerChangeRequest(int PageNumber, int PageSize, string DealerCode, string MSISDN, System.Nullable<int> Brand) {
@@ -10338,11 +13439,12 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
             return base.Channel.ReplaceSIM(request);
         }
         
-        public bool ReplaceSIM(LP.WSC.Micro.MNP.API.ActivationService.SIMReplacementRequest request, out bool needResubmission) {
+        public bool ReplaceSIM(LP.WSC.Micro.MNP.API.ActivationService.SIMReplacementRequest request, out bool needResubmission, out string SMDB) {
             LP.WSC.Micro.MNP.API.ActivationService.ReplaceSIMRequest inValue = new LP.WSC.Micro.MNP.API.ActivationService.ReplaceSIMRequest();
             inValue.request = request;
             LP.WSC.Micro.MNP.API.ActivationService.ReplaceSIMResponse retVal = ((LP.WSC.Micro.MNP.API.ActivationService.IActivationService)(this)).ReplaceSIM(inValue);
             needResubmission = retVal.needResubmission;
+            SMDB = retVal.SMDB;
             return retVal.ReplaceSIMResult;
         }
         
@@ -10409,12 +13511,12 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
             return base.Channel.SubmitOwnershipChangeAsync(request, throwBizException);
         }
         
-        public bool SubmitProductSelling(LP.WSC.Micro.MNP.API.ActivationService.ProductSellingRequest request) {
-            return base.Channel.SubmitProductSelling(request);
+        public LP.WSC.Micro.MNP.API.ActivationService.ProductSellingResponse SubmitProductSelling(LP.WSC.Micro.MNP.API.ActivationService.ProductSellingRequest request, bool isDealerHasPlanChangeRight) {
+            return base.Channel.SubmitProductSelling(request, isDealerHasPlanChangeRight);
         }
         
-        public System.Threading.Tasks.Task<bool> SubmitProductSellingAsync(LP.WSC.Micro.MNP.API.ActivationService.ProductSellingRequest request) {
-            return base.Channel.SubmitProductSellingAsync(request);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.ProductSellingResponse> SubmitProductSellingAsync(LP.WSC.Micro.MNP.API.ActivationService.ProductSellingRequest request, bool isDealerHasPlanChangeRight) {
+            return base.Channel.SubmitProductSellingAsync(request, isDealerHasPlanChangeRight);
         }
         
         public bool TerminateSubscription(string imsi) {
@@ -10431,14 +13533,6 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         
         public System.Threading.Tasks.Task<bool> TerminateSubscriptionEXAsync(string imsi, string msisdn) {
             return base.Channel.TerminateSubscriptionEXAsync(imsi, msisdn);
-        }
-        
-        public LP.WSC.Micro.MNP.API.ActivationService.BaseResponse UpdateNotification(LP.WSC.Micro.MNP.API.ActivationService.UpdateSematiServiceRequest request) {
-            return base.Channel.UpdateNotification(request);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.BaseResponse> UpdateNotificationAsync(LP.WSC.Micro.MNP.API.ActivationService.UpdateSematiServiceRequest request) {
-            return base.Channel.UpdateNotificationAsync(request);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -10580,12 +13674,12 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
             return base.Channel.WriteToLocalFolderAsync();
         }
         
-        public LP.WSC.Micro.MNP.API.ActivationService.IdTypeContract[] GetAllowedIDTypesByIMSI(string IMSI, LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language, LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.MNP.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation) {
-            return base.Channel.GetAllowedIDTypesByIMSI(IMSI, language, brand, propositionType, hasActivateOnlyDigitalRight, isEsimActivation);
+        public LP.WSC.Micro.MNP.API.ActivationService.IdTypeContract[] GetAllowedIDTypesByIMSI(string IMSI, LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language, LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.MNP.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation, string productCode) {
+            return base.Channel.GetAllowedIDTypesByIMSI(IMSI, language, brand, propositionType, hasActivateOnlyDigitalRight, isEsimActivation, productCode);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.IdTypeContract[]> GetAllowedIDTypesByIMSIAsync(string IMSI, LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language, LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.MNP.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation) {
-            return base.Channel.GetAllowedIDTypesByIMSIAsync(IMSI, language, brand, propositionType, hasActivateOnlyDigitalRight, isEsimActivation);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.IdTypeContract[]> GetAllowedIDTypesByIMSIAsync(string IMSI, LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language, LP.WSC.Micro.MNP.API.ActivationService.BrandsEnum brand, LP.WSC.Micro.MNP.API.ActivationService.PropositionType propositionType, bool hasActivateOnlyDigitalRight, bool isEsimActivation, string productCode) {
+            return base.Channel.GetAllowedIDTypesByIMSIAsync(IMSI, language, brand, propositionType, hasActivateOnlyDigitalRight, isEsimActivation, productCode);
         }
         
         public LP.WSC.Micro.MNP.API.ActivationService.ProductCategoryDC[] GetAvailableProductsBySubscriptionType(LP.WSC.Micro.MNP.API.ActivationService.ProductSellingBySubscriptionTypeRequest request) {
@@ -10759,6 +13853,46 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
             return base.Channel.IsCustomerEligibleForDSTOnboardingAsync(email);
         }
         
+        public LP.WSC.Micro.MNP.API.ActivationService.BaseResponse UpdateNotification(LP.WSC.Micro.MNP.API.ActivationService.UpdateSematiServiceRequest request) {
+            return base.Channel.UpdateNotification(request);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.BaseResponse> UpdateNotificationAsync(LP.WSC.Micro.MNP.API.ActivationService.UpdateSematiServiceRequest request) {
+            return base.Channel.UpdateNotificationAsync(request);
+        }
+        
+        public LP.WSC.Micro.MNP.API.ActivationService.NotifyCustomerActionResponse TerminateSubscriptionWithDetailedResponse(string imsi, string msisdn, string channel) {
+            return base.Channel.TerminateSubscriptionWithDetailedResponse(imsi, msisdn, channel);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.NotifyCustomerActionResponse> TerminateSubscriptionWithDetailedResponseAsync(string imsi, string msisdn, string channel) {
+            return base.Channel.TerminateSubscriptionWithDetailedResponseAsync(imsi, msisdn, channel);
+        }
+        
+        public bool AssociateScannedSim(LP.WSC.Micro.MNP.API.ActivationService.ShopSimAssociationRequest request) {
+            return base.Channel.AssociateScannedSim(request);
+        }
+        
+        public System.Threading.Tasks.Task<bool> AssociateScannedSimAsync(LP.WSC.Micro.MNP.API.ActivationService.ShopSimAssociationRequest request) {
+            return base.Channel.AssociateScannedSimAsync(request);
+        }
+        
+        public LP.WSC.Micro.MNP.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ GetAssociatedShops(int page, int pageSize, string dealerCode, string KitID) {
+            return base.Channel.GetAssociatedShops(page, pageSize, dealerCode, KitID);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.PagedResultOfShopAssociatedSIMsCHzowRbZ> GetAssociatedShopsAsync(int page, int pageSize, string dealerCode, string KitID) {
+            return base.Channel.GetAssociatedShopsAsync(page, pageSize, dealerCode, KitID);
+        }
+        
+        public bool TerminateSubscriptionUponPortInCancelation(string imsi) {
+            return base.Channel.TerminateSubscriptionUponPortInCancelation(imsi);
+        }
+        
+        public System.Threading.Tasks.Task<bool> TerminateSubscriptionUponPortInCancelationAsync(string imsi) {
+            return base.Channel.TerminateSubscriptionUponPortInCancelationAsync(imsi);
+        }
+        
         public LP.WSC.Micro.MNP.API.ActivationService.ActivateByIAMTokenResponse ActivateByIAMToken(LP.WSC.Micro.MNP.API.ActivationService.ActivateByIAMTokenRequest request) {
             return base.Channel.ActivateByIAMToken(request);
         }
@@ -10813,6 +13947,131 @@ namespace LP.WSC.Micro.MNP.API.ActivationService {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.EligibilityServiceResponse> CheckEligibilityServiceAsync(LP.WSC.Micro.MNP.API.ActivationService.EligibilityServiceRequest request) {
             return base.Channel.CheckEligibilityServiceAsync(request);
+        }
+        
+        public LP.WSC.Micro.MNP.API.ActivationService.CheckEligibilityServiceByMSISDNResponse CheckEligibilityServiceByMSISDN(LP.WSC.Micro.MNP.API.ActivationService.CheckEligibilityServiceByMSISDNRequest request) {
+            return base.Channel.CheckEligibilityServiceByMSISDN(request);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.CheckEligibilityServiceByMSISDNResponse> CheckEligibilityServiceByMSISDNAsync(LP.WSC.Micro.MNP.API.ActivationService.CheckEligibilityServiceByMSISDNRequest request) {
+            return base.Channel.CheckEligibilityServiceByMSISDNAsync(request);
+        }
+        
+        public bool ValidateCity(string MSISDN, string NobillAccountNumber) {
+            return base.Channel.ValidateCity(MSISDN, NobillAccountNumber);
+        }
+        
+        public System.Threading.Tasks.Task<bool> ValidateCityAsync(string MSISDN, string NobillAccountNumber) {
+            return base.Channel.ValidateCityAsync(MSISDN, NobillAccountNumber);
+        }
+        
+        public bool UpdateCity(string MSISDN, string NobillAccountNumber, int CityId) {
+            return base.Channel.UpdateCity(MSISDN, NobillAccountNumber, CityId);
+        }
+        
+        public System.Threading.Tasks.Task<bool> UpdateCityAsync(string MSISDN, string NobillAccountNumber, int CityId) {
+            return base.Channel.UpdateCityAsync(MSISDN, NobillAccountNumber, CityId);
+        }
+        
+        public LP.WSC.Micro.MNP.API.ActivationService.CountryContract[] GetNationalityListByIDType(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language, string idType) {
+            return base.Channel.GetNationalityListByIDType(language, idType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.CountryContract[]> GetNationalityListByIDTypeAsync(LP.WSC.Micro.MNP.API.ActivationService.EngineLanguage language, string idType) {
+            return base.Channel.GetNationalityListByIDTypeAsync(language, idType);
+        }
+        
+        public string GetBorderNumber(string idNumber) {
+            return base.Channel.GetBorderNumber(idNumber);
+        }
+        
+        public System.Threading.Tasks.Task<string> GetBorderNumberAsync(string idNumber) {
+            return base.Channel.GetBorderNumberAsync(idNumber);
+        }
+        
+        public System.Nullable<System.DateTime> GetActivationDateByAccountNo(string NobillAccountNumber) {
+            return base.Channel.GetActivationDateByAccountNo(NobillAccountNumber);
+        }
+        
+        public System.Threading.Tasks.Task<System.Nullable<System.DateTime>> GetActivationDateByAccountNoAsync(string NobillAccountNumber) {
+            return base.Channel.GetActivationDateByAccountNoAsync(NobillAccountNumber);
+        }
+        
+        public LP.WSC.Micro.MNP.API.ActivationService.NumberInfo[] GetAllNumbersRealtedByNumberId(string idNumber) {
+            return base.Channel.GetAllNumbersRealtedByNumberId(idNumber);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.NumberInfo[]> GetAllNumbersRealtedByNumberIdAsync(string idNumber) {
+            return base.Channel.GetAllNumbersRealtedByNumberIdAsync(idNumber);
+        }
+        
+        public LP.WSC.Micro.MNP.API.ActivationService.OTPResponse SendOTP(LP.WSC.Micro.MNP.API.ActivationService.OTPRequest OTPRequest) {
+            return base.Channel.SendOTP(OTPRequest);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.OTPResponse> SendOTPAsync(LP.WSC.Micro.MNP.API.ActivationService.OTPRequest OTPRequest) {
+            return base.Channel.SendOTPAsync(OTPRequest);
+        }
+        
+        public LP.WSC.Micro.MNP.API.ActivationService.OTPResponse ValidateOTP(string OTP, string referanceNo, int OTPType) {
+            return base.Channel.ValidateOTP(OTP, referanceNo, OTPType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.OTPResponse> ValidateOTPAsync(string OTP, string referanceNo, int OTPType) {
+            return base.Channel.ValidateOTPAsync(OTP, referanceNo, OTPType);
+        }
+        
+        public bool IsIdTypeEligibleForAbsher(string idType) {
+            return base.Channel.IsIdTypeEligibleForAbsher(idType);
+        }
+        
+        public System.Threading.Tasks.Task<bool> IsIdTypeEligibleForAbsherAsync(string idType) {
+            return base.Channel.IsIdTypeEligibleForAbsherAsync(idType);
+        }
+        
+        public LP.WSC.Micro.MNP.API.ActivationService.TerminationResponse SIMTermination(LP.WSC.Micro.MNP.API.ActivationService.TerminationRequest terminationRequest) {
+            return base.Channel.SIMTermination(terminationRequest);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.TerminationResponse> SIMTerminationAsync(LP.WSC.Micro.MNP.API.ActivationService.TerminationRequest terminationRequest) {
+            return base.Channel.SIMTerminationAsync(terminationRequest);
+        }
+        
+        public LP.WSC.Micro.MNP.API.ActivationService.TerminationReasonModel[] GetTerminationReasonsList() {
+            return base.Channel.GetTerminationReasonsList();
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.TerminationReasonModel[]> GetTerminationReasonsListAsync() {
+            return base.Channel.GetTerminationReasonsListAsync();
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.MNP.API.ActivationService.ChangeActivationSubtypeInSematiResponse LP.WSC.Micro.MNP.API.ActivationService.IActivationService.ChangeActivationSubtypeInSemati(LP.WSC.Micro.MNP.API.ActivationService.ChangeActivationSubtypeInSematiRequest request) {
+            return base.Channel.ChangeActivationSubtypeInSemati(request);
+        }
+        
+        public string ChangeActivationSubtypeInSemati(string idNumber, string idTypeCode, string ActivationMSISDN, string CurrentMSISDN, string nationalityCode, out string ErrorMessage) {
+            LP.WSC.Micro.MNP.API.ActivationService.ChangeActivationSubtypeInSematiRequest inValue = new LP.WSC.Micro.MNP.API.ActivationService.ChangeActivationSubtypeInSematiRequest();
+            inValue.idNumber = idNumber;
+            inValue.idTypeCode = idTypeCode;
+            inValue.ActivationMSISDN = ActivationMSISDN;
+            inValue.CurrentMSISDN = CurrentMSISDN;
+            inValue.nationalityCode = nationalityCode;
+            LP.WSC.Micro.MNP.API.ActivationService.ChangeActivationSubtypeInSematiResponse retVal = ((LP.WSC.Micro.MNP.API.ActivationService.IActivationService)(this)).ChangeActivationSubtypeInSemati(inValue);
+            ErrorMessage = retVal.ErrorMessage;
+            return retVal.ChangeActivationSubtypeInSematiResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.ChangeActivationSubtypeInSematiResponse> ChangeActivationSubtypeInSematiAsync(LP.WSC.Micro.MNP.API.ActivationService.ChangeActivationSubtypeInSematiRequest request) {
+            return base.Channel.ChangeActivationSubtypeInSematiAsync(request);
+        }
+        
+        public LP.WSC.Micro.MNP.API.ActivationService.CustomerActivePlanDetailsResponse GetCustomerSubscriptionInfo(string MSISDN) {
+            return base.Channel.GetCustomerSubscriptionInfo(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.MNP.API.ActivationService.CustomerActivePlanDetailsResponse> GetCustomerSubscriptionInfoAsync(string MSISDN) {
+            return base.Channel.GetCustomerSubscriptionInfoAsync(MSISDN);
         }
     }
 }

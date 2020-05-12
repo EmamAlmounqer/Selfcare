@@ -20,6 +20,7 @@ namespace LP.WSC.DataAccess
         public string Action { get; set; }
         public string Screen { get; set; }
         public string ActionParams { get; set; }
+        public string ActionParamsMap { get; set; }
     
         public virtual RegistrationHomeScreenNotification RegistrationHomeScreenNotification { get; set; }
     }

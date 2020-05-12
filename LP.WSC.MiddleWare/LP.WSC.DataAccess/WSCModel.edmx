@@ -720,6 +720,15 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Amount" Type="int" Nullable="false" />
           <Property Name="PaymentTransactionId" Type="int" />
         </EntityType>
+        <EntityType Name="DeviceProperty">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Key" Type="varchar" MaxLength="50" />
+          <Property Name="Value" Type="varchar" MaxLength="50" />
+          <Property Name="DeviceId" Type="nvarchar" MaxLength="200" />
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+        </EntityType>
         <EntityType Name="DeviceRegistration">
           <Key>
             <PropertyRef Name="Id" />
@@ -916,6 +925,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Action" Type="nvarchar" MaxLength="250" />
           <Property Name="Screen" Type="nvarchar" MaxLength="100" />
           <Property Name="ActionParams" Type="nvarchar(max)" />
+          <Property Name="ActionParamsMap" Type="nvarchar(max)" />
         </EntityType>
         <EntityType Name="IDType">
           <Key>
@@ -1137,7 +1147,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="APIName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="APIName" Type="nvarchar(max)" Nullable="false" />
           <Property Name="ResponseStatusCode" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="UniqueDeviceId" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="SystemCallerId" Type="int" Nullable="false" />
@@ -3781,6 +3791,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="DeliveryTrackingStatus" EntityType="Self.DeliveryTrackingStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Denomination" EntityType="Self.Denomination" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DenominationLog" EntityType="Self.DenominationLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DeviceProperty" EntityType="Self.DeviceProperty" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeviceRegistration" EntityType="Self.DeviceRegistration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DocumentationPage" EntityType="Self.DocumentationPage" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DWH_Events" EntityType="Self.DWH_Events" Schema="dbo" store:Type="Tables" />
@@ -5173,6 +5184,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="HDPActivationArea" EntityType="WSCModel.HDPActivationArea" />
           <EntitySet Name="CustomerSearchedCountries" EntityType="WSCModel.CustomerSearchedCountries" />
           <EntitySet Name="UserCreditCard" EntityType="WSCModel.UserCreditCard" />
+          <EntitySet Name="DeviceProperty" EntityType="WSCModel.DeviceProperty" />
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -5937,6 +5949,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Screen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="RegistrationHomeScreenNotification" Relationship="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" FromRole="HomeScreenNotificationButton" ToRole="RegistrationHomeScreenNotification" />
           <Property Name="ActionParams" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ActionParamsMap" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="IDType">
           <Key>
@@ -8672,7 +8685,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="APIName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="APIName" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="ResponseStatusCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="UniqueDeviceId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="SystemCallerId" Type="Int32" Nullable="false" />
@@ -9189,6 +9202,15 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="IsDefaultForTopUp" Type="Boolean" Nullable="false" />
           <Property Name="IsDefultforRecurringPayment" Type="Boolean" />
           <Property Name="SupportRecurringPayment" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="DeviceProperty">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Key" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DeviceId" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
         </EntityType>
         </Schema>
     </edmx:ConceptualModels>
@@ -9958,6 +9980,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="HomeScreenNotificationButton">
             <EntityTypeMapping TypeName="WSCModel.HomeScreenNotificationButton">
               <MappingFragment StoreEntitySet="HomeScreenNotificationButton">
+                <ScalarProperty Name="ActionParamsMap" ColumnName="ActionParamsMap" />
                 <ScalarProperty Name="ActionParams" ColumnName="ActionParams" />
                 <ScalarProperty Name="Screen" ColumnName="Screen" />
                 <ScalarProperty Name="Action" ColumnName="Action" />
@@ -11707,6 +11730,16 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="CreditID" ColumnName="CreditID" />
                 <ScalarProperty Name="RegID" ColumnName="RegID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DeviceProperty">
+            <EntityTypeMapping TypeName="WSCModel.DeviceProperty">
+              <MappingFragment StoreEntitySet="DeviceProperty">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Key" ColumnName="Key" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

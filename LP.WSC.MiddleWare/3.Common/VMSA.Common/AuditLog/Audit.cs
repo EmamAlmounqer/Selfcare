@@ -66,7 +66,7 @@ namespace VMSA.Common.AuditLog
                     _applicationRequiresAuthentication = true;
                 }
                 _application = ConfigurationManager.AppSettings.Get("VMSA.Common.ErrorHandling.Audit.Application");
-                _headersToLog = ConfigurationManager.AppSettings.Get("VMSA.Common.ErrorHandling.Audit.HeadersToLog").Split(',').ToList();
+                _headersToLog = ConfigurationManager.AppSettings.Get("VMSA.Common.ErrorHandling.Audit.HeadersToLog").Split(',').ToList() ; 
             }
             catch (Exception ex)
             {

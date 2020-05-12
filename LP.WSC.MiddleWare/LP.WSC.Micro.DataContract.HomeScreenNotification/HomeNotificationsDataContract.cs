@@ -80,7 +80,11 @@ namespace LP.WSC.Micro.DataContract.HomeNotifications
         
 		[DataMember]
 		public string ActionParams { set; get; }
-	}
+
+        [DataMember]
+		public string ActionParamsMap { set; get; }
+        
+    }
 
 	public class HomeNotificationRequest
 	{

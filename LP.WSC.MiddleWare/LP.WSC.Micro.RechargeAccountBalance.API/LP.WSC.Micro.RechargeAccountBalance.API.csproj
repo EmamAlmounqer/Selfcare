@@ -199,6 +199,18 @@
     <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RechargeAccountBalance.API.ExternalApis.UsageHistoryResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Connected Services\ExternalApis\ExternalApis6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RechargeAccountBalance.API.ExternalApis.BookedNumberResponseV2.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RechargeAccountBalance.API.ExternalApis.CreditCardDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RechargeAccountBalance.API.ExternalApis.FatherAccountId.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\ExternalApis\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>

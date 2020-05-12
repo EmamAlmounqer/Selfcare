@@ -3619,7 +3619,7 @@ namespace LP.WSC.Micro.ExternalApis
                         servicepayment.IsConfirmed = true;
                         servicepayment.IsServiceDelivered = true;
 
-                        if (servicepayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.QuickRecharge)
+                        if (servicepayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.TopUp)
                         {
                             NotificationEngine notification = new NotificationEngine();
                             List<EventParam> parameterList = new List<EventParam>();
@@ -5513,7 +5513,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
 
         }
-
+        
     }
 }
 

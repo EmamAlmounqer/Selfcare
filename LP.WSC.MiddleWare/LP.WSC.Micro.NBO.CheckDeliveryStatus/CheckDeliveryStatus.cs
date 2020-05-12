@@ -186,56 +186,66 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
             }
         }
 
-        private void UpdateDeliveryRequest(int id, string status, int ETA = -1, bool IsCanceledByDriver = false, string DriverCancelationReason = "", int DriverCancelationReasonId = -1)
+        private bool UpdateDeliveryRequest(int id, string status, int ETA = -1, bool IsCanceledByDriver = false, string DriverCancelationReason = "", int DriverCancelationReasonId = -1)
         {
-            using (WSCEntities db = new WSCEntities())
+            try
             {
-                DeliveryRequest delivery = db.DeliveryRequest.FirstOrDefault(p => p.ID == id);
-                if (delivery != null)
+                using (WSCEntities db = new WSCEntities())
                 {
-                    if (delivery.DriverComingDateTime == null && delivery.DriverArrivingETA == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING.ToString().ToLower())
+                    DeliveryRequest delivery = db.DeliveryRequest.FirstOrDefault(p => p.ID == id);
+                    if (delivery != null)
                     {
-                        delivery.DriverComingDateTime = DateTime.Now;
-
-                        if (ETA > 0)
+                        if (delivery.DriverComingDateTime == null && delivery.DriverArrivingETA == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING.ToString().ToLower())
                         {
-                            delivery.DriverArrivingETA = DateTime.Now.AddSeconds(ETA);
+                            delivery.DriverComingDateTime = DateTime.Now;
+
+                            if (ETA > 0)
+                            {
+                                delivery.DriverArrivingETA = DateTime.Now.AddSeconds(ETA);
+                            }
+
+                            delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverComing;
                         }
-
-                        delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverComing;
-                    }
-                    if (delivery.DriverHereDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower())
-                    {
-                        delivery.DriverHereDateTime = DateTime.Now;
-                        delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverHere;
-
-                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryDriverArrived");
-                    }
-                    if (delivery.TripEndedDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
-                    {
-                        delivery.TripEndedDateTime = DateTime.Now;
-                        delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Closed;
-                        delivery.DeliveryClosingReason = (int)ClosingReason.ActivationDone;
-
-                        bool UserServesPayment = db.ServicePayment.Any(x => x.ID == delivery.ServicePaymentId && x.IsConfirmed == true && x.PaymentStatus == 4);
-                        if (delivery.AmountToCollect > 0 && !UserServesPayment) logPaymentRecord(delivery);
-                    }
-                    if (delivery.DriverCancelationTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && IsCanceledByDriver)
-                    {
-                        delivery.DriverCancelationTime = DateTime.Now;
-                        delivery.DeliveryClosingReason = (int)ClosingReason.CanceledByDriver;
-                        delivery.ClosedDateTime = DateTime.Now;
-                        delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Closed;
-                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryCancelledByDriver");
-                        if (!string.IsNullOrEmpty(DriverCancelationReason))
+                        if (delivery.DriverHereDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower())
                         {
-                            delivery.DriverCancelationReason = DriverCancelationReason;
-                            if (DriverCancelationReasonId != -1)
-                                delivery.DriverCancellationID = DriverCancelationReasonId;
+                            delivery.DriverHereDateTime = DateTime.Now;
+                            delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverHere;
+
+                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryDriverArrived");
                         }
+                        if (delivery.TripEndedDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
+                        {
+                            delivery.TripEndedDateTime = DateTime.Now;
+                            delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Closed;
+                            delivery.DeliveryClosingReason = (int)ClosingReason.ActivationDone;
+
+                            bool UserServesPayment = db.ServicePayment.Any(x => x.ID == delivery.ServicePaymentId && x.IsConfirmed == true && x.PaymentStatus == 4);
+                            if (delivery.AmountToCollect > 0 && !UserServesPayment) logPaymentRecord(delivery);
+                        }
+                        if (delivery.DriverCancelationTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && IsCanceledByDriver)
+                        {
+                            delivery.DriverCancelationTime = DateTime.Now;
+                            delivery.DeliveryClosingReason = (int)ClosingReason.CanceledByDriver;
+                            delivery.ClosedDateTime = DateTime.Now;
+                            delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Closed;
+                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryCancelledByDriver");
+                            if (!string.IsNullOrEmpty(DriverCancelationReason))
+                            {
+                                delivery.DriverCancelationReason = DriverCancelationReason;
+                                if (DriverCancelationReasonId != -1)
+                                    delivery.DriverCancellationID = DriverCancelationReasonId;
+                            }
+                        }
+                        db.SaveChanges();
+                        return true;
                     }
-                    db.SaveChanges();
+                    else return false;
                 }
+            }
+            catch (Exception ex)
+            {
+                 LP.WSC.Core.Logs.Logs.Error(ex, string.Format("Operation:{0} RegID:{1}", "UpdateDeliveryRequestInCheckStatus", id));
+                 return false;
             }
         }
 

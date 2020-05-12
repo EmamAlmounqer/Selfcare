@@ -38,6 +38,26 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
 
     [DataContract]
     [Serializable]
+    public class PayForEsimResponse : ReturnResponse
+    {
+        [DataMember]
+        public string Status { set; get; }
+
+        [DataMember]
+        public string HTML_ANSWER { get; set; }
+
+        [DataMember]
+        public string OrderID { get; set; }
+
+        [DataMember]
+        public string PAYPAL_REDIRECT_URL { get; set; }
+
+        [DataMember]
+        public string Note { get; set; }
+    }
+
+    [DataContract]
+    [Serializable]
     public class ConfirmRegisterCreditCardWithVerificationResult : ReturnResponse
     {
         [DataMember]
@@ -149,5 +169,14 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
         public string ExpiryDate { set; get; }
         [DataMember]
         public bool SupportRecurringPayment { set; get; }
+    }
+
+    public enum RechargServiceStatus
+    {
+        Initial = 1,
+        Waitingpaymentconfirmation = 2,
+        Confirmcharged = 3,
+        Failed = 4,
+        PaidNotCharged = 5,
     }
 }

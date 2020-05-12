@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.RegisterDevice.V2.API
         /// <param name="Token"></param>
         /// <param name="DeviceID"></param>
         /// <returns></returns>
-        public bool DeviceRegistration(string Token, string DeviceID)
+        public bool DeviceRegistration(string Token, string DeviceID, DeviceDetails DeviceDetails)
         {
             string ChannelID = "";
             if ((string)HttpClientContext.Get("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/ != null)
@@ -54,6 +54,53 @@ namespace LP.WSC.Micro.RegisterDevice.V2.API
                     userDevices = new UserDevices { IsActive = true, Token = Token, ID = DeviceID, RegID = regId, ChannelID = ChannelID, CreationDate = DateTime.Now };
                     db.UserDevices.Add(userDevices);
                     db.SaveChanges();
+
+                    if (DeviceDetails.adid != null && DeviceDetails.adid != string.Empty)
+                    {
+                        DeviceProperty deviceDetail = new DeviceProperty();
+                        deviceDetail.Key = "adid";
+                        deviceDetail.Value = DeviceDetails.adid;
+                        deviceDetail.DeviceId = userDevices.ID;
+                        db.DeviceProperty.Add(deviceDetail);
+                    }
+                    if (DeviceDetails.android_id != null && DeviceDetails.android_id != string.Empty)
+                    {
+                        DeviceProperty deviseDetail = new DeviceProperty();
+                        deviseDetail.Key = "android_id";
+                        deviseDetail.Value = DeviceDetails.android_id;
+                        deviseDetail.DeviceId = userDevices.ID;
+                        db.DeviceProperty.Add(deviseDetail);
+                    }
+
+                    if (DeviceDetails.IDFA != null && DeviceDetails.IDFA != string.Empty)
+                    {
+                        DeviceProperty deviseDetail = new DeviceProperty();
+                        deviseDetail.Key = "IDFA";
+                        deviseDetail.Value = DeviceDetails.IDFA;
+                        deviseDetail.DeviceId = userDevices.ID;
+                        db.DeviceProperty.Add(deviseDetail);
+                    }
+
+                    if (DeviceDetails.IDFV != null && DeviceDetails.IDFV != string.Empty)
+                    {
+                        DeviceProperty deviseDetail = new DeviceProperty();
+                        deviseDetail.Key = "IDFV";
+                        deviseDetail.Value = DeviceDetails.IDFV;
+                        deviseDetail.DeviceId = userDevices.ID;
+                        db.DeviceProperty.Add(deviseDetail);
+                    }
+
+                    if (DeviceDetails.gps_adid != null && DeviceDetails.gps_adid != string.Empty)
+                    {
+                        DeviceProperty deviseDetail = new DeviceProperty();
+                        deviseDetail.Key = "gps_adid";
+                        deviseDetail.Value = DeviceDetails.gps_adid;
+                        deviseDetail.DeviceId = userDevices.ID;
+                        db.DeviceProperty.Add(deviseDetail);
+                    }
+
+                    db.SaveChanges();
+
                     return UpdateCustomerPreferences(Token, DeviceID, ChannelID);
                 }
                 else
@@ -279,7 +326,7 @@ namespace LP.WSC.Micro.RegisterDevice.V2.API
             {
                 IOSTokenList = new List<string>();
                 IOSTokenList.Add(token);
-                return notification.UpdateCustomerPreferences(new NotificationContract.UpdateCustomerPreferencesRequest() { DeviceId = DeviceIdList, IOSToken = IOSTokenList, OperationType = "DeviceRegistration", /*SMSIsEnable = true, EmailIsEnable = true, InAppIsEnable = true, PushIsEnable = true,*/ userChannelPermission = new NotificationContract.UserChannelPermission(), WaitResponse=false });
+                return notification.UpdateCustomerPreferences(new NotificationContract.UpdateCustomerPreferencesRequest() { DeviceId = DeviceIdList, IOSToken = IOSTokenList, OperationType = "DeviceRegistration", /*SMSIsEnable = true, EmailIsEnable = true, InAppIsEnable = true, PushIsEnable = true,*/ userChannelPermission = new NotificationContract.UserChannelPermission(), WaitResponse = false });
             }
             else
             {

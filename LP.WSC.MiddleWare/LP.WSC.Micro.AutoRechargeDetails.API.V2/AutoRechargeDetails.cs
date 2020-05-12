@@ -638,7 +638,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
                                 int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(userCreditCard.CreditID);
                                 if (AllowedRecurringPayment != 0)
                                 {
-                                    HttpClientContext.Add("ResponseCode", "Payment Method Not Supporting the Recurring Payment");
+                                    HttpClientContext.Add("uniqueDeviceId", emailAddresss);
+                                    HttpClientContext.Add("ResponseCode", "CreditCardNotSupportRecurringPayment");
                                     itemThreshold.IsActive = 0;
                                     db.SaveChanges();
                                     responseCode = -16;
@@ -761,7 +762,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
                         }
                         else
                         {
-                            responseCode = -16;
+                            responseCode = -3;
                         }
                     }
                     else

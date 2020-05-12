@@ -69,8 +69,12 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
             return true;
         }
 
-        public void UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, int cancellationReasonID, bool CODAmountCollected)
+        public DataContact.DeliveryShipaCallBackService.booleanResult UpdateDeliveryRequest(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, int cancellationReasonID, bool CODAmountCollected)
         {
+            DataContact.DeliveryShipaCallBackService.booleanResult results = new DataContact.DeliveryShipaCallBackService.booleanResult();
+            try
+            {
+               
             DeliverBookingStatus RequestStatus = DeliverBookingStatus.DRIVER_COMING;
             if (status.ToLower() == "dropoff started")
                 RequestStatus = DeliverBookingStatus.DRIVER_COMING;
@@ -99,7 +103,8 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
 
                     if (deliveryrequest != null)
                     {
-                        if (deliveryrequest.DriverComingDateTime == null /*&& deliveryrequest.DriverArrivingETA == null*/ && RequestStatus.ToString().ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING.ToString().ToLower())
+                            deliveryrequest.RequestStatus = (int)RequestStatus;
+                            if (deliveryrequest.DriverComingDateTime == null /*&& deliveryrequest.DriverArrivingETA == null*/ && (int)RequestStatus == (int)CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING)
                         {
                             deliveryrequest.DriverComingDateTime = DateTime.Now;
 
@@ -110,7 +115,7 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
 
                             deliveryrequest.DeliveryStatusId = (int)DataContact.DeliveryShipaCallBackService.HomeDeliveryStatus.DriverComing;
                         }
-                        if (deliveryrequest.DriverHereDateTime == null && RequestStatus.ToString().ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower())
+                            if (deliveryrequest.DriverHereDateTime == null && (int)RequestStatus == (int)CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE)
                         {
                             deliveryrequest.DriverHereDateTime = DateTime.Now;
                             deliveryrequest.DeliveryStatusId = (int)DataContact.DeliveryShipaCallBackService.HomeDeliveryStatus.DriverHere;
@@ -121,7 +126,7 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
                             notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryDriverArrived").GetAwaiter().GetResult();
                             //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryDriverArrived");
                         }
-                        if (deliveryrequest.TripEndedDateTime == null && RequestStatus.ToString().ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
+                            if (deliveryrequest.TripEndedDateTime == null && (int)RequestStatus == (int)CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED)
                         {
                             deliveryrequest.TripEndedDateTime = DateTime.Now;
                             deliveryrequest.DeliveryStatusId = (int)DataContact.DeliveryShipaCallBackService.HomeDeliveryStatus.Closed;
@@ -149,8 +154,21 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
                             notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryCancelledByDriver").GetAwaiter().GetResult();
                         }
                         db.SaveChanges();
-                    //}
+                            results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return results;
+
+                        }
+                        
+                    }
+                    results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return results;
                 }
+                }
+            catch(Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.Error(ex, string.Format("Operation:{0} RegID:{1} Step:{2}", "opertion", "100", CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString()));
+                results.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return results;
             }
         }
 

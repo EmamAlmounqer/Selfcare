@@ -69,6 +69,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                 else if (responseCode == 31)
                     result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                else if (responseCode == 32)
+                    result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                 else
                     result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
             }
@@ -208,6 +210,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     result.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
                 else if (responseCode == 32)
                     result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
+                else if (responseCode == 33)
+                    result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                 else
                     result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             }

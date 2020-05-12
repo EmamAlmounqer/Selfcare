@@ -223,5 +223,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<HDPActivationArea> HDPActivationArea { get; set; }
         public virtual DbSet<CustomerSearchedCountries> CustomerSearchedCountries { get; set; }
         public virtual DbSet<UserCreditCard> UserCreditCard { get; set; }
+        public virtual DbSet<DeviceProperty> DeviceProperty { get; set; }
     }
 }

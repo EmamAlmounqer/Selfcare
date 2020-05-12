@@ -46,7 +46,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
                         {
                             foreach (HomeScreenNotificationButton item in userNotification.HomeScreenNotificationButton)
                             {
-                                Buttons.Add(new HomeNotificationButtons() { Action = item.Action, Screen = item.Screen, Text = item.Text, ActionParams = item.ActionParams });
+                                Buttons.Add(new HomeNotificationButtons() { Action = item.Action, Screen = item.Screen, Text = item.Text, ActionParams = item.ActionParams,ActionParamsMap=item.ActionParamsMap });
                             }
                            
                             if (Lang.ToLower() == "ar")

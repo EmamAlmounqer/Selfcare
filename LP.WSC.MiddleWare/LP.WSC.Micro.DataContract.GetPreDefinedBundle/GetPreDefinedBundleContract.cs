@@ -77,6 +77,8 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public string Unit { get; set; }
         [DataMember]
         public int PlanID { get; set; }
+        [DataMember]
+        public string ChargingType { get; set; }
     }
     public class SizeType
     {

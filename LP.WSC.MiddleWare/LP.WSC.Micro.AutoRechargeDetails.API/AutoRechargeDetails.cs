@@ -604,7 +604,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             if (AllowedRecurringPayment != 0)
                             {
                                 HttpClientContext.Add("uniqueDeviceId", emailAddresss);
-                                HttpClientContext.Add("ResponseCode", "Payment Method Not Supporting the Recurring Payment");
+                                HttpClientContext.Add("ResponseCode", "CreditCardNotSupportRecurringPayment");
                                 itemThreshold.IsActive = 0;
                                 db.SaveChanges();
                                 responseCode = -16;
@@ -798,7 +798,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 }
                 int RegId = (int)RegIdForMSISDN.RegId;
                 var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.RegId == RegId);
-
+                if(Booked_Numbers==null)
+                {
+                    resultFinal.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                }
                 // var checkMSISDNIfActive = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 var access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.RegID == FatherRegidInt);
                 if ((Booked_Numbers != null && access != null) || (Booked_Numbers != null && RegId == FatherRegidInt))
@@ -809,7 +812,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         resultFinal = new Scheduled()
                         {
                             Amount = (decimal)_threshold.Amount,
-                            MSISDN = MSISDN
+                            MSISDN = MSISDN,
+                            PaymentMethodId = _threshold.CardId ?? 0
 
 
                         };
@@ -822,7 +826,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         resultFinal = new Scheduled()
                         {
                             Amount = 0,
-                            MSISDN = MSISDN
+                            MSISDN = MSISDN,
+                            PaymentMethodId =  0
 
 
                         };

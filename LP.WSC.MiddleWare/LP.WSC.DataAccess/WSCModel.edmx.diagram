@@ -303,13 +303,9 @@
         <AssociationConnector Association="WSCModel.FK_CustomerPromoCodes_PromoCode" />
         <AssociationConnector Association="WSCModel.FK_PromoCode_PromoType" />
         <EntityTypeShape EntityType="WSCModel.ActivationModuleFulfuilments" Width="1.5" PointX="5.375" PointY="23.75" />
-        <EntityTypeShape EntityType="WSCModel.ActivationModuleDependency" Width="1.5" PointX="7.625" PointY="32.5" />
-        <AssociationConnector Association="WSCModel.FK_ActivationModuleDependency_ActivationModuleFulfuilments1" />
         <EntityTypeShape EntityType="WSCModel.CustomerEligibililty" Width="1.5" PointX="8.25" PointY="47.5" />
         <AssociationConnector Association="WSCModel.FK_CustomerEligibililty_CustomerEligibililty" />
         <AssociationConnector Association="WSCModel.FK_Registration_CustomerEligibililty" />
-        <EntityTypeShape EntityType="WSCModel.ModuleDialogues" Width="1.5" PointX="17.375" PointY="30.875" />
-        <AssociationConnector Association="WSCModel.FK_ActivationModuleDependency_ModuleDialogues" />
         <EntityTypeShape EntityType="WSCModel.DeliveryRequest" Width="1.5" PointX="18.75" PointY="54" />
         <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_DeliveryRequest_DeliveryRequest" />
@@ -325,6 +321,7 @@
         <EntityTypeShape EntityType="WSCModel.HDPActivationArea" Width="1.5" PointX="31.375" PointY="5.75" />
         <EntityTypeShape EntityType="WSCModel.CustomerSearchedCountries" Width="1.5" PointX="31.375" PointY="8.75" />
         <EntityTypeShape EntityType="WSCModel.UserCreditCard" Width="1.5" PointX="31.375" PointY="11.75" />
+        <EntityTypeShape EntityType="WSCModel.DeviceProperty" Width="1.5" PointX="31.375" PointY="15.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

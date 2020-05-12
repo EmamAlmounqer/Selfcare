@@ -50,31 +50,31 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                 var bookednumbersisactive = registrationTbl.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                 var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.PromotionID != null);
-                //if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.RefererCode)
-                //{
-                //    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                //}
-                //else if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.Recurring)
-                //{
-                //    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                //}
+                if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.RefererCode)
+                {
+                    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+                }
+                else if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.Recurring)
+                {
+                    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+                }
                 if (bookednumbersisactive != null)
                 {
                     HttpClientContext.Add("BookedNumber", bookednumbersisactive.BookedNumber);
-                    //if (registrationTbl.ChannelID.ToUpper() == "DST")
-                    //{
-                    //    if (bookednumbersisactive.PromotionID != null && bookednumbersisactive?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
-                    //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true);
-                    //    else
-                    //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true);
-                    //}
-                    //else
-                    //{
-                    //    if (bookednumbersisactive.PromotionID != null && bookednumbersisactive?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
-                    //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
-                    //    else
-                    //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
-                    //}
+                    if (registrationTbl.ChannelID.ToUpper() == "DST")
+                    {
+                        if (bookednumbersisactive.PromotionID != null && bookednumbersisactive?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
+                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true);
+                        else
+                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true);
+                    }
+                    else
+                    {
+                        if (bookednumbersisactive.PromotionID != null && bookednumbersisactive?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
+                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
+                        else
+                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
+                    }
                     responseCode = 13;
                     return commitResult;
                 }
@@ -128,11 +128,11 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                         if (booked_numbers.ReservationStatus == resType)
                         {
                             #region ----------------- if number is free committed directly --------------------
-                            //Commit(booked_numbers, db, out MSISDN);
-                            //if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
-                            //    GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
-                            //else
-                            //    GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
+                            Commit(booked_numbers, db, out MSISDN);
+                            if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
+                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
+                            else
+                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
                             responseCode = 0;
                             #endregion
                         }
@@ -144,34 +144,34 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                             if (booked_numbers.BookingStatus == 1)
                             {
                                 HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
-                                //if (registrationTbl.ChannelID.ToUpper() == "DST")
-                                //    if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
-                                //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true);
-                                //    else
-                                //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true);
-                                //else
-                                //{
-                                //    if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
-                                //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
-                                //    else
-                                //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
-                                //}
+                                if (registrationTbl.ChannelID.ToUpper() == "DST")
+                                    if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
+                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true);
+                                    else
+                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true);
+                                else
+                                {
+                                    if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
+                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
+                                    else
+                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
+                                }
                                 responseCode = 13;
                             }
                             else
                             {
-                                //if (registrationTbl.ChannelID.ToUpper() == "DST")
-                                //    if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
-                                //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true);
-                                //    else
-                                //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true);
-                                //else
-                                //{
-                                //    if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
-                                //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
-                                //    else
-                                //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
-                                //}
+                                if (registrationTbl.ChannelID.ToUpper() == "DST")
+                                    if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
+                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true);
+                                    else
+                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true);
+                                else
+                                {
+                                    if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
+                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
+                                    else
+                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
+                                }
                                 responseCode = 13;
                             }
                         }
@@ -221,14 +221,14 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                 booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regId && (((n.ReservationStatus == (int)ReservationType.initial || n.ReservationStatus == (int)ReservationType.commit) && n.BookingExpiryDate > DateTime.Now) || (n.ReservationStatus == (int)ReservationType.commit && n.BookingStatus == 1))).FirstOrDefault();
                 ExternalNumber = db.Booked_Numbers.Where(n => n.BookedNumber == externalNumber && n.RegId == regId && (n.ReservationStatus == (int)ReservationType.MNPInitial) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
                 UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                //if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.RefererCode)
-                //{
-                //    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(booked_numbers?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                //}
-                //else if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.Recurring)
-                //{
-                //    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(booked_numbers?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                //}
+                if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.RefererCode)
+                {
+                    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(booked_numbers?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+                }
+                else if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.Recurring)
+                {
+                    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(booked_numbers?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+                }
                 if (booked_numbers != null || ExternalNumber != null)
                 {
 
@@ -300,11 +300,11 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                             }
                             db.SaveChanges();
 
-                            //responseCode = 0;
-                            //if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
-                            //    GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
-                            //else
-                            //    GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
+                            responseCode = 0;
+                            if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
+                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
+                            else
+                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
 
                             #endregion
                         }

@@ -355,6 +355,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             _bookingCode = string.Empty;
             ReservationDate = string.Empty;
             DateTime InitialexpiryDate;
+            if (registration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now))
+            {
+                return responseCode = 6;
+            }
+
             string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
             NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);
             if (IsRandomNumber)
@@ -435,12 +440,12 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
             db.Booked_Numbers.Add(booked_numbers);
             Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == registration.ID);
-            if(UserRegistration.ProductCode==null) UserRegistration.ProductCode = "1";
+            if (UserRegistration.ProductCode == null) UserRegistration.ProductCode = "1";
 
             db.SaveChanges();
             //if ((numberResponse.Number.Category == (int)VanityLevelId.Gold || numberResponse.Number.Category == (int)VanityLevelId.Silver))
             //{
-              //  ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
+            //  ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
             //}
             var SavedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
 

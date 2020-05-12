@@ -34,6 +34,9 @@ namespace LP.WSC.Micro.Register.API
         {
             var UserAgent = HttpClientContext.Get("User-Agent");
             var Appversion = HttpClientContext.Get("Appversion");
+
+            HttpClientContext.Add("Virgin-Device-Id", DeviceID);
+            string VDeviceID = HttpClientContext.Get("Virgin-Device-Id");
             POPlanServices cleint = new POPlanServices();
             List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             Registration reg = new Registration();
@@ -43,7 +46,7 @@ namespace LP.WSC.Micro.Register.API
             Dictionary<string, string> customerDetails = new Dictionary<string, string>();
             customerDetails["UserAgent"] = UserAgent;
             customerDetails["Appversion"] = Appversion;
-            customerDetails["Email"] = Email;
+          customerDetails["Email"] = Email;
             using (WSCEntities db = new WSCEntities())
             {
                 try

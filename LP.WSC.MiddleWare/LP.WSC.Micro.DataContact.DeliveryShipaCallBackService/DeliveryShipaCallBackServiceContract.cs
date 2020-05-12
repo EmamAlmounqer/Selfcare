@@ -43,4 +43,10 @@ namespace LP.WSC.Micro.DataContact.DeliveryShipaCallBackService
         REJECTED_DUE_TO_BLACK_OUT,
         REJECTED_DUE_TO_NO_DRIVERS
     }
+
+    [Serializable]
+    [DataContract]
+    public class booleanResult : ReturnResponse
+    {
+    }
 }
