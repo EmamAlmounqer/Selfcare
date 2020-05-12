@@ -260,7 +260,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 return resultFinal;
             }
         }
-        public bool SetScheduleRechargeDetails(string MSISDN, decimal amount,int PaymentMethodId, out int response)
+        public bool SetScheduleRechargeDetails(string MSISDN, decimal amount, int PaymentMethodId, out int response)
         {
             NobillCustomerDetails NobillCustomerDetailsObj = new NobillCustomerDetails();
             //PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
@@ -316,11 +316,11 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     }
                     else
                     {
-                        CreditCardInformation = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.IsDefultforRecurringPayment==true);
+                        CreditCardInformation = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.IsDefultforRecurringPayment == true);
                     }
-                  
 
-                        var CheckThreshold = db.Threshold.Where(x => x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 3);
+
+                    var CheckThreshold = db.Threshold.Where(x => x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 3);
                     if (CheckThreshold == null)
                     {
                         if (amount == 0)
@@ -983,6 +983,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             paymentRequest.UID = bookednumber.Registration.AccountNumber;
                             paymentRequest.Channel = ChannelID;
                             paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+                            paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                            paymentRequest.COM = Services.OneTimeRecharge.ToString();
 
                             paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
                             if (Convert.ToInt32(paymentresponse.Status) == -100)
@@ -1015,6 +1017,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
                             };
                             db.ServicePayment.Add(servicepayment);
+                            oneTimeRechargeByCardLog.ServicePayment = servicepayment;
                             db.SaveChanges();
 
                             return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
@@ -1051,6 +1054,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             paymentRequest.Channel = ChannelID;
                             paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                             paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString();
+                            paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                            paymentRequest.COM = Services.OneTimeRecharge.ToString();
 
                             paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
 
@@ -1083,7 +1088,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 PaymentStatus = (int)Core.Utilites.PaymentStatus.Initiated
 
                             };
+
                             db.ServicePayment.Add(servicepayment);
+                            oneTimeRechargeByCardLog.ServicePayment = servicepayment;
                             db.SaveChanges();
                             return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
                         }
@@ -1134,6 +1141,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
                         }
                     }
+                    db.SaveChanges();
                 }
                 responseCode = 0;
                 return true;

@@ -2865,12 +2865,12 @@ namespace LP.WSC.Micro.ExternalApis
 
                                     // auto-recharge is there, check if the customer card support offline payment
 
-                                    if (userCreditCardDetails.CreditCardBlockedMethodID == 2)
-                                    {
-                                        // send doesn't support offline notification (DKN-70)
-                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10SAR.OfflinePaymentNotSupported");
-                                        return returnParam;
-                                    }
+                                    //if (userCreditCardDetails.CreditCardBlockedMethodID == 2)
+                                    //{
+                                    //    // send doesn't support offline notification (DKN-70)
+                                    //    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10SAR.OfflinePaymentNotSupported");
+                                    //    return returnParam;
+                                    //}
 
                                     //do auto recharge
                                     bool isSuccessPayment = false;

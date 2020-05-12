@@ -1666,6 +1666,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
 
 
+
                     if (paymentAmount <= 0 || isPlanPaid || paymentRequest.PaymentMethodID != eMethodID.AUTH_WITH_PAYMENT)
                     {
                         paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.REGISTER_APPLEPAY.ToString();

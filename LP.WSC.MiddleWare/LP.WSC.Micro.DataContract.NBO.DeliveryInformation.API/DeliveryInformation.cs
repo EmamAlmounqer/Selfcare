@@ -209,6 +209,19 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         if (TrackInformationResponseobj.code == "BK-0015")
                             TripInformationResponseobj = Client.GetTripInformation(deliveryBookingID, regId);
 
+                        if (deliveryRequest.DriverName != TrackInformationResponseobj.driver_details.driver_name)
+                        {
+                            deliveryRequest.DriverName = TrackInformationResponseobj.driver_details.driver_name;
+                            deliveryRequest.DriverPhoneNumber = TrackInformationResponseobj.driver_details.driver_number;
+                            deliveryRequest.DriverImageURL = TrackInformationResponseobj.driver_details.driver_picture;
+
+                            deliveryRequest.VehicleColor = TrackInformationResponseobj.vehicle_details.color;
+                            deliveryRequest.VehicleMake = TrackInformationResponseobj.vehicle_details.make;
+                            deliveryRequest.VehiclePlateNumber = TrackInformationResponseobj.vehicle_details.license_plate;
+                            deliveryRequest.VehicleModel = TrackInformationResponseobj.vehicle_details.model;
+                        }
+                        db.SaveChanges();
+
                     }
                     else
                     {
@@ -498,8 +511,8 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                     if (status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
                     {
                         //---------------------------------------------New COD part ------------------------------------------------------------------
-                        bool UserServesPayment = db.ServicePayment.Any(x => x.ID == delivery.ServicePaymentId && x.IsConfirmed==true && x.PaymentStatus==4);
-                        if (delivery.AmountToCollect > 0 && !UserServesPayment ) logPaymentRecord(delivery);
+                        bool UserServesPayment = db.ServicePayment.Any(x => x.ID == delivery.ServicePaymentId && x.IsConfirmed == true && x.PaymentStatus == 4);
+                        if (delivery.AmountToCollect > 0 && !UserServesPayment) logPaymentRecord(delivery);
                         //-----------------------------------------------------------------------------------------------------------------------------
                     }
                     if (delivery.DriverCancelationTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && IsCanceledByDriver)
@@ -707,7 +720,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             IsConfirmed = true,
                             IsServiceDelivered = true,
                             PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed,
-                           
+
                         };
                         db.ServicePayment.Add(servicePayment);
                         DeliveryRequest userdeliveryRequest = db.DeliveryRequest.FirstOrDefault(x => x.ID == delivery.ID);
@@ -720,7 +733,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             {
                                 savedPlan.ServicePayment = servicePayment;
                                 number.ServicePayment = servicePayment;
-                               
+
                                 var vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == number.VanityLevelId);
                                 string commitPeriod = "";
                                 commitPeriod = vanitylevels.CommitPeriod;

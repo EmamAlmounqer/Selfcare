@@ -1058,6 +1058,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     {
                         if (servicepayment != null)
                         {
+                            decimal AmountWithoutVAT = servicepayment.Amount / (1 + VATAmount) ?? 0;
+
                             if (!servicepayment.IsServiceDelivered /*|| servicepayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithRecharge*/)
                             {
                                 var payment = paymentgateway.GetPaymentTransactionById(paymentTransactionId);
@@ -1077,7 +1079,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
 
 
-                                    decimal AmountWithoutVAT = servicepayment.Amount / (1 + VATAmount) ?? 0;
+
                                     onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
                                     //var serverPaymentRecord = db.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == paymentTransactionId);
                                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicepayment.RegId && x.BookedNumber == servicepayment.MSISDN);
@@ -1112,21 +1114,25 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                     //}
                                     //else
                                     //{
-                                    List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = AmountWithoutVAT.ToString() });
+
+                                    //}
+                                    db.SaveChanges();
+
+                                    List<LP.WSC.Core.Utilites.EventParam> param = new List<LP.WSC.Core.Utilites.EventParam>();
+                                    param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "Amount", Value = AmountWithoutVAT.ToString() });
                                     // param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "SonMSISDN", Value = MSISDN });
-                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = servicepayment.MSISDN });
+                                    param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "MSISDN", Value = servicepayment.MSISDN });
                                     // param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
-                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TopUpType", Value = "ONE-OFF-Web" });
+                                    param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "TopUpType", Value = "ONE-OFF-Web" });
                                     HttpClientContext.Add("OnlineTopUPOneOff", param);
                                     HttpClientContext.Add("ResponseCode", "Recharge");
                                     ResponseCode = HttpClientContext.Get("ResponseCode");
-                                    if (!string.IsNullOrEmpty(HttpClientContext.Get("OnlineTopUP")))
-                                        postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<Core.Utilites.EventParam>>("OnlineTopUP"));
+                                    HttpClientContext.Add("ResponseCode", "Recharge");
 
-                                    Task.Run(async () => await CommonUtilites.CallNotification("AccountBalance/OnlineTopUPOneOff", postEventData, userReg.Email, ResponseCode));
-                                    //}
-                                    db.SaveChanges();
+                                    postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<Core.Utilites.EventParam>>("OnlineTopUPOneOff"));
+
+                                    Task.Run(async () => await CommonUtilites.CallNotification("AccountBalance/OnlineTopUPOneOff", postEventData, servicepayment.MSISDN, ResponseCode));
+
                                     return true;
                                 }
 
@@ -1144,9 +1150,26 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             }
                             else
                             {
+
+                                List<LP.WSC.Core.Utilites.EventParam> param = new List<LP.WSC.Core.Utilites.EventParam>();
+                                param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "Amount", Value = AmountWithoutVAT.ToString() });
+                                // param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "SonMSISDN", Value = MSISDN });
+                                param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "MSISDN", Value = servicepayment.MSISDN });
+                                // param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
+                                param.Add(new LP.WSC.Core.Utilites.EventParam { Name = "TopUpType", Value = "ONE-OFF-Web" });
+                                HttpClientContext.Add("OnlineTopUPOneOff", param);
+                                HttpClientContext.Add("ResponseCode", "Recharge");
+                                ResponseCode = HttpClientContext.Get("ResponseCode");
+                                HttpClientContext.Add("ResponseCode", "Recharge");
+
+                                postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<Core.Utilites.EventParam>>("OnlineTopUPOneOff"));
+
+                                Task.Run(async () => await CommonUtilites.CallNotification("AccountBalance/OnlineTopUPOneOff", postEventData, servicepayment.MSISDN, ResponseCode));
+
                                 responseCode = 0;
                                 return true;
                             }
+
 
                         }
                         else

@@ -373,6 +373,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
 
 
                     PaymentRequest paymentRequest = new PaymentRequest();
+
                     paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
                     paymentRequest.Apple_Data = apple_data;
                     paymentRequest.Apple_Signature = apple_signature;
@@ -676,6 +677,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V3
                                 recharge.Status = 3;
                             }
                         }
+                        db.SaveChanges();
                     }
                 }
                 responseCode = 0;
