@@ -1330,13 +1330,13 @@ namespace LP.WSC.Micro.ExternalApis
                         db.SaveChanges();
 
                     }
-                    //---------------------------------------Duble check to hide the Cancel And Expired number for the Account if it is the First Activation ---------------------
-                    //Boolean UserActiveBookedNumbers = db.Booked_Numbers.Any(x => x.RegId == number.RegId && x.BookingStatus == 1 && x.ReservationStatus != (int)ReservationType.Termination);
-                    //if (!UserActiveBookedNumbers)
-                    //{
-                    //    List<Booked_Numbers> UserExpiredAndCanceledNumbers = db.Booked_Numbers.Where(x => x.RegId == number.RegId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel)).ToList();
-                    //    UserExpiredAndCanceledNumbers.ForEach(z => z.IsHidden = true);
-                    //}
+                    //---------------------------------------Double check to hide the Cancel And Expired number for the Account if it is the First Activation ---------------------
+                    Boolean UserActiveBookedNumbers = db.Booked_Numbers.Any(x => x.RegId == number.RegId && x.BookingStatus == 1 && x.ReservationStatus != (int)ReservationType.Termination);
+                    if (!UserActiveBookedNumbers)
+                    {
+                        List<Booked_Numbers> UserExpiredAndCanceledNumbers = db.Booked_Numbers.Where(x => x.RegId == number.RegId && (x.ReservationStatus == (int)ReservationType.cancel || x.ReservationStatus == (int)ReservationType.autoCancel)).ToList();
+                        UserExpiredAndCanceledNumbers.ForEach(z => z.IsHidden = true);
+                    }
                     if (!number.IsMNP)
                         number.BookingStatus = 1;
                     else number.MNPStatusID = (int)eMNPStatus.Submitted;

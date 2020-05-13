@@ -337,19 +337,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             string TestPhoneNumber = System.Configuration.ConfigurationManager.AppSettings["TestPhoneNumber"];
 
             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-            //List<string> strList = WhiteListNumber.Split(',').ToList();
-            //if (strList != null)
-            //{
-            //    string items = strList.Find(item => item == MSISDN);
-            //    if (items == null)
-            //    {
-            //        if (!string.IsNullOrWhiteSpace(TestPhoneNumber))
-            //        {
-            //            MSISDN = TestPhoneNumber;
-            //        }
-            //    }
-            //}
-
+           
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
 

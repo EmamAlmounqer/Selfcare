@@ -1901,6 +1901,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             string comment = null;
             string userIp = "10.10.10.10";
             bool IfSubAccount = false;
+
             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
             string emailAddresss = ClientContext.Instance["Email"];
             Booked_Numbers bookednumber = new Booked_Numbers();
@@ -1923,12 +1924,12 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     }
                     else
                     {
-                        bookednumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                        bookednumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit) && p.BookingStatus == 0);
                         if (bookednumber.RegId != RegId)
                         {
-                            bool AccessDetails = db.Access.Any(x => x.BookedNumberID == bookednumber.ID && x.RegID == RegId);
+                            IfSubAccount = db.Access.Any(x => x.BookedNumberID == bookednumber.ID && x.RegID == RegId);
 
-                            if (!AccessDetails)
+                            if (!IfSubAccount)
                             {
                                 responseCode = 33;
                                 return paymentonetimeresults;
@@ -1943,30 +1944,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     decimal EsimSIMVATAmount = Math.Ceiling(((EsimSIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                     decimal SIMCostVatIncluded = Math.Ceiling((EsimSIMFinalCost + EsimSIMVATAmount) * multiplier) / multiplier;
 
-                    //UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == 1);
-                    //if (userCreditCard == null)
-                    //{
-                    //    responseCode = 25;
-                    //    return paymentonetimeresults;
-                    //}
-                    //if (paymentgateway.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID) != 3)
-                    //{
-                    //    responseCode = 26;
-                    //    return paymentonetimeresults;
-                    //}
-                    //if (paymentsmanagement.CheckPendingPayments((int)Services.OneTimeRecharge, regId, true))
-                    //{
-                    //    responseCode = 31;
-                    //    return paymentonetimeresults;
-                    //}
+
 
                     var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
                     var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
                     int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                    var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                    var RegIdHaveAcsses = db.Access.FirstOrDefault(x => x.RegID == RegId && x.BookedNumberID == RegIdForMSISDN.ID);
 
-                    if (RegId == RegIdForMSISDN.RegId)
+
+                    if (RegId == bookednumber.RegId)
                     {
                         PaymentRequest paymentRequest = new PaymentRequest();
                         paymentRequest.Apple_Header = new AppleHeader();
@@ -1989,7 +1974,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                         paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
 
-                        paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                        paymentresponse = paymentgateway.Pay(paymentRequest, bookednumber.BookedNumber);
                         if (Convert.ToInt32(paymentresponse.Status) == -100)
                         {
                             responseCode = 27;
@@ -2008,7 +1993,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         var servicepayment = new ServicePayment
                         {
                             ServiceId = (int)Core.Utilites.Services.EsimPayment,
-                            MSISDN = MSISDN,
+                            MSISDN = bookednumber.BookedNumber,
                             PaymentTransactionId = paymentresponse.PaymentTransactionsId,
                             Amount = SIMCostVatIncluded,
                             ChannelId = ChannelID,
@@ -2034,7 +2019,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                         return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
                     }
-                    else if (RegID != RegIdForMSISDN.RegId && RegIdHaveAcsses != null)
+                    else if (RegID != bookednumber.RegId && IfSubAccount)
                     {
                         var FatherMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
                         string CRMAccountNumber;
@@ -2046,9 +2031,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         {
                             CRMAccountNumber = bookednumber.CRMAccountID;
                         }
-
-                        //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
+                        
                         PaymentRequest paymentRequest = new PaymentRequest();
+                        paymentRequest.Apple_Header = new AppleHeader();
+                        paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
                         paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
                         paymentRequest.Apple_Data = apple_data;
                         paymentRequest.Apple_Signature = apple_signature;
@@ -2058,7 +2044,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         paymentRequest.Apple_PaymentMethod.apple_displayName = apple_displayName;
                         paymentRequest.Apple_PaymentMethod.apple_network = apple_network;
                         paymentRequest.Apple_PaymentMethod.apple_type = apple_type;
-                        //paymentRequest.Apple_PaymentMethod = Payment_type;
                         paymentRequest.Items = lstpaymentForSubAccont.ToArray();
                         paymentRequest.EmailAddresss = emailAddresss;
                         paymentRequest.UserIp = userIp;
@@ -2068,7 +2053,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString();
                         paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
 
-                        paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                        paymentresponse = paymentgateway.Pay(paymentRequest, bookednumber.BookedNumber);
 
                         if (Convert.ToInt32(paymentresponse.Status) == -100)
                         {
@@ -2088,7 +2073,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         var servicepayment = new ServicePayment
                         {
                             ServiceId = (int)Core.Utilites.Services.EsimPayment,
-                            MSISDN = MSISDN,
+                            MSISDN = bookednumber.BookedNumber,
                             PaymentTransactionId = paymentresponse.PaymentTransactionsId,
                             Amount = SIMCostVatIncluded,
                             ChannelId = ChannelID,
@@ -2142,7 +2127,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             {
                 if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
                 {
-                    
+
                     if (result?.Acquirer_Response_Code != "00")
                     {
                         responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(result.Acquirer_Response_Code);

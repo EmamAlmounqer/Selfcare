@@ -12,6 +12,7 @@ using System.IO;
 using LP.WSC.Core.POPlanServices;
 using System.Runtime.Remoting.Messaging;
 using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.SecurityManagement;
 
 namespace LP.WSC.Micro.CheckEmail.API
 {
@@ -79,10 +80,10 @@ namespace LP.WSC.Micro.CheckEmail.API
                     {
                         status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                     }
-                    
 
-                   //------------------------------Check if primary terminated And Account Had Anouther number 
-                   else if (db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination )) && db.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit &&y.BookingStatus==1)))
+
+                    //------------------------------Check if primary terminated And Account Had Anouther number 
+                    else if (db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && db.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1)))
                     {
                         status = (new ValidationMsg())[ResponseCode.PrimayTermienatedAndhadAnotherActiveNumber].Result;
                     }
@@ -348,6 +349,39 @@ namespace LP.WSC.Micro.CheckEmail.API
             checkmsisdnresp.Status.Name = status.IsSuccess ? status.SuccessMessage : status.ErrorMessage;
             checkmsisdnresp.Status.Email = email;
             return checkmsisdnresp;
+        }
+
+        public CheckCredentialsResponse Credentials(string email, string password)
+        {
+            CheckCredentialsResponse Results = new CheckCredentialsResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration UserDetails = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
+                if (UserDetails != null)
+                {
+                    if ((string.IsNullOrWhiteSpace(UserDetails.Password)))
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
+                        return Results;
+                    }
+                    if (UserDetails.Password != CommonSecurity.EncryptPassword(password))
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.WrongUserNameOrPassword].Result;
+                        return Results;
+                    }
+                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Results;
+                }
+                else
+                {
+                    Results.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                    return Results;
+                }
+
+            }
+
+
+
         }
     }
     internal class APIResponse

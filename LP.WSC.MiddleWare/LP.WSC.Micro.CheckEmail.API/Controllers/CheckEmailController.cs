@@ -294,11 +294,10 @@ namespace LP.WSC.Micro.CheckEmail.API.Controllers
                 {
                     using (CheckEmailOpreation checkEmailOpreation = new CheckEmailOpreation())
                     {
-                       // returnParam = checkEmailOpreation.CheckEmail(email);
+                        returnParam = checkEmailOpreation.Credentials(email, password);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CheckCredentials");
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                       
                     }
                 }
                 catch (FaultException ex)

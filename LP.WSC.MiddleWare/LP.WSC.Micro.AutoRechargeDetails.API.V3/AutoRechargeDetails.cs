@@ -12,7 +12,8 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using System.Configuration;
 using LP.Core.Utilities.Logging;
-
+using RestSharp;
+using LP.WSC.Micro.DataContact.RegisterCCWVerify;
 
 namespace LP.WSC.Micro.AutoRechargeDetails.API
 {
@@ -616,7 +617,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         }
                     }
                     var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Automatic_Recharge_From_Card);
-                    const int WaitingpaymentconfirmationThresholdRecord = (int)RechargServiceStatus.Waitingpaymentconfirmation;
+                    const int WaitingpaymentconfirmationThresholdRecord = (int)DataContract.AutoRechargeDetails.RechargServiceStatus.Waitingpaymentconfirmation;
                     // if(paymentTypeId == 3)
                     // {
                     //     var Access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID);
@@ -707,8 +708,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                                 if (accountAdjustment == 0)
                                                 {
                                                     obj.IsServiceDelivered = true;
-                                                    itemThreshold.Status = (int)RechargServiceStatus.Confirmcharged;
-                                                    thresholdTransaction.StatusId = (int)RechargServiceStatus.Confirmcharged;
+                                                    itemThreshold.Status = (int)DataContract.AutoRechargeDetails.RechargServiceStatus.Confirmcharged;
+                                                    thresholdTransaction.StatusId = (int)DataContract.AutoRechargeDetails.RechargServiceStatus.Confirmcharged;
                                                     db.SaveChanges();
                                                     responseCode = 0;
                                                     operationStatus = true;
@@ -717,8 +718,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                                 else
                                                 {
                                                     obj.IsServiceDelivered = false;
-                                                    thresholdTransaction.StatusId = (int)RechargServiceStatus.PaidNotCharged;
-                                                    itemThreshold.Status = (int)RechargServiceStatus.PaidNotCharged;
+                                                    thresholdTransaction.StatusId = (int)DataContract.AutoRechargeDetails.RechargServiceStatus.PaidNotCharged;
+                                                    itemThreshold.Status = (int)DataContract.AutoRechargeDetails.RechargServiceStatus.PaidNotCharged;
                                                     db.SaveChanges();
                                                     responseCode = -6;
                                                 }
@@ -727,8 +728,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                             else if (paymentresponse.Status.Equals("0", StringComparison.OrdinalIgnoreCase))
                                             {
                                                 obj.IsServiceDelivered = false;
-                                                itemThreshold.Status = (int)RechargServiceStatus.Failed;
-                                                thresholdTransaction.StatusId = (int)RechargServiceStatus.Failed;
+                                                itemThreshold.Status = (int)DataContract.AutoRechargeDetails.RechargServiceStatus.Failed;
+                                                thresholdTransaction.StatusId = (int)DataContract.AutoRechargeDetails.RechargServiceStatus.Failed;
                                                 db.SaveChanges();
                                                 responseCode = -7;
                                             }
@@ -792,7 +793,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 ThresholdId = thresholdId,
                 PaymentTransactionId = transId,
                 CreationDate = DateTime.Now,
-                StatusId = (int)RechargServiceStatus.Initial,
+                StatusId = (int)DataContract.AutoRechargeDetails.RechargServiceStatus.Initial,
                 CheckPaymentDate = DateTime.Now,
             };
             db.ThresholdTransaction.Add(thresholdTransaction);
@@ -931,30 +932,13 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             CreationDate = DateTime.Now,
                             Amount = Convert.ToInt16(TopupAmount),
                             MSISDN = MSISDN,
-                            Status = (int)RechargServiceStatus.Initial,
+                            Status = (int)DataContract.AutoRechargeDetails.RechargServiceStatus.Initial,
                             CheckPaymentDate = DateTime.Now,
                         };
                         db.OneTimeRechargeByCardLog.Add(oneTimeRechargeByCardLog);
                         db.SaveChanges();
 
                         decimal AmountWithVat = TopupAmount + (TopupAmount * VATAmount);
-
-                        //UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == 1);
-                        //if (userCreditCard == null)
-                        //{
-                        //    responseCode = 25;
-                        //    return paymentonetimeresults;
-                        //}
-                        //if (paymentgateway.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID) != 3)
-                        //{
-                        //    responseCode = 26;
-                        //    return paymentonetimeresults;
-                        //}
-                        //if (paymentsmanagement.CheckPendingPayments((int)Services.OneTimeRecharge, regId, true))
-                        //{
-                        //    responseCode = 31;
-                        //    return paymentonetimeresults;
-                        //}
 
                         var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
                         var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
@@ -976,7 +960,6 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             paymentRequest.Apple_PaymentMethod.apple_displayName = apple_displayName;
                             paymentRequest.Apple_PaymentMethod.apple_network = apple_network;
                             paymentRequest.Apple_PaymentMethod.apple_type = apple_type;
-                            //paymentRequest.Apple_PaymentMethod = Payment_type;
                             paymentRequest.Items = lstpayment.ToArray();
                             paymentRequest.EmailAddresss = emailAddresss;
                             paymentRequest.UserIp = userIp;
@@ -1020,7 +1003,42 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             oneTimeRechargeByCardLog.ServicePayment = servicepayment;
                             db.SaveChanges();
 
-                            return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
+                            if (ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode))
+                            {
+                                RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
+                                RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
+                                PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                PaymentMethodsRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                PaymentMethodsRequest.AddHeader("Content-Type", "application/json");
+                                PaymentMethodsRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                                PaymentMethodsRequest.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                                PaymentMethodsRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                PaymentMethodsRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                PaymentMethodsRequest.AddParameter("MSISDN", null, ParameterType.QueryString);
+                                PaymentMethodsRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                                IRestResponse ConfirmationResponse = PaymentMethodsClient.Execute(PaymentMethodsRequest);
+                                if (ConfirmationResponse.IsSuccessful)
+                                {
+                                    var Results = Newtonsoft.Json.JsonConvert.DeserializeObject<PaymentMethodsResponse>(ConfirmationResponse.Content);
+                                    var ApplePay = Results.PaymentMethods.FirstOrDefault(x => x.method == ePaymentTypes.ApplePay.ToString());
+
+                                    if (ApplePay != null)
+                                    {
+                                        List<UserCreditCard> UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).ToList();
+                                        UserPaymentMethod.ForEach(x => x.IsDefaultForTopUp = false);
+                                        UserCreditCard ApplePayCard = UserPaymentMethod.FirstOrDefault(x => x.CreditID == ApplePay.Id);
+                                        ApplePayCard.IsDefaultForTopUp = true;
+                                        db.SaveChanges();
+                                    }
+
+                                }
+                                return true;
+                            }
+                            else
+                            {
+                                return false;
+                            }
                         }
                         else if (regId != RegIdForMSISDN.RegId && RegIdHaveAcsses != null)
                         {
@@ -1046,7 +1064,6 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             paymentRequest.Apple_PaymentMethod.apple_displayName = apple_displayName;
                             paymentRequest.Apple_PaymentMethod.apple_network = apple_network;
                             paymentRequest.Apple_PaymentMethod.apple_type = apple_type;
-                            //paymentRequest.Apple_PaymentMethod = Payment_type;
                             paymentRequest.Items = lstpaymentForSubAccont.ToArray();
                             paymentRequest.EmailAddresss = emailAddresss;
                             paymentRequest.UserIp = userIp;
@@ -1092,7 +1109,44 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             db.ServicePayment.Add(servicepayment);
                             oneTimeRechargeByCardLog.ServicePayment = servicepayment;
                             db.SaveChanges();
-                            return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
+                            //return ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);
+                            if (ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode))
+                            {
+                                RestClient PaymentMethodsClient = new RestClient(ConfigurationManager.AppSettings["SCAPICreditCardURL"]);
+                                RestRequest PaymentMethodsRequest = new RestRequest(ConfigurationManager.AppSettings["UserPaymentMethodsURL"], Method.GET);
+                                PaymentMethodsRequest.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                PaymentMethodsRequest.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                PaymentMethodsRequest.AddHeader("Content-Type", "application/json");
+                                PaymentMethodsRequest.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                                PaymentMethodsRequest.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                                PaymentMethodsRequest.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                PaymentMethodsRequest.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                PaymentMethodsRequest.AddParameter("MSISDN", null, ParameterType.QueryString);
+                                PaymentMethodsRequest.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                                IRestResponse ConfirmationResponse = PaymentMethodsClient.Execute(PaymentMethodsRequest);
+                                if (ConfirmationResponse.IsSuccessful)
+                                {
+                                    var Results = Newtonsoft.Json.JsonConvert.DeserializeObject<PaymentMethodsResponse>(ConfirmationResponse.Content);
+                                    var ApplePay = Results.PaymentMethods.FirstOrDefault(x => x.method == ePaymentTypes.ApplePay.ToString());
+
+                                    if (ApplePay != null)
+                                    {
+                                        List<UserCreditCard> UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).ToList();
+                                        UserPaymentMethod.ForEach(x => x.IsDefaultForTopUp = false);
+                                        UserCreditCard ApplePayCard = UserPaymentMethod.FirstOrDefault(x => x.CreditID == ApplePay.Id);
+                                        ApplePayCard.IsDefaultForTopUp = true;
+                                        db.SaveChanges();
+                                    }
+
+                                }
+                                return true;
+                            }
+                            else
+                            {
+                                return false;
+                            }
+
                         }
                     }
                     else
@@ -1125,9 +1179,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     if (servicepayment != null)
                     {
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
-
                         RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
-                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge )
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
                             rechargeaccountbalance.ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
 
                         if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment)
@@ -1140,6 +1193,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 recharge.Status = 3;
                             }
                         }
+
+
+
                     }
                     db.SaveChanges();
                 }
