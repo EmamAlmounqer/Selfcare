@@ -2700,6 +2700,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
         public GetOnboardingFulfillmentsResponse GetOnboardingFulfillments(string email, out int result)
         {
+            double DAmount = 0;
             List<string> Promotions = new List<string>();
             PromoForLater userPromo = new PromoForLater();
             PromoCode UserPromoCode = new PromoCode();
@@ -2737,7 +2738,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 UserPaymentDetails = db.ServicePayment.FirstOrDefault(x => x.RegId == UserRegistrationDetails.ID /*&& x.PaymentStatus == 4*/ && x.IsConfirmed == true);
                 SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.IsValid == true);
                 userPromo = db.PromoForLater.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID);
-                UserActiveOTP = db.Verification.Where(x => x.RegID == UserRegistrationDetails.ID && x.ExpiryDate >= DateTime.Now).ToList();
+                UserActiveOTP = db.Verification.Where(x => x.RegID == UserRegistrationDetails.ID && x.ExpiryDate >= DateTime.Now && x.Status==1).ToList();
 
                 if (UserBookedNumbers != null) UserActiveOTPWithMSISDN = db.VerificationOTP.Where(x => x.MSISDN == UserBookedNumbers.BookedNumber && x.ExpiryDate >= DateTime.Now).ToList();
                 //if(userPromo!=null)
@@ -2827,7 +2828,8 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                     Payment.OnboardingItemType = "Payment";
                     Payment.Key = null;
-                    double DAmount = (double)UserPaymentDetails?.Amount;
+                    if(UserPaymentDetails?.Amount!=null)  DAmount = (double)UserPaymentDetails?.Amount;
+
                     Payment.ExtraData = new Dictionary<string, string>() { { "Amount", string.Format("{0:0.00}", DAmount) + " " + "SAR" ?? null }, { "Payment Date", UserPaymentDetails.CreationDate.ToString() ?? null } };
                     Payment.IsFulfilled = true;
                     Results.Fulfilments.Add(Payment);
@@ -2889,7 +2891,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     ActiveOTP.Key = null;
                     ActiveOTP.ExtraData = new Dictionary<string, string>();
 
-                    foreach (var OTP in UserActiveOTP)
+                    foreach (var OTP in UserActiveOTP.OrderByDescending(x=>x.CodeDateTime).DistinctBy(x=>x.MonitoredProcessID))
                     {
                         //Enum.GetName(typeof(MonitoredProcesses), OTP.MonitoredProcessID);
                         ActiveOTP.ExtraData.Add(Enum.GetName(typeof(MonitoredProcesses), OTP.MonitoredProcessID), OTP.Code);

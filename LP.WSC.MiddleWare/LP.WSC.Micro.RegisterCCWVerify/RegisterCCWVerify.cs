@@ -8,7 +8,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.DataAccess;
-using LP.WSC.Micro.DataContact.RegisterCCWVerify;
+using LP.WSC.Micro.DataContact.SimReplacement;
 using System.Configuration;
 using System.Text;
 using System.Collections.Specialized;
@@ -910,7 +910,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                             break;
                         }
                     }
-                    if (bookednumber != null && bookednumber.PromotionID != null && (!IsSocial || (IsSocial && bookednumber.PromoCode.PromoDiscount.DiscountTypeID != (int)DataContact.RegisterCCWVerify.PromoDiscountType.AmountDiscount)))
+                    if (bookednumber != null && bookednumber.PromotionID != null && (!IsSocial || (IsSocial && bookednumber.PromoCode.PromoDiscount.DiscountTypeID != (int)DataContact.SimReplacement.PromoDiscountType.AmountDiscount)))
                     {
                         Promotion promotionResult = GetPromotionEquation(Convert.ToInt32(bookednumber.PromoCode.PromoDiscount.PricingEquationID));
                         promotion = new Core.PricingServices.Promotion { Type = promotionResult.Type, Value = promotionResult.Value };
@@ -939,13 +939,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                     switch (promotionequation.Type.ToLower())
                     {
                         case "percentage":
-                            promotion.Type = DataContact.RegisterCCWVerify.PromotionType.DiscountEquation.ToString();
+                            promotion.Type = DataContact.SimReplacement.PromotionType.DiscountEquation.ToString();
                             break;
                         case "fixedamount":
-                            promotion.Type = DataContact.RegisterCCWVerify.PromotionType.DiscountEquation.ToString();
+                            promotion.Type = DataContact.SimReplacement.PromotionType.DiscountEquation.ToString();
                             break;
                         default:
-                            promotion.Type = DataContact.RegisterCCWVerify.PromotionType.FreePlan.ToString();
+                            promotion.Type = DataContact.SimReplacement.PromotionType.FreePlan.ToString();
                             break;
                     }
                     promotion.Value = equationId;

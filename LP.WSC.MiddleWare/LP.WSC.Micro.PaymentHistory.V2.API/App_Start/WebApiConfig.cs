@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
 
-namespace LP.WSC.Micro.PaymentHistory.API
+namespace LP.WSC.Micro.PaymentHistory.V2.API
 {
     public static class WebApiConfig
     {
@@ -19,7 +19,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                routeTemplate: "{id}",
                defaults: new
                {
-                   controller = "PaymentHistory",
+                   controller = "PaymentHistoryV2",
                    id = RouteParameter.Optional
                }
            );

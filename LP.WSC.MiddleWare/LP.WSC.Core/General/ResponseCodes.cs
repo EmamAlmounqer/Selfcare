@@ -2550,6 +2550,10 @@ namespace LP.WSC.Core.General
         [Description("Primary Terminated And Had Another Active Number")]
         [WSCEnumAttribute("-7188")]
         PrimayTermienatedAndhadAnotherActiveNumber,
+
+        [Description("Faild To Update In CRM")]
+        [WSCEnumAttribute("-7188")]
+        FaildToUpdateInCRM,
     }
 
     public class ValidationMsg

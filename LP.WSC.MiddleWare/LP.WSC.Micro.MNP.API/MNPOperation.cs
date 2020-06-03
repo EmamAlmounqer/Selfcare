@@ -215,7 +215,7 @@ namespace LP.WSC.Micro.MNP.API
                                 db.SaveChanges();
 
                                 //-------------------------------------------------logic to add selected plan for the new number of the MNp -------------------------------------------
-                                UserSelectedPlan UserplansDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.ServicePayment == null);
+                                UserSelectedPlan UserplansDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId /*&& x.ServicePayment == null*/);
                                 //-------------------------------------Extra check if the booked number in Userplans is Expired------------------------------------------------
                                 if (UserplansDetails != null)
                                 {
@@ -394,7 +394,7 @@ namespace LP.WSC.Micro.MNP.API
                                         //--------------------------------------------If It is A Main Account And had plan Connect to Expired Number--------------------------------------
                                         if (process == "family_same_email_onboarding")
                                         {
-                                            UserSelectedPlan UserplansDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == UserRegistration.ID && x.ServicePayment == null);
+                                            UserSelectedPlan UserplansDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == UserRegistration.ID /*&& x.ServicePayment == null*/);
                                             //-------------------------------------Extra check if the booked number in Userplans is Expired------------------------------------------------
                                             if (UserplansDetails != null)
                                             {

@@ -84,6 +84,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string CountryCode { get; set; }
         [DataMember]
         public bool PausedRenewal { get; set; }
+        [DataMember]
+        public bool canBoost { get; set; }
 
     }
     [Serializable]

@@ -12,7 +12,7 @@ using LP.WSC.Micro.DataContract.Activations;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using RestSharp;
-using LP.WSC.Micro.DataContact.RegisterCCWVerify;
+using LP.WSC.Micro.DataContact.SimReplacement;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
 using System.Configuration;
 using LP.WSC.Core.POPlanServices;

@@ -861,6 +861,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ApplePayPayFort = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AMAZON = 9,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1100,6 +1103,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         QUICK_RECHARGE = 47,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ESIM_PRICE = 48,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -2440,6 +2446,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         QUICK_RECHARGE = 47,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ESIM_PRICE = 48,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -2552,6 +2561,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         PAID_SIM = 16,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AMAZON_PAYMENT = 17,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -4351,6 +4363,12 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         private string CVCField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChannelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DeviceFingerprintIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ExpiryDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4394,6 +4412,32 @@ namespace LP.WSC.Core.wsPaymentGateWay {
                 if ((object.ReferenceEquals(this.CVCField, value) != true)) {
                     this.CVCField = value;
                     this.RaisePropertyChanged("CVC");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Channel {
+            get {
+                return this.ChannelField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChannelField, value) != true)) {
+                    this.ChannelField = value;
+                    this.RaisePropertyChanged("Channel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string DeviceFingerprintID {
+            get {
+                return this.DeviceFingerprintIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DeviceFingerprintIDField, value) != true)) {
+                    this.DeviceFingerprintIDField = value;
+                    this.RaisePropertyChanged("DeviceFingerprintID");
                 }
             }
         }
@@ -4446,6 +4490,499 @@ namespace LP.WSC.Core.wsPaymentGateWay {
                 if ((object.ReferenceEquals(this.PaResField, value) != true)) {
                     this.PaResField = value;
                     this.RaisePropertyChanged("PaRes");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PaymentTransactionDetails", Namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class PaymentTransactionDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AcquirerResponseCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int BatchIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CardALIASField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CardBrandField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CardExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CardNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CheckDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CreationDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CurrencyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ErrorDescriptionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ErrorIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsInstalmentPaymentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string OrderDescriptionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string OrderIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PaymentChannelIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime PaymentDueDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PaymentIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PaymentMethodIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PaymentTransactionIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProcessorResponseCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RequestorIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ResponseField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RetriesCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int StatusIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UidField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UserEmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UserIPField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UserNameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AcquirerResponseCode {
+            get {
+                return this.AcquirerResponseCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AcquirerResponseCodeField, value) != true)) {
+                    this.AcquirerResponseCodeField = value;
+                    this.RaisePropertyChanged("AcquirerResponseCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Amount {
+            get {
+                return this.AmountField;
+            }
+            set {
+                if ((this.AmountField.Equals(value) != true)) {
+                    this.AmountField = value;
+                    this.RaisePropertyChanged("Amount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int BatchID {
+            get {
+                return this.BatchIDField;
+            }
+            set {
+                if ((this.BatchIDField.Equals(value) != true)) {
+                    this.BatchIDField = value;
+                    this.RaisePropertyChanged("BatchID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CardALIAS {
+            get {
+                return this.CardALIASField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CardALIASField, value) != true)) {
+                    this.CardALIASField = value;
+                    this.RaisePropertyChanged("CardALIAS");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CardBrand {
+            get {
+                return this.CardBrandField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CardBrandField, value) != true)) {
+                    this.CardBrandField = value;
+                    this.RaisePropertyChanged("CardBrand");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CardExpiryDate {
+            get {
+                return this.CardExpiryDateField;
+            }
+            set {
+                if ((this.CardExpiryDateField.Equals(value) != true)) {
+                    this.CardExpiryDateField = value;
+                    this.RaisePropertyChanged("CardExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CardNumber {
+            get {
+                return this.CardNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CardNumberField, value) != true)) {
+                    this.CardNumberField = value;
+                    this.RaisePropertyChanged("CardNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CheckDate {
+            get {
+                return this.CheckDateField;
+            }
+            set {
+                if ((this.CheckDateField.Equals(value) != true)) {
+                    this.CheckDateField = value;
+                    this.RaisePropertyChanged("CheckDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CreationDate {
+            get {
+                return this.CreationDateField;
+            }
+            set {
+                if ((this.CreationDateField.Equals(value) != true)) {
+                    this.CreationDateField = value;
+                    this.RaisePropertyChanged("CreationDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Currency {
+            get {
+                return this.CurrencyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CurrencyField, value) != true)) {
+                    this.CurrencyField = value;
+                    this.RaisePropertyChanged("Currency");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ErrorDescription {
+            get {
+                return this.ErrorDescriptionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ErrorDescriptionField, value) != true)) {
+                    this.ErrorDescriptionField = value;
+                    this.RaisePropertyChanged("ErrorDescription");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ErrorID {
+            get {
+                return this.ErrorIDField;
+            }
+            set {
+                if ((this.ErrorIDField.Equals(value) != true)) {
+                    this.ErrorIDField = value;
+                    this.RaisePropertyChanged("ErrorID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsInstalmentPayment {
+            get {
+                return this.IsInstalmentPaymentField;
+            }
+            set {
+                if ((this.IsInstalmentPaymentField.Equals(value) != true)) {
+                    this.IsInstalmentPaymentField = value;
+                    this.RaisePropertyChanged("IsInstalmentPayment");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string OrderDescription {
+            get {
+                return this.OrderDescriptionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.OrderDescriptionField, value) != true)) {
+                    this.OrderDescriptionField = value;
+                    this.RaisePropertyChanged("OrderDescription");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string OrderID {
+            get {
+                return this.OrderIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.OrderIDField, value) != true)) {
+                    this.OrderIDField = value;
+                    this.RaisePropertyChanged("OrderID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PaymentChannelID {
+            get {
+                return this.PaymentChannelIDField;
+            }
+            set {
+                if ((this.PaymentChannelIDField.Equals(value) != true)) {
+                    this.PaymentChannelIDField = value;
+                    this.RaisePropertyChanged("PaymentChannelID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime PaymentDueDate {
+            get {
+                return this.PaymentDueDateField;
+            }
+            set {
+                if ((this.PaymentDueDateField.Equals(value) != true)) {
+                    this.PaymentDueDateField = value;
+                    this.RaisePropertyChanged("PaymentDueDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PaymentID {
+            get {
+                return this.PaymentIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PaymentIDField, value) != true)) {
+                    this.PaymentIDField = value;
+                    this.RaisePropertyChanged("PaymentID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PaymentMethodID {
+            get {
+                return this.PaymentMethodIDField;
+            }
+            set {
+                if ((this.PaymentMethodIDField.Equals(value) != true)) {
+                    this.PaymentMethodIDField = value;
+                    this.RaisePropertyChanged("PaymentMethodID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PaymentTransactionID {
+            get {
+                return this.PaymentTransactionIDField;
+            }
+            set {
+                if ((this.PaymentTransactionIDField.Equals(value) != true)) {
+                    this.PaymentTransactionIDField = value;
+                    this.RaisePropertyChanged("PaymentTransactionID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ProcessorResponseCode {
+            get {
+                return this.ProcessorResponseCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProcessorResponseCodeField, value) != true)) {
+                    this.ProcessorResponseCodeField = value;
+                    this.RaisePropertyChanged("ProcessorResponseCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RequestorID {
+            get {
+                return this.RequestorIDField;
+            }
+            set {
+                if ((this.RequestorIDField.Equals(value) != true)) {
+                    this.RequestorIDField = value;
+                    this.RaisePropertyChanged("RequestorID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Response {
+            get {
+                return this.ResponseField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ResponseField, value) != true)) {
+                    this.ResponseField = value;
+                    this.RaisePropertyChanged("Response");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RetriesCount {
+            get {
+                return this.RetriesCountField;
+            }
+            set {
+                if ((this.RetriesCountField.Equals(value) != true)) {
+                    this.RetriesCountField = value;
+                    this.RaisePropertyChanged("RetriesCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int StatusID {
+            get {
+                return this.StatusIDField;
+            }
+            set {
+                if ((this.StatusIDField.Equals(value) != true)) {
+                    this.StatusIDField = value;
+                    this.RaisePropertyChanged("StatusID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Uid {
+            get {
+                return this.UidField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UidField, value) != true)) {
+                    this.UidField = value;
+                    this.RaisePropertyChanged("Uid");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UserEmail {
+            get {
+                return this.UserEmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UserEmailField, value) != true)) {
+                    this.UserEmailField = value;
+                    this.RaisePropertyChanged("UserEmail");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UserIP {
+            get {
+                return this.UserIPField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UserIPField, value) != true)) {
+                    this.UserIPField = value;
+                    this.RaisePropertyChanged("UserIP");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UserName {
+            get {
+                return this.UserNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UserNameField, value) != true)) {
+                    this.UserNameField = value;
+                    this.RaisePropertyChanged("UserName");
                 }
             }
         }
@@ -4915,6 +5452,12 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GenerateJWT", ReplyAction="http://tempuri.org/IPaymentAPIs/GenerateJWTResponse")]
         System.Threading.Tasks.Task<string> GenerateJWTAsync(System.Collections.Generic.Dictionary<string, object> payLoadDic);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/UpdatePayment", ReplyAction="http://tempuri.org/IPaymentAPIs/UpdatePaymentResponse")]
+        bool UpdatePayment(LP.WSC.Core.wsPaymentGateWay.PaymentTransactionDetails paymentTransactionDetails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/UpdatePayment", ReplyAction="http://tempuri.org/IPaymentAPIs/UpdatePaymentResponse")]
+        System.Threading.Tasks.Task<bool> UpdatePaymentAsync(LP.WSC.Core.wsPaymentGateWay.PaymentTransactionDetails paymentTransactionDetails);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -5520,6 +6063,14 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         public System.Threading.Tasks.Task<string> GenerateJWTAsync(System.Collections.Generic.Dictionary<string, object> payLoadDic) {
             return base.Channel.GenerateJWTAsync(payLoadDic);
+        }
+        
+        public bool UpdatePayment(LP.WSC.Core.wsPaymentGateWay.PaymentTransactionDetails paymentTransactionDetails) {
+            return base.Channel.UpdatePayment(paymentTransactionDetails);
+        }
+        
+        public System.Threading.Tasks.Task<bool> UpdatePaymentAsync(LP.WSC.Core.wsPaymentGateWay.PaymentTransactionDetails paymentTransactionDetails) {
+            return base.Channel.UpdatePaymentAsync(paymentTransactionDetails);
         }
     }
 }

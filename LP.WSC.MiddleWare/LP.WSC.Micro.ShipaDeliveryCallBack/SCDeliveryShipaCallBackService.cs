@@ -74,22 +74,22 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
             DataContact.DeliveryShipaCallBackService.booleanResult results = new DataContact.DeliveryShipaCallBackService.booleanResult();
             try
             {
-               
-            DeliverBookingStatus RequestStatus = DeliverBookingStatus.DRIVER_COMING;
-            if (status.ToLower() == "dropoff started")
-                RequestStatus = DeliverBookingStatus.DRIVER_COMING;
-            if (status.ToLower() == "dropoff arrived")
-                RequestStatus = DeliverBookingStatus.DRIVER_HERE;
-            if (status.ToLower() == "delivered")
-                RequestStatus = DeliverBookingStatus.TRIP_ENDED;
-            if (status.ToLower() == "cancel" || status.ToLower() == "cancelled")
-                RequestStatus = DeliverBookingStatus.CANCELED;
 
-            using (WSCEntities db = new WSCEntities())
-            {
-                var deliveryrequest = db.DeliveryRequest.FirstOrDefault(x => x.CareemBookingID == deliverybookingID);
-                //if (deliveryrequest != null && deliveryrequest.RequestStatus != (int)RequestStatus)
-                //{
+                DeliverBookingStatus RequestStatus = DeliverBookingStatus.DRIVER_COMING;
+                if (status.ToLower() == "dropoff started")
+                    RequestStatus = DeliverBookingStatus.DRIVER_COMING;
+                if (status.ToLower() == "dropoff arrived")
+                    RequestStatus = DeliverBookingStatus.DRIVER_HERE;
+                if (status.ToLower() == "delivered")
+                    RequestStatus = DeliverBookingStatus.TRIP_ENDED;
+                if (status.ToLower() == "cancel" || status.ToLower() == "cancelled" || status.ToLower() == "dropoff cancelled" || status.ToLower() == "dropoff cancel")
+                    RequestStatus = DeliverBookingStatus.CANCELED;
+
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var deliveryrequest = db.DeliveryRequest.FirstOrDefault(x => x.CareemBookingID == deliverybookingID);
+                    //if (deliveryrequest != null && deliveryrequest.RequestStatus != (int)RequestStatus)
+                    //{
 
                     var SaveDeliveryRequest = new DataAccess.DeliveryRequestTracking()
                     {
@@ -100,33 +100,34 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
                         Latitude = Latitude,
                         Longitude = Longitude
                     };
-
+                    db.DeliveryRequestTracking.Add(SaveDeliveryRequest);
                     if (deliveryrequest != null)
                     {
-                            deliveryrequest.RequestStatus = (int)RequestStatus;
-                            if (deliveryrequest.DriverComingDateTime == null /*&& deliveryrequest.DriverArrivingETA == null*/ && (int)RequestStatus == (int)CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING)
+                       // deliveryrequest.RequestStatus = (int)RequestStatus;
+                        if (/*deliveryrequest.DriverComingDateTime == null*/ /*&& deliveryrequest.DriverArrivingETA == null*/ /*&&*/ (int)RequestStatus == (int)CallDeliveryAPIs.DeliverBookingStatus.DRIVER_COMING)
                         {
                             deliveryrequest.DriverComingDateTime = DateTime.Now;
-
+                            deliveryrequest.RequestStatus = (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed;
                             if (int.Parse(eta) > 0)
                             {
                                 deliveryrequest.DriverArrivingETA = DateTime.Now.AddSeconds(int.Parse(eta));
                             }
 
                             deliveryrequest.DeliveryStatusId = (int)DataContact.DeliveryShipaCallBackService.HomeDeliveryStatus.DriverComing;
+                           
                         }
-                            if (deliveryrequest.DriverHereDateTime == null && (int)RequestStatus == (int)CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE)
+                        if (deliveryrequest.DriverHereDateTime == null && (int)RequestStatus == (int)CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE)
                         {
                             deliveryrequest.DriverHereDateTime = DateTime.Now;
                             deliveryrequest.DeliveryStatusId = (int)DataContact.DeliveryShipaCallBackService.HomeDeliveryStatus.DriverHere;
-
-
+                            deliveryrequest.RequestStatus = (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed;
                             Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == deliveryrequest.RegID);
                             NotificationEngine notification = new NotificationEngine();
                             notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryDriverArrived").GetAwaiter().GetResult();
                             //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryDriverArrived");
+                           
                         }
-                            if (deliveryrequest.TripEndedDateTime == null && (int)RequestStatus == (int)CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED)
+                        if (deliveryrequest.TripEndedDateTime == null && (int)RequestStatus == (int)CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED)
                         {
                             deliveryrequest.TripEndedDateTime = DateTime.Now;
                             deliveryrequest.DeliveryStatusId = (int)DataContact.DeliveryShipaCallBackService.HomeDeliveryStatus.Closed;
@@ -141,6 +142,7 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
                             deliveryrequest.DeliveryClosingReason = (int)ClosingReason.CanceledByDriver;
                             deliveryrequest.ClosedDateTime = DateTime.Now;
                             deliveryrequest.DeliveryStatusId = (int)DataContact.DeliveryShipaCallBackService.HomeDeliveryStatus.Closed;
+                            deliveryrequest.RequestStatus = (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Canceled;
                             //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryCancelledByDriver");
                             if (!string.IsNullOrEmpty(CancellationReason))
                             {
@@ -149,22 +151,23 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
                                     deliveryrequest.DriverCancellationID = cancellationReasonID;
                             }
 
+                            
                             Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == deliveryrequest.RegID);
                             NotificationEngine notification = new NotificationEngine();
                             notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryCancelledByDriver").GetAwaiter().GetResult();
                         }
                         db.SaveChanges();
-                            results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                            return results;
+                        results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return results;
 
-                        }
-                        
                     }
-                    results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return results;
+
                 }
-                }
-            catch(Exception ex)
+                results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return results;
+            }
+
+            catch (Exception ex)
             {
                 LP.WSC.Core.Logs.Logs.Error(ex, string.Format("Operation:{0} RegID:{1} Step:{2}", "opertion", "100", CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString()));
                 results.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;

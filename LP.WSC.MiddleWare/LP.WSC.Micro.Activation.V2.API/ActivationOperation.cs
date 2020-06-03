@@ -220,6 +220,7 @@ namespace LP.WSC.Micro.Activation.V2.API
 
         public DataContract.Activations.booleanResult SIM(bool IsESIM, string IMSI, string MSISDN)
         {
+            string UIProcess;
             ActivationService.ValidateSimCardResponse Result = new ActivationService.ValidateSimCardResponse();
             int ValidateSimCardResponse = 0;
             DataContract.Activations.booleanResult SIMResult = new DataContract.Activations.booleanResult();
@@ -292,23 +293,24 @@ namespace LP.WSC.Micro.Activation.V2.API
                                 db.SaveChanges();
 
                                 //Special case for IOT If QR Code Scanned we will commit the number And mark As paid
-                                string UIProcess = "iot";
-                                Core.ExternalProductAPIs.ExternalProductAPIsClient ExternalProductclient = new Core.ExternalProductAPIs.ExternalProductAPIsClient();
-                                Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
-                                product = ExternalProductclient.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
-                                string IOTProdactCode = product.ProductCode.ToString();
-                                if (UserBookedNumber.ReservationStatus == (int)ReservationType.initial && UserBookedNumber.ProductCode == IOTProdactCode)
-                                {
+                                //UIProcess = "iot";
+                                //Core.ExternalProductAPIs.ExternalProductAPIsClient ExternalProductclient = new Core.ExternalProductAPIs.ExternalProductAPIsClient();
+                                //Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+                                //product = ExternalProductclient.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
+                                //string IOTProdactCode = product.ProductCode.ToString();
+                                //if (UserBookedNumber.ReservationStatus == (int)ReservationType.initial && UserBookedNumber.ProductCode == IOTProdactCode)
+                                //{
 
-                                    var vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == UserBookedNumber.VanityLevelId);
-                                    string commitPeriod = "";
-                                    commitPeriod = vanitylevels.CommitPeriod;
-                                    DateTime commitexpiryDate = Intervalfun(commitPeriod);
-                                    UserBookedNumber.CommitReservationTime = DateTime.Now;
-                                    UserBookedNumber.BookingStatus = 0;
-                                    UserBookedNumber.ReservationStatus = (int)ReservationType.commit;
-                                    UserBookedNumber.BookingExpiryDate = commitexpiryDate;
-                                }
+                                //    var vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == UserBookedNumber.VanityLevelId);
+                                //    string commitPeriod = "";
+                                //    commitPeriod = vanitylevels.CommitPeriod;
+                                //    DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                                //    UserBookedNumber.CommitReservationTime = DateTime.Now;
+                                //    UserBookedNumber.BookingStatus = 0;
+                                //    UserBookedNumber.ReservationStatus = (int)ReservationType.commit;
+                                //    UserBookedNumber.BookingExpiryDate = commitexpiryDate;
+                                //    db.SaveChanges();
+                                //}
 
                             }
                             else
@@ -416,7 +418,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     {
                         GetSIMResult.IMSI = UserSimDetails.IMSI;
                         GetSIMResult.IsESIM = UserSimDetails.IsESIM ?? false;
-                        GetSIMResult.SimPrice = GetSIMResult.IsESIM ? decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]) : decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);
+                       // GetSIMResult.SimPrice = GetSIMResult.IsESIM ? decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]) : decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }
@@ -424,7 +426,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     {
                         GetSIMResult.IMSI = null;
                         GetSIMResult.IsESIM = false;
-                        GetSIMResult.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]);
+                        //GetSIMResult.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]);
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }
@@ -883,7 +885,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                                             ContactNumber = UserCommitNumber.MNPContactNumber,
                                             MSISDN = UserCommitNumber.BookedNumber,
                                             OperatorID = UserCommitNumber.OperatorId ?? 0,
-                                            IsPortIn = false
+                                            IsPortIn = true
                                         } : new ActivationService.MNPPortIn()
                                     });
                                     if (Results.IsSuccess == true)

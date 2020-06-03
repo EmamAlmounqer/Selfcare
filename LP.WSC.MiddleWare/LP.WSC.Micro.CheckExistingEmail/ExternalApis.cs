@@ -1267,12 +1267,60 @@ namespace LP.WSC.Micro.ExternalApis
         {
             using (WSCEntities db = new WSCEntities())
             {
+                string IMSI = string.Empty;
+                string ProductCategory;
                 var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 if (number != null)
                 {
                     number.ReservationStatus = (int)ReservationType.Termination;
                     number.TerminationTime = DateTime.Now;
+                    //number.IsPrimary = false;
+                    //-----------------------------------if Account Has Another Number With Same product code set it as primary --------------------------------------
+                    if (number.ProductCode == "1" && number.IsPrimary == true)
+                    {
+                        Booked_Numbers UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && (x.ReservationStatus == 3 && x.BookingStatus == 1) && x.ProductCode == "1");
+                        if (UserBookedNumber != null)
+                        {
+                            UserBookedNumber.IsPrimary = true;
+                        }
+                    }
                     db.SaveChanges();
+                    //----If Number is IOT we will Terminat from the traccer two--------------------------
+                    try
+                    {
+                        POPlanServices client = new POPlanServices();
+                        List<Core.ExternalProductAPIs.Product> products = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
+                        Core.ExternalProductAPIs.Product product = products.FirstOrDefault(x => x.ProductCode == Convert.ToInt16(number.ProductCode));
+
+                        ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
+                        if (ProductCategory.ToLower() == "iot")
+                        {
+                            ESimDetails NumberIMSI = db.ESimDetails.OrderByDescending(x => x.ID).FirstOrDefault(x => x.BookedNumberID == number.ID && x.RegID == number.RegId && x.IsValid == true);
+                            if (NumberIMSI != null)
+                            {
+                                IMSI = NumberIMSI.IMSI;
+                            }
+                            using (Core.TraccarProxy.ServiceClient Traccarclient = new Core.TraccarProxy.ServiceClient())
+                            {
+                                Traccarclient.TerminateLocatorDevice(new Core.TraccarProxy.Locator
+                                {
+                                    CRMAccountNo = number.CRMAccountID,
+                                    CRMCustID = number.Registration.CustomerID,
+                                    CustomerName = "",
+                                    Email = number.Email,
+                                    MSISDN = number.BookedNumber,
+                                    IMEI = number.DeviceIdentifier,
+                                    TagName = number.TagName,
+                                    IMSI = IMSI
+                                });
+                            }
+                        }
+
+                    }
+                    catch
+                    {
+
+                    }
                     responseCode = 0;
                     return true;
                 }
@@ -5514,7 +5562,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         }
 
-     
+
 
     }
 }

@@ -11,7 +11,7 @@ using System.ServiceModel;
 using System.Web;
 using VMSA.Common.AuditLog;
 
-namespace LP.WSC.Micro.AutoRechargeDetails.API.v2.Controllers
+namespace LP.WSC.Micro.AutoRechargeDetails.API.v4.Controllers
 {
     [RoutePrefix("")]
     public class AutoRechargeDetailsController : ApiControllerMaster

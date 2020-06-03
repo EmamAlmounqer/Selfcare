@@ -14,14 +14,22 @@ namespace LP.WSC.DataAccess
     
     public partial class HomeScreenNotificationButton
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public HomeScreenNotificationButton()
+        {
+            this.ActionParamsMap = new HashSet<ActionParamsMap>();
+        }
+    
         public int ID { get; set; }
         public Nullable<int> HSNID { get; set; }
         public string Text { get; set; }
         public string Action { get; set; }
         public string Screen { get; set; }
         public string ActionParams { get; set; }
-        public string ActionParamsMap { get; set; }
+        public string ActionParamsMapID { get; set; }
     
         public virtual RegistrationHomeScreenNotification RegistrationHomeScreenNotification { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ActionParamsMap> ActionParamsMap { get; set; }
     }
 }

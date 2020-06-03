@@ -6,7 +6,7 @@ using System.ServiceModel;
 using System.ServiceModel.Web;
 using System.Text;
 using System.Threading.Tasks;
-using LP.WSC.Micro.DataContact.RegisterCCWVerify;
+using LP.WSC.Micro.DataContact.SimReplacement;
 using LP.WSC.Micro.DataContract.SaveSelectedPlans;
 
 namespace LP.WSC.ServiceAPIHost.RestWrapper.SaveSelectedPlans

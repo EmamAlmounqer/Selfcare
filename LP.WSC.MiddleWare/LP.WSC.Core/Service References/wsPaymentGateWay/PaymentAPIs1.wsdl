@@ -423,6 +423,12 @@
   <wsdl:message name="IPaymentAPIs_GenerateJWT_OutputMessage">
     <wsdl:part name="parameters" element="tns:GenerateJWTResponse" />
   </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_UpdatePayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePayment" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_UpdatePayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePaymentResponse" />
+  </wsdl:message>
   <wsdl:portType name="IPaymentAPIs">
     <wsdl:operation name="GetSavedCardById">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetSavedCardById" message="tns:IPaymentAPIs_GetSavedCardById_InputMessage" />
@@ -695,6 +701,10 @@
     <wsdl:operation name="GenerateJWT">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GenerateJWT" message="tns:IPaymentAPIs_GenerateJWT_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GenerateJWTResponse" message="tns:IPaymentAPIs_GenerateJWT_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePayment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/UpdatePayment" message="tns:IPaymentAPIs_UpdatePayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/UpdatePaymentResponse" message="tns:IPaymentAPIs_UpdatePayment_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IPaymentAPIs" type="tns:IPaymentAPIs">
@@ -1305,6 +1315,15 @@
     </wsdl:operation>
     <wsdl:operation name="GenerateJWT">
       <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GenerateJWT" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePayment">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/UpdatePayment" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

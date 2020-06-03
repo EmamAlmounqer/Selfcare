@@ -152,6 +152,7 @@ namespace LP.WSC.Micro.Login.API
                     if (user != null)
                     {
                         hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
+                        
                     }
 
                     //add this code for checking, if the email  had commited or initial numbers

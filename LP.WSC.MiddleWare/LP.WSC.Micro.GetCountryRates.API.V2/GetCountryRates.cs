@@ -703,13 +703,14 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                             Code = PredefinedPlan.PredefinedPlanNameEn,
                             Validity = string.Empty,
                             ValidityInDays = Convert.ToDecimal(PredefinedPlan.ServiceList.FirstOrDefault().AccurateDurationInDays),
-                            Price = PredefinedPlan.PlanPrice.TotalCost,
+                            Price = PredefinedPlan.PlanPrice.NetCost,
                             ZonesIDs = DZoneIds,
                             Countries = zones.Where(x => DZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).Distinct().ToList(),
                             Services = RoamingPLans
 
                         };
                         RoamingPackList.Add(RoamingPack);
+                        ZoneIds = new List<int>();
                         RoamingPLans = new List<InternationalPLan>();
                     }
                     response.InternationalPackages = RoamingPackList;
@@ -811,13 +812,15 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                         {
                             Code = AvailablePlan.PredefinedPlanNameEn,
                             Validity = AvailablePlan.Validity.ToWSCFormat(),
-                            Price = AvailablePlan.PlanPrice.TotalCost,
+                            ValidityInDays = Convert.ToDecimal(AvailablePlan.ServiceList.FirstOrDefault().AccurateDurationInDays),
+                            Price = AvailablePlan.PlanPrice.NetCost,
                             ZonesIDs = ZoneIds.Distinct().ToList(),
-                            Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
+                            Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).Distinct().ToList(),
                             Services = RoamingPLans
 
                         };
                         RoamingPackList.Add(RoamingPack);
+                        ZoneIds = new List<int>();
                         RoamingPLans = new List<InternationalPLan>();
                     }
                     //Save Search History Five Countery Code For The User History 

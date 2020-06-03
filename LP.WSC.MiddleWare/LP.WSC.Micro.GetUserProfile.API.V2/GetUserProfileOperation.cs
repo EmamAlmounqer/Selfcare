@@ -367,7 +367,8 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                             List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ChannelID", Value = ChannelID });
                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Web_QR_Email", Value = Web_QR_Email });
-
+                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "QR_String", Value = user.Email });
+                            
                             HttpClientContext.Add("WebQREmail", param);
 
                             HttpClientContext.Add("ResponseCode", "Web_QR_Email");

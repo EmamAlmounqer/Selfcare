@@ -9,10 +9,10 @@ using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.PaymentHistoryV2;
 using VMSA.Common.AuditLog;
 
-namespace LP.WSC.Micro.PaymentHistory.API.Controllers
+namespace LP.WSC.Micro.PaymentHistory.V2.API.Controllers
 {
     [RoutePrefix("")]
-    public class PaymentHistoryController : ApiControllerMaster
+    public class PaymentHistoryV2Controller : ApiControllerMaster
     {
         /// <summary>
         ///  to get payment transactions history

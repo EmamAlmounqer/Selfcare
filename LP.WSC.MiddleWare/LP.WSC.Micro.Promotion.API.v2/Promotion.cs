@@ -72,7 +72,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                     }
 
-                    bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN &&  (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
+                    bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
                 }
                 else
                 {
@@ -138,14 +138,16 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                     Results.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
                                     LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + resultCode.Message + "ResponseCode=" + Convert.ToInt16(resultCode.ErrorCode), null);
 
-
-                                    List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promoCode });
-                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString() ?? null });
-                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
-                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
-                                    HttpClientContext.Add("PromoRedeem", param);
-                                    HttpClientContext.Add("ResponseCode", "Failed");
+                                    if (promoSubscribtionDetails != null)
+                                    {
+                                        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promoCode });
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString() ?? null });
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
+                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
+                                        HttpClientContext.Add("PromoRedeem", param);
+                                        HttpClientContext.Add("ResponseCode", "Failed");
+                                    }
                                     return Results;
                                 }
                             }

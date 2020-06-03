@@ -7,7 +7,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.AutoRechargeDetails;
 
 
-namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
+namespace LP.WSC.Micro.AutoRechargeDetails.API.v4
 {
     public class AutoRechargeDetailsOperation : OperationBase
     {

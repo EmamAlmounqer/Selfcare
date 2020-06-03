@@ -5,7 +5,7 @@ using System.Web;
 using LP.WSC.Micro.DataContract.PaymentHistoryV2;
 using LP.WSC.Core.General;
 
-namespace LP.WSC.Micro.PaymentHistory.API
+namespace LP.WSC.Micro.PaymentHistory.V2.API
 {
     public class PaymentHistory
     {

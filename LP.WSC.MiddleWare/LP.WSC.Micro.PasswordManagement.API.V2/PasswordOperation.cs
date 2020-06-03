@@ -711,8 +711,9 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
 
 
                     HttpClientContext.Add("ResponseCode", "OTP");
-                    HttpClientContext.Add("uniqueDeviceId", _MSISDNOrEmail);
+                    HttpClientContext.Add("uniqueDeviceId", PrimaryNumber.BookedNumber);
                     HttpClientContext.Add("VerficationCode", verficationCode);
+                   
                     HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));
 
                     return (new ValidationMsg())[ResponseCode.Success].Result;

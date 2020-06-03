@@ -160,7 +160,22 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                         if (regId == RegIdForMSISDN.RegId)
                         {
-                            paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
+                            PaymentRequest paymentRequest = new PaymentRequest();
+                            paymentRequest.Items = lstpayment.ToArray();
+                            paymentRequest.EmailAddresss = emailAddresss;
+                            paymentRequest.UserIp = userIp;
+                            paymentRequest.UID = bookednumber.Registration.AccountNumber;
+                            paymentRequest.Channel = ChannelID;
+                            paymentRequest.PaymentMethodID = eMethodID.RECURRING;
+                            var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                            if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                            else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();
+                            paymentRequest.CardId = userCreditCard.CreditID;
+                            paymentRequest.PaymentTransActionId = -1;
+
+                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            //paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
                             if (Convert.ToInt32(paymentresponse.Status) == -100)
                             {
                                 responseCode = 27;
@@ -201,7 +216,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                 if (Convert.ToInt32(paymentresponse.Status) == 9)
                                 {
                                     paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
-                                    var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                                    //var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                     DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                     comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                     responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, AmountWithVat, Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
@@ -253,8 +268,22 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             {
                                 CRMAccountNumber = bookednumber.Registration.AccountNumber;
                             }
+                            PaymentRequest paymentRequest = new PaymentRequest();
+                            paymentRequest.Items = lstpaymentForSubAccont.ToArray();
+                            paymentRequest.EmailAddresss = emailAddresss;
+                            paymentRequest.UserIp = userIp;
+                            paymentRequest.UID = CRMAccountNumber;
+                            paymentRequest.Channel = ChannelID;
+                            paymentRequest.PaymentMethodID = eMethodID.RECURRING;
+                            var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                            if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                            else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString();
+                            paymentRequest.CardId = userCreditCard.CreditID;
+                            paymentRequest.PaymentTransActionId = -1;
 
-                            paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
+                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                           // paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
                             if (Convert.ToInt32(paymentresponse.Status) == -100)
                             {
                                 responseCode = 27;
@@ -295,7 +324,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                 if (Convert.ToInt32(paymentresponse.Status) == 9)
                                 {
                                     paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
-                                    var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                                    //var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                     DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                     comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                     responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, AmountWithVat, Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
@@ -502,7 +531,22 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             return false;
 
                         }
-                        paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), CreditCardHolderRegistratioDetails.Email, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
+                        PaymentRequest paymentRequest = new PaymentRequest();
+                        paymentRequest.Items = lstpayment.ToArray();
+                        paymentRequest.EmailAddresss = CreditCardHolderRegistratioDetails.Email;
+                        paymentRequest.UserIp = userIp;
+                        paymentRequest.UID = bookednumber.Registration.AccountNumber;
+                        paymentRequest.Channel = ChannelID;
+                        paymentRequest.PaymentMethodID = eMethodID.RECURRING;
+                        var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                        if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                        else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();
+                        paymentRequest.CardId = userCreditCard.CreditID;
+                        paymentRequest.PaymentTransActionId = -1;
+
+                        paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                        //paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), CreditCardHolderRegistratioDetails.Email, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
                         if (Convert.ToInt32(paymentresponse.Status) == -100)
                         {
                             responseCode = 27;
@@ -540,7 +584,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             if (Convert.ToInt32(paymentresponse.Status) == 9)
                             {
                                 paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
-                                var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                                //var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                 DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                 comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                 responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, AmountWithVat, Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
@@ -608,8 +652,22 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         {
                             CRMAccountNumber = bookednumber.Registration.AccountNumber;
                         }
+                        PaymentRequest paymentRequest = new PaymentRequest();
+                        paymentRequest.Items = lstpaymentForSubAccont.ToArray();
+                        paymentRequest.EmailAddresss = CreditCardHolderRegistratioDetails.Email;
+                        paymentRequest.UserIp = userIp;
+                        paymentRequest.UID = CRMAccountNumber;
+                        paymentRequest.Channel = ChannelID;
+                        paymentRequest.PaymentMethodID = eMethodID.RECURRING;
+                        var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                        if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                        else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString();
+                        paymentRequest.CardId = _threshold.CardId??0;
+                        paymentRequest.PaymentTransActionId = -1;
 
-                        paymentresponse = paymentgateway.PaymentOffline(_threshold.CardId ?? 0, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), CreditCardHolderRegistratioDetails.Email, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
+                        paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                        //paymentresponse = paymentgateway.PaymentOffline(_threshold.CardId ?? 0, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), CreditCardHolderRegistratioDetails.Email, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
                         if (Convert.ToInt32(paymentresponse.Status) == -100)
                         {
                             responseCode = 27;
@@ -651,7 +709,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             if (Convert.ToInt32(paymentresponse.Status) == 9)
                             {
                                 paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
-                                var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                                //var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                 DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                 comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                 responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, AmountWithVat, Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);

@@ -631,7 +631,24 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                             return false;
                                         }
                                         List<PaymentItem> lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = Convert.ToDecimal(amount), CallbackData = "", ServiceType = Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP } };
-                                        PaymentClientResponse paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP.ToString(), user.Email, -1, "", "", msisdn, "", "10.0.0.0", lstpayment.ToArray(), user.AccountNumber);
+                                        //--------------------------------------------------------------------------
+                                        PaymentRequest paymentRequest = new PaymentRequest();
+                                        paymentRequest.Items = lstpayment.ToArray();
+                                        paymentRequest.EmailAddresss = emailAddresss;
+                                        paymentRequest.UserIp = "10.0.0.0";
+                                        paymentRequest.UID = user.AccountNumber;
+                                        paymentRequest.Channel = ChannelID;
+                                        paymentRequest.PaymentMethodID = eMethodID.RECURRING;
+                                        var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                                        if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                        else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP.ToString();
+                                        paymentRequest.CardId = userCreditCard.CreditID;
+                                        paymentRequest.PaymentTransActionId = -1;
+                                        
+                                        PaymentClientResponse paymentresponse = paymentgateway.Pay(paymentRequest, msisdn);
+                                        //-------------------------------------------------------------------------------------
+                                        //PaymentClientResponse paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP.ToString(), user.Email, -1, "", "", msisdn, "", "10.0.0.0", lstpayment.ToArray(), user.AccountNumber);
                                         if (paymentresponse.Status == "-11")
                                         {
                                             responseCode = -11;
@@ -671,7 +688,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                             {
                                                 paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
 
-                                                var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                                                //var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                                 DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                                 string comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                                 int accountAdjustment = responseCode = CreditManagementAPIs.AccountAdjustment(msisdn, Convert.ToDecimal(amount), Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);

@@ -18,8 +18,9 @@ using Vertica.Data.VerticaClient;
 using System.Data.SqlClient;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using LP.WSC.Core.wsPaymentGateWay;
 
-namespace LP.WSC.Micro.PaymentHistory.API
+namespace LP.WSC.Micro.PaymentHistory.V2.API
 {
     public class PaymentHistoryOperation : OperationBase
     {
@@ -57,7 +58,8 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
         public PaymentTransactionsLogs _GetPaymentTransactionsHistory(string fromDate, string toDate, string MSISDN)
         {
-
+            string _method;
+            var paymentgateway = new PaymentGateWayAPIs();
             PaymentTransactionsLogs Response = new PaymentTransactionsLogs();
             Response.PaymentTransaction = new List<LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions>();
             string Email = string.Empty;
@@ -161,7 +163,9 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
             foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj._PaymentHistoryWithDetails(creditCardIDs, number.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
             {
-
+                LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(item.CardID);
+                if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";
+                else _method = ePaymentTypes.ApplePay.ToString();
                 if (Convert.ToDouble(item.Amount) > 0)
                 {
                     //if (number.IsPrimary || (item.PaymentService != Core.wsPaymentGateWay.Services.OneTimeRecharge && item.PaymentService != Core.wsPaymentGateWay.Services.TOPUP && item.PaymentService != Core.wsPaymentGateWay.Services.RecurrentRecharge))
@@ -206,7 +210,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                                 transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
                                 transaction.Datetime = Convert.ToDateTime(item.TransactionDateTime).ToWSCFormat();
                                 transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
-                                transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
+                                transaction.PaymentMethod = _method;//Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                                 transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
                                 transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)detail.ServiceType);
                                 TotalAmount += Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
@@ -218,7 +222,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         }
                         else
                         {
-                            if (detail.ExtraDetails == number.BookedNumber && (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.RECURRENT_TOP_UP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE ))
+                            if (detail.ExtraDetails == number.BookedNumber && (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.RECURRENT_TOP_UP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE))
                             {
                                 if (detail.Amount != 0 && !(detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE && parentNumber != null))
                                 {
@@ -262,7 +266,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         foreach (var detail in item.PaymentItems)
                         {
 
-                            if (detail.ExtraDetails == number.BookedNumber && (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.RECURRENT_TOP_UP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE ))
+                            if (detail.ExtraDetails == number.BookedNumber && (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.RECURRENT_TOP_UP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE))
                             {
                                 if (detail.Amount != 0)
                                 {
@@ -654,6 +658,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
             Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return Response;
         }
+
 
         public PDFResponse GenerateAccountHistoryStatementPDF(string fromDate, string toDate, string MSISDN)
         {

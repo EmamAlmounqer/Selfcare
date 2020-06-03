@@ -15,9 +15,9 @@ namespace LP.WSC.Micro.HomeNotifications.API
 
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
 
-        public HomeNotificationsList GetHomeNotifications()
+        public GetHomeNotificationsList GetHomeNotifications()
         {
-            HomeNotificationsList Result = new HomeNotificationsList();
+            GetHomeNotificationsList Result = new GetHomeNotificationsList();
             HomeNotifications HomeNotificationsObj = new HomeNotifications();
             int regId = 0;
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
@@ -119,9 +119,18 @@ namespace LP.WSC.Micro.HomeNotifications.API
                                 Screen = button.Screen,
                                 Text = button.Text,
                                 ActionParams = button.ActionParams,
-                                ActionParamsMap=button.ActionParamsMap
-                                
+
                             };
+
+                            foreach (var _ActionParamsMap in button.ActionParamsMap)
+                            {
+                                var ActionParrm = new DataAccess.ActionParamsMap();
+                                ActionParrm.Key = _ActionParamsMap.Key;
+                                ActionParrm.Value = _ActionParamsMap.value;
+                                
+                                dbButton.ActionParamsMap.Add(ActionParrm);
+
+                            }
                             obj.HomeScreenNotificationButton.Add(dbButton);
                         }
                     }

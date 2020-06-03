@@ -4,7 +4,7 @@ using System.Linq;
 using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
-using LP.WSC.Micro.DataContact.RegisterCCWVerify;
+using LP.WSC.Micro.DataContact.SimReplacement;
 
 namespace LP.WSC.Micro.RegisterCCWVerify
 {
@@ -296,7 +296,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                 CreditCardInfo.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else
             {
-                CreditCardInfo = new DataContact.RegisterCCWVerify.CreditCardInfo() { ALIAS = "", CARDNO = "", CardType = "", ExpiryDate = "", HolderName = "", ID = 0 };
+                CreditCardInfo = new DataContact.SimReplacement.CreditCardInfo() { ALIAS = "", CARDNO = "", CardType = "", ExpiryDate = "", HolderName = "", ID = 0 };
                 // CreditCardInfo.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
                 CreditCardInfo.Response.ErrorMessage = "Saved credit card not found.";
                 CreditCardInfo.Response.Code = -7099;

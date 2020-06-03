@@ -27,6 +27,7 @@ using System.IO;
 using System.Drawing;
 using System.Drawing.Imaging;
 using LP.WSC.Micro.ExternalApis;
+using LP.WSC.Micro.DataContact.RegisterCCWVerify;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.API
 {
@@ -1476,7 +1477,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         _paymentmethode.info = "";
                         _paymentmethode.method = _method;//Enum.GetName(typeof(eMethodID), Paymentmethod.PaymentType); 
                         _paymentmethode.ExpiryDate = ExpiryDate.ToWSCFormat();
-                        _paymentmethode.SupportRecurringPayment = Paymentmethod.SupportRecurringPayment ?? false;
+                        _paymentmethode.SupportRecurringPayment = DefultforRecurringPayment;
                         _paymentmethode.Id = Paymentmethod.CreditID;
                         _paymentmethode.CARDNO = creditCard.CARDNO;
                         _paymentmethode.HolderName = creditCard.HolderName;
@@ -1701,7 +1702,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         responseCode = ResponseCode.Success;
                         orderID = paymentresponse.OrderId;
                         statusID = paymentresponse.Status;
+
+                       
                         return result;
+
+
                     }
                     //}
                     //else if (Convert.ToInt32(paymentresponse.Status) == 20)
@@ -1812,7 +1817,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     decimal EsimSIMVATAmount = Math.Ceiling(((EsimSIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                     decimal SIMCostVatIncluded = Math.Ceiling((EsimSIMFinalCost + EsimSIMVATAmount) * multiplier) / multiplier;
                     var lstpayment = new List<PaymentItem>();
-                    lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = numberDetails.BookedNumber });
+                    lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.ESIM_PRICE, ExtraDetails = numberDetails.BookedNumber });
                     if (string.IsNullOrEmpty(emailAddresss))
                     {
                         responseCode = ResponseCode.EmailIsNullOrEmpty;
@@ -1825,7 +1830,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         currentCreditCardId = credit.CreditID;
                     }
 
-                    paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), numberDetails.CRMAccountID);
+                    paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.ESIM_PRICE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), numberDetails.CRMAccountID);
                     var servicePayment = new ServicePayment
                     {
                         PaymentTransactionId = paymentresponse.PaymentTransactionsId,
@@ -1902,7 +1907,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             string userIp = "10.10.10.10";
             bool IfSubAccount = false;
 
-            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            if(MSISDN!=null)MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
             string emailAddresss = ClientContext.Instance["Email"];
             Booked_Numbers bookednumber = new Booked_Numbers();
             PaymentClientResponse paymentresponse;
@@ -2031,7 +2036,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         {
                             CRMAccountNumber = bookednumber.CRMAccountID;
                         }
-                        
+
+                       
                         PaymentRequest paymentRequest = new PaymentRequest();
                         paymentRequest.Apple_Header = new AppleHeader();
                         paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();

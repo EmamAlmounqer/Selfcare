@@ -86,7 +86,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<HDPGeneratedPin> HDPGeneratedPin { get; set; }
         public virtual DbSet<HomeDeliveryStatus> HomeDeliveryStatus { get; set; }
         public virtual DbSet<HomeScreenNotification> HomeScreenNotification { get; set; }
-        public virtual DbSet<HomeScreenNotificationButton> HomeScreenNotificationButton { get; set; }
         public virtual DbSet<IDType> IDType { get; set; }
         public virtual DbSet<IncreaseCreditLimitByCardLog> IncreaseCreditLimitByCardLog { get; set; }
         public virtual DbSet<Latency> Latency { get; set; }
@@ -224,5 +223,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CustomerSearchedCountries> CustomerSearchedCountries { get; set; }
         public virtual DbSet<UserCreditCard> UserCreditCard { get; set; }
         public virtual DbSet<DeviceProperty> DeviceProperty { get; set; }
+        public virtual DbSet<HomeScreenNotificationButton> HomeScreenNotificationButton { get; set; }
+        public virtual DbSet<ActionParamsMap> ActionParamsMap { get; set; }
     }
 }

@@ -68,6 +68,15 @@ warning 6002: The table/view 'VMWSC.dbo.AccessTypeOptions' does not have a prima
           <Property Name="ValueEN" Type="varchar" MaxLength="100" />
           <Property Name="ValueAR" Type="nvarchar" MaxLength="100" />
         </EntityType>
+        <EntityType Name="ActionParamsMap">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Key" Type="varchar" MaxLength="50" />
+          <Property Name="Value" Type="varchar" MaxLength="50" />
+          <Property Name="ButtonId" Type="int" />
+        </EntityType>
         <EntityType Name="ActivationModuleDependency">
           <Key>
             <PropertyRef Name="ID" />
@@ -243,7 +252,7 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="IsMNP" Type="bit" Nullable="false" />
           <Property Name="MNPStatusID" Type="int" Nullable="false" />
           <Property Name="MNPStatusUpdateTime" Type="datetime" />
-          <Property Name="MNPContactNumber" Type="nvarchar" MaxLength="15" />
+          <Property Name="MNPContactNumber" Type="nvarchar" MaxLength="25" />
           <Property Name="DeliveryRequestId" Type="int" />
           <Property Name="IsHidden" Type="bit" Nullable="false" />
         </EntityType>
@@ -925,7 +934,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Action" Type="nvarchar" MaxLength="250" />
           <Property Name="Screen" Type="nvarchar" MaxLength="100" />
           <Property Name="ActionParams" Type="nvarchar(max)" />
-          <Property Name="ActionParamsMap" Type="nvarchar(max)" />
+          <Property Name="ActionParamsMapID" Type="nvarchar(max)" />
         </EntityType>
         <EntityType Name="IDType">
           <Key>
@@ -2450,6 +2459,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_ActionParamsMap_HomeScreenNotificationButton">
+          <End Role="HomeScreenNotificationButton" Type="Self.HomeScreenNotificationButton" Multiplicity="0..1" />
+          <End Role="ActionParamsMap" Type="Self.ActionParamsMap" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HomeScreenNotificationButton">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ActionParamsMap">
+              <PropertyRef Name="ButtonId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments">
           <End Role="ActivationModuleFulfuilments" Type="Self.ActivationModuleFulfuilments" Multiplicity="1" />
           <End Role="ActivationModuleDependency" Type="Self.ActivationModuleDependency" Multiplicity="*" />
@@ -3741,6 +3762,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="AccessType" EntityType="Self.AccessType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AccountStatementHistory" EntityType="Self.AccountStatementHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AccountStatementPDFValue" EntityType="Self.AccountStatementPDFValue" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ActionParamsMap" EntityType="Self.ActionParamsMap" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ActivationModuleDependency" EntityType="Self.ActivationModuleDependency" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ActivationModuleFulfuilments" EntityType="Self.ActivationModuleFulfuilments" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ActivationModules" EntityType="Self.ActivationModules" Schema="dbo" store:Type="Tables" />
@@ -4063,6 +4085,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_AccountStatementHistory_Registration" Association="Self.FK_AccountStatementHistory_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="AccountStatementHistory" EntitySet="AccountStatementHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ActionParamsMap_HomeScreenNotificationButton" Association="Self.FK_ActionParamsMap_HomeScreenNotificationButton">
+            <End Role="HomeScreenNotificationButton" EntitySet="HomeScreenNotificationButton" />
+            <End Role="ActionParamsMap" EntitySet="ActionParamsMap" />
           </AssociationSet>
           <AssociationSet Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments" Association="Self.FK_ActivationModuleDependency_ActivationModuleFulfuilments">
             <End Role="ActivationModuleFulfuilments" EntitySet="ActivationModuleFulfuilments" />
@@ -4559,7 +4585,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="HDPGeneratedPin" EntityType="WSCModel.HDPGeneratedPin" />
           <EntitySet Name="HomeDeliveryStatus" EntityType="WSCModel.HomeDeliveryStatus" />
           <EntitySet Name="HomeScreenNotification" EntityType="WSCModel.HomeScreenNotification" />
-          <EntitySet Name="HomeScreenNotificationButton" EntityType="WSCModel.HomeScreenNotificationButton" />
           <EntitySet Name="IDType" EntityType="WSCModel.IDType" />
           <EntitySet Name="IncreaseCreditLimitByCardLog" EntityType="WSCModel.IncreaseCreditLimitByCardLog" />
           <EntitySet Name="Latency" EntityType="WSCModel.Latency" />
@@ -4816,10 +4841,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_HDPGeneratedPin_HDPAllowedPhoneNo" Association="WSCModel.FK_HDPGeneratedPin_HDPAllowedPhoneNo">
             <End Role="HDPAllowedPhoneNo" EntitySet="HDPAllowedPhoneNo" />
             <End Role="HDPGeneratedPin" EntitySet="HDPGeneratedPin" />
-          </AssociationSet>
-          <AssociationSet Name="FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification">
-            <End Role="RegistrationHomeScreenNotification" EntitySet="RegistrationHomeScreenNotification" />
-            <End Role="HomeScreenNotificationButton" EntitySet="HomeScreenNotificationButton" />
           </AssociationSet>
           <AssociationSet Name="FK_IncreaseCreditLimitByCardLog_PaymentTransactions" Association="WSCModel.FK_IncreaseCreditLimitByCardLog_PaymentTransactions">
             <End Role="PaymentTransactions" EntitySet="PaymentTransactions" />
@@ -5185,6 +5206,16 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="CustomerSearchedCountries" EntityType="WSCModel.CustomerSearchedCountries" />
           <EntitySet Name="UserCreditCard" EntityType="WSCModel.UserCreditCard" />
           <EntitySet Name="DeviceProperty" EntityType="WSCModel.DeviceProperty" />
+          <EntitySet Name="HomeScreenNotificationButton" EntityType="WSCModel.HomeScreenNotificationButton" />
+          <AssociationSet Name="FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification">
+            <End Role="RegistrationHomeScreenNotification" EntitySet="RegistrationHomeScreenNotification" />
+            <End Role="HomeScreenNotificationButton" EntitySet="HomeScreenNotificationButton" />
+          </AssociationSet>
+          <EntitySet Name="ActionParamsMap" EntityType="WSCModel.ActionParamsMap" />
+          <AssociationSet Name="FK_ActionParamsMap_HomeScreenNotificationButton" Association="WSCModel.FK_ActionParamsMap_HomeScreenNotificationButton">
+            <End Role="HomeScreenNotificationButton" EntitySet="HomeScreenNotificationButton" />
+            <End Role="ActionParamsMap" EntitySet="ActionParamsMap" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -5365,7 +5396,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="ProductCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="DeviceIdentifier" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="IsDealerReg" Type="Boolean" Nullable="false" />
-          <Property Name="MNPContactNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="MNPContactNumber" Type="String" MaxLength="25" FixedLength="false" Unicode="true" />
           <Property Name="MNPStatusUpdateTime" Type="DateTime" Precision="3" />
           <Property Name="MNPStatusID" Type="Int32" Nullable="false" />
           <Property Name="IsMNP" Type="Boolean" Nullable="false" />
@@ -5937,19 +5968,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="ValidUntilInHours" Type="Int32" />
           <Property Name="Priority" Type="Int32" />
           <Property Name="DependNotificationIDs" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="HomeScreenNotificationButton">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="HSNID" Type="Int32" />
-          <Property Name="Text" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="Action" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="Screen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="RegistrationHomeScreenNotification" Relationship="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" FromRole="HomeScreenNotificationButton" ToRole="RegistrationHomeScreenNotification" />
-          <Property Name="ActionParams" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="ActionParamsMap" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="IDType">
           <Key>
@@ -6610,8 +6628,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Title_AR" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="SubTitle_AR" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="OtherText_AR" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="HomeScreenNotificationButton" Relationship="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" FromRole="RegistrationHomeScreenNotification" ToRole="HomeScreenNotificationButton" />
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_RegistrationHomeScreenNotification_Registration" FromRole="RegistrationHomeScreenNotification" ToRole="Registration" />
+          <NavigationProperty Name="HomeScreenNotificationButton" Relationship="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" FromRole="RegistrationHomeScreenNotification" ToRole="HomeScreenNotificationButton" />
         </EntityType>
         <EntityType Name="RegistrationLoginProvider">
           <Key>
@@ -7861,18 +7879,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Principal>
             <Dependent Role="HDPGeneratedPin">
               <PropertyRef Name="HDPAllowedPhoneNoID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification">
-          <End Type="WSCModel.RegistrationHomeScreenNotification" Role="RegistrationHomeScreenNotification" Multiplicity="0..1" />
-          <End Type="WSCModel.HomeScreenNotificationButton" Role="HomeScreenNotificationButton" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="RegistrationHomeScreenNotification">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="HomeScreenNotificationButton">
-              <PropertyRef Name="HSNID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -9212,6 +9218,54 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="DeviceId" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
         </EntityType>
+        <EntityType Name="HomeScreenNotificationButton">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HSNID" Type="Int32" />
+          <Property Name="Text" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Action" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Screen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ActionParams" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ActionParamsMapID" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="RegistrationHomeScreenNotification" Relationship="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" FromRole="HomeScreenNotificationButton" ToRole="RegistrationHomeScreenNotification" />
+          <NavigationProperty Name="ActionParamsMap" Relationship="WSCModel.FK_ActionParamsMap_HomeScreenNotificationButton" FromRole="HomeScreenNotificationButton" ToRole="ActionParamsMap" />
+        </EntityType>
+        <Association Name="FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification">
+          <End Type="WSCModel.RegistrationHomeScreenNotification" Role="RegistrationHomeScreenNotification" Multiplicity="0..1" />
+          <End Type="WSCModel.HomeScreenNotificationButton" Role="HomeScreenNotificationButton" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RegistrationHomeScreenNotification">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="HomeScreenNotificationButton">
+              <PropertyRef Name="HSNID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ActionParamsMap">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Key" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ButtonId" Type="Int32" />
+          <NavigationProperty Name="HomeScreenNotificationButton" Relationship="WSCModel.FK_ActionParamsMap_HomeScreenNotificationButton" FromRole="ActionParamsMap" ToRole="HomeScreenNotificationButton" />
+        </EntityType>
+        <Association Name="FK_ActionParamsMap_HomeScreenNotificationButton">
+          <End Type="WSCModel.HomeScreenNotificationButton" Role="HomeScreenNotificationButton" Multiplicity="0..1" />
+          <End Type="WSCModel.ActionParamsMap" Role="ActionParamsMap" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HomeScreenNotificationButton">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ActionParamsMap">
+              <PropertyRef Name="ButtonId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -9973,19 +10027,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="Type" ColumnName="Type" />
                 <ScalarProperty Name="TemplateID" ColumnName="TemplateID" />
                 <ScalarProperty Name="Category" ColumnName="Category" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="HomeScreenNotificationButton">
-            <EntityTypeMapping TypeName="WSCModel.HomeScreenNotificationButton">
-              <MappingFragment StoreEntitySet="HomeScreenNotificationButton">
-                <ScalarProperty Name="ActionParamsMap" ColumnName="ActionParamsMap" />
-                <ScalarProperty Name="ActionParams" ColumnName="ActionParams" />
-                <ScalarProperty Name="Screen" ColumnName="Screen" />
-                <ScalarProperty Name="Action" ColumnName="Action" />
-                <ScalarProperty Name="Text" ColumnName="Text" />
-                <ScalarProperty Name="HSNID" ColumnName="HSNID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -11740,6 +11781,29 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
                 <ScalarProperty Name="Value" ColumnName="Value" />
                 <ScalarProperty Name="Key" ColumnName="Key" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HomeScreenNotificationButton">
+            <EntityTypeMapping TypeName="WSCModel.HomeScreenNotificationButton">
+              <MappingFragment StoreEntitySet="HomeScreenNotificationButton">
+                <ScalarProperty Name="ActionParamsMapID" ColumnName="ActionParamsMapID" />
+                <ScalarProperty Name="ActionParams" ColumnName="ActionParams" />
+                <ScalarProperty Name="Screen" ColumnName="Screen" />
+                <ScalarProperty Name="Action" ColumnName="Action" />
+                <ScalarProperty Name="Text" ColumnName="Text" />
+                <ScalarProperty Name="HSNID" ColumnName="HSNID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ActionParamsMap">
+            <EntityTypeMapping TypeName="WSCModel.ActionParamsMap">
+              <MappingFragment StoreEntitySet="ActionParamsMap">
+                <ScalarProperty Name="ButtonId" ColumnName="ButtonId" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Key" ColumnName="Key" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

@@ -549,7 +549,6 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-        <xs:element xmlns:q49="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serviceTypeIDs" nillable="true" type="q49:ArrayOfint" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -560,10 +559,25 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="CanBoostForServiceTypes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element xmlns:q49="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serviceTypeIDs" nillable="true" type="q49:ArrayOfint" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CanBoostForServiceTypesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q50="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="CanBoostForServiceTypesResult" nillable="true" type="q50:ArrayOfKeyValueOfintboolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
   <xs:element name="ManageSubscription">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q50="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="manageSubscriptionRequest" nillable="true" type="q50:ManageSubscriptionRequest" />
+        <xs:element xmlns:q51="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="manageSubscriptionRequest" nillable="true" type="q51:ManageSubscriptionRequest" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -599,7 +613,7 @@
   <xs:element name="EarlyRenewResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q51="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="EarlyRenewResult" nillable="true" type="q51:ArrayOfPaymentHistory" />
+        <xs:element xmlns:q52="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="EarlyRenewResult" nillable="true" type="q52:ArrayOfPaymentHistory" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -616,7 +630,7 @@
   <xs:element name="AutoRenewResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q52="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="AutoRenewResult" nillable="true" type="q52:ArrayOfPaymentHistory" />
+        <xs:element xmlns:q53="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="AutoRenewResult" nillable="true" type="q53:ArrayOfPaymentHistory" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -632,7 +646,7 @@
   <xs:element name="GetPromotionDetailsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q53="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPromotionDetailsResult" nillable="true" type="q53:PromotionDetails" />
+        <xs:element xmlns:q54="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPromotionDetailsResult" nillable="true" type="q54:PromotionDetails" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -651,6 +665,7 @@
   <xs:element name="GetPredefinedPlanById">
     <xs:complexType>
       <xs:sequence>
+        <xs:element minOccurs="0" name="productCode" type="xs:int" />
         <xs:element minOccurs="0" name="id" type="xs:int" />
       </xs:sequence>
     </xs:complexType>
@@ -658,13 +673,14 @@
   <xs:element name="GetPredefinedPlanByIdResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q54="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPredefinedPlanByIdResult" nillable="true" type="q54:PredefinedPlan" />
+        <xs:element xmlns:q55="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPredefinedPlanByIdResult" nillable="true" type="q55:PredefinedPlan" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="GetPredefinedPlanByCode">
     <xs:complexType>
       <xs:sequence>
+        <xs:element minOccurs="0" name="productCode" type="xs:int" />
         <xs:element minOccurs="0" name="code" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
@@ -672,7 +688,7 @@
   <xs:element name="GetPredefinedPlanByCodeResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q55="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPredefinedPlanByCodeResult" nillable="true" type="q55:PredefinedPlan" />
+        <xs:element xmlns:q56="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPredefinedPlanByCodeResult" nillable="true" type="q56:PredefinedPlan" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -727,7 +743,7 @@
   <xs:element name="DealerRenewResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q56="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="DealerRenewResult" nillable="true" type="q56:ArrayOfPaymentHistory" />
+        <xs:element xmlns:q57="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="DealerRenewResult" nillable="true" type="q57:ArrayOfPaymentHistory" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

@@ -16,11 +16,11 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
     {
         [Route("GetHomeNotifications")]
         [HttpGet]
-        public HomeNotificationsList GetHomeNotifications()
+        public GetHomeNotificationsList GetHomeNotifications()
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
-            HomeNotificationsList returnParam = new HomeNotificationsList();
+            GetHomeNotificationsList returnParam = new GetHomeNotificationsList();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {

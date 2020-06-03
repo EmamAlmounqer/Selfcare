@@ -13,7 +13,7 @@ using LP.WSC.Core.Utilites;
 using System.Configuration;
 using LP.Core.Utilities.Logging;
 using RestSharp;
-using LP.WSC.Micro.DataContact.RegisterCCWVerify;
+using LP.WSC.Micro.DataContact.SimReplacement;
 
 namespace LP.WSC.Micro.AutoRechargeDetails.API
 {
@@ -307,6 +307,11 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     if (PaymentMethodId != 0)
                     {
                         CreditCardInformation = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.CreditID == PaymentMethodId);
+                        if (CreditCardInformation == null)
+                        {
+                            response = -3;
+                            return false;
+                        }
                         int AllowedRecurringPayment = paymentGateWayAPIs.GetCardBlockingById(CreditCardInformation.CreditID);
                         if (AllowedRecurringPayment != 0)
                         {
@@ -1055,6 +1060,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
                             //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
                             PaymentRequest paymentRequest = new PaymentRequest();
+                            paymentRequest.Apple_Header = new AppleHeader();
+                            paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
                             paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
                             paymentRequest.Apple_Data = apple_data;
                             paymentRequest.Apple_Signature = apple_signature;

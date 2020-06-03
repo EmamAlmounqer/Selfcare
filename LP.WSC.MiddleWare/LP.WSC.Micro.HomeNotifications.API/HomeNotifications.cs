@@ -19,8 +19,9 @@ namespace LP.WSC.Micro.HomeNotifications.API
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public HomeNotificationsList GetHomeNotifications(int regId, out int responseCode)
+        public GetHomeNotificationsList GetHomeNotifications(int regId, out int responseCode)
         {
+            List<Dictionary<string, string>> _ActionParamsMap = new List<Dictionary<string, string>>();
             Dictionary<string, string> Params = new Dictionary<string, string>();
             Params.Add("PlanIDs", "8,54");
             string Lang = (string)HttpClientContext.Get("Lang");
@@ -29,8 +30,8 @@ namespace LP.WSC.Micro.HomeNotifications.API
                 Lang = "en";
             }
             responseCode = 0;
-            HomeNotificationsList HomeNotificationObj = new HomeNotificationsList();
-            HomeNotificationObj.HomeNotifications = new List<HomeNotification>();
+            GetHomeNotificationsList HomeNotificationObj = new GetHomeNotificationsList();
+            HomeNotificationObj.HomeNotifications = new List<GetHomeNotification>();
 
             using (WSCEntities db = new WSCEntities())
             {
@@ -39,29 +40,53 @@ namespace LP.WSC.Micro.HomeNotifications.API
                 {
                     foreach (RegistrationHomeScreenNotification userNotification in userNotifications)
                     {
-                        List<HomeNotificationButtons> Buttons = new List<HomeNotificationButtons>();
+                        List<GetHomeNotificationButtons> Buttons = new List<GetHomeNotificationButtons>();
                         //if (userNotification.IsActive ?? true)
                         //{
                         if (userNotification.ValidUntil > DateTime.Now && userNotification.ActiveOn <= DateTime.Now)
                         {
+
                             foreach (HomeScreenNotificationButton item in userNotification.HomeScreenNotificationButton)
                             {
-                                Buttons.Add(new HomeNotificationButtons() { Action = item.Action, Screen = item.Screen, Text = item.Text, ActionParams = item.ActionParams,ActionParamsMap=item.ActionParamsMap });
+                                if (item.ActionParamsMap.Count != 0)
+                                {
+                                    foreach (var ActionParamsMap in item.ActionParamsMap)
+                                    {
+                                        Dictionary<string, string> DActionParamsMap = new Dictionary<string, string>() { { ActionParamsMap.Key, ActionParamsMap.Value } };
+
+                                        _ActionParamsMap.Add(DActionParamsMap);
+
+                                    }
+                                }
+                                Buttons.Add(new GetHomeNotificationButtons()
+                                {
+                                    Action = item.Action,
+                                    Screen = item.Screen,
+                                    Text = item.Text,
+                                    ActionParams = item.ActionParams,
+                                    ActionParamsMap = _ActionParamsMap
+
+                                });
+                                _ActionParamsMap = new List<Dictionary<string, string>>();
                             }
-                           
-                            if (Lang.ToLower() == "ar")
-                            {
-                                HomeNotificationObj.HomeNotifications.Add(new HomeNotification() { Buttons = Buttons, NotificationID = userNotification.ID, OtherText = userNotification.OtherText_AR, Title = userNotification.Title_AR, IconDownloadLink = userNotification.IconDowloadLink, StartDate = userNotification.ActiveOn.ToWSCFormat(), SubTitle = userNotification.SubTitle_AR, Type = userNotification.Type, Priority = userNotification.Priority ?? 1, IsDismissible = userNotification.IsDissmissable ?? false });
-                            }
-                            else
-                            {
-                                HomeNotificationObj.HomeNotifications.Add(new HomeNotification() { Buttons = Buttons, NotificationID = userNotification.ID, OtherText = userNotification.OtherText, Title = userNotification.Title, IconDownloadLink = userNotification.IconDowloadLink, StartDate = userNotification.ActiveOn.ToWSCFormat(), SubTitle = userNotification.SubTitle, Type = userNotification.Type, Priority = userNotification.Priority ?? 1, IsDismissible = userNotification.IsDissmissable ?? false });
-                            }
-                            //}
+
+
+
+                        }
+
+                        if (Lang.ToLower() == "ar")
+                        {
+                            HomeNotificationObj.HomeNotifications.Add(new GetHomeNotification() { Buttons = Buttons, NotificationID = userNotification.ID, OtherText = userNotification.OtherText_AR, Title = userNotification.Title_AR, IconDownloadLink = userNotification.IconDowloadLink, StartDate = userNotification.ActiveOn.ToWSCFormat(), SubTitle = userNotification.SubTitle_AR, Type = userNotification.Type, Priority = userNotification.Priority ?? 1, IsDismissible = userNotification.IsDissmissable ?? false });
+                        }
+                        else
+                        {
+                            HomeNotificationObj.HomeNotifications.Add(new GetHomeNotification() { Buttons = Buttons, NotificationID = userNotification.ID, OtherText = userNotification.OtherText, Title = userNotification.Title, IconDownloadLink = userNotification.IconDowloadLink, StartDate = userNotification.ActiveOn.ToWSCFormat(), SubTitle = userNotification.SubTitle, Type = userNotification.Type, Priority = userNotification.Priority ?? 1, IsDismissible = userNotification.IsDissmissable ?? false });
                         }
                         //}
                     }
+                    //}
                 }
+
                 else
                 {
                     responseCode = 1;//no notification

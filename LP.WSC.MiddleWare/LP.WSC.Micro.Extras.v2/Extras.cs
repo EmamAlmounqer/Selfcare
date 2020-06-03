@@ -180,6 +180,7 @@ namespace LP.WSC.Micro.Extras
             PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
             PaymentsManagement paymentsmanagement = new PaymentsManagement();
             string emailAddresss = ClientContext.Instance["Email"];
+            int Regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
             booleanResult Results = new booleanResult();
             if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
             {
@@ -193,9 +194,9 @@ namespace LP.WSC.Micro.Extras
 
                     if (amount > 0)
                     {
-                        var registration = db.Registration.Where(p => p.Email == emailAddresss).FirstOrDefault();
+                        var registration = db.Registration.Where(p => p.Email == emailAddresss && p.ID== Regid).FirstOrDefault();
                         var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
-
+                        MSISDN = registration.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus != 1).BookedNumber;
                         //UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.CreditID == PaymentMethodId);
 
                         if (objSingupAddOns == null || objSingupAddOns.UserSelectedAddOnsDetails.Count == 0)
@@ -204,11 +205,11 @@ namespace LP.WSC.Micro.Extras
                             return false;
                         }
 
-                        if (paymentsmanagement.CheckPendingPayments((int)Core.Utilites.Services.ExtrasPayment, regId, skipPendingPaymentCheck))
-                        {
-                            responseCode = 31;
-                            return false;
-                        }
+                        //if (paymentsmanagement.CheckPendingPayments((int)Core.Utilites.Services.ExtrasPayment, regId, skipPendingPaymentCheck))
+                        //{
+                        //    responseCode = 31;
+                        //    return false;
+                        //}
                         var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = amount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge } };
                         // paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), registration.AccountNumber);
                         PaymentRequest paymentRequest = new PaymentRequest();

@@ -4,7 +4,7 @@ using System.Linq;
 using System.ServiceModel;
 using System.Web;
 using LP.WSC.Core.General;
-using LP.WSC.Micro.DataContact.RegisterCCWVerify;
+using LP.WSC.Micro.DataContact.SimReplacement;
 using VMSA.Common.AuditLog;
 
 namespace LP.WSC.Micro.RegisterCCWVerify

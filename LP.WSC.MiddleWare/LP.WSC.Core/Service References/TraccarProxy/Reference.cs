@@ -65,6 +65,9 @@ namespace LP.WSC.Core.TraccarProxy {
         private string IMEIField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IMSIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MSISDNField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -131,6 +134,19 @@ namespace LP.WSC.Core.TraccarProxy {
                 if ((object.ReferenceEquals(this.IMEIField, value) != true)) {
                     this.IMEIField = value;
                     this.RaisePropertyChanged("IMEI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IMSI {
+            get {
+                return this.IMSIField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IMSIField, value) != true)) {
+                    this.IMSIField = value;
+                    this.RaisePropertyChanged("IMSI");
                 }
             }
         }
@@ -290,6 +306,9 @@ namespace LP.WSC.Core.TraccarProxy {
         private int positionIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string simNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string statusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -444,6 +463,19 @@ namespace LP.WSC.Core.TraccarProxy {
                 if ((this.positionIdField.Equals(value) != true)) {
                     this.positionIdField = value;
                     this.RaisePropertyChanged("positionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string simNumber {
+            get {
+                return this.simNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.simNumberField, value) != true)) {
+                    this.simNumberField = value;
+                    this.RaisePropertyChanged("simNumber");
                 }
             }
         }

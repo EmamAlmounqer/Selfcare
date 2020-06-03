@@ -518,12 +518,12 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
         public bool Update(string newEmail, string CurrentEmail, string password, out ResponseCode responseCode)
         {
-            int RegId = Convert.ToInt32(ClientContext.Instance["RegId"]); 
+            UpdateNewEmailResponse CRMResponse = new UpdateNewEmailResponse();
+            int RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             List<string> productcategory = new List<string>();
             RegexUtilities regUtil = new RegexUtilities();
             string verficationCode = string.Empty;
             Core.Integration.CAS_ServicesIntegration CAS = new Core.Integration.CAS_ServicesIntegration();
-            // string notificationResponse = null;
             POPlanServices client = new POPlanServices();
             Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
             List<Core.ExternalProductAPIs.Product> products = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
@@ -540,8 +540,6 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 }
                 if (user.Password == CommonSecurity.EncryptPassword(password))
                 {
-
-
                     List<Booked_Numbers> bookednumber = user.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
                     bool iSEmailUpdatedInCAS = false;
                     bool iSEmailUpdatedInNotificationEngine = true;
@@ -558,7 +556,36 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         productcategory.Add(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value);
 
                     }
+                    if (db.Registration.Any(p => p.Email.Equals(newEmail, StringComparison.CurrentCultureIgnoreCase) && (p.IsActive || p.AccountStatus == (int)AccountStatus.Active)))
+                    {
+                        var registration = db.Registration.FirstOrDefault(x => x.Email == newEmail);
+                        List<Booked_Numbers> bookednumbers = db.Booked_Numbers.Where(x => x.RegId == registration.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && (x.BookingExpiryDate > DateTime.Now || x.BookingStatus == 1)).ToList();
+                        if (bookednumbers == null || bookednumbers.Count == 0)
+                        {
+                            CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = registration.CustomerID, AccountNo = registration.AccountNumber, Action_Level = (int)Action_Level.Account });
+                            if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))
+                            {
+                                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation, in UpdateEmail API , Email=" + registration.Email, "ErrorCode: " + DeleteCusomer.StatusCode + " message: " + DeleteCusomer.Status, DeleteCusomer.Data);
+                                responseCode = ResponseCode.thisEmailAlreadyExistInCRM;
+                                return false;
+                            }
+                            else
+                            {
+                                List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == registration.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
+                                if (canceledNumbers != null || canceledNumbers.Count > 0)
+                                {
+                                    foreach (Booked_Numbers canceledNumber in canceledNumbers)
+                                    {
+                                        canceledNumber.Email = string.Empty;
+                                    }
+                                }
+                                registration.Email = string.Empty;
+                                registration.DeviceId = string.Empty;
+                                db.SaveChanges();
 
+                            }
+                        }
+                    }
 
                     var readCustomerObj = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = user.CustomerID });
 
@@ -617,14 +644,39 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
                         string deviceId = string.IsNullOrEmpty(user.DeviceId) ? HttpClientContext.Get("Virgin-Device-Id") : user.DeviceId;
 
-                    
-
                         #endregion ---------Send-Notification And Update Email----------
 
-                        if (iSEmailUpdatedInNotificationEngine)
+                        //if (iSEmailUpdatedInNotificationEngine)
+                        //{
+
+
+                        #region ---------Update email in CRM----------
+                        if (user.AccountNumber != null)
+                        {
+                            AccountNumber = user.AccountNumber;
+                        }
+                        else
+                        {
+                            AccountNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID).CRMAccountID;
+                        }
+
+                        if (!productcategory.Contains("Family"))
                         {
 
+                            CRMResponse = CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = newEmail, Action_Level = 1 });
+                        }
+                        else
+                        {
 
+                            CRMResponse = CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = newEmail, accountno = AccountNumber, Action_Level = 2 });
+                        }
+
+                        #endregion ---------Update email in CRM----------
+                        if (CRMResponse.Status == "200" && CRMResponse.StatusCode == 10001)
+                        {
+                            #region ---------Update email in SRE----------
+                            client.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = ActiveNumber.BookedNumber, Email = newEmail }, out resultCode);
+                            #endregion ---------Update email in SRE----------
                             #region ---------Update email in selfCare DB----------
 
                             user.Email = newEmail;
@@ -634,7 +686,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                                 item.Email = newEmail;
                             }
                             string CurrentsessionID = ClientContext.APISessionId();
-                            CommonSession.ClearSessionsDBExceptSessionID(CurrentEmail, CurrentsessionID);
+                            System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(CurrentEmail, CurrentsessionID));
 
                             var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == CurrentEmail) && z.WSCAPISessionID == CurrentsessionID);
                             if (currentSession != null)
@@ -644,37 +696,6 @@ namespace LP.WSC.Micro.UpdateEmail.API
                             db.SaveChanges();
 
                             #endregion ---------Update email in selfCare DB ---------
-
-
-                            #region ---------Update email in SRE----------
-
-
-                            client.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = ActiveNumber.BookedNumber, Email = newEmail }, out resultCode);
-
-                            #endregion ---------Update email in SRE----------
-                            #region ---------Update email in CRM----------
-                            if (user.AccountNumber != null)
-                            {
-                                AccountNumber = user.AccountNumber;
-                            }
-                            else
-                            {
-                                AccountNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID).CRMAccountID;
-                            }
-
-                            if (!productcategory.Contains("Family"))
-                            {
-
-                                CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = newEmail, Action_Level = 1 });
-                            }
-                            else
-                            {
-
-                                CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = newEmail, accountno = AccountNumber, Action_Level = 2 });
-                            }
-
-                            #endregion ---------Update email in CRM----------
-
                             #region ---------Update email in NE----------
                             NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                             UpdateCustomerPreferences.ChangeEmail(new Core.NotificationIntegration.NotificationContract.ChangEmailRequest()
@@ -716,15 +737,21 @@ namespace LP.WSC.Micro.UpdateEmail.API
                             notification.CallNotification("UpdateEmail/ConfirmUpdateEmail", newEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.NewEmail").GetAwaiter().GetResult();
 
                             #endregion ---------Update email in NE----------
-
                         }
                         else
                         {
-                            // CAS-Rollback
                             iSEmailUpdatedInCAS = CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, CurrentEmail);
-                            responseCode = ResponseCode.FAILED;
+                            responseCode = ResponseCode.FaildToUpdateInCRM;
                             return false;
                         }
+                        //}
+                        //else
+                        //{
+                        //    // CAS-Rollback
+                        //    iSEmailUpdatedInCAS = CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, CurrentEmail);
+                        //    responseCode = ResponseCode.FAILED;
+                        //    return false;
+                        //}
                     }
                     else
                     {

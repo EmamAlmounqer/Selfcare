@@ -139,7 +139,7 @@ namespace LP.WSC.Micro.Customer.API
                             numberwithfamilyDetails.Name = accessForAll.TagName;
                         }
 
-
+                        numberwithfamilyDetails.RunningReplcmentOperation = null;
                         numberwithfamilyDetails.Email = registrationForAll.Email;
 
                         if (number.RegId == regID)
@@ -169,6 +169,7 @@ namespace LP.WSC.Micro.Customer.API
                                 numberwithfamilyDetails.Token = null;
                             }
                         }
+                        
                         numberwithfamilyDetails.Status = GetStatus(number);
                         Numbers.Add(numberwithfamilyDetails);
 

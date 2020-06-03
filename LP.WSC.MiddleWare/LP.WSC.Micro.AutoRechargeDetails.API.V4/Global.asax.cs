@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.Http;
 using System.Web.Routing;
 
-namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
+namespace LP.WSC.Micro.AutoRechargeDetails.API.v4
 {
     public class WebApiApplication : System.Web.HttpApplication
     {

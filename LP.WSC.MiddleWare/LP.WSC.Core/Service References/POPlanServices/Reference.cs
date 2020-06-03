@@ -713,6 +713,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         DealerRenew = 41,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotifyPromoExpiry = 42,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -5281,10 +5284,17 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanBoost", ReplyAction="http://tempuri.org/IPlanService/CanBoostResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CanBoostResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        bool CanBoost(string msisdn, System.Collections.Generic.List<int> serviceTypeIDs);
+        bool CanBoost(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanBoost", ReplyAction="http://tempuri.org/IPlanService/CanBoostResponse")]
-        System.Threading.Tasks.Task<bool> CanBoostAsync(string msisdn, System.Collections.Generic.List<int> serviceTypeIDs);
+        System.Threading.Tasks.Task<bool> CanBoostAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanBoostForServiceTypes", ReplyAction="http://tempuri.org/IPlanService/CanBoostForServiceTypesResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CanBoostForServiceTypesResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Collections.Generic.Dictionary<int, bool> CanBoostForServiceTypes(string msisdn, System.Collections.Generic.List<int> serviceTypeIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanBoostForServiceTypes", ReplyAction="http://tempuri.org/IPlanService/CanBoostForServiceTypesResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<int, bool>> CanBoostForServiceTypesAsync(string msisdn, System.Collections.Generic.List<int> serviceTypeIDs);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ManageSubscription", ReplyAction="http://tempuri.org/IPlanService/ManageSubscriptionResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ManageSubscriptionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -5330,17 +5340,17 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlanById", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanById(int id);
+        LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanById(int productCode, int id);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlanById", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlanByIdResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetPredefinedPlanByIdAsync(int id);
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetPredefinedPlanByIdAsync(int productCode, int id);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlanByCode", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlanByCodeResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPredefinedPlanByCodeResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanByCode(string code);
+        LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanByCode(int productCode, string code);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlanByCode", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlanByCodeResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetPredefinedPlanByCodeAsync(string code);
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetPredefinedPlanByCodeAsync(int productCode, string code);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiryResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyRoamingPackBeforeExpiryResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -5694,12 +5704,20 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.GetNextBoosterValidtyAsync(MSISDN, boosterID);
         }
         
-        public bool CanBoost(string msisdn, System.Collections.Generic.List<int> serviceTypeIDs) {
-            return base.Channel.CanBoost(msisdn, serviceTypeIDs);
+        public bool CanBoost(string msisdn) {
+            return base.Channel.CanBoost(msisdn);
         }
         
-        public System.Threading.Tasks.Task<bool> CanBoostAsync(string msisdn, System.Collections.Generic.List<int> serviceTypeIDs) {
-            return base.Channel.CanBoostAsync(msisdn, serviceTypeIDs);
+        public System.Threading.Tasks.Task<bool> CanBoostAsync(string msisdn) {
+            return base.Channel.CanBoostAsync(msisdn);
+        }
+        
+        public System.Collections.Generic.Dictionary<int, bool> CanBoostForServiceTypes(string msisdn, System.Collections.Generic.List<int> serviceTypeIDs) {
+            return base.Channel.CanBoostForServiceTypes(msisdn, serviceTypeIDs);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<int, bool>> CanBoostForServiceTypesAsync(string msisdn, System.Collections.Generic.List<int> serviceTypeIDs) {
+            return base.Channel.CanBoostForServiceTypesAsync(msisdn, serviceTypeIDs);
         }
         
         public void ManageSubscription(LP.WSC.Core.POPlanServices.ManageSubscriptionRequest manageSubscriptionRequest) {
@@ -5750,20 +5768,20 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.ClearCustomerPlanAsync(msisdn);
         }
         
-        public LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanById(int id) {
-            return base.Channel.GetPredefinedPlanById(id);
+        public LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanById(int productCode, int id) {
+            return base.Channel.GetPredefinedPlanById(productCode, id);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetPredefinedPlanByIdAsync(int id) {
-            return base.Channel.GetPredefinedPlanByIdAsync(id);
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetPredefinedPlanByIdAsync(int productCode, int id) {
+            return base.Channel.GetPredefinedPlanByIdAsync(productCode, id);
         }
         
-        public LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanByCode(string code) {
-            return base.Channel.GetPredefinedPlanByCode(code);
+        public LP.WSC.Core.POPlanServices.PredefinedPlan GetPredefinedPlanByCode(int productCode, string code) {
+            return base.Channel.GetPredefinedPlanByCode(productCode, code);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetPredefinedPlanByCodeAsync(string code) {
-            return base.Channel.GetPredefinedPlanByCodeAsync(code);
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PredefinedPlan> GetPredefinedPlanByCodeAsync(int productCode, string code) {
+            return base.Channel.GetPredefinedPlanByCodeAsync(productCode, code);
         }
         
         public void NotifyRoamingPackBeforeExpiry(string MSISDN, int subscriptionId) {

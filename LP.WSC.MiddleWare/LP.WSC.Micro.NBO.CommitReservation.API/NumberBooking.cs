@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
         private string customerjourneystatus = System.Configuration.ConfigurationManager.AppSettings["customerjourneystatus"];
         private string Plan_Type = System.Configuration.ConfigurationManager.AppSettings["Plan_Type"];
         private string ServiceType = ConfigurationManager.AppSettings.Get("ServiceType");
-        private string  CommitexpiryDateWithPromo= System.Configuration.ConfigurationManager.AppSettings["commitexpiryDateWithPromo"];
+        private string CommitexpiryDateWithPromo = System.Configuration.ConfigurationManager.AppSettings["commitexpiryDateWithPromo"];
         private int cancelResID = (int)ReservationType.cancel;
         private int autCancelResID = (int)ReservationType.autoCancel;
         private int refunded = (int)ReservationType.Return;
@@ -417,7 +417,9 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 {
                     if (product.ProductAttributes.FirstOrDefault(pt => pt.Key == "NotificationProductCategory") != null)
                         notificationResponse = product.ProductAttributes.FirstOrDefault(pt => pt.Key == "NotificationProductCategory").Value;
-                    HttpClientContext.Add("ResponseCode", notificationResponse);
+                    if(notificationResponse=="Family") HttpClientContext.Add("ResponseCode", "Family_Father");
+                    else HttpClientContext.Add("ResponseCode", notificationResponse);
+
                 }
                 DevicePrice = product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0;
             }
@@ -491,8 +493,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                     Allowance = UserSelectedAddOns.FirstOrDefault().UserSelectedAddOnsDetails.FirstOrDefault().Value;
                 }
 
-
-                List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                List<LP.WSC.Core.NotificationContract.EventParam> param =new  List<LP.WSC.Core.NotificationContract.EventParam>();
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Data", Value = data });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_International_Min", Value = voice_INT });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Local_Min", Value = voice_LCL });
@@ -504,8 +505,27 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN_Price", Value = price });
 
+
                 HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
                 HttpClientContext.Add("plans", param);
+                if (Convert.ToInt32(ClientContext.Instance["RegId"]) != booked_numbers.RegId)
+                {
+                    List<EventParam> paramFamily = new List<EventParam>();
+                    paramFamily.Add(new EventParam { Name = "RT7_Data", Value = data });
+                    paramFamily.Add(new EventParam { Name = "RT7_International_Min", Value = voice_INT });
+                    paramFamily.Add(new EventParam { Name = "RT7_Local_Min", Value = voice_LCL });
+                    paramFamily.Add(new EventParam { Name = "DevicePrice", Value = DevicePrice.ToString() });
+                    paramFamily.Add(new EventParam { Name = "DATA_SOCIAL", Value = data_SOCIAL });
+                    paramFamily.Add(new EventParam { Name = "Allowance", Value = Allowance });
+                    paramFamily.Add(new EventParam { Name = "TagName", Value = booked_numbers.TagName });
+                    paramFamily.Add(new EventParam { Name = "TotalAmount", Value = totalamount.ToString() });
+                    paramFamily.Add(new EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
+                    paramFamily.Add(new EventParam { Name = "Premium_MSISDN_Price", Value = price });
+
+                    NotificationEngine notification = new NotificationEngine();
+                    notification.CallNotification("Number/commitReservation", booked_numbers.Email, new PostEventData() { EventParam = paramFamily }, "Family_Child").GetAwaiter().GetResult();
+                };
+
             }
 
             //IF The Number Had PromoId The Expirey Date Extend To 30 Dayes
@@ -518,7 +538,8 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
 
 
             LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
-            Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = booked_numbers.Registration.CustomerID, description = "Number Commited: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+            Task.Run(() => 
+            LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = booked_numbers.Registration.CustomerID, description = "Number Commited: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
             MSISDN = booked_numbers.BookedNumber;
             db.SaveChanges();
         }

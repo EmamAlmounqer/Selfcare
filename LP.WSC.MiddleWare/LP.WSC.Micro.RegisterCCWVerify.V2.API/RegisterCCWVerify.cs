@@ -52,11 +52,12 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
         public PaymentMethodsResponse UserPaymentMethods(string MSISDN, int regId)
         {
             int PaymentMethodId = 0;
-            bool DefultforRecurringPayment = false;
+            bool SupportRecurringPayment = false;
             var paymentgateway = new PaymentGateWayAPIs();
             PaymentMethodsResponse Results = new PaymentMethodsResponse();
             Results.PaymentMethods = new List<PaymentMethod>();
             List<UserCreditCard> UserPaymentMethod = new List<UserCreditCard>();
+            int ChildUserPaymentMethod = 0;
             //PaymentMethod _paymentmethode = new PaymentMethod();
             using (WSCEntities db = new WSCEntities())
             {
@@ -67,21 +68,21 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                     }
 
-                    Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                    Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit /*&& x.BookingStatus == 1*/);
                     Access AccessDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.RegID == regId);
                     if (BookedNumberDetails.RegId == regId || AccessDetails != null)
                     {
-                        Threshold ThresholdDetails = db.Threshold.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.IsActive == 1);
+                        Threshold ThresholdDetails = db.Threshold.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.IsActive == 1 && x.TypeID == 3);
                         if (ThresholdDetails != null)
                         {
                             PaymentMethodId = ThresholdDetails.CardId ?? 0;
-                            if (PaymentMethodId != 0) UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true && x.CreditID == PaymentMethodId).ToList();
-                            else UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true && x.IsDefultforRecurringPayment == true).ToList();
+                            if (PaymentMethodId != 0) ChildUserPaymentMethod = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive == true && x.CreditID == PaymentMethodId)?.CreditID ?? 0;
+                            else ChildUserPaymentMethod = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive == true && x.IsDefultforRecurringPayment == true)?.CreditID ?? 0;
 
                         }
                         else
                         {
-                            UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true && x.IsDefultforRecurringPayment == true).ToList();
+                            ChildUserPaymentMethod = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive == true && x.IsDefultforRecurringPayment == true)?.CreditID ?? 0;
                         }
 
                     }
@@ -91,12 +92,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         Results.PaymentMethods = new List<PaymentMethod>();
                     }
                 }
-                else UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).ToList();
+
+                UserPaymentMethod = db.UserCreditCard.Where(x => x.RegID == regId && x.IsActive == true).ToList();
 
                 if (UserPaymentMethod.Count != 0)
                 {
                     foreach (var Paymentmethod in UserPaymentMethod)
                     {
+
                         PaymentMethod _paymentmethode = new PaymentMethod();
                         string _method = null;
                         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);
@@ -104,13 +107,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         else _method = ePaymentTypes.ApplePay.ToString();
                         DateTime ExpiryDate = DateTime.Parse(creditCard.ExpiryDate);
                         int AllowedRecurringPayment = paymentgateway.GetCardBlockingById(Paymentmethod.CreditID);
-                        if (AllowedRecurringPayment == 0) DefultforRecurringPayment = true;
+                        if (AllowedRecurringPayment == 0) SupportRecurringPayment = true;
                         _paymentmethode.IsDefaultForNonRecurring = Paymentmethod.IsDefaultForTopUp;
                         _paymentmethode.IsDefultforRecurringPayment = Paymentmethod.IsDefultforRecurringPayment ?? false;
                         _paymentmethode.info = "";
                         _paymentmethode.method = _method;//Enum.GetName(typeof(eMethodID), Paymentmethod.PaymentType); 
                         _paymentmethode.ExpiryDate = ExpiryDate.ToWSCFormat();
-                        _paymentmethode.SupportRecurringPayment = Paymentmethod.SupportRecurringPayment ?? false;
+                        _paymentmethode.SupportRecurringPayment = SupportRecurringPayment;
                         _paymentmethode.Id = Paymentmethod.CreditID;
                         _paymentmethode.CARDNO = creditCard.CARDNO;
                         _paymentmethode.HolderName = creditCard.HolderName;
@@ -118,7 +121,17 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
                         if (creditCard.PaymentChannel == ePaymentChannelID.ApplePayPayFort) _paymentmethode.CardType = _method;
                         else _paymentmethode.CardType = creditCard.CardType;
 
+                        if (ChildUserPaymentMethod != 0)
+                        {
+                            if (_paymentmethode.Id != ChildUserPaymentMethod)
+                            {
+                                _paymentmethode.IsDefultforRecurringPayment = false;
+                            };
+                        }
+
                         Results.PaymentMethods.Add(_paymentmethode);
+
+
                     }
 
 

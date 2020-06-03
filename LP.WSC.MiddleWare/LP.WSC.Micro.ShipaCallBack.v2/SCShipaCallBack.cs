@@ -101,6 +101,7 @@ namespace LP.WSC.Micro.ShipaCallBack
                             Latitude = Latitude,
                             Longitude = Longitude
                         };
+                        db.DeliveryRequestTracking.Add(SaveDeliveryRequest);
 
                         if (deliveryrequest != null)
                         {

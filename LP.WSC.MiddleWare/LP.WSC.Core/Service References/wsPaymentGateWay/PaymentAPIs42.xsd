@@ -49,6 +49,7 @@
       <xs:enumeration value="COD" />
       <xs:enumeration value="POD" />
       <xs:enumeration value="ApplePayPayFort" />
+      <xs:enumeration value="AMAZON" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="ePaymentChannelID" nillable="true" type="tns:ePaymentChannelID" />
@@ -395,6 +396,13 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">47</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ESIM_PRICE">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">48</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
@@ -994,6 +1002,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="ESIM_PRICE">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">48</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="Services" nillable="true" type="tns:Services" />
@@ -1242,6 +1257,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="AMAZON_PAYMENT">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">17</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eMethodID" nillable="true" type="tns:eMethodID" />
@@ -1401,6 +1423,8 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="AuthenticationTransactionID" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="CVC" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Channel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DeviceFingerprintID" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="JWT" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="OrderID" nillable="true" type="xs:string" />
@@ -1408,4 +1432,38 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ConfirmPaymentRequest" nillable="true" type="tns:ConfirmPaymentRequest" />
+  <xs:complexType name="PaymentTransactionDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AcquirerResponseCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="BatchID" type="xs:int" />
+      <xs:element minOccurs="0" name="CardALIAS" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CardBrand" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CardExpiryDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="CardNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CheckDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ErrorID" type="xs:int" />
+      <xs:element minOccurs="0" name="IsInstalmentPayment" type="xs:boolean" />
+      <xs:element minOccurs="0" name="OrderDescription" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OrderID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PaymentChannelID" type="xs:int" />
+      <xs:element minOccurs="0" name="PaymentDueDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="PaymentID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PaymentMethodID" type="xs:int" />
+      <xs:element minOccurs="0" name="PaymentTransactionID" type="xs:int" />
+      <xs:element minOccurs="0" name="ProcessorResponseCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RequestorID" type="xs:int" />
+      <xs:element minOccurs="0" name="Response" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RetriesCount" type="xs:int" />
+      <xs:element minOccurs="0" name="StatusID" type="xs:int" />
+      <xs:element minOccurs="0" name="Uid" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserEmail" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserIP" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PaymentTransactionDetails" nillable="true" type="tns:PaymentTransactionDetails" />
 </xs:schema>

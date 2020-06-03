@@ -250,7 +250,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
 
         [Route("ScheduleRecharge")]
         [HttpPost]
-        public SetAutoRechargeDetailsResponse ScheduleAutoRechargeDetails(string MSISDN, decimal amount,int PaymentMethodId)
+        public SetAutoRechargeDetailsResponse ScheduleAutoRechargeDetails(string MSISDN, decimal amount, int ?PaymentMethodId = 0)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "Amount", amount },{ "PaymentMethodId", PaymentMethodId } };
@@ -265,7 +265,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                     using (AutoRechargeDetailsOperation opration = new AutoRechargeDetailsOperation())
                     {
 
-                        returnParam = opration.SetScheduledRecharge(MSISDN, amount, PaymentMethodId);
+                        returnParam = opration.SetScheduledRecharge(MSISDN, amount, PaymentMethodId??0);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ScheduleRecharge");
                       

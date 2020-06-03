@@ -136,6 +136,7 @@
       <xs:enumeration value="NotifyBundleActivation" />
       <xs:enumeration value="NotifyBundleExpiry" />
       <xs:enumeration value="DealerRenew" />
+      <xs:enumeration value="NotifyPromoExpiry" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eProcessAction" nillable="true" type="tns:eProcessAction" />

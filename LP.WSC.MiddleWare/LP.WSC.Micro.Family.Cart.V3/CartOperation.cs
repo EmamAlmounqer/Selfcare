@@ -169,7 +169,10 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             else
                                 BookedNumber.IsPaid = false;
 
-
+                            if(process.ToLower()== "iot" && SimDetails!=null && SimDetails.IsValid==true)
+                            {
+                                BookedNumber.IsPaid = true;
+                            }
 
                             if (deliveryDetail != null /*&& deliveryDetail.DeliveryStatusId == 3*/ && number.ReservationStatus != (int)ReservationType.autoCancel)
                             {

@@ -236,6 +236,8 @@ namespace LP.WSC.Micro.DataContract.Customer
         public string eSIMUrl  { set; get; }
         [DataMember]
         public int VanityLevelId { set; get; }
+        [DataMember]
+        public string RunningReplcmentOperation { set; get; }
 
 
 
@@ -252,6 +254,18 @@ namespace LP.WSC.Micro.DataContract.Customer
         [EnumMember]
         user = 3
     }
+
+    //[Serializable]
+    //[DataContract]
+    //public enum eSimReplacment
+    //{
+    //    [EnumMember]
+    //    EsimReplacementRequested=1,
+    //    [EnumMember]
+    //    SimReplacementRequested = 2,
+    //    [EnumMember]
+    //    NoReplacmentRequested = 3
+    //}
 
     [Serializable]
     [DataContract]

@@ -314,14 +314,16 @@
         <AssociationConnector Association="WSCModel.FK_DeliveryRequestTracking_DeliveryRequest" />
         <AssociationConnector Association="WSCModel.FK_DeliveryTrackingStatus_DeliveryRequest" />
         <EntityTypeShape EntityType="WSCModel.VanityLevelsWithNoPromo" Width="1.5" PointX="19.375" PointY="30.75" />
-        <EntityTypeShape EntityType="WSCModel.HomeScreenNotificationButton" Width="1.5" PointX="15" PointY="96" />
-        <AssociationConnector Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" />
         <EntityTypeShape EntityType="WSCModel.CVMPromo" Width="1.5" PointX="21.375" PointY="30.75" />
         <EntityTypeShape EntityType="WSCModel.MethodTrace" Width="1.5" PointX="31.375" PointY="0.75" />
         <EntityTypeShape EntityType="WSCModel.HDPActivationArea" Width="1.5" PointX="31.375" PointY="5.75" />
         <EntityTypeShape EntityType="WSCModel.CustomerSearchedCountries" Width="1.5" PointX="31.375" PointY="8.75" />
         <EntityTypeShape EntityType="WSCModel.UserCreditCard" Width="1.5" PointX="31.375" PointY="11.75" />
         <EntityTypeShape EntityType="WSCModel.DeviceProperty" Width="1.5" PointX="31.375" PointY="15.75" />
+        <EntityTypeShape EntityType="WSCModel.HomeScreenNotificationButton" Width="1.875" PointX="15" PointY="95.875" />
+        <AssociationConnector Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" />
+        <EntityTypeShape EntityType="WSCModel.ActionParamsMap" Width="1.5" PointX="17.625" PointY="96.25" />
+        <AssociationConnector Association="WSCModel.FK_ActionParamsMap_HomeScreenNotificationButton" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

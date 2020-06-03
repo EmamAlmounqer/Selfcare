@@ -9,6 +9,7 @@
           <xs:element minOccurs="0" name="CustomerName" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="IMEI" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="TagName" nillable="true" type="xs:string" />
         </xs:sequence>
@@ -50,6 +51,7 @@
       <xs:element minOccurs="0" name="name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="phone" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="positionId" type="xs:int" />
+      <xs:element minOccurs="0" name="simNumber" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="status" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="uniqueId" nillable="true" type="xs:string" />
     </xs:sequence>

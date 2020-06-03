@@ -480,6 +480,7 @@ namespace LP.WSC.Micro.GetPlans.API
             string RemainingUnit = string.Empty;
             string orignalUnit = string.Empty;
             PlanPrice nextRenewalPrice = null;
+            Dictionary<int, bool> CanBoostByServes = new Dictionary<int, bool>(); 
 
 
             List<PromotionBenefit> scheduledPromotions = new List<PromotionBenefit>();
@@ -568,12 +569,15 @@ namespace LP.WSC.Micro.GetPlans.API
                         foreach (var planType in plantypes)
                         {
                             var currentplan = currents.CustomerServices.Where(x => x.ServiceType == (eServiceType)planType.ID).ToList();
+                           
+                           
                             if (currentplan.Count == 0)
                             {
                                 subscriptionPlan.IsNextRenewalPlanSameToCurrent = true;
                             }
                             foreach (var subscription in currentplan)
                             {
+                                List<int> listOfServices = new List<int>();
                                 IsChangeBase = false;
                                 double Remaining = subscription.RemainingBalance;
                                 RemainingUnit = string.Empty;
@@ -609,7 +613,10 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
                                 }
-
+                                POPlanServices client = new POPlanServices();
+                                listOfServices.Add(subscription.CurrentServiceID);
+                                CanBoostByServes = client.CanBoostForServiceTypes(MSISDN, listOfServices,out resultCode);
+                                bool _canBoost = CanBoostByServes.FirstOrDefault(item => item.Key==subscription.CurrentServiceID).Value;
                                 CurrentPlansObj.Add(new SubscribedPlan
                                 {
 
@@ -634,11 +641,13 @@ namespace LP.WSC.Micro.GetPlans.API
                                     PausedRenewal = subscription.PausedRenewal,
                                     Used = subscription.UsedBalance,
                                     ServiceStatus = subscription.ServiceStatus.ToString(),
+                                    canBoost =_canBoost
 
                                 }
-                                );
 
-                                if (IsChangeBase || subscription.ServiceChargingType == eServiceChargingType.Promotion)
+                                );
+                                
+                                if (IsChangeBase /*|| (subscription.ServiceChargingType == eServiceChargingType.Promotion && IsChangeBase==false)*/)
                                 {
                                     subscriptionPlan.IsNextRenewalPlanSameToCurrent = subscription.IsNextRenewalPlanSameCurrentPlan;
                                 }
@@ -1108,14 +1117,15 @@ namespace LP.WSC.Micro.GetPlans.API
                         }
 
                         List<int> ZoneIds = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList();
-                        RoamingPack = new SubscripedPack
+                        if (Service.ExpiryDate == "0001-01-01T00:00:00Z") Service.ExpiryDate = null;
+                         RoamingPack = new SubscripedPack
                         {
                             Code = PredefinedPlan.PredefinedPlanNameEn,
                             Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
-                            ExpiryDate = PredefinedPlan.Validity.ToWSCFormat(),
+                            ExpiryDate = Service.ExpiryDate,//PredefinedPlan.Validity.ToWSCFormat(),
                             Validity = PredefinedPlan.Validity.ToWSCFormat(),
                             Price = PredefinedPlan.PlanPrice.NetCost,
-                            ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList(),
+                            ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).Distinct().ToList(),
                             Services = services,
                             packagestatus = PackageStatus
 
@@ -1207,7 +1217,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     ExpiryDate = PredefinedPlan.Validity.ToWSCFormat(),
                                     Validity = PredefinedPlan.Validity.ToWSCFormat(),
                                     Price = PredefinedPlan.PlanPrice.NetCost,
-                                    ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList(),
+                                    ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).Distinct().ToList(),
                                     Services = services,
                                     packagestatus = PackageStatus
 
@@ -1447,6 +1457,13 @@ namespace LP.WSC.Micro.GetPlans.API
                         foreach (PlanPrice item in packagePriceTables)
                         {
 
+                            // code to fix IOT to be removed later -- Adham 
+
+                            List<Service> services = client.GetServices(new ServiceRequest { ProductCode = productCode, ServiceTypes = new List<int> { (int)eServiceType.SERVICE_CHARGE } }, out resultCode);
+                            foreach (Service service in services)
+                            {
+                                item.ServiceIds.Remove(service.Id);
+                            }
                             var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCostVATExc, OriginalPriceVATExc = item.TotalCostVATExc };
 
                             //Ala'aldin : fill promotions from PO response.
