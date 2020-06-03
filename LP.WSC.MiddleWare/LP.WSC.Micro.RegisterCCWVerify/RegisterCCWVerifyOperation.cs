@@ -4,7 +4,7 @@ using System.Linq;
 using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
-using LP.WSC.Micro.DataContact.SimReplacement;
+using LP.WSC.Micro.DataContact.RegisterCCWVerify;
 
 namespace LP.WSC.Micro.RegisterCCWVerify
 {

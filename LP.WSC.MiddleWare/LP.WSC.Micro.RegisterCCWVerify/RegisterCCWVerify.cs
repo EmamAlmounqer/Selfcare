@@ -8,7 +8,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.DataAccess;
-using LP.WSC.Micro.DataContact.SimReplacement;
+using LP.WSC.Micro.DataContact.RegisterCCWVerify;
 using System.Configuration;
 using System.Text;
 using System.Collections.Specialized;
@@ -939,13 +939,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                     switch (promotionequation.Type.ToLower())
                     {
                         case "percentage":
-                            promotion.Type = DataContact.SimReplacement.PromotionType.DiscountEquation.ToString();
+                            promotion.Type = DataContact.RegisterCCWVerify.PromotionType.DiscountEquation.ToString();
                             break;
                         case "fixedamount":
-                            promotion.Type = DataContact.SimReplacement.PromotionType.DiscountEquation.ToString();
+                            promotion.Type = DataContact.RegisterCCWVerify.PromotionType.DiscountEquation.ToString();
                             break;
                         default:
-                            promotion.Type = DataContact.SimReplacement.PromotionType.FreePlan.ToString();
+                            promotion.Type = DataContact.RegisterCCWVerify.PromotionType.FreePlan.ToString();
                             break;
                     }
                     promotion.Value = equationId;
