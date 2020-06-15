@@ -166,7 +166,7 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
         public booleanResult AddHomeNotification(HomeNotificationRequest request)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { { "HomeNotificationRequest", request } };
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))

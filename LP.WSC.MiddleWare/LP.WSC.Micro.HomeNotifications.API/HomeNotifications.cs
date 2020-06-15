@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
         /// <returns></returns>
         public GetHomeNotificationsList GetHomeNotifications(int regId, out int responseCode)
         {
-            List<Dictionary<string, string>> _ActionParamsMap = new List<Dictionary<string, string>>();
+            Dictionary<string, string> DActionParamsMap = new Dictionary<string, string>();
             Dictionary<string, string> Params = new Dictionary<string, string>();
             Params.Add("PlanIDs", "8,54");
             string Lang = (string)HttpClientContext.Get("Lang");
@@ -50,13 +50,15 @@ namespace LP.WSC.Micro.HomeNotifications.API
                             {
                                 if (item.ActionParamsMap.Count != 0)
                                 {
+                                     //DActionParamsMap = new Dictionary<string, string>() { { item.ActionParamsMap., ActionParamsMap.Value }, { ActionParamsMap.Key, ActionParamsMap.Value } };
                                     foreach (var ActionParamsMap in item.ActionParamsMap)
                                     {
-                                        Dictionary<string, string> DActionParamsMap = new Dictionary<string, string>() { { ActionParamsMap.Key, ActionParamsMap.Value } };
+                                        if (ActionParamsMap.Key.ToLower() == "amount") ActionParamsMap.Key = "amount";
 
-                                        _ActionParamsMap.Add(DActionParamsMap);
+                                        DActionParamsMap.Add(ActionParamsMap.Key, ActionParamsMap.Value);
 
                                     }
+                                   
                                 }
                                 Buttons.Add(new GetHomeNotificationButtons()
                                 {
@@ -64,10 +66,10 @@ namespace LP.WSC.Micro.HomeNotifications.API
                                     Screen = item.Screen,
                                     Text = item.Text,
                                     ActionParams = item.ActionParams,
-                                    ActionParamsMap = _ActionParamsMap
+                                    ActionParamsMap = DActionParamsMap
 
                                 });
-                                _ActionParamsMap = new List<Dictionary<string, string>>();
+                                DActionParamsMap = new Dictionary<string, string>();
                             }
 
 

@@ -131,7 +131,7 @@ namespace LP.WSC.Micro.ActivationSIM.API
 
                     if (accessFather != null)
                     {
-                        //int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
+                        int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
                         //if (result == 0)
                         //{
                         UpdateSubscriptionResponse result = Core.CRMIntegration.CRMWrapper.DeactivateSIM(MSISDN);
@@ -149,7 +149,7 @@ namespace LP.WSC.Micro.ActivationSIM.API
                         HttpClientContext.Add("LostSimData", param);
                         HttpClientContext.Add("ResponseCode", "Family");
 
-                       
+
                         return true;
                         //}
                         //LP.WSC.Core.Logs.Logs.IntegrationError("Nobill-ModifySubscription", "ErrorCode: " + result);
@@ -159,7 +159,7 @@ namespace LP.WSC.Micro.ActivationSIM.API
                         //readCustomerResponse = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = registration.CustomerID });
                         //else send notification
 
-                        return true;
+                        //return true;
                     }
                     else
                     {
@@ -226,13 +226,7 @@ namespace LP.WSC.Micro.ActivationSIM.API
                     {
 
                         var access = db.Access.FirstOrDefault(x => x.BookedNumberID == booked_numbers.ID);
-                        //var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == access.RegID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary);
                         var FatherRegistration = db.Registration.FirstOrDefault(p => p.ID == access.RegID);
-                        // var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherBookedNumber.RegId);
-
-                        //ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
-                        //readCustomerResponse = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = FatherRegistration.CustomerID });
-                        //else send notification
                         List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Email", Value = FatherRegistration.Email });
                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ChildMSISDN", Value = booked_numbers.BookedNumber });

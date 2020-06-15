@@ -121,15 +121,17 @@ namespace LP.WSC.Micro.HomeNotifications.API
                                 ActionParams = button.ActionParams,
 
                             };
-
-                            foreach (var _ActionParamsMap in button.ActionParamsMap)
+                            if (button.ActionParamsMap != null && button.ActionParamsMap.Count > 0)
                             {
-                                var ActionParrm = new DataAccess.ActionParamsMap();
-                                ActionParrm.Key = _ActionParamsMap.Key;
-                                ActionParrm.Value = _ActionParamsMap.value;
-                                
-                                dbButton.ActionParamsMap.Add(ActionParrm);
+                                foreach (var _ActionParamsMap in button.ActionParamsMap)
+                                {
+                                    var ActionParrm = new DataAccess.ActionParamsMap();
+                                    ActionParrm.Key = _ActionParamsMap.Key;
+                                    ActionParrm.Value = _ActionParamsMap.value;
 
+                                    dbButton.ActionParamsMap.Add(ActionParrm);
+
+                                }
                             }
                             obj.HomeScreenNotificationButton.Add(dbButton);
                         }

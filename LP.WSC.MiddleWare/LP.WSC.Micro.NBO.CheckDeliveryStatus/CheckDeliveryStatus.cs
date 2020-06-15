@@ -192,6 +192,7 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
             {
                 using (WSCEntities db = new WSCEntities())
                 {
+                    NotificationEngine notification = new NotificationEngine();
                     DeliveryRequest delivery = db.DeliveryRequest.FirstOrDefault(p => p.ID == id);
                     if (delivery != null)
                     {
@@ -210,8 +211,9 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
                         {
                             delivery.DriverHereDateTime = DateTime.Now;
                             delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverHere;
-
-                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryDriverArrived");
+                            
+                            Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == delivery.RegID);
+                            notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryDriverArrived").GetAwaiter().GetResult();
                         }
                         if (delivery.TripEndedDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
                         {
@@ -228,7 +230,8 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
                             delivery.DeliveryClosingReason = (int)ClosingReason.CanceledByDriver;
                             delivery.ClosedDateTime = DateTime.Now;
                             delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Closed;
-                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryCancelledByDriver");
+                            Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == delivery.RegID);
+                            notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryCancelledByDriver").GetAwaiter().GetResult();
                             if (!string.IsNullOrEmpty(DriverCancelationReason))
                             {
                                 delivery.DriverCancelationReason = DriverCancelationReason;

@@ -12,7 +12,7 @@ using LP.WSC.Micro.DataContract.Activations;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using RestSharp;
-using LP.WSC.Micro.DataContact.SimReplacement;
+using LP.WSC.Micro.DataContact.RegisterCCWVerify;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
 using System.Configuration;
 using LP.WSC.Core.POPlanServices;
@@ -293,16 +293,16 @@ namespace LP.WSC.Micro.Activation.API
                     {
                         GetSIMResult.IMSI = usereSimDetails.IMSI;
                         GetSIMResult.IsESIM = usereSimDetails.IsESIM ?? false;
-                        //GetSIMResult.SimPrice = GetSIMResult.IsESIM  ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : 0;
+                        GetSIMResult.SimPrice = GetSIMResult.IsESIM  ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : 0;
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }
                     else
                     {
-                        //GetSIMResult.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveIMSI].Result;
+                        GetSIMResult.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveIMSI].Result;
                         GetSIMResult.IMSI = null;
                         GetSIMResult.IsESIM = false;
-                        //GetSIMResult.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]);
+                        GetSIMResult.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]);
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }

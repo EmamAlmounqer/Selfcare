@@ -17,7 +17,7 @@ namespace LP.WSC.Micro.SimReplacement.API.Controllers
     {
         [Route("BlockSIM")]
         [HttpPost]
-        public booleanResult BlockSIM(bool block)
+        public booleanResult BlockSIM(string MSISDN, bool block)
         {
             var param = new Dictionary<string, object>();
             param.Add("block", block);
@@ -28,15 +28,14 @@ namespace LP.WSC.Micro.SimReplacement.API.Controllers
             {
                 try
                 {
-                    //using (CheckEmailOpreation checkEmailOpreation = new CheckEmailOpreation())
-                    //{
-                    //returnParam = checkEmailOpreation.CheckEmail(email);
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "ReplacmentSimBlockSIM");
-                    returnParam.Response.Code = 8;
-                    //return returnParam;
-                    //return returnParam;
-                    // }
+                    using (SimReplacementOperation simReplacementOperation = new SimReplacementOperation())
+                    {
+                        returnParam = simReplacementOperation.BlockSIM(MSISDN, block);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "ReplacmentSimBlockSIM");
+                        // returnParam.Response.Code = 8;
+
+                    }
                 }
                 catch (FaultException ex)
                 {
@@ -106,17 +105,16 @@ namespace LP.WSC.Micro.SimReplacement.API.Controllers
             {
                 try
                 {
-                    //using (CheckEmailOpreation checkEmailOpreation = new CheckEmailOpreation())
-                    //{
-                    //returnParam = checkEmailOpreation.CheckEmail(email);
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "ReplacmentSimSummary");
-                    returnParam.isPaid = true;
-                    returnParam.Price = 55.7;
-                    returnParam.Response.Code = 8;
-                    //return returnParam;
-                    //return returnParam;
-                    // }
+                    using (SimReplacementOperation simReplacementOperation = new SimReplacementOperation())
+                    {
+                        returnParam = simReplacementOperation.Summary(MSISDN, isIntoEsim);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "ReplacmentSimSummary");
+                        //returnParam.isPaid = true;
+                        //returnParam.Price = 55;
+                        //returnParam.Response.Code = 8;
+
+                    }
                 }
                 catch (FaultException ex)
                 {
@@ -174,7 +172,7 @@ namespace LP.WSC.Micro.SimReplacement.API.Controllers
 
         [Route("Payment")]
         [HttpPost]
-        public booleanResult Payment(string MSISDN, bool isIntoEsim, string CVV, int? PaymentMethodId = 0)
+        public Payment Payment(string MSISDN, bool isIntoEsim, string CVV, int? PaymentMethodId = 0)
         {
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
@@ -182,21 +180,24 @@ namespace LP.WSC.Micro.SimReplacement.API.Controllers
             param.Add("CVV", CVV);
             param.Add("PaymentMethodId", PaymentMethodId);
             var outParam = new Dictionary<string, object>();
-            booleanResult returnParam = new booleanResult();
+            Payment returnParam = new Payment();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
                 {
-                    //using (CheckEmailOpreation checkEmailOpreation = new CheckEmailOpreation())
-                    //{
-                    //returnParam = checkEmailOpreation.CheckEmail(email);
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "ReplacmentSimPayment");
-                    returnParam.Response.Code = 8;
+                    using (SimReplacementOperation simReplacementOperation = new SimReplacementOperation())
+                    {
+                        returnParam = simReplacementOperation.Payment(MSISDN, isIntoEsim, CVV, PaymentMethodId);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "ReplacmentSimPayment");
+                    }
+                    //returnParam.Response.Code = 8;
+                    //returnParam.Status = "2";
+                    //returnParam.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
+                    //returnParam.OrderID = "34332162247420203b61c632-ff1a-";
+                    //returnParam.Response.Code = 8;
                     //return returnParam;
-                    //return returnParam;
-                    // }
                 }
                 catch (FaultException ex)
                 {
@@ -264,12 +265,12 @@ namespace LP.WSC.Micro.SimReplacement.API.Controllers
             {
                 try
                 {
-                    //using (CheckEmailOpreation checkEmailOpreation = new CheckEmailOpreation())
-                    //{
-                    //returnParam = checkEmailOpreation.CheckEmail(email);
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "ReplacmentSimPaymentApplePay");
-                    returnParam.Response.Code = 8;
+                    using (SimReplacementOperation simReplacementOperation = new SimReplacementOperation())
+                    {
+                        returnParam = simReplacementOperation.PaymentApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, paymentOperation, MSISDN, isIntoEsim);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "ReplacmentSimPaymentApplePay");
+                    }
                     //return returnParam;
                     //return returnParam;
                     // }

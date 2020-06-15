@@ -1520,12 +1520,13 @@ namespace LP.WSC.Core.Utilites
         {
             using (WSCEntities db = new WSCEntities())
             {
+                DeliveryRequest delivery = new DeliveryRequest();
                 //ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
                 Dictionary<string, bool> flowStatusFlags = new Dictionary<string, bool>();
                 List<DataAccess.FlowStatusFlags> flowStatusFlagsList = db.FlowStatusFlags.Where(x => x.IsVisible == true).ToList();
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId && p.IsActive);
                 //List<DeliveryRequest> deliveries = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).Where(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID)).ToList();
-                DeliveryRequest delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
+                delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
                 //CRMWrapper CRMIntegration = new CRMWrapper();
                 //subscribtionStatus = new status();
                 POPlanServices.POPlanServices POPlanServices = new POPlanServices.POPlanServices();
@@ -3847,6 +3848,8 @@ namespace LP.WSC.Core.Utilites
         CustomerHasSIM = 7,
         [EnumMember]
         LostSIMAndReactivate = 8,
+        [EnumMember]
+        SimReplacement = 9,
 
 
     }

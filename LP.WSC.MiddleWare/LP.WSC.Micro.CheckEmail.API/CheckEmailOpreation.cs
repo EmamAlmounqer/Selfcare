@@ -77,15 +77,18 @@ namespace LP.WSC.Micro.CheckEmail.API
                     {
                         status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                     }
-
+                    else if (db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(db.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)))))
+                    {
+                        status = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
+                    }
 
                     //------------------------------Check if primary terminated And Account Had Anouther number 
-                    else if (db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && db.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1)))
+                    else if (db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && db.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1)|| db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1))))
                     {
                         status = (new ValidationMsg())[ResponseCode.PrimayTermienatedAndhadAnotherActiveNumber].Result;
                     }
                     else if (!string.IsNullOrEmpty(user.Password))
-                    //|| db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)))
+                    
                     {
                         status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
                     }
@@ -353,7 +356,7 @@ namespace LP.WSC.Micro.CheckEmail.API
             CheckCredentialsResponse Results = new CheckCredentialsResponse();
             using (WSCEntities db = new WSCEntities())
             {
-                Registration UserDetails = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
+                Registration UserDetails = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) ).FirstOrDefault();
                 if (UserDetails != null)
                 {
                     if ((string.IsNullOrWhiteSpace(UserDetails.Password)))

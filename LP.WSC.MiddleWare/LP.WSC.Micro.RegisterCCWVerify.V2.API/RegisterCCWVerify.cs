@@ -52,7 +52,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
         public PaymentMethodsResponse UserPaymentMethods(string MSISDN, int regId)
         {
             int PaymentMethodId = 0;
-            bool SupportRecurringPayment = false;
+           
             var paymentgateway = new PaymentGateWayAPIs();
             PaymentMethodsResponse Results = new PaymentMethodsResponse();
             Results.PaymentMethods = new List<PaymentMethod>();
@@ -97,9 +97,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.V2.API
 
                 if (UserPaymentMethod.Count != 0)
                 {
+                   
                     foreach (var Paymentmethod in UserPaymentMethod)
                     {
-
+                        bool SupportRecurringPayment = false;
                         PaymentMethod _paymentmethode = new PaymentMethod();
                         string _method = null;
                         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(Paymentmethod.CreditID);

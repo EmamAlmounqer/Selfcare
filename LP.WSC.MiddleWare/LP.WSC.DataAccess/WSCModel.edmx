@@ -255,6 +255,7 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="MNPContactNumber" Type="nvarchar" MaxLength="25" />
           <Property Name="DeliveryRequestId" Type="int" />
           <Property Name="IsHidden" Type="bit" Nullable="false" />
+          <Property Name="SimReplacementId" Type="int" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -733,10 +734,10 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Key>
             <PropertyRef Name="Id" />
           </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Key" Type="varchar" MaxLength="50" />
           <Property Name="Value" Type="varchar" MaxLength="50" />
           <Property Name="DeviceId" Type="nvarchar" MaxLength="200" />
-          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
         <EntityType Name="DeviceRegistration">
           <Key>
@@ -1950,6 +1951,18 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="PreferableTime" Type="nvarchar" MaxLength="100" />
           <Property Name="CopyCustomersID" Type="nvarchar(max)" />
         </EntityType>
+        <EntityType Name="SimReplacement">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServesPaymentId" Type="int" />
+          <Property Name="DeliveryRequestId" Type="int" />
+          <Property Name="IsBlocked" Type="bit" />
+          <Property Name="IsActivated" Type="bit" />
+          <Property Name="ReplacementOperation" Type="varchar" MaxLength="50" />
+          <Property Name="SkipPayment" Type="bit" />
+        </EntityType>
         <EntityType Name="SMSLog">
           <Key>
             <PropertyRef Name="Id" />
@@ -2540,6 +2553,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Principal>
             <Dependent Role="Booked_Numbers">
               <PropertyRef Name="PromotionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_SimReplacement">
+          <End Role="SimReplacement" Type="Self.SimReplacement" Multiplicity="0..1" />
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SimReplacement">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="SimReplacementId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3914,6 +3939,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="SettingsCategory" EntityType="Self.SettingsCategory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SevereErrorNotification" EntityType="Self.SevereErrorNotification" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ShipmentDetails" EntityType="Self.ShipmentDetails" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SimReplacement" EntityType="Self.SimReplacement" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SMSLog" EntityType="Self.SMSLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SocialQueueHistory" EntityType="Self.SocialQueueHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="StarterPlan" EntityType="Self.StarterPlan" Schema="dbo" store:Type="Tables" />
@@ -4112,6 +4138,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_PromoCode" Association="Self.FK_Booked_Numbers_PromoCode">
             <End Role="PromoCode" EntitySet="PromoCode" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_SimReplacement" Association="Self.FK_Booked_Numbers_SimReplacement">
+            <End Role="SimReplacement" EntitySet="SimReplacement" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_VanityLevels" Association="Self.FK_Booked_Numbers_VanityLevels">
@@ -5216,6 +5246,11 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="HomeScreenNotificationButton" EntitySet="HomeScreenNotificationButton" />
             <End Role="ActionParamsMap" EntitySet="ActionParamsMap" />
           </AssociationSet>
+          <EntitySet Name="SimReplacement" EntityType="WSCModel.SimReplacement" />
+          <AssociationSet Name="FK_Booked_Numbers_SimReplacement" Association="WSCModel.FK_Booked_Numbers_SimReplacement">
+            <End Role="SimReplacement" EntitySet="SimReplacement" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -5422,6 +5457,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="CustomerAdsConsumption" Relationship="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" FromRole="Booked_Numbers" ToRole="CustomerAdsConsumption" />
           <NavigationProperty Name="PromoCode" Relationship="WSCModel.FK_Booked_Numbers_PromoCode" FromRole="Booked_Numbers" ToRole="PromoCode" />
           <NavigationProperty Name="DeliveryRequest" Relationship="WSCModel.FK_DeliveryRequest_Booked_Numbers" FromRole="Booked_Numbers" ToRole="DeliveryRequest" />
+          <Property Name="SimReplacementId" Type="Int32" />
+          <NavigationProperty Name="SimReplacement" Relationship="WSCModel.FK_Booked_Numbers_SimReplacement" FromRole="Booked_Numbers" ToRole="SimReplacement" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -9266,6 +9303,31 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="SimReplacement">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServesPaymentId" Type="Int32" />
+          <Property Name="DeliveryRequestId" Type="Int32" />
+          <Property Name="IsBlocked" Type="Boolean" />
+          <Property Name="IsActivated" Type="Boolean" />
+          <Property Name="ReplacementOperation" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_SimReplacement" FromRole="SimReplacement" ToRole="Booked_Numbers" />
+          <Property Name="SkipPayment" Type="Boolean" />
+        </EntityType>
+        <Association Name="FK_Booked_Numbers_SimReplacement">
+          <End Type="WSCModel.SimReplacement" Role="SimReplacement" Multiplicity="0..1" />
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SimReplacement">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="SimReplacementId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -9407,6 +9469,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="Booked_Numbers">
             <EntityTypeMapping TypeName="WSCModel.Booked_Numbers">
               <MappingFragment StoreEntitySet="Booked_Numbers">
+                <ScalarProperty Name="SimReplacementId" ColumnName="SimReplacementId" />
                 <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
                 <ScalarProperty Name="DeliveryRequestId" ColumnName="DeliveryRequestId" />
                 <ScalarProperty Name="IsMNP" ColumnName="IsMNP" />
@@ -11803,6 +11866,19 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="ButtonId" ColumnName="ButtonId" />
                 <ScalarProperty Name="Value" ColumnName="Value" />
                 <ScalarProperty Name="Key" ColumnName="Key" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SimReplacement">
+            <EntityTypeMapping TypeName="WSCModel.SimReplacement">
+              <MappingFragment StoreEntitySet="SimReplacement">
+                <ScalarProperty Name="SkipPayment" ColumnName="SkipPayment" />
+                <ScalarProperty Name="ReplacementOperation" ColumnName="ReplacementOperation" />
+                <ScalarProperty Name="IsActivated" ColumnName="IsActivated" />
+                <ScalarProperty Name="IsBlocked" ColumnName="IsBlocked" />
+                <ScalarProperty Name="DeliveryRequestId" ColumnName="DeliveryRequestId" />
+                <ScalarProperty Name="ServesPaymentId" ColumnName="ServesPaymentId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>

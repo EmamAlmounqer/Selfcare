@@ -25,7 +25,7 @@ namespace LP.WSC.Micro.Extras.Controllers
         [HttpPost]
         [APIResponse(579, "No selected extras")]
         [APIResponse(7099, "No credit card registered")]
-        public PaymentResult Payment(string cvv, int PaymentMethodId)
+        public PaymentResult Payment(string cvv, int PaymentMethodId?=0)
         {
 
             var param = new Dictionary<string, object>();

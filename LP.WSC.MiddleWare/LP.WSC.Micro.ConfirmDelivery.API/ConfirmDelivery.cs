@@ -57,7 +57,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
             if (!customerHasSIM)
             {
 
-                if (operation != (int)Core.Utilites.OperationType.ActivationSIM && operation != (int)Core.Utilites.OperationType.VerificationOnly && operation != (int)Core.Utilites.OperationType.LostSIM && operation != (int)Core.Utilites.OperationType.SIMOnly)
+                if (operation != (int)Core.Utilites.OperationType.ActivationSIM && operation != (int)Core.Utilites.OperationType.VerificationOnly && operation != (int)Core.Utilites.OperationType.LostSIM && operation != (int)Core.Utilites.OperationType.SIMOnly && operation != (int)Core.Utilites.OperationType.SimReplacement)
                 {
                     LP.WSC.Core.Logs.Logs.CourierErrorLogs("ConfirmDeliverSIMNow", "Invalid operation Type.", null);
                     Response_Code = "-3";
@@ -66,8 +66,9 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                 using (WSCEntities db = new WSCEntities())
                 {
                     Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
-                    if (user != null && user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)
+                    if (user != null && user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation )
                     {
+                       
                         operation = (int)Core.Utilites.OperationType.ActivationSIM;
 
 
@@ -83,7 +84,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                 }
             }
             else
-            {
+            {if(operation == (int)Core.Utilites.OperationType.SimReplacement) operation = (int)Core.Utilites.OperationType.SimReplacement;
+                else operation = (int)Core.Utilites.OperationType.CustomerHasSIM;
                 operation = (int)Core.Utilites.OperationType.CustomerHasSIM;
             }
 
@@ -500,6 +502,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     SaveDeliveryRequest.PackageDescription = PackageDescription;
                     SaveDeliveryRequest.PackageName = PackageName;
                     db.DeliveryRequest.Add(SaveDeliveryRequest);
+
                     db.SaveChanges();
                     //--------------------------------------------------------- getting the pending reservation for the Customer if he Ask for delivery for sub Accounts ---------------------------------------------------------
                     bool CustomerHasSIM = db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.ReservationStatus == (int)ReservationType.commit);
@@ -524,9 +527,9 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                         if (PendingReservationResponse.IsSuccessful)
                         {
                             Results = Newtonsoft.Json.JsonConvert.DeserializeObject<List<FamilyBookedNumber>>(PendingReservationResponse.Content);
-                            if (Results.Count != 0) ListOfMSISDN = Results.Where(x => x.IsEsim == false && x.IsDelivered == false).Select(x => x.MSISDN).ToList();
+                            if (Results.Count != 0) ListOfMSISDN = Results.Where(x => x.IsEsim == false && x.IsDelivered == false ).Select(x => x.MSISDN).ToList();
 
-                            if (ListOfMSISDN.Count != 0)
+                            if (ListOfMSISDN.Count != 0&& operation != (int)Core.Utilites.OperationType.SimReplacement)
                             {
                                 List<Booked_Numbers> BookedNumbersDetails = db.Booked_Numbers.Where(x => ListOfMSISDN.Contains(x.BookedNumber) && x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial)).ToList();
                                 BookedNumbersDetails.ForEach(x => x.DeliveryRequestId = SaveDeliveryRequest.ID);
@@ -567,7 +570,20 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
 
                                 db.SaveChanges();
                             }
+                            //-simReplacment Save Delivey Request
+                            if (operation == (int)Core.Utilites.OperationType.SimReplacement)
+                            {
+                                List<Booked_Numbers> UserActiveNumber = new List<Booked_Numbers>();
+                                List<int> UserSubAccoutActive = new List<int>();
+                                UserSubAccoutActive = db.Access.Where(p => p.RegID == regId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)).Select(x => x.BookedNumberID).ToList();
+                                UserActiveNumber = db.Booked_Numbers.Where(x => (x.RegId == regId || UserSubAccoutActive.Contains(x.ID)) && x.BookingStatus == 1 && x.ReservationStatus == (int)ReservationType.commit && x.SimReplacement != null).ToList();
 
+                                foreach (Booked_Numbers number in UserActiveNumber)
+                                {
+                                    number.SimReplacement.DeliveryRequestId = SaveDeliveryRequest.ID;
+                                }
+
+                            }
 
                         }
                     }
@@ -635,9 +651,9 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                         if (ConfirmationResponse.IsSuccessful)
                         {
                             Results = Newtonsoft.Json.JsonConvert.DeserializeObject<CartSummary>(ConfirmationResponse.Content);
-                            
+
                             SaveDeliveryRequest.AmountToCollect = Results.Payment.PaymnetAmount;
-                          
+
                             AmountToCollect = Results.Payment.PaymnetAmount;
                         }
                         db.SaveChanges();

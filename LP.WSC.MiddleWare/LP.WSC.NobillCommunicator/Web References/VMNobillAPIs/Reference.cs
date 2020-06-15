@@ -29,6 +29,14 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     [System.Web.Services.WebServiceBindingAttribute(Name="NobillCallsSoap", Namespace="http://tempuri.org/")]
     public partial class NobillCalls : System.Web.Services.Protocols.SoapHttpClientProtocol {
         
+        private System.Threading.SendOrPostCallback ModifyCustomerServiceWithExpiryDateAndValueOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback ChargeEventWithAmountOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback ChargeEventWithAmountV2OperationCompleted;
+        
+        private System.Threading.SendOrPostCallback GetSubscriptionDataByICCIDOperationCompleted;
+        
         private System.Threading.SendOrPostCallback AdjustCounterValueByCounterNameOperationCompleted;
         
         private System.Threading.SendOrPostCallback ActivateFRiENDiSubscriberWithDynamicAllocationOperationCompleted;
@@ -99,6 +107,8 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         private System.Threading.SendOrPostCallback GetVoucherDetailsOperationCompleted;
         
+        private System.Threading.SendOrPostCallback GetVoucherDetailsBySerialOperationCompleted;
+        
         private System.Threading.SendOrPostCallback GetVoucherPinOperationCompleted;
         
         private System.Threading.SendOrPostCallback InvalidateVoucherOperationCompleted;
@@ -130,6 +140,8 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private System.Threading.SendOrPostCallback TransferFromCounterToCounterDifferentAccountOperationCompleted;
         
         private System.Threading.SendOrPostCallback TransferServiceCounterBalanceOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback TransferServiceCounterBalanceToSingleCounterOperationCompleted;
         
         private System.Threading.SendOrPostCallback TransferFromCounterToCounterDifferentAccountAllAmountOperationCompleted;
         
@@ -209,6 +221,10 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         private System.Threading.SendOrPostCallback RefillCounterOperationCompleted;
         
+        private System.Threading.SendOrPostCallback RefillCounterWithExpiryOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback RefillMoneyCounterOperationCompleted;
+        
         private System.Threading.SendOrPostCallback RefillCounterByMSISDNOperationCompleted;
         
         private System.Threading.SendOrPostCallback AddCustomerServiceByAccountNoOperationCompleted;
@@ -274,14 +290,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private System.Threading.SendOrPostCallback GetGETfiDealersOperationCompleted;
         
         private System.Threading.SendOrPostCallback AddCustomerServiceWithExpiryDateAndInitialBalanceOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback ModifyCustomerServiceWithExpiryDateAndValueOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback ChargeEventWithAmountOperationCompleted;
-        
-        private System.Threading.SendOrPostCallback ChargeEventWithAmountV2OperationCompleted;
-        
-        private System.Threading.SendOrPostCallback GetSubscriptionDataByICCIDOperationCompleted;
         
         private System.Threading.SendOrPostCallback SendSMPPSMSOperationCompleted;
         
@@ -483,7 +491,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         public NobillCalls() {
-            this.Url = "http://10.4.1.38/NobillAPIs/NobillCalls.asmx";
+            this.Url = "http://10.4.1.48/nobillproxy.digital/NobillCalls.asmx";
             if ((this.IsLocalFileSystemWebService(this.Url) == true)) {
                 this.UseDefaultCredentials = true;
                 this.useDefaultCredentialsSetExplicitly = false;
@@ -516,6 +524,18 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
                 this.useDefaultCredentialsSetExplicitly = true;
             }
         }
+        
+        /// <remarks/>
+        public event ModifyCustomerServiceWithExpiryDateAndValueCompletedEventHandler ModifyCustomerServiceWithExpiryDateAndValueCompleted;
+        
+        /// <remarks/>
+        public event ChargeEventWithAmountCompletedEventHandler ChargeEventWithAmountCompleted;
+        
+        /// <remarks/>
+        public event ChargeEventWithAmountV2CompletedEventHandler ChargeEventWithAmountV2Completed;
+        
+        /// <remarks/>
+        public event GetSubscriptionDataByICCIDCompletedEventHandler GetSubscriptionDataByICCIDCompleted;
         
         /// <remarks/>
         public event AdjustCounterValueByCounterNameCompletedEventHandler AdjustCounterValueByCounterNameCompleted;
@@ -623,6 +643,9 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         public event GetVoucherDetailsCompletedEventHandler GetVoucherDetailsCompleted;
         
         /// <remarks/>
+        public event GetVoucherDetailsBySerialCompletedEventHandler GetVoucherDetailsBySerialCompleted;
+        
+        /// <remarks/>
         public event GetVoucherPinCompletedEventHandler GetVoucherPinCompleted;
         
         /// <remarks/>
@@ -669,6 +692,9 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         public event TransferServiceCounterBalanceCompletedEventHandler TransferServiceCounterBalanceCompleted;
+        
+        /// <remarks/>
+        public event TransferServiceCounterBalanceToSingleCounterCompletedEventHandler TransferServiceCounterBalanceToSingleCounterCompleted;
         
         /// <remarks/>
         public event TransferFromCounterToCounterDifferentAccountAllAmountCompletedEventHandler TransferFromCounterToCounterDifferentAccountAllAmountCompleted;
@@ -788,6 +814,12 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         public event RefillCounterCompletedEventHandler RefillCounterCompleted;
         
         /// <remarks/>
+        public event RefillCounterWithExpiryCompletedEventHandler RefillCounterWithExpiryCompleted;
+        
+        /// <remarks/>
+        public event RefillMoneyCounterCompletedEventHandler RefillMoneyCounterCompleted;
+        
+        /// <remarks/>
         public event RefillCounterByMSISDNCompletedEventHandler RefillCounterByMSISDNCompleted;
         
         /// <remarks/>
@@ -885,18 +917,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         public event AddCustomerServiceWithExpiryDateAndInitialBalanceCompletedEventHandler AddCustomerServiceWithExpiryDateAndInitialBalanceCompleted;
-        
-        /// <remarks/>
-        public event ModifyCustomerServiceWithExpiryDateAndValueCompletedEventHandler ModifyCustomerServiceWithExpiryDateAndValueCompleted;
-        
-        /// <remarks/>
-        public event ChargeEventWithAmountCompletedEventHandler ChargeEventWithAmountCompleted;
-        
-        /// <remarks/>
-        public event ChargeEventWithAmountV2CompletedEventHandler ChargeEventWithAmountV2Completed;
-        
-        /// <remarks/>
-        public event GetSubscriptionDataByICCIDCompletedEventHandler GetSubscriptionDataByICCIDCompleted;
         
         /// <remarks/>
         public event SendSMPPSMSCompletedEventHandler SendSMPPSMSCompleted;
@@ -1191,6 +1211,147 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         public event GetCustomerServicesListCompletedEventHandler GetCustomerServicesListCompleted;
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ModifyCustomerServiceWithExpiryDateAndValue", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int ModifyCustomerServiceWithExpiryDateAndValue(string phoneNumber, string csName, System.DateTime expiryDate, string reason, decimal value, bool isAmount) {
+            object[] results = this.Invoke("ModifyCustomerServiceWithExpiryDateAndValue", new object[] {
+                        phoneNumber,
+                        csName,
+                        expiryDate,
+                        reason,
+                        value,
+                        isAmount});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void ModifyCustomerServiceWithExpiryDateAndValueAsync(string phoneNumber, string csName, System.DateTime expiryDate, string reason, decimal value, bool isAmount) {
+            this.ModifyCustomerServiceWithExpiryDateAndValueAsync(phoneNumber, csName, expiryDate, reason, value, isAmount, null);
+        }
+        
+        /// <remarks/>
+        public void ModifyCustomerServiceWithExpiryDateAndValueAsync(string phoneNumber, string csName, System.DateTime expiryDate, string reason, decimal value, bool isAmount, object userState) {
+            if ((this.ModifyCustomerServiceWithExpiryDateAndValueOperationCompleted == null)) {
+                this.ModifyCustomerServiceWithExpiryDateAndValueOperationCompleted = new System.Threading.SendOrPostCallback(this.OnModifyCustomerServiceWithExpiryDateAndValueOperationCompleted);
+            }
+            this.InvokeAsync("ModifyCustomerServiceWithExpiryDateAndValue", new object[] {
+                        phoneNumber,
+                        csName,
+                        expiryDate,
+                        reason,
+                        value,
+                        isAmount}, this.ModifyCustomerServiceWithExpiryDateAndValueOperationCompleted, userState);
+        }
+        
+        private void OnModifyCustomerServiceWithExpiryDateAndValueOperationCompleted(object arg) {
+            if ((this.ModifyCustomerServiceWithExpiryDateAndValueCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.ModifyCustomerServiceWithExpiryDateAndValueCompleted(this, new ModifyCustomerServiceWithExpiryDateAndValueCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ChargeEventWithAmount", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int ChargeEventWithAmount(string msisdn, int eventId, decimal amount, string additinalInfo, out string chargeReference) {
+            object[] results = this.Invoke("ChargeEventWithAmount", new object[] {
+                        msisdn,
+                        eventId,
+                        amount,
+                        additinalInfo});
+            chargeReference = ((string)(results[1]));
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void ChargeEventWithAmountAsync(string msisdn, int eventId, decimal amount, string additinalInfo) {
+            this.ChargeEventWithAmountAsync(msisdn, eventId, amount, additinalInfo, null);
+        }
+        
+        /// <remarks/>
+        public void ChargeEventWithAmountAsync(string msisdn, int eventId, decimal amount, string additinalInfo, object userState) {
+            if ((this.ChargeEventWithAmountOperationCompleted == null)) {
+                this.ChargeEventWithAmountOperationCompleted = new System.Threading.SendOrPostCallback(this.OnChargeEventWithAmountOperationCompleted);
+            }
+            this.InvokeAsync("ChargeEventWithAmount", new object[] {
+                        msisdn,
+                        eventId,
+                        amount,
+                        additinalInfo}, this.ChargeEventWithAmountOperationCompleted, userState);
+        }
+        
+        private void OnChargeEventWithAmountOperationCompleted(object arg) {
+            if ((this.ChargeEventWithAmountCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.ChargeEventWithAmountCompleted(this, new ChargeEventWithAmountCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ChargeEventWithAmountV2", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int ChargeEventWithAmountV2(string msisdn, int eventId, decimal amount, string additionalInfo, out string chargeReference) {
+            object[] results = this.Invoke("ChargeEventWithAmountV2", new object[] {
+                        msisdn,
+                        eventId,
+                        amount,
+                        additionalInfo});
+            chargeReference = ((string)(results[1]));
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void ChargeEventWithAmountV2Async(string msisdn, int eventId, decimal amount, string additionalInfo) {
+            this.ChargeEventWithAmountV2Async(msisdn, eventId, amount, additionalInfo, null);
+        }
+        
+        /// <remarks/>
+        public void ChargeEventWithAmountV2Async(string msisdn, int eventId, decimal amount, string additionalInfo, object userState) {
+            if ((this.ChargeEventWithAmountV2OperationCompleted == null)) {
+                this.ChargeEventWithAmountV2OperationCompleted = new System.Threading.SendOrPostCallback(this.OnChargeEventWithAmountV2OperationCompleted);
+            }
+            this.InvokeAsync("ChargeEventWithAmountV2", new object[] {
+                        msisdn,
+                        eventId,
+                        amount,
+                        additionalInfo}, this.ChargeEventWithAmountV2OperationCompleted, userState);
+        }
+        
+        private void OnChargeEventWithAmountV2OperationCompleted(object arg) {
+            if ((this.ChargeEventWithAmountV2Completed != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.ChargeEventWithAmountV2Completed(this, new ChargeEventWithAmountV2CompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetSubscriptionDataByICCID", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int GetSubscriptionDataByICCID(string iccid, out SubscribtionData details) {
+            object[] results = this.Invoke("GetSubscriptionDataByICCID", new object[] {
+                        iccid});
+            details = ((SubscribtionData)(results[1]));
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetSubscriptionDataByICCIDAsync(string iccid) {
+            this.GetSubscriptionDataByICCIDAsync(iccid, null);
+        }
+        
+        /// <remarks/>
+        public void GetSubscriptionDataByICCIDAsync(string iccid, object userState) {
+            if ((this.GetSubscriptionDataByICCIDOperationCompleted == null)) {
+                this.GetSubscriptionDataByICCIDOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetSubscriptionDataByICCIDOperationCompleted);
+            }
+            this.InvokeAsync("GetSubscriptionDataByICCID", new object[] {
+                        iccid}, this.GetSubscriptionDataByICCIDOperationCompleted, userState);
+        }
+        
+        private void OnGetSubscriptionDataByICCIDOperationCompleted(object arg) {
+            if ((this.GetSubscriptionDataByICCIDCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetSubscriptionDataByICCIDCompleted(this, new GetSubscriptionDataByICCIDCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/AdjustCounterValueByCounterName", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
@@ -2391,6 +2552,38 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetVoucherDetailsBySerial", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int GetVoucherDetailsBySerial(string serialNo, string voucherType, out Voucher details) {
+            object[] results = this.Invoke("GetVoucherDetailsBySerial", new object[] {
+                        serialNo,
+                        voucherType});
+            details = ((Voucher)(results[1]));
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void GetVoucherDetailsBySerialAsync(string serialNo, string voucherType) {
+            this.GetVoucherDetailsBySerialAsync(serialNo, voucherType, null);
+        }
+        
+        /// <remarks/>
+        public void GetVoucherDetailsBySerialAsync(string serialNo, string voucherType, object userState) {
+            if ((this.GetVoucherDetailsBySerialOperationCompleted == null)) {
+                this.GetVoucherDetailsBySerialOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetVoucherDetailsBySerialOperationCompleted);
+            }
+            this.InvokeAsync("GetVoucherDetailsBySerial", new object[] {
+                        serialNo,
+                        voucherType}, this.GetVoucherDetailsBySerialOperationCompleted, userState);
+        }
+        
+        private void OnGetVoucherDetailsBySerialOperationCompleted(object arg) {
+            if ((this.GetVoucherDetailsBySerialCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.GetVoucherDetailsBySerialCompleted(this, new GetVoucherDetailsBySerialCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetVoucherPin", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         public int GetVoucherPin(string serialNo, string voucherType, out string pin) {
             object[] results = this.Invoke("GetVoucherPin", new object[] {
@@ -2939,6 +3132,51 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
             if ((this.TransferServiceCounterBalanceCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.TransferServiceCounterBalanceCompleted(this, new TransferServiceCounterBalanceCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/TransferServiceCounterBalanceToSingleCounter", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int TransferServiceCounterBalanceToSingleCounter(string sourceMsisdn, string destMsisdn, string sourceCSName, string sourceServiceKey, string destCounterTypeName, decimal amount, string reason, string userName, string comment) {
+            object[] results = this.Invoke("TransferServiceCounterBalanceToSingleCounter", new object[] {
+                        sourceMsisdn,
+                        destMsisdn,
+                        sourceCSName,
+                        sourceServiceKey,
+                        destCounterTypeName,
+                        amount,
+                        reason,
+                        userName,
+                        comment});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void TransferServiceCounterBalanceToSingleCounterAsync(string sourceMsisdn, string destMsisdn, string sourceCSName, string sourceServiceKey, string destCounterTypeName, decimal amount, string reason, string userName, string comment) {
+            this.TransferServiceCounterBalanceToSingleCounterAsync(sourceMsisdn, destMsisdn, sourceCSName, sourceServiceKey, destCounterTypeName, amount, reason, userName, comment, null);
+        }
+        
+        /// <remarks/>
+        public void TransferServiceCounterBalanceToSingleCounterAsync(string sourceMsisdn, string destMsisdn, string sourceCSName, string sourceServiceKey, string destCounterTypeName, decimal amount, string reason, string userName, string comment, object userState) {
+            if ((this.TransferServiceCounterBalanceToSingleCounterOperationCompleted == null)) {
+                this.TransferServiceCounterBalanceToSingleCounterOperationCompleted = new System.Threading.SendOrPostCallback(this.OnTransferServiceCounterBalanceToSingleCounterOperationCompleted);
+            }
+            this.InvokeAsync("TransferServiceCounterBalanceToSingleCounter", new object[] {
+                        sourceMsisdn,
+                        destMsisdn,
+                        sourceCSName,
+                        sourceServiceKey,
+                        destCounterTypeName,
+                        amount,
+                        reason,
+                        userName,
+                        comment}, this.TransferServiceCounterBalanceToSingleCounterOperationCompleted, userState);
+        }
+        
+        private void OnTransferServiceCounterBalanceToSingleCounterOperationCompleted(object arg) {
+            if ((this.TransferServiceCounterBalanceToSingleCounterCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.TransferServiceCounterBalanceToSingleCounterCompleted(this, new TransferServiceCounterBalanceToSingleCounterCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -4209,6 +4447,84 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/RefillCounterWithExpiry", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int RefillCounterWithExpiry(string accountNum, string csName, string value, string refillReason, string comment, System.DateTime expiryDate, out RefillCounterDetails refillCounterDetails) {
+            object[] results = this.Invoke("RefillCounterWithExpiry", new object[] {
+                        accountNum,
+                        csName,
+                        value,
+                        refillReason,
+                        comment,
+                        expiryDate});
+            refillCounterDetails = ((RefillCounterDetails)(results[1]));
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void RefillCounterWithExpiryAsync(string accountNum, string csName, string value, string refillReason, string comment, System.DateTime expiryDate) {
+            this.RefillCounterWithExpiryAsync(accountNum, csName, value, refillReason, comment, expiryDate, null);
+        }
+        
+        /// <remarks/>
+        public void RefillCounterWithExpiryAsync(string accountNum, string csName, string value, string refillReason, string comment, System.DateTime expiryDate, object userState) {
+            if ((this.RefillCounterWithExpiryOperationCompleted == null)) {
+                this.RefillCounterWithExpiryOperationCompleted = new System.Threading.SendOrPostCallback(this.OnRefillCounterWithExpiryOperationCompleted);
+            }
+            this.InvokeAsync("RefillCounterWithExpiry", new object[] {
+                        accountNum,
+                        csName,
+                        value,
+                        refillReason,
+                        comment,
+                        expiryDate}, this.RefillCounterWithExpiryOperationCompleted, userState);
+        }
+        
+        private void OnRefillCounterWithExpiryOperationCompleted(object arg) {
+            if ((this.RefillCounterWithExpiryCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.RefillCounterWithExpiryCompleted(this, new RefillCounterWithExpiryCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/RefillMoneyCounter", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int RefillMoneyCounter(string accountNum, string csName, string value, string refillReason, string comment, out RefillCounterDetails refillCounterDetails) {
+            object[] results = this.Invoke("RefillMoneyCounter", new object[] {
+                        accountNum,
+                        csName,
+                        value,
+                        refillReason,
+                        comment});
+            refillCounterDetails = ((RefillCounterDetails)(results[1]));
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void RefillMoneyCounterAsync(string accountNum, string csName, string value, string refillReason, string comment) {
+            this.RefillMoneyCounterAsync(accountNum, csName, value, refillReason, comment, null);
+        }
+        
+        /// <remarks/>
+        public void RefillMoneyCounterAsync(string accountNum, string csName, string value, string refillReason, string comment, object userState) {
+            if ((this.RefillMoneyCounterOperationCompleted == null)) {
+                this.RefillMoneyCounterOperationCompleted = new System.Threading.SendOrPostCallback(this.OnRefillMoneyCounterOperationCompleted);
+            }
+            this.InvokeAsync("RefillMoneyCounter", new object[] {
+                        accountNum,
+                        csName,
+                        value,
+                        refillReason,
+                        comment}, this.RefillMoneyCounterOperationCompleted, userState);
+        }
+        
+        private void OnRefillMoneyCounterOperationCompleted(object arg) {
+            if ((this.RefillMoneyCounterCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.RefillMoneyCounterCompleted(this, new RefillMoneyCounterCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/RefillCounterByMSISDN", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         public int RefillCounterByMSISDN(string phoneno, string csName, string refillReason, string comment, out RefillCounterDetails refillCounterDetails) {
             object[] results = this.Invoke("RefillCounterByMSISDN", new object[] {
@@ -5299,147 +5615,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
             if ((this.AddCustomerServiceWithExpiryDateAndInitialBalanceCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.AddCustomerServiceWithExpiryDateAndInitialBalanceCompleted(this, new AddCustomerServiceWithExpiryDateAndInitialBalanceCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ModifyCustomerServiceWithExpiryDateAndValue", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int ModifyCustomerServiceWithExpiryDateAndValue(string phoneNumber, string csName, System.DateTime expiryDate, string reason, decimal value, bool isAmount) {
-            object[] results = this.Invoke("ModifyCustomerServiceWithExpiryDateAndValue", new object[] {
-                        phoneNumber,
-                        csName,
-                        expiryDate,
-                        reason,
-                        value,
-                        isAmount});
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void ModifyCustomerServiceWithExpiryDateAndValueAsync(string phoneNumber, string csName, System.DateTime expiryDate, string reason, decimal value, bool isAmount) {
-            this.ModifyCustomerServiceWithExpiryDateAndValueAsync(phoneNumber, csName, expiryDate, reason, value, isAmount, null);
-        }
-        
-        /// <remarks/>
-        public void ModifyCustomerServiceWithExpiryDateAndValueAsync(string phoneNumber, string csName, System.DateTime expiryDate, string reason, decimal value, bool isAmount, object userState) {
-            if ((this.ModifyCustomerServiceWithExpiryDateAndValueOperationCompleted == null)) {
-                this.ModifyCustomerServiceWithExpiryDateAndValueOperationCompleted = new System.Threading.SendOrPostCallback(this.OnModifyCustomerServiceWithExpiryDateAndValueOperationCompleted);
-            }
-            this.InvokeAsync("ModifyCustomerServiceWithExpiryDateAndValue", new object[] {
-                        phoneNumber,
-                        csName,
-                        expiryDate,
-                        reason,
-                        value,
-                        isAmount}, this.ModifyCustomerServiceWithExpiryDateAndValueOperationCompleted, userState);
-        }
-        
-        private void OnModifyCustomerServiceWithExpiryDateAndValueOperationCompleted(object arg) {
-            if ((this.ModifyCustomerServiceWithExpiryDateAndValueCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.ModifyCustomerServiceWithExpiryDateAndValueCompleted(this, new ModifyCustomerServiceWithExpiryDateAndValueCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ChargeEventWithAmount", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int ChargeEventWithAmount(string msisdn, int eventId, decimal amount, string additinalInfo, out string chargeReference) {
-            object[] results = this.Invoke("ChargeEventWithAmount", new object[] {
-                        msisdn,
-                        eventId,
-                        amount,
-                        additinalInfo});
-            chargeReference = ((string)(results[1]));
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void ChargeEventWithAmountAsync(string msisdn, int eventId, decimal amount, string additinalInfo) {
-            this.ChargeEventWithAmountAsync(msisdn, eventId, amount, additinalInfo, null);
-        }
-        
-        /// <remarks/>
-        public void ChargeEventWithAmountAsync(string msisdn, int eventId, decimal amount, string additinalInfo, object userState) {
-            if ((this.ChargeEventWithAmountOperationCompleted == null)) {
-                this.ChargeEventWithAmountOperationCompleted = new System.Threading.SendOrPostCallback(this.OnChargeEventWithAmountOperationCompleted);
-            }
-            this.InvokeAsync("ChargeEventWithAmount", new object[] {
-                        msisdn,
-                        eventId,
-                        amount,
-                        additinalInfo}, this.ChargeEventWithAmountOperationCompleted, userState);
-        }
-        
-        private void OnChargeEventWithAmountOperationCompleted(object arg) {
-            if ((this.ChargeEventWithAmountCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.ChargeEventWithAmountCompleted(this, new ChargeEventWithAmountCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/ChargeEventWithAmountV2", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int ChargeEventWithAmountV2(string msisdn, int eventId, decimal amount, string additionalInfo, out string chargeReference) {
-            object[] results = this.Invoke("ChargeEventWithAmountV2", new object[] {
-                        msisdn,
-                        eventId,
-                        amount,
-                        additionalInfo});
-            chargeReference = ((string)(results[1]));
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void ChargeEventWithAmountV2Async(string msisdn, int eventId, decimal amount, string additionalInfo) {
-            this.ChargeEventWithAmountV2Async(msisdn, eventId, amount, additionalInfo, null);
-        }
-        
-        /// <remarks/>
-        public void ChargeEventWithAmountV2Async(string msisdn, int eventId, decimal amount, string additionalInfo, object userState) {
-            if ((this.ChargeEventWithAmountV2OperationCompleted == null)) {
-                this.ChargeEventWithAmountV2OperationCompleted = new System.Threading.SendOrPostCallback(this.OnChargeEventWithAmountV2OperationCompleted);
-            }
-            this.InvokeAsync("ChargeEventWithAmountV2", new object[] {
-                        msisdn,
-                        eventId,
-                        amount,
-                        additionalInfo}, this.ChargeEventWithAmountV2OperationCompleted, userState);
-        }
-        
-        private void OnChargeEventWithAmountV2OperationCompleted(object arg) {
-            if ((this.ChargeEventWithAmountV2Completed != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.ChargeEventWithAmountV2Completed(this, new ChargeEventWithAmountV2CompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/GetSubscriptionDataByICCID", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int GetSubscriptionDataByICCID(string iccid, out SubscribtionData details) {
-            object[] results = this.Invoke("GetSubscriptionDataByICCID", new object[] {
-                        iccid});
-            details = ((SubscribtionData)(results[1]));
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void GetSubscriptionDataByICCIDAsync(string iccid) {
-            this.GetSubscriptionDataByICCIDAsync(iccid, null);
-        }
-        
-        /// <remarks/>
-        public void GetSubscriptionDataByICCIDAsync(string iccid, object userState) {
-            if ((this.GetSubscriptionDataByICCIDOperationCompleted == null)) {
-                this.GetSubscriptionDataByICCIDOperationCompleted = new System.Threading.SendOrPostCallback(this.OnGetSubscriptionDataByICCIDOperationCompleted);
-            }
-            this.InvokeAsync("GetSubscriptionDataByICCID", new object[] {
-                        iccid}, this.GetSubscriptionDataByICCIDOperationCompleted, userState);
-        }
-        
-        private void OnGetSubscriptionDataByICCIDOperationCompleted(object arg) {
-            if ((this.GetSubscriptionDataByICCIDCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.GetSubscriptionDataByICCIDCompleted(this, new GetSubscriptionDataByICCIDCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -8724,234 +8899,353 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class CustomerInfo {
+    public partial class SubscribtionData {
         
-        private ExtensionDataObject extensionDataField;
+        private string response_codeField;
         
-        private string addressField;
+        private string response_descriptionField;
         
-        private string alternativePhoneNumberField;
+        private string account_numberField;
         
-        private string cityField;
+        private string phone_numbersField;
         
-        private string countryField;
+        private string simsField;
         
-        private System.DateTime dateOfBirthField;
+        private string iccidsField;
         
-        private string emailField;
+        private string pdp_addressesField;
         
-        private System.Nullable<GenderEnuminater> genderField;
+        private string subscriptiontypeField;
         
-        private string idNumberField;
+        private string activation_codeField;
         
-        private string idTypeField;
+        private status statusField;
         
-        private string nameField;
+        private blocked blockedField;
         
-        private string nationalityField;
+        private string refill_barred_untilField;
         
-        private string postCodeField;
+        private System.DateTime expiry_dateField;
         
-        private string residentialAddressField;
+        private string failed_refillsField;
         
-        private string residentialCityField;
+        private string family_friendsField;
         
-        private string residentialCountryField;
+        private string home_locationField;
         
-        private string residentialPostCodeField;
+        private string localeField;
         
-        private string residentialStateField;
+        private string spoken_localeField;
         
-        private string stateField;
+        private string send_post_call_balanceField;
+        
+        private string sub_usernameField;
+        
+        private string sub_username_expiryField;
+        
+        private string passwordField;
+        
+        private string password_expiryField;
+        
+        private string control_questionField;
+        
+        private string control_answerField;
+        
+        private string login_blockedField;
+        
+        private string loginblockedexpirydateField;
+        
+        private string failedloginsField;
+        
+        private string sharing_allowedField;
         
         /// <remarks/>
-        public ExtensionDataObject ExtensionData {
+        public string response_code {
             get {
-                return this.extensionDataField;
+                return this.response_codeField;
             }
             set {
-                this.extensionDataField = value;
+                this.response_codeField = value;
             }
         }
         
         /// <remarks/>
-        public string Address {
+        public string response_description {
             get {
-                return this.addressField;
+                return this.response_descriptionField;
             }
             set {
-                this.addressField = value;
+                this.response_descriptionField = value;
             }
         }
         
         /// <remarks/>
-        public string AlternativePhoneNumber {
+        public string account_number {
             get {
-                return this.alternativePhoneNumberField;
+                return this.account_numberField;
             }
             set {
-                this.alternativePhoneNumberField = value;
+                this.account_numberField = value;
             }
         }
         
         /// <remarks/>
-        public string City {
+        public string phone_numbers {
             get {
-                return this.cityField;
+                return this.phone_numbersField;
             }
             set {
-                this.cityField = value;
+                this.phone_numbersField = value;
             }
         }
         
         /// <remarks/>
-        public string Country {
+        public string sims {
             get {
-                return this.countryField;
+                return this.simsField;
             }
             set {
-                this.countryField = value;
+                this.simsField = value;
             }
         }
         
         /// <remarks/>
-        public System.DateTime DateOfBirth {
+        public string iccids {
             get {
-                return this.dateOfBirthField;
+                return this.iccidsField;
             }
             set {
-                this.dateOfBirthField = value;
+                this.iccidsField = value;
             }
         }
         
         /// <remarks/>
-        public string Email {
+        public string pdp_addresses {
             get {
-                return this.emailField;
+                return this.pdp_addressesField;
             }
             set {
-                this.emailField = value;
+                this.pdp_addressesField = value;
             }
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true)]
-        public System.Nullable<GenderEnuminater> Gender {
+        public string subscriptiontype {
             get {
-                return this.genderField;
+                return this.subscriptiontypeField;
             }
             set {
-                this.genderField = value;
+                this.subscriptiontypeField = value;
             }
         }
         
         /// <remarks/>
-        public string IdNumber {
+        public string activation_code {
             get {
-                return this.idNumberField;
+                return this.activation_codeField;
             }
             set {
-                this.idNumberField = value;
+                this.activation_codeField = value;
             }
         }
         
         /// <remarks/>
-        public string IdType {
+        public status status {
             get {
-                return this.idTypeField;
+                return this.statusField;
             }
             set {
-                this.idTypeField = value;
+                this.statusField = value;
             }
         }
         
         /// <remarks/>
-        public string Name {
+        public blocked blocked {
             get {
-                return this.nameField;
+                return this.blockedField;
             }
             set {
-                this.nameField = value;
+                this.blockedField = value;
             }
         }
         
         /// <remarks/>
-        public string Nationality {
+        public string refill_barred_until {
             get {
-                return this.nationalityField;
+                return this.refill_barred_untilField;
             }
             set {
-                this.nationalityField = value;
+                this.refill_barred_untilField = value;
             }
         }
         
         /// <remarks/>
-        public string PostCode {
+        public System.DateTime expiry_date {
             get {
-                return this.postCodeField;
+                return this.expiry_dateField;
             }
             set {
-                this.postCodeField = value;
+                this.expiry_dateField = value;
             }
         }
         
         /// <remarks/>
-        public string ResidentialAddress {
+        public string failed_refills {
             get {
-                return this.residentialAddressField;
+                return this.failed_refillsField;
             }
             set {
-                this.residentialAddressField = value;
+                this.failed_refillsField = value;
             }
         }
         
         /// <remarks/>
-        public string ResidentialCity {
+        public string family_friends {
             get {
-                return this.residentialCityField;
+                return this.family_friendsField;
             }
             set {
-                this.residentialCityField = value;
+                this.family_friendsField = value;
             }
         }
         
         /// <remarks/>
-        public string ResidentialCountry {
+        public string home_location {
             get {
-                return this.residentialCountryField;
+                return this.home_locationField;
             }
             set {
-                this.residentialCountryField = value;
+                this.home_locationField = value;
             }
         }
         
         /// <remarks/>
-        public string ResidentialPostCode {
+        public string locale {
             get {
-                return this.residentialPostCodeField;
+                return this.localeField;
             }
             set {
-                this.residentialPostCodeField = value;
+                this.localeField = value;
             }
         }
         
         /// <remarks/>
-        public string ResidentialState {
+        public string spoken_locale {
             get {
-                return this.residentialStateField;
+                return this.spoken_localeField;
             }
             set {
-                this.residentialStateField = value;
+                this.spoken_localeField = value;
             }
         }
         
         /// <remarks/>
-        public string State {
+        public string send_post_call_balance {
             get {
-                return this.stateField;
+                return this.send_post_call_balanceField;
             }
             set {
-                this.stateField = value;
+                this.send_post_call_balanceField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string sub_username {
+            get {
+                return this.sub_usernameField;
+            }
+            set {
+                this.sub_usernameField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string sub_username_expiry {
+            get {
+                return this.sub_username_expiryField;
+            }
+            set {
+                this.sub_username_expiryField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string password {
+            get {
+                return this.passwordField;
+            }
+            set {
+                this.passwordField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string password_expiry {
+            get {
+                return this.password_expiryField;
+            }
+            set {
+                this.password_expiryField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string control_question {
+            get {
+                return this.control_questionField;
+            }
+            set {
+                this.control_questionField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string control_answer {
+            get {
+                return this.control_answerField;
+            }
+            set {
+                this.control_answerField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string login_blocked {
+            get {
+                return this.login_blockedField;
+            }
+            set {
+                this.login_blockedField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string loginblockedexpirydate {
+            get {
+                return this.loginblockedexpirydateField;
+            }
+            set {
+                this.loginblockedexpirydateField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string failedlogins {
+            get {
+                return this.failedloginsField;
+            }
+            set {
+                this.failedloginsField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string sharing_allowed {
+            get {
+                return this.sharing_allowedField;
+            }
+            set {
+                this.sharing_allowedField = value;
             }
         }
     }
@@ -8959,10 +9253,45 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
     [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class ExtensionDataObject {
+    public enum status {
+        
+        /// <remarks/>
+        created,
+        
+        /// <remarks/>
+        associated,
+        
+        /// <remarks/>
+        activeBeforeFirstUse,
+        
+        /// <remarks/>
+        activeInUse,
+        
+        /// <remarks/>
+        activeCooling,
+        
+        /// <remarks/>
+        activeCold,
+        
+        /// <remarks/>
+        activeForzen,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public enum blocked {
+        
+        /// <remarks/>
+        notBlocked,
+        
+        /// <remarks/>
+        allActivityBlocked,
+        
+        /// <remarks/>
+        chargeActivityBlocked,
     }
     
     /// <remarks/>
@@ -10011,6 +10340,15 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
                 this.simAccountTypeField = value;
             }
         }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class ExtensionDataObject {
     }
     
     /// <remarks/>
@@ -11992,407 +12330,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
     [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public partial class SubscribtionData {
-        
-        private string response_codeField;
-        
-        private string response_descriptionField;
-        
-        private string account_numberField;
-        
-        private string phone_numbersField;
-        
-        private string simsField;
-        
-        private string iccidsField;
-        
-        private string pdp_addressesField;
-        
-        private string subscriptiontypeField;
-        
-        private string activation_codeField;
-        
-        private status statusField;
-        
-        private blocked blockedField;
-        
-        private string refill_barred_untilField;
-        
-        private System.DateTime expiry_dateField;
-        
-        private string failed_refillsField;
-        
-        private string family_friendsField;
-        
-        private string home_locationField;
-        
-        private string localeField;
-        
-        private string spoken_localeField;
-        
-        private string send_post_call_balanceField;
-        
-        private string sub_usernameField;
-        
-        private string sub_username_expiryField;
-        
-        private string passwordField;
-        
-        private string password_expiryField;
-        
-        private string control_questionField;
-        
-        private string control_answerField;
-        
-        private string login_blockedField;
-        
-        private string loginblockedexpirydateField;
-        
-        private string failedloginsField;
-        
-        private string sharing_allowedField;
-        
-        /// <remarks/>
-        public string response_code {
-            get {
-                return this.response_codeField;
-            }
-            set {
-                this.response_codeField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string response_description {
-            get {
-                return this.response_descriptionField;
-            }
-            set {
-                this.response_descriptionField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string account_number {
-            get {
-                return this.account_numberField;
-            }
-            set {
-                this.account_numberField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string phone_numbers {
-            get {
-                return this.phone_numbersField;
-            }
-            set {
-                this.phone_numbersField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string sims {
-            get {
-                return this.simsField;
-            }
-            set {
-                this.simsField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string iccids {
-            get {
-                return this.iccidsField;
-            }
-            set {
-                this.iccidsField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string pdp_addresses {
-            get {
-                return this.pdp_addressesField;
-            }
-            set {
-                this.pdp_addressesField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string subscriptiontype {
-            get {
-                return this.subscriptiontypeField;
-            }
-            set {
-                this.subscriptiontypeField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string activation_code {
-            get {
-                return this.activation_codeField;
-            }
-            set {
-                this.activation_codeField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public status status {
-            get {
-                return this.statusField;
-            }
-            set {
-                this.statusField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public blocked blocked {
-            get {
-                return this.blockedField;
-            }
-            set {
-                this.blockedField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string refill_barred_until {
-            get {
-                return this.refill_barred_untilField;
-            }
-            set {
-                this.refill_barred_untilField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public System.DateTime expiry_date {
-            get {
-                return this.expiry_dateField;
-            }
-            set {
-                this.expiry_dateField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string failed_refills {
-            get {
-                return this.failed_refillsField;
-            }
-            set {
-                this.failed_refillsField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string family_friends {
-            get {
-                return this.family_friendsField;
-            }
-            set {
-                this.family_friendsField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string home_location {
-            get {
-                return this.home_locationField;
-            }
-            set {
-                this.home_locationField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string locale {
-            get {
-                return this.localeField;
-            }
-            set {
-                this.localeField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string spoken_locale {
-            get {
-                return this.spoken_localeField;
-            }
-            set {
-                this.spoken_localeField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string send_post_call_balance {
-            get {
-                return this.send_post_call_balanceField;
-            }
-            set {
-                this.send_post_call_balanceField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string sub_username {
-            get {
-                return this.sub_usernameField;
-            }
-            set {
-                this.sub_usernameField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string sub_username_expiry {
-            get {
-                return this.sub_username_expiryField;
-            }
-            set {
-                this.sub_username_expiryField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string password {
-            get {
-                return this.passwordField;
-            }
-            set {
-                this.passwordField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string password_expiry {
-            get {
-                return this.password_expiryField;
-            }
-            set {
-                this.password_expiryField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string control_question {
-            get {
-                return this.control_questionField;
-            }
-            set {
-                this.control_questionField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string control_answer {
-            get {
-                return this.control_answerField;
-            }
-            set {
-                this.control_answerField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string login_blocked {
-            get {
-                return this.login_blockedField;
-            }
-            set {
-                this.login_blockedField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string loginblockedexpirydate {
-            get {
-                return this.loginblockedexpirydateField;
-            }
-            set {
-                this.loginblockedexpirydateField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string failedlogins {
-            get {
-                return this.failedloginsField;
-            }
-            set {
-                this.failedloginsField = value;
-            }
-        }
-        
-        /// <remarks/>
-        public string sharing_allowed {
-            get {
-                return this.sharing_allowedField;
-            }
-            set {
-                this.sharing_allowedField = value;
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public enum status {
-        
-        /// <remarks/>
-        created,
-        
-        /// <remarks/>
-        associated,
-        
-        /// <remarks/>
-        activeBeforeFirstUse,
-        
-        /// <remarks/>
-        activeInUse,
-        
-        /// <remarks/>
-        activeCooling,
-        
-        /// <remarks/>
-        activeCold,
-        
-        /// <remarks/>
-        activeForzen,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
-    public enum blocked {
-        
-        /// <remarks/>
-        notBlocked,
-        
-        /// <remarks/>
-        allActivityBlocked,
-        
-        /// <remarks/>
-        chargeActivityBlocked,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
     public partial class collectionData {
         
         private string keyField;
@@ -12554,6 +12491,244 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
             }
             set {
                 this.memberCodeField = value;
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.8.3761.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="http://tempuri.org/")]
+    public partial class CustomerInfo {
+        
+        private ExtensionDataObject extensionDataField;
+        
+        private string addressField;
+        
+        private string alternativePhoneNumberField;
+        
+        private string cityField;
+        
+        private string countryField;
+        
+        private System.DateTime dateOfBirthField;
+        
+        private string emailField;
+        
+        private System.Nullable<GenderEnuminater> genderField;
+        
+        private string idNumberField;
+        
+        private string idTypeField;
+        
+        private string nameField;
+        
+        private string nationalityField;
+        
+        private string postCodeField;
+        
+        private string residentialAddressField;
+        
+        private string residentialCityField;
+        
+        private string residentialCountryField;
+        
+        private string residentialPostCodeField;
+        
+        private string residentialStateField;
+        
+        private string stateField;
+        
+        /// <remarks/>
+        public ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string Address {
+            get {
+                return this.addressField;
+            }
+            set {
+                this.addressField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string AlternativePhoneNumber {
+            get {
+                return this.alternativePhoneNumberField;
+            }
+            set {
+                this.alternativePhoneNumberField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string City {
+            get {
+                return this.cityField;
+            }
+            set {
+                this.cityField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string Country {
+            get {
+                return this.countryField;
+            }
+            set {
+                this.countryField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public System.DateTime DateOfBirth {
+            get {
+                return this.dateOfBirthField;
+            }
+            set {
+                this.dateOfBirthField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string Email {
+            get {
+                return this.emailField;
+            }
+            set {
+                this.emailField = value;
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(IsNullable=true)]
+        public System.Nullable<GenderEnuminater> Gender {
+            get {
+                return this.genderField;
+            }
+            set {
+                this.genderField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string IdNumber {
+            get {
+                return this.idNumberField;
+            }
+            set {
+                this.idNumberField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string IdType {
+            get {
+                return this.idTypeField;
+            }
+            set {
+                this.idTypeField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string Name {
+            get {
+                return this.nameField;
+            }
+            set {
+                this.nameField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string Nationality {
+            get {
+                return this.nationalityField;
+            }
+            set {
+                this.nationalityField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string PostCode {
+            get {
+                return this.postCodeField;
+            }
+            set {
+                this.postCodeField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string ResidentialAddress {
+            get {
+                return this.residentialAddressField;
+            }
+            set {
+                this.residentialAddressField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string ResidentialCity {
+            get {
+                return this.residentialCityField;
+            }
+            set {
+                this.residentialCityField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string ResidentialCountry {
+            get {
+                return this.residentialCountryField;
+            }
+            set {
+                this.residentialCountryField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string ResidentialPostCode {
+            get {
+                return this.residentialPostCodeField;
+            }
+            set {
+                this.residentialPostCodeField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string ResidentialState {
+            get {
+                return this.residentialStateField;
+            }
+            set {
+                this.residentialStateField = value;
+            }
+        }
+        
+        /// <remarks/>
+        public string State {
+            get {
+                return this.stateField;
+            }
+            set {
+                this.stateField = value;
             }
         }
     }
@@ -12927,6 +13102,134 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         Adjustment,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void ModifyCustomerServiceWithExpiryDateAndValueCompletedEventHandler(object sender, ModifyCustomerServiceWithExpiryDateAndValueCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class ModifyCustomerServiceWithExpiryDateAndValueCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal ModifyCustomerServiceWithExpiryDateAndValueCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void ChargeEventWithAmountCompletedEventHandler(object sender, ChargeEventWithAmountCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class ChargeEventWithAmountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal ChargeEventWithAmountCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string chargeReference {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void ChargeEventWithAmountV2CompletedEventHandler(object sender, ChargeEventWithAmountV2CompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class ChargeEventWithAmountV2CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal ChargeEventWithAmountV2CompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string chargeReference {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void GetSubscriptionDataByICCIDCompletedEventHandler(object sender, GetSubscriptionDataByICCIDCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetSubscriptionDataByICCIDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetSubscriptionDataByICCIDCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public SubscribtionData details {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((SubscribtionData)(this.results[1]));
+            }
+        }
     }
     
     /// <remarks/>
@@ -13993,6 +14296,40 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void GetVoucherDetailsBySerialCompletedEventHandler(object sender, GetVoucherDetailsBySerialCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class GetVoucherDetailsBySerialCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal GetVoucherDetailsBySerialCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public Voucher details {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((Voucher)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void GetVoucherPinCompletedEventHandler(object sender, GetVoucherPinCompletedEventArgs e);
     
     /// <remarks/>
@@ -14426,6 +14763,32 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private object[] results;
         
         internal TransferServiceCounterBalanceCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void TransferServiceCounterBalanceToSingleCounterCompletedEventHandler(object sender, TransferServiceCounterBalanceToSingleCounterCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class TransferServiceCounterBalanceToSingleCounterCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal TransferServiceCounterBalanceToSingleCounterCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }
@@ -15639,6 +16002,74 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void RefillCounterWithExpiryCompletedEventHandler(object sender, RefillCounterWithExpiryCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class RefillCounterWithExpiryCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal RefillCounterWithExpiryCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public RefillCounterDetails refillCounterDetails {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((RefillCounterDetails)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    public delegate void RefillMoneyCounterCompletedEventHandler(object sender, RefillMoneyCounterCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class RefillMoneyCounterCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal RefillMoneyCounterCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public RefillCounterDetails refillCounterDetails {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((RefillCounterDetails)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
     public delegate void RefillCounterByMSISDNCompletedEventHandler(object sender, RefillCounterByMSISDNCompletedEventArgs e);
     
     /// <remarks/>
@@ -16595,134 +17026,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
             get {
                 this.RaiseExceptionIfNecessary();
                 return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    public delegate void ModifyCustomerServiceWithExpiryDateAndValueCompletedEventHandler(object sender, ModifyCustomerServiceWithExpiryDateAndValueCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class ModifyCustomerServiceWithExpiryDateAndValueCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal ModifyCustomerServiceWithExpiryDateAndValueCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    public delegate void ChargeEventWithAmountCompletedEventHandler(object sender, ChargeEventWithAmountCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class ChargeEventWithAmountCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal ChargeEventWithAmountCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-        
-        /// <remarks/>
-        public string chargeReference {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((string)(this.results[1]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    public delegate void ChargeEventWithAmountV2CompletedEventHandler(object sender, ChargeEventWithAmountV2CompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class ChargeEventWithAmountV2CompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal ChargeEventWithAmountV2CompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-        
-        /// <remarks/>
-        public string chargeReference {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((string)(this.results[1]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    public delegate void GetSubscriptionDataByICCIDCompletedEventHandler(object sender, GetSubscriptionDataByICCIDCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.8.3761.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class GetSubscriptionDataByICCIDCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal GetSubscriptionDataByICCIDCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-        
-        /// <remarks/>
-        public SubscribtionData details {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((SubscribtionData)(this.results[1]));
             }
         }
     }

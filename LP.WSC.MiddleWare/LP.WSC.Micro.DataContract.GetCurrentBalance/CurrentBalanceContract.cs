@@ -18,5 +18,9 @@ namespace LP.WSC.Micro.DataContract.GetCurrentBalance
         public decimal RemainingBalanceValue { set; get; }
         [DataMember]
         public string Currency { set; get; }
+        [DataMember]
+        public bool HasFamilyAllowance { set; get; }
+        [DataMember]
+        public decimal FamilyAllowanceAmount { set; get; }
     }
 }

@@ -225,5 +225,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<DeviceProperty> DeviceProperty { get; set; }
         public virtual DbSet<HomeScreenNotificationButton> HomeScreenNotificationButton { get; set; }
         public virtual DbSet<ActionParamsMap> ActionParamsMap { get; set; }
+        public virtual DbSet<SimReplacement> SimReplacement { get; set; }
     }
 }

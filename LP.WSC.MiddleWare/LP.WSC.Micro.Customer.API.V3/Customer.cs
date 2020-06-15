@@ -138,8 +138,8 @@ namespace LP.WSC.Micro.Customer.API
                         {
                             numberwithfamilyDetails.Name = accessForAll.TagName;
                         }
-
-                        numberwithfamilyDetails.RunningReplcmentOperation = null;
+                        if (number.SimReplacement != null) numberwithfamilyDetails.RunningReplacementOperation = number.SimReplacement.ReplacementOperation;
+                        else numberwithfamilyDetails.RunningReplacementOperation = null;
                         numberwithfamilyDetails.Email = registrationForAll.Email;
 
                         if (number.RegId == regID)

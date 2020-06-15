@@ -658,6 +658,9 @@
     <Compile Include="ShipmentDetails.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="SimReplacement.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="SMSLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -786,6 +789,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="WSCModel1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>WSCModel.edmx</DependentUpon>
+    </Compile>
     <Compile Include="_DWHStagingData.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -830,7 +838,7 @@
     </EntityDeploy>
     <EntityDeploy Include="WSCModel.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>WSCModel.Designer.cs</LastGenOutput>
+      <LastGenOutput>WSCModel1.Designer.cs</LastGenOutput>
     </EntityDeploy>
     <None Include="WSCModel.edmx.diagram">
       <DependentUpon>WSCModel.edmx</DependentUpon>

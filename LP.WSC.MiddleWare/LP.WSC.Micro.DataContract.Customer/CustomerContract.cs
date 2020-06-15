@@ -237,7 +237,7 @@ namespace LP.WSC.Micro.DataContract.Customer
         [DataMember]
         public int VanityLevelId { set; get; }
         [DataMember]
-        public string RunningReplcmentOperation { set; get; }
+        public string RunningReplacementOperation { set; get; }
 
 
 

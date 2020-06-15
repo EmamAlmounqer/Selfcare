@@ -138,6 +138,7 @@ namespace LP.WSC.Micro.Login.API
             Access Access = null;
             int scheduledaction = 0;
             bool hadbookednumber = false;
+            bool TakingPassword = false;
             UserProfileData = null;
             string OwnerEmail;
             string NewSessionId = HttpClientContext.Get("APISessionId");//  ClientContext.Instance["APISessionId"]  HttpContext.Current.Items["APISessionId"].ToString(); HttpClientContext.Get("APISessionId")
@@ -152,7 +153,7 @@ namespace LP.WSC.Micro.Login.API
                     if (user != null)
                     {
                         hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
-                        
+
                     }
 
                     //add this code for checking, if the email  had commited or initial numbers
@@ -176,7 +177,14 @@ namespace LP.WSC.Micro.Login.API
                 }
                 else
                 {
-                    hadbookednumber = true;
+                    if (user.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(user.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)))))
+                    {
+
+                        TakingPassword = true;
+                        hadbookednumber = false;
+                    }
+                    else { hadbookednumber = true; }
+
                 }
                 if (user != null && (!user.IsActive || (user.AccountStatus != null && (user.AccountStatus == (int)AccountStatus.Terminated))))
                 {
@@ -329,7 +337,7 @@ namespace LP.WSC.Micro.Login.API
                         //------------------------------ Object reference Error ------------------------------------------------------------
                         //try
                         //{
-                            ClientContext.Instance.Add("RegId", user.ID.ToString());
+                        ClientContext.Instance.Add("RegId", user.ID.ToString());
                         //}
                         //catch
                         //{
@@ -393,7 +401,7 @@ namespace LP.WSC.Micro.Login.API
                 }
                 else
                 {
-                    if (string.IsNullOrWhiteSpace(Password))
+                    if (string.IsNullOrWhiteSpace(Password) || TakingPassword)
                     {
 
                         //using (ServRegister.SCRegisterClient Client = new ServRegister.SCRegisterClient())
@@ -415,12 +423,13 @@ namespace LP.WSC.Micro.Login.API
                         request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                         request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
                         request.AddParameter("Email", Email, ParameterType.QueryString);
-                        request.AddParameter("password", "", ParameterType.QueryString);
+                        if(TakingPassword) request.AddParameter("password", Password, ParameterType.QueryString);
+                        else request.AddParameter("password", "", ParameterType.QueryString);
                         request.AddParameter("lang", Lang, ParameterType.QueryString);
                         request.AddParameter("ChannelID", ChannelID, ParameterType.QueryString);
                         request.AddParameter("DeviceID", DeviceID, ParameterType.QueryString);
                         request.AddParameter("isSocial", isSocial, ParameterType.QueryString);
-                       
+
                         response = client.Execute(request);
                         // booleanResult regresult = JsonConvert.DeserializeObject<booleanResult>(response.Content);
                         Response.loginStatus = LoginStatus.NewlyRegistered;
@@ -1186,7 +1195,7 @@ namespace LP.WSC.Micro.Login.API
                 productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { });
                 if (user == null)
                 {
-                   
+
                     user = new Registration()
                     {
                         Email = string.Empty,
@@ -1207,9 +1216,9 @@ namespace LP.WSC.Micro.Login.API
                     if (customerFlowStatusFlags.Count > 0)
                     {
                         db.CustomerFlowStatusFlags.RemoveRange(customerFlowStatusFlags);
-                       
+
                     }
-                    if (user.ProductCode == null) user.ProductCode= productList.FirstOrDefault().ProductCode.ToString();
+                    if (user.ProductCode == null) user.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                     db.SaveChanges();
                 }
                 ClientContext.Instance.Add("RegId", user.ID.ToString());

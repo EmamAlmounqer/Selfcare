@@ -214,6 +214,54 @@ namespace LP.WSC.Core.General
             }
 
         }
+        //public void SaveCreditCard_Payfort_ForOldVirgin(WSCEntities db, string Alias, string CardNo, int RegId, string brand, string name, string uid)
+        //{
+        //    bool IsDefaultForTopUp = false;
+        //    bool IsDefultforRecurringPayment = false;
+        //    bool SupportRecurringPayment = false;
+        //    var paymentgateway = new PaymentGateWayAPIs();
+        //    var card = paymentgateway.RegisterCreditCard(Alias, CardNo, brand, name, "", uid);
+        //    if (card.Status == "1" || card.Status == "3")
+        //    {
+
+        //        var oldCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == RegId && x.IsActive);
+        //        if (oldCreditCard != null)
+        //        {
+        //            oldCreditCard.IsActive = false;
+        //            paymentgateway.UnRegisterOldCreditCard(oldCreditCard.ID, card.CardId);
+        //        }
+        //        //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
+        //        int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(card.CardId);
+        //        if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
+        //        if (oldCreditCard == null) IsDefaultForTopUp = true;
+        //        if (oldCreditCard == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;
+        //        //-----------------------------------------------------------------------------------------------------------------
+        //        int _PaymentType = 0;
+        //        if (brand != "ApplePay") _PaymentType = (int)ePaymentTypes.CreditCardPayfort;
+        //        else _PaymentType = (int)ePaymentTypes.ApplePay;
+        //        var cardinClient = db.UserCreditCard.FirstOrDefault(x => x.CreditID == card.CardId);
+        //        if (cardinClient == null)
+        //        {
+        //            var newcreitcard = new UserCreditCard
+        //            {
+        //                RegID = RegId,
+        //                CreditID = card.CardId,
+        //                IsActive = true,
+        //                CreationDate = DateTime.Now,
+        //                PaymentType = _PaymentType,
+        //                SupportRecurringPayment = SupportRecurringPayment,
+        //                IsDefaultForTopUp = IsDefaultForTopUp,
+        //                IsDefultforRecurringPayment = IsDefultforRecurringPayment
+        //            };
+        //            db.UserCreditCard.Add(newcreitcard);
+        //        }
+        //        else cardinClient.IsActive = true;
+        //        db.SaveChanges();
+
+
+        //    }
+
+        //}
 
         public void SaveCreditCard_PayPal(WSCEntities db, int CardID, int RegId)
         {
@@ -301,6 +349,49 @@ namespace LP.WSC.Core.General
             db.SaveChanges();
 
         }
+        public void SaveCreditCard_Payfort_ForOldVirgin_(WSCEntities db, int cardid, int RegId, string brand, string name)
+        {
+            bool IsDefaultForTopUp = false;
+            bool IsDefultforRecurringPayment = false;
+            bool SupportRecurringPayment = false;
+            var paymentgateway = new PaymentGateWayAPIs();
+            var oldCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == RegId && x.IsActive /*&& x.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort*/);
+            if (oldCreditCard != null)
+            {
+                oldCreditCard.IsActive = false;
+                paymentgateway.UnRegisterOldCreditCard(oldCreditCard.ID, -99);
+            }
+
+            //-----------------Check if the payment method SupportRecurringPayment--------------------------------------------
+            int CheckSupportRecurringPayment = paymentgateway.GetCardBlockingById(cardid);
+            if (CheckSupportRecurringPayment == 0) SupportRecurringPayment = true;
+            if (oldCreditCard == null) IsDefaultForTopUp = true;
+            if (oldCreditCard == null && SupportRecurringPayment) IsDefultforRecurringPayment = true;
+
+            //-----------------------------------------------------------------------------------------------------------------
+            int _PaymentType = 0;
+            if (brand != "ApplePay") _PaymentType = (int)ePaymentTypes.CreditCardPayfort;
+            else _PaymentType = (int)ePaymentTypes.ApplePay;
+            var cardinClient = db.UserCreditCard.FirstOrDefault(x => x.CreditID == cardid);
+            if (cardinClient == null)
+            {
+                var newcreitcard = new UserCreditCard
+                {
+                    RegID = RegId,
+                    CreditID = cardid,
+                    IsActive = true,
+                    PaymentType = _PaymentType,
+                    CreationDate = DateTime.Now,
+                    SupportRecurringPayment = SupportRecurringPayment,
+                    IsDefaultForTopUp = IsDefaultForTopUp,
+                    IsDefultforRecurringPayment = IsDefultforRecurringPayment
+                };
+                db.UserCreditCard.Add(newcreitcard);
+            }
+            else cardinClient.IsActive = true;
+            db.SaveChanges();
+
+        }
 
         public bool CheckPendingPayments(int paymentServiceType, int regId, bool skipPendingPaymentCheck)
         {
@@ -331,6 +422,7 @@ namespace LP.WSC.Core.General
             }
         }
 
+        
     }
 
 }

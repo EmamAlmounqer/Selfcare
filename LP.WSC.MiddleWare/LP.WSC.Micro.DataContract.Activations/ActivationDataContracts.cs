@@ -22,9 +22,9 @@ namespace LP.WSC.Micro.DataContract.Activations
     [DataContract]
     public class ListOfCustomerData : ReturnResponse
     {
-       
+
     }
-    
+
     [Serializable]
     [DataContract]
     public class modules : ReturnResponse
@@ -80,7 +80,7 @@ namespace LP.WSC.Micro.DataContract.Activations
         public string CardNumber { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string CardExpiry { get; set; }
-        [DataMember(EmitDefaultValue = false )]
+        [DataMember(EmitDefaultValue = false)]
         public bool IsPaid { get; set; }
         [DataMember(EmitDefaultValue = false)]
         public string Token { get; set; }
@@ -128,9 +128,9 @@ namespace LP.WSC.Micro.DataContract.Activations
         [DataMember]
         public string IMSI { get; set; }
 
-        //[DataMember]
-        //public decimal SimPrice { get; set; }
-         
+        [DataMember]
+        public decimal SimPrice { get; set; }
+
 
 
 
@@ -166,7 +166,7 @@ namespace LP.WSC.Micro.DataContract.Activations
         Disabled = 4,
         [EnumMember]
         Expired = 5,
-       
+
 
     }
 
@@ -185,7 +185,7 @@ namespace LP.WSC.Micro.DataContract.Activations
         [EnumMember]
         SIMDelivery = 5,
 
-       
+
 
     }
 
@@ -242,4 +242,15 @@ namespace LP.WSC.Micro.DataContract.Activations
         [EnumMember]
         NumberRecovery = 2
     }
+
+   
+    public enum ereplacementOperation
+    {
+
+        SIM,
+        eSIM
+
+    }
+
+  
 }

@@ -803,9 +803,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             using (WSCEntities db = new WSCEntities())
             {
 
-                string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                //string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && ((x.ReservationStatus == 3 && x.BookingExpiryDate > DateTime.Now) || x.BookingStatus == 1));
 
                 if (RegIdForMSISDN == null)

@@ -188,6 +188,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                     HttpClientContext.Add("URl_VerificationCode_DP", Url);
                     HttpClientContext.Add("VerficationCode", verficationCode);
+                    HttpClientContext.Add("uniqueDeviceId", currentCustomerMSISDN);
 
                     //NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                     //UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()

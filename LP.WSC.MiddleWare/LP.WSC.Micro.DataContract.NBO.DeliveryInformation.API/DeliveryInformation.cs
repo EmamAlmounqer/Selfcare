@@ -325,7 +325,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             if ((deliveryRequest.CourierID == (int)CourierType.Careem && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED || TrackInformationResponseobj.status.ToLower() == TRIP_STARTED)) || (deliveryRequest.CourierID == (int)CourierType.Carry && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED || TrackInformationResponseobj.status.ToLower() == DRIVER_HERE)))
                             {
                                 GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.DriverArrived.ToString();
-                                // notification.CallNotification("SIMTripTracking/UpdateDeliveryRequest", Email, new PostEventData(), "DeliveryDriverArrived").GetAwaiter().GetResult();
+                                // notification.CallNotification("CheckStatus", Email, new PostEventData(), "DeliveryDriverArrived").GetAwaiter().GetResult();
                             }
                             if (TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower() || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower() || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_STARTED.ToString().ToLower())
                             {
@@ -478,6 +478,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
 
         private void UpdateDeliveryRequest(int id, string status, int ETA = -1, bool IsCanceledByDriver = false, string DriverCancelationReason = "", int DriverCancelationReasonId = -1)
         {
+            NotificationEngine notification = new NotificationEngine();
             using (WSCEntities db = new WSCEntities())
             {
                 DeliveryRequest delivery = db.DeliveryRequest.FirstOrDefault(p => p.ID == id);
@@ -500,7 +501,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         delivery.DriverHereDateTime = DateTime.Now;
                         delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverHere;
 
-                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryDriverArrived");
+                        notification.CallNotification("CheckStatus", new PostEventData(), "DeliveryDriverArrived").GetAwaiter().GetResult();
 
 
                     }
@@ -521,7 +522,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         delivery.DeliveryClosingReason = (int)ClosingReason.CanceledByDriver;
                         delivery.ClosedDateTime = DateTime.Now;
                         delivery.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Closed;
-                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryCancelledByDriver");
+                        notification.CallNotification("CheckStatus", new PostEventData(), "DeliveryCancelledByDriver").GetAwaiter().GetResult();
                         if (!string.IsNullOrEmpty(DriverCancelationReason))
                         {
                             delivery.DriverCancelationReason = DriverCancelationReason;

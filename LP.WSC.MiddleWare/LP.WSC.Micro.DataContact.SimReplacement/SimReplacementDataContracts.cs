@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.DataContact.SimReplacement
     public class SummaryResponse : ReturnResponse
     {
         [DataMember]
-        public double Price { set; get; }
+        public decimal Price { set; get; }
 
         [DataMember]
         public bool isPaid { get; set; }
@@ -29,4 +29,32 @@ namespace LP.WSC.Micro.DataContact.SimReplacement
     }
 
 
+    [DataContract]
+    [Serializable]
+    public class Payment : ReturnResponse
+    {
+        [DataMember]
+        public string Status { set; get; }
+
+        [DataMember]
+        public string HTML_ANSWER { get; set; }
+
+        [DataMember]
+        public string OrderID { get; set; }
+
+        [DataMember]
+        public string PAYPAL_REDIRECT_URL { get; set; }
+
+        [DataMember]
+        public string Note { get; set; }
+    }
+
+    public enum RechargServiceStatus
+    {
+        Initial = 1,
+        Waitingpaymentconfirmation = 2,
+        Confirmcharged = 3,
+        Failed = 4,
+        PaidNotCharged = 5,
+    }
 }

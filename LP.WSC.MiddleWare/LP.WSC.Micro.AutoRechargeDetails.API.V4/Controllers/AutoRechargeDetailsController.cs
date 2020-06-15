@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v4.Controllers
         {
             //shadi Change
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN },{ "Amount", Amount } };
 
             AutomaticRechargeFromCardResponse returnParam = new AutomaticRechargeFromCardResponse();
             WebAPIResponse faildresponse;
@@ -36,7 +36,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v4.Controllers
 
                         returnParam = opration.AutomaticRechargeFromCard(MSISDN, Amount);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "AutomaticRechargefromCardForFailedRenewal");
+                        audit.NotifyOutputParameters(outParam, "", "AutomaticRechargefromCardForFailedRenewalV2");
                         // return returnParam;
                     }
                 }

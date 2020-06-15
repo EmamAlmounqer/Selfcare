@@ -876,11 +876,11 @@ namespace LP.WSC.Micro.Family
 
                         Deeplinkparam.Add(new @params { key = "Amount", value = Amount.ToString() });
                         Deeplinkparam.Add(new @params { key = "MSISDN", value = MSISDN });
-                        Deeplinkparam.Add(new @params { key = "Type", value = "AutoAllawans" });
+                        Deeplinkparam.Add(new @params { key = "Type", value = "OneOffAllowance" });
 
                         DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
-                        string Url = deepLinkingGeneration.GetDeepLinking("profile","AutoAllowance", Deeplinkparam);
-                        HttpClientContext.Add("URl_VerificationCode_DP", Url);
+                        string Url = deepLinkingGeneration.GetDeepLinking("OneOffAllowance", "OneOffAllowance", Deeplinkparam);
+                        HttpClientContext.Add("DP_AddPaymentDetails_URL", Url);
                         result.Response = validationMsg[ResponseCode.Success].Result;
                     }
                     else

@@ -2552,8 +2552,20 @@ namespace LP.WSC.Core.General
         PrimayTermienatedAndhadAnotherActiveNumber,
 
         [Description("Faild To Update In CRM")]
-        [WSCEnumAttribute("-7188")]
+        [WSCEnumAttribute("-7189")]
         FaildToUpdateInCRM,
+
+        [Description("There Is NO Sim Replacement Request")]
+        [WSCEnumAttribute("-7190")]
+        ThereIsNoSimReplacementRequest,
+
+        [Description("Sim Is Not Blocked.")]
+        [WSCEnumAttribute("-7191")]
+        SimIsNotBlocked,
+
+        [Description("Sim Is Already Blocked.")]
+        [WSCEnumAttribute("-7192")]
+        SimIsAlreadyBlocked,
     }
 
     public class ValidationMsg

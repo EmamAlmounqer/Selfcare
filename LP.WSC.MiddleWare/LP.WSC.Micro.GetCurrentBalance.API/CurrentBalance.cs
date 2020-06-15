@@ -28,45 +28,52 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
             MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             using (WSCEntities db = new WSCEntities())
             {
-                if (!db.Booked_Numbers.Any(x => x.BookedNumber == MSISDN && x.RegId == RegID))
+                Booked_Numbers BookedNumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                if (BookedNumbersDetails != null)
                 {
-                    var bookednumberinfo = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                    if (bookednumberinfo != null) {
-                        var ChildCheck = db.Access.FirstOrDefault(x => x.RegID == RegID && x.BookedNumberID == bookednumberinfo.ID);
+                    if (BookedNumbersDetails.RegId != RegID)
+                    {
+                        // var bookednumberinfo = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+
+                        var ChildCheck = db.Access.FirstOrDefault(x => x.RegID == RegID && x.BookedNumberID == BookedNumbersDetails.ID);
                         if (ChildCheck != null)
                         {
-                            RegID = bookednumberinfo.RegId ?? 0;
-                        }
-                        else
-                        {
-                            responseCode = -2;// phone number not found
-                            return result;
-                        }
-                    }
-                    else
-                    {
-                        responseCode = -2;// phone number not found
-                        return result;
-                    }
+                            RegID = BookedNumbersDetails.RegId ?? 0;
 
+                        }
+                    }
                 }
+                else
+                {
+                    responseCode = -2;// phone number not found
+                    return result;
+                }
+
                 try
                 {
                     int aggCounterID = int.Parse(AggWalletCounter);
                     bool checkRegulareWallet = false;
                     //incase the aggCounterID is 0 => feature is off, or if the customer has no such counter=>go the old way
-                    if(aggCounterID>0)
+                    Threshold ThreSholdDetails = db.Threshold.FirstOrDefault(x => x.RegId == RegID && x.BookedNumberID == BookedNumbersDetails.ID && x.IsActive == 1 & x.TypeID == 3);
+                    
+                    if (aggCounterID > 0)
                     {
+
                         Counter[] counterStrike = null;
                         int getAccountCountersResult = CreditManagementAPIs.GetAccountCounters(MSISDN, out counterStrike);
-                        if(getAccountCountersResult==0)
+                        if (getAccountCountersResult == 0)
                         {
                             var aggWalletCounter = counterStrike.FirstOrDefault(x => x.ID == aggCounterID.ToString());
-                            if (aggWalletCounter!=null)
+                            if (aggWalletCounter != null)
                             {
                                 result.RemainingBalance = Convert.ToDecimal(aggWalletCounter.CounterValue).ToString() + " " + BalanceCurrency;
                                 result.Currency = BalanceCurrency;
                                 result.RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue);
+                                if(ThreSholdDetails!=null)
+                                {
+                                    result.HasFamilyAllowance = true;
+                                    result.FamilyAllowanceAmount = ThreSholdDetails.Amount??0;
+                                }
                             }
                             else
                             {
@@ -93,11 +100,16 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                             result.RemainingBalance = Convert.ToDecimal(accountDetails.Balance).ToString() + " " + accountDetails.BalanceCurrency;
                             result.Currency = accountDetails.BalanceCurrency;
                             result.RemainingBalanceValue = Convert.ToDecimal(accountDetails.Balance);
+                            if (ThreSholdDetails != null)
+                            {
+                                result.HasFamilyAllowance = true;
+                                result.FamilyAllowanceAmount = ThreSholdDetails.Amount ?? 0;
+                            }
                         }
                         else
                         {
                             LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetAccountData", "MSISDN=" + MSISDN + ",responseCode=" + responseCode);
-                        } 
+                        }
                     }
                 }
                 catch (Exception ex)

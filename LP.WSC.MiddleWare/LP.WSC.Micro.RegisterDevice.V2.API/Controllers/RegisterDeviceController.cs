@@ -20,15 +20,19 @@ namespace LP.WSC.Micro.RegisterDevice.V2.API.Controllers
 
         [HttpPost]
         [Route("Register")]
-        public booleanResult Register(string Token, [FromBody] DeviceDetails DeviceDetails)
+        public booleanResult Register(string Token,  DeviceDetails DeviceDetails )
         {
+            if(DeviceDetails==null)
+            {
+                DeviceDetails = new DeviceDetails();
+            }
             string DeviceID = string.Empty;
             if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
             {
                 DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
             }
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "Token", Token }, { "DeviceID", DeviceID },{ "IDFV", DeviceDetails.IDFV },{ "IDFA", DeviceDetails.IDFA},{ "gps_adid", DeviceDetails.gps_adid },{ "adid", DeviceDetails.adid },{ "android_id", DeviceDetails.android_id } };
+            var param = new Dictionary<string, object> { { "Token", Token }, { "DeviceDetails", DeviceDetails } };
 
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;

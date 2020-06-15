@@ -124,8 +124,8 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4.Controllers
                     {
                         boolResult = subscribePlansOperation.SubmitFamilyTransApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, process);
                         outParam.Add("boolResult", boolResult);
-                        audit.NotifyOutputParameters(outParam, "", "SubmitFamilyTransApplePay");
-                        boolResult.Response.Code = 8;
+                        audit.NotifyOutputParameters(outParam, "", "SubmitFamilyTransApplePayV2");
+                        //boolResult.Response.Code = 8;
 
 
                     }

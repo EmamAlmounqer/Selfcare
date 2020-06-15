@@ -13,7 +13,7 @@ using LP.WSC.Core.Utilites;
 using System.Configuration;
 using LP.Core.Utilities.Logging;
 using RestSharp;
-using LP.WSC.Micro.DataContact.SimReplacement;
+using LP.WSC.Micro.DataContact.RegisterCCWVerify;
 
 namespace LP.WSC.Micro.AutoRechargeDetails.API
 {
@@ -322,7 +322,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     }
                     else
                     {
-                        CreditCardInformation = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.IsDefultforRecurringPayment == true);
+                        CreditCardInformation = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive /*&& x.IsDefultforRecurringPayment == true*/);
                     }
 
 

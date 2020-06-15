@@ -149,7 +149,7 @@ namespace LP.WSC.Micro.DataContract.HomeNotifications
         public string ActionParams { set; get; }
 
         [DataMember]
-        public List<Dictionary<string,string>> ActionParamsMap { set; get; }
+        public Dictionary<string,string> ActionParamsMap { set; get; }
 
 
     }
