@@ -14,9 +14,9 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
     {
         [DataMember]
         public decimal? RechargeAmount { set; get; }
-         [DataMember]
+        [DataMember]
         public decimal? MinimumRechargeBalance { set; get; }
-         [DataMember]
+        [DataMember]
         public bool AutoRechargeStatus { set; get; }
     }
 
@@ -34,18 +34,25 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
         public bool? TopUpPlanAmount { set; get; }
         [DataMember]
         public int PaymentMethodId { set; get; }
+        [DataMember]
+        public decimal BonusPercentage { set; get; }
+        [DataMember]
+        public bool isBonusSet { set; get; }
+        [DataMember]
+        public decimal BonusThresholdValue { set; get; }
     }
 
     [Serializable]
     [DataContract]
-    public class Scheduled: ReturnResponse { 
+    public class Scheduled : ReturnResponse
+    {
         [DataMember]
         public string MSISDN { set; get; }
         [DataMember]
         public decimal Amount { set; get; }
         [DataMember]
         public int PaymentMethodId { set; get; }
-        
+
     }
 
 
@@ -80,9 +87,40 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
 
     [Serializable]
     [DataContract]
-    public class AutomaticRechargeFromCardResponse: ReturnResponse
+    public class AutomaticRechargeFromCardResponse : ReturnResponse
     {
 
     }
 
+
+    //[Serializable]
+    //[DataContract]
+    //public class AvailableTopupDenominationsResponse : ReturnResponse
+    //{
+
+    //    [DataMember]
+    //    public Denominations Denominations { set; get; }
+    //}
+
+    [Serializable]
+    [DataContract]
+    public class AvailableTopupDenominationsResponse : ReturnResponse
+    {
+        [DataMember(EmitDefaultValue = false)]
+        public List<denomination> DenominationsAutoTopUp { set; get; }
+
+        [DataMember(EmitDefaultValue = false)]
+        public List<denomination> DenominationsTopUp { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class denomination
+    {
+        [DataMember]
+        public int Value { set; get; }
+        [DataMember]
+        public decimal BonusPercentage { set; get; }
+
+    }
 }

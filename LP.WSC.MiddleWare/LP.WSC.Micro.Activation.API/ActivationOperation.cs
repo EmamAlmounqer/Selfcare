@@ -137,7 +137,7 @@ namespace LP.WSC.Micro.Activation.API
                             if (UserBookedNumber.ID == 0 && ValidateSimCardResponse == 0 && Result.IsValid && Result.Promotion.PromotionID == 0)
                             {
                                 SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMHasNoPromo].Result;
-                                return SIMResult;
+                                //return SIMResult;
                             }
                         }
                         
@@ -256,7 +256,9 @@ namespace LP.WSC.Micro.Activation.API
                             usereSimDetails.ForEach(x => x.IsValid = false);
                             db.SaveChanges();
                         }
-                        SIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                        if(SIMResult.Response.Code==0) SIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
                     }
 
                 }

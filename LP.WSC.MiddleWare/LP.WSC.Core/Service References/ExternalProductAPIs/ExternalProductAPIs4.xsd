@@ -146,6 +146,21 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="GetPluginInstancesByExpiryDate">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="from" nillable="true" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="to" nillable="true" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPluginInstancesByExpiryDateResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" minOccurs="0" name="GetPluginInstancesByExpiryDateResult" nillable="true" type="q15:ArrayOfPluginInstance" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
   <xs:element name="GetCountries">
     <xs:complexType>
       <xs:sequence>
@@ -156,14 +171,14 @@
   <xs:element name="GetCountriesResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" minOccurs="0" name="GetCountriesResult" nillable="true" type="q15:ArrayOfCountry" />
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" minOccurs="0" name="GetCountriesResult" nillable="true" type="q16:ArrayOfCountry" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="GetCountriesWithOperators">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceType" type="q16:eServiceType" />
+        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceType" type="q17:eServiceType" />
         <xs:element minOccurs="0" name="language" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
@@ -171,7 +186,7 @@
   <xs:element name="GetCountriesWithOperatorsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" minOccurs="0" name="GetCountriesWithOperatorsResult" nillable="true" type="q17:ArrayOfCountry" />
+        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" minOccurs="0" name="GetCountriesWithOperatorsResult" nillable="true" type="q18:ArrayOfCountry" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -185,21 +200,21 @@
   <xs:element name="GetZonesResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" minOccurs="0" name="GetZonesResult" nillable="true" type="q18:ArrayOfZone" />
+        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" minOccurs="0" name="GetZonesResult" nillable="true" type="q19:ArrayOfZone" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="SelectProduct">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.ProductSelector" minOccurs="0" name="CustomerParameters" nillable="true" type="q19:CustomerParameters" />
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.ProductSelector" minOccurs="0" name="CustomerParameters" nillable="true" type="q20:CustomerParameters" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="SelectProductResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" minOccurs="0" name="SelectProductResult" nillable="true" type="q20:Product" />
+        <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" minOccurs="0" name="SelectProductResult" nillable="true" type="q21:Product" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

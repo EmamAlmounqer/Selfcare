@@ -326,6 +326,7 @@
         <AssociationConnector Association="WSCModel.FK_ActionParamsMap_HomeScreenNotificationButton" />
         <EntityTypeShape EntityType="WSCModel.SimReplacement" Width="1.5" PointX="31.375" PointY="19" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_SimReplacement" />
+        <EntityTypeShape EntityType="WSCModel.PromotionDenominations" Width="1.5" PointX="31.375" PointY="22.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

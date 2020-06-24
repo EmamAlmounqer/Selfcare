@@ -152,6 +152,7 @@
         <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices" minOccurs="0" name="subscriptionMigrationProcess" type="q14:SubscriptionMigrationProcess" />
         <xs:element minOccurs="0" name="nationalityCode" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="AbshirOTP" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="changeSubscriptionTypeDealerHistoryId" type="xs:int" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -1704,6 +1705,73 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="GetSMDPByMSISDNResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerfityChangeSubscriptionType">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q131="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q131:VerifyChangeSubscriptionTypeRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerfityChangeSubscriptionTypeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q132="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="VerfityChangeSubscriptionTypeResult" nillable="true" type="q132:VerifyChangeSubscriptionTypeResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ChangeSubscriptionTypeDST">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="AbshirOTPValue" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ReferanceNo" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="TargetSubscriptionType" type="xs:int" />
+        <xs:element minOccurs="0" name="idNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="idType" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="NationalityCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="BrandId" type="xs:int" />
+        <xs:element minOccurs="0" name="Longitude" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Latitude" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Address" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Signature" nillable="true" type="xs:base64Binary" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ChangeSubscriptionTypeDSTResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ChangeSubscriptionTypeDSTResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SearchModernTrade">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q133="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q133:ModernTradeRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SearchModernTradeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q134="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="SearchModernTradeResult" nillable="true" type="q134:ModernTradeResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SelfCareReplaceSIM">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q135="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q135:SelfCareSIMReplacementRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SelfCareReplaceSIMResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q136="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="SelfCareReplaceSIMResult" nillable="true" type="q136:SelfCareSIMReplacementResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

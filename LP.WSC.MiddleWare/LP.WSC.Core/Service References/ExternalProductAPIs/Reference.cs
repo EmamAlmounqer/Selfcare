@@ -1200,6 +1200,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> EndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1221,6 +1224,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private int ProductIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> StartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string URLField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -1230,6 +1236,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> EndDate {
+            get {
+                return this.EndDateField;
+            }
+            set {
+                if ((this.EndDateField.Equals(value) != true)) {
+                    this.EndDateField = value;
+                    this.RaisePropertyChanged("EndDate");
+                }
             }
         }
         
@@ -1325,6 +1344,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> StartDate {
+            get {
+                return this.StartDateField;
+            }
+            set {
+                if ((this.StartDateField.Equals(value) != true)) {
+                    this.StartDateField = value;
+                    this.RaisePropertyChanged("StartDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string URL {
             get {
                 return this.URLField;
@@ -1374,6 +1406,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PackageTypeIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PackageTypeNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Service> PredefinedPlanServiceField;
@@ -1471,6 +1506,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((this.PackageTypeIDField.Equals(value) != true)) {
                     this.PackageTypeIDField = value;
                     this.RaisePropertyChanged("PackageTypeID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PackageTypeName {
+            get {
+                return this.PackageTypeNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PackageTypeNameField, value) != true)) {
+                    this.PackageTypeNameField = value;
+                    this.RaisePropertyChanged("PackageTypeName");
                 }
             }
         }
@@ -5005,6 +5053,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Operator> OperatorsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.PAYGRate> PAYGRatesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ZoneIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5126,6 +5177,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((object.ReferenceEquals(this.OperatorsField, value) != true)) {
                     this.OperatorsField = value;
                     this.RaisePropertyChanged("Operators");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.PAYGRate> PAYGRates {
+            get {
+                return this.PAYGRatesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PAYGRatesField, value) != true)) {
+                    this.PAYGRatesField = value;
+                    this.RaisePropertyChanged("PAYGRates");
                 }
             }
         }
@@ -5398,6 +5462,84 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PAYGRate", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
+    [System.SerializableAttribute()]
+    public partial class PAYGRate : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal RateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.ExternalProductAPIs.eMeasurementUnit UnitField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Rate {
+            get {
+                return this.RateField;
+            }
+            set {
+                if ((this.RateField.Equals(value) != true)) {
+                    this.RateField = value;
+                    this.RaisePropertyChanged("Rate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType {
+            get {
+                return this.ServiceTypeField;
+            }
+            set {
+                if ((this.ServiceTypeField.Equals(value) != true)) {
+                    this.ServiceTypeField = value;
+                    this.RaisePropertyChanged("ServiceType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.ExternalProductAPIs.eMeasurementUnit Unit {
+            get {
+                return this.UnitField;
+            }
+            set {
+                if ((this.UnitField.Equals(value) != true)) {
+                    this.UnitField = value;
+                    this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="eServiceType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
         "ls")]
@@ -5453,6 +5595,27 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VOICE_OUT_ROM_INT = 17,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="eMeasurementUnit", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
+    public enum eMeasurementUnit : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        BYTES = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        MilliSeconds = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SMSs = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Seconds = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Minutes = 5,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -5524,6 +5687,12 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetPlugins", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetPluginsResponse")]
         System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Plugin>> GetPluginsAsync(LP.WSC.Core.ExternalProductAPIs.ePluginCategory PluginCategory);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetPluginInstancesByExpiryDate", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetPluginInstancesByExpiryDateResponse")]
+        System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.PluginInstance> GetPluginInstancesByExpiryDate(System.Nullable<System.DateTime> from, System.Nullable<System.DateTime> to);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetPluginInstancesByExpiryDate", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetPluginInstancesByExpiryDateResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.PluginInstance>> GetPluginInstancesByExpiryDateAsync(System.Nullable<System.DateTime> from, System.Nullable<System.DateTime> to);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetCountries", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetCountriesResponse")]
         System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountries(string language);
@@ -5663,6 +5832,14 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Plugin>> GetPluginsAsync(LP.WSC.Core.ExternalProductAPIs.ePluginCategory PluginCategory) {
             return base.Channel.GetPluginsAsync(PluginCategory);
+        }
+        
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.PluginInstance> GetPluginInstancesByExpiryDate(System.Nullable<System.DateTime> from, System.Nullable<System.DateTime> to) {
+            return base.Channel.GetPluginInstancesByExpiryDate(from, to);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.PluginInstance>> GetPluginInstancesByExpiryDateAsync(System.Nullable<System.DateTime> from, System.Nullable<System.DateTime> to) {
+            return base.Channel.GetPluginInstancesByExpiryDateAsync(from, to);
         }
         
         public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountries(string language) {

@@ -577,7 +577,10 @@ namespace LP.WSC.Micro.ExternalApisV2
                             {
                                 using (SREServices.PlanServiceClient client = new SREServices.PlanServiceClient())
                                 {
-                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
+                                    int ProductCode = 0;
+                                    if (UserReg.ProductCode == null) ProductCode = int.Parse(number.ProductCode);
+                                    else ProductCode = int.Parse(UserReg.ProductCode);
+                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = ProductCode } });
                                 }
                             }
                         }
@@ -3118,6 +3121,108 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
                 responseCode = 0;
                 return Results;
+            }
+        }
+
+        public CustomerDetailsAllStatusResponse GetCustomerDetailsAllStatus(string Email, out int responseCode)
+        {
+            CustomerDetailsAllStatusResponse CustomerDetailsResponseobj = new CustomerDetailsAllStatusResponse();
+            var paymentgateway = new PaymentGateWayAPIs();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration UserReg = db.Registration.OrderByDescending(x=>x.DateTime).FirstOrDefault(x => x.Email == Email);
+                Booked_Numbers userbookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.ReservationStatus == 3);
+                if (UserReg != null)
+                {
+                    Core.CRMIntegration.ReadCustomerResponse customerData;
+                    CustomerDetailsResponseobj.FlowStatus = CommonUtilites.GetFlowStatus(UserReg.ID, out customerData);
+                    if (UserReg.IDType == null)
+                    {
+                        CustomerDetailsResponseobj.IDType = 0;
+                    }
+                    else
+                    {
+                        CustomerDetailsResponseobj.IDType = UserReg.IDType;
+                    }
+                    if (UserReg.CustomerID == null)
+                    {
+                        CustomerDetailsResponseobj.CustomerID = "0";
+                    }
+                    else
+                    {
+                        CustomerDetailsResponseobj.CustomerID = UserReg.CustomerID;
+                        if (UserReg.AccountNumber == null)
+                        {
+                            CustomerDetailsResponseobj.AccountID = userbookingNumber.CRMAccountID;
+                        }
+                        else
+                        {
+                            CustomerDetailsResponseobj.AccountID = UserReg.AccountNumber;
+                        }
+                    }
+                    var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == UserReg.ID && x.IsActive && x.PaymentType == 1);
+                    if (usercredit != null)
+                    {
+                        var cardInfo = paymentgateway.GetCreditCardInfo(usercredit.CreditID);
+                        CustomerDetailsResponseobj.ExpiryDate = cardInfo.ExpiryDate;
+                        CustomerDetailsResponseobj.CardNo = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4));
+                        CustomerDetailsResponseobj.CardId = usercredit.CreditID;
+                    }
+                    if (!string.IsNullOrEmpty(UserReg?.ProductCode))
+                    {
+                        CustomerDetailsResponseobj.ProductCode = UserReg.ProductCode;
+                    }
+                    else
+                    {
+                        CustomerDetailsResponseobj.ProductCode = DefaultProduct;
+                    }
+
+                    responseCode = 0;
+                    CustomerDetailsResponseobj.RegistrationDate = UserReg.DateTime;
+                    CustomerDetailsResponseobj.DeviceId = UserReg.DeviceId;
+                    CustomerDetailsResponseobj.IsAccountRecovery = UserReg.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || UserReg.AccountStatus == (int)AccountStatus.AccountRecovery ? true : false;
+                    CustomerDetailsResponseobj.ChannelId = GetCustomerChannel(Email);
+                    CustomerDetailsResponseobj.CustomerHasSIM = IsCustomerHasSIM(UserReg);
+                    CustomerDetailsResponseobj.IsActive = UserReg.IsActive;
+                    CustomerDetailsResponseobj.TerminationDate = UserReg.TerminationDate.ToString();
+                    CustomerDetailsResponseobj.Relatives = new List<Relative>();
+                    int result = 0;
+                    List<DataContact.ExternalApis.BookedNumber> numbersResponse = GetUserBookedNumbers(Email, out result);
+
+                    foreach (DataContact.ExternalApis.BookedNumber number in numbersResponse)
+                    {
+                        if (number.IsPrimary == false)
+                        {
+                            Relative relatie = new Relative();
+                            relatie.Email = number.Email;
+                            // if (number.ProductCode == "2")
+                            relatie.Type = RelativeType.SubAccount;
+                            //else
+                            //    relatie.Type = RelativeType.Regular;
+                            relatie.Status = number.StatusID == ReservationType.Activated ? RelativeStatus.Active : (number.StatusID == ReservationType.commit || number.StatusID == ReservationType.initial ? RelativeStatus.Pending : RelativeStatus.Canceled);
+                            CustomerDetailsResponseobj.Relatives.Add(relatie);
+                        }
+                    }
+                    List<Access> Parents = new List<Access>();
+                    Parents = UserReg.Booked_Numbers.Where(b => (b.ReservationStatus == (int)ReservationType.initial || b.ReservationStatus == (int)ReservationType.commit) && (b.BookingExpiryDate > DateTime.Now || b.BookingStatus == 1)).Select(b => b.Access.ToList()).FirstOrDefault();
+                    if (Parents != null)
+                    {
+                        foreach (Access parent in Parents)
+                        {
+                            Relative relatie = new Relative();
+                            relatie.Email = parent.Registration.Email;
+                            relatie.Type = RelativeType.Parent;
+                            relatie.Status = RelativeStatus.Active;
+                            CustomerDetailsResponseobj.Relatives.Add(relatie);
+                        }
+                    }
+                    return CustomerDetailsResponseobj;
+                }
+                else
+                {
+                    responseCode = -3;
+                    return CustomerDetailsResponseobj;
+                }
             }
         }
 

@@ -247,7 +247,6 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
                 }
             }
         }
-
         [Route("ScheduleRecharge")]
         [HttpPost]
         public SetAutoRechargeDetailsResponse ScheduleAutoRechargeDetails(string MSISDN, decimal amount, int ?PaymentMethodId = 0)
@@ -325,6 +324,83 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.Controllers
             }
         }
 
-        
+        [Route("AvailableTopupDenominations")]
+        [HttpGet]
+        public AvailableTopupDenominationsResponse  AvailableTopupDenominations(string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+
+            AvailableTopupDenominationsResponse returnParam = new AvailableTopupDenominationsResponse();
+            WebAPIResponse faildresponse;
+            ResponseResult ListResult = new ResponseResult();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (AutoRechargeDetailsOperation opration = new AutoRechargeDetailsOperation())
+                    {
+
+                        returnParam = opration.AvailableTopupDenominations(MSISDN, out ListResult);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "AvailableTopupDenominations");
+                        
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    ListResult = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = ListResult.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    ListResult = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = ListResult.Code;
+                    faildresponse.ErrorMessage = ListResult.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    ListResult = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = ListResult.Code;
+                    faildresponse.ErrorMessage = ListResult.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    ListResult = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = ListResult.Code;
+                    faildresponse.ErrorMessage = ListResult.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    ListResult = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (ListResult.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = ListResult.Code;
+                    faildresponse.ErrorMessage = ListResult.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+
     }
 }

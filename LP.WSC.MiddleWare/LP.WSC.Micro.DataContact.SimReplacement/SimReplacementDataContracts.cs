@@ -16,6 +16,15 @@ namespace LP.WSC.Micro.DataContact.SimReplacement
         //[DataMember]
         //public bool result { set; get; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class ReplacmentSimActivationResponse : ReturnResponse
+    {
+        [DataMember]
+        public string SMDP_URL { get; set; }
+    }
+
     [DataContract]
     [Serializable]
     public class SummaryResponse : ReturnResponse
@@ -57,4 +66,11 @@ namespace LP.WSC.Micro.DataContact.SimReplacement
         Failed = 4,
         PaidNotCharged = 5,
     }
+
+    public enum ereplacementOperation
+    {
+        SIM,
+        eSIM
+    }
+
 }

@@ -17,6 +17,7 @@ namespace LP.WSC.Micro.Extras
     {
         public static PaymentResult PayForExtras(string CVV, decimal amount, int regId, bool skipPendingPaymentCheck, int PaymentMethodId, out int responseCode)
         {
+            UserCreditCard userCreditCard = new UserCreditCard();
             PaymentResult paymentonetimeresults = new PaymentResult();
             string ChannelID = "Web";
             string userIp = "10.10.10.10";
@@ -40,7 +41,8 @@ namespace LP.WSC.Micro.Extras
                         var registration = db.Registration.Where(p => p.Email == emailAddresss).FirstOrDefault();
                         var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
 
-                        UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.CreditID == PaymentMethodId);
+                       if(PaymentMethodId!=0) userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.CreditID == PaymentMethodId);
+                       else userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive );
                         if (userCreditCard == null)
                         {
                             responseCode = 25;

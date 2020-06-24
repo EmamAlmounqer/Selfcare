@@ -625,7 +625,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v4
                     List<UserCreditCard> ListOfUserCreditCard = db.UserCreditCard.Where(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive).ToList();
                     if (ListOfUserCreditCard.Count > 0 && ListOfUserCreditCard != null)
                     {
-                        UserCreditCard userCreditCard = ListOfUserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive && ccr.IsDefultforRecurringPayment == true);
+                        UserCreditCard userCreditCard = ListOfUserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive && ccr.SupportRecurringPayment == true);
                         if (userCreditCard == null) userCreditCard = ListOfUserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive );
                         if (userCreditCard != null)
                         {

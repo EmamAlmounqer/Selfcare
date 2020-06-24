@@ -480,7 +480,7 @@ namespace LP.WSC.Micro.GetPlans.API
             string RemainingUnit = string.Empty;
             string orignalUnit = string.Empty;
             PlanPrice nextRenewalPrice = null;
-            Dictionary<int, bool> CanBoostByServes = new Dictionary<int, bool>(); 
+           // Dictionary<int, bool> CanBoostByServes = new Dictionary<int, bool>(); 
 
 
             List<PromotionBenefit> scheduledPromotions = new List<PromotionBenefit>();
@@ -615,8 +615,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                 }
                                 POPlanServices client = new POPlanServices();
                                 listOfServices.Add(subscription.CurrentServiceID);
-                                CanBoostByServes = client.CanBoostForServiceTypes(MSISDN, listOfServices,out resultCode);
-                                bool _canBoost = CanBoostByServes.FirstOrDefault(item => item.Key==subscription.CurrentServiceID).Value;
+                                //CanBoostByServes = client.CanBoostForServiceTypes(MSISDN, listOfServices,out resultCode);
+                                //bool _canBoost = CanBoostByServes.FirstOrDefault(item => item.Key==subscription.CurrentServiceID).Value;
                                 CurrentPlansObj.Add(new SubscribedPlan
                                 {
 
@@ -641,7 +641,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     PausedRenewal = subscription.PausedRenewal,
                                     Used = subscription.UsedBalance,
                                     ServiceStatus = subscription.ServiceStatus.ToString(),
-                                    canBoost =_canBoost
+                                    //canBoost =_canBoost
 
                                 }
 
@@ -1122,8 +1122,8 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             Code = PredefinedPlan.PredefinedPlanNameEn,
                             Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
-                            ExpiryDate = Service.ExpiryDate,//PredefinedPlan.Validity.ToWSCFormat(),
-                            Validity = PredefinedPlan.Validity.ToWSCFormat(),
+                            ExpiryDate = services.FirstOrDefault().ExpiryDate,//PredefinedPlan.Validity.ToWSCFormat(),
+                            Validity = services.FirstOrDefault().ExpiryDate,
                             Price = PredefinedPlan.PlanPrice.NetCost,
                             ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).Distinct().ToList(),
                             Services = services,
@@ -1214,8 +1214,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                 {
                                     Code = PredefinedPlan.PredefinedPlanNameEn,
                                     Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
-                                    ExpiryDate = PredefinedPlan.Validity.ToWSCFormat(),
-                                    Validity = PredefinedPlan.Validity.ToWSCFormat(),
+                                    ExpiryDate = services.FirstOrDefault().ExpiryDate,
+                                    Validity = services.FirstOrDefault().ExpiryDate,
                                     Price = PredefinedPlan.PlanPrice.NetCost,
                                     ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).Distinct().ToList(),
                                     Services = services,

@@ -711,6 +711,9 @@
     <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.Plugin.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.PluginInstance.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.Product.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

@@ -5,19 +5,19 @@ using System.Runtime.Serialization;
 
 namespace LP.WSC.Micro.DataContract.GetCountryRates
 {
-	public class CountryTranslation
-	{
-		public string Name { set; get; }
-		public string ISO3 { set; get; }
-		public string Language { set; get; }
-	}
+    public class CountryTranslation
+    {
+        public string Name { set; get; }
+        public string ISO3 { set; get; }
+        public string Language { set; get; }
+    }
 
-	[Serializable]
-	[DataContract]
-	public class GetCountryRatesResponse : ReturnResponse
-	{
-		[DataMember]
-		public string CountryCode { get; set; }
+    [Serializable]
+    [DataContract]
+    public class GetCountryRatesResponse : ReturnResponse
+    {
+        [DataMember]
+        public string CountryCode { get; set; }
         [DataMember]
         public string CountryCodeISO2 { get; set; }
         [DataMember]
@@ -26,17 +26,17 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
         public string CountryName { get; set; }
 
         [DataMember]
-		public bool IsIncludedInInterPacks { get; set; }
+        public bool IsIncludedInInterPacks { get; set; }
 
-		[DataMember]
-		public Outgoingcallrates OutgoingCallRates { get; set; }
+        [DataMember]
+        public Outgoingcallrates OutgoingCallRates { get; set; }
 
-		[DataMember]
-		public Roamingcallsrates RoamingCallsRates { get; set; }
+        [DataMember]
+        public Roamingcallsrates RoamingCallsRates { get; set; }
 
-		[DataMember]
-		public object[] Translations { set; get; }
-	}
+        [DataMember]
+        public object[] Translations { set; get; }
+    }
 
     [Serializable]
     [DataContract]
@@ -65,12 +65,12 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
     }
 
     [Serializable]
-	[DataContract]
-	public class GetSearchHistoryResponse : ReturnResponse
-	{
-		[DataMember]
-		public List<GetCountryHistoryRatesResponse> CountriesRates { get; set; }
-	}
+    [DataContract]
+    public class GetSearchHistoryResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<GetCountryHistoryRatesResponse> CountriesRates { get; set; }
+    }
     [Serializable]
     [DataContract]
     public class GetCountriesRatesResponse : ReturnResponse
@@ -80,46 +80,46 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
     }
 
     [Serializable]
-	[DataContract]
-	public class includeCountry
-	{
-		[DataMember]
-		public string CountryName { set; get; }
+    [DataContract]
+    public class includeCountry
+    {
+        [DataMember]
+        public string CountryName { set; get; }
 
-		[DataMember]
-		public string CountryCode { set; get; }
+        [DataMember]
+        public string CountryCode { set; get; }
 
-		[DataMember]
-		public string ISO_2Code { set; get; }
+        [DataMember]
+        public string ISO_2Code { set; get; }
 
-		[DataMember]
-		public string ISO_3Code { set; get; }
-	}
+        [DataMember]
+        public string ISO_3Code { set; get; }
+    }
 
-	[Serializable]
-	[DataContract]
-	public class Outgoingcallrates
-	{
-		[DataMember]
-		public Price CallsPrice { get; set; }
+    [Serializable]
+    [DataContract]
+    public class Outgoingcallrates
+    {
+        [DataMember]
+        public Price CallsPrice { set; get; }
 
-		[DataMember]
-		public Price SMSPrice { get; set; }
-	}
+        [DataMember]
+        public Price SMSPrice { set; get; }
+    }
 
 	[Serializable]
 	[DataContract]
 	public class Price
 	{
-		[DataMember]
-		public float Amount { get; set; }
+        [DataMember]
+        public Nullable<float> Amount = null;
 
-		[DataMember]
-		public string Unit { get; set; }
+        [DataMember]
+        public string Unit { set; get; }
 
-		[DataMember]
-		public string Currency { get; set; }
-	}
+        [DataMember]
+        public string Currency { set; get; }
+    }
 
 	[Serializable]
 	[DataContract]
@@ -139,27 +139,27 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
 	}
 
 	[Serializable]
-	[DataContract]
+	[DataContract  ]
 	public class CarrierRating
 	{
-		[DataMember]
-		public Price InsideCountryPrice { get; set; }
+        [DataMember]
+        public Price InsideCountryPrice { get; set; }
 
-		[DataMember]
-		public Price BackToHomePrice { get; set; }
+        [DataMember]
+        public Price BackToHomePrice { get; set; }
 
-		[DataMember]
-		public Price ToAnotherCountryPrice { get; set; }
+        [DataMember]
+        public Price ToAnotherCountryPrice { get; set; }
 
-		[DataMember]
-		public Price CallReceivingPrice { get; set; }
+        [DataMember]
+        public Price CallReceivingPrice { get; set; }
 
-		[DataMember]
-		public Price SMSSendingPrice { get; set; }
+        [DataMember]
+        public Price SMSSendingPrice { get; set; }
 
-		[DataMember]
-		public Price SMSReceivingPrice { get; set; }
-	}
+        [DataMember]
+        public Price SMSReceivingPrice { get; set; }
+    }
 
 	[Serializable]
 	[DataContract]
