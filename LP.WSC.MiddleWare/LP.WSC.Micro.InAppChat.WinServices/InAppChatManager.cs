@@ -25,6 +25,17 @@ namespace LP.WSC.Micro.InAppChat.WinServices
         private static string _CacheHost = ConfigurationManager.AppSettings["CacheHost"];
         private static string _Cachekey = ConfigurationManager.AppSettings["Cachekey"];
         private static string _InformativeLog = ConfigurationManager.AppSettings["InfromativeLog"];
+        private static string _FilterOnEntryTimestamp = ConfigurationManager.AppSettings["FilterOnEntryTimestamp"];
+        private static string _CacheDetailsMonitor = ConfigurationManager.AppSettings["CacheDetailsMonitor"];
+        private bool IsMonitor
+        {
+            get
+            {
+                bool isMonitor;
+                bool.TryParse(_CacheDetailsMonitor, out isMonitor);
+                return isMonitor;
+            }
+        }
 
         public InAppChatManager()
         {
@@ -37,10 +48,21 @@ namespace LP.WSC.Micro.InAppChat.WinServices
             //LogToEvent("InAppChatManager ManageMemeory has been Begin");
             //LogToEvent($"Configuration : _RefreshChatAPIURL: {_ChatBasePath}, _TimeToRefreshInSeconds: {_TimeToRefreshInSeconds}, _MaxThred: {_MaxThread}, _CacheHost: {_CacheHost}, _Cachekey: {_Cachekey}");
 
-
             // Consume the items in the Dictionary
             List<Task> ConsumeTasks = new List<Task>();
-            var _ChatCache = GetCacheUsingRedis(_CacheHost, _Cachekey);
+            //Filter Cache data to process depend on config key 
+            var filteration = false;
+            bool.TryParse(_FilterOnEntryTimestamp, out filteration);
+            var _ChatCache = new ConcurrentDictionary<string, InAppChatData>();
+            if (filteration)
+            {
+                _ChatCache = new ConcurrentDictionary<string, InAppChatData>(GetCacheUsingRedis(_CacheHost, _Cachekey).Where(entry => entry.Value.NextRefreshTimestamp < DateTime.Now));
+            }
+            else
+            {
+                _ChatCache = GetCacheUsingRedis(_CacheHost, _Cachekey);
+            }
+
 
 
             //*********************************************
@@ -73,48 +95,40 @@ namespace LP.WSC.Micro.InAppChat.WinServices
                             {
                                 int newIndex = -1;
                                 bool isEnded = false;
+                                MonitorCacheDetailes(entryFromCache);
 
                                 //LogToEvent($"In App Chat RegId from Memory Cache {entryFromCache.RegId}");
-                                Informative($"In App Chat RegId from Memory Cache {entryFromCache.RegId}");
-                                if (entryFromCache.ChatEnded)
+                                Informative($"In App Chat UserId from Memory Cache {entryFromCache.UserID}");
+
+                                if (TrackChat(entryFromCache, ref newIndex, ref isEnded))
                                 {
-                                    //if refreshed by frontend
+                                    //LogToEvent($"Send Notification from Memory Cache {entryFromCache.UserID}");
+                                    Informative($"Send Notification from Memory Cache {entryFromCache.UserID}");
+                                    SendNewNotification(entryFromCache);
+                                    if (newIndex != -1)
+                                    {
+                                        entryFromCache.MsgIndex = newIndex;
+                                    }
+                                };
+
+                                if (isEnded)
+                                {
                                     //LogToEvent($"Remove from Memory Cache {entryFromCache.UserID}");
                                     Informative($"Remove from Memory Cache {entryFromCache.UserID}");
                                     RemoveCacheUsingRedis(_CacheHost, _Cachekey, entryFromCache);
                                 }
                                 else
                                 {
-                                    if (entryFromCache.NextRefreshTimestamp < DateTime.Now && TrackChat(entryFromCache, ref newIndex, ref isEnded))
-                                    {
-                                        //LogToEvent($"Send Notification from Memory Cache {entryFromCache.UserID}");
-                                        Informative($"Send Notification from Memory Cache {entryFromCache.UserID}");
-                                        SendNewNotification(entryFromCache);
-                                        if (newIndex != -1)
-                                        {
-                                            entryFromCache.MsgIndex = newIndex;
-                                        }
-                                    };
-
-                                    if (isEnded)
-                                    {
-                                        //LogToEvent($"Remove from Memory Cache {entryFromCache.UserID}");
-                                        Informative($"Remove from Memory Cache {entryFromCache.UserID}");
-                                        RemoveCacheUsingRedis(_CacheHost, _Cachekey, entryFromCache);
-                                    }
-                                    else
-                                    {
-                                        Informative($"Update from Memory Cache {entryFromCache.UserID}");
-                                        //LogToEvent($"Update from Memory Cache {entryFromCache.UserID}");
-                                        entryFromCache.NextRefreshTimestamp = DateTime.Now.AddSeconds(int.Parse(_TimeToRefreshInSeconds));
-                                        UpdateCacheUsingRedis(_CacheHost, _Cachekey, entryFromCache);
-                                    }
+                                    Informative($"Update from Memory Cache {entryFromCache.UserID}");
+                                    //LogToEvent($"Update from Memory Cache {entryFromCache.UserID}");
+                                    entryFromCache.NextRefreshTimestamp = DateTime.Now.AddSeconds(int.Parse(_TimeToRefreshInSeconds));
+                                    UpdateCacheUsingRedis(_CacheHost, _Cachekey, entryFromCache);
                                 }
                             }
                         }));
                         taskCount++;
                     }
-                    else if (taskCount >= 50)
+                    else if (taskCount >= int.Parse(_MaxThread))
                     {
                         Task.WaitAll(ConsumeTasks.ToArray());
 
@@ -136,6 +150,15 @@ namespace LP.WSC.Micro.InAppChat.WinServices
                 //LogToEvent($"ManageMemeory Exception : {ex.Message}");
             }
 
+        }
+
+        private void MonitorCacheDetailes(InAppChatData inAppChatData)
+        {
+            if (IsMonitor)
+            {
+                string detailes = $"UserId: {inAppChatData.UserID}, ChatId: {inAppChatData.ChatSessionId}, MessageIndex: {inAppChatData.MsgIndex}";
+                LPLogger.Information(detailes);
+            }
         }
 
         private void SendNewNotification(InAppChatData item)

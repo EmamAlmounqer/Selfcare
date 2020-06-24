@@ -1,4 +1,5 @@
 ﻿using LP.WSC.Core.General;
+using LP.WSC.Core.PlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.InAppChat;
@@ -27,7 +28,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
         {
         }
 
-        public RequestChatResponse RequestChat(string firstname, string lastname, string subject)
+        public RequestChatResponse RequestChat(string nickname,string firstname, string lastname, string subject,string emailAddress)
         {
             string NewSessionId = HttpClientContext.Get("APISessionId").ToString();
             RequestChatResponse requestChatData = new RequestChatResponse();
@@ -59,7 +60,11 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             var requsetChatClient = new RestClient(_ChatBasePath);
             var requsetChatRequest = new RestRequest(Method.POST);
             requsetChatRequest.AddHeader("Content-Type", "application/x-www-form-urlencoded");
-            requsetChatRequest.AddParameter("nickname", firstname + " " + lastname);
+            requsetChatRequest.AddParameter("firstname", firstname);
+            requsetChatRequest.AddParameter("lastname", lastname);
+            requsetChatRequest.AddParameter("nickname", nickname);
+            requsetChatRequest.AddParameter("subject", subject);
+            requsetChatRequest.AddParameter("emailAddress", emailAddress);
             IRestResponse requsetChatResponse = requsetChatClient.Execute(requsetChatRequest);
             if (requsetChatResponse.IsSuccessful)
             {
@@ -72,9 +77,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                     Email = user.Email,
                     MsgIndex = requestChatResult.NextPosition,
                     NextRefreshTimestamp = DateTime.Now.AddMinutes(1),
-                    RegId = user.ID,
                     SecureKey = requestChatResult.SecureKey,
-                    TranscriptPostion = 1
                 };
                 SetCacheUsingRedis(_CacheHost, _Cachekey, _CacheData);
                 requestChatResult.Response.IsSuccess = true;
@@ -86,7 +89,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             return requestChatResult;
         }
 
-        internal RefreshChatResponse RefreshChat(string userId, string secureKey, string alias)
+        internal RefreshChatResponse RefreshChat(string userId, string secureKey, string alias,string chatId, int transcriptPosition, string message)
         {
             string NewSessionId = HttpClientContext.Get("APISessionId").ToString();
             RefreshChatResponse refreshChatData = new RefreshChatResponse();
@@ -103,16 +106,20 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                 var deviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
                 user = db.Registration.Where(z => z.DeviceId.Equals(deviceId, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
             }
-            var _Cache =  GetCacheUsingRedis(_CacheHost, _Cachekey);
-            var _selectedChat = _Cache.Values.Where(x => x.UserID == userId).FirstOrDefault();
-            if (_selectedChat == null)
+            string _chatId = string.Empty;
+            if (string.IsNullOrWhiteSpace(chatId))
             {
-                //this will happen if entry is Deleted but still refreshed by frontend
-                 refreshChatData.Response.IsSuccess=true;
-                return refreshChatData;
+                var _Cache = GetCacheUsingRedis(_CacheHost, _Cachekey);
+                var _selectedChat = _Cache.Values.Where(x => x.UserID == userId).FirstOrDefault();
+            
+                _chatId = _selectedChat.ChatSessionId;
             }
-            var chatId = _selectedChat.ChatSessionId;
-            var RefreshPath = _ChatBasePath+ chatId+ _RefreshChatAPIURL;
+            else
+            {
+                _chatId = chatId;
+            }
+            
+            var RefreshPath = _ChatBasePath+ _chatId+ _RefreshChatAPIURL;
             var refreshChatResult = new RefreshChatResponse();
             var refreshChatClient = new RestClient(RefreshPath);
             var refreshChatRequest = new RestRequest(Method.POST);
@@ -120,10 +127,13 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             refreshChatRequest.AddParameter("userId", userId);
             refreshChatRequest.AddParameter("secureKey", secureKey);
             refreshChatRequest.AddParameter("alias", alias);
+            refreshChatRequest.AddParameter("transcriptPosition", transcriptPosition);
+            refreshChatRequest.AddParameter("message", message);
             IRestResponse refreshChatResponse = refreshChatClient.Execute(refreshChatRequest);
           
             if (refreshChatResponse.IsSuccessful)
             {
+
                 refreshChatResult = Newtonsoft.Json.JsonConvert.DeserializeObject<RefreshChatResponse>(refreshChatResponse.Content);
                 var _refreshedData = new InAppChatData
                 {
@@ -132,10 +142,8 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                     Alias = refreshChatResult.Alias,
                     Email = user.Email,
                     NextRefreshTimestamp = DateTime.Now.AddSeconds(int.Parse(_TimeToRefreshInSeconds)),
-                    RegId = user.ID,
                     SecureKey = refreshChatResult.Securekey,
                     UserID = refreshChatResult.userId,
-                    TranscriptPostion = 1
                 };
                 UpdateCacheUsingRedis(_CacheHost, _Cachekey, _refreshedData);
                 refreshChatResult.Response.IsSuccess = true;
@@ -147,11 +155,20 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             return refreshChatResult;
         }
 
-        internal DisconnectResponse Disconnect(string userId, string secureKey, string alias)
+        internal DisconnectResponse Disconnect(string userId, string secureKey, string alias, string chatId)
         {
-            var _Cache = GetCacheUsingRedis(_CacheHost, _Cachekey);
-            var chatId = _Cache.Values.Where(x => x.UserID == userId).FirstOrDefault().ChatSessionId;
-            var DisconnectPath = _ChatBasePath + chatId + _DeleteSessionAPIURL;
+            string _chatId = string.Empty;
+            if (string.IsNullOrWhiteSpace(chatId))
+            {
+                var _Cache = GetCacheUsingRedis(_CacheHost, _Cachekey);
+                _chatId = _Cache.Values.Where(x => x.UserID == userId).FirstOrDefault().ChatSessionId;
+            }
+            else
+            {
+                _chatId = chatId;
+            }
+           
+            var DisconnectPath = _ChatBasePath + _chatId + _DeleteSessionAPIURL;
             var disconnectChatResult = new DisconnectResponse();
             var disconnectClient = new RestClient(DisconnectPath);
             var disconnectRequest = new RestRequest(Method.POST);

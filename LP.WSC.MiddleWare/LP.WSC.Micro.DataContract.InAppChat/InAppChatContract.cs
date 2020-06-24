@@ -20,19 +20,13 @@ namespace LP.WSC.Micro.DataContract.InAppChat
         [DataMember]
         public int MsgIndex { get; set; }
         [DataMember]
-        public int TranscriptPostion { get; set; }
-        [DataMember]
         public DateTime NextRefreshTimestamp { get; set; }
-        [DataMember]
-        public int RegId { get; set; }
         [DataMember]
         public string Email { get; set; }
         [DataMember]
         public string SecureKey { get; set; }
         [DataMember]
         public string Alias { get; set; } 
-        [DataMember]
-        public bool ChatEnded { get; set; }
 
     }
 

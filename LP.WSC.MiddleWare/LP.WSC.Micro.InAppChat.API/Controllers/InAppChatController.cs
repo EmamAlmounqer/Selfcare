@@ -23,14 +23,18 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
         /// <param name="firstname"></param>
         /// <param name="lastname"></param>
         /// <param name="subject"></param>
+        /// <param name="nickname"></param>
+        /// <param name="emailAddress"></param>
         [Route("RequestChat")]
         [HttpPost]
-        public RequestChatResponse RequestChat(string firstname, string lastname, string subject)
+        public RequestChatResponse RequestChat(string nickname, string firstname, string lastname, string subject, string emailAddress)
         {
             var param = new Dictionary<string, object>();
             param.Add("firstname", firstname);
             param.Add("lastname", lastname);
             param.Add("subject", subject);
+            param.Add("nickname", nickname);
+            param.Add("emailAddress", emailAddress);
 
             var outParam = new Dictionary<string, object>();
             RequestChatResponse returnParam = new RequestChatResponse();
@@ -42,7 +46,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                 {
                     using (InAppChatOperation inAppChatOperation = new InAppChatOperation())
                     {
-                        returnParam = inAppChatOperation.RequestChat( firstname, lastname, subject);
+                        returnParam = inAppChatOperation.RequestChat(nickname,firstname, lastname, subject, emailAddress);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RequestChat");
                         // return returnParam;
@@ -110,12 +114,15 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
         /// <param name="alias"></param>
         [Route("Track")]
         [HttpPost]
-        public RefreshChatResponse RefreshChat(string userId, string secureKey, string alias)
+        public RefreshChatResponse RefreshChat(string userId, string secureKey, string alias, string chatId, int transcriptPosition, string message)
         {
             var param = new Dictionary<string, object>();
             param.Add("userId", userId);
             param.Add("secureKey", secureKey);
             param.Add("alias", alias);
+            param.Add("chatId", chatId);
+            param.Add("transcriptPosition", transcriptPosition);
+            param.Add("message", message);
             var outParam = new Dictionary<string, object>();
             RefreshChatResponse returnParam = new RefreshChatResponse();
             WebAPIResponse faildresponse;
@@ -126,7 +133,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                 {
                     using (InAppChatOperation inAppChatOperation = new InAppChatOperation())
                     {
-                        returnParam = inAppChatOperation.RefreshChat(userId, secureKey, alias);
+                        returnParam = inAppChatOperation.RefreshChat(userId, secureKey, alias, chatId,  transcriptPosition,  message);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "Track");
                         // return returnParam;
@@ -194,12 +201,13 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
         /// <param name="alias"></param>
         [Route("DeleteSession")]
         [HttpPost]
-        public DisconnectResponse Disconnect(string userId, string SecureKey, string alias)
+        public DisconnectResponse Disconnect(string userId, string SecureKey, string alias, string chatId)
         {
             var param = new Dictionary<string, object>();
             param.Add("userId", userId);
             param.Add("SecureKey", SecureKey);
             param.Add("alias", alias);
+            param.Add("chatId", chatId);
             var outParam = new Dictionary<string, object>();
             DisconnectResponse returnParam = new DisconnectResponse();
             WebAPIResponse faildresponse;
@@ -210,7 +218,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                 {
                     using (InAppChatOperation connectOperation = new InAppChatOperation())
                     {
-                        returnParam = connectOperation.Disconnect(userId, SecureKey, alias);
+                        returnParam = connectOperation.Disconnect(userId, SecureKey, alias, chatId);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "DeleteSession");
                         // return returnParam;
