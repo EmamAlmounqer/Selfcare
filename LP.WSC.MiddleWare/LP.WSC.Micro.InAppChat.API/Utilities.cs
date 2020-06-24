@@ -199,8 +199,11 @@ namespace LP.WSC.Micro.InAppChat.API
                 {
                     var _cached = redisClient.Get<ConcurrentDictionary<string, InAppChatData>>(key);
                     var _removeItem = new InAppChatData();
-                    if (_cached.TryRemove(data.ChatSessionId, out _removeItem))
-                        isSuccess = redisClient.Set<ConcurrentDictionary<string, InAppChatData>>(key, _cached);
+                    if (data != null && data.ChatSessionId != null)
+                    {
+                        if (_cached.TryRemove(data.ChatSessionId, out _removeItem))
+                            isSuccess = redisClient.Set<ConcurrentDictionary<string, InAppChatData>>(key, _cached);
+                    }
                 }
                 return isSuccess;
             }

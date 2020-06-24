@@ -45,7 +45,7 @@ namespace LP.WSC.Micro.InAppChat.WinServices
         public void ManageMemeory()
         {
 
-            //LogToEvent("InAppChatManager ManageMemeory has been Begin");
+            LogToEvent("InAppChatManager ManageMemeory has been Begin");
             //LogToEvent($"Configuration : _RefreshChatAPIURL: {_ChatBasePath}, _TimeToRefreshInSeconds: {_TimeToRefreshInSeconds}, _MaxThred: {_MaxThread}, _CacheHost: {_CacheHost}, _Cachekey: {_Cachekey}");
 
             // Consume the items in the Dictionary
@@ -97,12 +97,12 @@ namespace LP.WSC.Micro.InAppChat.WinServices
                                 bool isEnded = false;
                                 MonitorCacheDetailes(entryFromCache);
 
-                                //LogToEvent($"In App Chat RegId from Memory Cache {entryFromCache.RegId}");
+                                LogToEvent($"In App Chat UserId from Memory Cache {entryFromCache.UserID}");
                                 Informative($"In App Chat UserId from Memory Cache {entryFromCache.UserID}");
 
                                 if (TrackChat(entryFromCache, ref newIndex, ref isEnded))
                                 {
-                                    //LogToEvent($"Send Notification from Memory Cache {entryFromCache.UserID}");
+                                    LogToEvent($"Send Notification from Memory Cache {entryFromCache.UserID}");
                                     Informative($"Send Notification from Memory Cache {entryFromCache.UserID}");
                                     SendNewNotification(entryFromCache);
                                     if (newIndex != -1)
@@ -113,14 +113,14 @@ namespace LP.WSC.Micro.InAppChat.WinServices
 
                                 if (isEnded)
                                 {
-                                    //LogToEvent($"Remove from Memory Cache {entryFromCache.UserID}");
+                                    LogToEvent($"Remove from Memory Cache {entryFromCache.UserID}");
                                     Informative($"Remove from Memory Cache {entryFromCache.UserID}");
                                     RemoveCacheUsingRedis(_CacheHost, _Cachekey, entryFromCache);
                                 }
                                 else
                                 {
                                     Informative($"Update from Memory Cache {entryFromCache.UserID}");
-                                    //LogToEvent($"Update from Memory Cache {entryFromCache.UserID}");
+                                    LogToEvent($"Update from Memory Cache {entryFromCache.UserID}");
                                     entryFromCache.NextRefreshTimestamp = DateTime.Now.AddSeconds(int.Parse(_TimeToRefreshInSeconds));
                                     UpdateCacheUsingRedis(_CacheHost, _Cachekey, entryFromCache);
                                 }
@@ -146,8 +146,7 @@ namespace LP.WSC.Micro.InAppChat.WinServices
             }
             catch (Exception ex)
             {
-                LPLogger.Error(ex);
-                //LogToEvent($"ManageMemeory Exception : {ex.Message}");
+
             }
 
         }
@@ -170,8 +169,9 @@ namespace LP.WSC.Micro.InAppChat.WinServices
             }
             catch (Exception ex)
             {
-                //LogToEvent($"SendNewNotification Exception : {ex.Message}");
-                LPLogger.Error(ex);
+                LogToEvent($"SendNewNotification Exception : {ex.Message}");
+                LP.WSC.Core.Logs.Logs.Error(ex, null);
+
             }
 
         }
@@ -184,8 +184,9 @@ namespace LP.WSC.Micro.InAppChat.WinServices
             }
             catch (Exception ex)
             {
-                //LogToEvent($"TrackChat Exception : {ex.Message}");
-                LPLogger.Error(ex);
+                LogToEvent($"TrackChat Exception : {ex.Message}");
+                LP.WSC.Core.Logs.Logs.Error(ex, null);
+
                 return false;
             }
         }
@@ -219,8 +220,9 @@ namespace LP.WSC.Micro.InAppChat.WinServices
             }
             catch (Exception ex)
             {
-                //LogToEvent($"isNewindex Exception : {ex.Message}");
-                LPLogger.Error(ex);
+                LogToEvent($"isNewindex Exception : {ex.Message}");
+                LP.WSC.Core.Logs.Logs.Error(ex, null);
+
                 return false;
             }
         }

@@ -114,7 +114,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
         /// <param name="alias"></param>
         [Route("Track")]
         [HttpPost]
-        public RefreshChatResponse RefreshChat(string userId, string secureKey, string alias, string chatId, int transcriptPosition, string message)
+        public RefreshChatResponse RefreshChat(string userId, string secureKey, string alias, string chatId, int? transcriptPosition, string message)
         {
             var param = new Dictionary<string, object>();
             param.Add("userId", userId);

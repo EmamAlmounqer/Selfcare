@@ -62,7 +62,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             requsetChatRequest.AddHeader("Content-Type", "application/x-www-form-urlencoded");
             requsetChatRequest.AddParameter("firstname", firstname);
             requsetChatRequest.AddParameter("lastname", lastname);
-            requsetChatRequest.AddParameter("nickname", nickname);
+            requsetChatRequest.AddParameter("nickname", string.IsNullOrWhiteSpace(nickname) ? firstname + " " + lastname : nickname);
             requsetChatRequest.AddParameter("subject", subject);
             requsetChatRequest.AddParameter("emailAddress", emailAddress);
             IRestResponse requsetChatResponse = requsetChatClient.Execute(requsetChatRequest);
@@ -89,7 +89,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             return requestChatResult;
         }
 
-        internal RefreshChatResponse RefreshChat(string userId, string secureKey, string alias,string chatId, int transcriptPosition, string message)
+        internal RefreshChatResponse RefreshChat(string userId, string secureKey, string alias,string chatId, int? transcriptPosition, string message)
         {
             string NewSessionId = HttpClientContext.Get("APISessionId").ToString();
             RefreshChatResponse refreshChatData = new RefreshChatResponse();

@@ -195,6 +195,7 @@
   <ItemGroup>
     <Content Include="LoggingConfiguration.config" />
     <None Include="packages.config" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\3.Common\VMSA.Common\VMSA.Common.csproj">
