@@ -106,5 +106,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         DevicePropertiesResponse GetDevicePropertyByEmail(string Email);
+
+        [OperationContract]
+        CustomerDetailsAllStatusResponse GetCustomerDetailsAllStatus(string Email);
     }
 }

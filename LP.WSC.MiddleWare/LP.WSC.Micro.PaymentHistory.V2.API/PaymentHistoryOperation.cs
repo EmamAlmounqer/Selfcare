@@ -164,7 +164,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
             foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj._PaymentHistoryWithDetails(creditCardIDs, number.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
             {
                 LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(item.CardID);
-                if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";
+                if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                 else _method = ePaymentTypes.ApplePay.ToString();
                 if (Convert.ToDouble(item.Amount) > 0)
                 {
@@ -229,7 +229,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                     transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
                                     transaction.Datetime = Convert.ToDateTime(item.TransactionDateTime).ToWSCFormat();
                                     transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
-                                    transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
+                                    transaction.PaymentMethod = _method;
                                     if (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE)
                                         transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
                                     else
@@ -253,7 +253,9 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
             {
                 foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj._PaymentHistoryWithDetails(parentcreditCardIDs, parentNumber.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
                 {
-
+                    //LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(item.CardID);
+                    //if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";
+                    //else _method = ePaymentTypes.ApplePay.ToString();
 
                     if (Convert.ToDouble(item.Amount) > 0)
                     {
@@ -302,6 +304,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                     SubscriptionsActionHistory = SubscriptionsActionHistory.OrderByDescending(p => p.ActionDateTime).Where(p => p.PaymentHistory.Count > 0).ToList();
                     foreach (SubscriptionActionHistory item in SubscriptionsActionHistory)
                     {
+
                         string GroupingKey = Guid.NewGuid().ToString();
                         LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
 
@@ -340,7 +343,18 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             }
                             if (item.PaymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard && p.PaidAmount > 0))
                             {
-                                transaction.PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString();
+                                int cardId = item.PaymentHistory.FirstOrDefault(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard && p.PaidAmount > 0).CardId ?? 0;
+                                if (cardId != 0)
+                                {
+                                    LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(cardId);
+                                    if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = Core.Utilites.ePaymentMethod.CreditCard.ToString();
+                                    else _method = ePaymentTypes.ApplePay.ToString();
+                                    transaction.PaymentMethod = _method;
+                                }
+                                else
+                                {
+                                    transaction.PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString();
+                                }
                             }
                         }
                         else if (item.Services.Count >= 1 && (item.Action.ToLower() == SREPaymentActions.Subscribe || item.Action.ToLower() == SREPaymentActions.Renew || item.Action.ToLower() == SREPaymentActions.EarlyRenew || item.Action.ToLower() == SREPaymentActions.Resume || item.Action.ToLower() == SREPaymentActions.AutoResume || item.Action.ToLower() == SREPaymentActions.autoRenew || item.Action.ToLower() == SREPaymentActions.ActivateChangedPlanWithRefund))
@@ -375,7 +389,18 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             }
                             if (item.PaymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard && p.PaidAmount > 0))
                             {
-                                transaction.PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString();
+                                int cardId = item.PaymentHistory.FirstOrDefault(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard && p.PaidAmount > 0).CardId ?? 0;
+                                if (cardId != 0)
+                                {
+                                    LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(cardId);
+                                    if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = Core.Utilites.ePaymentMethod.CreditCard.ToString();
+                                    else _method = ePaymentTypes.ApplePay.ToString();
+                                    transaction.PaymentMethod = _method;
+                                }
+                                else
+                                {
+                                    transaction.PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString();
+                                }
                             }
                         }
                         else if (item.Action.ToLower() == SREPaymentActions.HibernateCharge || item.Action.ToLower() == SREPaymentActions.PauseCharging)
@@ -411,7 +436,19 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             }
                             if (item.PaymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard && p.PaidAmount > 0))
                             {
-                                transaction.PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString();
+                                int cardId = item.PaymentHistory.FirstOrDefault(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard && p.PaidAmount > 0).CardId ?? 0;
+                                if (cardId != 0)
+                                {
+                                    LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(cardId);
+                                    if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = Core.Utilites.ePaymentMethod.CreditCard.ToString();
+                                    else _method = ePaymentTypes.ApplePay.ToString();
+                                    transaction.PaymentMethod = _method;
+                                }
+                                else
+                                {
+                                    transaction.PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString();
+                                }
+
                             }
                         }
                         List<LP.WSC.Core.POPlanServices.PaymentHistory> paymentHistory = item.PaymentHistory.Where(p => p.PaidAmount > 0).ToList();
@@ -682,7 +719,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
             //Get payment data 
 
             accountStatementData.PaymentTransactions = _GetPaymentTransactionsHistory(fromDate, toDate, MSISDN).PaymentTransaction;
-           
+
             //Get wallet balance for the period start from DWH
 
 

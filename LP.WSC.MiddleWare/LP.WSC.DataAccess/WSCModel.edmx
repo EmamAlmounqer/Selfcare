@@ -1520,6 +1520,19 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
           <Property Name="StartDate" Type="datetime" Nullable="false" />
           <Property Name="EndDate" Type="datetime" Nullable="false" />
         </EntityType>
+        <EntityType Name="PromotionDenominations">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Value" Type="int" />
+          <Property Name="AutoTopUpInPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="AutoTopUpOutPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="OneOffTopUpInPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="OneOffTopUpOutPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="MinimumThresholdBalance" Type="int" />
+          <Property Name="EnableMinimumThresholdBalance" Type="bit" />
+        </EntityType>
         <EntityType Name="PromotionHistory">
           <Key>
             <PropertyRef Name="ID" />
@@ -2062,6 +2075,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="TypeID" Type="int" Nullable="false" />
           <Property Name="BookedNumberID" Type="int" />
           <Property Name="TopUpPlanAmount" Type="bit" />
+          <Property Name="CreationDate" Type="datetime" />
         </EntityType>
         <EntityType Name="ThresholdTransaction">
           <Key>
@@ -3904,6 +3918,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="PromoForLater" EntityType="Self.PromoForLater" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoStatus" EntityType="Self.PromoStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromotionalAds" EntityType="Self.PromotionalAds" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PromotionDenominations" EntityType="Self.PromotionDenominations" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromotionHistory" EntityType="Self.PromotionHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromotionType" EntityType="Self.PromotionType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoType" EntityType="Self.PromoType" Schema="dbo" store:Type="Tables" />
@@ -5251,6 +5266,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="SimReplacement" EntitySet="SimReplacement" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
+          <EntitySet Name="PromotionDenominations" EntityType="WSCModel.PromotionDenominations" />
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -7040,6 +7056,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="ThresholdType" Relationship="WSCModel.FK_Threshold_Registration" FromRole="Threshold" ToRole="ThresholdType" />
           <NavigationProperty Name="ThresholdTransaction" Relationship="WSCModel.FK_ThresholdTransaction_Threshold" FromRole="Threshold" ToRole="ThresholdTransaction" />
           <Property Name="TopUpPlanAmount" Type="Boolean" />
+          <Property Name="CreationDate" Type="DateTime" Precision="3" />
         </EntityType>
         <EntityType Name="ThresholdTransaction">
           <Key>
@@ -9328,6 +9345,19 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="PromotionDenominations">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Value" Type="Int32" />
+          <Property Name="AutoTopUpInPeriodPromotion" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="AutoTopUpOutPeriodPromotion" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="OneOffTopUpInPeriodPromotion" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="OneOffTopUpOutPeriodPromotion" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="MinimumThresholdBalance" Type="Int32" />
+          <Property Name="EnableMinimumThresholdBalance" Type="Boolean" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -11064,6 +11094,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="Threshold">
             <EntityTypeMapping TypeName="WSCModel.Threshold">
               <MappingFragment StoreEntitySet="Threshold">
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
                 <ScalarProperty Name="TopUpPlanAmount" ColumnName="TopUpPlanAmount" />
                 <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
                 <ScalarProperty Name="TypeID" ColumnName="TypeID" />
@@ -11880,6 +11911,20 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="DeliveryRequestId" ColumnName="DeliveryRequestId" />
                 <ScalarProperty Name="ServesPaymentId" ColumnName="ServesPaymentId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PromotionDenominations">
+            <EntityTypeMapping TypeName="WSCModel.PromotionDenominations">
+              <MappingFragment StoreEntitySet="PromotionDenominations">
+                <ScalarProperty Name="EnableMinimumThresholdBalance" ColumnName="EnableMinimumThresholdBalance" />
+                <ScalarProperty Name="MinimumThresholdBalance" ColumnName="MinimumThresholdBalance" />
+                <ScalarProperty Name="OneOffTopUpOutPeriodPromotion" ColumnName="OneOffTopUpOutPeriodPromotion" />
+                <ScalarProperty Name="OneOffTopUpInPeriodPromotion" ColumnName="OneOffTopUpInPeriodPromotion" />
+                <ScalarProperty Name="AutoTopUpOutPeriodPromotion" ColumnName="AutoTopUpOutPeriodPromotion" />
+                <ScalarProperty Name="AutoTopUpInPeriodPromotion" ColumnName="AutoTopUpInPeriodPromotion" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

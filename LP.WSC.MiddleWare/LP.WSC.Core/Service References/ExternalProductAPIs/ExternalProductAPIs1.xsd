@@ -142,6 +142,7 @@
   <xs:element name="ArrayOfPluginInstance" nillable="true" type="tns:ArrayOfPluginInstance" />
   <xs:complexType name="PluginInstance">
     <xs:sequence>
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="Plugin" nillable="true" type="tns:Plugin" />
       <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.ProductSelector" minOccurs="0" name="PluginBusinessParams" nillable="true" type="q4:ArrayOfPluginParameter" />
@@ -149,6 +150,7 @@
       <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PluginId" type="xs:int" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+      <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="URL" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
@@ -260,6 +262,7 @@
       <xs:element minOccurs="0" name="IsPopular" type="xs:boolean" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PackageTypeID" type="xs:int" />
+      <xs:element minOccurs="0" name="PackageTypeName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PredefinedPlanService" nillable="true" type="tns:ArrayOfService" />
       <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PredefinedPlanServiceIds" nillable="true" type="q5:ArrayOfint" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
@@ -557,6 +560,7 @@
       <xs:element minOccurs="0" name="IsEgateEntry" nillable="true" type="xs:boolean" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Operators" nillable="true" type="tns:ArrayOfOperator" />
+      <xs:element minOccurs="0" name="PAYGRates" nillable="true" type="tns:ArrayOfPAYGRate" />
       <xs:element minOccurs="0" name="ZoneId" type="xs:int" />
       <xs:element xmlns:q11="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ZoneIds" nillable="true" type="q11:ArrayOfint" />
       <xs:element minOccurs="0" name="ZoneName" nillable="true" type="xs:string" />
@@ -710,4 +714,58 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
+  <xs:complexType name="ArrayOfPAYGRate">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PAYGRate" nillable="true" type="tns:PAYGRate" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPAYGRate" nillable="true" type="tns:ArrayOfPAYGRate" />
+  <xs:complexType name="PAYGRate">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Rate" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ServiceType" type="tns:eServiceType" />
+      <xs:element minOccurs="0" name="Unit" type="tns:eMeasurementUnit" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PAYGRate" nillable="true" type="tns:PAYGRate" />
+  <xs:simpleType name="eMeasurementUnit">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="BYTES">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="MilliSeconds">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SMSs">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Seconds">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Minutes">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eMeasurementUnit" nillable="true" type="tns:eMeasurementUnit" />
 </xs:schema>

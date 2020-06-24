@@ -874,7 +874,7 @@ namespace LP.WSC.Micro.Family
 
                         List<@params> Deeplinkparam = new List<@params>();
 
-                        Deeplinkparam.Add(new @params { key = "Amount", value = Amount.ToString() });
+                        Deeplinkparam.Add(new @params { key = "amount", value = Amount.ToString() });
                         Deeplinkparam.Add(new @params { key = "MSISDN", value = MSISDN });
                         Deeplinkparam.Add(new @params { key = "Type", value = "OneOffAllowance" });
 

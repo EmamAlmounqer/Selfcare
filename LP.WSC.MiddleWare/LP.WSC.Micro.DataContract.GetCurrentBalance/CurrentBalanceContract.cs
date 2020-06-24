@@ -22,5 +22,13 @@ namespace LP.WSC.Micro.DataContract.GetCurrentBalance
         public bool HasFamilyAllowance { set; get; }
         [DataMember]
         public decimal FamilyAllowanceAmount { set; get; }
+        [DataMember]
+        public decimal BonusPercentage { set; get; }
+        [DataMember]
+        public int BonusThresholdValue { set; get; }
+        [DataMember]
+        public int BounsWallet { set; get; }
+
+
     }
 }

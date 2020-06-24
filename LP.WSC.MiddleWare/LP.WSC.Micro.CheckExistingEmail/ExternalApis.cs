@@ -59,6 +59,8 @@ namespace LP.WSC.Micro.ExternalApis
         private static int DefultExtensionPeriodinDays = Convert.ToInt32(ConfigurationManager.AppSettings["DefultExtensionPeriodinDays"]);
         private string period = System.Configuration.ConfigurationManager.AppSettings["period"];
         private DateTime VantiyCheckDate = Convert.ToDateTime(System.Configuration.ConfigurationManager.AppSettings["VantiyCheckDate"]);
+        private decimal ESIMPrice = Convert.ToDecimal(ConfigurationManager.AppSettings.Get("ESIMPrice"));
+        private decimal FamilyESIMPrice = Convert.ToDecimal(ConfigurationManager.AppSettings.Get("FamilyESIMPrice"));
 
 
         APIResponse APIResultResponse = null;
@@ -568,6 +570,8 @@ namespace LP.WSC.Micro.ExternalApis
                         _promoDetails = new Dictionary<string, string> { { "VanityLevelID", vanitydetails.VanityID.ToString() } };
                     }
 
+
+
                     DataContact.ExternalApis.BookedNumberV2 bookedNumber = new DataContact.ExternalApis.BookedNumberV2()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
@@ -603,6 +607,10 @@ namespace LP.WSC.Micro.ExternalApis
                         IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false
 
                     };
+                    if(bookedNumber.IsEsim)
+                    {
+                        bookedNumber.SimPrice = ESIMPrice;
+                    }
                     response.Add(bookedNumber);
                 }
 
@@ -691,6 +699,10 @@ namespace LP.WSC.Micro.ExternalApis
                         IsNumberPaid = access.Booked_Numbers.ServicePaymentId == null ? false : true,
                         IsPlanPaid = SavedPlanResponse.PaymentTransactionId == null ? false : true,
                     };
+                    if (bookedNumber.IsEsim)
+                    {
+                        bookedNumber.SimPrice = FamilyESIMPrice;
+                    }
                     response.Add(bookedNumber);
                 }
 
@@ -747,7 +759,10 @@ namespace LP.WSC.Micro.ExternalApis
                             {
                                 using (SREServices.PlanServiceClient client = new SREServices.PlanServiceClient())
                                 {
-                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
+                                    int ProductCode = 0;
+                                    if (UserReg.ProductCode == null) ProductCode = int.Parse(number.ProductCode);
+                                    else ProductCode = int.Parse(UserReg.ProductCode);
+                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = ProductCode } });
                                 }
                             }
                         }
@@ -1286,41 +1301,41 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                     db.SaveChanges();
                     //----If Number is IOT we will Terminat from the traccer two--------------------------
-                    try
-                    {
-                        POPlanServices client = new POPlanServices();
-                        List<Core.ExternalProductAPIs.Product> products = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
-                        Core.ExternalProductAPIs.Product product = products.FirstOrDefault(x => x.ProductCode == Convert.ToInt16(number.ProductCode));
+                    //try
+                    //{
+                    //    POPlanServices client = new POPlanServices();
+                    //    List<Core.ExternalProductAPIs.Product> products = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
+                    //    Core.ExternalProductAPIs.Product product = products.FirstOrDefault(x => x.ProductCode == Convert.ToInt16(number.ProductCode));
 
-                        ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
-                        if (ProductCategory.ToLower() == "iot")
-                        {
-                            ESimDetails NumberIMSI = db.ESimDetails.OrderByDescending(x => x.ID).FirstOrDefault(x => x.BookedNumberID == number.ID && x.RegID == number.RegId && x.IsValid == true);
-                            if (NumberIMSI != null)
-                            {
-                                IMSI = NumberIMSI.IMSI;
-                            }
-                            using (Core.TraccarProxy.ServiceClient Traccarclient = new Core.TraccarProxy.ServiceClient())
-                            {
-                                Traccarclient.TerminateLocatorDevice(new Core.TraccarProxy.Locator
-                                {
-                                    CRMAccountNo = number.CRMAccountID,
-                                    CRMCustID = number.Registration.CustomerID,
-                                    CustomerName = "",
-                                    Email = number.Email,
-                                    MSISDN = number.BookedNumber,
-                                    IMEI = number.DeviceIdentifier,
-                                    TagName = number.TagName,
-                                    IMSI = IMSI
-                                });
-                            }
-                        }
+                    //    ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
+                    //    if (ProductCategory.ToLower() == "iot")
+                    //    {
+                    //        ESimDetails NumberIMSI = db.ESimDetails.OrderByDescending(x => x.ID).FirstOrDefault(x => x.BookedNumberID == number.ID && x.RegID == number.RegId && x.IsValid == true);
+                    //        if (NumberIMSI != null)
+                    //        {
+                    //            IMSI = NumberIMSI.IMSI;
+                    //        }
+                    //        using (Core.TraccarProxy.ServiceClient Traccarclient = new Core.TraccarProxy.ServiceClient())
+                    //        {
+                    //            Traccarclient.TerminateLocatorDevice(new Core.TraccarProxy.Locator
+                    //            {
+                    //                CRMAccountNo = number.CRMAccountID,
+                    //                CRMCustID = number.Registration.CustomerID,
+                    //                CustomerName = "",
+                    //                Email = number.Email,
+                    //                MSISDN = number.BookedNumber,
+                    //                IMEI = number.DeviceIdentifier,
+                    //                TagName = number.TagName,
+                    //                IMSI = IMSI
+                    //            });
+                    //        }
+                    //    }
 
-                    }
-                    catch
-                    {
+                    //}
+                    //catch
+                    //{
 
-                    }
+                    //}
                     responseCode = 0;
                     return true;
                 }

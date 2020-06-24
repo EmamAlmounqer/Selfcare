@@ -29,6 +29,12 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         private int _maximumAmountAllowedForOfflinePayment = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAmountAllowedForOfflinePayment"] ?? "200");
         private decimal VATAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATAmount"]);
 
+        private bool SwitchOffWalletPromation = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["Switch-OffWalletPromation"]);
+        private DateTime WalletPromotionStartDate = Convert.ToDateTime(System.Configuration.ConfigurationManager.AppSettings["WalletPromotionStartDate"]);
+
+        private decimal AutoTopUpBonusPercentage = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["  AutoTop-upBonusPercentage"]);
+
+
         private string period = System.Configuration.ConfigurationManager.AppSettings["period"];
         /// <summary>
         /// Get Auto Recharge Details
@@ -74,6 +80,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 }
                             }
                         }
+                        // -----------------------------Promotion Rules And Calculation----------------------------------------
                         if (objThreshold.MinimumRechargeBalance > 0)
                         {
                             //string counterID = NobillCustomerDetailsObj.GetCounterValue(MSISDN, CounterID);
@@ -83,6 +90,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
                             GetAutoRechargeDetailsResponseObj.PaymentMethodId = objThreshold.CardId ?? 0;
                             GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
+                            GetAutoRechargeDetailsResponseObj.BonusPercentage = 0.15m;
+                            GetAutoRechargeDetailsResponseObj.BonusThresholdValue = 150;
+                            GetAutoRechargeDetailsResponseObj.isBonusSet = true;
 
                         }
                         else
@@ -93,6 +103,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
                             GetAutoRechargeDetailsResponseObj.PaymentMethodId = objThreshold.CardId ?? 0;
                             GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
+                            GetAutoRechargeDetailsResponseObj.BonusPercentage = 0.15m;
+                            GetAutoRechargeDetailsResponseObj.BonusThresholdValue = 150;
+                            GetAutoRechargeDetailsResponseObj.isBonusSet = true;
                         }
                     }
                     else
@@ -101,6 +114,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
                         GetAutoRechargeDetailsResponseObj.RechargeAmount = 0;
                         GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = 0;
+                        GetAutoRechargeDetailsResponseObj.BonusPercentage = 0.15m;
+                        GetAutoRechargeDetailsResponseObj.BonusThresholdValue = 150;
+                        GetAutoRechargeDetailsResponseObj.isBonusSet = true;
                         return GetAutoRechargeDetailsResponseObj;
                     }
                 }
@@ -188,7 +204,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     CardId = userCreditCard.CreditID,
                                     TypeID = 1,
                                     BookedNumberID = Booked_Numbers.ID,
-                                    TopUpPlanAmount = TopUpPlanAmount
+                                    TopUpPlanAmount = TopUpPlanAmount,
+                                    CreationDate = DateTime.Now
 
 
                                 };
@@ -1237,6 +1254,111 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     return false;
                 }
 
+            }
+        }
+
+        public AvailableTopupDenominationsResponse AvailableTopupDenominations(string MSISDN, out Core.General.ResponseResult ListResult)
+        {
+         
+           AvailableTopupDenominationsResponse Results = new AvailableTopupDenominationsResponse();
+            Results.DenominationsAutoTopUp = new List<denomination>();
+            Results.DenominationsTopUp = new List<denomination>();
+            bool IsInPeriod = true;
+            List<PromotionDenominations> Denominations = new List<PromotionDenominations>();
+            //AvailableTopupDenominationsResponse AutoTopUpList = new AvailableTopupDenominationsResponse();
+            denomination AutoTopUpListDenomination = new denomination();
+            denomination OneOffDenomination = new denomination();
+           // AvailableTopupDenominationsResponse OneOffTopUp = new AvailableTopupDenominationsResponse();
+            //AutoTopUpList. = new DataContract.AutoRechargeDetails.Denominations();
+            //AutoTopUpList.DenominationsAutoTopUp = new List<denomination>();
+            
+            //OneOffTopUp.Denominations = new DataContract.AutoRechargeDetails.Denominations();
+            //OneOffTopUp.DenominationsTopUp = new List<denomination>();
+            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                Denominations = db.PromotionDenominations.ToList();
+                foreach (var PromotionDenomination in Denominations)
+                {
+                    if(PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value && PromotionDenomination.EnableMinimumThresholdBalance==true)
+                    {
+                        if(IsInPeriod)
+                        {
+                            AutoTopUpListDenomination =
+
+                                new denomination
+                                {
+                                    Value = PromotionDenomination.Value ?? 0,
+                                    BonusPercentage = PromotionDenomination.AutoTopUpInPeriodPromotion ?? 0,
+                                };
+
+                            Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
+                           
+
+                            OneOffDenomination=
+                                new denomination
+                                {
+                                    Value = PromotionDenomination.Value ?? 0,
+                                    BonusPercentage = PromotionDenomination.OneOffTopUpInPeriodPromotion ?? 0,
+                                };
+
+                            Results.DenominationsTopUp.Add(OneOffDenomination);
+                          
+                        }
+                        else
+                        {
+                            AutoTopUpListDenomination =
+
+                               new denomination
+                               {
+                                   Value = PromotionDenomination.Value ?? 0,
+                                   BonusPercentage = PromotionDenomination.AutoTopUpOutPeriodPromotion ?? 0,
+                               };
+
+                            Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
+
+
+                            OneOffDenomination =
+                                new denomination
+                                {
+                                    Value = PromotionDenomination.Value ?? 0,
+                                    BonusPercentage = PromotionDenomination.OneOffTopUpOutPeriodPromotion ?? 0,
+                                };
+
+                            Results.DenominationsTopUp.Add(OneOffDenomination);
+                        }
+                    }
+                    else
+                    {
+                        AutoTopUpListDenomination =
+
+                                new denomination
+                                {
+                                    Value = PromotionDenomination.Value ?? 0,
+                                    BonusPercentage = 0,
+                                };
+
+                        Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
+
+
+                        OneOffDenomination =
+                            new denomination
+                            {
+                                Value = PromotionDenomination.Value ?? 0,
+                                BonusPercentage = 0,
+                            };
+
+                        Results.DenominationsTopUp.Add(OneOffDenomination);
+                    }
+                }
+                
+                //Results.Add(AutoTopUpList);
+                //Results.Add(OneOffTopUp);
+                ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Results;
             }
         }
 

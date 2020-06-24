@@ -78,7 +78,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                         if (BookedNumberDetails.SimReplacement.ServesPaymentId != null)
                         {
                             PaymentId = BookedNumberDetails.SimReplacement.ServesPaymentId ?? 0;
-                            PaymentDetails = db.ServicePayment.FirstOrDefault(x => x.ID == PaymentId && x.IsConfirmed == true && x.IsServiceDelivered == true);
+                            PaymentDetails = db.ServicePayment.FirstOrDefault(x => x.ID == PaymentId && x.IsConfirmed == true && x.PaymentStatus == (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed);
                         }
                         using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                         {
@@ -88,7 +88,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                         if (isIntoEsim && (_esimQR != null && _esimQR != string.Empty))
                         {
                             Results.Price = ESIM_To_ESIMPrice;
-                            if ((PaymentId != 0 && PaymentDetails != null) || BookedNumberDetails.SimReplacement.SkipPayment==true) Results.isPaid = true;
+                            if ((PaymentId != 0 && PaymentDetails != null) || BookedNumberDetails.SimReplacement.SkipPayment == true) Results.isPaid = true;
                             else Results.isPaid = false;
                         }
                         //SIM To ESIM
@@ -445,13 +445,14 @@ namespace LP.WSC.Micro.SimReplacement.API
             Payment CreditCard = new Payment();
             Registration userReg = new Registration();
             Booked_Numbers numberDetails = new Booked_Numbers();
+            List<ESimDetails> _esimDetails = new List<ESimDetails>();
             using (WSCEntities db = new WSCEntities())
             {
                 try
                 {
 
                     userReg = db.Registration.FirstOrDefault(x => x.ID == Regid && x.IsActive);
-                    numberDetails = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1 && p.SimReplacement!=null && p.SimReplacement.IsBlocked==true);
+                    numberDetails = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1 && p.SimReplacement != null && p.SimReplacement.IsBlocked == true);
                     if (numberDetails != null)
                     {
                         if (numberDetails.RegId != Regid)
@@ -490,23 +491,40 @@ namespace LP.WSC.Micro.SimReplacement.API
                         return CreditCard;
                     }
                     int currentCreditCardId = -99;
-                    if (PaymentMethodId != 0 && PaymentMethodId!=-1) credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == Regid && p.IsActive && p.CreditID == PaymentMethodId);
+                    if (PaymentMethodId != 0 && PaymentMethodId != -1) credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == Regid && p.IsActive && p.CreditID == PaymentMethodId);
                     else credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == Regid && p.IsActive);
                     if (credit != null)
                     {
                         currentCreditCardId = credit.CreditID;
                     }
-                    if(SIMCostVatIncluded == 0 && CVV=="000")
+                    if (SIMCostVatIncluded == 0 && CVV == "000")
                     {
                         numberDetails.SimReplacement.SkipPayment = true;
+                        if (isIntoEsim) numberDetails.SimReplacement.ReplacementOperation = ereplacementOperation.eSIM.ToString();
+                        else numberDetails.SimReplacement.ReplacementOperation = ereplacementOperation.SIM.ToString();
                         responseCode = ResponseCode.WaitingPaymentIdentification;
+                        if (isIntoEsim)
+                        {
+                            _esimDetails = db.ESimDetails.Where(x => x.RegID == numberDetails.RegId && x.BookedNumberID == numberDetails.ID).ToList();
+                            if (_esimDetails.Count > 0 && _esimDetails != null) _esimDetails.ForEach(x => x.IsValid = false);
+                            ESimDetails SimDetails = (new ESimDetails
+                            {
+                                RegID = numberDetails.RegId ?? 0,
+                                //IMSI = IMSI,
+                                IsValid = true,
+                                IsESIM = isIntoEsim,
+                                BookedNumberID = numberDetails.ID
+                            });
+                            db.ESimDetails.Add(SimDetails);
+                        }
+                        db.SaveChanges();
                         return CreditCard;
                     }
                     paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.SIMChangeFee.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), numberDetails.CRMAccountID);
                     var servicePayment = new ServicePayment
                     {
                         PaymentTransactionId = paymentresponse.PaymentTransactionsId,
-                        ServiceId = (int)LP.WSC.Core.Utilites.Services.EsimPayment,
+                        ServiceId = (int)LP.WSC.Core.Utilites.Services.SIMChangeFee,
                         MSISDN = numberDetails.BookedNumber,
                         CreationDate = DateTime.Now,
                         RegId = Regid,
@@ -531,8 +549,25 @@ namespace LP.WSC.Micro.SimReplacement.API
                         CreditCard.OrderID = paymentresponse.OrderId;
                         CreditCard.Status = "2";
                         numberDetails.SimReplacement.ServesPaymentId = servicePayment.ID;
+                        if (isIntoEsim) numberDetails.SimReplacement.ReplacementOperation = ereplacementOperation.eSIM.ToString();
+                        else numberDetails.SimReplacement.ReplacementOperation = ereplacementOperation.SIM.ToString();
+                        if (isIntoEsim)
+                        {
+                            _esimDetails = db.ESimDetails.Where(x => x.RegID == numberDetails.RegId && x.BookedNumberID == numberDetails.ID).ToList();
+                            if (_esimDetails.Count > 0 && _esimDetails != null) _esimDetails.ForEach(x => x.IsValid = false);
+                            ESimDetails SimDetails = (new ESimDetails
+                            {
+                                RegID = numberDetails.RegId ?? 0,
+                                //IMSI = IMSI,
+                                IsValid = true,
+                                IsESIM = isIntoEsim,
+                                BookedNumberID = numberDetails.ID
+                            });
+                            db.ESimDetails.Add(SimDetails);
+                        }
                         db.SaveChanges();
                         responseCode = ResponseCode.WaitingPaymentIdentification;
+
                         return CreditCard;
                     }
                     else if (Convert.ToInt32(paymentresponse.Status) == 5)
@@ -578,6 +613,7 @@ namespace LP.WSC.Micro.SimReplacement.API
             bool CreditCard = false;
             Registration userReg = new Registration();
             Booked_Numbers numberDetails = new Booked_Numbers();
+            List<ESimDetails> _esimDetails = new List<ESimDetails>();
             using (WSCEntities db = new WSCEntities())
             {
 
@@ -663,6 +699,23 @@ namespace LP.WSC.Micro.SimReplacement.API
                     PaymentStatus = (int)Core.Utilites.PaymentStatus.Initiated
 
                 };
+
+                if (isIntoEsim) numberDetails.SimReplacement.ReplacementOperation = ereplacementOperation.eSIM.ToString();
+                else numberDetails.SimReplacement.ReplacementOperation = ereplacementOperation.SIM.ToString();
+                if (isIntoEsim)
+                {
+                    _esimDetails = db.ESimDetails.Where(x => x.RegID == numberDetails.RegId && x.BookedNumberID == numberDetails.ID).ToList();
+                    if (_esimDetails.Count > 0 && _esimDetails != null) _esimDetails.ForEach(x => x.IsValid = false);
+                    ESimDetails SimDetails = (new ESimDetails
+                    {
+                        RegID = numberDetails.RegId ?? 0,
+                        //IMSI = IMSI,
+                        IsValid = true,
+                        IsESIM = isIntoEsim,
+                        BookedNumberID = numberDetails.ID
+                    });
+                    db.ESimDetails.Add(SimDetails);
+                }
                 db.ServicePayment.Add(servicepayment);
 
 
@@ -808,36 +861,324 @@ namespace LP.WSC.Micro.SimReplacement.API
             return true;
         }
 
-        public bool Activation(string MSISDN, string Email, int Regid, out int code)
+        public ReplacmentSimActivationResponse Activation(string MSISDN, string Email, int Regid)
         {
+            int PaymentTransactionId = 0;
+            int PaymentId = 0;
+            ServicePayment PaymentDetails = new ServicePayment();
+            ReplacmentSimActivationResponse Results = new ReplacmentSimActivationResponse();
             using (WSCEntities db = new WSCEntities())
             {
+
                 Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+
                 if (NumberDetails != null && NumberDetails.SimReplacement != null)
                 {
-                    if(NumberDetails.RegId== Regid && NumberDetails.SimReplacement.IsBlocked == true)
+                    Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.Email == NumberDetails.Email && x.IsActive == true);
+                    AbsherDetails absherDetails = db.AbsherDetails.OrderByDescending(x => x.ExpiryTime).FirstOrDefault(x => x.IsValid == true && x.RegID == Regid);
+                    if (absherDetails == null)
                     {
-                        code = 0;
-                        return true;
+
+                        Results.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                        return Results;
                     }
-                    else if(NumberDetails.RegId != Regid && db.Access.Any(x=>x.BookedNumberID== NumberDetails.ID && x.RegID==Regid ) && NumberDetails.SimReplacement.IsBlocked==true)
+                    ESimDetails IMSIDetails = db.ESimDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == Regid && x.BookedNumberID == NumberDetails.ID);
+
+                    if (IMSIDetails == null)
                     {
-                        code = 0;
-                        return true;
+
+                        Results.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveIMSI].Result;
+                        return Results;
+                    }
+
+                    if (IMSIDetails == null)
+                    {
+
+                        Results.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveIMSI].Result;
+                        return Results;
+                    }
+                    if (NumberDetails.SimReplacement.ServesPaymentId != null || NumberDetails.SimReplacement.SkipPayment == true)
+                    {
+                        if (!(NumberDetails.SimReplacement.SkipPayment==true))
+                        {
+                            PaymentId = NumberDetails.SimReplacement.ServesPaymentId ?? 0;
+                            PaymentDetails = db.ServicePayment.FirstOrDefault(x => x.ID == PaymentId && x.IsConfirmed == true && x.PaymentStatus == (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed);
+                            if (PaymentDetails == null)
+                            {
+                                Results.Response = (new ValidationMsg())[ResponseCode.NumberNotPaid].Result;
+                                return Results;
+                            }
+                            else
+                            {
+                                PaymentTransactionId = PaymentDetails.PaymentTransactionId??0;
+                            }
+                        }
                     }
                     else
                     {
-                        code = -1;
-                        return false;
+                        Results.Response = (new ValidationMsg())[ResponseCode.NumberNotPaid].Result;
+                        return Results;
+                    }
+
+                    if (NumberDetails.RegId == Regid && NumberDetails.SimReplacement.IsBlocked == true)
+                    {
+                        using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                        {
+                            LP.WSC.Micro.SimReplacement.API.ActivationService.SelfCareSIMReplacementResponse ActivationResults = client.SelfCareReplaceSIM(new ActivationService.SelfCareSIMReplacementRequest
+                            {
+                                IAMToken = absherDetails.Token,
+                                IsESIM = IMSIDetails.IsESIM ?? false,
+                                MSISDN = NumberDetails.BookedNumber,
+                                SIMCode = IMSIDetails.IMSI,
+                                IDType = UserRegistrationDetails.CustomerEligibililty.IDType,
+                                IDNumber = UserRegistrationDetails.CustomerEligibililty.IDNumber,
+                                SourceBrand = ActivationService.BrandsEnum.Virgin,
+                                CountryCode = COUNTRY_CODE,
+                                CRMAccountId = UserRegistrationDetails.CustomerID,
+                                PaymentTransactionId = PaymentTransactionId
+
+                            });
+                            if (ActivationResults.IsPassed == true)
+                            {
+                                if (NumberDetails.SimReplacement.ReplacementOperation == ereplacementOperation.eSIM.ToString())
+                                {
+                                    Results.SMDP_URL = ActivationResults.SMDB_URL;
+                                    NumberDetails.SimReplacement.IsActivated = true;
+                                }
+                                else
+                                {
+                                    Results.SMDP_URL = string.Empty;
+                                    NumberDetails.SimReplacement.IsActivated = true;
+                                }
+
+                                db.SaveChanges();
+                                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Results;
+                            }
+                            else
+                            {
+                                Results.Response = ActivationMapedResponseError(Convert.ToInt16(ActivationResults.ResponseCode));
+                                LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + ActivationResults.ResponseMessage + "ResponseCode=" + ActivationResults.ResponseCode, null);
+
+                                if (ActivationResults.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
+                                {
+                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == absherDetails.Token).IsValid = false;
+                                    db.SaveChanges();
+                                }
+
+                                return Results;
+                            }
+                        }
+
+
+                    }
+                    else if (NumberDetails.RegId != Regid && db.Access.Any(x => x.BookedNumberID == NumberDetails.ID && x.RegID == Regid) && NumberDetails.SimReplacement.IsBlocked == true)
+                    {
+                        using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                        {
+                            using (ActivationService.ActivationServiceClient SubAccount = new ActivationService.ActivationServiceClient())
+                            {
+                                LP.WSC.Micro.SimReplacement.API.ActivationService.SelfCareSIMReplacementResponse ActivationResults = SubAccount.SelfCareReplaceSIM(new ActivationService.SelfCareSIMReplacementRequest
+                                {
+                                    IAMToken = absherDetails.Token,
+                                    IsESIM = IMSIDetails.IsESIM ?? false,
+                                    MSISDN = NumberDetails.BookedNumber,
+                                    SIMCode = IMSIDetails.IMSI,
+                                    IDType = string.Empty,
+                                    IDNumber = string.Empty,
+                                    SourceBrand = ActivationService.BrandsEnum.Virgin,
+                                    CountryCode = COUNTRY_CODE,
+                                    CRMAccountId = NumberDetails.CRMAccountID
+
+                                });
+                                if (ActivationResults.IsPassed == true)
+                                {
+                                    if (NumberDetails.SimReplacement.ReplacementOperation == ereplacementOperation.eSIM.ToString())
+                                    {
+                                        Results.SMDP_URL = ActivationResults.SMDB_URL;
+                                        NumberDetails.SimReplacement.IsActivated = true;
+                                    }
+                                    else
+                                    {
+                                        Results.SMDP_URL = string.Empty;
+                                        NumberDetails.SimReplacement.IsActivated = true;
+                                    }
+                                    db.SaveChanges();
+
+                                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Results;
+                                }
+                                else
+                                {
+                                    Results.Response = ActivationMapedResponseError(Convert.ToInt16(ActivationResults.ResponseCode));
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + ActivationResults.ResponseMessage + "ResponseCode=" + ActivationResults.ResponseCode, null);
+
+                                    if (ActivationResults.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
+                                    {
+                                        db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == absherDetails.Token).IsValid = false;
+                                        db.SaveChanges();
+                                    }
+
+                                    return Results;
+                                }
+                            }
+
+
+
+                        }
+                    }
+                    else
+                    {
+
+                        Results.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                        return Results;
                     }
                 }
                 else
                 {
 
-                    code = -1;
-                    return false;
+
+                    Results.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Results;
                 }
             }
+        }
+
+
+        public Core.General.ResponseResult ActivationMapedResponseError(int ErrorCode)
+        {
+            Core.General.ResponseResult _activationMapedResponseError = new Core.General.ResponseResult();
+
+            switch (ErrorCode)
+            {
+                case 1:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.GeneralErrorFromCAS].Result;
+                    return _activationMapedResponseError;
+                case 3:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NotValidInNobill].Result;
+                    return _activationMapedResponseError;
+                case 13:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.IMSINotValidInNobill].Result;
+                    return _activationMapedResponseError;
+                case 15:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidCustomerId].Result;
+                    return _activationMapedResponseError;
+                case 16:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.Kitalreadyactivated].Result;
+                    return _activationMapedResponseError;
+                case 21:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NoAvailableNumbersAtNobill].Result;
+                    return _activationMapedResponseError;
+                case 22:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.FailedToGetAvailableNumbersFromNobill].Result;
+                    return _activationMapedResponseError;
+                case 24:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.SimSubscriptionTypeIsNotFound].Result;
+                    return _activationMapedResponseError;
+                case 25:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.MaxNumberOfSubscriptionsReached].Result;
+                    return _activationMapedResponseError;
+                case 34:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.PreAssignedMsisdnNIsNotAvailable].Result;
+                    return _activationMapedResponseError;
+                case 60:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.IDNotFoundInNIC].Result;
+                    return _activationMapedResponseError;
+                case 61:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.DeviceIdNotRegistered].Result;
+                    return _activationMapedResponseError;
+                case 62:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NotMatchNIC].Result;
+                    return _activationMapedResponseError;
+                case 65:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.SematiRequestError].Result;
+                    return _activationMapedResponseError;
+                case 70:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidIdDigits].Result;
+                    return _activationMapedResponseError;
+                case 103:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidIDType].Result;
+                    return _activationMapedResponseError;
+                case 105:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidSIMNumber].Result;
+                    return _activationMapedResponseError;
+                case 106:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.MobileAlreadyActivated].Result;
+                    return _activationMapedResponseError;
+                case 107:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.MobileNumberNotFound].Result;
+                    return _activationMapedResponseError;
+                case 108:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.MobileNumberActivatedWithDifferentID].Result;
+                    return _activationMapedResponseError;
+                case 109:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NoActiveSIMFoundForMobileNumber].Result;
+                    return _activationMapedResponseError;
+                case 110:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.MinimumOneActiveSIMShouldRemain].Result;
+                    return _activationMapedResponseError;
+                case 111:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.ActivationAlreadyInProgress].Result;
+                    return _activationMapedResponseError;
+                case 112:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NotValidVirginKit].Result;
+                    return _activationMapedResponseError;
+                case 119:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidGeoLocation].Result;
+                    return _activationMapedResponseError;
+                case 131:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.RestrictedIdType].Result;
+                    return _activationMapedResponseError;
+                case 150:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.ExpiredSematiToken].Result;
+                    return _activationMapedResponseError;
+                case 151:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidSematiGeofence].Result;
+                    return _activationMapedResponseError;
+                case 159:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.ActivationBlockedForSameIDNumber].Result;
+                    return _activationMapedResponseError;
+                case 163:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.SematiNoExceptionCaseForDiplomatic].Result;
+                    return _activationMapedResponseError;
+                case 166:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NotEligible].Result;
+                    return _activationMapedResponseError;
+                case 167:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidSematiOTP].Result;
+                    return _activationMapedResponseError;
+                case 173:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidSubscriptionType].Result;
+                    return _activationMapedResponseError;
+                case 181:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NoAvailableNumbers].Result;
+                    return _activationMapedResponseError;
+                case 191:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NoBookingAvailable].Result;
+                    return _activationMapedResponseError;
+                case 220:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.PaymentIsNotCompleted].Result;
+                    return _activationMapedResponseError;
+                case 221:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidIAMToken].Result;
+                    return _activationMapedResponseError;
+                case 222:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.ExpiredIAMToken].Result;
+                    return _activationMapedResponseError;
+                case 224:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NoAvailableESIM].Result;
+                    return _activationMapedResponseError;
+                case 225:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.AuthenticationMethodExceededTheLimit].Result;
+                    return _activationMapedResponseError;
+                default:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.GeneralErrorFromCAS].Result;
+                    return _activationMapedResponseError;
+
+            }
+            _activationMapedResponseError = (new ValidationMsg())[ResponseCode.ValidateMSISDNFirst].Result;
+
+            return _activationMapedResponseError;
         }
 
     }

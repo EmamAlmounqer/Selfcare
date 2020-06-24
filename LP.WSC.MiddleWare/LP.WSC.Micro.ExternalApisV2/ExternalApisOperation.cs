@@ -714,5 +714,27 @@ namespace LP.WSC.Micro.ExternalApisV2
             return results;
         }
 
+        public static CustomerDetailsAllStatusResponse GetCustomerDetailsAllStatus(string Email)
+        {
+            CustomerDetailsAllStatusResponse Response = new CustomerDetailsAllStatusResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            Response = ExternalApisObj.GetCustomerDetailsAllStatus(Email, out responseCode);
+
+            if (responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
     }
 }

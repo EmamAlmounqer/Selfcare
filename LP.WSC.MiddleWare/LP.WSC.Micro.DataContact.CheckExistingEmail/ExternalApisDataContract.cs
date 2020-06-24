@@ -295,6 +295,63 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public List<Relative> Relatives { set; get; }
     }
+    [Serializable]
+    [DataContract]
+    public class CustomerDetailsAllStatusResponse : ReturnResponse
+    {
+        [DataMember]
+        public string CustomerID { set; get; }
+
+        [DataMember]
+        public string AccountNo { set; get; }
+
+        [DataMember]
+        public int? IDType { set; get; }
+
+        [DataMember]
+        public DateTime? RegistrationDate { set; get; }
+
+        [DataMember]
+        public string CardNo { set; get; }
+
+        [DataMember]
+        public int CardId { set; get; }
+
+        [DataMember]
+        public string ExpiryDate { set; get; }
+
+        [DataMember]
+        public int FlowStatus { set; get; }
+
+        [DataMember]
+        public string DeviceId { set; get; }
+
+        [DataMember]
+        public bool IsAccountRecovery { set; get; }
+
+        [DataMember]
+        public string ChannelId { set; get; }
+
+        [DataMember]
+        public bool CustomerHasSIM { set; get; }
+
+        [DataMember]
+        public string ProductCode { set; get; }
+
+        [DataMember]
+        public string AccountID { set; get; }
+
+        [DataMember]
+        public bool IsActive { set; get; }
+
+        [DataMember]
+        public string TerminationDate { set; get; }
+
+
+        [DataMember]
+        public List<Relative> Relatives { set; get; }
+    }
+
 
     [Serializable]
     [DataContract]

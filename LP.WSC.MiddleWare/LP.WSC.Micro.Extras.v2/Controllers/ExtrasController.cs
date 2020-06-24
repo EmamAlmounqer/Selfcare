@@ -25,13 +25,13 @@ namespace LP.WSC.Micro.Extras.Controllers
         [HttpPost]
         [APIResponse(579, "No selected extras")]
         [APIResponse(7099, "No credit card registered")]
-        public PaymentResult Payment(string cvv, int PaymentMethodId?=0)
+        public PaymentResult Payment(string cvv, int? PaymentMethodId=0)
         {
 
             var param = new Dictionary<string, object>();
             var outParam = new Dictionary<string, object>();
             string SessionId = (string)HttpClientContext.Get("APISessionId");
-            param = new Dictionary<string, object> { { "SeesionID", SessionId } };
+            param = new Dictionary<string, object> { { "SeesionID", SessionId },{ "PaymentMethodId", PaymentMethodId },{ "cvv", cvv } };
             PaymentResult boolResult = new PaymentResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => boolResult))
@@ -41,9 +41,9 @@ namespace LP.WSC.Micro.Extras.Controllers
                     using (ExtrasOperation List = new ExtrasOperation())
                     {
 
-                        boolResult = ExtrasOperation.Payment(cvv , PaymentMethodId);
+                        boolResult = ExtrasOperation.Payment(cvv , PaymentMethodId??0);
                         outParam.Add("boolResult", boolResult);
-                        audit.NotifyOutputParameters(outParam, "", "Payment");
+                        audit.NotifyOutputParameters(outParam, "", "PaymentV2");
                         //boolResult.Status = "2";
                         //boolResult.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
                         //boolResult.OrderID = "34332162247420203b61c632-ff1a-";

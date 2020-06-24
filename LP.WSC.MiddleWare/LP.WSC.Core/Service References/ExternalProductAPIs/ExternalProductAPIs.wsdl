@@ -82,6 +82,12 @@
   <wsdl:message name="IExternalProductAPIs_GetPlugins_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetPluginsResponse" />
   </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetPluginInstancesByExpiryDate_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPluginInstancesByExpiryDate" />
+  </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetPluginInstancesByExpiryDate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPluginInstancesByExpiryDateResponse" />
+  </wsdl:message>
   <wsdl:message name="IExternalProductAPIs_GetCountries_InputMessage">
     <wsdl:part name="parameters" element="tns:GetCountries" />
   </wsdl:message>
@@ -150,6 +156,10 @@
     <wsdl:operation name="GetPlugins">
       <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetPlugins" message="tns:IExternalProductAPIs_GetPlugins_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetPluginsResponse" message="tns:IExternalProductAPIs_GetPlugins_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPluginInstancesByExpiryDate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetPluginInstancesByExpiryDate" message="tns:IExternalProductAPIs_GetPluginInstancesByExpiryDate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetPluginInstancesByExpiryDateResponse" message="tns:IExternalProductAPIs_GetPluginInstancesByExpiryDate_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="GetCountries">
       <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetCountries" message="tns:IExternalProductAPIs_GetCountries_InputMessage" />
@@ -263,6 +273,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetPlugins">
       <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetPlugins" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPluginInstancesByExpiryDate">
+      <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetPluginInstancesByExpiryDate" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

@@ -417,5 +417,24 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
         }
 
+        public AvailableTopupDenominationsResponse AvailableTopupDenominations(string MSISDN, out Core.General.ResponseResult ListResult)
+        {
+            AvailableTopupDenominationsResponse result = new AvailableTopupDenominationsResponse();
+            int responseCode = -1;
+            //ResponseResult ListResult = new ResponseResult();
+            AutoRechargeDetails AvailableTopupDenominations = new AutoRechargeDetails();
+            result = AvailableTopupDenominations.AvailableTopupDenominations(MSISDN, out ListResult);
+            if( ListResult.IsSuccess == true && responseCode == 0)
+            {
+                ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+
+            else
+            {
+                return result;
+            }
+            return result;
+        }
+
     }
 }

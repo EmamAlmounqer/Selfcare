@@ -540,7 +540,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 }
                 if (user.Password == CommonSecurity.EncryptPassword(password))
                 {
-                    List<Booked_Numbers> bookednumber = user.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
+                    List<Booked_Numbers> bookednumber = db.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
                     bool iSEmailUpdatedInCAS = false;
                     bool iSEmailUpdatedInNotificationEngine = true;
 

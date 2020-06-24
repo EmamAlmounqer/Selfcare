@@ -546,6 +546,9 @@
     <Compile Include="PromotionalAds.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="PromotionDenominations.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="PromotionHistory.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

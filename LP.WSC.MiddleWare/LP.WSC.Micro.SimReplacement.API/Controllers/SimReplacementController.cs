@@ -331,26 +331,25 @@ namespace LP.WSC.Micro.SimReplacement.API.Controllers
 
         [Route("Activation")]
         [HttpPost]
-        public booleanResult Activation(string MSISDN)
+        public ReplacmentSimActivationResponse Activation(string MSISDN)
         {
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
             var outParam = new Dictionary<string, object>();
-            booleanResult returnParam = new booleanResult();
+            ReplacmentSimActivationResponse returnParam = new ReplacmentSimActivationResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
                 {
-                    //using (CheckEmailOpreation checkEmailOpreation = new CheckEmailOpreation())
-                    //{
-                    //returnParam = checkEmailOpreation.CheckEmail(email);
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "ReplacmentSimActivation");
-                    returnParam.Response.Code = 8;
-                    //return returnParam;
-                    //return returnParam;
-                    // }
+                    using (SimReplacementOperation simReplacementOperation = new SimReplacementOperation())
+                    {
+                        returnParam = simReplacementOperation.Activation(MSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "ReplacmentSimActivation");
+                        //returnParam.Response.Code = 8;
+
+                    }
                 }
                 catch (FaultException ex)
                 {
@@ -393,7 +392,7 @@ namespace LP.WSC.Micro.SimReplacement.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
+                if (returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {

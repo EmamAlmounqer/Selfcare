@@ -244,47 +244,61 @@ namespace LP.WSC.Micro.SimReplacement.API
 
         }
 
-        public booleanResult Activation(string MSISDN)
+        public ReplacmentSimActivationResponse Activation(string MSISDN)
         {
-            booleanResult result = new booleanResult();
+            ReplacmentSimActivationResponse result = new ReplacmentSimActivationResponse();
             SimReplacement objSimReplacement = new SimReplacement();
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 int code;
                 if (MSISDN != null) MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                result.Response.IsSuccess = objSimReplacement.Activation(MSISDN, ClientContext.Instance["Email"], Convert.ToInt32(ClientContext.Instance["RegId"]), out code);
-                if (result.Response.IsSuccess == true && code == 0)
-                {
-                    result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return result;
-                }
-                else if (code == 3)
-                {
-                    result.Response = (new ValidationMsg())[ResponseCode.SUBSCRIPTION_NOT_FOUND].Result;
-                    return result;
-                }
-                else if (code == -1)
-                {
-                    result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-                    return result;
-                }
-                else if (code == -2)
-                {
-                    result.Response = (new ValidationMsg())[ResponseCode.FaildToUpdateInCRM].Result;
-                    return result;
-                }
-                else
-                {
-                    result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                    return result;
-                }
+                result = objSimReplacement.Activation(MSISDN, ClientContext.Instance["Email"], Convert.ToInt32(ClientContext.Instance["RegId"]));
+                return result;
+                //    if (result.Response.IsSuccess == true )
+                //    {
+                //        result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                //        return result;
+                //    }
+                //    else if (code == 3)
+                //    {
+                //        result.Response = (new ValidationMsg())[ResponseCode.SUBSCRIPTION_NOT_FOUND].Result;
+                //        return result;
+                //    }
+                //    else if (code == -1)
+                //    {
+                //        result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                //        return result;
+                //    }
+                //    else if (code == -2)
+                //    {
+                //        result.Response = (new ValidationMsg())[ResponseCode.FaildToUpdateInCRM].Result;
+                //        return result;
+                //    }
+                //    else if (code == -3)
+                //    {
+                //        result.Response = (new ValidationMsg())[ResponseCode.InvalidIAMToken].Result;
+                //        return result;
+                //    }
+                //    else if (code == -4)
+                //    {
+                //        result.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveIMSI].Result;
+                //        return result;
+                //    }
+
+                //    else
+                //    {
+                //        result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                //        return result;
+                //    }
+                //}
+
             }
             else
             {
                 result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return result;
             }
-        }
 
+        }
     }
 }

@@ -698,6 +698,30 @@
   <wsdl:message name="IActivationService_GetSMDPByMSISDN_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetSMDPByMSISDNResponse" />
   </wsdl:message>
+  <wsdl:message name="IActivationService_VerfityChangeSubscriptionType_InputMessage">
+    <wsdl:part name="parameters" element="tns:VerfityChangeSubscriptionType" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_VerfityChangeSubscriptionType_OutputMessage">
+    <wsdl:part name="parameters" element="tns:VerfityChangeSubscriptionTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_ChangeSubscriptionTypeDST_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeSubscriptionTypeDST" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_ChangeSubscriptionTypeDST_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeSubscriptionTypeDSTResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_SearchModernTrade_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchModernTrade" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_SearchModernTrade_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchModernTradeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_SelfCareReplaceSIM_InputMessage">
+    <wsdl:part name="parameters" element="tns:SelfCareReplaceSIM" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_SelfCareReplaceSIM_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SelfCareReplaceSIMResponse" />
+  </wsdl:message>
   <wsdl:portType name="IActivationService">
     <wsdl:operation name="Activate">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/Activate" message="tns:IActivationService_Activate_InputMessage" />
@@ -1146,6 +1170,22 @@
     <wsdl:operation name="GetSMDPByMSISDN">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetSMDPByMSISDN" message="tns:IActivationService_GetSMDPByMSISDN_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetSMDPByMSISDNResponse" message="tns:IActivationService_GetSMDPByMSISDN_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="VerfityChangeSubscriptionType">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/VerfityChangeSubscriptionType" message="tns:IActivationService_VerfityChangeSubscriptionType_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/VerfityChangeSubscriptionTypeResponse" message="tns:IActivationService_VerfityChangeSubscriptionType_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeSubscriptionTypeDST">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/ChangeSubscriptionTypeDST" message="tns:IActivationService_ChangeSubscriptionTypeDST_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/ChangeSubscriptionTypeDSTResponse" message="tns:IActivationService_ChangeSubscriptionTypeDST_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchModernTrade">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/SearchModernTrade" message="tns:IActivationService_SearchModernTrade_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/SearchModernTradeResponse" message="tns:IActivationService_SearchModernTrade_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SelfCareReplaceSIM">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/SelfCareReplaceSIM" message="tns:IActivationService_SelfCareReplaceSIM_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/SelfCareReplaceSIMResponse" message="tns:IActivationService_SelfCareReplaceSIM_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IActivationService" type="tns:IActivationService">
@@ -2152,6 +2192,42 @@
     </wsdl:operation>
     <wsdl:operation name="GetSMDPByMSISDN">
       <soap12:operation soapAction="http://tempuri.org/IActivationService/GetSMDPByMSISDN" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerfityChangeSubscriptionType">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/VerfityChangeSubscriptionType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeSubscriptionTypeDST">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/ChangeSubscriptionTypeDST" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchModernTrade">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SearchModernTrade" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SelfCareReplaceSIM">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/SelfCareReplaceSIM" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
