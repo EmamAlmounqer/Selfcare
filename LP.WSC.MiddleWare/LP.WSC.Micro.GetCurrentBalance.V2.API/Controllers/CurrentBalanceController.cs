@@ -37,20 +37,20 @@ namespace LP.WSC.Micro.GetCurrentBalance.V2.API.Controllers
             {
                 try
                 {
-                    //using (CurrentBalanceOperation opration = new CurrentBalanceOperation())
-                    //{
-                    //returnParam = opration.GetCurrentBalance(MSISDN);
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "GetCurrentBalance");
-                    returnParam.RemainingBalance = "15.17 SAR";
-                    returnParam.RemainingBalanceValue = 15.17m;
-                    returnParam.Currency = "SAR";
-                    returnParam.BonusPercentage = 0.05m;
-                    returnParam.BonusThresholdValue = 50;
-                    returnParam.BounsWallet = 10;
-                    returnParam.Response.Code = 8;
-                    //   return returnParam;
-                    //}
+                    using (CurrentBalanceOperation opration = new CurrentBalanceOperation())
+                    {
+                        returnParam = opration.GetCurrentBalance(MSISDN,process);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "GetCurrentBalance");
+                        //returnParam.RemainingBalance = "15.17 SAR";
+                        //returnParam.RemainingBalanceValue = 15.17m;
+                        //returnParam.Currency = "SAR";
+                        //returnParam.BonusPercentage = 0.05m;
+                        //returnParam.BonusThresholdValue = 50;
+                        //returnParam.BounsWallet = 10;
+                        //returnParam.Response.Code = 8;
+                        //   return returnParam;
+                    }
                 }
                 catch (FaultException ex)
                 {

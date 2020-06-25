@@ -39,7 +39,7 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
         [DataMember]
         public bool isBonusSet { set; get; }
         [DataMember]
-        public decimal BonusThresholdValue { set; get; }
+        public int BonusThresholdValue { set; get; }
     }
 
     [Serializable]
@@ -74,6 +74,13 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
         Confirmcharged = 3,
         Failed = 4,
         PaidNotCharged = 5,
+    }
+
+    public enum PromotionPluginCode
+    {
+        manual_recharge = 1,
+        auto_topup = 2,
+        
     }
 
     public enum RechargService

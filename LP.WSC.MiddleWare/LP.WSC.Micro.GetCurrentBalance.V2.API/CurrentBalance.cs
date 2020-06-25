@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.V2.API
         /// <param name="RegID"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public CurrentBalanceResponse GetCurrentBalance(string MSISDN, int RegID, out int responseCode)
+        public CurrentBalanceResponse GetCurrentBalance(string MSISDN, string process, int RegID, out int responseCode)
         {
             responseCode = 0;
             CurrentBalanceResponse result = new CurrentBalanceResponse();

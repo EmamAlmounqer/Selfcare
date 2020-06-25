@@ -71,7 +71,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                                 result.RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue);
                                 result.BonusPercentage = 0.05m;
                                 result.BonusThresholdValue = 50;
-                                result.BounsWallet = 100;
+                                result.BonusWallet = 100;
                                 if (ThreSholdDetails!=null)
                                 {
                                     result.HasFamilyAllowance = true;
@@ -105,7 +105,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                             result.RemainingBalanceValue = Convert.ToDecimal(accountDetails.Balance);
                             result.BonusPercentage = 0.05m;
                             result.BonusThresholdValue = 50;
-                            result.BounsWallet = 100;
+                            result.BonusWallet = 100;
                             if (ThreSholdDetails != null)
                             {
                                 result.HasFamilyAllowance = true;

@@ -522,7 +522,10 @@ namespace LP.WSC.Micro.ExternalApis
                             {
                                 using (SREServices.PlanServiceClient client = new SREServices.PlanServiceClient())
                                 {
-                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
+                                    int ProductCode = 0;
+                                    if (UserReg.ProductCode == null) ProductCode = int.Parse(number.ProductCode);
+                                    else ProductCode = int.Parse(UserReg.ProductCode);
+                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = ProductCode } });
                                 }
                             }
                         }

@@ -12,7 +12,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.V2.API
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
 
-        public CurrentBalanceResponse GetCurrentBalance(string MSISDN)
+        public CurrentBalanceResponse GetCurrentBalance(string MSISDN,string process)
         {
             CurrentBalanceResponse Response = new CurrentBalanceResponse();
             string Email = string.Empty;
@@ -28,7 +28,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.V2.API
             CurrentBalance currentBalanceObj = new CurrentBalance();
             int responseCode = -1;
             int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            Response = currentBalanceObj.GetCurrentBalance(MSISDN, RegID, out responseCode);
+            Response = currentBalanceObj.GetCurrentBalance(MSISDN, process, RegID, out responseCode);
             if (responseCode == 0)
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else if (responseCode == -2)

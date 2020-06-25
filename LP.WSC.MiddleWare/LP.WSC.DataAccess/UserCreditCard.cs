@@ -20,7 +20,7 @@ namespace LP.WSC.DataAccess
         public bool IsActive { get; set; }
         public Nullable<int> PaymentType { get; set; }
         public Nullable<System.DateTime> CreationDate { get; set; }
-        public bool IsDefaultForTopUp { get; set; }
+        public Nullable<bool> IsDefaultForTopUp { get; set; }
         public Nullable<bool> IsDefultforRecurringPayment { get; set; }
         public Nullable<bool> SupportRecurringPayment { get; set; }
     }
