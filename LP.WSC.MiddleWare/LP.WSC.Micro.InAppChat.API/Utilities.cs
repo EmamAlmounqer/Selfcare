@@ -78,12 +78,15 @@ namespace LP.WSC.Micro.InAppChat.API
         /// LogToEvent
         /// </summary>
         /// <param name="message"></param>
-        public static void LogToEvent(string message)
+        public static void LogToEvent(string message, bool flag = false)
         {
-            using (EventLog eventLog = new EventLog("Application"))
+            if (flag)
             {
-                eventLog.Source = "Application";
-                eventLog.WriteEntry(message, EventLogEntryType.Information, 101, 1);
+                using (EventLog eventLog = new EventLog("Application"))
+                {
+                    eventLog.Source = "Application";
+                    eventLog.WriteEntry(message, EventLogEntryType.Information, 101, 1);
+                }
             }
         }
 
@@ -98,6 +101,7 @@ namespace LP.WSC.Micro.InAppChat.API
         public static bool SetCacheUsingRedis(string host, string key, InAppChatData data)
         {
             bool isSuccess = false;
+            if (data == null || data.ChatSessionId == null) return isSuccess;
             try
             {
                 using (RedisClient redisClient = new RedisClient(host))
@@ -153,6 +157,7 @@ namespace LP.WSC.Micro.InAppChat.API
         public static bool UpdateCacheUsingRedis(string host, string key, InAppChatData newData)
         {
             bool isSuccess = false;
+            if (newData == null || newData.ChatSessionId == null) return isSuccess;
             try
             {
                 using (RedisClient redisClient = new RedisClient(host))
@@ -193,6 +198,7 @@ namespace LP.WSC.Micro.InAppChat.API
         public static bool RemoveCacheUsingRedis(string host, string key, InAppChatData data)
         {
             bool isSuccess = false;
+            if (data == null || data.ChatSessionId == null) return isSuccess;
             try
             {
                 using (RedisClient redisClient = new RedisClient(host))
@@ -216,5 +222,32 @@ namespace LP.WSC.Micro.InAppChat.API
            
         }
         #endregion
+        public static void LogToFile(string data, string name="log")
+        {
+            try
+            {
+                string pathString = System.Web.HttpContext.Current.Server.MapPath("~/App_Data/");
+
+                string fileName = name + ".txt";
+
+                var fullPathString = System.IO.Path.Combine(pathString, fileName);
+
+                if (!System.IO.File.Exists(fullPathString))
+                {
+                    if (!System.IO.Directory.Exists(pathString)) System.IO.Directory.CreateDirectory(pathString);
+                    string[] _string = { data };
+                    System.IO.File.AppendAllLines(fullPathString, _string);
+                }
+                else
+                {
+                    //System.IO.File.Delete(fullPathString);
+                    string[] _string = { data };
+                    System.IO.File.AppendAllLines(fullPathString, _string);
+                }
+            }
+            catch (Exception ex)
+            {
+            }
+        }
     }
 }

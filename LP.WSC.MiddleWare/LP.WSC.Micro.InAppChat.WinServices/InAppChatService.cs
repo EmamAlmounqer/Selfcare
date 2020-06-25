@@ -16,8 +16,19 @@ namespace LP.WSC.Micro.InAppChat.WinServices
     public partial class InAppChatService : ServiceBase
     {
         private bool _isServiceRunning = false;
-        private static string _waitTimeInSconds = ConfigurationManager.AppSettings["ServiceWaitTimeInSeconds"];
+        private static string _waitTimeInSconds = ConfigurationManager.AppSettings["ServiceWaitTimeInSeconds"]; 
+        private static string _LogToEventViewer = ConfigurationManager.AppSettings["LogToEventViewer"];
+        private static string _InformativeLog = ConfigurationManager.AppSettings["InfromativeLog"];
 
+        private bool IsEventLogger
+        {
+            get
+            {
+                bool isEventLogger;
+                bool.TryParse(_LogToEventViewer, out isEventLogger);
+                return isEventLogger;
+            }
+        }
         public InAppChatService()
         {
             InitializeComponent();
@@ -31,7 +42,8 @@ namespace LP.WSC.Micro.InAppChat.WinServices
         protected override void OnStart(string[] args)
         {
             _isServiceRunning = true;
-            LP.WSC.Micro.InAppChat.API.Utilities.LogToEvent("In App Chat Windows Service start");
+            LP.WSC.Micro.InAppChat.API.Utilities.LogToEvent("In App Chat Windows Service start", IsEventLogger);
+            Informative("In App Chat Windows Service start");
             try
             {
                 var _manager = new Thread(InAppChatManagerController);
@@ -39,22 +51,25 @@ namespace LP.WSC.Micro.InAppChat.WinServices
             }
             catch (Exception ex)
             {
-                //LP.WSC.Core.Logs.Logs.Error(ex, null);
-                LP.WSC.Micro.InAppChat.API.Utilities.LogToEvent($"Exception : {ex.Message}");
+                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                LP.WSC.Micro.InAppChat.API.Utilities.LogToEvent($"Exception : {ex.Message}", IsEventLogger);
             }
         }
 
         protected override void OnStop()
         {
             _isServiceRunning = false;
-            LP.WSC.Micro.InAppChat.API.Utilities.LogToEvent("In App Chat Windows Service stopped");
+            LP.WSC.Micro.InAppChat.API.Utilities.LogToEvent("In App Chat Windows Service stopped", IsEventLogger);
+            Informative("In App Chat Windows Service stopped");
         }
 
         private void InAppChatManagerController()
         {
             try
             {
-                LP.WSC.Micro.InAppChat.API.Utilities.LogToEvent("InAppChatManagerController Thread has been started");
+                LP.WSC.Micro.InAppChat.API.Utilities.LogToEvent("InAppChatManagerController Thread has been started", IsEventLogger);
+                Informative("InAppChatManagerController Thread has been started");
+                
 
                 while (_isServiceRunning)
                 {
@@ -69,7 +84,8 @@ namespace LP.WSC.Micro.InAppChat.WinServices
             {
                 try
                 {
-                    LP.WSC.Micro.InAppChat.API.Utilities.LogToEvent($"Exception : {ex.Message}");
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    LP.WSC.Micro.InAppChat.API.Utilities.LogToEvent($"Exception : {ex.Message}", IsEventLogger);
                 }
                 catch
                 {
@@ -77,6 +93,15 @@ namespace LP.WSC.Micro.InAppChat.WinServices
                 //Wait one mintue and then try agian
                 Thread.Sleep(60000);
                 InAppChatManagerController();
+            }
+        }
+        private void Informative(string message, bool writeLog = false)
+        {
+            bool _write;
+            bool.TryParse(_InformativeLog, out _write);
+            if (_write)
+            {
+                LPLogger.Information(_InformativeLog);
             }
         }
 

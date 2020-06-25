@@ -1,0 +1,19 @@
+IsSuccessful
+RequestChat
+ReqOper
+Execute
+IsSuccessful
+RequestChat
+ReqOper
+Execute
+not IsSuccessful: {"errors":[{"code":161,"advice":"Missed nickname"}]}
+
+RequestChat
+ReqOper
+Execute
+not IsSuccessful: {"errors":[{"code":161,"advice":"Missed nickname"}]}
+
+RequestChat
+ReqOper
+Execute
+IsSuccessful
