@@ -10,6 +10,7 @@ using System;
 using System.Configuration;
 using System.Data;
 using System.Linq;
+using System.Net;
 using static LP.WSC.Micro.InAppChat.API.Utilities;
 
 namespace LP.WSC.Micro.InAppChat.API.Controllers
@@ -56,6 +57,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                 }
             }
 
+            ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
             var requestChatResult = new RequestChatResponse();
             var requsetChatClient = new RestClient(_ChatBasePath);
             var requsetChatRequest = new RestRequest(Method.POST);
@@ -118,7 +120,8 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             {
                 _chatId = chatId;
             }
-            
+
+            ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
             var RefreshPath = _ChatBasePath+ _chatId+ _RefreshChatAPIURL;
             var refreshChatResult = new RefreshChatResponse();
             var refreshChatClient = new RestClient(RefreshPath);
@@ -133,7 +136,6 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
           
             if (refreshChatResponse.IsSuccessful)
             {
-
                 refreshChatResult = Newtonsoft.Json.JsonConvert.DeserializeObject<RefreshChatResponse>(refreshChatResponse.Content);
                 var _refreshedData = new InAppChatData
                 {
@@ -150,6 +152,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             }
             else
             {
+
                 refreshChatResult = new RefreshChatResponse();
             }
             return refreshChatResult;
@@ -167,7 +170,8 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             {
                 _chatId = chatId;
             }
-           
+
+            ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
             var DisconnectPath = _ChatBasePath + _chatId + _DeleteSessionAPIURL;
             var disconnectChatResult = new DisconnectResponse();
             var disconnectClient = new RestClient(DisconnectPath);

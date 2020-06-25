@@ -19,6 +19,7 @@ namespace LP.WSC.Core.Logs
     {
         Exception,
         IntegrationError,
+        Information
     }
 
     public static class Logs
@@ -59,6 +60,36 @@ namespace LP.WSC.Core.Logs
                 LogObj.Message = !string.IsNullOrEmpty(message) ? message : "";
                 LogObj.Details = details.ToString();
                 LogObj.Type = LogsType.Exception.ToString();
+                LogObj.Data = ToXML(data);
+                db.Log.Add(LogObj);
+                db.SaveChanges();
+            }
+        }
+        public static void Information(string message,string invokedMethodName, object data = null)
+        {
+            using (LogsEntities db = new LogsEntities())
+            {
+                string _InvokedMethodName = ClientContext.InvokedMethodName();
+                if (string.IsNullOrEmpty(_InvokedMethodName) && !string.IsNullOrEmpty(HttpClientContext.Get("MethodName")))
+                    _InvokedMethodName = (string)HttpClientContext.Get("MethodName");
+
+                StringBuilder details = new StringBuilder("");
+                
+                Log LogObj = new Log();
+                //LogObj.Channel = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"] ?? "";
+                LogObj.Channel = (string)HttpClientContext.Get("ChannelID") ?? "";
+                LogObj.DateTime = DateTime.Now;
+                LogObj.Server = System.Environment.MachineName;
+                //LogObj.SessionID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionId"];
+                LogObj.SessionID = (string)HttpClientContext.Get("SessionId");
+                if (LP.WSC.Core.SessionsManagement.ClientContext.Instance != null && LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"] != null)
+                {
+                    LogObj.RegID = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
+                }
+                LogObj.Source = string.IsNullOrWhiteSpace(_InvokedMethodName)?invokedMethodName:_InvokedMethodName;
+                LogObj.Message = message;
+                LogObj.Details = details.ToString();
+                LogObj.Type = LogsType.Information.ToString();
                 LogObj.Data = ToXML(data);
                 db.Log.Add(LogObj);
                 db.SaveChanges();

@@ -14,6 +14,7 @@ using _CheckDeliveryStatus;
 using System.Runtime.Caching;
 using static LP.WSC.Micro.InAppChat.API.Utilities;
 using LP.Core.Utilities.Logging;
+using System.Net;
 
 namespace LP.WSC.Micro.InAppChat.WinServices
 {
@@ -110,12 +111,12 @@ namespace LP.WSC.Micro.InAppChat.WinServices
                                     MonitorCacheDetailes(entryFromCache);
                                     string detailes = $"UserId: {entryFromCache.UserID}, ChatId: {entryFromCache.ChatSessionId}, MessageIndex: {entryFromCache.MsgIndex}, SecureKey: {entryFromCache.SecureKey}";
                                     LogToEvent(detailes, IsEventLogger);
-                                    Informative($"In App Chat UserId from Memory Cache {entryFromCache.UserID}");
+                                    Informative($"In App Chat UserId from Memory Cache UserID: {entryFromCache.UserID}");
 
                                     if (TrackChat(entryFromCache, ref newIndex, ref isEnded))
                                     {
-                                        LogToEvent($"Send Notification from Memory Cache {entryFromCache.UserID}", IsEventLogger);
-                                        Informative($"Send Notification from Memory Cache {entryFromCache.UserID}");
+                                        LogToEvent($"Send Notification from Memory Cache UserId: {entryFromCache.UserID}", IsEventLogger);
+                                        Informative($"Send Notification from Memory Cache userId: {entryFromCache.UserID}");
                                         if (newIndex != -1)
                                         {
                                             entryFromCache.MsgIndex = newIndex;
@@ -125,15 +126,15 @@ namespace LP.WSC.Micro.InAppChat.WinServices
 
                                     if (isEnded)
                                     {
-                                        LogToEvent($"Remove from Memory Cache {entryFromCache.UserID}, ended: {isEnded}", IsEventLogger);
-                                        Informative($"Remove from Memory Cache {entryFromCache.UserID}");
+                                        LogToEvent($"Remove from Memory Cache UserID: {entryFromCache.UserID}, ended: {isEnded}", IsEventLogger);
+                                        Informative($"Remove from Memory Cache UserID: {entryFromCache.UserID}");
                                         RemoveCacheUsingRedis(_CacheHost, _Cachekey, entryFromCache);
                                     }
                                     else
                                     {
-                                        Informative($"Update from Memory Cache {entryFromCache.UserID}");
+                                        Informative($"Update from Memory Cache UserID: {entryFromCache.UserID}");
                                         entryFromCache.NextRefreshTimestamp = DateTime.Now.AddSeconds(int.Parse(_TimeToRefreshInSeconds));
-                                        LogToEvent($"Update from Memory Cache {entryFromCache.UserID}, Index: {entryFromCache.MsgIndex}, time: {entryFromCache.NextRefreshTimestamp}", IsEventLogger);
+                                        LogToEvent($"Update from Memory Cache UserID: {entryFromCache.UserID}, Index: {entryFromCache.MsgIndex}, time: {entryFromCache.NextRefreshTimestamp}", IsEventLogger);
                                         UpdateCacheUsingRedis(_CacheHost, _Cachekey, entryFromCache);
                                     }
                                 }
@@ -200,6 +201,7 @@ namespace LP.WSC.Micro.InAppChat.WinServices
         {
             try
             {
+                Informative($"Trak chat userID : {item.UserID}");
                 return isNewindex(item, ref newIndex, ref isEnded);
             }
             catch (Exception ex)
@@ -215,12 +217,15 @@ namespace LP.WSC.Micro.InAppChat.WinServices
         {
             string _RefreshChatAPIURL = "/refresh";
             var RefreshPath = _ChatBasePath + item.ChatSessionId + _RefreshChatAPIURL;
+            Informative($"Trak chat path : {RefreshPath}");
+
             var refreshChatResult = new RefreshChatResponse();
             var refreshChatClient = new RestClient(RefreshPath);
             var refreshChatRequest = new RestRequest(Method.POST);
 
             try
             {
+                ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
                 refreshChatRequest.AddHeader("Content-Type", "application/x-www-form-urlencoded");
                 refreshChatRequest.AddParameter("userId", item.UserID);
                 refreshChatRequest.AddParameter("secureKey", item.SecureKey);
@@ -228,6 +233,7 @@ namespace LP.WSC.Micro.InAppChat.WinServices
                 IRestResponse refreshChatResponse = refreshChatClient.Execute(refreshChatRequest);
                 if (refreshChatResponse.IsSuccessful)
                 {
+                    Informative($"Trak chat userID : {item.UserID} success");
                     refreshChatResult = Newtonsoft.Json.JsonConvert.DeserializeObject<RefreshChatResponse>(refreshChatResponse.Content);
                     newIndex = refreshChatResult.NextPosition;
                     isEnded = refreshChatResult.ChatEnded;
@@ -253,7 +259,7 @@ namespace LP.WSC.Micro.InAppChat.WinServices
             bool.TryParse(_InformativeLog, out _write);
             if (_write)
             {
-                LPLogger.Information(_InformativeLog);
+                LP.WSC.Core.Logs.Logs.Information(message,"InAppWindowsService");
             }
         }
     }

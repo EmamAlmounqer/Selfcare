@@ -101,7 +101,7 @@ namespace LP.WSC.Micro.InAppChat.WinServices
             bool.TryParse(_InformativeLog, out _write);
             if (_write)
             {
-                LPLogger.Information(_InformativeLog);
+                LP.WSC.Core.Logs.Logs.Information(message,"InAppChatWinService");
             }
         }
 
