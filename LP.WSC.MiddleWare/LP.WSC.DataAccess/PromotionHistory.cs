@@ -19,8 +19,5 @@ namespace LP.WSC.DataAccess
         public Nullable<int> PromoDiscountID { get; set; }
         public Nullable<int> RegID { get; set; }
         public Nullable<System.DateTime> CreationDate { get; set; }
-    
-        public virtual PromoCode PromoCode { get; set; }
-        public virtual PromoDiscount PromoDiscount { get; set; }
     }
 }

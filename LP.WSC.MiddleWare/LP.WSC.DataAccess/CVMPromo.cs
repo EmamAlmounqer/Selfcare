@@ -12,10 +12,11 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class CVMFeedsJobMoniter
+    public partial class CVMPromo
     {
         public int Id { get; set; }
-        public Nullable<System.DateTime> LastRunDate { get; set; }
-        public string ExportedFiles { get; set; }
+        public Nullable<int> Process { get; set; }
+        public string CVMPromo1 { get; set; }
+        public string PoPromo { get; set; }
     }
 }

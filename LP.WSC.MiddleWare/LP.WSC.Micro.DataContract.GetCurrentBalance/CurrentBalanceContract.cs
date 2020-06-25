@@ -31,4 +31,11 @@ namespace LP.WSC.Micro.DataContract.GetCurrentBalance
 
 
     }
+
+    public enum PromotionPluginCode
+    {
+        manual_recharge = 1,
+        auto_topup = 2,
+
+    }
 }

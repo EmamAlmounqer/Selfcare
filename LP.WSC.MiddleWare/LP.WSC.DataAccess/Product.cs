@@ -12,16 +12,20 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class MethodTrace_20200323
+    public partial class Product
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Product()
+        {
+            this.ProductSelling = new HashSet<ProductSelling>();
+        }
+    
         public int ID { get; set; }
         public string Name { get; set; }
-        public string ConversationID { get; set; }
-        public string Headers { get; set; }
-        public string Request { get; set; }
-        public string Response { get; set; }
-        public string Application { get; set; }
-        public int TimeElapsed { get; set; }
-        public System.DateTime Timestamp { get; set; }
+        public int CommissionableEventID { get; set; }
+        public int RefID { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ProductSelling> ProductSelling { get; set; }
     }
 }

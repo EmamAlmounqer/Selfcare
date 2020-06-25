@@ -12,13 +12,17 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class PromoCode_Backup_25jan
+    public partial class InstantCommissionRequest
     {
         public int ID { get; set; }
-        public string Code { get; set; }
-        public int PromoDiscountID { get; set; }
-        public int MaxNumberOfUses { get; set; }
-        public System.DateTime ExpiryDate { get; set; }
-        public int Status { get; set; }
+        public string MSISDN { get; set; }
+        public string IMSI { get; set; }
+        public string InstantCommissionType { get; set; }
+        public string RequestDetails { get; set; }
+        public bool EventRegistered { get; set; }
+        public bool Evaluated { get; set; }
+        public bool IsPaymentTransferred { get; set; }
+        public System.DateTime CreationDate { get; set; }
+        public Nullable<int> LogID { get; set; }
     }
 }

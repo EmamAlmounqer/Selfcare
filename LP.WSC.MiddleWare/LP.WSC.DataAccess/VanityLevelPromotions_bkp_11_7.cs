@@ -12,9 +12,18 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class DriverCancellationReason
+    public partial class VanityLevelPromotions_bkp_11_7
     {
         public int ID { get; set; }
-        public string Description { get; set; }
+        public int VanityLevelID { get; set; }
+        public decimal Price { get; set; }
+        public int SubscriptionID { get; set; }
+        public string Validity { get; set; }
+        public bool IsChangeBase { get; set; }
+        public string Name { get; set; }
+        public string Type { get; set; }
+        public string Unit { get; set; }
+        public string Value { get; set; }
+        public string ChargingType { get; set; }
     }
 }

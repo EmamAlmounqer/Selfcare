@@ -112,10 +112,16 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Connected Services\PromotionService\PromotionService.disco" />
-    <None Include="Connected Services\PromotionService\configuration91.svcinfo" />
-    <None Include="Connected Services\PromotionService\configuration.svcinfo" />
-    <None Include="Connected Services\PromotionService\Reference.svcmap">
+    <Content Include="Connected Services\PromotionService1\LP.WSC.Micro.GetCurrentBalance.API.PromotionService1.PromotionBenefit.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\PromotionService1\LP.WSC.Micro.GetCurrentBalance.API.PromotionService1.PromotionDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\PromotionService1\PromotionService.disco" />
+    <None Include="Connected Services\PromotionService1\configuration91.svcinfo" />
+    <None Include="Connected Services\PromotionService1\configuration.svcinfo" />
+    <None Include="Connected Services\PromotionService1\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
@@ -124,7 +130,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
-    <Compile Include="Connected Services\PromotionService\Reference.cs">
+    <Compile Include="Connected Services\PromotionService1\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -140,20 +146,20 @@
   <ItemGroup>
     <Content Include="packages.config" />
     <Content Include="LoggingConfiguration.config" />
-    <None Include="Connected Services\PromotionService\PromotionService.wsdl" />
-    <None Include="Connected Services\PromotionService\PromotionService.xsd">
+    <None Include="Connected Services\PromotionService1\PromotionService.wsdl" />
+    <None Include="Connected Services\PromotionService1\PromotionService.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\PromotionService\PromotionService1.xsd">
+    <None Include="Connected Services\PromotionService1\PromotionService1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\PromotionService\PromotionService2.xsd">
+    <None Include="Connected Services\PromotionService1\PromotionService2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\PromotionService\PromotionService3.xsd">
+    <None Include="Connected Services\PromotionService1\PromotionService3.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Connected Services\PromotionService\PromotionService4.xsd">
+    <None Include="Connected Services\PromotionService1\PromotionService4.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
@@ -198,7 +204,7 @@
     <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadataStorage Include="Connected Services\PromotionService\" />
+    <WCFMetadataStorage Include="Connected Services\PromotionService1\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

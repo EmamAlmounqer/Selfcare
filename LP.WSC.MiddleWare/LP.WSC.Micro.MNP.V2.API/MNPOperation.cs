@@ -142,7 +142,7 @@ namespace LP.WSC.Micro.MNP.V2.API
             string bookingCode = BookingCodeGenerator.GetBookingCode(MNPNumber.Substring(MNPNumber.Length - 7, 7));
             DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
             DateTime InitialexpiryDateAfterCreationEmail = Intervalfun(InitialReserveAfterAccountCreation);
-
+            bool IsPrimary = true;
             SubmitFormAndVerifyResponse Result = new SubmitFormAndVerifyResponse();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
@@ -157,7 +157,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                     {
                         if (Email != null)
                         {
-                            UserRegistration = db.Registration.FirstOrDefault(x => x.Email == Email );
+                            UserRegistration = db.Registration.FirstOrDefault(x => x.Email == Email);
                         }
                         else
                         {
@@ -166,7 +166,7 @@ namespace LP.WSC.Micro.MNP.V2.API
 
                         if (UserRegistration != null)
                         {
-                            if (process.ToLower() == Enum.GetName(typeof(eprocess),eprocess.regular))
+                            if (process.ToLower() == Enum.GetName(typeof(eprocess), eprocess.regular))
                             {
 
                                 process = "family_same_email_onboarding";
@@ -175,7 +175,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                             }
                             else if (process.ToLower() == Enum.GetName(typeof(eprocess), eprocess.family))
                             {
-                                if(UserRegistration.ID == regId)
+                                if (UserRegistration.ID == regId)
                                 {
                                     process = "family_same_email_onboarding";
                                 }
@@ -183,7 +183,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                 {
                                     process = "family_new_email_onboarding";
                                 }
-                               
+
                             }
                             else
                             {
@@ -204,13 +204,17 @@ namespace LP.WSC.Micro.MNP.V2.API
                                 Booked_Numbers CheckIfMNPNumberExist = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MNPNumber && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                                 if (CheckIfMNPNumberExist == null)
                                 {
-                                    var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP &&x.MSISDN==MNPNumber && x.ExpiryDate >= DateTime.Now);
+                                    var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.MSISDN == MNPNumber && x.ExpiryDate >= DateTime.Now);
                                     if (ValidateOTP || OTP == TestingOTP)
                                     {
-                                        if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x=>x.BookingStatus==1)))
+                                        if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x => x.BookingStatus == 1)))
                                         {
                                             Result.Response = (new ValidationMsg())[ResponseCode.youhavependingreservations].Result;
                                             return Result;
+                                        }
+                                        if (UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.IsPrimary == true))
+                                        {
+                                            IsPrimary = false;
                                         }
                                         Booked_Numbers MNPBookedNumber = new Booked_Numbers
                                         {
@@ -228,7 +232,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             ReservationTime = DateTime.Now,
                                             BookingStatus = 0,
                                             MNPStatusID = (int)eMNPStatus.Pending,
-                                            IsPrimary = true,
+                                            IsPrimary = IsPrimary,
                                             NumberBookingCode = bookingCode,
 
                                         };
@@ -258,15 +262,15 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             if (UserplansDetails != null)
                                             {
                                                 bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
-                                                if(!IsNumberExpired)
+                                                if (!IsNumberExpired)
                                                 {
                                                     UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
                                                     db.SaveChanges();
                                                 }
                                             }
                                         }
-                                       
-                                       //--------------------------------------------------------------------------------------------------------------------------------------------------
+
+                                        //--------------------------------------------------------------------------------------------------------------------------------------------------
                                     }
                                     else
                                     {
@@ -306,7 +310,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                 Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Result;
             }
-            
+
         }
 
         public DateTime Intervalfun(string resarvationPeriod)
