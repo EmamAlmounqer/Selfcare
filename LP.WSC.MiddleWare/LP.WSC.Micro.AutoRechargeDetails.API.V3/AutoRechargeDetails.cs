@@ -51,6 +51,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit _evaluatePromotion = new V3.PromotionService.PromotionBenefit();
             GetAutoRechargeDetailsV2Response GetAutoRechargeDetailsResponseObj = new GetAutoRechargeDetailsV2Response();
             NobillCustomerDetails NobillCustomerDetailsObj = new NobillCustomerDetails();
+            PromotionDenominations PromoDetails = new PromotionDenominations();
 
             using (WSCEntities db = new WSCEntities())
             {
@@ -84,7 +85,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 }
                             }
                         }
-                        PromotionDenominations PromoDetails = db.PromotionDenominations.FirstOrDefault(x => x.Value == objThreshold.Amount);
+                        if(objThreshold.Amount>0) PromoDetails = db.PromotionDenominations.FirstOrDefault(x => x.Value == objThreshold.Amount);
+                        else PromoDetails = db.PromotionDenominations.FirstOrDefault();
+
                         //if (PromoDetails.Value >= PromoDetails.MinimumThresholdBalance || PromoDetails.EnableMinimumThresholdBalance == false)
                         //{
                         using (V3.PromotionService.PromotionServiceClient client = new V3.PromotionService.PromotionServiceClient())
