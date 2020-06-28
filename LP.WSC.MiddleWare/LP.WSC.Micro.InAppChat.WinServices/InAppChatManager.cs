@@ -67,7 +67,7 @@ namespace LP.WSC.Micro.InAppChat.WinServices
             var _ChatCache = new ConcurrentDictionary<string, InAppChatData>();
             if (filteration)
             {
-                _ChatCache = new ConcurrentDictionary<string, InAppChatData>(GetCacheUsingRedis(_CacheHost, _Cachekey).Where(entry => entry.Value.NextRefreshTimestamp < DateTime.Now));
+                _ChatCache = new ConcurrentDictionary<string, InAppChatData>(GetCacheUsingRedis(_CacheHost, _Cachekey).Where(entry => entry.Value.nextRefreshTimestamp < DateTime.Now));
             }
             else
             {
@@ -109,32 +109,32 @@ namespace LP.WSC.Micro.InAppChat.WinServices
                                     int newIndex = -1;
                                     bool isEnded = false;
                                     MonitorCacheDetailes(entryFromCache);
-                                    string detailes = $"UserId: {entryFromCache.UserID}, ChatId: {entryFromCache.ChatSessionId}, MessageIndex: {entryFromCache.MsgIndex}, SecureKey: {entryFromCache.SecureKey}";
+                                    string detailes = $"UserId: {entryFromCache.userID}, ChatId: {entryFromCache.chatSessionId}, MessageIndex: {entryFromCache.msgIndex}, SecureKey: {entryFromCache.secureKey}";
                                     LogToEvent(detailes, IsEventLogger);
-                                    Informative($"In App Chat UserId from Memory Cache UserID: {entryFromCache.UserID}");
+                                    Informative($"In App Chat UserId from Memory Cache UserID: {entryFromCache.userID}");
 
                                     if (TrackChat(entryFromCache, ref newIndex, ref isEnded))
                                     {
-                                        LogToEvent($"Send Notification from Memory Cache UserId: {entryFromCache.UserID}", IsEventLogger);
-                                        Informative($"Send Notification from Memory Cache userId: {entryFromCache.UserID}");
+                                        LogToEvent($"Send Notification from Memory Cache UserId: {entryFromCache.userID}", IsEventLogger);
+                                        Informative($"Send Notification from Memory Cache userId: {entryFromCache.userID}");
                                         if (newIndex != -1)
                                         {
-                                            entryFromCache.MsgIndex = newIndex;
+                                            entryFromCache.msgIndex = newIndex;
                                         }
                                         SendNewNotification(entryFromCache);
                                     }
 
                                     if (isEnded)
                                     {
-                                        LogToEvent($"Remove from Memory Cache UserID: {entryFromCache.UserID}, ended: {isEnded}", IsEventLogger);
-                                        Informative($"Remove from Memory Cache UserID: {entryFromCache.UserID}");
+                                        LogToEvent($"Remove from Memory Cache UserID: {entryFromCache.userID}, ended: {isEnded}", IsEventLogger);
+                                        Informative($"Remove from Memory Cache UserID: {entryFromCache.userID}");
                                         RemoveCacheUsingRedis(_CacheHost, _Cachekey, entryFromCache);
                                     }
                                     else
                                     {
-                                        Informative($"Update from Memory Cache UserID: {entryFromCache.UserID}");
-                                        entryFromCache.NextRefreshTimestamp = DateTime.Now.AddSeconds(int.Parse(_TimeToRefreshInSeconds));
-                                        LogToEvent($"Update from Memory Cache UserID: {entryFromCache.UserID}, Index: {entryFromCache.MsgIndex}, time: {entryFromCache.NextRefreshTimestamp}", IsEventLogger);
+                                        Informative($"Update from Memory Cache UserID: {entryFromCache.userID}");
+                                        entryFromCache.nextRefreshTimestamp = DateTime.Now.AddSeconds(int.Parse(_TimeToRefreshInSeconds));
+                                        LogToEvent($"Update from Memory Cache UserID: {entryFromCache.userID}, Index: {entryFromCache.msgIndex}, time: {entryFromCache.nextRefreshTimestamp}", IsEventLogger);
                                         UpdateCacheUsingRedis(_CacheHost, _Cachekey, entryFromCache);
                                     }
                                 }
@@ -170,7 +170,7 @@ namespace LP.WSC.Micro.InAppChat.WinServices
         {
             if (IsMonitor)
             {
-                string detailes = $"UserId: {inAppChatData.UserID}, ChatId: {inAppChatData.ChatSessionId}, MessageIndex: {inAppChatData.MsgIndex}";
+                string detailes = $"UserId: {inAppChatData.userID}, ChatId: {inAppChatData.chatSessionId}, MessageIndex: {inAppChatData.msgIndex}";
                 LPLogger.Information(detailes);
             }
         }
@@ -180,13 +180,13 @@ namespace LP.WSC.Micro.InAppChat.WinServices
             try
             {
                 NotificationIntegration notificationIntegration = new NotificationIntegration();
-                notificationIntegration.CallNotification("TrackChat", item.Email ?? "");
+                notificationIntegration.CallNotification("TrackChat", item.email ?? "");
                 PostEventData postEventData = new PostEventData();
-                postEventData.EventParam.Add(new EventParam { Name = "UserId", Value = item.UserID });
-                postEventData.EventParam.Add(new EventParam { Name = "ChatId", Value = item.ChatSessionId });
-                postEventData.EventParam.Add(new EventParam { Name = "MessageIndex", Value = item.MsgIndex.ToString() });
+                postEventData.EventParam.Add(new EventParam { Name = "UserId", Value = item.userID });
+                postEventData.EventParam.Add(new EventParam { Name = "ChatId", Value = item.chatSessionId });
+                postEventData.EventParam.Add(new EventParam { Name = "MessageIndex", Value = item.msgIndex.ToString() });
                 Task.Run(async () =>
-                 await notificationIntegration.CallNotification("TrackChat", postEventData, item.Email ?? ""));
+                 await notificationIntegration.CallNotification("TrackChat", postEventData, item.email ?? ""));
             }
             catch (Exception ex)
             {
@@ -201,7 +201,7 @@ namespace LP.WSC.Micro.InAppChat.WinServices
         {
             try
             {
-                Informative($"Trak chat userID : {item.UserID}");
+                Informative($"Trak chat userID : {item.userID}");
                 return isNewindex(item, ref newIndex, ref isEnded);
             }
             catch (Exception ex)
@@ -216,7 +216,7 @@ namespace LP.WSC.Micro.InAppChat.WinServices
         private bool isNewindex(InAppChatData item, ref int newIndex, ref bool isEnded)
         {
             string _RefreshChatAPIURL = "/refresh";
-            var RefreshPath = _ChatBasePath + item.ChatSessionId + _RefreshChatAPIURL;
+            var RefreshPath = _ChatBasePath + item.chatSessionId + _RefreshChatAPIURL;
             Informative($"Trak chat path : {RefreshPath}");
 
             var refreshChatResult = new RefreshChatResponse();
@@ -227,17 +227,17 @@ namespace LP.WSC.Micro.InAppChat.WinServices
             {
                 ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
                 refreshChatRequest.AddHeader("Content-Type", "application/x-www-form-urlencoded");
-                refreshChatRequest.AddParameter("userId", item.UserID);
-                refreshChatRequest.AddParameter("secureKey", item.SecureKey);
-                refreshChatRequest.AddParameter("alias", item.Alias);
+                refreshChatRequest.AddParameter("userId", item.userID);
+                refreshChatRequest.AddParameter("secureKey", item.secureKey);
+                refreshChatRequest.AddParameter("alias", item.alias);
                 IRestResponse refreshChatResponse = refreshChatClient.Execute(refreshChatRequest);
                 if (refreshChatResponse.IsSuccessful)
                 {
-                    Informative($"Trak chat userID : {item.UserID} success");
+                    Informative($"Trak chat userID : {item.userID} success");
                     refreshChatResult = Newtonsoft.Json.JsonConvert.DeserializeObject<RefreshChatResponse>(refreshChatResponse.Content);
-                    newIndex = refreshChatResult.NextPosition;
-                    isEnded = refreshChatResult.ChatEnded;
-                    if (newIndex != item.MsgIndex && newIndex > item.MsgIndex)
+                    newIndex = refreshChatResult.nextPosition;
+                    isEnded = refreshChatResult.chatEnded;
+                    if (newIndex != item.msgIndex && newIndex > item.msgIndex)
                     {
                         return true;
                     }

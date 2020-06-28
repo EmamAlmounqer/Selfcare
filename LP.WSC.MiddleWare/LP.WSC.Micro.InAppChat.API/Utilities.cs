@@ -37,7 +37,7 @@ namespace LP.WSC.Micro.InAppChat.API
                 if (_cache == null || _cache.Count == 0)
                     _cache = new ConcurrentDictionary<string, InAppChatData>();
 
-                _cache.TryAdd(_data.ChatSessionId, _data);
+                _cache.TryAdd(_data.chatSessionId, _data);
                 cache.Add("ChatData", _cache, policy);
 
                 return true;
@@ -101,7 +101,7 @@ namespace LP.WSC.Micro.InAppChat.API
         public static bool SetCacheUsingRedis(string host, string key, InAppChatData data)
         {
             bool isSuccess = false;
-            if (data == null || data.ChatSessionId == null) return isSuccess;
+            if (data == null || data.chatSessionId == null) return isSuccess;
             try
             {
                 using (RedisClient redisClient = new RedisClient(host))
@@ -111,7 +111,7 @@ namespace LP.WSC.Micro.InAppChat.API
                     if (_cached == null)
                         _cached = new ConcurrentDictionary<string, InAppChatData>();
 
-                    _cached.TryAdd(data.ChatSessionId, data);
+                    _cached.TryAdd(data.chatSessionId, data);
                     isSuccess = redisClient.Set<ConcurrentDictionary<string, InAppChatData>>(key, _cached);
                 }
                 return isSuccess;
@@ -157,14 +157,14 @@ namespace LP.WSC.Micro.InAppChat.API
         public static bool UpdateCacheUsingRedis(string host, string key, InAppChatData newData)
         {
             bool isSuccess = false;
-            if (newData == null || newData.ChatSessionId == null) return isSuccess;
+            if (newData == null || newData.chatSessionId == null) return isSuccess;
             try
             {
                 using (RedisClient redisClient = new RedisClient(host))
                 {
                     var _cached = redisClient.Get<ConcurrentDictionary<string, InAppChatData>>(key);
                     var _existData = new InAppChatData();
-                    var _exist = _cached.TryGetValue(newData.ChatSessionId, out _existData);
+                    var _exist = _cached.TryGetValue(newData.chatSessionId, out _existData);
                     if (_cached == null || !_exist)
                     {
                         _cached = new ConcurrentDictionary<string, InAppChatData>();
@@ -172,7 +172,7 @@ namespace LP.WSC.Micro.InAppChat.API
                     }
                     if (_exist)
                     {
-                        if (_cached.TryUpdate(newData.ChatSessionId, newData, _existData))
+                        if (_cached.TryUpdate(newData.chatSessionId, newData, _existData))
                             isSuccess = redisClient.Set<ConcurrentDictionary<string, InAppChatData>>(key, _cached);
                         LogToEvent($"UpdateUsingRedis isSuccess : {isSuccess}");
 
@@ -198,16 +198,16 @@ namespace LP.WSC.Micro.InAppChat.API
         public static bool RemoveCacheUsingRedis(string host, string key, InAppChatData data)
         {
             bool isSuccess = false;
-            if (data == null || data.ChatSessionId == null) return isSuccess;
+            if (data == null || data.chatSessionId == null) return isSuccess;
             try
             {
                 using (RedisClient redisClient = new RedisClient(host))
                 {
                     var _cached = redisClient.Get<ConcurrentDictionary<string, InAppChatData>>(key);
                     var _removeItem = new InAppChatData();
-                    if (data != null && data.ChatSessionId != null)
+                    if (data != null && data.chatSessionId != null)
                     {
-                        if (_cached.TryRemove(data.ChatSessionId, out _removeItem))
+                        if (_cached.TryRemove(data.chatSessionId, out _removeItem))
                             isSuccess = redisClient.Set<ConcurrentDictionary<string, InAppChatData>>(key, _cached);
                     }
                 }
