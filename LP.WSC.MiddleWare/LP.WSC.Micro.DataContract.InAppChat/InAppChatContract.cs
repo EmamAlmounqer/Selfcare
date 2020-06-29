@@ -64,6 +64,8 @@ namespace LP.WSC.Micro.DataContract.InAppChat
         public string type { get; set; }
         [DataMember]
         public long utcTime { get; set; }
+        [DataMember]
+        public string text { get; set; }
     }
 
     [Serializable]
