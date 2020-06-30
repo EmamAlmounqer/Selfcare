@@ -29,7 +29,8 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
         {
         }
 
-        public RequestChatResponse RequestChat(string nickname,string firstname, string lastname, string subject,string emailAddress)
+        public RequestChatResponse RequestChat(string nickname,string firstname, string lastname, string subject,string emailAddress, string userDataKey1, string userDataValue1,
+                                               string userDataKey2, string userDataValue2)
         {
             string NewSessionId = HttpClientContext.Get("APISessionId").ToString();
             RequestChatResponse requestChatData = new RequestChatResponse();
@@ -67,19 +68,23 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             requsetChatRequest.AddParameter("nickname", string.IsNullOrWhiteSpace(nickname) ? firstname + " " + lastname : nickname);
             requsetChatRequest.AddParameter("subject", subject);
             requsetChatRequest.AddParameter("emailAddress", emailAddress);
+            requsetChatRequest.AddParameter("userDataKey1", userDataKey1);
+            requsetChatRequest.AddParameter("userDataValue1", userDataValue1);
+            requsetChatRequest.AddParameter("userDataKey2", userDataKey2);
+            requsetChatRequest.AddParameter("userDataValue2", userDataValue2);
             IRestResponse requsetChatResponse = requsetChatClient.Execute(requsetChatRequest);
             if (requsetChatResponse.IsSuccessful)
             {
                 requestChatResult = Newtonsoft.Json.JsonConvert.DeserializeObject<RequestChatResponse>(requsetChatResponse.Content);
                 var _CacheData = new InAppChatData()
                 {
-                    UserID= requestChatResult.UserId,
-                    ChatSessionId = requestChatResult.chatId,
-                    Alias = requestChatResult.Alias,
-                    Email = user.Email,
-                    MsgIndex = requestChatResult.NextPosition,
-                    NextRefreshTimestamp = DateTime.Now.AddMinutes(1),
-                    SecureKey = requestChatResult.SecureKey,
+                    userID= requestChatResult.userId,
+                    chatSessionId = requestChatResult.chatId,
+                    alias = requestChatResult.alias,
+                    email = user.Email,
+                    msgIndex = requestChatResult.nextPosition,
+                    nextRefreshTimestamp = DateTime.Now.AddMinutes(1),
+                    secureKey = requestChatResult.secureKey,
                 };
                 SetCacheUsingRedis(_CacheHost, _Cachekey, _CacheData);
                 requestChatResult.Response.IsSuccess = true;
@@ -112,9 +117,9 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             if (string.IsNullOrWhiteSpace(chatId))
             {
                 var _Cache = GetCacheUsingRedis(_CacheHost, _Cachekey);
-                var _selectedChat = _Cache.Values.Where(x => x.UserID == userId).FirstOrDefault();
+                var _selectedChat = _Cache.Values.Where(x => x.userID == userId).FirstOrDefault();
             
-                _chatId = _selectedChat.ChatSessionId;
+                _chatId = _selectedChat.chatSessionId;
             }
             else
             {
@@ -139,13 +144,13 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                 refreshChatResult = Newtonsoft.Json.JsonConvert.DeserializeObject<RefreshChatResponse>(refreshChatResponse.Content);
                 var _refreshedData = new InAppChatData
                 {
-                    ChatSessionId = refreshChatResult.ChatId,
-                    MsgIndex = refreshChatResult.NextPosition,
-                    Alias = refreshChatResult.Alias,
-                    Email = user.Email,
-                    NextRefreshTimestamp = DateTime.Now.AddSeconds(int.Parse(_TimeToRefreshInSeconds)),
-                    SecureKey = refreshChatResult.Securekey,
-                    UserID = refreshChatResult.userId,
+                    chatSessionId = refreshChatResult.chatId,
+                    msgIndex = refreshChatResult.nextPosition,
+                    alias = refreshChatResult.alias,
+                    email = user.Email,
+                    nextRefreshTimestamp = DateTime.Now.AddSeconds(int.Parse(_TimeToRefreshInSeconds)),
+                    secureKey = refreshChatResult.secureKey,
+                    userID = refreshChatResult.userId,
                 };
                 UpdateCacheUsingRedis(_CacheHost, _Cachekey, _refreshedData);
                 refreshChatResult.Response.IsSuccess = true;
@@ -164,7 +169,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             if (string.IsNullOrWhiteSpace(chatId))
             {
                 var _Cache = GetCacheUsingRedis(_CacheHost, _Cachekey);
-                _chatId = _Cache.Values.Where(x => x.UserID == userId).FirstOrDefault().ChatSessionId;
+                _chatId = _Cache.Values.Where(x => x.userID == userId).FirstOrDefault().chatSessionId;
             }
             else
             {
@@ -186,7 +191,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             if (DisconnectChatResponse.IsSuccessful)
             {
                 disconnectChatResult = Newtonsoft.Json.JsonConvert.DeserializeObject<DisconnectResponse>(DisconnectChatResponse.Content);
-                RemoveCacheUsingRedis(_CacheHost, _Cachekey, new InAppChatData { ChatSessionId = disconnectChatResult.UserId });
+                RemoveCacheUsingRedis(_CacheHost, _Cachekey, new InAppChatData { chatSessionId = disconnectChatResult.userId });
                 disconnectChatResult.Response.IsSuccess = true;
             }
             else

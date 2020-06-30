@@ -6,6 +6,7 @@ using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
 using LP.WSC.Core.General;
+using Newtonsoft.Json;
 
 namespace LP.WSC.Micro.DataContract.InAppChat
 {
@@ -14,19 +15,19 @@ namespace LP.WSC.Micro.DataContract.InAppChat
     public class InAppChatData
     {
         [DataMember]
-        public string ChatSessionId { get; set; }
+        public string chatSessionId { get; set; }
         [DataMember]
-        public string UserID { get; set; }
+        public string userID { get; set; }
         [DataMember]
-        public int MsgIndex { get; set; }
+        public int msgIndex { get; set; }
         [DataMember]
-        public DateTime NextRefreshTimestamp { get; set; }
+        public DateTime nextRefreshTimestamp { get; set; }
         [DataMember]
-        public string Email { get; set; }
+        public string email { get; set; }
         [DataMember]
-        public string SecureKey { get; set; }
+        public string secureKey { get; set; }
         [DataMember]
-        public string Alias { get; set; } 
+        public string alias { get; set; } 
 
     }
 
@@ -35,21 +36,21 @@ namespace LP.WSC.Micro.DataContract.InAppChat
     public class RequestChatResponse : ReturnResponse
     {
         [DataMember]
-        public int StatusCode { get; set; }
+        public int statusCode { get; set; }
         [DataMember]
-        public string Alias { get; set; }
+        public string alias { get; set; }
         [DataMember]
-        public string UserId { get; set; }
+        public string userId { get; set; }
         [DataMember]
-        public string SecureKey { get; set; }
+        public string secureKey { get; set; }
         [DataMember]
-        public List<Message> Messages { get; set; }
+        public List<Message> messages { get; set; }
         [DataMember]
         public string chatId { get; set; }
         [DataMember]
-        public bool ChatEnded { get; set; }
+        public bool chatEnded { get; set; }
         [DataMember]
-        public int NextPosition { get; set; }
+        public int nextPosition { get; set; }
     }
 
     [Serializable]
@@ -57,13 +58,15 @@ namespace LP.WSC.Micro.DataContract.InAppChat
     public class Message
     {
         [DataMember]
-        public From From { get; set; }
+        public From from { get; set; }
         [DataMember]
-        public int Index { get; set; }
+        public int index { get; set; }
         [DataMember]
-        public string Type { get; set; }
+        public string type { get; set; }
         [DataMember]
-        public string UtcTime { get; set; }
+        public long utcTime { get; set; }
+        [DataMember]
+        public string text { get; set; }
     }
 
     [Serializable]
@@ -71,11 +74,23 @@ namespace LP.WSC.Micro.DataContract.InAppChat
     public class From
     {
         [DataMember]
-        public string Nickname { get; set; }
+        public string nickname { get; set; }
         [DataMember]
-        public int ParticipantId { get; set; }
+        public int participantId { get; set; }
         [DataMember]
-        public string Type { get; set; }
+        public string type { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class UserData
+    {
+        [DataMember]
+        [JsonProperty("file-Id")]
+        public string fileId { get; set; }
+        [DataMember]
+        public long msisdn { get; set; }
+        [DataMember]
+        public string screen { get; set; }
     }
 
     [Serializable]
@@ -83,40 +98,42 @@ namespace LP.WSC.Micro.DataContract.InAppChat
     public class RefreshChatResponse : ReturnResponse
     {
         [DataMember]
-        public List<Message> Messages { get; set; }
+        public List<Message> messages { get; set; }
         [DataMember]
-        public bool ChatEnded { get; set; }
+        public bool chatEnded { get; set; }
         [DataMember]
-        public int StatusCode { get; set; }
+        public int statusCode { get; set; }
         [DataMember]
-        public string Alias { get; set; }
+        public string alias { get; set; }
         [DataMember]
-        public string Securekey { get; set; }
+        public string secureKey { get; set; }
         [DataMember]
         public string userId { get; set; }
         [DataMember]
-        public string TenantName { get; set; }
+        public string tenantName { get; set; }
         [DataMember]
-        public int NextPosition { get; set; }
+        public int nextPosition { get; set; }
         [DataMember]
-        public string ChatId { get; set; }
+        public string chatId { get; set; }
+        [DataMember]
+        public UserData userData { get; set; }
     }
     [Serializable]
     [DataContract]
     public class DisconnectResponse: ReturnResponse
     {
         [DataMember]
-        public List<Message> Messages{ get; set; }
+        public List<Message> messages{ get; set; }
         [DataMember]
-        public bool? ChatEnded { get; set; }
+        public bool? chatEnded { get; set; }
         [DataMember]
-        public int StatusCode { get; set; }
+        public int statusCode { get; set; }
         [DataMember]
-        public string Alias { get; set; }
+        public string alias { get; set; }
         [DataMember]
-        public string SecureKey { get; set; }
+        public string secureKey { get; set; }
         [DataMember]
-        public string UserId { get; set; }
+        public string userId { get; set; }
     }
 
     public enum TranscriptPosition
