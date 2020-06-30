@@ -85,7 +85,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 }
                             }
                         }
-                        if(objThreshold.Amount>0) PromoDetails = db.PromotionDenominations.FirstOrDefault(x => x.Value == objThreshold.Amount);
+                        if (objThreshold.Amount > 0) PromoDetails = db.PromotionDenominations.FirstOrDefault(x => x.Value == objThreshold.Amount);
                         else PromoDetails = db.PromotionDenominations.FirstOrDefault();
 
                         //if (PromoDetails.Value >= PromoDetails.MinimumThresholdBalance || PromoDetails.EnableMinimumThresholdBalance == false)
@@ -237,6 +237,12 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 db.Threshold.Add(objThreshold);
                                 db.SaveChanges();
                                 response = 0;
+                                NotificationEngine notification = new NotificationEngine();
+                                List<EventParam> parameterList = new List<EventParam>();
+                                parameterList = new List<EventParam>();
+                                parameterList.Add(new EventParam() { Name = "ThresholdValue", Value = PromoDetails.MinimumThresholdBalance.ToString() });
+                                parameterList.Add(new EventParam() { Name = "Amount", Value = Amount.ToString() });
+                                notification.CallNotification("AutoRechargeDetails/SetAutoRechargeDetails", MSISDN, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
                                 return true;
 
                             }
@@ -1319,7 +1325,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             using (WSCEntities db = new WSCEntities())
             {
                 Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                if(NumberDetails==null)
+                if (NumberDetails == null)
                 {
                     ListResult = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                     return Results;

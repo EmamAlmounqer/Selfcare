@@ -2045,7 +2045,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                                     if (preRequisites != null && Fulfillment != null)
                                     {
 
-                                        if (preRequisites.ModuleState == _preRequisite.PreRequisitesStateId && PreRequisiteCounter == 0)
+                                        if (preRequisites.ModuleState == _preRequisite.PreRequisitesStateId /*&& _preRequisite.InitialStateId== Fulfillment.ModuleState*/ &&  PreRequisiteCounter == 0 )
                                         {
                                             if (Fulfillment.ModuleState != (int)eModuleState.Completed) Fulfillment.ModuleState = _preRequisite.ActionStateId ?? 0;
 

@@ -3948,6 +3948,9 @@ namespace LP.WSC.Micro.SimReplacement.API.ActivationService {
         private LP.WSC.Micro.SimReplacement.API.ActivationService.PlanInfo[] PromotionsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.SimReplacement.API.ActivationService.PromotionsDTO[] PromotionsDTOField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ValidityField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -4078,6 +4081,19 @@ namespace LP.WSC.Micro.SimReplacement.API.ActivationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.SimReplacement.API.ActivationService.PromotionsDTO[] PromotionsDTO {
+            get {
+                return this.PromotionsDTOField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionsDTOField, value) != true)) {
+                    this.PromotionsDTOField = value;
+                    this.RaisePropertyChanged("PromotionsDTO");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string Validity {
             get {
                 return this.ValidityField;
@@ -4167,6 +4183,68 @@ namespace LP.WSC.Micro.SimReplacement.API.ActivationService {
                 if ((object.ReferenceEquals(this.UnitField, value) != true)) {
                     this.UnitField = value;
                     this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ValueField, value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionsDTO", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Activat" +
+        "ionEngineDataContracts.ProductSelling")]
+    [System.SerializableAttribute()]
+    public partial class PromotionsDTO : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TypeField, value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
                 }
             }
         }
@@ -9464,6 +9542,9 @@ namespace LP.WSC.Micro.SimReplacement.API.ActivationService {
         private string SIMCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal SimPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.SimReplacement.API.ActivationService.BrandsEnum SourceBrandField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -9589,6 +9670,19 @@ namespace LP.WSC.Micro.SimReplacement.API.ActivationService {
                 if ((object.ReferenceEquals(this.SIMCodeField, value) != true)) {
                     this.SIMCodeField = value;
                     this.RaisePropertyChanged("SIMCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal SimPrice {
+            get {
+                return this.SimPriceField;
+            }
+            set {
+                if ((this.SimPriceField.Equals(value) != true)) {
+                    this.SimPriceField = value;
+                    this.RaisePropertyChanged("SimPrice");
                 }
             }
         }
@@ -12188,6 +12282,8 @@ namespace LP.WSC.Micro.SimReplacement.API.ActivationService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.SimReplacement.API.ActivationService.SelfCareSIMReplacementResponse))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.SimReplacement.API.ActivationService.PlanInfo[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.SimReplacement.API.ActivationService.PlanInfo))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.SimReplacement.API.ActivationService.PromotionsDTO[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.SimReplacement.API.ActivationService.PromotionsDTO))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.SimReplacement.API.ActivationService.ProductSellingResponse))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.SimReplacement.API.ActivationService.ProductSellingBySubscriptionTypeRequest))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Micro.SimReplacement.API.ActivationService.MNPPortIn))]
