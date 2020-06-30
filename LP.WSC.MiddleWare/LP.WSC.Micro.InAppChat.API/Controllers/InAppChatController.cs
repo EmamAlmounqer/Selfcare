@@ -27,7 +27,8 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
         /// <param name="emailAddress"></param>
         [Route("RequestChat")]
         [HttpPost]
-        public RequestChatResponse RequestChat(string nickname, string firstname, string lastname, string subject, string emailAddress)
+        public RequestChatResponse RequestChat(string nickname, string firstname, string lastname, string subject, string emailAddress, string userDataKey1, string userDataValue1,
+                                               string userDataKey2, string userDataValue2)
         {
             var param = new Dictionary<string, object>();
             param.Add("firstname", firstname);
@@ -46,7 +47,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                 {
                     using (InAppChatOperation inAppChatOperation = new InAppChatOperation())
                     {
-                        returnParam = inAppChatOperation.RequestChat(nickname,firstname, lastname, subject, emailAddress);
+                        returnParam = inAppChatOperation.RequestChat(nickname,firstname, lastname, subject, emailAddress, userDataKey1, userDataValue1, userDataKey2, userDataValue2);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RequestChat");
                         // return returnParam;

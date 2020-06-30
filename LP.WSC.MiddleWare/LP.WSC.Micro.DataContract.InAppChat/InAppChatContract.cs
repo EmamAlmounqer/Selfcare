@@ -6,6 +6,7 @@ using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
 using LP.WSC.Core.General;
+using Newtonsoft.Json;
 
 namespace LP.WSC.Micro.DataContract.InAppChat
 {
@@ -79,6 +80,18 @@ namespace LP.WSC.Micro.DataContract.InAppChat
         [DataMember]
         public string type { get; set; }
     }
+    [Serializable]
+    [DataContract]
+    public class UserData
+    {
+        [DataMember]
+        [JsonProperty("file-Id")]
+        public string fileId { get; set; }
+        [DataMember]
+        public long msisdn { get; set; }
+        [DataMember]
+        public string screen { get; set; }
+    }
 
     [Serializable]
     [DataContract]
@@ -93,7 +106,7 @@ namespace LP.WSC.Micro.DataContract.InAppChat
         [DataMember]
         public string alias { get; set; }
         [DataMember]
-        public string securekey { get; set; }
+        public string secureKey { get; set; }
         [DataMember]
         public string userId { get; set; }
         [DataMember]
@@ -102,6 +115,8 @@ namespace LP.WSC.Micro.DataContract.InAppChat
         public int nextPosition { get; set; }
         [DataMember]
         public string chatId { get; set; }
+        [DataMember]
+        public UserData userData { get; set; }
     }
     [Serializable]
     [DataContract]

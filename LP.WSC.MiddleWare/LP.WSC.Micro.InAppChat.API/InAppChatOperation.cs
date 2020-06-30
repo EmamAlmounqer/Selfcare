@@ -29,7 +29,8 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
         {
         }
 
-        public RequestChatResponse RequestChat(string nickname,string firstname, string lastname, string subject,string emailAddress)
+        public RequestChatResponse RequestChat(string nickname,string firstname, string lastname, string subject,string emailAddress, string userDataKey1, string userDataValue1,
+                                               string userDataKey2, string userDataValue2)
         {
             string NewSessionId = HttpClientContext.Get("APISessionId").ToString();
             RequestChatResponse requestChatData = new RequestChatResponse();
@@ -67,6 +68,10 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             requsetChatRequest.AddParameter("nickname", string.IsNullOrWhiteSpace(nickname) ? firstname + " " + lastname : nickname);
             requsetChatRequest.AddParameter("subject", subject);
             requsetChatRequest.AddParameter("emailAddress", emailAddress);
+            requsetChatRequest.AddParameter("userDataKey1", userDataKey1);
+            requsetChatRequest.AddParameter("userDataValue1", userDataValue1);
+            requsetChatRequest.AddParameter("userDataKey2", userDataKey2);
+            requsetChatRequest.AddParameter("userDataValue2", userDataValue2);
             IRestResponse requsetChatResponse = requsetChatClient.Execute(requsetChatRequest);
             if (requsetChatResponse.IsSuccessful)
             {
@@ -144,7 +149,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                     alias = refreshChatResult.alias,
                     email = user.Email,
                     nextRefreshTimestamp = DateTime.Now.AddSeconds(int.Parse(_TimeToRefreshInSeconds)),
-                    secureKey = refreshChatResult.securekey,
+                    secureKey = refreshChatResult.secureKey,
                     userID = refreshChatResult.userId,
                 };
                 UpdateCacheUsingRedis(_CacheHost, _Cachekey, _refreshedData);
