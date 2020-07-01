@@ -607,47 +607,86 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                         var Inboundcalls = AvailableService.FirstOrDefault(x => x.ZoneIds.Contains(firstOperator.ZoneId) && x.RoamingRateType == ((int)roamingratetype.Inboundcalls).ToString());
                         var ReceivingSMS = AvailableService.FirstOrDefault(x => x.ZoneIds.Contains(firstOperator.ZoneId) && x.RoamingRateType == ((int)roamingratetype.ReceivingSMS).ToString());
                         var SendingSMS = AvailableService.FirstOrDefault(x => x.ZoneIds.Contains(firstOperator.ZoneId) && x.RoamingRateType == ((int)roamingratetype.SendingSMS).ToString());
+
                         if (CallbacktoUAE != null)
                         {
-                            PreferedCarriersRating = new CarrierRating
+                            PreferedCarriersRating = new CarrierRating();
+
+                            if (CallbacktoUAE != null)
                             {
-                                BackToHomePrice = new Price
+                                PreferedCarriersRating.BackToHomePrice = new Price
                                 {
                                     Amount = (float)CallbacktoUAE?.Cost,
-                                    Currency = CallbacktoUAE?.Currency,
+                                    Currency = CallbacktoUAE.Currency,
                                     Unit = GetUnit(CallbacktoUAE?.Unit)
-                                },
-                                CallReceivingPrice = new Price
+                                };
+                            }
+                            else
+                            {
+                                PreferedCarriersRating.BackToHomePrice = null;
+                            }
+                            if (Inboundcalls != null)
+                            {
+                                PreferedCarriersRating.CallReceivingPrice = new Price
                                 {
                                     Amount = (float)Inboundcalls?.Cost,
-                                    Currency = Inboundcalls?.Currency,
+                                    Currency = Inboundcalls.Currency,
                                     Unit = GetUnit(Inboundcalls?.Unit)
-                                },
-                                InsideCountryPrice = new Price
+                                };
+                            }
+                            else
+                            {
+                                PreferedCarriersRating.CallReceivingPrice = null;
+                            }
+                            if (Callinsidevisitedcountry != null)
+                            {
+                                PreferedCarriersRating.InsideCountryPrice = new Price
                                 {
                                     Amount = (float)Callinsidevisitedcountry?.Cost,
-                                    Currency = Callinsidevisitedcountry?.Currency,
+                                    Currency = Callinsidevisitedcountry.Currency,
                                     Unit = GetUnit(Callinsidevisitedcountry?.Unit)
-                                },
-                                SMSReceivingPrice = new Price
+                                };
+                            }
+                            else
+                            {
+                                PreferedCarriersRating.InsideCountryPrice = null;
+                            }
+
+
+
+                            if (ReceivingSMS != null)
+                            {
+                                PreferedCarriersRating.SMSReceivingPrice = new Price
                                 {
                                     Amount = (float)ReceivingSMS?.Cost,
-                                    Currency = ReceivingSMS?.Currency,
+                                    Currency = ReceivingSMS.Currency,
                                     Unit = GetUnit(ReceivingSMS?.Unit)
-                                },
-                                SMSSendingPrice = new Price
+                                };
+                            }
+                            else
+                            {
+                                PreferedCarriersRating.SMSReceivingPrice = null;
+                            }
+                            if (SendingSMS != null)
+                            {
+                                PreferedCarriersRating.SMSSendingPrice = new Price
                                 {
                                     Amount = (float)SendingSMS?.Cost,
-                                    Currency = SendingSMS?.Currency,
+                                    Currency = SendingSMS.Currency,
                                     Unit = GetUnit(SendingSMS?.Unit)
-                                },
-                                ToAnotherCountryPrice = new Price
+                                };
+                            }
+                            if (Calltoanothercountry != null)
+                                PreferedCarriersRating.ToAnotherCountryPrice = new Price
                                 {
                                     Amount = (float)Calltoanothercountry?.Cost,
-                                    Currency = Calltoanothercountry?.Currency,
+                                    Currency = Calltoanothercountry.Currency,
                                     Unit = GetUnit(Calltoanothercountry?.Unit)
-                                },
-                            };
+                                };
+                            else
+                            {
+                                PreferedCarriersRating.ToAnotherCountryPrice = null;
+                            }
                         }
                     }
 

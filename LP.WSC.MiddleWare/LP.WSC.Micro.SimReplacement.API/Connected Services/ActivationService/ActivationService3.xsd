@@ -17,6 +17,19 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PlanInfo" nillable="true" type="tns:PlanInfo" />
+  <xs:complexType name="ArrayOfPromotionsDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PromotionsDTO" nillable="true" type="tns:PromotionsDTO" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPromotionsDTO" nillable="true" type="tns:ArrayOfPromotionsDTO" />
+  <xs:complexType name="PromotionsDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PromotionsDTO" nillable="true" type="tns:PromotionsDTO" />
   <xs:complexType name="ProductSellingResponse">
     <xs:sequence>
       <xs:element minOccurs="0" name="IsSuccess" type="xs:boolean" />

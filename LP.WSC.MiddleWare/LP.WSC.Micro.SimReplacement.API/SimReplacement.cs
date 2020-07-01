@@ -863,6 +863,9 @@ namespace LP.WSC.Micro.SimReplacement.API
 
         public ReplacmentSimActivationResponse Activation(string MSISDN, string Email, int Regid)
         {
+            decimal simPrice=0;
+            bool isIntoEsim = false;
+            int code;
             int PaymentTransactionId = 0;
             int PaymentId = 0;
             ServicePayment PaymentDetails = new ServicePayment();
@@ -897,6 +900,14 @@ namespace LP.WSC.Micro.SimReplacement.API
                         Results.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveIMSI].Result;
                         return Results;
                     }
+                    if (NumberDetails.SimReplacement.ReplacementOperation != null && NumberDetails.SimReplacement.ReplacementOperation == ereplacementOperation.eSIM.ToString()) isIntoEsim = true;
+                    //call Summary Api to Get The SimPrice 
+                    SummaryResponse _summary= Summary(MSISDN, isIntoEsim, Regid, out code);
+                    if(code==0 )
+                    {
+                        simPrice = _summary.Price;
+                    }
+
                     if (NumberDetails.SimReplacement.ServesPaymentId != null || NumberDetails.SimReplacement.SkipPayment == true)
                     {
                         if (!(NumberDetails.SimReplacement.SkipPayment==true))
@@ -935,7 +946,8 @@ namespace LP.WSC.Micro.SimReplacement.API
                                 SourceBrand = ActivationService.BrandsEnum.Virgin,
                                 CountryCode = COUNTRY_CODE,
                                 CRMAccountId = UserRegistrationDetails.CustomerID,
-                                PaymentTransactionId = PaymentTransactionId
+                                PaymentTransactionId = PaymentTransactionId,
+                                SimPrice = simPrice
 
                             });
                             if (ActivationResults.IsPassed == true)
@@ -988,7 +1000,9 @@ namespace LP.WSC.Micro.SimReplacement.API
                                     IDNumber = string.Empty,
                                     SourceBrand = ActivationService.BrandsEnum.Virgin,
                                     CountryCode = COUNTRY_CODE,
-                                    CRMAccountId = NumberDetails.CRMAccountID
+                                    CRMAccountId = NumberDetails.CRMAccountID,
+                                    PaymentTransactionId = PaymentTransactionId,
+                                    SimPrice = simPrice
 
                                 });
                                 if (ActivationResults.IsPassed == true)
@@ -1056,6 +1070,9 @@ namespace LP.WSC.Micro.SimReplacement.API
                     return _activationMapedResponseError;
                 case 3:
                     _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NotValidInNobill].Result;
+                    return _activationMapedResponseError;
+                case 12:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.NewIMSIAlreadyActivated].Result;
                     return _activationMapedResponseError;
                 case 13:
                     _activationMapedResponseError = (new ValidationMsg())[ResponseCode.IMSINotValidInNobill].Result;
@@ -1126,8 +1143,29 @@ namespace LP.WSC.Micro.SimReplacement.API
                 case 119:
                     _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidGeoLocation].Result;
                     return _activationMapedResponseError;
+                case 121:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.ActivationNotFound].Result;
+                    return _activationMapedResponseError;
+                case 122:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.MSISDNNotBelongToIDNumber].Result;
+                    return _activationMapedResponseError;
+                case 123:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.IDTypeMismatched].Result;
+                    return _activationMapedResponseError;
+                case 125:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.KithasmorethanoneIMSIorthekitisnotmapped].Result;
+                    return _activationMapedResponseError;
+                case 129:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.SIMReplacementRequestIsAlreadyInProgress].Result;
+                    return _activationMapedResponseError;
                 case 131:
                     _activationMapedResponseError = (new ValidationMsg())[ResponseCode.RestrictedIdType].Result;
+                    return _activationMapedResponseError;
+                case 132:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.InvalidBrand].Result;
+                    return _activationMapedResponseError;
+                case 133:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.TheProvidedSIMIsAlreadyUsed].Result;
                     return _activationMapedResponseError;
                 case 150:
                     _activationMapedResponseError = (new ValidationMsg())[ResponseCode.ExpiredSematiToken].Result;
@@ -1170,6 +1208,9 @@ namespace LP.WSC.Micro.SimReplacement.API
                     return _activationMapedResponseError;
                 case 225:
                     _activationMapedResponseError = (new ValidationMsg())[ResponseCode.AuthenticationMethodExceededTheLimit].Result;
+                    return _activationMapedResponseError;
+                case 237:
+                    _activationMapedResponseError = (new ValidationMsg())[ResponseCode.RejectedrequestYoucannotusetheSIMkitcode].Result;
                     return _activationMapedResponseError;
                 default:
                     _activationMapedResponseError = (new ValidationMsg())[ResponseCode.GeneralErrorFromCAS].Result;

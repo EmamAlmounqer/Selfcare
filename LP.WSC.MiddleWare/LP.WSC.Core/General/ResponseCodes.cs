@@ -2566,6 +2566,44 @@ namespace LP.WSC.Core.General
         [Description("Sim Is Already Blocked.")]
         [WSCEnumAttribute("-7192")]
         SimIsAlreadyBlocked,
+
+        [Description("Activation Not Found For MSISDN .")]
+        [WSCEnumAttribute("-7193")]
+        ActivationNotFound,
+
+        [Description("Invalid Brand.")]
+        [WSCEnumAttribute("-7194")]
+        InvalidBrand,
+
+        [Description("MSISDN Not Belong To IDNumber.")]
+        [WSCEnumAttribute("-7195")]
+        MSISDNNotBelongToIDNumber,
+
+        [Description("ID Type Mismatched.")]
+        [WSCEnumAttribute("-7196")]
+        IDTypeMismatched,
+
+        [Description("Kit has more than one IMSI or the kit is not mapped.")]
+        [WSCEnumAttribute("-7197")]
+        KithasmorethanoneIMSIorthekitisnotmapped,
+
+        [Description("Rejected request, you cannot use the SIM {kit code}.")]
+        [WSCEnumAttribute("-7198")]
+        RejectedrequestYoucannotusetheSIMkitcode,
+
+
+        [Description("New IMSI Already Activated.")]
+        [WSCEnumAttribute("-7199")]
+        NewIMSIAlreadyActivated,
+
+        [Description("The Provided SIM Is Already Used.")]
+        [WSCEnumAttribute("-7200")]
+        TheProvidedSIMIsAlreadyUsed,
+
+        [Description("SIM Replacement Request Is Already In Progress.")]
+        [WSCEnumAttribute("-7201")]
+        SIMReplacementRequestIsAlreadyInProgress,
+
     }
 
     public class ValidationMsg
