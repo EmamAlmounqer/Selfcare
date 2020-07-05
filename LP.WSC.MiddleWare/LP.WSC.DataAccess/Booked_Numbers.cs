@@ -11,7 +11,7 @@ namespace LP.WSC.DataAccess
 {
     using System;
     using System.Collections.Generic;
-
+    
     public partial class Booked_Numbers
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
@@ -25,7 +25,7 @@ namespace LP.WSC.DataAccess
             this.CustomerAdsConsumption = new HashSet<CustomerAdsConsumption>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
         }
-
+    
         public int ID { get; set; }
         public Nullable<int> RegId { get; set; }
         public string BookedNumber { get; set; }
@@ -76,7 +76,7 @@ namespace LP.WSC.DataAccess
         public Nullable<int> DeliveryRequestId { get; set; }
         public bool IsHidden { get; set; }
         public Nullable<int> SimReplacementId { get; set; }
-
+    
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }
         public virtual Booked_Numbers Booked_Numbers1 { get; set; }

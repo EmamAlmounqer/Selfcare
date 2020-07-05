@@ -14,9 +14,18 @@ namespace LP.WSC.DataAccess
     
     public partial class Nationality
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public Nationality()
+        {
+            this.Booked_Numbers = new HashSet<Booked_Numbers>();
+        }
+    
         public int Id { get; set; }
         public string ArabicDescription { get; set; }
         public string EnglishDescription { get; set; }
         public string Key { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
     }
 }

@@ -1117,7 +1117,11 @@ namespace LP.WSC.Micro.GetPlans.API
                         }
 
                         List<int> ZoneIds = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList();
-                        if (Service.ExpiryDate == "0001-01-01T00:00:00Z") Service.ExpiryDate = null;
+                        
+                        foreach (var service in services)
+                        {
+                            if (service.ExpiryDate == "0001-01-01T00:00:00Z") service.ExpiryDate = null;
+                        }
                          RoamingPack = new SubscripedPack
                         {
                             Code = PredefinedPlan.PredefinedPlanNameEn,

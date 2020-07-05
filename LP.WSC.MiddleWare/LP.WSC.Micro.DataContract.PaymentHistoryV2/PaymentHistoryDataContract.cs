@@ -56,7 +56,7 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
         [DataMember]
         public List<GetSpendingTransactions> SpendingTransactions { set; get; }
         [DataMember]
-        public float SpendingAvarage { get; set; }
+        public double SpendingAvarage { get; set; }
     }
     [Serializable]
     [DataContract]
