@@ -10,6 +10,7 @@ using System;
 using System.Configuration;
 using System.Data;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Net;
 using static LP.WSC.Micro.InAppChat.API.Utilities;
 
@@ -17,7 +18,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
 {
     internal class InAppChatOperation : OperationBase
     {
-        private static string _ChatBasePath = ConfigurationManager.AppSettings["ChatBasePath"] ;
+        private static string _ChatBasePath = ConfigurationManager.AppSettings["ChatBasePath"];
         private static string _RefreshChatAPIURL = ConfigurationManager.AppSettings["RefreshChatAPIURL"];
         private static string _DeleteSessionAPIURL = ConfigurationManager.AppSettings["DeleteSessionAPIURL"];
         private static string _CacheHost = ConfigurationManager.AppSettings["CacheHost"];
@@ -29,96 +30,118 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
         {
         }
 
-        public RequestChatResponse RequestChat(string nickname,string firstname, string lastname, string subject,string emailAddress, string userDataKey1, string userDataValue1,
+        public RequestChatResponse RequestChat(string nickname, string firstname, string lastname, string subject, string emailAddress, string userDataKey1, string userDataValue1,
                                                string userDataKey2, string userDataValue2)
         {
-            string NewSessionId = HttpClientContext.Get("APISessionId").ToString();
             RequestChatResponse requestChatData = new RequestChatResponse();
-            var user = new Registration();
-
-            if (string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")))
+            int regId = -1;
+            try
             {
-                requestChatData.Response = validationMsg[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
-                return requestChatData;
-            }
-
-            using (WSCEntities db = new WSCEntities())
-            {
-                ClientContext.APISessionId(NewSessionId);
-                if (ClientContext.Instance == null)
-                    ClientContext.Instance = new APISession();
-                string deviceId = string.Empty;
-                deviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
-                //ClientContext.Instance.Add("DeviceID", deviceId);
-                user = db.Registration.Where(z => z.DeviceId.Equals(deviceId, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
-                if (user == null)
+                string Email = null;
+                if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
                 {
-                    requestChatData.Response = validationMsg[ResponseCode.InvalidVirginUser].Result;
+                    Email = ClientContext.Instance["Email"];
+                }
+                else if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                {
+                    regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                }
+                else
+                {
+                    requestChatData.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                     return requestChatData;
                 }
-            }
 
-            ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
-            var requestChatResult = new RequestChatResponse();
-            var requsetChatClient = new RestClient(_ChatBasePath);
-            var requsetChatRequest = new RestRequest(Method.POST);
-            requsetChatRequest.AddHeader("Content-Type", "application/x-www-form-urlencoded");
-            requsetChatRequest.AddParameter("firstname", firstname);
-            requsetChatRequest.AddParameter("lastname", lastname);
-            requsetChatRequest.AddParameter("nickname", string.IsNullOrWhiteSpace(nickname) ? firstname + " " + lastname : nickname);
-            requsetChatRequest.AddParameter("subject", subject);
-            requsetChatRequest.AddParameter("emailAddress", emailAddress);
-            requsetChatRequest.AddParameter("userDataKey1", userDataKey1);
-            requsetChatRequest.AddParameter("userDataValue1", userDataValue1);
-            requsetChatRequest.AddParameter("userDataKey2", userDataKey2);
-            requsetChatRequest.AddParameter("userDataValue2", userDataValue2);
-            IRestResponse requsetChatResponse = requsetChatClient.Execute(requsetChatRequest);
-            if (requsetChatResponse.IsSuccessful)
-            {
-                requestChatResult = Newtonsoft.Json.JsonConvert.DeserializeObject<RequestChatResponse>(requsetChatResponse.Content);
-                var _CacheData = new InAppChatData()
+                string email = Email;
+                using (WSCEntities db = new WSCEntities())
                 {
-                    userID= requestChatResult.userId,
-                    chatSessionId = requestChatResult.chatId,
-                    alias = requestChatResult.alias,
-                    email = user.Email,
-                    msgIndex = requestChatResult.nextPosition,
-                    nextRefreshTimestamp = DateTime.Now.AddMinutes(1),
-                    secureKey = requestChatResult.secureKey,
-                };
-                SetCacheUsingRedis(_CacheHost, _Cachekey, _CacheData);
-                requestChatResult.Response.IsSuccess = true;
+
+                    var user = db.Registration.Where(z => (z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) || z.ID == regId) && z.IsActive == true).FirstOrDefault();
+                    if (user == null)
+                    {
+                        requestChatData.Response = validationMsg[ResponseCode.InvalidVirginUser].Result;
+                        return requestChatData;
+                    }
+
+                    ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
+                    var requestChatResult = new RequestChatResponse();
+                    var requsetChatClient = new RestClient(_ChatBasePath);
+                    var requsetChatRequest = new RestRequest(Method.POST);
+                    requsetChatRequest.AddHeader("Content-Type", "application/x-www-form-urlencoded");
+                    requsetChatRequest.AddParameter("firstname", firstname);
+                    requsetChatRequest.AddParameter("lastname", lastname);
+                    requsetChatRequest.AddParameter("nickname", string.IsNullOrWhiteSpace(nickname) ? firstname + " " + lastname : nickname);
+                    requsetChatRequest.AddParameter("subject", subject);
+                    requsetChatRequest.AddParameter("emailAddress", emailAddress);
+                    requsetChatRequest.AddParameter("userDataKey1", userDataKey1);
+                    requsetChatRequest.AddParameter("userDataValue1", userDataValue1);
+                    requsetChatRequest.AddParameter("userDataKey2", userDataKey2);
+                    requsetChatRequest.AddParameter("userDataValue2", userDataValue2);
+                    IRestResponse requsetChatResponse = requsetChatClient.Execute(requsetChatRequest);
+                    if (requsetChatResponse.IsSuccessful)
+                    {
+                        requestChatResult = Newtonsoft.Json.JsonConvert.DeserializeObject<RequestChatResponse>(requsetChatResponse.Content);
+                        var _CacheData = new InAppChatData()
+                        {
+                            userID = requestChatResult.userId,
+                            chatSessionId = requestChatResult.chatId,
+                            alias = requestChatResult.alias,
+                            email = user.Email,
+                            msgIndex = requestChatResult.nextPosition,
+                            nextRefreshTimestamp = DateTime.Now.AddMinutes(1),
+                            secureKey = requestChatResult.secureKey,
+                        };
+                        SetCacheUsingRedis(_CacheHost, _Cachekey, _CacheData);
+                        requestChatResult.Response.IsSuccess = true;
+                    }
+                    else
+                    {
+                        requestChatResult = new RequestChatResponse();
+                        requestChatResult.Response = validationMsg[ResponseCode.FAILED].Result;
+                    }
+                    return requestChatResult;
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                requestChatData.Response = validationMsg[ResponseCode.FAILED].Result;
+                return requestChatData;
+            }
+        }
+
+        internal RefreshChatResponse RefreshChat(string userId, string secureKey, string alias, string chatId, int? transcriptPosition, string message)
+        {
+           
+            RefreshChatResponse refreshChatData = new RefreshChatResponse();
+            var user = new Registration();
+            int regId = -1;
+            string Email = null;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+            }
+            else if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             else
             {
-                requestChatResult = new RequestChatResponse();
-            }
-            return requestChatResult;
-        }
-
-        internal RefreshChatResponse RefreshChat(string userId, string secureKey, string alias,string chatId, int? transcriptPosition, string message)
-        {
-            string NewSessionId = HttpClientContext.Get("APISessionId").ToString();
-            RefreshChatResponse refreshChatData = new RefreshChatResponse();
-            var user = new Registration();
-
-            if (string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")))
-            {
-                refreshChatData.Response = validationMsg[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
+                refreshChatData.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return refreshChatData;
             }
 
             using (WSCEntities db = new WSCEntities())
             {
-                var deviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
-                user = db.Registration.Where(z => z.DeviceId.Equals(deviceId, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
+                user = db.Registration.Where(z => (z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase) || z.ID == regId) && z.IsActive == true).FirstOrDefault();
+
             }
             string _chatId = string.Empty;
             if (string.IsNullOrWhiteSpace(chatId))
             {
                 var _Cache = GetCacheUsingRedis(_CacheHost, _Cachekey);
                 var _selectedChat = _Cache.Values.Where(x => x.userID == userId).FirstOrDefault();
-            
+
                 _chatId = _selectedChat.chatSessionId;
             }
             else
@@ -127,7 +150,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             }
 
             ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
-            var RefreshPath = _ChatBasePath+ _chatId+ _RefreshChatAPIURL;
+            var RefreshPath = _ChatBasePath + _chatId + _RefreshChatAPIURL;
             var refreshChatResult = new RefreshChatResponse();
             var refreshChatClient = new RestClient(RefreshPath);
             var refreshChatRequest = new RestRequest(Method.POST);
@@ -138,7 +161,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             refreshChatRequest.AddParameter("transcriptPosition", transcriptPosition);
             refreshChatRequest.AddParameter("message", message);
             IRestResponse refreshChatResponse = refreshChatClient.Execute(refreshChatRequest);
-          
+
             if (refreshChatResponse.IsSuccessful)
             {
                 refreshChatResult = Newtonsoft.Json.JsonConvert.DeserializeObject<RefreshChatResponse>(refreshChatResponse.Content);
@@ -157,8 +180,8 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             }
             else
             {
-
                 refreshChatResult = new RefreshChatResponse();
+                refreshChatResult.Response = validationMsg[ResponseCode.FAILED].Result;
             }
             return refreshChatResult;
         }
@@ -187,7 +210,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
             disconnectRequest.AddParameter("alias", alias);
             IRestResponse DisconnectChatResponse = disconnectClient.Execute(disconnectRequest);
 
-                        
+
             if (DisconnectChatResponse.IsSuccessful)
             {
                 disconnectChatResult = Newtonsoft.Json.JsonConvert.DeserializeObject<DisconnectResponse>(DisconnectChatResponse.Content);

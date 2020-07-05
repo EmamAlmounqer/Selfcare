@@ -121,7 +121,7 @@ namespace LP.WSC.Micro.InAppChat.WinServices
                                         {
                                             entryFromCache.msgIndex = newIndex;
                                         }
-                                        SendNewNotification(entryFromCache);
+                                        SendNewNotification(entryFromCache, isEnded);
                                     }
 
                                     if (isEnded)
@@ -175,18 +175,18 @@ namespace LP.WSC.Micro.InAppChat.WinServices
             }
         }
 
-        private void SendNewNotification(InAppChatData item)
+        private void SendNewNotification(InAppChatData item, bool isEnded)
         {
             try
             {
                 NotificationIntegration notificationIntegration = new NotificationIntegration();
-                notificationIntegration.CallNotification("TrackChat", item.email ?? "");
                 PostEventData postEventData = new PostEventData();
                 postEventData.EventParam.Add(new EventParam { Name = "UserId", Value = item.userID });
                 postEventData.EventParam.Add(new EventParam { Name = "ChatId", Value = item.chatSessionId });
                 postEventData.EventParam.Add(new EventParam { Name = "MessageIndex", Value = item.msgIndex.ToString() });
+                var _responseStatusCode = isEnded ? "SessionEnded" : "NewMessage";
                 Task.Run(async () =>
-                 await notificationIntegration.CallNotification("TrackChat", postEventData, item.email ?? ""));
+                 await notificationIntegration.CallNotification("TrackChat", postEventData, item.email ?? "", _responseStatusCode));
             }
             catch (Exception ex)
             {
@@ -237,7 +237,7 @@ namespace LP.WSC.Micro.InAppChat.WinServices
                     refreshChatResult = Newtonsoft.Json.JsonConvert.DeserializeObject<RefreshChatResponse>(refreshChatResponse.Content);
                     newIndex = refreshChatResult.nextPosition;
                     isEnded = refreshChatResult.chatEnded;
-                    if (newIndex != item.msgIndex && newIndex > item.msgIndex)
+                    if ((newIndex != item.msgIndex && newIndex > item.msgIndex) || isEnded)
                     {
                         return true;
                     }
