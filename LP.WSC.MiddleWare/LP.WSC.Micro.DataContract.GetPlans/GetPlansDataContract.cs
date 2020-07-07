@@ -228,7 +228,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool canBoost { get; set; }
         [DataMember]
         public string FetchTime { get; set; }
-       
+
     }
 
     [Serializable]
@@ -269,7 +269,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string PackName { get; set; }
         [DataMember]
         public NextPlansRenewalDetails NextPlansRenewalDetails { get; set; }
-       
+
 
     }
 
@@ -284,6 +284,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public SubscripedPacks international { set; get; }
         [DataMember]
         public SubscripedPacks roaming { set; get; }
+        [DataMember]
+        public List<SubscriptionPlanV2> ContentServices { set; get; }
 
     }
 
@@ -399,7 +401,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
     [Serializable]
     [DataContract]
-    public class NextPlansRenewalDetails 
+    public class NextPlansRenewalDetails
     {
         [DataMember]
         public string RenewalDate { get; set; }
@@ -407,7 +409,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal PackagePrice { get; set; }
         [DataMember]
         public bool IsPlanPaused { get; set; }
-       
+
 
 
     }
@@ -608,5 +610,37 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class GetContentSubscriptionStatusResponse : ReturnResponse
+    {
+        [DataMember]
+        public string Status { get; set; }
+        [DataMember]
+        public string ExpiryDate { get; set; }
+        [DataMember]
+        public int DaysOfTrailLeft { get; set; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class StopSubscriptionRenewalResponse : ReturnResponse
+    {
+
+
+    }
+
+    //[Serializable]
+    //[DataContract]
+    //public class ContentServices
+    //{
+    //    [DataMember]
+    //    public List<SubscriptionPlanV2> SubscriptionPlans { set; get; }
+       
+
+
+    //}
 
 }

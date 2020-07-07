@@ -324,7 +324,6 @@
         <AssociationConnector Association="WSCModel.FK_WSCAPIRoles_WSCAPIUsers" />
         <AssociationConnector Association="WSCModel.CourierProvince" />
         <AssociationConnector Association="WSCModel.AccessTypeOptions" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_SimReplacement" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
