@@ -219,7 +219,7 @@ namespace LP.WSC.Micro.GetPlans.API
         }
 
 
-        public AvailablePlansByProductCodeResponse GetAvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan ,string MSISDN)
+        public AvailablePlansByProductCodeResponse GetAvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN)
         {
             AvailablePlansByProductCodeResponse Response = new AvailablePlansByProductCodeResponse();
             string Email = null;
@@ -231,7 +231,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Response.AvailablePlansWithPackagesPricing = getPlansObj.GetAvailablePlansByProductCodeAsync(productCodes, includeVanityPlan, regId, serviceTypes,MSISDN, out responseCode);
+            Response.AvailablePlansWithPackagesPricing = getPlansObj.GetAvailablePlansByProductCodeAsync(productCodes, includeVanityPlan, regId, serviceTypes, MSISDN, out responseCode);
             if (responseCode == "-1")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
@@ -299,6 +299,60 @@ namespace LP.WSC.Micro.GetPlans.API
                     client.RetryRenewal(MSISDN);
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Response;
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return Response;
+                }
+            }
+        }
+
+        public StopSubscriptionRenewalResponse StopSubscriptionRenewal(string MSISDN, int SubscriptionId)
+        {
+            StopSubscriptionRenewalResponse Response = new StopSubscriptionRenewalResponse();
+            Core.POPlanServices.ResultCode resultCode;
+            string Email = string.Empty;
+            int regId;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            if (!string.IsNullOrEmpty(MSISDN))
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            else
+            {
+                if (ClientContext.Instance != null && ClientContext.Instance["BookedNumber"] != null)
+                {
+                    MSISDN = ClientContext.Instance["BookedNumber"].Trim();
+                }
+            }
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                if (bookedNumber != null)
+                {
+                    POPlanServices client = new POPlanServices();
+                    client.ManageSubscription(new ManageSubscriptionRequest() { MSISDN = MSISDN, SubscriptionAction = eSubscriptionAction.Pause, SubscriptionID = SubscriptionId }, out resultCode);
+                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Response;
+                    }
+                    else
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ChangeCustomerSubscription", "MSISDN=" + MSISDN + ",serviceTypes=" + SubscriptionId + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                        return Response;
+                    }
+
                 }
                 else
                 {

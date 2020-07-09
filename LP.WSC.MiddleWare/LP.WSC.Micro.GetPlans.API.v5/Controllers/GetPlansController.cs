@@ -614,10 +614,10 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        //returnParam = opration.GetCurrentPlans(MSISDN);
+                        returnParam = opration.StopSubscriptionRenewal(MSISDN, SubscriptionId);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "StopSubscriptionRenewal");
-                        returnParam.Response.Code = 8;
+                        //returnParam.Response.Code = 8;
                         //    return returnParam;
                     }
                 }

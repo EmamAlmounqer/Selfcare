@@ -31,6 +31,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool isBooster { get; set; }
         [DataMember]
         public string ServiceStatus { get; set; }
+        [DataMember]
+        public int Commitment { get; set; }
+        
 
         public SubscribedPlan()
         {

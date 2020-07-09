@@ -195,6 +195,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             DataHistory.SMSHistory = new List<GetSMSHistory_Result>();
 
 
+
             System.Threading.Tasks.Task.WaitAll(new System.Threading.Tasks.Task[] {
                 //System.Threading.Tasks.Task.Factory.StartNew(() => {if(_includeLocalCalls){ using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.LocalCalls = db.Database.SqlQuery<GetLocalCalls_Result>("exec GetLocalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } } }),
                 //System.Threading.Tasks.Task.Factory.StartNew(() => {if(_includeInternationalCalls){ using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.InitCalls = db.Database.SqlQuery<GetInternationalCalls_Result>("exec GetInternationalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE  ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } }}),

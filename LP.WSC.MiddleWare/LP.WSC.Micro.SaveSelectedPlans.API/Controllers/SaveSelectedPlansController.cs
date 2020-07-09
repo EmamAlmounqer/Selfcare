@@ -319,6 +319,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                 }
             }
         }
+
         [Route("Renewal")]
         [HttpPut]
         public SaveSelectedPlanResponse SetRenewal(string SubscriptionID)
@@ -394,6 +395,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                 }
             }
         }
+
         [Route("Renewal")]
         [HttpDelete]
         public SaveSelectedPlanResponse DeleteRenewal(string SubscriptionID)
@@ -473,9 +475,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
         [HttpGet]
         public CartItemsCountResponse CartItemsCount()
         {
-            
+
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> {  };
+            var param = new Dictionary<string, object> { };
 
             CartItemsCountResponse returnParam = new CartItemsCountResponse();
             WebAPIResponse faildresponse;

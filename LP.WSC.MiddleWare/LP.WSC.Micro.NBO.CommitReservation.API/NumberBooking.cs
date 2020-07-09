@@ -481,6 +481,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
 
                 HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
                 HttpClientContext.Add("plans", param);
+                HttpClientContext.Add("ResponseCode", "Family_Father");
 
                 List<EventParam> paramFamily = new List<EventParam>();
                 paramFamily.Add(new EventParam { Name = "RT7_Data", Value = data });
