@@ -903,7 +903,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         Cateogry = vanity.VanitLevel,
                         Price = vanity.Price,
                         PriceWithoutPlan = vanity.PriceWithoutPlan,
-                        SimPrice = IsEsim ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : vanity.PriceWithoutPlan - vanity.Price,
+                        SimPrice = IsEsim ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"])+ vanity.PriceWithoutPlan - vanity.Price : vanity.PriceWithoutPlan - vanity.Price,
                         IsMNP = number.IsMNP,
                         IsEsim = IsEsim
                     };

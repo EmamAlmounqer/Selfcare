@@ -14,8 +14,17 @@ namespace LP.WSC.DataAccess
     
     public partial class IDType
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public IDType()
+        {
+            this.Booked_Numbers = new HashSet<Booked_Numbers>();
+        }
+    
         public int Id { get; set; }
         public string ArabicDescription { get; set; }
         public string EnglishDescription { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
     }
 }

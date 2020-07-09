@@ -723,9 +723,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             code = 0;
             return GetSearchHistoryResponseobj;
         }
-
-
-
+        
         public AvailableInternationalPack GetPreDefinedPlans(string process, string ProductCode, out string responseCode)
         {
             Core.ExternalProductAPIs.ExternalProductAPIsClient clientExternal = new Core.ExternalProductAPIs.ExternalProductAPIsClient();

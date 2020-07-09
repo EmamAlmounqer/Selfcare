@@ -51,6 +51,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                     Response.SpendingTransactions.Add(new DataContract.PaymentHistoryV2.GetSpendingTransactions { Amount = trans.Amount * -1, SpendingEventDatetime = trans.Datetime, SpendingEventType = trans.ServiceType });
                 }
             }
+            Response.SpendingAvarage = transactions.SpendingAverage;
             Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return Response;
         }

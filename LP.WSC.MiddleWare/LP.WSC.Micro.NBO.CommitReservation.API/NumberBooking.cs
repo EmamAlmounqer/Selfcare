@@ -481,6 +481,21 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
 
                 HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
                 HttpClientContext.Add("plans", param);
+
+                List<EventParam> paramFamily = new List<EventParam>();
+                paramFamily.Add(new EventParam { Name = "RT7_Data", Value = data });
+                paramFamily.Add(new EventParam { Name = "RT7_International_Min", Value = voice_INT });
+                paramFamily.Add(new EventParam { Name = "RT7_Local_Min", Value = voice_LCL });
+                paramFamily.Add(new EventParam { Name = "DevicePrice", Value = DevicePrice.ToString() });
+                paramFamily.Add(new EventParam { Name = "DATA_SOCIAL", Value = data_SOCIAL });
+                paramFamily.Add(new EventParam { Name = "Allowance", Value = Allowance });
+                paramFamily.Add(new EventParam { Name = "TagName", Value = booked_numbers.TagName });
+                paramFamily.Add(new EventParam { Name = "TotalAmount", Value = totalamount.ToString() });
+                paramFamily.Add(new EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
+                paramFamily.Add(new EventParam { Name = "Premium_MSISDN_Price", Value = price });
+
+                NotificationEngine notification = new NotificationEngine();
+                notification.CallNotification("Number/commitReservation", booked_numbers.Email, new PostEventData() { EventParam = paramFamily }, "Family_Child").GetAwaiter().GetResult();
             }
             else
             {

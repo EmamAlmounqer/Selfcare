@@ -241,7 +241,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 List<EventParam> parameterList = new List<EventParam>();
                                 parameterList = new List<EventParam>();
                                 parameterList.Add(new EventParam() { Name = "ThresholdValue", Value = PromoDetails.MinimumThresholdBalance.ToString() });
-                                parameterList.Add(new EventParam() { Name = "Amount", Value = Amount.ToString() });
+                                parameterList.Add(new EventParam() { Name = "NobillNotificationRechargeAmount", Value = Amount.ToString() });
                                 notification.CallNotification("AutoRechargeDetails/SetAutoRechargeDetails", MSISDN, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
                                 return true;
 
