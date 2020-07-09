@@ -2603,6 +2603,10 @@ namespace LP.WSC.Core.General
         [Description("SIM Replacement Request Is Already In Progress.")]
         [WSCEnumAttribute("-7201")]
         SIMReplacementRequestIsAlreadyInProgress,
+        
+        [Description("Use Device Cache.")]
+        [WSCEnumAttribute("7200")]
+        UseDeviceCache,
 
     }
 

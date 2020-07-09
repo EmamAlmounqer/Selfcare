@@ -419,4 +419,10 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
         public string Type { set; get; }
         public double Size { set; get; }
     }
+    [Serializable]
+    [DataContract]
+    public class CacheModel {
+        public GetCountryRatesResponse GetCountryRatesResponse { get; set; }
+        public DateTime CacheTimestamp { get; set; }
+    }
 }
