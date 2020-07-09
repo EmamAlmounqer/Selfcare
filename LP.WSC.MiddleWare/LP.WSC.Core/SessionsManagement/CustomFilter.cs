@@ -343,6 +343,10 @@ namespace LP.WSC.Core.SessionsManagement
                 }
             }
 
+            if (filterContext.Request.Headers.Contains("If-Modified-Since"))
+            {
+                HttpClientContext.Add("If-Modified-Since", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "If-Modified-Since").Value.FirstOrDefault());
+            }
 
             //ClientContext.SetAuthInfo(auth);
 
