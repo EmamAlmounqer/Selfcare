@@ -1274,24 +1274,32 @@ namespace LP.WSC.Micro.Family
                                 {
                                     bookedNumberDetails.CRMAccountID = db.Registration.FirstOrDefault(x => x.ID == MainAccountRegId).AccountNumber;
                                 }
-                                CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = bookedNumberDetails.Registration.CustomerID, AccountNo = bookedNumberDetails.CRMAccountID, Action_Level = (int)Action_Level.Account });
-                                if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))
+                                //CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = bookedNumberDetails.Registration.CustomerID, AccountNo = bookedNumberDetails.CRMAccountID, Action_Level = (int)Action_Level.Account });
+                                //if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))
+                                //{
+                                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation, in RegisterByMSISDN API , Email=" + bookedNumberDetails.Email, "ErrorCode: " + DeleteCusomer.StatusCode + " message: " + DeleteCusomer.Status, DeleteCusomer.Data);
+                                //    Results.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                                //    return Results;
+                                //}
+
+                                //AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { EmailAddress = NewEmail, ContactID = Convert.ToInt32(bookedNumberDetails.Registration.CustomerID) });
+
+
+                                //if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
+                                //{
+                                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccount, in Register API , Email=" + NewEmail, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
+                                //    throw new ApplicationException();
+                                //}
+
+                                UpdateNewEmailResponse UdateEmail = CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest() { contactid = bookedNumberDetails.Registration.CustomerID, accountno = bookedNumberDetails.CRMAccountID,oldemail= bookedNumberDetails.Email,newemail= NewEmail, Action_Level = (int)Action_Level.Account });
+                                if (UdateEmail.StatusCode != (int)CRMEnums.CRM_Response.Success /*|| UdateEmail.Data == null || string.IsNullOrEmpty(UdateEmail.Data.ContactId)*/)
                                 {
-                                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation, in RegisterByMSISDN API , Email=" + bookedNumberDetails.Email, "ErrorCode: " + DeleteCusomer.StatusCode + " message: " + DeleteCusomer.Status, DeleteCusomer.Data);
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation, in RegisterByMSISDN API , Email=" + bookedNumberDetails.Email, "ErrorCode: " + UdateEmail.StatusCode + " message: " + UdateEmail.Status, UdateEmail.Data);
                                     Results.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
                                     return Results;
                                 }
 
-                                AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { EmailAddress = NewEmail, ContactID = Convert.ToInt32(bookedNumberDetails.Registration.CustomerID) });
-
-
-                                if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
-                                {
-                                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccount, in Register API , Email=" + NewEmail, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
-                                    throw new ApplicationException();
-                                }
-
-                                bookedNumberDetails.CRMAccountID = AddAccounts.Data.AccountNo;
+                                //bookedNumberDetails.CRMAccountID = AddAccounts.Data.AccountNo;
                             }
 
                             //-------------------------Modify the Allowance with the New Registration---------------------------------------
@@ -1336,25 +1344,33 @@ namespace LP.WSC.Micro.Family
                             //-------------------------modify CRM Account Number -------------------
                             if (bookedNumberDetails.ReservationStatus == (int)ReservationType.commit )
                             {
-                               
-                                CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = bookedNumberDetails.Registration.CustomerID, AccountNo = bookedNumberDetails.CRMAccountID, Action_Level = (int)Action_Level.Account });
-                                if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))
+
+                                //CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = bookedNumberDetails.Registration.CustomerID, AccountNo = bookedNumberDetails.CRMAccountID, Action_Level = (int)Action_Level.Account });
+                                //if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))
+                                //{
+                                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation, in RegisterByMSISDN API , Email=" + bookedNumberDetails.Email, "ErrorCode: " + DeleteCusomer.StatusCode + " message: " + DeleteCusomer.Status, DeleteCusomer.Data);
+                                //    Results.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                                //    return Results;
+                                //}
+
+                                //AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { EmailAddress = NewEmail, ContactID = Convert.ToInt32(bookedNumberDetails.Registration.CustomerID) });
+
+
+                                //if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
+                                //{
+                                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccount, in Register API , Email=" + NewEmail, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
+                                //    throw new ApplicationException();
+                                //}
+
+                                //bookedNumberDetails.CRMAccountID = AddAccounts.Data.AccountNo;
+
+                                UpdateNewEmailResponse UdateEmail = CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest() { contactid = bookedNumberDetails.Registration.CustomerID, accountno = bookedNumberDetails.CRMAccountID, oldemail = bookedNumberDetails.Email, newemail = NewEmail, Action_Level = (int)Action_Level.Account });
+                                if (UdateEmail.StatusCode != (int)CRMEnums.CRM_Response.Success /*|| UdateEmail.Data == null || string.IsNullOrEmpty(UdateEmail.Data.ContactId)*/)
                                 {
-                                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation, in RegisterByMSISDN API , Email=" + bookedNumberDetails.Email, "ErrorCode: " + DeleteCusomer.StatusCode + " message: " + DeleteCusomer.Status, DeleteCusomer.Data);
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation, in RegisterByMSISDN API , Email=" + bookedNumberDetails.Email, "ErrorCode: " + UdateEmail.StatusCode + " message: " + UdateEmail.Status, UdateEmail.Data);
                                     Results.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
                                     return Results;
                                 }
-
-                                AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { EmailAddress = NewEmail, ContactID = Convert.ToInt32(bookedNumberDetails.Registration.CustomerID) });
-
-
-                                if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
-                                {
-                                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccount, in Register API , Email=" + NewEmail, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
-                                    throw new ApplicationException();
-                                }
-
-                                bookedNumberDetails.CRMAccountID = AddAccounts.Data.AccountNo;
                             }
                             bookedNumberDetails.IsPrimary = false;
                             bookedNumberDetails.Email = MainAccountDetails.Email;

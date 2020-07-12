@@ -364,6 +364,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
         public GetContentSubscriptionStatusResponse GetContentSubscriptionStatus(string MSISDN, string ServiceType)
         {
+            LP.WSC.Core.POPlanServices.eServiceType eserviceType = new Core.POPlanServices.eServiceType();
             GetContentSubscriptionStatusResponse Response = new GetContentSubscriptionStatusResponse();
             Core.POPlanServices.ResultCode resultCode;
             string Email = string.Empty;
@@ -387,17 +388,38 @@ namespace LP.WSC.Micro.GetPlans.API
                     MSISDN = ClientContext.Instance["BookedNumber"].Trim();
                 }
             }
+            int intServiceType = Convert.ToInt16(ServiceType);
 
+            eserviceType = (LP.WSC.Core.POPlanServices.eServiceType)intServiceType;
+
+         
+            LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatus = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
             using (WSCEntities db = new WSCEntities())
             {
                 var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 if (bookedNumber != null)
                 {
                     POPlanServices client = new POPlanServices();
-                    client.GetContentSubscriptionStatus(MSISDN, ServiceType, out resultCode);
+                    contentSubscriptionStatus = client.GetContentSubscriptionStatus(MSISDN, eserviceType, out resultCode);
                     if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                     {
                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        Response.Status = contentSubscriptionStatus.Status.ToString();
+                        Response.ExpiryDate = contentSubscriptionStatus.ExpiryDate.ToString();
+
+
+                        if (contentSubscriptionStatus.SubscriptionDate == null || contentSubscriptionStatus.ExpiryDate == null)
+                        {
+                            Response.DaysOfTrailLeft = 30;
+                        }
+                        else
+                        {
+                            DateTime DateOfExpiryDate = (DateTime)contentSubscriptionStatus.ExpiryDate;
+                            DateTime DateOfSubscriptionDate = (DateTime)contentSubscriptionStatus.SubscriptionDate;
+                            Response.DaysOfTrailLeft = Convert.ToInt32((DateOfExpiryDate.Date - DateOfSubscriptionDate.Date).TotalDays);
+                        }
+
+
                         return Response;
                     }
                     else
@@ -415,5 +437,6 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
             }
         }
+
     }
 }

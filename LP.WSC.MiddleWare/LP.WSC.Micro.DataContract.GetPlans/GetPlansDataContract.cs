@@ -89,6 +89,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool PausedRenewal { get; set; }
         [DataMember]
         public bool canBoost { get; set; }
+        [DataMember]
+        public int Commitment { get; set; }
 
     }
     [Serializable]

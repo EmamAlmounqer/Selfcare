@@ -1528,6 +1528,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                                 purchasablePlan.Unit = "milliseconds";
                             }
+                            purchasablePlan.Commitment = 1;
                             plans.Add(purchasablePlan);
                         }
                     }

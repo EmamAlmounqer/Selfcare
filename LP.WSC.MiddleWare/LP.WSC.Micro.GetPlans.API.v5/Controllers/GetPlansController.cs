@@ -691,7 +691,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.GetCurrentPlans(MSISDN);
+                        returnParam = opration.GetContentSubscriptionStatus(MSISDN, ServiceType);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetContentSubscriptionStatus");
                         //returnParam.Status = "TrialPeriod";
