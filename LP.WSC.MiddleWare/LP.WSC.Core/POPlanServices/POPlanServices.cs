@@ -1386,6 +1386,30 @@ namespace LP.WSC.Core.POPlanServices
             }
             return product;
         }
+
+        public LP.WSC.Core.POPlanServices.ContentSubscriptionStatus GetContentSubscriptionStatus(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    client.GetContentSubscriptionStatus(msisdn, serviceType);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ManageSubscription", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ManageSubscription", "", ex);
+            }
+            return false;
+        }
     }
 
 }

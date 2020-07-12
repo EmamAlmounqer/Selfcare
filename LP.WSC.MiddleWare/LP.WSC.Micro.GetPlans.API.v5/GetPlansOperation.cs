@@ -348,7 +348,61 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     else
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ChangeCustomerSubscription", "MSISDN=" + MSISDN + ",serviceTypes=" + SubscriptionId + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-StopSubscriptionRenewal", "MSISDN=" + MSISDN + ",serviceTypes=" + SubscriptionId + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                        return Response;
+                    }
+
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return Response;
+                }
+            }
+        }
+
+        public GetContentSubscriptionStatusResponse GetContentSubscriptionStatus(string MSISDN, string ServiceType)
+        {
+            GetContentSubscriptionStatusResponse Response = new GetContentSubscriptionStatusResponse();
+            Core.POPlanServices.ResultCode resultCode;
+            string Email = string.Empty;
+            int regId;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            if (!string.IsNullOrEmpty(MSISDN))
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            else
+            {
+                if (ClientContext.Instance != null && ClientContext.Instance["BookedNumber"] != null)
+                {
+                    MSISDN = ClientContext.Instance["BookedNumber"].Trim();
+                }
+            }
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                if (bookedNumber != null)
+                {
+                    POPlanServices client = new POPlanServices();
+                    client.GetContentSubscriptionStatus(MSISDN, ServiceType, out resultCode);
+                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Response;
+                    }
+                    else
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetContentSubscriptionStatus", "MSISDN=" + MSISDN + ",serviceTypes=" + ServiceType + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
                         Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                         return Response;
                     }

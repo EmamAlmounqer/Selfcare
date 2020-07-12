@@ -691,13 +691,13 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        //returnParam = opration.GetCurrentPlans(MSISDN);
+                        returnParam = opration.GetCurrentPlans(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetContentSubscriptionStatus");
-                        returnParam.Status = "TrialPeriod";
-                        returnParam.ExpiryDate = DateTime.Now.ToWSCFormat();
-                        returnParam.DaysOfTrailLeft = 30;
-                        returnParam.Response.Code = 8;
+                        //returnParam.Status = "TrialPeriod";
+                        //returnParam.ExpiryDate = DateTime.Now.ToWSCFormat();
+                        //returnParam.DaysOfTrailLeft = 30;
+                        //returnParam.Response.Code = 8;
                         // return returnParam;
                     }
                 }

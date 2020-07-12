@@ -3789,6 +3789,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionBenefit> PromotionsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProviderCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RoamingRateTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4116,6 +4119,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.PromotionsField, value) != true)) {
                     this.PromotionsField = value;
                     this.RaisePropertyChanged("Promotions");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ProviderCode {
+            get {
+                return this.ProviderCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProviderCodeField, value) != true)) {
+                    this.ProviderCodeField = value;
+                    this.RaisePropertyChanged("ProviderCode");
                 }
             }
         }
@@ -5275,6 +5291,125 @@ namespace LP.WSC.Core.POPlanServices {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ContentSubscriptionStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class ContentSubscriptionStatus : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.eServiceType ServiceProviderField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.eContentSubscriptionStatus StatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> SubscriptionDateField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> ExpiryDate {
+            get {
+                return this.ExpiryDateField;
+            }
+            set {
+                if ((this.ExpiryDateField.Equals(value) != true)) {
+                    this.ExpiryDateField = value;
+                    this.RaisePropertyChanged("ExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.eServiceType ServiceProvider {
+            get {
+                return this.ServiceProviderField;
+            }
+            set {
+                if ((this.ServiceProviderField.Equals(value) != true)) {
+                    this.ServiceProviderField = value;
+                    this.RaisePropertyChanged("ServiceProvider");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.eContentSubscriptionStatus Status {
+            get {
+                return this.StatusField;
+            }
+            set {
+                if ((this.StatusField.Equals(value) != true)) {
+                    this.StatusField = value;
+                    this.RaisePropertyChanged("Status");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> SubscriptionDate {
+            get {
+                return this.SubscriptionDateField;
+            }
+            set {
+                if ((this.SubscriptionDateField.Equals(value) != true)) {
+                    this.SubscriptionDateField = value;
+                    this.RaisePropertyChanged("SubscriptionDate");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="eContentSubscriptionStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum eContentSubscriptionStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NA = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NoAccount = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FreeSubscription = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TrialPeriod = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PaidSubscription = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CurrentSubscription = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UndeterminedSubscription = 6,
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="POPlanServices.IPlanService")]
     public interface IPlanService {
@@ -5660,6 +5795,13 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerInfo", ReplyAction="http://tempuri.org/IPlanService/GetCustomerInfoResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SRECustomerInfo> GetCustomerInfoAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetContentSubscriptionStatus", ReplyAction="http://tempuri.org/IPlanService/GetContentSubscriptionStatusResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.SRECustomerInfo), Action="http://tempuri.org/IPlanService/GetContentSubscriptionStatusSRECustomerInfoFault", Name="SRECustomerInfo", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+        LP.WSC.Core.POPlanServices.ContentSubscriptionStatus GetContentSubscriptionStatus(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetContentSubscriptionStatus", ReplyAction="http://tempuri.org/IPlanService/GetContentSubscriptionStatusResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.ContentSubscriptionStatus> GetContentSubscriptionStatusAsync(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -6119,6 +6261,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SRECustomerInfo> GetCustomerInfoAsync(string msisdn) {
             return base.Channel.GetCustomerInfoAsync(msisdn);
+        }
+        
+        public LP.WSC.Core.POPlanServices.ContentSubscriptionStatus GetContentSubscriptionStatus(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+            return base.Channel.GetContentSubscriptionStatus(msisdn, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.ContentSubscriptionStatus> GetContentSubscriptionStatusAsync(string msisdn, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+            return base.Channel.GetContentSubscriptionStatusAsync(msisdn, serviceType);
         }
     }
 }

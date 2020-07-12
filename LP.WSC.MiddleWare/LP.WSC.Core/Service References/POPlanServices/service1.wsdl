@@ -491,6 +491,15 @@
   <wsdl:message name="IPlanService_GetCustomerInfo_SRECustomerInfoFault_FaultMessage">
     <wsdl:part xmlns:q52="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" name="detail" element="q52:SRECustomerInfo" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_GetContentSubscriptionStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetContentSubscriptionStatus" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetContentSubscriptionStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetContentSubscriptionStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetContentSubscriptionStatus_SRECustomerInfoFault_FaultMessage">
+    <wsdl:part xmlns:q53="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" name="detail" element="q53:SRECustomerInfo" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -757,6 +766,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetCustomerInfo" message="tns:IPlanService_GetCustomerInfo_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetCustomerInfoResponse" message="tns:IPlanService_GetCustomerInfo_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetCustomerInfoSRECustomerInfoFault" name="SRECustomerInfoFault" message="tns:IPlanService_GetCustomerInfo_SRECustomerInfoFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetContentSubscriptionStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetContentSubscriptionStatus" message="tns:IPlanService_GetContentSubscriptionStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetContentSubscriptionStatusResponse" message="tns:IPlanService_GetContentSubscriptionStatus_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetContentSubscriptionStatusSRECustomerInfoFault" name="SRECustomerInfoFault" message="tns:IPlanService_GetContentSubscriptionStatus_SRECustomerInfoFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -1388,6 +1402,18 @@
     </wsdl:operation>
     <wsdl:operation name="GetCustomerInfo">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/GetCustomerInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="SRECustomerInfoFault">
+        <soap12:fault use="literal" name="SRECustomerInfoFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetContentSubscriptionStatus">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetContentSubscriptionStatus" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

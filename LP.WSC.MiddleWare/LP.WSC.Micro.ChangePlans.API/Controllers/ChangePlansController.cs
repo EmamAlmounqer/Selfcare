@@ -111,10 +111,11 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
         {
             var param = new Dictionary<string, object>();
             param.Add("DistinationPlandIds", DistinationPlanIds);
-
+          
             var outParam = new Dictionary<string, object>();
             booleanResult boolResult = new booleanResult();
             WebAPIResponse faildresponse;
+            if (DistinationPlanIds == string.Empty || DistinationPlanIds == null) DistinationPlanIds = "0";
             using (Audit audit = new Audit(param, () => boolResult))
             {
                 try
