@@ -405,12 +405,15 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         Response.Status = contentSubscriptionStatus.Status.ToString();
-                        Response.ExpiryDate = contentSubscriptionStatus.ExpiryDate.ToString();
+                        Response.ExpiryDate = contentSubscriptionStatus.ExpiryDate.ToWSCFormat();
+                        Response.CanSubscribeToServiceViaVM = contentSubscriptionStatus.CanSubscribeToServiceViaVM;
 
 
                         if (contentSubscriptionStatus.SubscriptionDate == null || contentSubscriptionStatus.ExpiryDate == null)
                         {
-                            Response.DaysOfTrailLeft = 30;
+                            if(contentSubscriptionStatus.IsEligibleForTrialPeriod) Response.DaysOfTrailLeft = 30;
+                            else Response.DaysOfTrailLeft = -1;
+
                         }
                         else
                         {
@@ -418,7 +421,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             DateTime DateOfSubscriptionDate = (DateTime)contentSubscriptionStatus.SubscriptionDate;
                             Response.DaysOfTrailLeft = Convert.ToInt32((DateOfExpiryDate.Date - DateOfSubscriptionDate.Date).TotalDays);
                         }
-
+                        
 
                         return Response;
                     }

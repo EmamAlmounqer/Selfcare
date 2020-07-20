@@ -131,6 +131,15 @@ namespace LP.WSC.Micro.DataContract.Activations
         [DataMember]
         public decimal SimPrice { get; set; }
 
+        [DataMember]
+        public bool promotedEsim { get; set; }
+
+        [DataMember]
+        public string PlanName { get; set; }
+
+        [DataMember]
+        public bool IsQSA { get; set; }
+
 
 
 

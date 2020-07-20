@@ -672,6 +672,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
                                     paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP.ToString();
                                     paymentRequest.CardId = userCreditCard.CreditID;
                                     paymentRequest.PaymentTransActionId = -1;
+                                    paymentRequest.IsOnlinePayment = false;
 
                                     PaymentClientResponse paymentresponse = paymentgateway.Pay(paymentRequest, msisdn);
                                     //PaymentClientResponse paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP.ToString(), user.Email, -1, "", "", msisdn, "", "10.0.0.0", lstpayment.ToArray(), user.AccountNumber);

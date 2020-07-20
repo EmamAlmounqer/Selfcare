@@ -36,7 +36,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4.Controllers
 					{
 						boolResult = subscribePlansOperation.SubmitFamilyTransactionOnlinePayment(CVV, process, PaymentMethodId);/*new SubmitFamilyTransactionOnlinePaymentResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" }, PayLoad = new PayLoad { }, PaymentMethod = new List<PaymentMethod>(), };*/
 						outParam.Add("boolResult", boolResult);
-						audit.NotifyOutputParameters(outParam, "", "SubmitFamilyTransOnlinePayment");
+						audit.NotifyOutputParameters(outParam, "", "SubmitFamilyTransOnlinePayment_V4");
                        
                     }
                 }

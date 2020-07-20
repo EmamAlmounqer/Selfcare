@@ -24,6 +24,13 @@ namespace LP.WSC.Micro.Family
             {
                 foreach (string _bookingCode in bookingCode)
                 {
+                    var booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == _bookingCode).OrderByDescending(x => x.ID).FirstOrDefault();
+                    if(booked_numbers.ReservationStatus==(int)ReservationType.commit)
+                    {
+                        responseCode = 0;
+                        return commitResult;
+                    }
+
                     string FatherSession = "";
                     int FatherRegidInt = 0;
                     IRestResponse response = null;
@@ -51,7 +58,7 @@ namespace LP.WSC.Micro.Family
                         FatherRegidInt = int.Parse(FatherRegid);
                         var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
                         var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == FatherRegidInt && x.ReservationStatus == (int)ReservationType.commit);
-                        var booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == _bookingCode).OrderByDescending(x => x.ID).FirstOrDefault();
+                       // var booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == _bookingCode).OrderByDescending(x => x.ID).FirstOrDefault();
 
                         AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { EmailAddress = booked_numbers.Registration.Email, ContactID = Convert.ToInt32(FatherRegistration.CustomerID) });
 

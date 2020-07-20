@@ -313,7 +313,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
         }
 
-        public PlanSubscriptionResponse Subscription(string MSISDN, int PlanID, string CountryCode, int ZoneID, bool IsRenewable)
+        public PlanSubscriptionResponse Subscription(string MSISDN, int PlanID)
         {
             ResultCode result = new ResultCode();
             try
@@ -332,7 +332,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     }
                     using (POPlanServices Client = new POPlanServices())
                     {
-                        payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { PlanID }, CountryCode = CountryCode, ZoneID = ZoneID, PostSubscriptionActions = (IsRenewable ? null : new List<eSubscriptionAction> { eSubscriptionAction.Pause }) }, out result);
+                        payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { PlanID } }, out result);
                     }
 
                     if (result.ErrorCode == "000")

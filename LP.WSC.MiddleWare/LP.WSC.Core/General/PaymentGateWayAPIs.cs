@@ -103,7 +103,7 @@ namespace LP.WSC.Core.General
         }
 
         public PaymentClientResponse PaymentV2(string alias, string com, string email, int paymenttransactionid, string eci, string name, string device, string msisdn, string
-town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string uid, string channel)
+town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string uid, string channel,string benefited_UID)
         {
             try
             {
@@ -115,7 +115,7 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
-                    var response = client.PayByCreditCardV2(alias, com, email, paymenttransactionid, eci, name, device, msisdn, town, userip, cardno, listpaymenttypeItems, uid, channel);
+                    var response = client.PayByCreditCardV2(alias, com, email, paymenttransactionid, eci, name, device, msisdn, town, userip, cardno, listpaymenttypeItems, uid, channel, benefited_UID);
                     return response;
                 }
             }

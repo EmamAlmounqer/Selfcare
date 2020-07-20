@@ -571,14 +571,14 @@ namespace LP.WSC.Micro.MNP.API
                         {
                             if (!(MainAccountNumber.ReservationStatus == (int)ReservationType.autoCancel))
                             {
-                                responseCode = NumberBookingAPIs.UnReserveNumber(MainAccountNumber.BookedNumber);
-                                if (responseCode == 0)
-                                {
+                                //responseCode = NumberBookingAPIs.UnReserveNumber(MainAccountNumber.BookedNumber);
+                                //if (responseCode == 0)
+                                //{
                                     MainAccountNumber.ReservationStatus = (int)ReservationType.cancel;
                                     MainAccountNumber.CancelReservationTime = DateTime.Now;
                                     MainAccountNumber.IsHidden = true;
 
-                                }
+                                //}
                             }
                             else MainAccountNumber.IsHidden = true;
                         }
@@ -592,14 +592,14 @@ namespace LP.WSC.Micro.MNP.API
                         {
                             if (!(SubAccountNumber.ReservationStatus == (int)ReservationType.autoCancel))
                             {
-                                responseCode = NumberBookingAPIs.UnReserveNumber(SubAccountNumber.BookedNumber);
-                                if (responseCode == 0)
-                                {
+                                //responseCode = NumberBookingAPIs.UnReserveNumber(SubAccountNumber.BookedNumber);
+                                //if (responseCode == 0)
+                                //{
                                     SubAccountNumber.ReservationStatus = (int)ReservationType.cancel;
                                     SubAccountNumber.CancelReservationTime = DateTime.Now;
                                     SubAccountNumber.IsHidden = true;
                                     //ValidateVanityNumberWithPlans.CancelUserSelectedPlan(SubAccountNumber.RegId ?? 0);
-                                }
+                                //}
                             }
                             else SubAccountNumber.IsHidden = true;
                         }

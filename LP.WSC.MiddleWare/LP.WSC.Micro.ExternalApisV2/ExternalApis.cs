@@ -976,16 +976,18 @@ namespace LP.WSC.Micro.ExternalApisV2
                 var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit));
                 if (number != null)
                 {
-                    int unReserveNumber = NumberBookingAPIs.UnReserveNumber(number.BookedNumber);
+                    int unReserveNumber = 0;
+
+                    if(number.IsMNP==false) unReserveNumber = NumberBookingAPIs.UnReserveNumber(number.BookedNumber);
                     if (unReserveNumber == 0)
                     {
                         try
                         {
-                            var MNPnumber = db.Booked_Numbers.FirstOrDefault(x => x.MNPReferenceId == number.ID);
-                            if (MNPnumber != null)
-                            {
-                                MNPnumber.ReservationStatus = (int)ReservationType.cancel;
-                            }
+                            //var MNPnumber = db.Booked_Numbers.FirstOrDefault(x => x.MNPReferenceId == number.ID);
+                            //if (MNPnumber != null)
+                            //{
+                            //    MNPnumber.ReservationStatus = (int)ReservationType.cancel;
+                            //}
                             number.ReservationStatus = (int)ReservationType.cancel;
                             number.CancelReservationTime = DateTime.Now;
                             responseCode = 0;

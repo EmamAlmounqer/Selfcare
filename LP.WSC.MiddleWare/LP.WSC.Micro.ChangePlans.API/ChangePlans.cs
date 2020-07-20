@@ -32,6 +32,7 @@ namespace LP.WSC.Micro.ChangePlans.API
         /// <returns></returns>
         public List<PaymentMethod> ChangePlan(string MSISDN, string newID, int regID, out Core.POPlanServices.ResultCode result, out int code)
         {
+            CustomerSubscriptionInfo customerPlanInfo = new CustomerSubscriptionInfo();
             if (string.IsNullOrEmpty(newID) || newID.StartsWith(",") || !(Regex.Match(newID.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(newID.Trim(), @"([0-9]){1}$").Success))
             {
                 result = new Core.POPlanServices.ResultCode();
@@ -52,6 +53,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             List<PaymentMethod> PaymentMethodobj;
             using (WSCEntities db = new WSCEntities())
             {
+                
                 //var usercrdit = db.UserCreditCard.FirstOrDefault(x => x.RegID == regID && x.IsActive && x.PaymentType == 1);
                 //if (usercrdit != null)
                 //{
@@ -71,8 +73,18 @@ namespace LP.WSC.Micro.ChangePlans.API
                     //if (isEligibleChangePlan(usercrdit.CreditID, newID, MSISDN, regID))
                     //{
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                    //Client.ChangeNextPlans(MSISDN, servicesList, null, 0, 0, out resultCode);
-                    Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Subscribe, CustomerInfo = new SRECustomerInfo { Email = bookedNumber.Registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(regID) }, ServiceIds = servicesList  }, out resultCode);
+                    customerPlanInfo= Client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                    if(customerPlanInfo.CustomerServices.Select(x=>x.ServiceChargingType).FirstOrDefault() == eServiceChargingType.PAYG)
+                    {
+                       Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Subscribe, CustomerInfo = new SRECustomerInfo { Email = bookedNumber.Registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCodeByMSISDN(regID,MSISDN) }, ServiceIds = servicesList  }, out resultCode);
+                    }
+                    else
+                    {
+                        Client.ChangeNextPlans(MSISDN, servicesList, null, 0, 0, out resultCode);
+                    }
+                    
+
+                   
                     //Client.Subscribe(new SubscribeRequest() { ms})
                     //Client.ForceRetryActivateServicesAsync(MSISDN, usercrdit.CreditID);
                     //}

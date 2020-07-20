@@ -520,7 +520,36 @@ namespace LP.WSC.Micro.SimReplacement.API
                         db.SaveChanges();
                         return CreditCard;
                     }
-                    paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.SIMChangeFee.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), numberDetails.CRMAccountID);
+
+                    string BenefitedUID = userReg.AccountNumber;
+                    if (numberDetails != null && (numberDetails.CRMAccountID != null || numberDetails.CRMAccountID != string.Empty))
+                    {
+                        BenefitedUID = numberDetails.CRMAccountID;
+                    }
+                    string MainUaid = userReg.AccountNumber;
+                    if (MainUaid == null)
+                    {
+                        MainUaid = numberDetails.CRMAccountID;
+                    }
+                    PaymentRequest paymentRequest = new PaymentRequest();
+                    paymentRequest.Items = lstpayment.ToArray();
+                    paymentRequest.EmailAddresss = emailAddresss;
+                    paymentRequest.UserIp = userIp;
+                    paymentRequest.UID = MainUaid;
+                    paymentRequest.Channel = ChannelID;
+                    paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
+                    var cardInfo = paymentgateway.GetCreditCardInfo(currentCreditCardId);
+                    if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                    else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                    paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.SIMChangeFee.ToString();
+                    paymentRequest.CardId = currentCreditCardId;
+                    paymentRequest.PaymentTransActionId = -1;
+                    paymentRequest.IsOnlinePayment = true;
+                    paymentRequest.Benefited_UID = BenefitedUID;
+                    paymentRequest.CVV = CVV;
+
+                    paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                   // paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.SIMChangeFee.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), numberDetails.CRMAccountID);
                     var servicePayment = new ServicePayment
                     {
                         PaymentTransactionId = paymentresponse.PaymentTransactionsId,
@@ -648,6 +677,17 @@ namespace LP.WSC.Micro.SimReplacement.API
                 var lstpayment = new List<PaymentItem>();
                 lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIMChangeFee, ExtraDetails = numberDetails.BookedNumber });
 
+                string BenefitedUID = numberDetails.Registration.AccountNumber;
+                if (numberDetails != null && (numberDetails.CRMAccountID != null || numberDetails.CRMAccountID != string.Empty))
+                {
+                    BenefitedUID = numberDetails.CRMAccountID;
+                }
+                string MainUaid = numberDetails.Registration.AccountNumber;
+                if (MainUaid == null)
+                {
+                    MainUaid = numberDetails.CRMAccountID;
+                }
+
                 PaymentRequest paymentRequest = new PaymentRequest();
                 paymentRequest.Apple_Header = new AppleHeader();
                 paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
@@ -664,10 +704,12 @@ namespace LP.WSC.Micro.SimReplacement.API
                 paymentRequest.Items = lstpayment.ToArray();
                 paymentRequest.EmailAddresss = emailAddresss;
                 paymentRequest.UserIp = userIp;
-                paymentRequest.UID = numberDetails.Registration.AccountNumber;
+                paymentRequest.UID = MainUaid;
                 paymentRequest.Channel = ChannelID;
                 paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                 paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                paymentRequest.IsOnlinePayment = false;
+                paymentRequest.Benefited_UID = BenefitedUID;
 
                 paymentresponse = paymentgateway.Pay(paymentRequest, numberDetails.BookedNumber);
                 if (Convert.ToInt32(paymentresponse.Status) == -100)

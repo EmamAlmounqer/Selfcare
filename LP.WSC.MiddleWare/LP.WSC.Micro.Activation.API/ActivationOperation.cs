@@ -201,6 +201,7 @@ namespace LP.WSC.Micro.Activation.API
                                             UserPlan.SubscriptionTypeIDs = strListOfPlanIds;//wait for ValidateSimCard to return the Supscribtion IDs
                                             UserPlan.PromotionId = Result.Promotion.PromotionID; // wait for ValidateSimCard to return the PromotionId ID
                                             UserPlan.IsPlanPaid = true;
+
                                         }
                                         else
                                         {
@@ -296,6 +297,9 @@ namespace LP.WSC.Micro.Activation.API
                         GetSIMResult.IMSI = usereSimDetails.IMSI;
                         GetSIMResult.IsESIM = usereSimDetails.IsESIM ?? false;
                         GetSIMResult.SimPrice = GetSIMResult.IsESIM  ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : 0;
+                        GetSIMResult.promotedEsim = true;
+                        GetSIMResult.IsQSA = false;
+                        GetSIMResult.PlanName = "Hero";
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }
@@ -305,6 +309,9 @@ namespace LP.WSC.Micro.Activation.API
                         GetSIMResult.IMSI = null;
                         GetSIMResult.IsESIM = false;
                         GetSIMResult.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]);
+                        GetSIMResult.promotedEsim = true;
+                        GetSIMResult.IsQSA = false;
+                        GetSIMResult.PlanName = "Hero";
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }

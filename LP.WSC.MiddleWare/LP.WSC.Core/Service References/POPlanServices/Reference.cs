@@ -3780,6 +3780,9 @@ namespace LP.WSC.Core.POPlanServices {
         private bool IsActiveField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsTrialServiceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4080,6 +4083,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IsActiveField.Equals(value) != true)) {
                     this.IsActiveField = value;
                     this.RaisePropertyChanged("IsActive");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsTrialService {
+            get {
+                return this.IsTrialServiceField;
+            }
+            set {
+                if ((this.IsTrialServiceField.Equals(value) != true)) {
+                    this.IsTrialServiceField = value;
+                    this.RaisePropertyChanged("IsTrialService");
                 }
             }
         }
@@ -5301,7 +5317,13 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool CanSubscribeToServiceViaVMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsEligibleForTrialPeriodField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.eServiceType ServiceProviderField;
@@ -5323,6 +5345,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool CanSubscribeToServiceViaVM {
+            get {
+                return this.CanSubscribeToServiceViaVMField;
+            }
+            set {
+                if ((this.CanSubscribeToServiceViaVMField.Equals(value) != true)) {
+                    this.CanSubscribeToServiceViaVMField = value;
+                    this.RaisePropertyChanged("CanSubscribeToServiceViaVM");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> ExpiryDate {
             get {
                 return this.ExpiryDateField;
@@ -5331,6 +5366,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ExpiryDateField.Equals(value) != true)) {
                     this.ExpiryDateField = value;
                     this.RaisePropertyChanged("ExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsEligibleForTrialPeriod {
+            get {
+                return this.IsEligibleForTrialPeriodField;
+            }
+            set {
+                if ((this.IsEligibleForTrialPeriodField.Equals(value) != true)) {
+                    this.IsEligibleForTrialPeriodField = value;
+                    this.RaisePropertyChanged("IsEligibleForTrialPeriod");
                 }
             }
         }

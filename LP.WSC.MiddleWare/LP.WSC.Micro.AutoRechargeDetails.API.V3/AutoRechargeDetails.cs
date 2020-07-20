@@ -939,8 +939,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             {
                 using (var db = new WSCEntities())
                 {
+                    Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
                     var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Amount_From_Card);
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
+                    var bookednumber = UserRegistration.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN );
                     var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                     var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId);
 
@@ -1001,6 +1002,17 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
                         if (regId == RegIdForMSISDN.RegId)
                         {
+                            string BenefitedUID = UserRegistration.AccountNumber;
+                            if (bookednumber != null && (bookednumber.CRMAccountID != null && bookednumber.CRMAccountID != string.Empty))
+                            {
+                                BenefitedUID = bookednumber.CRMAccountID;
+                            }
+
+                            string MainUaid = UserRegistration.AccountNumber;
+                            if (MainUaid == null)
+                            {
+                                MainUaid = bookednumber.CRMAccountID;
+                            }
                             PaymentRequest paymentRequest = new PaymentRequest();
                             paymentRequest.Apple_Header = new AppleHeader();
                             paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
@@ -1016,11 +1028,14 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             paymentRequest.Items = lstpayment.ToArray();
                             paymentRequest.EmailAddresss = emailAddresss;
                             paymentRequest.UserIp = userIp;
-                            paymentRequest.UID = bookednumber.Registration.AccountNumber;
+                            paymentRequest.UID = MainUaid;
                             paymentRequest.Channel = ChannelID;
                             paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                             paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
                             paymentRequest.COM = Services.OneTimeRecharge.ToString();
+                            paymentRequest.IsOnlinePayment = false;
+                            paymentRequest.Benefited_UID = BenefitedUID;
+
 
                             paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
                             if (Convert.ToInt32(paymentresponse.Status) == -100)
@@ -1122,12 +1137,14 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             paymentRequest.Items = lstpaymentForSubAccont.ToArray();
                             paymentRequest.EmailAddresss = emailAddresss;
                             paymentRequest.UserIp = userIp;
-                            paymentRequest.UID = CRMAccountNumber;
+                            paymentRequest.UID = UserRegistration.AccountNumber; // Father CrmAccount
                             paymentRequest.Channel = ChannelID;
                             paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                             paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString();
                             paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
                             paymentRequest.COM = Services.OneTimeRecharge.ToString();
+                            paymentRequest.Benefited_UID = CRMAccountNumber; // Sub Account CrmAccount 
+                            paymentRequest.IsOnlinePayment = false;
 
                             paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
 

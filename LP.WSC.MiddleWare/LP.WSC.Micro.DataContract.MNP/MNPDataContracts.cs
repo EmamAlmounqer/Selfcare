@@ -53,6 +53,15 @@ namespace LP.WSC.Micro.DataContract.MNP
 
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class CancelationRequestResponse : ReturnResponse
+    {
+        [DataMember]
+        public string Status { set; get; }
+    }
+
     [Serializable]
     [DataContract]
     public class booleanResult : ReturnResponse

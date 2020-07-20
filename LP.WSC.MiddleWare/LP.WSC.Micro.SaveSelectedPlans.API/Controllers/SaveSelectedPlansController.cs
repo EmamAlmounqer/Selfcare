@@ -246,11 +246,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
         }
         [Route("Subscription")]
         [HttpPost]
-        public PlanSubscriptionResponse Subscription(string MSISDN, int PlanID, string CountryCode, int ZoneID, bool IsRenewable)
+        public PlanSubscriptionResponse Subscription(string MSISDN, int PlanID)
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "PlanID", PlanID }, { "CountryCode", CountryCode }, { "ZoneID", ZoneID }, { "IsRenewable", IsRenewable } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "PlanID", PlanID }};
 
             PlanSubscriptionResponse returnParam = new PlanSubscriptionResponse();
             WebAPIResponse faildresponse;
@@ -260,7 +260,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                 {
                     using (SaveSelectedPlansOperation opration = new SaveSelectedPlansOperation())
                     {
-                        returnParam = opration.Subscription(MSISDN, PlanID, CountryCode, ZoneID, IsRenewable);
+                        returnParam = opration.Subscription(MSISDN, PlanID);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PlanSubscription");
                         //return returnParam;

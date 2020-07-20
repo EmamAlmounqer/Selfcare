@@ -214,6 +214,7 @@ namespace LP.WSC.Micro.Extras
                         //}
                         var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = amount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge } };
                         // paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), registration.AccountNumber);
+
                         PaymentRequest paymentRequest = new PaymentRequest();
                         paymentRequest.Apple_Header = new AppleHeader();
                         paymentRequest.Apple_PaymentMethod = new ApplePaymentMethod();
@@ -234,6 +235,7 @@ namespace LP.WSC.Micro.Extras
                         paymentRequest.Channel = ChannelID;
                         paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                         paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                        paymentRequest.IsOnlinePayment = false;
 
                         paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
                         if (Convert.ToInt32(paymentresponse.Status) == -100)
