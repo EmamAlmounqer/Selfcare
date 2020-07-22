@@ -805,6 +805,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="IsValid" Type="bit" Nullable="false" />
           <Property Name="IsESIM" Type="bit" />
           <Property Name="BookedNumberID" Type="int" />
+          <Property Name="IsQSA" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="ExchangePricePlan">
           <Key>
@@ -4620,7 +4621,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="DocumentationPage" EntityType="WSCModel.DocumentationPage" />
           <EntitySet Name="DWH_Events" EntityType="WSCModel.DWH_Events" />
           <EntitySet Name="DWHJobMoniter" EntityType="WSCModel.DWHJobMoniter" />
-          <EntitySet Name="ESimDetails" EntityType="WSCModel.ESimDetails" />
           <EntitySet Name="ExchangePricePlan" EntityType="WSCModel.ExchangePricePlan" />
           <EntitySet Name="FlowStatusFlags" EntityType="WSCModel.FlowStatusFlags" />
           <EntitySet Name="FulfillmentPreRequisites" EntityType="WSCModel.FulfillmentPreRequisites" />
@@ -5267,6 +5267,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="SimReplacement" EntitySet="SimReplacement" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
+          <EntitySet Name="ESimDetails" EntityType="WSCModel.ESimDetails" />
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -5908,17 +5909,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="ToDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="Count" Type="Int32" Nullable="false" />
           <Property Name="SyncDate" Type="DateTime" Nullable="false" Precision="3" />
-        </EntityType>
-        <EntityType Name="ESimDetails">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="RegID" Type="Int32" Nullable="false" />
-          <Property Name="IMSI" Type="String" MaxLength="18" FixedLength="false" Unicode="true" />
-          <Property Name="IsValid" Type="Boolean" Nullable="false" />
-          <Property Name="IsESIM" Type="Boolean" />
-          <Property Name="BookedNumberID" Type="Int32" />
         </EntityType>
         <EntityType Name="ExchangePricePlan">
           <Key>
@@ -9358,6 +9348,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="ESimDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="IMSI" Type="String" MaxLength="18" FixedLength="false" Unicode="true" />
+          <Property Name="IsValid" Type="Boolean" Nullable="false" />
+          <Property Name="IsESIM" Type="Boolean" />
+          <Property Name="BookedNumberID" Type="Int32" />
+          <Property Name="IsQSA" Type="Boolean" Nullable="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -9999,18 +10001,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="FromDate" ColumnName="FromDate" />
                 <ScalarProperty Name="FileName" ColumnName="FileName" />
                 <ScalarProperty Name="Table" ColumnName="Table" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="ESimDetails">
-            <EntityTypeMapping TypeName="WSCModel.ESimDetails">
-              <MappingFragment StoreEntitySet="ESimDetails">
-                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
-                <ScalarProperty Name="IsESIM" ColumnName="IsESIM" />
-                <ScalarProperty Name="IsValid" ColumnName="IsValid" />
-                <ScalarProperty Name="IMSI" ColumnName="IMSI" />
-                <ScalarProperty Name="RegID" ColumnName="RegID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -11925,6 +11915,19 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="DeliveryRequestId" ColumnName="DeliveryRequestId" />
                 <ScalarProperty Name="ServesPaymentId" ColumnName="ServesPaymentId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ESimDetails">
+            <EntityTypeMapping TypeName="WSCModel.ESimDetails">
+              <MappingFragment StoreEntitySet="ESimDetails">
+                <ScalarProperty Name="IsQSA" ColumnName="IsQSA" />
+                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
+                <ScalarProperty Name="IsESIM" ColumnName="IsESIM" />
+                <ScalarProperty Name="IsValid" ColumnName="IsValid" />
+                <ScalarProperty Name="IMSI" ColumnName="IMSI" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

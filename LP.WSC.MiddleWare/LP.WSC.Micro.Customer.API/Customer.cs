@@ -269,7 +269,7 @@ namespace LP.WSC.Micro.Customer.API
                                     StatusId = (int)product.StatusId,
                                     VanityLevel = product.INProfile.VanityLevel,
                                     WithdrawalDateTime = product?.WithdrawalDate.ToWSCFormat(),
-                                     ProcessRestriction = product?.ProcessRestriction,
+                                    ProcessRestriction = product?.ProcessRestriction,
                                     ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value
 
                                 };

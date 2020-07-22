@@ -615,5 +615,10 @@ namespace LP.WSC.Micro.MNP.API
                 return Results;
             }
         }
+
+        public CancelationRequestResponse CancelationRequest(string MSISDN)
+        {
+
+        }
     }
 }

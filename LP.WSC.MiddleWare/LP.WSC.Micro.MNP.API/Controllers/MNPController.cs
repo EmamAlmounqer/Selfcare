@@ -583,7 +583,7 @@ namespace LP.WSC.Micro.MNP.API.Controllers
                         //returnParam = _mNPOperation.RebookMNP(MSISDN, Email, process);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CancelationRequest");
-                        returnParam.Status = " Success";
+                        returnParam.Status = (int)eMNPCancelationStatus.Success;
                         returnParam.Response.Code = 8;
                         
                         

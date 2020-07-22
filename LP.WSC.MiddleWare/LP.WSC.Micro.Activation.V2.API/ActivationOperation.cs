@@ -506,6 +506,8 @@ namespace LP.WSC.Micro.Activation.V2.API
 
         public SIMResponse GetSIM(string MSISDN)
         {
+            ResultCode resultCode;
+            PlanPrice price;
             SIMResponse GetSIMResult = new SIMResponse();
             if (!MSISDN.StartsWith(COUNTRY_CODE))
             {
@@ -524,9 +526,38 @@ namespace LP.WSC.Micro.Activation.V2.API
                         GetSIMResult.IMSI = UserSimDetails.IMSI;
                         GetSIMResult.IsESIM = UserSimDetails.IsESIM ?? false;
                         GetSIMResult.SimPrice = GetSIMResult.IsESIM ? decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]) : decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);
-                        GetSIMResult.promotedEsim = true;
-                        GetSIMResult.IsQSA = false;
-                        GetSIMResult.PlanName = "Hero";
+                        GetSIMResult.IsQSA = GetSIMResult.IsQSA;
+
+
+                        if (GetSIMResult.IsESIM == true)
+                        {
+                            UserSelectedPlan userplanIds = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == MSISDNDetails.RegId);
+
+                            if (userplanIds != null)
+                            {
+                                int prodactcode = 0;
+                                if (MSISDNDetails.ProductCode != null) prodactcode = Convert.ToInt32(MSISDNDetails.ProductCode);
+                                else prodactcode = Convert.ToInt32(MSISDNDetails.Registration.ProductCode);
+
+                                List<int> ListIDs = userplanIds.SubscriptionTypeIDs.ToIntegerList();
+                                using (POPlanServices Client = new POPlanServices())
+                                {
+                                    price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = prodactcode } }, out resultCode);
+                                    var Promotion = price.Promotions.ToList();
+                                    PromotionBenefit esimPromo = Promotion.FirstOrDefault(x => x.PromotionDTO.Type == "FreeSim" && x.PromotionDTO.Value == "eSIM");
+                                    if (esimPromo != null)
+                                    {
+                                        GetSIMResult.promotedEsim = true;
+                                        GetSIMResult.PlanName = esimPromo.PromotionDTO.Type;
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                GetSIMResult.promotedEsim = false;
+                                GetSIMResult.PlanName = null;
+                            }
+                        }
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }
@@ -1986,8 +2017,8 @@ namespace LP.WSC.Micro.Activation.V2.API
                                         Fulfuilments DependencyFulfuilmentsDetails = listOfFulfuilments.FirstOrDefault(x => x.Id == DependencyDetail.Module);
                                         List<int> states = DependencyDetail.State.ToIntegerList();
                                         Fulfuilments Dependent = new Fulfuilments();
-                                       if (DependencyDetail.ActivationModuleFulfuilments.ProcessFulfuilmentID!=0) Dependent = listOfFulfuilments.FirstOrDefault(x => x.Id == DependencyDetail.ActivationModuleFulfuilments.ProcessFulfuilmentID);
-                                        if (Dependent !=null&&states.Contains(Dependent.ModuleState) && DependencyFulfuilmentsDetails != null)
+                                        if (DependencyDetail.ActivationModuleFulfuilments.ProcessFulfuilmentID != 0) Dependent = listOfFulfuilments.FirstOrDefault(x => x.Id == DependencyDetail.ActivationModuleFulfuilments.ProcessFulfuilmentID);
+                                        if (Dependent != null && states.Contains(Dependent.ModuleState) && DependencyFulfuilmentsDetails != null)
                                         {
                                             if (DependencyDetail.IsHidden == true)
                                             {
@@ -1995,13 +2026,13 @@ namespace LP.WSC.Micro.Activation.V2.API
                                             }
                                             else if (DependencyDetail.DialogueId != 0 && DependencyFulfuilmentsDetails != null)
                                             {
-                                              
+
                                                 DependencyFulfuilmentsDetails.Data.DialogType = DependencyDetail.ModuleDialogues.Type.Trim();
                                                 DependencyFulfuilmentsDetails.Data.DialogKey = DependencyDetail.ModuleDialogues.Key.Trim();
-                                                if (DependencyFulfuilmentsDetails.Data.DialogType=="Error" && DependencyFulfuilmentsDetails.Data.DialogKey== "eSIMCompleted")
+                                                if (DependencyFulfuilmentsDetails.Data.DialogType == "Error" && DependencyFulfuilmentsDetails.Data.DialogKey == "eSIMCompleted")
                                                 {
-                                                  var payment=  listOfFulfuilments.FirstOrDefault(x => x.Id == (int)eFulfilment.Payment);
-                                                    if(payment!=null && payment.ModuleState == (int)eModuleState.Completed)
+                                                    var payment = listOfFulfuilments.FirstOrDefault(x => x.Id == (int)eFulfilment.Payment);
+                                                    if (payment != null && payment.ModuleState == (int)eModuleState.Completed)
                                                     {
                                                         if (DependencyFulfuilmentsDetails.Data.IsESimSelected == false)
                                                         {
@@ -2051,7 +2082,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                                     if (preRequisites != null && Fulfillment != null)
                                     {
 
-                                        if (preRequisites.ModuleState == _preRequisite.PreRequisitesStateId /*&& _preRequisite.InitialStateId== Fulfillment.ModuleState*/ &&  PreRequisiteCounter == 0 )
+                                        if (preRequisites.ModuleState == _preRequisite.PreRequisitesStateId /*&& _preRequisite.InitialStateId== Fulfillment.ModuleState*/ && PreRequisiteCounter == 0)
                                         {
                                             if (Fulfillment.ModuleState != (int)eModuleState.Completed) Fulfillment.ModuleState = _preRequisite.ActionStateId ?? 0;
 
