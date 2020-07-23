@@ -543,9 +543,9 @@ namespace LP.WSC.Micro.Activation.V2.API
                                 using (POPlanServices Client = new POPlanServices())
                                 {
                                     price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = prodactcode } }, out resultCode);
-                                    var Promotion = price.Promotions.ToList() ?? null;
-                                    if (Promotion != null)
+                                    if (price.Promotions != null)
                                     {
+                                        var Promotion = price.Promotions.ToList() ?? null;
                                         PromotionBenefit esimPromo = Promotion.FirstOrDefault(x => x.PromotionDTO.Type == "FreeSim" && x.PromotionDTO.Value == "eSIM");
                                         if (esimPromo != null)
                                         {
