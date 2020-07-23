@@ -545,7 +545,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                                     price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = prodactcode } }, out resultCode);
                                     if (price.Promotions != null)
                                     {
-                                        var Promotion = price.Promotions.ToList() ?? null;
+                                        var Promotion = price.Promotions.ToList();
                                         PromotionBenefit esimPromo = Promotion.FirstOrDefault(x => x.PromotionDTO.Type == "FreeSim" && x.PromotionDTO.Value == "eSIM");
                                         if (esimPromo != null)
                                         {

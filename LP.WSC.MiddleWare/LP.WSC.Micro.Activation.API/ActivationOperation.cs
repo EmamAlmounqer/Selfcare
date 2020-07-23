@@ -308,14 +308,27 @@ namespace LP.WSC.Micro.Activation.API
                         if (usereSimDetails.IsESIM == true)
                         {
                             UserSelectedPlan userplanIds = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                            Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
+                            Booked_Numbers UserbookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                            if (UserbookedNumber == null)
+                            {
+                                GetSIMResult.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveIMSI].Result;
+                                GetSIMResult.IMSI = null;
+                                GetSIMResult.IsESIM = false;
+                                GetSIMResult.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]);
+                                GetSIMResult.promotedEsim = false;
+                                GetSIMResult.PlanName = null;
+                                GetSIMResult.IsQSA = GetSIMResult.IsQSA;
+                                GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return GetSIMResult;
+                            }
+                            //Registration UserRegistration = UserbookedNumber.Registration.FirstOrDefault(x => x.ID == regId);
 
                             if (userplanIds != null)
                             {
                                 List<int> ListIDs = userplanIds.SubscriptionTypeIDs.ToIntegerList();
                                 using (POPlanServices Client = new POPlanServices())
                                 {
-                                    price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = Convert.ToInt16(UserRegistration.ProductCode) } }, out resultCode);
+                                    price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = Convert.ToInt16(UserbookedNumber.ProductCode) } }, out resultCode);
                                     if (price.Promotions != null)
                                     {
                                         var Promotion = price.Promotions.ToList() ?? null;

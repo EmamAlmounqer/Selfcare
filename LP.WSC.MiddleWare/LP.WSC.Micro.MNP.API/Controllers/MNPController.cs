@@ -580,11 +580,11 @@ namespace LP.WSC.Micro.MNP.API.Controllers
                     using (MNPOperation _mNPOperation = new MNPOperation())
                     {
 
-                        //returnParam = _mNPOperation.RebookMNP(MSISDN, Email, process);
+                        returnParam = _mNPOperation.CancelationRequest(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CancelationRequest");
-                        returnParam.Status = (int)eMNPCancelationStatus.Success;
-                        returnParam.Response.Code = 8;
+                        //returnParam.Status = (int)eMNPCancelationStatus.Success;
+                        //returnParam.Response.Code = 8;
                         
                         
 
