@@ -543,12 +543,15 @@ namespace LP.WSC.Micro.Activation.V2.API
                                 using (POPlanServices Client = new POPlanServices())
                                 {
                                     price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = prodactcode } }, out resultCode);
-                                    var Promotion = price.Promotions.ToList();
-                                    PromotionBenefit esimPromo = Promotion.FirstOrDefault(x => x.PromotionDTO.Type == "FreeSim" && x.PromotionDTO.Value == "eSIM");
-                                    if (esimPromo != null)
+                                    var Promotion = price.Promotions.ToList() ?? null;
+                                    if (Promotion != null)
                                     {
-                                        GetSIMResult.promotedEsim = true;
-                                        GetSIMResult.PlanName = esimPromo.PromotionDTO.Type;
+                                        PromotionBenefit esimPromo = Promotion.FirstOrDefault(x => x.PromotionDTO.Type == "FreeSim" && x.PromotionDTO.Value == "eSIM");
+                                        if (esimPromo != null)
+                                        {
+                                            GetSIMResult.promotedEsim = true;
+                                            GetSIMResult.PlanName = esimPromo.PromotionDTO.Type;
+                                        }
                                     }
                                 }
                             }
@@ -566,9 +569,9 @@ namespace LP.WSC.Micro.Activation.V2.API
                         GetSIMResult.IMSI = null;
                         GetSIMResult.IsESIM = false;
                         GetSIMResult.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]);
-                        GetSIMResult.promotedEsim = true;
+                        GetSIMResult.promotedEsim = false;
                         GetSIMResult.IsQSA = false;
-                        GetSIMResult.PlanName = "Hero";
+                        GetSIMResult.PlanName = string.Empty;
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }

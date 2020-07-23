@@ -316,12 +316,15 @@ namespace LP.WSC.Micro.Activation.API
                                 using (POPlanServices Client = new POPlanServices())
                                 {
                                     price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = Convert.ToInt16(UserRegistration.ProductCode) } }, out resultCode);
-                                    var Promotion = price.Promotions.ToList();
+
+                                    var Promotion = price.Promotions.ToList()??null;
+                                    if (Promotion != null) { 
                                     PromotionBenefit esimPromo = Promotion.FirstOrDefault(x => x.PromotionDTO.Type == "FreeSim" && x.PromotionDTO.Value == "eSIM");
                                     if (esimPromo != null)
                                     {
                                         GetSIMResult.promotedEsim = true;
                                         GetSIMResult.PlanName = esimPromo.PromotionDTO.Type;
+                                    }
                                     }
                                 }
                             }
