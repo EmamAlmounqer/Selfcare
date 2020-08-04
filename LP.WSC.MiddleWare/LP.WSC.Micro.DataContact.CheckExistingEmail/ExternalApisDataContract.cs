@@ -482,6 +482,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         //public int OperatorId { set; get; }
         [DataMember]
         public string CancelReservationTime { set; get; }
+        [DataMember]
+        public bool PromotedESIM { get; set; }
     }
 
     [Serializable]
@@ -586,6 +588,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public bool IsNumberPaid { set; get; }
+
+        [DataMember]
+        public bool PromotedESIM { get; set; }
     }
 
     [Serializable]

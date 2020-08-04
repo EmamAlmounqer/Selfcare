@@ -58,6 +58,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
         public PaymentTransactionsLogs _GetPaymentTransactionsHistory(string fromDate, string toDate, string MSISDN)
         {
+            DateTime UserActivationDateTime = DateTime.Now;
             string _method;
             var paymentgateway = new PaymentGateWayAPIs();
             PaymentTransactionsLogs Response = new PaymentTransactionsLogs();
@@ -119,10 +120,46 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
             //    }
             //}
 
+            //string accountNumber = subscribtionDetails.account_number;
+            SubscribtionData subscribtionDetails = null;
+            int NobillResult = NobillCustomerDetails.GetSubscribtionData(number.BookedNumber, out subscribtionDetails);
+
+            if (NobillResult == 0)
+            {
+                string accountNumber = subscribtionDetails.account_number;
+                ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                try
+                {
+                    UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                }
+                catch
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
+                    Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return Response;
+                }
+            }
+            else
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + number.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
+                Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                return Response;
+            }
             DateTime FromDate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(fromDate));
             DateTime ToDate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(toDate));
             ToDate = ToDate.AddDays(1);
             PaymentHistory PaymentHistoryObj = new PaymentHistory();
+            if (ToDate < UserActivationDateTime)
+            {
+
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
+            if (FromDate < UserActivationDateTime)
+            {
+                FromDate = UserActivationDateTime;
+            }
+
             double TotalAmount = 0;
             List<int> creditCardIDs = new List<int>();
             List<int> parentcreditCardIDs = new List<int>();
@@ -357,7 +394,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                 }
                             }
                         }
-                        else if (item.Services.Count >= 1 && (item.Action.ToLower() == SREPaymentActions.Subscribe || item.Action.ToLower() == SREPaymentActions.Renew || item.Action.ToLower() == SREPaymentActions.EarlyRenew || item.Action.ToLower() == SREPaymentActions.Resume || item.Action.ToLower() == SREPaymentActions.AutoResume || item.Action.ToLower() == SREPaymentActions.autoRenew || item.Action.ToLower() == SREPaymentActions.ActivateChangedPlanWithRefund|| item.Action.ToLower() == SREPaymentActions.DirectSubscribe))
+                        else if (item.Services.Count >= 1 && (item.Action.ToLower() == SREPaymentActions.Subscribe || item.Action.ToLower() == SREPaymentActions.Renew || item.Action.ToLower() == SREPaymentActions.EarlyRenew || item.Action.ToLower() == SREPaymentActions.Resume || item.Action.ToLower() == SREPaymentActions.AutoResume || item.Action.ToLower() == SREPaymentActions.autoRenew || item.Action.ToLower() == SREPaymentActions.ActivateChangedPlanWithRefund || item.Action.ToLower() == SREPaymentActions.DirectSubscribe))
                         {
                             Service plan = item.Services.FirstOrDefault();
                             if (plan.ChargingType == eServiceChargingType.Booster)

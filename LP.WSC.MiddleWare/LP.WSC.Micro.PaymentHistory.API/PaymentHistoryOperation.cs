@@ -58,7 +58,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
         public PaymentTransactionsLogs _GetPaymentTransactionsHistory(string fromDate, string toDate, string MSISDN)
         {
-
+            DateTime UserActivationDateTime = DateTime.Now;
             PaymentTransactionsLogs Response = new PaymentTransactionsLogs();
             Response.PaymentTransaction = new List<LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions>();
             string Email = string.Empty;
@@ -117,11 +117,45 @@ namespace LP.WSC.Micro.PaymentHistory.API
             //        return Response;
             //    }
             //}
+            SubscribtionData subscribtionDetails = null;
+            int NobillResult = NobillCustomerDetails.GetSubscribtionData(number.BookedNumber, out subscribtionDetails);
 
+            if (NobillResult == 0)
+            {
+                string accountNumber = subscribtionDetails.account_number;
+                ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                try
+                {
+                    UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                }
+                catch
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
+                    Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return Response;
+                }
+            }
+            else
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + number.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
+                Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                return Response;
+            }
+           
             DateTime FromDate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(fromDate));
             DateTime ToDate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(toDate));
             ToDate = ToDate.AddDays(1);
             PaymentHistory PaymentHistoryObj = new PaymentHistory();
+            if(ToDate < UserActivationDateTime)
+            {
+                
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
+            if (FromDate < UserActivationDateTime)
+            {
+                FromDate = UserActivationDateTime;
+            }
             double TotalAmount = 0;
             List<int> creditCardIDs = new List<int>();
             List<int> parentcreditCardIDs = new List<int>();
@@ -219,7 +253,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         }
                         else
                         {
-                            if (detail.ExtraDetails == number.BookedNumber && (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.RECURRENT_TOP_UP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE ))
+                            if (detail.ExtraDetails == number.BookedNumber && (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.RECURRENT_TOP_UP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE))
                             {
                                 if (detail.Amount != 0 && !(detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE && parentNumber != null))
                                 {
@@ -263,7 +297,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         foreach (var detail in item.PaymentItems)
                         {
 
-                            if (detail.ExtraDetails == number.BookedNumber && (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.RECURRENT_TOP_UP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE ))
+                            if (detail.ExtraDetails == number.BookedNumber && (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.RECURRENT_TOP_UP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE))
                             {
                                 if (detail.Amount != 0)
                                 {
@@ -678,7 +712,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
             //Get payment data 
 
             accountStatementData.PaymentTransactions = _GetPaymentTransactionsHistory(fromDate, toDate, MSISDN).PaymentTransaction;
-           
+
             //Get wallet balance for the period start from DWH
 
 

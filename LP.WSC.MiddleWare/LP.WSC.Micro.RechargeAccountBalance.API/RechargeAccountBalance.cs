@@ -57,7 +57,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             {
                 using (var db = new WSCEntities())
                 {
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
+                    Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                     var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                     var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId);
 
@@ -160,11 +161,24 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                         if (regId == RegIdForMSISDN.RegId)
                         {
+
+                            string BenefitedUID = UserRegistration.AccountNumber;
+                            if (bookednumber != null && (bookednumber.CRMAccountID != null && bookednumber.CRMAccountID != string.Empty))
+                            {
+                                BenefitedUID = bookednumber.CRMAccountID;
+                            }
+
+                            string MainUaid = UserRegistration.AccountNumber;
+                            if(MainUaid==null)
+                            {
+                                MainUaid = bookednumber.CRMAccountID;
+                            }
+
                             PaymentRequest paymentRequest = new PaymentRequest();
                             paymentRequest.Items = lstpayment.ToArray();
                             paymentRequest.EmailAddresss = emailAddresss;
                             paymentRequest.UserIp = userIp;
-                            paymentRequest.UID = bookednumber.Registration.AccountNumber;
+                            paymentRequest.UID = MainUaid;
                             paymentRequest.Channel = ChannelID;
                             paymentRequest.PaymentMethodID = eMethodID.RECURRING;
                             var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
@@ -173,6 +187,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();
                             paymentRequest.CardId = userCreditCard.CreditID;
                             paymentRequest.PaymentTransActionId = -1;
+                            paymentRequest.Benefited_UID = BenefitedUID;  // if the first Active Number it will be null coz the First Crm Id Saved in the registartion Table 
+                            paymentRequest.IsOnlinePayment = false;
 
                             paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
                             //paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
@@ -262,17 +278,17 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             string CRMAccountNumber;
                             if (bookednumber == null)
                             {
-                                CRMAccountNumber = Booked_NumbersForAccessNumber.Registration.AccountNumber;
+                                CRMAccountNumber = Booked_NumbersForAccessNumber.CRMAccountID;
                             }
                             else
                             {
-                                CRMAccountNumber = bookednumber.Registration.AccountNumber;
+                                CRMAccountNumber = bookednumber.CRMAccountID;
                             }
                             PaymentRequest paymentRequest = new PaymentRequest();
                             paymentRequest.Items = lstpaymentForSubAccont.ToArray();
                             paymentRequest.EmailAddresss = emailAddresss;
                             paymentRequest.UserIp = userIp;
-                            paymentRequest.UID = CRMAccountNumber;
+                            paymentRequest.UID = UserRegistration.AccountNumber;
                             paymentRequest.Channel = ChannelID;
                             paymentRequest.PaymentMethodID = eMethodID.RECURRING;
                             var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
@@ -281,9 +297,11 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString();
                             paymentRequest.CardId = userCreditCard.CreditID;
                             paymentRequest.PaymentTransActionId = -1;
+                            paymentRequest.Benefited_UID = CRMAccountNumber;
+                            paymentRequest.IsOnlinePayment = false;
 
                             paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
-                           // paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
+                            // paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
                             if (Convert.ToInt32(paymentresponse.Status) == -100)
                             {
                                 responseCode = 27;
@@ -531,11 +549,21 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             return false;
 
                         }
+                        string BenefitedUID = CreditCardHolderRegistratioDetails.AccountNumber;
+                        if (bookednumber != null && (bookednumber.CRMAccountID != null || bookednumber.CRMAccountID != string.Empty))
+                        {
+                            BenefitedUID = bookednumber.CRMAccountID;
+                        }
+                        string MainUaid = CreditCardHolderRegistratioDetails.AccountNumber;
+                        if (MainUaid == null)
+                        {
+                            MainUaid = bookednumber.CRMAccountID;
+                        }
                         PaymentRequest paymentRequest = new PaymentRequest();
                         paymentRequest.Items = lstpayment.ToArray();
                         paymentRequest.EmailAddresss = CreditCardHolderRegistratioDetails.Email;
                         paymentRequest.UserIp = userIp;
-                        paymentRequest.UID = bookednumber.Registration.AccountNumber;
+                        paymentRequest.UID = CreditCardHolderRegistratioDetails.AccountNumber;
                         paymentRequest.Channel = ChannelID;
                         paymentRequest.PaymentMethodID = eMethodID.RECURRING;
                         var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
@@ -544,6 +572,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();
                         paymentRequest.CardId = userCreditCard.CreditID;
                         paymentRequest.PaymentTransActionId = -1;
+                        paymentRequest.Benefited_UID = BenefitedUID;
+                        paymentRequest.IsOnlinePayment = false;
 
                         paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
                         //paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), CreditCardHolderRegistratioDetails.Email, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
@@ -650,21 +680,24 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         }
                         else
                         {
-                            CRMAccountNumber = bookednumber.Registration.AccountNumber;
+                            CRMAccountNumber = bookednumber.CRMAccountID;
                         }
+
                         PaymentRequest paymentRequest = new PaymentRequest();
                         paymentRequest.Items = lstpaymentForSubAccont.ToArray();
                         paymentRequest.EmailAddresss = CreditCardHolderRegistratioDetails.Email;
                         paymentRequest.UserIp = userIp;
-                        paymentRequest.UID = CRMAccountNumber;
+                        paymentRequest.UID = CreditCardHolderRegistratioDetails.AccountNumber;
                         paymentRequest.Channel = ChannelID;
                         paymentRequest.PaymentMethodID = eMethodID.RECURRING;
                         var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                         if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                         else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
                         paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString();
-                        paymentRequest.CardId = _threshold.CardId??0;
+                        paymentRequest.CardId = _threshold.CardId ?? 0;
                         paymentRequest.PaymentTransActionId = -1;
+                        paymentRequest.Benefited_UID = CRMAccountNumber;
+                        paymentRequest.IsOnlinePayment = false;
 
                         paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
                         //paymentresponse = paymentgateway.PaymentOffline(_threshold.CardId ?? 0, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), CreditCardHolderRegistratioDetails.Email, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
@@ -806,8 +839,9 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             {
                 using (var db = new WSCEntities())
                 {
+                    Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
                     var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Amount_From_Card);
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus==(int)ReservationType.commit && x.BookingStatus==1);
                     var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                     var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId);
 
@@ -885,8 +919,35 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                         if (regId == RegIdForMSISDN.RegId)
                         {
+                            string BenefitedUID = UserRegistration.AccountNumber;
+                            if (bookednumber != null && (bookednumber.CRMAccountID != null && bookednumber.CRMAccountID != string.Empty))
+                            {
+                                BenefitedUID = bookednumber.CRMAccountID;
+                            }
+                            string MainUaid = UserRegistration.AccountNumber;
+                            if (MainUaid == null)
+                            {
+                                MainUaid = bookednumber.CRMAccountID;
+                            }
+                            PaymentRequest paymentRequest = new PaymentRequest();
+                            paymentRequest.Items = lstpayment.ToArray();
+                            paymentRequest.EmailAddresss = emailAddresss;
+                            paymentRequest.UserIp = userIp;
+                            paymentRequest.UID = MainUaid;
+                            paymentRequest.Channel = ChannelID;
+                            paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
+                            var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                            if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                            else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();
+                            paymentRequest.CardId = userCreditCard.CreditID;
+                            paymentRequest.PaymentTransActionId = -1;
+                            paymentRequest.IsOnlinePayment = true;
+                            paymentRequest.Benefited_UID = BenefitedUID;
+                            paymentRequest.CVV = CVV;
 
-                            paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
+                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
                             if (Convert.ToInt32(paymentresponse.Status) == -100)
                             {
                                 responseCode = 27;
@@ -925,7 +986,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                 if (Convert.ToInt32(paymentresponse.Status) == 9)
                                 {
                                     paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
-                                    var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                                    // var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                     DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                     comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                     responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, AmountWithVat, Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
@@ -998,7 +1059,24 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                 CRMAccountNumber = bookednumber.CRMAccountID;
                             }
 
-                            paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
+                            PaymentRequest paymentRequest = new PaymentRequest();
+                            paymentRequest.Items = lstpaymentForSubAccont.ToArray();
+                            paymentRequest.EmailAddresss = emailAddresss;
+                            paymentRequest.UserIp = userIp;
+                            paymentRequest.UID = UserRegistration.AccountNumber;
+                            paymentRequest.Channel = ChannelID;
+                            paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
+                            var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                            if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                            else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                            paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString();
+                            paymentRequest.CardId = userCreditCard.CreditID;
+                            paymentRequest.PaymentTransActionId = -1;
+                            paymentRequest.IsOnlinePayment = true;
+                            paymentRequest.Benefited_UID = CRMAccountNumber;
+                            
+                            paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                            //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
 
                             if (Convert.ToInt32(paymentresponse.Status) == -100)
                             {
@@ -1038,7 +1116,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                 if (Convert.ToInt32(paymentresponse.Status) == 9)
                                 {
                                     paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
-                                    var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                                    //var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                     DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                     comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                     responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, AmountWithVat, Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);

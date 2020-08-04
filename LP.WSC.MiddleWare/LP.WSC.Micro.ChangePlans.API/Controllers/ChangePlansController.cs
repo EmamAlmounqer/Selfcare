@@ -207,6 +207,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
             var outParam = new Dictionary<string, object>();
             PlanUpgradeCostResponse boolResult = new PlanUpgradeCostResponse();
             WebAPIResponse faildresponse;
+            if (DistinationPlanIds == string.Empty || DistinationPlanIds == null) DistinationPlanIds = "0";
             using (Audit audit = new Audit(param, () => boolResult))
             {
                 try

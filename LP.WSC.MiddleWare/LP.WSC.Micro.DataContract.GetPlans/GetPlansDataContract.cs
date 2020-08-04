@@ -626,6 +626,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string ExpiryDate { get; set; }
         [DataMember]
         public int DaysOfTrailLeft { get; set; }
+        [DataMember]
+        public bool CanSubscribeToServiceViaVM { get; set; }
+        
 
     }
 

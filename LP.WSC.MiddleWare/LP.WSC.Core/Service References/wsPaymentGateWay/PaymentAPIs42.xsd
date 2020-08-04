@@ -406,6 +406,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="CREDIT_SHARING">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">49</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceTypes" nillable="true" type="tns:eServiceTypes" />
@@ -1009,6 +1016,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="CREDIT_SHARING">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">49</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="Services" nillable="true" type="tns:Services" />
@@ -1145,125 +1159,24 @@
   <xs:element name="PaymentStatus" nillable="true" type="tns:PaymentStatus" />
   <xs:simpleType name="eMethodID">
     <xs:restriction base="xs:string">
-      <xs:enumeration value="CREDI_CARD_ONLINE">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="CREDIT_CARD_OFFLINE">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="VOUCHER_PAYMENT">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="SHOP_PAYMENT">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="PAYPAL_PAYMENT">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="CREDIT_CARD_REFUND">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="ANY">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">7</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="DEBIT_CARD_ONLINE">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="POD_PAYMENT">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">9</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="COD_PAYMENT">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="AUTH_WITH_PAYMENT">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">11</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="RECURRING">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">12</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="AUTH">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">13</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="PURCHASE">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">14</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="REFUND">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">15</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="PAID_SIM">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">16</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="AMAZON_PAYMENT">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">17</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
+      <xs:enumeration value="UNKNOWN" />
+      <xs:enumeration value="CREDI_CARD_ONLINE" />
+      <xs:enumeration value="CREDIT_CARD_OFFLINE" />
+      <xs:enumeration value="VOUCHER_PAYMENT" />
+      <xs:enumeration value="SHOP_PAYMENT" />
+      <xs:enumeration value="PAYPAL_PAYMENT" />
+      <xs:enumeration value="CREDIT_CARD_REFUND" />
+      <xs:enumeration value="ANY" />
+      <xs:enumeration value="DEBIT_CARD_ONLINE" />
+      <xs:enumeration value="POD_PAYMENT" />
+      <xs:enumeration value="COD_PAYMENT" />
+      <xs:enumeration value="AUTH_WITH_PAYMENT" />
+      <xs:enumeration value="RECURRING" />
+      <xs:enumeration value="AUTH" />
+      <xs:enumeration value="PURCHASE" />
+      <xs:enumeration value="REFUND" />
+      <xs:enumeration value="PAID_SIM" />
+      <xs:enumeration value="AMAZON_PAYMENT" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eMethodID" nillable="true" type="tns:eMethodID" />
@@ -1333,8 +1246,11 @@
       <xs:element minOccurs="0" name="Apple_Header" nillable="true" type="tns:AppleHeader" />
       <xs:element minOccurs="0" name="Apple_PaymentMethod" nillable="true" type="tns:ApplePaymentMethod" />
       <xs:element minOccurs="0" name="Apple_Signature" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Benefited_UID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ByPassCheckFraud" type="xs:boolean" />
       <xs:element minOccurs="0" name="COM" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="CVC" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CallbackData" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="CardAccountNumber" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="CardAlias" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="CardId" type="xs:int" />
@@ -1353,6 +1269,7 @@
       <xs:element minOccurs="0" name="PaymentChannelID" type="tns:ePaymentChannelID" />
       <xs:element minOccurs="0" name="PaymentMethodID" type="tns:eMethodID" />
       <xs:element minOccurs="0" name="PublicKey" nillable="true" type="tns:PublicKeyDetails" />
+      <xs:element minOccurs="0" name="ReturnURL" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceName_MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="SkipSpendingLimit" type="xs:boolean" />
       <xs:element minOccurs="0" name="UID" nillable="true" type="xs:string" />
@@ -1394,6 +1311,7 @@
       <xs:element minOccurs="0" name="Apple_Header" nillable="true" type="tns:AppleHeader" />
       <xs:element minOccurs="0" name="Apple_PaymentMethod" nillable="true" type="tns:ApplePaymentMethod" />
       <xs:element minOccurs="0" name="Apple_Signature" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Benefited_UID" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ByPassCheckFraud" type="xs:boolean" />
       <xs:element minOccurs="0" name="COM" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="CVV" nillable="true" type="xs:string" />
@@ -1406,6 +1324,7 @@
       <xs:element minOccurs="0" name="EmailAddresss" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="EncryptedPaymentData" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="EnrollReferenceID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsOnlinePayment" type="xs:boolean" />
       <xs:element minOccurs="0" name="Items" nillable="true" type="tns:ArrayOfPaymentItem" />
       <xs:element minOccurs="0" name="Ownertelno" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Ownertown" nillable="true" type="xs:string" />

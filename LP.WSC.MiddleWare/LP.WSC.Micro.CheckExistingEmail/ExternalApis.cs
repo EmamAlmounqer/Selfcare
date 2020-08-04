@@ -607,7 +607,8 @@ namespace LP.WSC.Micro.ExternalApis
                         OperatorId = number.OperatorId ?? 0,
                         IMSI = _esimDetails.FirstOrDefault(x => x.RegID == number.RegId && (x.BookedNumberID == number.ID || x.BookedNumberID == 0))?.IMSI,
                         IsNumberPaid = number.ServicePaymentId == null ? false : true,
-                        IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false
+                        IsPlanPaid = context.UserSelectedPlan.FirstOrDefault(x => x.RegId == number.RegId)?.IsPlanPaid ?? false,
+                        PromotedESIM = true
 
                     };
                     if(bookedNumber.IsEsim)
@@ -701,6 +702,7 @@ namespace LP.WSC.Micro.ExternalApis
                         IMSI = _esimDetails.FirstOrDefault(x => x.RegID == access.Booked_Numbers.RegId && x.BookedNumberID == access.Booked_Numbers.ID)?.IMSI,
                         IsNumberPaid = access.Booked_Numbers.ServicePaymentId == null ? false : true,
                         IsPlanPaid = SavedPlanResponse.PaymentTransactionId == null ? false : true,
+                        PromotedESIM = true
                     };
                     if (bookedNumber.IsEsim)
                     {
@@ -808,7 +810,9 @@ namespace LP.WSC.Micro.ExternalApis
                         PaymentTransactionID = number.ServicePayment?.PAYID,
                         TagName = number.TagName,
                         DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0),
-                        IsDealerReg = number.IsDealerReg
+                        IsDealerReg = number.IsDealerReg,
+                        PromotedESIM = true
+
 
 
                     };
@@ -876,7 +880,8 @@ namespace LP.WSC.Micro.ExternalApis
                         TopupAmount = 0,
                         IsPrimary = false,
                         TagName = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.TagName : "",
-                        DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0)
+                        DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0),
+                        PromotedESIM = true
                     };
                     response.Add(bookedNumber);
                 }

@@ -768,6 +768,7 @@
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="InitialValue" type="xs:long" />
       <xs:element minOccurs="0" name="IsActive" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsTrialService" type="xs:boolean" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PackCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Promotions" nillable="true" type="tns:ArrayOfPromotionBenefit" />
@@ -991,7 +992,9 @@
   <xs:element name="Attribute" nillable="true" type="tns:Attribute" />
   <xs:complexType name="ContentSubscriptionStatus">
     <xs:sequence>
+      <xs:element minOccurs="0" name="CanSubscribeToServiceViaVM" type="xs:boolean" />
       <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IsEligibleForTrialPeriod" type="xs:boolean" />
       <xs:element minOccurs="0" name="ServiceProvider" type="tns:eServiceType" />
       <xs:element minOccurs="0" name="Status" type="tns:eContentSubscriptionStatus" />
       <xs:element minOccurs="0" name="SubscriptionDate" nillable="true" type="xs:dateTime" />

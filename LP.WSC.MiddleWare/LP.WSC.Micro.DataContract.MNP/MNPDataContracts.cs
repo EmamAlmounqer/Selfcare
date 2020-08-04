@@ -53,6 +53,15 @@ namespace LP.WSC.Micro.DataContract.MNP
 
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class CancelationRequestResponse : ReturnResponse
+    {
+        [DataMember]
+        public int Status { set; get; }
+    }
+
     [Serializable]
     [DataContract]
     public class booleanResult : ReturnResponse
@@ -77,6 +86,23 @@ namespace LP.WSC.Micro.DataContract.MNP
         Submitted = 6,
 
     }
+
+    [Serializable]
+    [DataContract]
+    public enum eMNPCancelationStatus
+    {
+        [EnumMember]
+        Success = 1,
+        [EnumMember]
+        InProgress = 2,
+        [EnumMember]
+        AlreadyCanceled = 3,
+        [EnumMember]
+        CanNotBeCancel = 4,
+        
+
+    }
+
 
 
     [Serializable]

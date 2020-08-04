@@ -157,7 +157,40 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                     //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
                     Registration userReg = db.Registration.Where(p => p.ID == regId && p.IsActive == true).FirstOrDefault();
                     Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1).FirstOrDefault();
-                    paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), emailAddresss, -1, string.Empty, DeviceID, number.BookedNumber, string.Empty, string.Empty, userIp, lstpayment.ToArray(), userReg.AccountNumber);
+
+                    //string BenefitedUID = userReg.AccountNumber;
+                    //if (number != null && (number.CRMAccountID != null || number.CRMAccountID != string.Empty))
+                    //{
+                    //    BenefitedUID = number.CRMAccountID;
+                    //}
+
+                    string MainUaid = userReg.AccountNumber;
+                    if (MainUaid == null)
+                    {
+                        MainUaid = number.CRMAccountID;
+                    }
+                    //--------------------------------------------------------------------------
+                    PaymentRequest paymentRequest = new PaymentRequest();
+                    paymentRequest.Items = lstpayment.ToArray();
+                    paymentRequest.EmailAddresss = emailAddresss;
+                    paymentRequest.UserIp = userIp;
+                    paymentRequest.UID = MainUaid;
+                    paymentRequest.Channel = ChannelID;
+                    paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
+                    var cardInfo = paymentgateway.GetCreditCardInfo(credit.CreditID);
+                    if (cardInfo.PaymentChannel != ePaymentChannelID.ApplePayPayFort) paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                    else paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                    paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString();
+                    paymentRequest.CardId = credit.CreditID;
+                    paymentRequest.PaymentTransActionId = -1;
+                    paymentRequest.IsOnlinePayment = true;
+                    paymentRequest.Benefited_UID = MainUaid;
+                    paymentRequest.CVV = CVV;
+
+
+
+                    paymentresponse = paymentgateway.Pay(paymentRequest, number.BookedNumber);
+                    //paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), emailAddresss, -1, string.Empty, DeviceID, number.BookedNumber, string.Empty, string.Empty, userIp, lstpayment.ToArray(), userReg.AccountNumber);
 
                     var servicePayment = new ServicePayment
                     {
@@ -536,6 +569,13 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                     Registration userReg = db.Registration.Where(p => p.ID == regId && p.IsActive == true).FirstOrDefault();
                     Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1).FirstOrDefault();
 
+                    
+
+                    string MainUaid = number.Registration.AccountNumber;
+                    if (MainUaid == null)
+                    {
+                        MainUaid = number.CRMAccountID;
+                    }
 
                     PaymentRequest paymentRequest = new PaymentRequest();
                     paymentRequest.Apple_ApplicationData = Apple_ApplicationData;
@@ -551,13 +591,15 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                     paymentRequest.Items = lstpayment.ToArray();
                     paymentRequest.EmailAddresss = emailAddresss;
                     paymentRequest.UserIp = userIp;
-                    paymentRequest.UID = number.Registration.AccountNumber;
+                    paymentRequest.UID = MainUaid;
                     paymentRequest.Channel = ChannelID;
                     paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
                     paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString();
                     paymentRequest.Device = DeviceID;
                     paymentRequest.UserIp = userIp;
                     paymentRequest.PaymentChannelID = ePaymentChannelID.ApplePayPayFort;
+                    paymentRequest.IsOnlinePayment = false;
+                    paymentRequest.Benefited_UID = MainUaid;
 
                     paymentresponse = paymentgateway.Pay(paymentRequest, number.BookedNumber);
                     //paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), emailAddresss, -1, string.Empty, DeviceID, number.BookedNumber, string.Empty, string.Empty, userIp, lstpayment.ToArray(), userReg.AccountNumber);

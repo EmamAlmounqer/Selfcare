@@ -447,7 +447,7 @@ namespace LP.WSC.Micro.MNP.API
                 Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Result;
             }
-            
+
         }
 
         public RebookMNPResponse RebookMNP(string MSISDN, string Email, string process)
@@ -571,14 +571,14 @@ namespace LP.WSC.Micro.MNP.API
                         {
                             if (!(MainAccountNumber.ReservationStatus == (int)ReservationType.autoCancel))
                             {
-                                responseCode = NumberBookingAPIs.UnReserveNumber(MainAccountNumber.BookedNumber);
-                                if (responseCode == 0)
-                                {
-                                    MainAccountNumber.ReservationStatus = (int)ReservationType.cancel;
-                                    MainAccountNumber.CancelReservationTime = DateTime.Now;
-                                    MainAccountNumber.IsHidden = true;
+                                //responseCode = NumberBookingAPIs.UnReserveNumber(MainAccountNumber.BookedNumber);
+                                //if (responseCode == 0)
+                                //{
+                                MainAccountNumber.ReservationStatus = (int)ReservationType.cancel;
+                                MainAccountNumber.CancelReservationTime = DateTime.Now;
+                                MainAccountNumber.IsHidden = true;
 
-                                }
+                                //}
                             }
                             else MainAccountNumber.IsHidden = true;
                         }
@@ -592,14 +592,14 @@ namespace LP.WSC.Micro.MNP.API
                         {
                             if (!(SubAccountNumber.ReservationStatus == (int)ReservationType.autoCancel))
                             {
-                                responseCode = NumberBookingAPIs.UnReserveNumber(SubAccountNumber.BookedNumber);
-                                if (responseCode == 0)
-                                {
-                                    SubAccountNumber.ReservationStatus = (int)ReservationType.cancel;
-                                    SubAccountNumber.CancelReservationTime = DateTime.Now;
-                                    SubAccountNumber.IsHidden = true;
-                                    //ValidateVanityNumberWithPlans.CancelUserSelectedPlan(SubAccountNumber.RegId ?? 0);
-                                }
+                                //responseCode = NumberBookingAPIs.UnReserveNumber(SubAccountNumber.BookedNumber);
+                                //if (responseCode == 0)
+                                //{
+                                SubAccountNumber.ReservationStatus = (int)ReservationType.cancel;
+                                SubAccountNumber.CancelReservationTime = DateTime.Now;
+                                SubAccountNumber.IsHidden = true;
+                                //ValidateVanityNumberWithPlans.CancelUserSelectedPlan(SubAccountNumber.RegId ?? 0);
+                                //}
                             }
                             else SubAccountNumber.IsHidden = true;
                         }
@@ -614,6 +614,58 @@ namespace LP.WSC.Micro.MNP.API
                 Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Results;
             }
+        }
+
+        public CancelationRequestResponse CancelationRequest(string MSISDN)
+        {
+            CancelationRequestResponse Results = new CancelationRequestResponse();
+            string CancelMNPErrorMessege;
+            bool cancelRequests;
+            WSCEntities db = new WSCEntities();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            Booked_Numbers UserBookedNumber = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus==(int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.IsMNP == true);
+            Access userSubAccount = db.Access.FirstOrDefault(x => x.BookedNumberID == UserBookedNumber.ID && x.RegID == regId);
+            if (UserBookedNumber.RegId == regId || userSubAccount!=null)
+            {
+                if (UserBookedNumber.MNPStatusID != (int)eMNPStatus.Cancel)
+                {
+                    MNPService.MNPServiceClient client = new MNPService.MNPServiceClient();
+                    cancelRequests = client.CancelRequests(MSISDN, out CancelMNPErrorMessege);
+                    if (cancelRequests) Results.Status = (int)eMNPCancelationStatus.Success;
+                    else
+                    {
+                        switch (CancelMNPErrorMessege)
+                        {
+                            case "Request cancellation is not allowed":
+                                Results.Status = (int)eMNPCancelationStatus.CanNotBeCancel;
+                                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Results;
+                            case "Request cancellation is already in progress":
+                                Results.Status = (int)eMNPCancelationStatus.InProgress;
+                                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Results;
+                            default:
+                                Results.Status = (int)eMNPCancelationStatus.CanNotBeCancel;
+                                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                LP.WSC.Core.Logs.Logs.IntegrationError("MNPCancelation", "ErrorMessage=" + CancelMNPErrorMessege + "" + "ResponseCode=" + 0, null);
+                                return Results;
+
+                        }
+
+                    }
+                }
+                else Results.Status = (int)eMNPCancelationStatus.AlreadyCanceled;
+
+            }
+            else
+            {
+                Results.Status = (int)eMNPCancelationStatus.CanNotBeCancel;
+                Results.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                LP.WSC.Core.Logs.Logs.IntegrationError("MNPCancelation", "ErrorMessage=" + Results.Response + "" + "ResponseCode=" + Results.Response, null);
+
+            }
+            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Results;
         }
     }
 }

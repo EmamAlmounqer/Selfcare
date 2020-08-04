@@ -663,12 +663,23 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v4
                                         HttpClientContext.Add("ResponseCode", "-7100");
                                         return false;
                                     }
+                                    string BenefitedUID = user.AccountNumber;
+                                    if (Booked_Numbers != null && (Booked_Numbers.CRMAccountID != null && Booked_Numbers.CRMAccountID != string.Empty))
+                                    {
+                                        BenefitedUID = Booked_Numbers.CRMAccountID;
+                                    }
+                                    string MainUaid = user.AccountNumber;
+                                    if (MainUaid == null)
+                                    {
+                                        MainUaid = Booked_Numbers.CRMAccountID;
+                                    }
+
                                     List<PaymentItem> lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = Convert.ToDecimal(amount), CallbackData = "", ServiceType = Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP } };
                                     PaymentRequest paymentRequest = new PaymentRequest();
                                     paymentRequest.Items = lstpayment.ToArray();
                                     paymentRequest.EmailAddresss = user.Email;
                                     paymentRequest.UserIp = "10.0.0.0";
-                                    paymentRequest.UID = user.AccountNumber;
+                                    paymentRequest.UID = MainUaid;
                                     paymentRequest.Channel = ChannelID;
                                     paymentRequest.PaymentMethodID = eMethodID.RECURRING;
                                     var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
@@ -677,8 +688,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v4
                                     paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP.ToString();
                                     paymentRequest.CardId = userCreditCard.CreditID;
                                     paymentRequest.PaymentTransActionId = -1;
+                                    paymentRequest.IsOnlinePayment = false;
 
-                                    PaymentClientResponse paymentresponse = paymentgateway.Pay(paymentRequest, msisdn);
+
+                                     PaymentClientResponse paymentresponse = paymentgateway.Pay(paymentRequest, msisdn);
                                     //PaymentClientResponse paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP.ToString(), user.Email, -1, "", "", msisdn, "", "10.0.0.0", lstpayment.ToArray(), user.AccountNumber);
                                     if (paymentresponse.Status == "-11")
                                     {

@@ -259,7 +259,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                             if (UserBookedNumber.ID == 0 && ValidateSimCardResponse == 0 && Result.IsValid && Result.Promotion.PromotionID == 0)
                             {
                                 SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMHasNoPromo].Result;
-                                return SIMResult;
+                                //return SIMResult;
                             }
                         }
 
@@ -350,113 +350,113 @@ namespace LP.WSC.Micro.Activation.V2.API
 
 
                     }
+                    if (SIMResult.Response.Code == 0) SIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return SIMResult;
+                }
+                else if (UserBookedNumber != null && UserBookedNumber.BookingStatus == 1 && UserBookedNumber.SimReplacement != null && UserBookedNumber.SimReplacement.IsBlocked == true)
+                {
+                    using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+                    {
+                        if (!IsESIM && IMSI != null)
+                        {
+                            Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = UserBookedNumber.ProductCode });
+                            ValidateSimCardResponse = Result.ResponseCode;
+
+                            _esimQR = client.GetSMDPByMSISDN(MSISDN);
+                        }
+
+                        List<ESimDetails> UserSimDetails = db.ESimDetails.Where(x => x.RegID == UserBookedNumber.RegId && x.BookedNumberID == UserBookedNumber.ID).ToList();
+                        UserSimDetails.ForEach(x => x.IsValid = false);
+                        if (IsESIM == true && IMSI == null)
+                        {
+                            ESimDetails SimDetails = (new ESimDetails
+                            {
+                                RegID = UserBookedNumber.RegId ?? 0,
+                                //IMSI = IMSI,
+                                IsValid = true,
+                                IsESIM = IsESIM,
+                                BookedNumberID = UserBookedNumber.ID
+                            });
+                            db.ESimDetails.Add(SimDetails);
+                            // UserBookedNumber.SimReplacement.ReplacementOperation = ereplacementOperation.eSIM.ToString();
+                            db.SaveChanges();
+                        }
+                        else if (IsESIM == false && IMSI != null)
+                        {
+                            if (ValidateSimCardResponse == 0 && Result.IsValid)
+                            {
+                                ESimDetails eSimDetails = (new ESimDetails
+                                {
+                                    RegID = UserBookedNumber.RegId ?? 0,
+                                    IMSI = IMSI,
+                                    IsValid = true,
+                                    IsESIM = IsESIM,
+                                    BookedNumberID = UserBookedNumber.ID
+                                });
+                                db.ESimDetails.Add(eSimDetails);
+                                //UserBookedNumber.SimReplacement.ReplacementOperation = ereplacementOperation.SIM.ToString();
+                                db.SaveChanges();
+
+                                //Special case for IOT If QR Code Scanned we will commit the number And mark As paid
+                                UIProcess = "iot";
+                                Core.ExternalProductAPIs.ExternalProductAPIsClient ExternalProductclient = new Core.ExternalProductAPIs.ExternalProductAPIsClient();
+                                Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+                                product = ExternalProductclient.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
+                                string IOTProdactCode = product.ProductCode.ToString();
+                                if (UserBookedNumber.ReservationStatus == (int)ReservationType.initial && UserBookedNumber.ProductCode == IOTProdactCode)
+                                {
+
+                                    var vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == UserBookedNumber.VanityLevelId);
+                                    string commitPeriod = "";
+                                    commitPeriod = vanitylevels.CommitPeriod;
+                                    DateTime commitexpiryDate = Intervalfun(commitPeriod);
+                                    UserBookedNumber.CommitReservationTime = DateTime.Now;
+                                    UserBookedNumber.BookingStatus = 0;
+                                    UserBookedNumber.ReservationStatus = (int)ReservationType.commit;
+                                    UserBookedNumber.BookingExpiryDate = commitexpiryDate;
+                                    db.SaveChanges();
+                                }
+
+                            }
+                            else
+                            {
+                                switch (ValidateSimCardResponse)
+                                {
+                                    case 1:
+                                        SIMResult.Response = (new ValidationMsg())[ResponseCode.EmptySIM].Result;
+                                        return SIMResult;
+                                    case 2:
+                                        SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMIsNotAssociated].Result;
+                                        return SIMResult;
+                                    case 3:
+                                        SIMResult.Response = (new ValidationMsg())[ResponseCode.InValidSIMFormat].Result;
+                                        return SIMResult;
+                                    case 4:
+                                        SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMIsActive].Result;
+                                        return SIMResult;
+                                    case 5:
+                                        SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMNotAllocatedForSelfActivation].Result;
+                                        return SIMResult;
+                                    default:
+                                        SIMResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                        return SIMResult;
+
+                                }
+                            }
+                        }
+                        else if (IsESIM == false && IMSI == null)
+                        {
+
+                            UserSimDetails.ForEach(x => x.IsValid = false);
+                            db.SaveChanges();
+                        }
+                        SIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+
+                    }
 
                     return SIMResult;
                 }
-                //else if (UserBookedNumber != null && UserBookedNumber.BookingStatus == 1 && UserBookedNumber.SimReplacement != null && UserBookedNumber.SimReplacement.IsBlocked == true)
-                //{
-                //    using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
-                //    {
-                //        if (!IsESIM && IMSI != null)
-                //        {
-                //            Result = client.ValidateSimCard(new ActivationService.ValidateSimCardRequest { Brand = ActivationService.BrandsEnum.Virgin, SIM = IMSI, ProductCode = UserBookedNumber.ProductCode });
-                //            ValidateSimCardResponse = Result.ResponseCode;
-
-                //            _esimQR = client.GetSMDPByMSISDN(MSISDN);
-                //        }
-
-                //        List<ESimDetails> UserSimDetails = db.ESimDetails.Where(x => x.RegID == UserBookedNumber.RegId && x.BookedNumberID == UserBookedNumber.ID).ToList();
-                //        UserSimDetails.ForEach(x => x.IsValid = false);
-                //        if (IsESIM == true && IMSI == null)
-                //        {
-                //            ESimDetails SimDetails = (new ESimDetails
-                //            {
-                //                RegID = UserBookedNumber.RegId ?? 0,
-                //                //IMSI = IMSI,
-                //                IsValid = true,
-                //                IsESIM = IsESIM,
-                //                BookedNumberID = UserBookedNumber.ID
-                //            });
-                //            db.ESimDetails.Add(SimDetails);
-                //           // UserBookedNumber.SimReplacement.ReplacementOperation = ereplacementOperation.eSIM.ToString();
-                //            db.SaveChanges();
-                //        }
-                //        else if (IsESIM == false && IMSI != null)
-                //        {
-                //            if (ValidateSimCardResponse == 0 && Result.IsValid)
-                //            {
-                //                ESimDetails eSimDetails = (new ESimDetails
-                //                {
-                //                    RegID = UserBookedNumber.RegId ?? 0,
-                //                    IMSI = IMSI,
-                //                    IsValid = true,
-                //                    IsESIM = IsESIM,
-                //                    BookedNumberID = UserBookedNumber.ID
-                //                });
-                //                db.ESimDetails.Add(eSimDetails);
-                //                //UserBookedNumber.SimReplacement.ReplacementOperation = ereplacementOperation.SIM.ToString();
-                //                db.SaveChanges();
-
-                //                //Special case for IOT If QR Code Scanned we will commit the number And mark As paid
-                //                UIProcess = "iot";
-                //                Core.ExternalProductAPIs.ExternalProductAPIsClient ExternalProductclient = new Core.ExternalProductAPIs.ExternalProductAPIsClient();
-                //                Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
-                //                product = ExternalProductclient.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
-                //                string IOTProdactCode = product.ProductCode.ToString();
-                //                if (UserBookedNumber.ReservationStatus == (int)ReservationType.initial && UserBookedNumber.ProductCode == IOTProdactCode)
-                //                {
-
-                //                    var vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == UserBookedNumber.VanityLevelId);
-                //                    string commitPeriod = "";
-                //                    commitPeriod = vanitylevels.CommitPeriod;
-                //                    DateTime commitexpiryDate = Intervalfun(commitPeriod);
-                //                    UserBookedNumber.CommitReservationTime = DateTime.Now;
-                //                    UserBookedNumber.BookingStatus = 0;
-                //                    UserBookedNumber.ReservationStatus = (int)ReservationType.commit;
-                //                    UserBookedNumber.BookingExpiryDate = commitexpiryDate;
-                //                    db.SaveChanges();
-                //                }
-
-                //            }
-                //            else
-                //            {
-                //                switch (ValidateSimCardResponse)
-                //                {
-                //                    case 1:
-                //                        SIMResult.Response = (new ValidationMsg())[ResponseCode.EmptySIM].Result;
-                //                        return SIMResult;
-                //                    case 2:
-                //                        SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMIsNotAssociated].Result;
-                //                        return SIMResult;
-                //                    case 3:
-                //                        SIMResult.Response = (new ValidationMsg())[ResponseCode.InValidSIMFormat].Result;
-                //                        return SIMResult;
-                //                    case 4:
-                //                        SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMIsActive].Result;
-                //                        return SIMResult;
-                //                    case 5:
-                //                        SIMResult.Response = (new ValidationMsg())[ResponseCode.SIMNotAllocatedForSelfActivation].Result;
-                //                        return SIMResult;
-                //                    default:
-                //                        SIMResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                //                        return SIMResult;
-
-                //                }
-                //            }
-                //        }
-                //        else if (IsESIM == false && IMSI == null)
-                //        {
-
-                //            UserSimDetails.ForEach(x => x.IsValid = false);
-                //            db.SaveChanges();
-                //        }
-                //        SIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-
-
-                //    }
-
-                //    return SIMResult;
-                //}
                 else
                 {
                     SIMResult.Response = (new ValidationMsg())[ResponseCode.ThisUserIsNotInQueueOrDoesnotReservedAnyNumber].Result;
@@ -506,6 +506,8 @@ namespace LP.WSC.Micro.Activation.V2.API
 
         public SIMResponse GetSIM(string MSISDN)
         {
+            ResultCode resultCode;
+            PlanPrice price;
             SIMResponse GetSIMResult = new SIMResponse();
             if (!MSISDN.StartsWith(COUNTRY_CODE))
             {
@@ -524,6 +526,41 @@ namespace LP.WSC.Micro.Activation.V2.API
                         GetSIMResult.IMSI = UserSimDetails.IMSI;
                         GetSIMResult.IsESIM = UserSimDetails.IsESIM ?? false;
                         GetSIMResult.SimPrice = GetSIMResult.IsESIM ? decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]) : decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);
+                        GetSIMResult.IsQSA = GetSIMResult.IsQSA;
+
+
+                        if (GetSIMResult.IsESIM == true)
+                        {
+                            UserSelectedPlan userplanIds = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == MSISDNDetails.RegId);
+
+                            if (userplanIds != null)
+                            {
+                                int prodactcode = 0;
+                                if (MSISDNDetails.ProductCode != null) prodactcode = Convert.ToInt32(MSISDNDetails.ProductCode);
+                                else prodactcode = Convert.ToInt32(MSISDNDetails.Registration.ProductCode);
+
+                                List<int> ListIDs = userplanIds.SubscriptionTypeIDs.ToIntegerList();
+                                using (POPlanServices Client = new POPlanServices())
+                                {
+                                    price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = prodactcode } }, out resultCode);
+                                    if (price.Promotions != null)
+                                    {
+                                        var Promotion = price.Promotions.ToList();
+                                        PromotionBenefit esimPromo = Promotion.FirstOrDefault(x => x.PromotionDTO.Type == "FreeSim" && x.PromotionDTO.Value == "eSIM");
+                                        if (esimPromo != null)
+                                        {
+                                            GetSIMResult.promotedEsim = true;
+                                            GetSIMResult.PlanName = esimPromo.PromotionDTO.Type;
+                                        }
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                GetSIMResult.promotedEsim = false;
+                                GetSIMResult.PlanName = null;
+                            }
+                        }
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }
@@ -532,6 +569,9 @@ namespace LP.WSC.Micro.Activation.V2.API
                         GetSIMResult.IMSI = null;
                         GetSIMResult.IsESIM = false;
                         GetSIMResult.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]);
+                        GetSIMResult.promotedEsim = false;
+                        GetSIMResult.IsQSA = false;
+                        GetSIMResult.PlanName = string.Empty;
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }
@@ -1980,8 +2020,8 @@ namespace LP.WSC.Micro.Activation.V2.API
                                         Fulfuilments DependencyFulfuilmentsDetails = listOfFulfuilments.FirstOrDefault(x => x.Id == DependencyDetail.Module);
                                         List<int> states = DependencyDetail.State.ToIntegerList();
                                         Fulfuilments Dependent = new Fulfuilments();
-                                       if (DependencyDetail.ActivationModuleFulfuilments.ProcessFulfuilmentID!=0) Dependent = listOfFulfuilments.FirstOrDefault(x => x.Id == DependencyDetail.ActivationModuleFulfuilments.ProcessFulfuilmentID);
-                                        if (Dependent !=null&&states.Contains(Dependent.ModuleState) && DependencyFulfuilmentsDetails != null)
+                                        if (DependencyDetail.ActivationModuleFulfuilments.ProcessFulfuilmentID != 0) Dependent = listOfFulfuilments.FirstOrDefault(x => x.Id == DependencyDetail.ActivationModuleFulfuilments.ProcessFulfuilmentID);
+                                        if (Dependent != null && states.Contains(Dependent.ModuleState) && DependencyFulfuilmentsDetails != null)
                                         {
                                             if (DependencyDetail.IsHidden == true)
                                             {
@@ -1989,13 +2029,13 @@ namespace LP.WSC.Micro.Activation.V2.API
                                             }
                                             else if (DependencyDetail.DialogueId != 0 && DependencyFulfuilmentsDetails != null)
                                             {
-                                              
+
                                                 DependencyFulfuilmentsDetails.Data.DialogType = DependencyDetail.ModuleDialogues.Type.Trim();
                                                 DependencyFulfuilmentsDetails.Data.DialogKey = DependencyDetail.ModuleDialogues.Key.Trim();
-                                                if (DependencyFulfuilmentsDetails.Data.DialogType=="Error" && DependencyFulfuilmentsDetails.Data.DialogKey== "eSIMCompleted")
+                                                if (DependencyFulfuilmentsDetails.Data.DialogType == "Error" && DependencyFulfuilmentsDetails.Data.DialogKey == "eSIMCompleted")
                                                 {
-                                                  var payment=  listOfFulfuilments.FirstOrDefault(x => x.Id == (int)eFulfilment.Payment);
-                                                    if(payment!=null && payment.ModuleState == (int)eModuleState.Completed)
+                                                    var payment = listOfFulfuilments.FirstOrDefault(x => x.Id == (int)eFulfilment.Payment);
+                                                    if (payment != null && payment.ModuleState == (int)eModuleState.Completed)
                                                     {
                                                         if (DependencyFulfuilmentsDetails.Data.IsESimSelected == false)
                                                         {
@@ -2045,7 +2085,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                                     if (preRequisites != null && Fulfillment != null)
                                     {
 
-                                        if (preRequisites.ModuleState == _preRequisite.PreRequisitesStateId /*&& _preRequisite.InitialStateId== Fulfillment.ModuleState*/ &&  PreRequisiteCounter == 0 )
+                                        if (preRequisites.ModuleState == _preRequisite.PreRequisitesStateId /*&& _preRequisite.InitialStateId== Fulfillment.ModuleState*/ && PreRequisiteCounter == 0)
                                         {
                                             if (Fulfillment.ModuleState != (int)eModuleState.Completed) Fulfillment.ModuleState = _preRequisite.ActionStateId ?? 0;
 

@@ -17,6 +17,7 @@ using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
 using System.Configuration;
 using LP.WSC.Core.POPlanServices;
 using Newtonsoft.Json;
+using LP.WSC.Core.Utilites;
 
 namespace LP.WSC.Micro.Activation.API
 {
@@ -140,7 +141,7 @@ namespace LP.WSC.Micro.Activation.API
                                 //return SIMResult;
                             }
                         }
-                        
+
                         List<ESimDetails> usereSimDetails = db.ESimDetails.Where(x => x.RegID == regId).ToList();
                         if (IMSI != null && IMSI != null && IMSI != string.Empty)
                         {
@@ -201,6 +202,8 @@ namespace LP.WSC.Micro.Activation.API
                                             UserPlan.SubscriptionTypeIDs = strListOfPlanIds;//wait for ValidateSimCard to return the Supscribtion IDs
                                             UserPlan.PromotionId = Result.Promotion.PromotionID; // wait for ValidateSimCard to return the PromotionId ID
                                             UserPlan.IsPlanPaid = true;
+                                            eSimDetails.IsQSA = true;
+
                                         }
                                         else
                                         {
@@ -218,6 +221,7 @@ namespace LP.WSC.Micro.Activation.API
                                         UserPlan.PromotionId = Result.Promotion.PromotionID;
                                         UserPlan.BookedNumberId = UserBookedNumber.ID;
                                         UserPlan.IsPlanPaid = true;
+                                        eSimDetails.IsQSA = true;
                                         db.UserSelectedPlan.Add(UserPlan);
                                     }
                                 }
@@ -257,7 +261,7 @@ namespace LP.WSC.Micro.Activation.API
                             db.SaveChanges();
                         }
 
-                        if(SIMResult.Response.Code==0) SIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        if (SIMResult.Response.Code == 0) SIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
                     }
 
@@ -275,6 +279,8 @@ namespace LP.WSC.Micro.Activation.API
 
         public SIMResponse GetSIM()
         {
+            ResultCode resultCode;
+            PlanPrice price;
             int regId = 0;
             SIMResponse GetSIMResult = new SIMResponse();
             try
@@ -293,9 +299,56 @@ namespace LP.WSC.Micro.Activation.API
                     var usereSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
                     if (usereSimDetails != null)
                     {
+
                         GetSIMResult.IMSI = usereSimDetails.IMSI;
                         GetSIMResult.IsESIM = usereSimDetails.IsESIM ?? false;
-                        GetSIMResult.SimPrice = GetSIMResult.IsESIM  ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : 0;
+                        GetSIMResult.SimPrice = GetSIMResult.IsESIM ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : 0;
+                        GetSIMResult.IsQSA = GetSIMResult.IsQSA;
+
+                        if (usereSimDetails.IsESIM == true)
+                        {
+                            UserSelectedPlan userplanIds = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                            Booked_Numbers UserbookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                            if (UserbookedNumber == null)
+                            {
+                                GetSIMResult.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveIMSI].Result;
+                                GetSIMResult.IMSI = null;
+                                GetSIMResult.IsESIM = false;
+                                GetSIMResult.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]);
+                                GetSIMResult.promotedEsim = false;
+                                GetSIMResult.PlanName = null;
+                                GetSIMResult.IsQSA = GetSIMResult.IsQSA;
+                                GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return GetSIMResult;
+                            }
+                            //Registration UserRegistration = UserbookedNumber.Registration.FirstOrDefault(x => x.ID == regId);
+
+                            if (userplanIds != null)
+                            {
+                                List<int> ListIDs = userplanIds.SubscriptionTypeIDs.ToIntegerList();
+                                using (POPlanServices Client = new POPlanServices())
+                                {
+                                    price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = Convert.ToInt16(UserbookedNumber.ProductCode) } }, out resultCode);
+                                    if (price.Promotions != null)
+                                    {
+                                        var Promotion = price.Promotions.ToList() ?? null;
+
+                                        PromotionBenefit esimPromo = Promotion.FirstOrDefault(x => x.PromotionDTO.Type == "FreeSim" && x.PromotionDTO.Value == "eSIM");
+                                        if (esimPromo != null)
+                                        {
+                                            GetSIMResult.promotedEsim = true;
+                                            GetSIMResult.PlanName = esimPromo.PromotionDTO.Type;
+                                        }
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                GetSIMResult.promotedEsim = false;
+                                GetSIMResult.PlanName = null;
+                            }
+                        }
+
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }
@@ -305,6 +358,9 @@ namespace LP.WSC.Micro.Activation.API
                         GetSIMResult.IMSI = null;
                         GetSIMResult.IsESIM = false;
                         GetSIMResult.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]);
+                        GetSIMResult.promotedEsim = false;
+                        GetSIMResult.PlanName = null;
+                        GetSIMResult.IsQSA = GetSIMResult.IsQSA;
                         GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return GetSIMResult;
                     }
