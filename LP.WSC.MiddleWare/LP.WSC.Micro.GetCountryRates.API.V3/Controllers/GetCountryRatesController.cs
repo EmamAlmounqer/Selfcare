@@ -87,7 +87,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3.Controllers
 
                 if (returnParam.Response.Code == 8)
                 {
-                    HttpContext.Current.Response.AppendHeader("Last-Modified", timeStamp.ToString());
+                    HttpContext.Current.Response.AppendHeader("Last-Modified", Convert.ToInt32(timeStamp).ToString());
                     SendResponse(returnParam, HttpStatusCode.OK);
                     return returnParam;
                 }
