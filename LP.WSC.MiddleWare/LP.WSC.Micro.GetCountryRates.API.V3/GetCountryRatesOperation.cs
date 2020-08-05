@@ -48,7 +48,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
             }else if(FromDate < cacheTimestamp)
             {
                 //send response from cache data
-                result = GetCountryRatesobj.GetCache(isoCodes, out _cacheTimestamp);
+                result = _cache;
                 code = 0;
             }
             else
