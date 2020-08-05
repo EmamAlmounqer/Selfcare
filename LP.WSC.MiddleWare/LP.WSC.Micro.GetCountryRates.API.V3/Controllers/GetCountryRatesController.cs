@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3.Controllers
             GetCountriesRatesResponse returnParam = new GetCountriesRatesResponse();
             WebAPIResponse faildresponse;
             GetCountryRatesResponse CountiesRates;
-            double timeStamp = 0;
+            Int32 timeStamp = 0;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
@@ -87,7 +87,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3.Controllers
 
                 if (returnParam.Response.Code == 8)
                 {
-                    HttpContext.Current.Response.AppendHeader("Last-Modified", Convert.ToInt32(timeStamp).ToString());
+                    HttpContext.Current.Response.AppendHeader("Last-Modified", timeStamp.ToString());
                     SendResponse(returnParam, HttpStatusCode.OK);
                     return returnParam;
                 }

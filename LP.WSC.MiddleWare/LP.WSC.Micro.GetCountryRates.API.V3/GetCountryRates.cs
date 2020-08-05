@@ -289,12 +289,12 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
         /// Utilities
         /// </summary>
         /// <param name="data"></param>
-        public bool SetCache(object data, out double cacheTimestamp)
+        public bool SetCache(object data, out Int32 cacheTimestamp)
         {
             ObjectCache cache = MemoryCache.Default;
 
             CacheItemPolicy policy = new CacheItemPolicy();
-            cacheTimestamp = (DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds;
+            cacheTimestamp = Convert.ToInt32((DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds);
             try
             {
                 var _data = (GetCountriesRatesResponse)data;
@@ -303,7 +303,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
                 //add the object to the cache
                 if (_data != null)
                 {
-                    cacheTimestamp = (DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds;
+                    cacheTimestamp = Convert.ToInt32((DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds);
 
                     foreach (var item in _data.CountriesRates)
                     {
@@ -337,7 +337,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
         /// GetCache
         /// </summary>
         /// <param name="Key"></param>
-        public GetCountriesRatesResponse GetCache(string iso3, out double timestamp, string Key = "Countries")
+        public GetCountriesRatesResponse GetCache(string iso3, out Int32 timestamp, string Key = "Countries")
         {
             var _Result = new GetCountriesRatesResponse();
             _Result.CountriesRates = new List<GetCountryRatesResponse>();
@@ -370,7 +370,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
             {
                 LP.WSC.Core.Logs.Logs.Error(ex, null);
             }
-            timestamp = (DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds;
+            timestamp = Convert.ToInt32((DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds);
             return _Result;
         }
         #endregion
