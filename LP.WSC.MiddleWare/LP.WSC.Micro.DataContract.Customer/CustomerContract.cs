@@ -176,11 +176,16 @@ namespace LP.WSC.Micro.DataContract.Customer
         public List<string> ProcessRestriction { get; set; }
         [DataMember]
         public List<ProductPaymentMethod> ProductPaymentMethods { get; set; }
-
+        [DataMember]
+        public List<AllowedFeature> AllowedFeatures { get; set; }
         public Product() : base()
         {
             ProductPaymentMethods = new List<ProductPaymentMethod>();
+            AllowedFeatures = new List<AllowedFeature>();
         }
+
+
+
     }
 
     //[Serializable]
@@ -200,6 +205,20 @@ namespace LP.WSC.Micro.DataContract.Customer
         public string Name { get; set; }
         [DataMember]
         public int Priority { get; set; }
+    }
+
+    [DataContract]
+    [Serializable]
+    public class AllowedFeature
+    {
+        [DataMember]
+        public int ID { get; set; }
+        [DataMember]
+        public string Code { get; set; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string FullName { get; set; }
     }
 
     [DataContract]
@@ -233,7 +252,7 @@ namespace LP.WSC.Micro.DataContract.Customer
         [DataMember]
         public string PUKCode { set; get; }
         [DataMember]
-        public string eSIMUrl  { set; get; }
+        public string eSIMUrl { set; get; }
         [DataMember]
         public int VanityLevelId { set; get; }
         [DataMember]

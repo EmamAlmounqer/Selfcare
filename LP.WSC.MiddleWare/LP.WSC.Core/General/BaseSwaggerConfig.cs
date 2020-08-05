@@ -68,6 +68,14 @@ namespace LP.WSC.Core.General
                 required = true
             });
 
+            operation.parameters.Add(new Parameter
+            {
+                name = "If-Modified-Since",
+                @in = "header",
+                type = "string",
+                required = false
+            });
+
         }
     }
     public class BaseSwaggerConfig : AddRequiredHeaderParameter

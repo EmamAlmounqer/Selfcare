@@ -121,7 +121,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
                             GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
                             GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
-                            GetAutoRechargeDetailsResponseObj.isBonusSet = _evaluatePromotion.IsAllowed;
+                            GetAutoRechargeDetailsResponseObj.isBonusSet = false;
                         }
                     }
                     else
@@ -130,8 +130,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
                         GetAutoRechargeDetailsResponseObj.RechargeAmount = 0;
                         GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = 0;
-                        GetAutoRechargeDetailsResponseObj.BonusPercentage = 0;
-                        GetAutoRechargeDetailsResponseObj.BonusThresholdValue = 0;
+                        GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
+                        GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
                         GetAutoRechargeDetailsResponseObj.isBonusSet = false;
                         return GetAutoRechargeDetailsResponseObj;
                     }
@@ -941,7 +941,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 {
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
                     var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Amount_From_Card);
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus==(int)ReservationType.commit && x.BookingStatus==1&& x.RegId==regId );
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
                     var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                     var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId);
 
@@ -1352,20 +1352,24 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 {
                     if (PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value && PromotionDenomination.EnableMinimumThresholdBalance == true)
                     {
+                        if (PromotionDenomination.Value > 50)
+                        {
 
-                        AutoTopUpListDenomination =
+                            AutoTopUpListDenomination =
 
-                            new denomination
-                            {
-                                Value = PromotionDenomination.Value ?? 0,
-                                BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
-
-
+                                new denomination
+                                {
+                                    Value = PromotionDenomination.Value ?? 0,
+                                    BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
 
 
-                            };
 
-                        Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
+
+                                };
+
+
+                            Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
+                        }
 
 
                         OneOffDenomination =
@@ -1381,16 +1385,18 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     }
                     else
                     {
-                        AutoTopUpListDenomination =
+                        if (PromotionDenomination.Value > 50)
+                        {
+                            AutoTopUpListDenomination =
 
-                                new denomination
-                                {
-                                    Value = PromotionDenomination.Value ?? 0,
-                                    BonusPercentage = 0,
-                                };
+                                    new denomination
+                                    {
+                                        Value = PromotionDenomination.Value ?? 0,
+                                        BonusPercentage = 0,
+                                    };
 
-                        Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
-
+                            Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
+                        }
 
                         OneOffDenomination =
                             new denomination

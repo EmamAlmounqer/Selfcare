@@ -149,7 +149,7 @@ namespace LP.WSC.Micro.Customer.API
             if (customerDetails != 0)
             {
 
-                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                Response.Response = (new ValidationMsg())[ResponseCode.TransferToIsNOTVMCust].Result;
                 return Response;
 
             }

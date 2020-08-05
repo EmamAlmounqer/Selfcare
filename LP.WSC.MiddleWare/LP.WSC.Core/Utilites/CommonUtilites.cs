@@ -3789,6 +3789,7 @@ namespace LP.WSC.Core.Utilites
         VOICE_OUT_ROM_LOCAL = 15,
         VOICE_OUT_ROM_HOME = 16,
         VOICE_OUT_ROM_INT = 17,
+        ANGHAMI=18
     }
 
     [Serializable]

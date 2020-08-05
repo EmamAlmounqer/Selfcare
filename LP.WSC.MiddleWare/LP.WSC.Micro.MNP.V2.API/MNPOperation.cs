@@ -204,7 +204,9 @@ namespace LP.WSC.Micro.MNP.V2.API
                                 Booked_Numbers CheckIfMNPNumberExist = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MNPNumber && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                                 if (CheckIfMNPNumberExist == null)
                                 {
-                                    var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.MSISDN == MNPNumber && x.ExpiryDate >= DateTime.Now);
+                                    var verficationCode = db.VerificationOTP.Where(x => x.Code == OTP && x.MSISDN == MNPNumber);
+                                    if((verficationCode.Count() > 0 && verficationCode != null)|| OTP == TestingOTP) { 
+                                    var ValidateOTP = verficationCode.Any(x => x.Code == OTP && x.MSISDN == MNPNumber && x.ExpiryDate >= DateTime.Now);
                                     if (ValidateOTP || OTP == TestingOTP)
                                     {
                                         if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x => x.BookingStatus == 1)))
@@ -275,6 +277,12 @@ namespace LP.WSC.Micro.MNP.V2.API
                                     else
                                     {
                                         Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                                        return Result;
+                                    }
+                                    }
+                                    else
+                                    {
+                                        Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeIncorrect].Result;
                                         return Result;
                                     }
                                 }

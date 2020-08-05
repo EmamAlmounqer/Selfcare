@@ -1606,7 +1606,8 @@ namespace LP.WSC.Micro.ExternalApis
                 var usernumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                 if (usernumber != null)
                 {
-                    email = usernumber.Registration.Email;
+                    if (usernumber.Registration.Email == string.Empty || usernumber.Registration.Email == null) email = usernumber.Registration.DeviceId;
+                    else email = usernumber.Registration.Email;
                 }
                 responseCode = 0;
                 return email;

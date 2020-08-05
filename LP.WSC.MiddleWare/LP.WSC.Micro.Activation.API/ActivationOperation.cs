@@ -303,7 +303,7 @@ namespace LP.WSC.Micro.Activation.API
                         GetSIMResult.IMSI = usereSimDetails.IMSI;
                         GetSIMResult.IsESIM = usereSimDetails.IsESIM ?? false;
                         GetSIMResult.SimPrice = GetSIMResult.IsESIM ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : 0;
-                        GetSIMResult.IsQSA = GetSIMResult.IsQSA;
+                        GetSIMResult.IsQSA = usereSimDetails.IsQSA;
 
                         if (usereSimDetails.IsESIM == true)
                         {
@@ -317,7 +317,7 @@ namespace LP.WSC.Micro.Activation.API
                                 GetSIMResult.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]);
                                 GetSIMResult.promotedEsim = false;
                                 GetSIMResult.PlanName = null;
-                                GetSIMResult.IsQSA = GetSIMResult.IsQSA;
+                                GetSIMResult.IsQSA = usereSimDetails.IsQSA;
                                 GetSIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return GetSIMResult;
                             }

@@ -526,7 +526,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                         GetSIMResult.IMSI = UserSimDetails.IMSI;
                         GetSIMResult.IsESIM = UserSimDetails.IsESIM ?? false;
                         GetSIMResult.SimPrice = GetSIMResult.IsESIM ? decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]) : decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);
-                        GetSIMResult.IsQSA = GetSIMResult.IsQSA;
+                        GetSIMResult.IsQSA = UserSimDetails.IsQSA;
 
 
                         if (GetSIMResult.IsESIM == true)
@@ -1643,7 +1643,6 @@ namespace LP.WSC.Micro.Activation.V2.API
         //------------------------------------------Module API -------------------------------------------------
 
         public ModulesResponse Modules(bool IncludeCustomerData)
-
         {
             Registration user = new Registration();
             AbsherDetails AbsherDetail = null;
@@ -1745,6 +1744,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                             }
 
                         }
+
                         //--------------------------------------in case of delivery canceled
                         //if (isPlansPaid && delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID) && tripInfo.status == "CANCELED")
                         //{
@@ -1802,6 +1802,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     else { isfulfilledForSim = true; }
                     if (AbsherDetail == null) { AbsherDetail = new AbsherDetails(); }
                     else { isfulfilledForAbsher = true; }
+                    if (ConfirmationResult.isPlanPaid && (ConfirmationResult.NumberDetails.IsMNP==true || ConfirmationResult.NumberDetails.Price==0)) isPlansPaid = ConfirmationResult.isPlanPaid;
 
                     //-------------------------------------check Absher Status ------------------------------------------------------
                     IsEligibleForAbsher = user.CustomerEligibililty.IsEligibleForAbsher ?? true;
@@ -1809,6 +1810,17 @@ namespace LP.WSC.Micro.Activation.V2.API
                     {
                         ActivationModules ModuleToHide = _activationModules.FirstOrDefault(x => x.Code == "FullD");
                         _activationModules.Remove(ModuleToHide);
+                    }
+
+                    //-------------------------------------------------------------------------------------------------------------
+                    if (!EsimDetail.IsQSA)
+                    {
+                        List<ActivationModules> ModulesToHide = _activationModules.Where(x => x.Code == "HomeDelivery" && x.Code == "Store").ToList();
+                        foreach( var ModuleToHide in ModulesToHide)
+                        {
+                            _activationModules.Remove(ModuleToHide);
+                        }
+                       
                     }
                     //---------------------------------------------------------------------------------------------------------------
                     foreach (var _activationModule in _activationModules)

@@ -2171,7 +2171,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         public bool ConfirmOnlinePaymentTransaction(string orderId, string status, out int responseCode)
         {
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
-
+            NotificationEngine notification = new NotificationEngine();
+            List<EventParam> parameterList = new List<EventParam>();
             CreditCardRegistrationResponse result = paymentGateWayAPIs.ConfirmUIPaymentAsync(orderId, status);
             if (result.ID != 0)
             {
@@ -2185,6 +2186,17 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         db.SaveChanges();
                         if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
                             ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
+
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.EsimPayment)
+                        {
+                            Registration userRegistration = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId);
+                            parameterList = new List<EventParam>();
+                            parameterList.Add(new EventParam() { Name = "RT7_NET_PRICE", Value = servicepayment.Amount.ToString() }); ;
+                            parameterList.Add(new EventParam() { Name = "MSISDN", Value = servicepayment.MSISDN });
+
+                            notification.CallNotification("CreditCard/PayForEsimApplePay", userRegistration.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+
+                        }
                     }
                 }
                 responseCode = 0;

@@ -2230,7 +2230,7 @@ namespace LP.WSC.Core.General
 
 
         [Description("This Functionality Is Restricted")]
-        [WSCEnumAttribute("-575")]
+        [WSCEnumAttribute("-580")]
         ThisFunctionalityIsRestricted,
 
         [Description("Transfer to is not a VM customer")]
@@ -2607,6 +2607,10 @@ namespace LP.WSC.Core.General
         [Description("Use Device Cache.")]
         [WSCEnumAttribute("7200")]
         UseDeviceCache,
+
+        [Description("Incorrect Verification code.")]
+        [WSCEnumAttribute("-7201")]
+        VerificationCodeIncorrect,
 
     }
 
