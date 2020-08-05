@@ -10,23 +10,24 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
 {
     public class GetCountryRatesOperation : OperationBase
     {
-        public GetCountriesRatesResponse GetCountriesRates(string isoCodes)
+        public GetCountriesRatesResponse GetCountriesRates(string isoCodes, out double _cacheTimestamp)
         {
             GetCountriesRatesResponse result = new GetCountriesRatesResponse();
             GetCountryRates GetCountryRatesobj = new GetCountryRates();
             int code;
-            var _cacheTimestamp = new DateTime();
             var _cache = GetCountryRatesobj.GetCache(isoCodes, out _cacheTimestamp);
             var FromDate = new DateTime();
             var _time = HttpClientContext.Get("If-Modified-Since");
+            var cacheTimestamp = new DateTime();
 
             if (!string.IsNullOrWhiteSpace(_time))
             {
                 //format of _time is UNIX
                 FromDate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(_time));
+                cacheTimestamp = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(_cacheTimestamp));
             }
 
-            if (_cache == null || _cache.CountriesRates == null || !(_cache.CountriesRates.Count > 0) || FromDate < _cacheTimestamp)
+            if (_cache == null || _cache.CountriesRates == null || !(_cache.CountriesRates.Count > 0) || FromDate < cacheTimestamp)
             {
                 result = GetCountryRatesobj._GetCountiesRates("", out code);
 
@@ -34,7 +35,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
                 bool isCacheable = code == 0 && result != null && result.CountriesRates != null & result.CountriesRates.Count > 0;
 
                 if (isCacheable)
-                    GetCountryRatesobj.SetCache(result);
+                    GetCountryRatesobj.SetCache(result, out _cacheTimestamp);
 
                 //if isoCodes is specified return just it's list as response not all countries list 
                 if (!string.IsNullOrWhiteSpace(isoCodes) && isCacheable)

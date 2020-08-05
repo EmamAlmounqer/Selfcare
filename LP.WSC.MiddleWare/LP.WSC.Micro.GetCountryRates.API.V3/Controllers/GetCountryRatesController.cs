@@ -8,6 +8,11 @@ using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.GetCountryRates;
 using System.ServiceModel;
 using VMSA.Common.AuditLog;
+using Newtonsoft.Json;
+using System.Text;
+using LP.WSC.Core.SessionsManagement;
+using System.Web;
+
 namespace LP.WSC.Micro.GetCountryRates.API.V3.Controllers
 {
     [RoutePrefix("")]
@@ -26,13 +31,14 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3.Controllers
             GetCountriesRatesResponse returnParam = new GetCountriesRatesResponse();
             WebAPIResponse faildresponse;
             GetCountryRatesResponse CountiesRates;
+            double timeStamp = 0;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
                 {
                     using (GetCountryRatesOperation opration = new GetCountryRatesOperation())
                     {
-                        returnParam = opration.GetCountriesRates(isoCodes);
+                        returnParam = opration.GetCountriesRates(isoCodes, out timeStamp);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCountryRates");
                         // return returnParam;
@@ -80,7 +86,11 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3.Controllers
                 }
 
                 if (returnParam.Response.Code == 8)
-                    return SendResponse(returnParam, HttpStatusCode.OK);
+                {
+                    HttpContext.Current.Response.AppendHeader("Last-Modified", timeStamp.ToString());
+                    SendResponse(returnParam, HttpStatusCode.OK);
+                    return returnParam;
+                }
                 else if (returnParam.Response.Code == 7200)
                 {
                     var cacheResponse = new WebAPIResponse();
