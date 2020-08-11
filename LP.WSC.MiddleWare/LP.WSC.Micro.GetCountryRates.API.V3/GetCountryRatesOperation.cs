@@ -27,7 +27,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
                 cacheTimestamp = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(_cacheTimestamp));
             }
 
-            if (_cache == null || _cache.CountriesRates == null || !(_cache.CountriesRates.Count > 0) || FromDate < cacheTimestamp || FromDate== new DateTime())
+            if (_cache == null || _cache.CountriesRates == null || !(_cache.CountriesRates.Count > 0) || FromDate < cacheTimestamp /*|| FromDate== new DateTime()*/)
             {
                 result = GetCountryRatesobj._GetCountiesRates("", out code);
 
@@ -45,7 +45,8 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
                     _temp.CountriesRates.Add(result.CountriesRates.FirstOrDefault(k => k.CountryCode == isoCodes.ToUpper()));
                     result = _temp;
                 }
-            }else if(FromDate < cacheTimestamp)
+            }
+            else if(FromDate < cacheTimestamp || FromDate == new DateTime())
             {
                 //send response from cache data
                 result = _cache;
