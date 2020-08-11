@@ -14,7 +14,16 @@ namespace LP.WSC.DataAccess
     
     public partial class PromoType
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public PromoType()
+        {
+            this.PromoCode = new HashSet<PromoCode>();
+        }
+    
         public int ID { get; set; }
         public string TypeDescription { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<PromoCode> PromoCode { get; set; }
     }
 }
