@@ -289,13 +289,12 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
         /// Utilities
         /// </summary>
         /// <param name="data"></param>
-        public bool SetCache(object data, out double cacheTimestamp)
+        public bool SetCache(object data, out Int32 cacheTimestamp)
         {
             ObjectCache cache = MemoryCache.Default;
 
             CacheItemPolicy policy = new CacheItemPolicy();
-            cacheTimestamp = DateTime.Now.Subtract(new DateTime(1970, 1, 1, 0, 0, 0)).TotalSeconds;
-
+            cacheTimestamp = Convert.ToInt32((DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds);
             try
             {
                 var _data = (GetCountriesRatesResponse)data;
@@ -304,11 +303,11 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
                 //add the object to the cache
                 if (_data != null)
                 {
-                    cacheTimestamp = DateTime.Now.Subtract(new DateTime(1970, 1, 1, 0, 0, 0)).TotalSeconds;
+                    cacheTimestamp = Convert.ToInt32((DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds);
 
                     foreach (var item in _data.CountriesRates)
                     {
-                        var _cachedData = new CacheModel() { CacheTimestamp = DateTime.Now, GetCountryRatesResponse = item };
+                        var _cachedData = new CacheModel() { CacheTimestamp = cacheTimestamp, GetCountryRatesResponse = item };
                         if (_cache.ContainsKey(item.CountryCode))
                         {
                             duplicate.Add(item);
@@ -338,10 +337,11 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
         /// GetCache
         /// </summary>
         /// <param name="Key"></param>
-        public GetCountriesRatesResponse GetCache(string iso3, out double timestamp, string Key = "Countries")
+        public GetCountriesRatesResponse GetCache(string iso3, out Int32 timestamp, string Key = "Countries")
         {
             var _Result = new GetCountriesRatesResponse();
             _Result.CountriesRates = new List<GetCountryRatesResponse>();
+            timestamp = 0;
             try
             {
                 //Get the default MemoryCache
@@ -350,8 +350,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
                 Dictionary<string, CacheModel> cachedValues = (Dictionary<string, CacheModel>)cache.Get(Key);
                 if (cachedValues != null && cachedValues.Count > 0)
                 {
-                    var _timestamp = cachedValues.Values.FirstOrDefault().CacheTimestamp;
-                    timestamp = _timestamp.Subtract(new DateTime(1970, 1, 1, 0, 0, 0)).TotalSeconds;
+                    timestamp = cachedValues.Values.FirstOrDefault().CacheTimestamp;
                     if (!string.IsNullOrWhiteSpace(iso3))
                     {
                         _Result.CountriesRates.Add(cachedValues.Values.Where(k => k.GetCountryRatesResponse.CountryCode == iso3.ToUpper()).FirstOrDefault().GetCountryRatesResponse);
@@ -371,7 +370,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
             {
                 LP.WSC.Core.Logs.Logs.Error(ex, null);
             }
-            timestamp = DateTime.Now.Subtract(new DateTime(1970, 1, 1, 0, 0, 0)).TotalSeconds;
+            timestamp = Convert.ToInt32((DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalSeconds);
             return _Result;
         }
         #endregion

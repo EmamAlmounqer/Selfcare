@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3.Controllers
             GetCountriesRatesResponse returnParam = new GetCountriesRatesResponse();
             WebAPIResponse faildresponse;
             GetCountryRatesResponse CountiesRates;
-            double timeStamp = 0;
+            Int32 timeStamp = 0;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
