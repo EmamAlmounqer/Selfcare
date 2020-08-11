@@ -28,6 +28,7 @@ namespace LP.WSC.Micro.Register.API
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
 
+        private static string Domain = ConfigurationManager.AppSettings["Domain"].ToString();
         private ValidationMsg validationMsg = new ValidationMsg();
 
         public booleanResult Register(string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial)
@@ -46,7 +47,7 @@ namespace LP.WSC.Micro.Register.API
             Dictionary<string, string> customerDetails = new Dictionary<string, string>();
             customerDetails["UserAgent"] = UserAgent;
             customerDetails["Appversion"] = Appversion;
-          customerDetails["Email"] = Email;
+            customerDetails["Email"] = Email;
             using (WSCEntities db = new WSCEntities())
             {
                 try
@@ -684,6 +685,58 @@ namespace LP.WSC.Micro.Register.API
                 LP.WSC.Core.Logs.Logs.IntegrationError("RedeemPromotion", string.Format("Could not Redeem the Promotion during registration for the MSISDN ({0}) due to this error: ({1})", MSISDN, (ex.InnerException != null ? ex.InnerException.Message : ex.Message)), null);
             }
         }
+
+        public GenerateEmailByMSISDNResponse GenerateEmailByMSISDN(string MSISDN)
+        {
+            string regId = (string)HttpClientContext.Get("RegId");
+          
+            string ChannelID = HttpClientContext.Get("ChannelID");
+            string Email;
+            GenerateEmailByMSISDNResponse results = new GenerateEmailByMSISDNResponse();
+            if (MSISDN != null)
+            {
+                Email = MSISDN + Domain;
+
+                IRestResponse response = null;
+                RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCheckURL"]);
+                RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CheckApiURL"], Method.POST);
+                request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                request.AddHeader("Channelid", ChannelID);
+                request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                request.AddParameter("Email", Email, ParameterType.QueryString);
+
+                response = client1.Execute(request);
+
+                var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+
+                if (checkResponse.ErrorCode == "-3")
+                {
+                    results.Email = Email;
+                    results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return results;
+                }
+                else
+                {
+                    Email = MSISDN +"_"+ regId+ Domain;
+                    results.Email = Email;
+                    results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return results;
+                }
+            }
+            else
+            {
+
+                results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                return results;
+            }
+        }
+
+       
     }
 }
 

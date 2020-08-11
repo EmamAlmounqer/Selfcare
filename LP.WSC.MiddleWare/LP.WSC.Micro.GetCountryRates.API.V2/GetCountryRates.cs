@@ -986,8 +986,98 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                 }
                 else
                 {
-                    Results.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                    responseCode = resultCode.ErrorCode;
+
+                    if (resultCode.ErrorCode == "004")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.InCorrectServiceIDs].Result;
+
+                    }
+                    else if (resultCode.ErrorCode == "008")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.CustomerPlanStatusIncorrect].Result;
+                    }
+                    else if (resultCode.ErrorCode == "009")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.CustomerPlanNotPaid].Result;
+
+                    }
+                    else if (resultCode.ErrorCode == "017")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.PaymentError].Result;
+
+                    }
+                    else if (resultCode.ErrorCode == "001")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.CustomerHasNoSubscription].Result;
+
+                    }
+                    else if (resultCode.ErrorCode == "016")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.PlanAlreadyStopped].Result;
+
+                    }
+                    else if (resultCode.ErrorCode == "014")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.CustomerPlanHasActivePlan].Result;
+
+                    }
+                    else if (resultCode.ErrorCode == "015")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+
+                    }
+                    else if (resultCode.ErrorCode == "069")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+
+                    }
+                    else if (resultCode.ErrorCode == "002")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.InvalidPlan].Result;
+
+                    }
+                    else if (resultCode.ErrorCode == "018")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.CustomerHasNoActiveSubscriptions].Result;
+
+                    }
+                    else if (resultCode.ErrorCode == "019")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+
+                    }
+                    else if (resultCode.ErrorCode == "020")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+
+                    }
+                    else if (resultCode.ErrorCode == "061" || resultCode.ErrorCode == "067" || resultCode.ErrorCode == "072" || resultCode.ErrorCode == "101")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.OfflinePaymentFailed].Result;
+                    }
+                    else if (resultCode.ErrorCode == "062")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
+                    }
+                    else if (resultCode.ErrorCode == "084")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.ActionIsNotAllowedSinceSimilarActionJustPerformedSuccessfully].Result;
+                    }
+                    else if (resultCode.ErrorCode == "085")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.AfterSaleActionIsNotAllowedSincePaymentInProgress].Result;
+                    }
+                    else if (resultCode.ErrorCode == "086")
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+                    }
+                    else
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    }
+                    LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SubscribeBooster", "MSISDN=" + MSISDN + ",Code=" + resultCode.ErrorCode + ",Message=" + resultCode.ErrorCode + ",MessageDetails=" + resultCode.ErrorCode);
+                    //return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+                    responseCode = "-1";
                     return Results;
                 }
 

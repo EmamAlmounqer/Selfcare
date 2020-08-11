@@ -542,7 +542,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             CurrentPlansResponseobj.Local.PlanVanity = (int)VanityLevelId.Free;
                         }
-                        plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA /*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT*/ || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL/*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM*/|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.ANGHAMI).ToList();
+                        plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA /*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT*/ || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL/*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM*/).ToList();
                         IsPlanPaused = currents.IsHibernateRequested ? currents.IsHibernateRequested : currents.NextRenewalDetails.IsPaused;
                         if (currents.FUPDetails != null)
                         {
@@ -864,7 +864,8 @@ namespace LP.WSC.Micro.GetPlans.API
                     //check if the next renew has a free plan , that match a current month promo plan
                     if (planPrice.Promotions != null && planPrice.Promotions.Any(p => p.FreeServiceId != 0))
                     {
-
+                        WSCEntities db = new WSCEntities();
+                        plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA /*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT*/ || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL/*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM*/|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.ANGHAMI).ToList();
                         //listing the free plans promo
                         var objFreePlanPromos = planPrice.Promotions.Where(p => p.FreeServiceId != 0).ToList();
                         ResultCode resultCode4 = null;
@@ -1097,7 +1098,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 //--------------------------Add International and Roming Object ------------------------------------------------
 
 
-
+                float AggregateRoamingUsed = 0;
                 List<DataAccess.PlanType> RomingandInternationalplantypes = null;
                 List<PredefinedPlan> PredefinedRoamingPlanList = new List<PredefinedPlan>();
                 List<PredefinedPlan> PredefinedInternationalPlanList = new List<PredefinedPlan>();
@@ -1119,9 +1120,23 @@ namespace LP.WSC.Micro.GetPlans.API
                 CurrentPlansResponseobj.roaming.SubscripedPack = new List<SubscripedPack>();
                 using (POPlanServices CurrentServicesclient = new POPlanServices())
                 {
+                    
                     _customerSubscriptionInfo = CurrentServicesclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
                     //------------------RomingServes--------------------------------------------------------------------------------
-                    if (AggregateRoamingVoiceServices) ListOfRomingCustomerServices = _customerSubscriptionInfo.CustomerServices.Where(x => /*x.ServiceType == eServiceType.VOICE_OUT_ROM_LOCAL || x.ServiceType == eServiceType.VOICE_OUT_ROM_HOME || x.ServiceType == eServiceType.VOICE_OUT_ROM_INT || */x.ServiceType == eServiceType.DATA_ROM || x.ServiceType == eServiceType.VOICE_IN_ROM).ToList<CustomerService>();
+                    if (AggregateRoamingVoiceServices)
+                    {
+                        ListOfRomingCustomerServices = _customerSubscriptionInfo.CustomerServices.Where(x => x.ServiceType == eServiceType.VOICE_OUT_ROM_LOCAL || x.ServiceType == eServiceType.VOICE_OUT_ROM_HOME || x.ServiceType == eServiceType.VOICE_OUT_ROM_INT || x.ServiceType == eServiceType.DATA_ROM || x.ServiceType == eServiceType.VOICE_IN_ROM).ToList<CustomerService>();
+                        foreach( var CustomerServices in ListOfRomingCustomerServices)
+                        {
+                            if(CustomerServices.ServiceType!= eServiceType.DATA_ROM)
+                            {
+                                AggregateRoamingUsed += CustomerServices.UsedBalance;
+                            }
+                        }
+
+                        ListOfRomingCustomerServices = ListOfRomingCustomerServices.Where(x => /*x.ServiceType == eServiceType.VOICE_OUT_ROM_LOCAL || x.ServiceType == eServiceType.VOICE_OUT_ROM_HOME || x.ServiceType == eServiceType.VOICE_OUT_ROM_INT || */x.ServiceType == eServiceType.DATA_ROM || x.ServiceType == eServiceType.VOICE_IN_ROM).ToList<CustomerService>();
+                    }
+
                     else ListOfRomingCustomerServices = _customerSubscriptionInfo.CustomerServices.Where(x => x.ServiceType == eServiceType.VOICE_OUT_ROM_LOCAL || x.ServiceType == eServiceType.VOICE_OUT_ROM_HOME || x.ServiceType == eServiceType.VOICE_OUT_ROM_INT || x.ServiceType == eServiceType.DATA_ROM || x.ServiceType == eServiceType.VOICE_IN_ROM).ToList<CustomerService>();
                     List<int> RomingplanIds = ListOfRomingCustomerServices.Select(x => x.CurrentServiceID).ToList();
                     PredefinedRoamingPlanList = CurrentServicesclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = (int)PackageTypeID.Roming, ProductCode = CurrentServicesclient.GetProductCode(regId) }, out resultCode);
@@ -1192,6 +1207,10 @@ namespace LP.WSC.Micro.GetPlans.API
                                     IsChangeBase = false
 
                                 };
+                                if(CustomerService.ServiceType!= eServiceType.DATA_ROM && AggregateRoamingVoiceServices)
+                                {
+                                    Service.Used = AggregateRoamingUsed;
+                                }
                                 services.Add(Service);
                                 orignalUnit = string.Empty;
                             }

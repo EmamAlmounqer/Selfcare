@@ -215,7 +215,7 @@ namespace LP.WSC.Micro.ExternalApis
             SavedPlanResponse SavedPlanResponseObj = new SavedPlanResponse();
             //Booked_Numbers bookednumberwithpromo = null;
             Booked_Numbers promoCode = null;
-
+            POPlanServices clinet = new POPlanServices();
             if (string.IsNullOrEmpty(MSISDN))
             {
                 responseCode = -2;//phone number is empty
@@ -252,11 +252,12 @@ namespace LP.WSC.Micro.ExternalApis
                             }
                             if (!string.IsNullOrEmpty(bookednumbers?.Registration.ProductCode))
                             {
-                                SavedPlanResponseObj.ProductCode = bookednumbers.Registration.ProductCode;
+                                SavedPlanResponseObj.ProductCode = bookednumbers?.Registration.ProductCode;
                             }
                             else
                             {
                                 SavedPlanResponseObj.ProductCode = DefaultProduct;
+                              
                             }
                             //else
                             //{
@@ -338,14 +339,15 @@ namespace LP.WSC.Micro.ExternalApis
                                             //SavedPlanResponseObj.Promotion.Add(GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount));
                                             promoCode = bookednumbers;
                                         }
-                                        if (!string.IsNullOrEmpty(bookednumbers?.Registration?.ProductCode))
-                                        {
-                                            SavedPlanResponseObj.ProductCode = bookednumbers.ProductCode;
-                                        }
-                                        else
-                                        {
-                                            SavedPlanResponseObj.ProductCode = DefaultProduct;
-                                        }
+                                        //if (!string.IsNullOrEmpty(bookednumbers?.Registration?.ProductCode))
+                                        //{
+                                        //    SavedPlanResponseObj.ProductCode = clinet.GetProductCodeByMSISDN(bookednumbers.RegId??0, bookednumbers.BookedNumber).ToString();
+                                        //}
+                                        //else
+                                        //{
+                                        //    SavedPlanResponseObj.ProductCode = clinet.GetProductCodeByMSISDN(bookednumbers.RegId ?? 0, bookednumbers.BookedNumber).ToString();
+                                        //}
+                                        SavedPlanResponseObj.ProductCode = clinet.GetProductCodeByMSISDN(bookednumbers.RegId ?? 0, bookednumbers.BookedNumber).ToString();
                                         if (promoCode != null && promoCode.PromoCode.Code.Count() == 10)
                                         {
                                             Registration refererCustomerDetails = db.Registration.FirstOrDefault(x => x.RefererCode == promoCode.PromotionID && x.IsActive);

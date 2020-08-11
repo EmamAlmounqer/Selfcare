@@ -90,7 +90,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
         }
 
 
-        public AvailableInternationalPack PreDefined(string process,string ProductCode)
+        public AvailableInternationalPack PreDefined(string process, string ProductCode)
         {
             AvailableInternationalPack Response = new AvailableInternationalPack();
 
@@ -172,7 +172,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             return Response;
         }
 
-        public SubscripeInternationalResponse subscription(string packCode,  string CountryCode/*, string packCode*/, string MSISDN)
+        public SubscripeInternationalResponse subscription(string packCode, string CountryCode/*, string packCode*/, string MSISDN)
         {
             SubscripeInternationalResponse Response = new SubscripeInternationalResponse();
 
@@ -197,23 +197,25 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
 
             GetCountryRates GetCountryRatesobj = new GetCountryRates();
             string responseCode = "0";
-            Response = GetCountryRatesobj.subscription(packCode,  CountryCode, MSISDN, out responseCode);
+            Response = GetCountryRatesobj.subscription(packCode, CountryCode, MSISDN, out responseCode);
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            else if (responseCode == "014")
-                Response.Response = (new ValidationMsg())[ResponseCode.CustomerPlanHasActivePlan].Result;
-            else if (responseCode == "-2")
-                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-            else if (responseCode == "036")
-                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-            else if (responseCode == "015")
-                Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
-            else if (responseCode == "020")
-                Response.Response = (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
-            else
-            {
-                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-            }
+            //else if (responseCode == "014")
+            //    Response.Response = (new ValidationMsg())[ResponseCode.CustomerPlanHasActivePlan].Result;
+            //else if (responseCode == "-2")
+            //    Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            //else if (responseCode == "036")
+            //    Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            //else if (responseCode == "015")
+            //    Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+            //else if (responseCode == "020")
+            //    Response.Response = (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
+            ////else if (responseCode == "002")
+            ////    Response.Response = (new ValidationMsg())[ResponseCode.Invaled].Result;
+            //else
+            //{
+            //    Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            //}
             return Response;
         }
     }

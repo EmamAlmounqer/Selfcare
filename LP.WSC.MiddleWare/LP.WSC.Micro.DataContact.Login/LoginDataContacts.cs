@@ -162,6 +162,10 @@ namespace LP.WSC.Micro.DataContact.Login
         NewlyRegistered,
         [EnumMember]
         Terminated,
+        [EnumMember]
+        WrongOTPORExpired,
+        [EnumMember]
+        InValidMSISDN,
 
     }
     [Serializable]

@@ -32,7 +32,17 @@ namespace LP.WSC.Core.General
 
     }
 
-   
+    [Serializable]
+    [DataContract]
+    public class GenerateEmailByMSISDNResponse: ReturnResponse
+    {
+        [DataMember]
+        public string Email { get; set; }
+       
+
+    }
+
+
 
     [Serializable]
     [DataContract]

@@ -643,8 +643,8 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 {
                     using (LoginOperation wscOperation = new LoginOperation())
                     {
-                        //string Email = wscOperation.GetEmailByMSISD(MSISDN);
-                        //returnParam = wscOperation.Login(Email, Password, Lang);
+                        string Email = wscOperation.GetEmailByMSISD(MSISDN);
+                        returnParam = wscOperation.LoginByOTP(MSISDN,Email, OTP, Lang);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "LoginByMsisdnUsingOTP");
                         //----------------------------------------------------------------------------

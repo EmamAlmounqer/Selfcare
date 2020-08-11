@@ -370,11 +370,10 @@ namespace LP.WSC.Micro.CheckEmail.API.Controllers
                 {
                     using (CheckEmailOpreation checkEmailOpreation = new CheckEmailOpreation())
                     {
-                        //returnParam = checkEmailOpreation.Credentials(email, password);
+                        returnParam = checkEmailOpreation.MSISDNByIMSI(IMSI);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "MSISDNByIMSI");
-                        returnParam.MSISDN = "966573891419";
-                        returnParam.Response.Code = 8;
+                        
 
                     }
                 }

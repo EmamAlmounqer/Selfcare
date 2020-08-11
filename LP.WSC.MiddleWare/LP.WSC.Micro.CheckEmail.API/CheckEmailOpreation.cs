@@ -13,6 +13,7 @@ using LP.WSC.Core.POPlanServices;
 using System.Runtime.Remoting.Messaging;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.SecurityManagement;
+using LP.WSC.NobillCommunicator;
 
 namespace LP.WSC.Micro.CheckEmail.API
 {
@@ -382,6 +383,24 @@ namespace LP.WSC.Micro.CheckEmail.API
 
 
 
+        }
+
+        public MSISDNByIMSIResponse MSISDNByIMSI(string IMSI)
+        {
+            MSISDNByIMSIResponse result = new MSISDNByIMSIResponse();
+            NobillCommunicator.VMNobillAPIs.CustomerDetails customerDetails = new NobillCommunicator.VMNobillAPIs.CustomerDetails();
+            int getAccountDetailsRespomse = NobillCustomerDetails.GetCustomerByIMSI(IMSI, out customerDetails);
+            if(getAccountDetailsRespomse==0)
+            {
+                result.MSISDN = customerDetails.CustomerNo;
+                result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return result;
+            }
+            else
+            {
+                result.Response= (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                return result;
+            }
         }
     }
     internal class APIResponse

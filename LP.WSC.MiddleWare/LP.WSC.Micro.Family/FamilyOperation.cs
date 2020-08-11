@@ -127,6 +127,10 @@ namespace LP.WSC.Micro.Family
                     var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt); // to get the crmId
                                                                                                           // var checkEmail = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1); //check if the email exist
                     var checkEmailRegistration = db.Registration.FirstOrDefault(x => x.Email == Email);
+                    if(FatherRegistration.ProductCode==null)
+                    {
+                        FatherRegistration.ProductCode = "1";
+                    }
                     POPlanServices cleint = new POPlanServices();
                     var prodact = cleint.GetProductByCode(Int32.Parse(FatherRegistration.ProductCode), out resultCode);
                     var Category = prodact.ProductAttributes.FirstOrDefault(x => x.Key == "ProductCategory" && x.Value == "Family");

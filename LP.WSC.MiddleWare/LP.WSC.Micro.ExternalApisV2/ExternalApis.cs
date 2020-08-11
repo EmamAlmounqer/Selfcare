@@ -452,8 +452,10 @@ namespace LP.WSC.Micro.ExternalApisV2
                         {
                             using (SREServices.PlanServiceClient client = new SREServices.PlanServiceClient())
                             {
+
                                 price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
                             }
+
                         }
                     }
                     int productId = int.Parse(access.Booked_Numbers.ProductCode);
@@ -867,7 +869,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 var usernumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                 if (usernumber != null)
                 {
-                    if(usernumber.Registration.Email==string.Empty || usernumber.Registration.Email == null) email = usernumber.Registration.DeviceId;
+                    if (usernumber.Registration.Email == string.Empty || usernumber.Registration.Email == null) email = usernumber.Registration.DeviceId;
                     else email = usernumber.Registration.Email;
                 }
                 responseCode = 0;
@@ -979,7 +981,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 {
                     int unReserveNumber = 0;
 
-                    if(number.IsMNP==false) unReserveNumber = NumberBookingAPIs.UnReserveNumber(number.BookedNumber);
+                    if (number.IsMNP == false) unReserveNumber = NumberBookingAPIs.UnReserveNumber(number.BookedNumber);
                     if (unReserveNumber == 0)
                     {
                         try
@@ -2744,7 +2746,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 UserPaymentDetails = db.ServicePayment.FirstOrDefault(x => x.RegId == UserRegistrationDetails.ID /*&& x.PaymentStatus == 4*/ && x.IsConfirmed == true);
                 SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.IsValid == true);
                 userPromo = db.PromoForLater.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID);
-                UserActiveOTP = db.Verification.Where(x => x.RegID == UserRegistrationDetails.ID && x.ExpiryDate >= DateTime.Now && x.Status==1).ToList();
+                UserActiveOTP = db.Verification.Where(x => x.RegID == UserRegistrationDetails.ID && x.ExpiryDate >= DateTime.Now && x.Status == 1).ToList();
 
                 if (UserBookedNumbers != null) UserActiveOTPWithMSISDN = db.VerificationOTP.Where(x => x.MSISDN == UserBookedNumbers.BookedNumber && x.ExpiryDate >= DateTime.Now).ToList();
                 //if(userPromo!=null)
@@ -2834,7 +2836,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                     Payment.OnboardingItemType = "Payment";
                     Payment.Key = null;
-                    if(UserPaymentDetails?.Amount!=null)  DAmount = (double)UserPaymentDetails?.Amount;
+                    if (UserPaymentDetails?.Amount != null) DAmount = (double)UserPaymentDetails?.Amount;
 
                     Payment.ExtraData = new Dictionary<string, string>() { { "Amount", string.Format("{0:0.00}", DAmount) + " " + "SAR" ?? null }, { "Payment Date", UserPaymentDetails.CreationDate.ToString() ?? null } };
                     Payment.IsFulfilled = true;
@@ -2897,7 +2899,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     ActiveOTP.Key = null;
                     ActiveOTP.ExtraData = new Dictionary<string, string>();
 
-                    foreach (var OTP in UserActiveOTP.OrderByDescending(x=>x.CodeDateTime).DistinctBy(x=>x.MonitoredProcessID))
+                    foreach (var OTP in UserActiveOTP.OrderByDescending(x => x.CodeDateTime).DistinctBy(x => x.MonitoredProcessID))
                     {
                         //Enum.GetName(typeof(MonitoredProcesses), OTP.MonitoredProcessID);
                         ActiveOTP.ExtraData.Add(Enum.GetName(typeof(MonitoredProcesses), OTP.MonitoredProcessID), OTP.Code);
@@ -3047,7 +3049,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 if (registration != null)
                 {
                     int regId = registration.ID;
-
+                    ServicePayment UserPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId && x.PaymentStatus == 4 && x.IsConfirmed == true);
                     Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.initial);
 
                     CancelReservation(bookednumber.BookedNumber);
@@ -3055,6 +3057,11 @@ namespace LP.WSC.Micro.ExternalApisV2
                     registration.IsActive = false;
                     registration.TerminationDate = DateTime.Now;
                     registration.AccountStatus = (int)AccountStatus.Terminated;
+                    if (UserPayment != null)
+                    {
+                        UserPayment.PaymentStatus = 7;
+                        UserPayment.IsConfirmed = false;
+                    }
                     db.SaveChanges();
 
                 }
@@ -3133,7 +3140,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             var paymentgateway = new PaymentGateWayAPIs();
             using (WSCEntities db = new WSCEntities())
             {
-                Registration UserReg = db.Registration.OrderByDescending(x=>x.DateTime).FirstOrDefault(x => x.Email == Email);
+                Registration UserReg = db.Registration.OrderByDescending(x => x.DateTime).FirstOrDefault(x => x.Email == Email);
                 Booked_Numbers userbookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.ReservationStatus == 3);
                 if (UserReg != null)
                 {

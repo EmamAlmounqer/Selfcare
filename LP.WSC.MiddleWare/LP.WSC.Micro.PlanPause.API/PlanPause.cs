@@ -159,12 +159,12 @@ namespace LP.WSC.Micro.PlanPause.API
                     return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
                 }
 
-                var usercrdit = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
-                if (usercrdit != null)
-                {
+                //var usercrdit = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
+                //if (usercrdit != null)
+                //{
                     using (POPlanServices Client = new POPlanServices())
                     {
-                        List<PaymentHistory> paymentHistory = Client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { CardId = usercrdit.CreditID, MSISDN = MSISDN, ProductCode = Client.GetProductCode(regId), UID = registration?.AccountNumber }, ServiceIds = planIDs.ToIntegerList(), ProcessAction = eProcessAction.Resume }, out resultCode);
+                        List<PaymentHistory> paymentHistory = Client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(regId), UID = registration?.AccountNumber }, ServiceIds = planIDs.ToIntegerList(), ProcessAction = eProcessAction.Resume }, out resultCode);
                         foreach (var item in paymentHistory)
                         {
                             if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard)
@@ -199,13 +199,13 @@ namespace LP.WSC.Micro.PlanPause.API
                             return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
                         }
                     }
-                }
-                else
-                {
-                    result = resultCode;
-                    code = 5;//Saved credit card not found.
-                    return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
-                }
+                //}
+                //else
+                //{
+                //    result = resultCode;
+                //    code = 5;//Saved credit card not found.
+                //    return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+                //}
             }
         }
         /// <summary>
