@@ -342,10 +342,6 @@
       <Project>{36237fc5-f015-4577-bb1c-a0f1c807baec}</Project>
       <Name>LP.WSC.Micro.DataContract.RegisterDevice</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.DataContract.SaveSelectedPlans\LP.WSC.Micro.DataContract.SaveSelectedPlans.csproj">
-      <Project>{a279b654-7872-4508-8069-9c9a85a0698c}</Project>
-      <Name>LP.WSC.Micro.DataContract.SaveSelectedPlans</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.SubscribePlans\LP.WSC.Micro.DataContract.SubscribePlans.csproj">
       <Project>{6a70da7b-1f1b-4729-aed0-ab0ae1076762}</Project>
       <Name>LP.WSC.Micro.DataContract.SubscribePlans</Name>

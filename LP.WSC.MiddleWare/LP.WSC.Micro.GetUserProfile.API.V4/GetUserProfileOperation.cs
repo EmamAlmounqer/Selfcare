@@ -20,6 +20,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
 {
     public class GetUserProfileOperation : OperationBase
     {
+        private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
         private string Force_3ds = System.Configuration.ConfigurationManager.AppSettings["Force_3ds"];
         private int PromoDiscountID = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["PromoDiscountID"]);
         private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
@@ -88,6 +89,8 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                             }
                         }
                         userdata.EmailAddress = email;
+                        if (email.StartsWith(COUNTRY_CODE)) userdata.is_email_generated = true;
+                        else userdata.is_email_generated = false;
                         userdata.isSubscribed = user.IsSubscribed.HasValue ? user.IsSubscribed.Value : false;
                         userdata.IsEmailVerified = user.IsEmailVerified;
                         userdata.isPasswordSet = isPasswordSet;

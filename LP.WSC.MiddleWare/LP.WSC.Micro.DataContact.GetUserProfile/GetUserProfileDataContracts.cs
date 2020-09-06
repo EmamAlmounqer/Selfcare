@@ -671,6 +671,7 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public StatusInformation Result;
         [DataMember]
         public string Email { get; set; }
+       
         [DataMember]
         public string ReleaseBlockedTime { get; set; }
         [DataMember]
@@ -824,6 +825,8 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public decimal MaximumCreditTransferAmount { get; set; }
         [DataMember]
         public string EmailAddress { get; set; }
+        [DataMember]
+        public bool is_email_generated { get; set; }
         [DataMember]
         public string AlternatePhone { get; set; }
         [DataMember]
