@@ -341,9 +341,10 @@ namespace LP.WSC.Micro.PlanPause.API.V2.Controllers
                 {
                     using (PlanPauseOperation opration = new PlanPauseOperation())
                     {
-                        returnParam = opration.ResumePausedPlan(planIDs, MSISDN);
+                        //returnParam = opration.ResumePausedPlan(planIDs, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ResumePausedPlan");
+                        returnParam.Response.Code = 8;
                         // return returnParam;
                     }
                 }

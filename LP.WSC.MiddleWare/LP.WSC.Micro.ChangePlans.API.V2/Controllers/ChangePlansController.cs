@@ -21,11 +21,13 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
     {
         [Route("Plan")]
         [HttpPost]
-        public ChangePlanResponse Plan(string MSISDN, string newID)
+        public ChangePlanResponse Plan(string MSISDN, string newID, string PromotionIDs)
         {
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
             param.Add("ID", newID);
+            param.Add("PromotionIDs", PromotionIDs);
+
             var outParam = new Dictionary<string, object>();
             ChangePlanResponse boolResult = new ChangePlanResponse();
             WebAPIResponse faildresponse;
@@ -36,9 +38,10 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                     using (ChangePlansOperation subscribePlansOperation = new ChangePlansOperation())
                     {
 
-                        boolResult = subscribePlansOperation.ChangePlan(MSISDN, newID);
+                        //boolResult = subscribePlansOperation.ChangePlan(MSISDN, newID);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "ChangePlan");
+                        boolResult.Response.Code = 8;
                         // return boolResult;
                     }
 
@@ -293,11 +296,11 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
 
         [Route("UpgradePlan")]
         [HttpPost]
-        public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds)
+        public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds, string PromotionIDs)
         {
             var param = new Dictionary<string, object>();
             param.Add("DistinationPlandIds", DistinationPlanIds);
-
+            param.Add("PromotionIDs", PromotionIDs);
             var outParam = new Dictionary<string, object>();
             PlanUpgrade boolResult = new PlanUpgrade();
             WebAPIResponse faildresponse;
@@ -308,9 +311,10 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                     using (ChangePlansOperation subscribePlansOperation = new ChangePlansOperation())
                     {
 
-                        boolResult = subscribePlansOperation.UpgradePlan(MSISDN, DistinationPlanIds);
+                        //boolResult = subscribePlansOperation.UpgradePlan(MSISDN, DistinationPlanIds);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "PlanUpgradeCost");
+                        boolResult.Response.Code = 8;
 
                     }
                 }
