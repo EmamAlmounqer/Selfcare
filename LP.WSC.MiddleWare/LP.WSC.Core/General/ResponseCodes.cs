@@ -2601,7 +2601,7 @@ namespace LP.WSC.Core.General
         TheProvidedSIMIsAlreadyUsed,
 
         [Description("SIM Replacement Request Is Already In Progress.")]
-        [WSCEnumAttribute("-7201")]
+        [WSCEnumAttribute("-7202")]
         SIMReplacementRequestIsAlreadyInProgress,
         
         [Description("Use Device Cache.")]
@@ -2611,6 +2611,10 @@ namespace LP.WSC.Core.General
         [Description("Incorrect Verification code.")]
         [WSCEnumAttribute("-7201")]
         VerificationCodeIncorrect,
+
+        [Description("There is No Main Number for this User.")]
+        [WSCEnumAttribute("-7202")]
+        ThereisNoMainNumberforthisUser,
 
     }
 

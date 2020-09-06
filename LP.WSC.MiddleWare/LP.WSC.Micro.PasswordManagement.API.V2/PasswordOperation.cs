@@ -185,7 +185,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
             }
             using (var db = new WSCEntities())
             {
-                if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05"))
+                if ((MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05")) && !MSISDNOrEmail.Contains('@'))
                 {
 
                     if (!MSISDNOrEmail.StartsWith(COUNTRY_CODE))

@@ -589,7 +589,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
                         }
                     }
-                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Automatic_Recharge_From_Card);
+                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Auto_Refill);
                     const int WaitingpaymentconfirmationThresholdRecord = (int)RechargServiceStatus.Waitingpaymentconfirmation;
                     UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive);
                     if (userCreditCard != null)

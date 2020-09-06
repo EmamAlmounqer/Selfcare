@@ -61,7 +61,12 @@ namespace LP.WSC.Micro.DataContact.RechargeAccountBalance
         Amount_From_Card = 1,
         Automatic_Recharge_From_Card = 2,
         PlanAmount_Recharge_From_Card = 3,
-        Amount_Of_Discount = 4
+        Amount_Of_Discount = 4,
+
+        Auto_Refill = 5,
+        Plan_Price_Auto_Refill = 6,
+        Quick_Refill = 7,
+        OneTime_Refill = 8
     }
 
 

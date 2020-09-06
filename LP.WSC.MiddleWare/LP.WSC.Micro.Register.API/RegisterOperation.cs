@@ -54,17 +54,18 @@ namespace LP.WSC.Micro.Register.API
                 {
                     regUsingDeviceID = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
                     AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
-                    if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
+                    //if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
+                    //{
+                    // if the user regist with email have  no number commited or initial the api will delet the email from the crm and regist Again for the new user and delete the email for the old user
+                    var registration = db.Registration.FirstOrDefault(x => x.Email == Email);
+                    if (registration != null)
                     {
-                        // if the user regist with email have  no number commited or initial the api will delet the email from the crm and regist Again for the new user and delete the email for the old user
-                        var registration = db.Registration.FirstOrDefault(x => x.Email == Email);
-                        if (registration != null)
+                        List<Booked_Numbers> bookednumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && (x.BookingExpiryDate > DateTime.Now || x.BookingStatus == 1)).ToList();
+                        if (bookednumber == null || bookednumber.Count <= 0)
                         {
-                            List<Booked_Numbers> bookednumber = db.Booked_Numbers.Where(x => x.RegId == registration.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && (x.BookingExpiryDate > DateTime.Now || x.BookingStatus == 1)).ToList();
-                            if (bookednumber == null || bookednumber.Count <= 0)
+
+                            if (bookednumber.Any(x => x.ReservationStatus == (int)ReservationType.Termination))
                             {
-
-
                                 CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = registration.CustomerID, AccountNo = registration.AccountNumber, Action_Level = (int)Action_Level.Account });
                                 if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))
                                 {
@@ -84,29 +85,57 @@ namespace LP.WSC.Micro.Register.API
                                         }
                                     }
                                     AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
-                                    registration.Email = string.Empty;
-                                    registration.DeviceId = string.Empty;
-                                    db.SaveChanges();
+                                    if (AddCusomer.StatusCode == (int)CRMEnums.CRM_Response.Success || AddCusomer.Data != null || !string.IsNullOrEmpty(AddCusomer.Data.ContactId) || !string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
+                                    {
+                                        registration.Email = string.Empty;
+                                        registration.DeviceId = string.Empty;
+                                        db.SaveChanges();
+                                    }
+                                    else
+                                    {
+                                        LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
+                                        result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                                        return result;
+                                    }
 
                                 }
-
-
                             }
                             else
                             {
-                                //LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
-                                result.Response = validationMsg[ResponseCode.ThisEmailAlreadyExists].Result;
-                                return result;
+                                List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == registration.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
+                                if (canceledNumbers != null || canceledNumbers.Count > 0)
+                                {
+                                    foreach (Booked_Numbers canceledNumber in canceledNumbers)
+                                    {
+                                        canceledNumber.Email = string.Empty;
+
+                                    }
+                                }
+                                //AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
+                                registration.Email = string.Empty;
+                                registration.DeviceId = string.Empty;
+                                db.SaveChanges();
+
                             }
+
+
                         }
                         else
                         {
-                            LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
-                            result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                            //LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
+                            result.Response = validationMsg[ResponseCode.ThisEmailAlreadyExists].Result;
                             return result;
                         }
-
                     }
+                    else if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
+                        result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                        return result;
+                    }
+
+
+                    //}
                     customerDetails["DeviceID"] = DeviceID;
                     productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
                     string prodactcode = productList.FirstOrDefault().ProductCode.ToString();
@@ -689,7 +718,7 @@ namespace LP.WSC.Micro.Register.API
         public GenerateEmailByMSISDNResponse GenerateEmailByMSISDN(string MSISDN)
         {
             string regId = (string)HttpClientContext.Get("RegId");
-          
+
             string ChannelID = HttpClientContext.Get("ChannelID");
             string Email;
             GenerateEmailByMSISDNResponse results = new GenerateEmailByMSISDNResponse();
@@ -722,7 +751,7 @@ namespace LP.WSC.Micro.Register.API
                 }
                 else
                 {
-                    Email = MSISDN +"_"+ regId+ Domain;
+                    Email = MSISDN + "_" + regId + Domain;
                     results.Email = Email;
                     results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return results;
@@ -736,7 +765,7 @@ namespace LP.WSC.Micro.Register.API
             }
         }
 
-       
+
     }
 }
 

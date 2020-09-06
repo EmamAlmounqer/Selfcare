@@ -457,6 +457,7 @@ namespace LP.WSC.Micro.Family.V2
 
         private int Reserve(string MSISDN, Registration registration, string Email, string process, string lang, WSCEntities db, bool isUserHaveEmail, out string _bookingCode, out string ReservationDate, bool IsRandomNumber = false)
         {
+             
 
             int responseCode = -1;
 
@@ -483,6 +484,14 @@ namespace LP.WSC.Micro.Family.V2
                 else
                 {
                     return responseCode = 2;
+                }
+            }
+            //-------------------Extra Check if the main Account Terminated And the user try to add IOT Device 
+            if(process.ToLower()=="iot")
+            {
+                if (!registration.Booked_Numbers.Any(x => x.ProductCode == "1" && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1))
+                {
+                    return responseCode =14;
                 }
             }
 

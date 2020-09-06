@@ -418,7 +418,23 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         Booked_Numbers MSISDNEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDNOrEmail && x.BookingStatus == 1 && x.ReservationStatus == 3);
                         if (MSISDNEmail == null)
                         {
-                            return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                            
+                            VerificationOTP ValidateOTP = db.VerificationOTP.FirstOrDefault(x => x.MSISDN == MSISDNOrEmail &&  x.Code==code);
+                            if (ValidateOTP!=null)
+                            {
+                                if(ValidateOTP.ExpiryDate>DateTime.Now && ValidateOTP.Status==1)
+                                {
+                                    HttpClientContext.Add("ResponseCode", "8");
+                                    return (new ValidationMsg())[ResponseCode.Success].Result;
+                                }
+                                else
+                                {
+                                    return (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                                }
+                                
+                            }
+                            else { return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result; }
+
                         }
                         email = MSISDNEmail.Email;
                     }

@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.29926.136
+# Visual Studio 15
+VisualStudioVersion = 15.0.26430.15
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.DataAccess", "LP.WSC.DataAccess\LP.WSC.DataAccess.csproj", "{96215213-995D-4B4E-A81D-F3D983A5CAB0}"
 EndProject
@@ -965,6 +965,10 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "v3", "v3", "{017EC0B9-4243-408E-ADB6-7CF10EC28968}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.GetCountryRates.API.V3", "LP.WSC.Micro.GetCountryRates.API.V3\LP.WSC.Micro.GetCountryRates.API.V3.csproj", "{335C6B77-C393-4BFA-9F64-2DFF22B21856}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "GetPlans-v6", "GetPlans-v6", "{EEB92C3A-197D-425F-8E29-47D97228601A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.GetPlans.API.V6", "LP.WSC.Micro.GetPlans.API.v6\LP.WSC.Micro.GetPlans.API.V6.csproj", "{37F68966-3527-4F58-864E-05C80A934232}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -4292,6 +4296,18 @@ Global
 		{335C6B77-C393-4BFA-9F64-2DFF22B21856}.Release|x64.Build.0 = Release|Any CPU
 		{335C6B77-C393-4BFA-9F64-2DFF22B21856}.Release|x86.ActiveCfg = Release|Any CPU
 		{335C6B77-C393-4BFA-9F64-2DFF22B21856}.Release|x86.Build.0 = Release|Any CPU
+		{37F68966-3527-4F58-864E-05C80A934232}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{37F68966-3527-4F58-864E-05C80A934232}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{37F68966-3527-4F58-864E-05C80A934232}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{37F68966-3527-4F58-864E-05C80A934232}.Debug|x64.Build.0 = Debug|Any CPU
+		{37F68966-3527-4F58-864E-05C80A934232}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{37F68966-3527-4F58-864E-05C80A934232}.Debug|x86.Build.0 = Debug|Any CPU
+		{37F68966-3527-4F58-864E-05C80A934232}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{37F68966-3527-4F58-864E-05C80A934232}.Release|Any CPU.Build.0 = Release|Any CPU
+		{37F68966-3527-4F58-864E-05C80A934232}.Release|x64.ActiveCfg = Release|Any CPU
+		{37F68966-3527-4F58-864E-05C80A934232}.Release|x64.Build.0 = Release|Any CPU
+		{37F68966-3527-4F58-864E-05C80A934232}.Release|x86.ActiveCfg = Release|Any CPU
+		{37F68966-3527-4F58-864E-05C80A934232}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -4752,10 +4768,12 @@ Global
 		{F0152C4A-373E-4718-A477-4BAE3809F0AC} = {6A80274E-F397-4830-8F76-883AA99170E5}
 		{017EC0B9-4243-408E-ADB6-7CF10EC28968} = {B69C93C0-BF8A-4900-A643-127EA71EF47E}
 		{335C6B77-C393-4BFA-9F64-2DFF22B21856} = {017EC0B9-4243-408E-ADB6-7CF10EC28968}
+		{EEB92C3A-197D-425F-8E29-47D97228601A} = {4AF9060B-C53A-4E4A-B236-146F62D93F1F}
+		{37F68966-3527-4F58-864E-05C80A934232} = {EEB92C3A-197D-425F-8E29-47D97228601A}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
 	EndGlobalSection
 EndGlobal

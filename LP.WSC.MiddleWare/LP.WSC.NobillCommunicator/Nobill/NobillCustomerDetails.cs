@@ -62,6 +62,18 @@ namespace LP.WSC.NobillCommunicator
             }
             return result;
         }
+
+        public static int GetSubscribtionDataByImsi(string IMSI, out VMNobillAPIs.SubscribtionData customerDetailsBYIMSI)
+        {
+            int result = -1;
+            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            {
+                serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
+                //MSISDN = "96898400515";
+                result = serviceInstance.GetSubscribtionDataByImsi(IMSI, out customerDetailsBYIMSI);
+            }
+            return result;
+        }
         public static bool ModifyUserProfileData(string customerNo, ModifyCustomerData methodName, string value)
         {
             int result;

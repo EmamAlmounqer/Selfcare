@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.DataContact.SimReplacement
     public class ReplacmentSimActivationResponse : ReturnResponse
     {
         [DataMember]
-        public string SMDP_URL { get; set; }
+        public string smdp_url { get; set; }
     }
 
     [DataContract]

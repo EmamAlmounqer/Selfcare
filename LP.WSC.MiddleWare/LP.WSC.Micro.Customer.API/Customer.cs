@@ -227,17 +227,21 @@ namespace LP.WSC.Micro.Customer.API
         {
             LP.WSC.Micro.DataContract.Customer.Product ProductResult = new LP.WSC.Micro.DataContract.Customer.Product();
             Core.POPlanServices.ResultCode resultCode;
+            List<AllowedFeature> allowedFeatures = new List<AllowedFeature>();
+            AllowedFeature allowedFeature = new AllowedFeature();
             using (POPlanServices client = new POPlanServices())
             {
                 using (WSCEntities db = new WSCEntities())
                 {
+
                     Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID);
                     if (registration.ProductCode == null) registration.ProductCode = "1";
                     if (registration != null && registration.ProductCode != null)
                     {
                         Core.ExternalProductAPIs.Product product = client.GetProductByCode(Convert.ToInt32(registration.ProductCode), out resultCode);
-
-                        if (product != null)
+                        System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature> ProductFeaturesTree = new List<Core.ExternalProductAPIs.Feature>();
+                        ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(registration.ProductCode));
+                        if (product != null) 
                         {
                             List<string> productResctrections = product?.ProcessRestriction;
                             List<string> OverridedRestrections = new List<string>();
@@ -271,30 +275,31 @@ namespace LP.WSC.Micro.Customer.API
                                 WithdrawalDateTime = product?.WithdrawalDate.ToWSCFormat(),
                                 ProcessRestriction = product?.ProcessRestriction,
                                 ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
-                                AllowedFeatures = new List<AllowedFeature>
-                                {
-                                    new AllowedFeature
-                                    {
-                                       ID=1,
-                                       Code= "Onboarding",
-                                       Name="Onboarding",
-                                       FullName= "Onboarding"
-                                    },
-                                    new AllowedFeature
-                                    {
-                                       ID=2,
-                                       Code= "SelectPlan",
-                                       Name="Select Plan",
-                                       FullName= "Onboarding.SelectPlan"
-                                    }
 
-                                }
+
+
+                               
 
                             };
-                            foreach (var item in product.ProductPaymentMethods)
+
+                           if(ProductFeaturesTree.Count>0&& ProductFeaturesTree!=null)
                             {
-                                ProductResult.ProductPaymentMethods.Add(new ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
+                                foreach(var ProductFeatures in ProductFeaturesTree)
+                                {
+                                    allowedFeature = new AllowedFeature();
+                                    allowedFeature.Code = ProductFeatures.Code;
+                                    allowedFeature.FullName = ProductFeatures.FullName;
+                                    allowedFeature.ID = ProductFeatures.ID;
+                                    allowedFeature.Name = ProductFeatures.Name;
+                                    allowedFeatures.Add(allowedFeature);
+                                }
+
                             }
+                            ProductResult.AllowedFeatures = allowedFeatures;
+                            //foreach (var item in product.ProductPaymentMethods)
+                            //{
+                            //    ProductResult.ProductPaymentMethods.Add(new ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
+                            //}
                         }
                     }
                 }

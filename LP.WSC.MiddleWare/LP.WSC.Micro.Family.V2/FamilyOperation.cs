@@ -466,6 +466,11 @@ namespace LP.WSC.Micro.Family.V2
                 Result.Response = (new ValidationMsg())[ResponseCode.ThisCustomerHasActiveNumber].Result;
                 return Result;
             }
+            else if (result == 14)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.ThereisNoMainNumberforthisUser].Result;
+                return Result;
+            }
             Result.Response = (new ValidationMsg())[ResponseCode.UnkonwnError].Result;
             return Result;
         }

@@ -68,7 +68,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         return false;
                     }
 
-                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Amount_From_Card);
+                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.OneTime_Refill);
                     if (amount > 0)
                     {
                         if (amount >= _maximumAmountAllowedForOfflinePayment)
@@ -241,6 +241,17 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                         {
                                             oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Confirmcharged;
+                                            List<Core.Utilites.EventParam> param = new List<Core.Utilites.EventParam>();
+                                            NotificationEngine notification = new NotificationEngine();
+                                            List<Core.Utilites.EventParam> parameterList = new List<Core.Utilites.EventParam>();
+                                            param.Add(new Core.Utilites.EventParam { Name = "Amount", Value = amount.ToString() });
+                                            param.Add(new Core.Utilites.EventParam { Name = "MSISDN", Value = MSISDN });
+                                            param.Add(new Core.Utilites.EventParam { Name = "TagName", Value = bookednumber.TagName });
+                                            param.Add(new Core.Utilites.EventParam { Name = "TopUpType", Value = "ONE-OFF" });
+
+
+                                            notification.CallNotification("AccountBalance/Recharge", bookednumber.Email, new Core.Utilites.PostEventData() { EventParam = param }, "Recharge").GetAwaiter().GetResult();
+                                            oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Confirmcharged;
                                             result = true;
                                             db.SaveChanges();
                                         }
@@ -351,6 +362,17 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                         {
                                             oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Confirmcharged;
+                                            List<Core.Utilites.EventParam> param = new List<Core.Utilites.EventParam>();
+                                            NotificationEngine notification = new NotificationEngine();
+                                            List<Core.Utilites.EventParam> parameterList = new List<Core.Utilites.EventParam>();
+                                            param.Add(new Core.Utilites.EventParam { Name = "Amount", Value = amount.ToString() });
+                                            param.Add(new Core.Utilites.EventParam { Name = "MSISDN", Value = MSISDN });
+                                            param.Add(new Core.Utilites.EventParam { Name = "TagName", Value = bookednumber.TagName });
+                                            param.Add(new Core.Utilites.EventParam { Name = "TopUpType", Value = "ONE-OFF" });
+
+
+                                            notification.CallNotification("AccountBalance/Recharge", bookednumber.Email, new Core.Utilites.PostEventData() { EventParam = param }, "Recharge").GetAwaiter().GetResult();
+                                            oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Confirmcharged;
                                             result = true;
                                             db.SaveChanges();
                                         }
@@ -454,7 +476,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     return false;
                 }
 
-                var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Amount_From_Card);
+                var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Auto_Refill);
                 if (amount > 0)
                 {
                     if (amount >= _maximumAmountAllowedForOfflinePayment)
@@ -840,7 +862,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 using (var db = new WSCEntities())
                 {
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
-                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Amount_From_Card);
+                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.OneTime_Refill);
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus==(int)ReservationType.commit && x.BookingStatus==1);
                     var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                     var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId);

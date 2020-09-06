@@ -7,6 +7,7 @@ using LP.WSC.Core.NotificationIntegration;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
+using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.ExternalApis;
 using LP.WSC.NobillCommunicator;
@@ -2833,12 +2834,20 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                 if (UserPaymentDetails != null)
                 {
+                    UserCreditCard userCard = db.UserCreditCard.OrderByDescending(p => p.CreationDate).FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.IsActive == true);
+                    var paymentgateway = new PaymentGateWayAPIs();
+                    string _method = null;
+                    PaymentMethod _paymentmethode = new PaymentMethod();
+                    LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(userCard.CreditID);
+                    if (creditCard.PaymentChannel != ePaymentChannelID.ApplePayPayFort) _method = "CreditCard";
+                    else _method = ePaymentTypes.ApplePay.ToString();
+
 
                     Payment.OnboardingItemType = "Payment";
                     Payment.Key = null;
                     if (UserPaymentDetails?.Amount != null) DAmount = (double)UserPaymentDetails?.Amount;
 
-                    Payment.ExtraData = new Dictionary<string, string>() { { "Amount", string.Format("{0:0.00}", DAmount) + " " + "SAR" ?? null }, { "Payment Date", UserPaymentDetails.CreationDate.ToString() ?? null } };
+                    Payment.ExtraData = new Dictionary<string, string>() { { "Amount", string.Format("{0:0.00}", DAmount) + " " + "SAR" ?? null }, { "Payment Date", UserPaymentDetails.CreationDate.ToString() ?? null },{ "payment method", _method } };
                     Payment.IsFulfilled = true;
                     Results.Fulfilments.Add(Payment);
                 }
@@ -3028,6 +3037,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     if (SimDetails != null)
                     {
                         SimDetails.IsValid = false;
+                        db.SaveChanges();
                     }
                     responseCode = 0;
                     return Results;
@@ -3049,7 +3059,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 if (registration != null)
                 {
                     int regId = registration.ID;
-                    ServicePayment UserPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId && x.PaymentStatus == 4 && x.IsConfirmed == true);
+                    ServicePayment UserPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId /*&& x.PaymentStatus == 4*/ && x.IsConfirmed == true);
                     Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.initial);
 
                     CancelReservation(bookednumber.BookedNumber);

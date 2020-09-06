@@ -78,15 +78,16 @@ namespace LP.WSC.Micro.CheckEmail.API
                     {
                         status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                     }
-                    else if (db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(db.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)))))
+                    else if (db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)))
                     {
+                        List<Booked_Numbers> UserBookedNumber = db.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
+                        if(!(UserBookedNumber.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit /*&& (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)*/))))
                         status = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
-                    }
 
-                    //------------------------------Check if primary terminated And Account Had Anouther number 
-                    else if (db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && db.Booked_Numbers.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1)|| db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1))))
-                    {
-                        status = (new ValidationMsg())[ResponseCode.PrimayTermienatedAndhadAnotherActiveNumber].Result;
+                        else if(UserBookedNumber.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit /*&& (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)*/)))
+                        {
+                            status = (new ValidationMsg())[ResponseCode.PrimayTermienatedAndhadAnotherActiveNumber].Result;
+                        }
                     }
                     else if (!string.IsNullOrEmpty(user.Password))
                     
@@ -388,11 +389,11 @@ namespace LP.WSC.Micro.CheckEmail.API
         public MSISDNByIMSIResponse MSISDNByIMSI(string IMSI)
         {
             MSISDNByIMSIResponse result = new MSISDNByIMSIResponse();
-            NobillCommunicator.VMNobillAPIs.CustomerDetails customerDetails = new NobillCommunicator.VMNobillAPIs.CustomerDetails();
-            int getAccountDetailsRespomse = NobillCustomerDetails.GetCustomerByIMSI(IMSI, out customerDetails);
+            NobillCommunicator.VMNobillAPIs.SubscribtionData customerDetails = new NobillCommunicator.VMNobillAPIs.SubscribtionData();
+            int getAccountDetailsRespomse = NobillCustomerDetails.GetSubscribtionDataByImsi(IMSI, out customerDetails);
             if(getAccountDetailsRespomse==0)
             {
-                result.MSISDN = customerDetails.CustomerNo;
+                result.MSISDN = customerDetails.phone_numbers;
                 result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return result;
             }

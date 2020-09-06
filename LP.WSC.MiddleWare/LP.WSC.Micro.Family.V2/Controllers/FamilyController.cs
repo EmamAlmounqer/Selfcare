@@ -78,7 +78,7 @@ namespace LP.WSC.Micro.Family.V2.Controllers
         public ReservationRandomDetailsResponse ReserveRandom(string Email, string process)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { { "Email", Email }, { "process", process } };
             ReservationRandomDetailsResponse returnParam = new ReservationRandomDetailsResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))

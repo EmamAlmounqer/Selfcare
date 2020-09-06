@@ -200,7 +200,7 @@ namespace LP.WSC.Micro.PlanPause.API.V2
             return Response;
         }
 
-        public booleanResult CancelSchedulePausePlan(string MSISDN)
+        public booleanResult CancelSchedulePausePlan(string MSISDN, int subscriptionId)
         {
             booleanResult Response = new booleanResult();
             string Email = string.Empty;
@@ -209,7 +209,7 @@ namespace LP.WSC.Micro.PlanPause.API.V2
             {
 
 
-                Response.Response.IsSuccess = SchedulePausePlannObj.CancelSchedulePausePlan(Convert.ToInt32(ClientContext.Instance["RegId"]),MSISDN, out responseCode);
+                Response.Response.IsSuccess = SchedulePausePlannObj.CancelSchedulePausePlan(Convert.ToInt32(ClientContext.Instance["RegId"]),MSISDN, subscriptionId, out responseCode);
 
                 if (responseCode == 0)
                 {

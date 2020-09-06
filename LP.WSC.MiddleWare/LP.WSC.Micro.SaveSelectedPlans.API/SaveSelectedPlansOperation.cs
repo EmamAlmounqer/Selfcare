@@ -337,19 +337,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                     if (result.ErrorCode == "000")
                     {
-                        if (payments != null && payments.Count > 0)
-                        {
+                        //if (payments != null && payments.Count > 0)
+                        //{
                             foreach (PaymentHistory payment in payments)
                             {
                                 response.Payments.Add(new PaymemtMethod { Amount = payment.PaidAmount, PaymentMethod = payment.PaymentMethod.ToString() });
                             }
 
                             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                        }
-                        else
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                        }
+                        //}
+                        //else
+                        //{
+                        //    response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                        //}
 
                         return response;
                     }

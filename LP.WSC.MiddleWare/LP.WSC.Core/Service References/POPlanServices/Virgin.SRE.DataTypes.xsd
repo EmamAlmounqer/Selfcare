@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
@@ -137,6 +137,7 @@
       <xs:enumeration value="NotifyBundleExpiry" />
       <xs:enumeration value="DealerRenew" />
       <xs:enumeration value="NotifyPromoExpiry" />
+      <xs:enumeration value="AddShadowSubscriptionForExistingContentService" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eProcessAction" nillable="true" type="tns:eProcessAction" />
@@ -242,6 +243,7 @@
       <xs:element minOccurs="0" name="DiscountPercentage" type="xs:decimal" />
       <xs:element minOccurs="0" name="Discounts" nillable="true" type="tns:ArrayOfPlanPriceDiscount" />
       <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FreePlan" nillable="true" type="tns:PlanDTO" />
       <xs:element minOccurs="0" name="FreeServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="IsAllowed" type="xs:boolean" />
       <xs:element minOccurs="0" name="LastRenewalFreeServiceId" type="xs:int" />
@@ -255,6 +257,21 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
+  <xs:complexType name="PlanDTO">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AlreadyStarted" type="xs:boolean" />
+      <xs:element minOccurs="0" name="AlreadyUsed" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Commitment" type="xs:int" />
+      <xs:element minOccurs="0" name="Duration" type="xs:double" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="PromotionDuration" type="xs:int" />
+      <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" type="xs:long" />
+      <xs:element minOccurs="0" name="Worth" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlanDTO" nillable="true" type="tns:PlanDTO" />
   <xs:complexType name="PromotionDTO">
     <xs:sequence>
       <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
@@ -275,6 +292,7 @@
       <xs:enumeration value="NextRenew" />
       <xs:enumeration value="LastRenew" />
       <xs:enumeration value="Immediate" />
+      <xs:enumeration value="Expired" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="ScheduledCustomerPromotionType" nillable="true" type="tns:ScheduledCustomerPromotionType" />
@@ -426,6 +444,8 @@
       <xs:element minOccurs="0" name="CurrentServiceID" type="xs:int" />
       <xs:element minOccurs="0" name="ExhaustDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="ExpiresOn" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FreePlan" nillable="true" type="tns:PlanDTO" />
+      <xs:element minOccurs="0" name="FreePlanSubscription" nillable="true" type="tns:PromotionSubscription" />
       <xs:element minOccurs="0" name="FutureServiceID" type="xs:int" />
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="InitialBalance" type="xs:long" />
@@ -459,6 +479,24 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="CustomerService" nillable="true" type="tns:CustomerService" />
+  <xs:complexType name="PromotionSubscription">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BonusAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="BonusPercentage" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DiscountPercentage" type="xs:decimal" />
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FreeServiceId" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PromotionDTO" nillable="true" type="tns:PromotionDTO" />
+      <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
+      <xs:element minOccurs="0" name="RemainingDays" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="RemaningCycles" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="StartDate" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PromotionSubscription" nillable="true" type="tns:PromotionSubscription" />
   <xs:simpleType name="eMeasurementUnit">
     <xs:restriction base="xs:string">
       <xs:enumeration value="NoUnit" />
@@ -974,6 +1012,7 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="PromotionAttributes" nillable="true" type="tns:ArrayOfAttribute" />
       <xs:element minOccurs="0" name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
+      <xs:element minOccurs="0" name="PromotionSubscription" nillable="true" type="tns:PromotionSubscription" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PromotionDetails" nillable="true" type="tns:PromotionDetails" />
@@ -993,8 +1032,11 @@
   <xs:complexType name="ContentSubscriptionStatus">
     <xs:sequence>
       <xs:element minOccurs="0" name="CanSubscribeToServiceViaVM" type="xs:boolean" />
+      <xs:element minOccurs="0" name="CurrentSubscriptionId" type="xs:int" />
       <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IsCurrentServiceTrial" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsEligibleForTrialPeriod" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Service" nillable="true" type="tns:Service" />
       <xs:element minOccurs="0" name="ServiceProvider" type="tns:eServiceType" />
       <xs:element minOccurs="0" name="Status" type="tns:eContentSubscriptionStatus" />
       <xs:element minOccurs="0" name="SubscriptionDate" nillable="true" type="xs:dateTime" />

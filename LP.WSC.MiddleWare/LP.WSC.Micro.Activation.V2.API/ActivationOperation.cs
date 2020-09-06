@@ -20,7 +20,7 @@ using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Micro.NBO.DeliveryInformation;
-
+using LP.WSC.Core.CRMIntegration;
 
 namespace LP.WSC.Micro.Activation.V2.API
 {
@@ -32,6 +32,7 @@ namespace LP.WSC.Micro.Activation.V2.API
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static double ExpectedExpiryTimeOfAbsherInMin = Convert.ToDouble(ConfigurationManager.AppSettings["ExpectedExpiryTimeOfAbsherInMin"]);
         private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
+        private string customerjourneystatus = System.Configuration.ConfigurationManager.AppSettings["customerjourneystatus"];
         //private static bool IsEligibleForAbsher = Convert.ToBoolean(ConfigurationManager.AppSettings["IsEligibleForAbsher"]);
 
         //public DataContract.Activations.booleanResult token(string Token, string CreationDate)
@@ -299,9 +300,9 @@ namespace LP.WSC.Micro.Activation.V2.API
                                 Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
                                 product = ExternalProductclient.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
                                 string IOTProdactCode = product.ProductCode.ToString();
+
                                 if (UserBookedNumber.ReservationStatus == (int)ReservationType.initial && UserBookedNumber.ProductCode == IOTProdactCode)
                                 {
-
                                     var vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == UserBookedNumber.VanityLevelId);
                                     string commitPeriod = "";
                                     commitPeriod = vanitylevels.CommitPeriod;
@@ -310,6 +311,21 @@ namespace LP.WSC.Micro.Activation.V2.API
                                     UserBookedNumber.BookingStatus = 0;
                                     UserBookedNumber.ReservationStatus = (int)ReservationType.commit;
                                     UserBookedNumber.BookingExpiryDate = commitexpiryDate;
+
+                                    AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { EmailAddress = UserBookedNumber.Registration.Email, ContactID = Convert.ToInt32(UserBookedNumber.Registration.CustomerID) });
+                                    if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
+                                    {
+                                        LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccount, in Register API , Email=" + UserBookedNumber.Registration.Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
+                                        throw new ApplicationException();
+                                    }
+
+
+                                    UserBookedNumber.Registration.CustomerID = UserBookedNumber.Registration.CustomerID;
+                                    UserBookedNumber.CRMAccountID = AddAccounts.Data.AccountNo;
+
+
+                                    LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
+                                    LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = UserBookedNumber.Registration.CustomerID, description = "Booked Number: " + UserBookedNumber.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
                                     db.SaveChanges();
                                 }
 
@@ -1802,7 +1818,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                     else { isfulfilledForSim = true; }
                     if (AbsherDetail == null) { AbsherDetail = new AbsherDetails(); }
                     else { isfulfilledForAbsher = true; }
-                    if (ConfirmationResult.isPlanPaid && (ConfirmationResult.NumberDetails.IsMNP==true || ConfirmationResult.NumberDetails.Price==0)) isPlansPaid = ConfirmationResult.isPlanPaid;
+                    if (ConfirmationResult.isPlanPaid && (ConfirmationResult.NumberDetails.IsMNP == true || ConfirmationResult.NumberDetails.Price == 0)) isPlansPaid = ConfirmationResult.isPlanPaid;
 
                     //-------------------------------------check Absher Status ------------------------------------------------------
                     IsEligibleForAbsher = user.CustomerEligibililty.IsEligibleForAbsher ?? true;
@@ -1813,15 +1829,15 @@ namespace LP.WSC.Micro.Activation.V2.API
                     }
 
                     //-------------------------------------------------------------------------------------------------------------
-                    if (!EsimDetail.IsQSA)
-                    {
-                        List<ActivationModules> ModulesToHide = _activationModules.Where(x => x.Code == "HomeDelivery" && x.Code == "Store").ToList();
-                        foreach( var ModuleToHide in ModulesToHide)
-                        {
-                            _activationModules.Remove(ModuleToHide);
-                        }
-                       
-                    }
+                    //if (EsimDetail.IsQSA /*!= null && (EsimDetail.IMSI != null || EsimDetail.IsESIM == true)*/)
+                    //{
+                    //    List<ActivationModules> ModulesToHide = _activationModules.Where(x => x.Code == "HomeDelivery" || x.Code == "Store").ToList();
+                    //    foreach (var ModuleToHide in ModulesToHide)
+                    //    {
+                    //        _activationModules.Remove(ModuleToHide);
+                    //    }
+
+                    //}
                     //---------------------------------------------------------------------------------------------------------------
                     foreach (var _activationModule in _activationModules)
                     {
@@ -1885,7 +1901,11 @@ namespace LP.WSC.Micro.Activation.V2.API
                                         };
                                         //--------------------------------new check for Absher Expiry--------------------------------------------------------------------------------
                                         if (isfulfilledForAbsher && !(AbsherDetail.ExpiryTime <= DateTime.Now) && (AbsherDetail.Token != null && AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Completed;
-                                        else if (AbsherDetail.ExpiryTime <= DateTime.Now && (AbsherDetail.Token != null && AbsherDetail.Token != "")) _fulfuilments.ModuleState = (int)eModuleState.Expired;
+                                        else if (AbsherDetail.ExpiryTime <= DateTime.Now && (AbsherDetail.Token != null && AbsherDetail.Token != ""))
+                                        {
+                                            _fulfuilments.ModuleState = (int)eModuleState.Expired;
+                                            _fulfuilments.IsFulfilled = false;
+                                        }
                                         else _fulfuilments.ModuleState = (int)eModuleState.Enabled;
 
                                     }

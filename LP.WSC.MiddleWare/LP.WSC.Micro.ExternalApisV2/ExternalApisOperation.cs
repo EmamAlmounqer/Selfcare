@@ -436,12 +436,12 @@ namespace LP.WSC.Micro.ExternalApisV2
                 {
                     int regId = registration.ID;
 
-                    var bookednumbers = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial).ToList();
-                    if (bookednumbers.All(x => x.RegId == regId && x.BookingStatus == 1))
+                    var bookednumbers = db.Booked_Numbers.Where(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
+                    if (bookednumbers.Any(x => x.RegId == regId && x.BookingStatus == 1))
                     {
                         throw new Exception("NUmber is Active or in use");
                     }
-                    var inActivenumbers = bookednumbers.Where(x => x.BookingStatus == 0);
+                    var inActivenumbers = bookednumbers.Where(x => x.BookingStatus == 0 &&  x.ReservationStatus!=4 || x.ReservationStatus!=5);
 
                     foreach (var bookednumber in inActivenumbers)
                     {
@@ -466,6 +466,14 @@ namespace LP.WSC.Micro.ExternalApisV2
                         registration.IsActive = false;
                         registration.TerminationDate = DateTime.Now;
                         registration.AccountStatus = (int)AccountStatus.Terminated;
+                        db.SaveChanges();
+                    }
+                   
+                    ServicePayment UserPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId /*&& x.PaymentStatus == 4*/ && x.IsConfirmed == true);
+                    if (UserPayment != null)
+                    {
+                        UserPayment.PaymentStatus = 7;
+                        UserPayment.IsConfirmed = false;
                         db.SaveChanges();
                     }
                 }

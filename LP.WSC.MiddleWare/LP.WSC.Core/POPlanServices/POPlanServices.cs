@@ -1411,6 +1411,80 @@ namespace LP.WSC.Core.POPlanServices
             }
             return results;
         }
+
+        public LP.WSC.Core.POPlanServices.PlanPrice GetNextRenewablePlansPriceWithExpiredPromotions(string MSISDN, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            LP.WSC.Core.POPlanServices.PlanPrice results = new LP.WSC.Core.POPlanServices.PlanPrice();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    results = client.GetNextRenewablePlansPriceWithExpiredPromotions(MSISDN);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetNextRenewablePlansPriceWithExpiredPromotions", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetNextRenewablePlansPriceWithExpiredPromotions", "", ex);
+            }
+            return results;
+        }
+
+
+
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature> GetProductFeaturesTree(int ProductCode)
+        {
+
+            System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature> ProductFeaturesTree = new System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature>();
+            try
+            {
+                using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+                {
+                    ProductFeaturesTree = client.GetProductFeaturesTree(ProductCode);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductFeaturesTree", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductFeaturesTree", "", ex);
+            }
+            return ProductFeaturesTree;
+        }
+
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature> GetProductFeaturesList(int ProductCode)
+        {
+
+            System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature> ProductFeaturesTree = new System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature>();
+            try
+            {
+                using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+                {
+                    ProductFeaturesTree = client.GetProductFeaturesList(ProductCode);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductFeaturesTree", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductFeaturesTree", "", ex);
+            }
+            return ProductFeaturesTree;
+        }
+
     }
 
 }

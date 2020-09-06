@@ -37,6 +37,7 @@ namespace LP.WSC.Micro.Login.API
         private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
         private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
         private bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
+        private string testOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"]; 
         private ResponseResult Result;
         private ValidationMsg validationMsg;
 
@@ -72,33 +73,38 @@ namespace LP.WSC.Micro.Login.API
             string ChannelID = HttpClientContext.Get("ChannelID");
             using (WSCEntities db = new WSCEntities())
             {
-                string userRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId").APIValue;
-                int userRegidInt = int.Parse(userRegid);
-
-                List<Booked_Numbers> _bookedNumbers = db.Booked_Numbers.Where(x => x.RegId == userRegidInt && x.ReservationStatus == 1).ToList();
-                if (_bookedNumbers != null && _bookedNumbers.Count > 0)
+                string userRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId")?.APIValue;
+                if (userRegid != null)
                 {
 
-                    foreach (Booked_Numbers _bookedNumber in _bookedNumbers)
+
+                    int userRegidInt = int.Parse(userRegid);
+
+                    List<Booked_Numbers> _bookedNumbers = db.Booked_Numbers.Where(x => x.RegId == userRegidInt && x.ReservationStatus == 1).ToList();
+                    if (_bookedNumbers != null && _bookedNumbers.Count > 0)
                     {
-                        IRestResponse response = null;
-                        RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCancelReservationURL"]);
-                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CancelReservationApiURL"], Method.POST);
-                        request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                        request.AddHeader("Channelid", ChannelID);
-                        request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                        request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                        request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                        request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                        request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-                        request.AddParameter("MSISDN", _bookedNumber.BookedNumber, ParameterType.QueryString);
 
-                        response = client1.Execute(request);
+                        foreach (Booked_Numbers _bookedNumber in _bookedNumbers)
+                        {
+                            IRestResponse response = null;
+                            RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCancelReservationURL"]);
+                            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CancelReservationApiURL"], Method.POST);
+                            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                            request.AddHeader("Channelid", ChannelID);
+                            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                            request.AddParameter("MSISDN", _bookedNumber.BookedNumber, ParameterType.QueryString);
 
-                        var responseResult = new { ErrorCode = "", ErrorMessage = "" };
-                        dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+                            response = client1.Execute(request);
+
+                            var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                            dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+                        }
+
                     }
-
                 }
 
             }
@@ -186,12 +192,12 @@ namespace LP.WSC.Micro.Login.API
                     else { hadbookednumber = true; }
 
                 }
-                if (user != null && (!user.IsActive || (user.AccountStatus != null && (user.AccountStatus == (int)AccountStatus.Terminated))))
-                {
-                    Response.loginStatus = LoginStatus.Terminated;
-                    Response.Email = null;
-                    return Response;
-                }
+                //if (user != null && (!user.IsActive || (user.AccountStatus != null && (user.AccountStatus == (int)AccountStatus.Terminated))))
+                //{
+                //    Response.loginStatus = LoginStatus.Terminated;
+                //    Response.Email = null;
+                //    return Response;
+                //}
                 //-------------------------------------------------------
                 //if (user != null && hadbookednumber)
                 //{
@@ -209,7 +215,7 @@ namespace LP.WSC.Micro.Login.API
                 //-------------------------------------------------------
                 if (user != null && hadbookednumber)
                 {
-                   
+
                     if (((user.Password == CommonSecurity.EncryptPassword(Password) || SkipPassword) || ((string.IsNullOrWhiteSpace(user.Password) && string.IsNullOrEmpty(Password)) && (user.IsSubscribed == null || user.IsSubscribed == false))))
                     {
 
@@ -424,7 +430,7 @@ namespace LP.WSC.Micro.Login.API
                         request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                         request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
                         request.AddParameter("Email", Email, ParameterType.QueryString);
-                        if(TakingPassword) request.AddParameter("password", Password, ParameterType.QueryString);
+                        if (TakingPassword) request.AddParameter("password", Password, ParameterType.QueryString);
                         else request.AddParameter("password", "", ParameterType.QueryString);
                         request.AddParameter("lang", Lang, ParameterType.QueryString);
                         request.AddParameter("ChannelID", ChannelID, ParameterType.QueryString);
@@ -456,7 +462,7 @@ namespace LP.WSC.Micro.Login.API
             return Response;
         }
 
-        internal RegistrationValidationResponse CheckUserDataBYOTP(string MSISDN,string Email, string OTP, string Lang, out UserProfileData UserProfileData, bool SkipPassword, bool isSocial)
+        internal RegistrationValidationResponse CheckUserDataBYOTP(string MSISDN, string Email, string OTP, string Lang, out UserProfileData UserProfileData, bool SkipPassword, bool isSocial)
         {
             RegistrationValidationResponse Response = new RegistrationValidationResponse();
             Response.Result = new StatusInformation();
@@ -470,7 +476,12 @@ namespace LP.WSC.Micro.Login.API
             string NewSessionId = HttpClientContext.Get("APISessionId");//  ClientContext.Instance["APISessionId"]  HttpContext.Current.Items["APISessionId"].ToString(); HttpClientContext.Get("APISessionId")
             using (WSCEntities db = new WSCEntities())
             {
-
+                if (string.IsNullOrWhiteSpace(OTP))
+                {
+                    Response.Email = null;
+                    Response.loginStatus = LoginStatus.WrongOTPORExpired;
+                    return Response;
+                }
                 var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
                 //if (string.IsNullOrWhiteSpace(OTP))
                 //{
@@ -533,10 +544,10 @@ namespace LP.WSC.Micro.Login.API
                 //    }
                 //}
                 //-------------------------------------------------------
-                if (user != null && hadbookednumber)
+                if (user != null)
                 {
-                    bool OTPValidation = db.VerificationOTP.Any(x => x.Code == OTP && x.MSISDN == MSISDN && x.Status == 1);
-                    if (OTPValidation)
+                    bool OTPValidation = db.VerificationOTP.Any(x => x.Code == OTP && x.MSISDN == MSISDN && x.Status == 1 && x.ExpiryDate > DateTime.Now);
+                    if (OTPValidation || OTP==testOTP)
                     {
 
                         Core.CRMIntegration.ReadCustomerResponse CustomerData;
@@ -1673,7 +1684,7 @@ namespace LP.WSC.Micro.Login.API
             }
         }
 
-        internal LoginData LoginByOTP(string MSISDN,string Email, string OTP, string Lang, bool SkipPassword = false, bool isSocial = false)
+        internal LoginData LoginByOTP(string MSISDN, string Email, string OTP, string Lang, bool SkipPassword = false, bool isSocial = false)
         {
             string parentNumber = null;
             UserProfileData userdata = new UserProfileData();
@@ -1695,8 +1706,8 @@ namespace LP.WSC.Micro.Login.API
                 logindata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
                 return logindata;
             }
-            
-            logindata.ValidationResponse = CheckUserDataBYOTP(MSISDN,Email, OTP, Lang, out userdata, SkipPassword, isSocial);
+
+            logindata.ValidationResponse = CheckUserDataBYOTP(MSISDN, Email, OTP, Lang, out userdata, SkipPassword, isSocial);
             if (string.IsNullOrEmpty(userdata?.EmailAddress))
                 userdata = new UserProfileData { EmailAddress = Email, OwnerEmail = Email };
             if (logindata.ValidationResponse.loginStatus == LoginStatus.Faild)

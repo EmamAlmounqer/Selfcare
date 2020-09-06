@@ -474,7 +474,7 @@ namespace LP.WSC.Micro.Register.API.Controllers
                     RegisterOperation wscOperation = new RegisterOperation();
 
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "RegisterBYMSISDN");
+                    audit.NotifyOutputParameters(outParam, "", "GenerateEmailByMSISDN");
                     returnParam = wscOperation.GenerateEmailByMSISDN(MSISDN);
                     //returnParam.Email = "966573891419@mailinator.com";
                    // returnParam.Response.Code = 8;

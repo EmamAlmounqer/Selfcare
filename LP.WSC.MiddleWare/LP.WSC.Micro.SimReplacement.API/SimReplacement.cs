@@ -549,7 +549,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                     paymentRequest.CVV = CVV;
 
                     paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
-                   // paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.SIMChangeFee.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), numberDetails.CRMAccountID);
+                    // paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.SIMChangeFee.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), numberDetails.CRMAccountID);
                     var servicePayment = new ServicePayment
                     {
                         PaymentTransactionId = paymentresponse.PaymentTransactionsId,
@@ -727,9 +727,12 @@ namespace LP.WSC.Micro.SimReplacement.API
                     responseCode = -8;
                     return CreditCard;
                 }
+                int ServiceId;
+                if (isIntoEsim) ServiceId = (int)Core.Utilites.Services.EsimPayment;
+                else ServiceId = (int)Core.Utilites.Services.SIMChangeFee;
                 var servicepayment = new ServicePayment
                 {
-                    ServiceId = (int)Core.Utilites.Services.EsimPayment,
+                    ServiceId = ServiceId,
                     MSISDN = numberDetails.BookedNumber,
                     PaymentTransactionId = paymentresponse.PaymentTransactionsId,
                     Amount = SIMCostVatIncluded,
@@ -758,8 +761,13 @@ namespace LP.WSC.Micro.SimReplacement.API
                     });
                     db.ESimDetails.Add(SimDetails);
                 }
+               
                 db.ServicePayment.Add(servicepayment);
+                //numberDetails.SimReplacement.ServesPaymentId = servicepayment.ID;
 
+                db.SaveChanges();
+
+                numberDetails.SimReplacement.ServesPaymentId = servicepayment.ID;
 
                 db.SaveChanges();
 
@@ -784,7 +792,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                     {
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
                         db.SaveChanges();
-                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge||  servicepayment.ServiceId == (int)Core.Utilites.Services.EsimPayment ||  servicepayment.ServiceId == (int)Core.Utilites.Services.SIMChangeFee)
                             ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
                     }
                 }
@@ -842,21 +850,10 @@ namespace LP.WSC.Micro.SimReplacement.API
                                 var payment = paymentgateway.GetPaymentTransactionById(paymentTransactionId);
                                 Registration userReg = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId && x.IsActive);
                                 paymentgateway.ConfirmPaymentByOrderId(payment.OrderID);
-                                var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
-                                DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
-                                comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
-                                if (responseCode == 0)
-                                {
-                                    UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.Success);
-
-                                }
-                                else
-                                {
-                                    responseCode = -1;
-                                    UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.FailedPermanently);
-                                    return false;
-                                }
-
+                                //var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
+                                //DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
+                                //comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
+                                UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.Success);
                             }
                             else
                             {
@@ -905,7 +902,7 @@ namespace LP.WSC.Micro.SimReplacement.API
 
         public ReplacmentSimActivationResponse Activation(string MSISDN, string Email, int Regid)
         {
-            decimal simPrice=0;
+            decimal simPrice = 0;
             bool isIntoEsim = false;
             int code;
             int PaymentTransactionId = 0;
@@ -944,18 +941,18 @@ namespace LP.WSC.Micro.SimReplacement.API
                     }
                     if (NumberDetails.SimReplacement.ReplacementOperation != null && NumberDetails.SimReplacement.ReplacementOperation == ereplacementOperation.eSIM.ToString()) isIntoEsim = true;
                     //call Summary Api to Get The SimPrice 
-                    SummaryResponse _summary= Summary(MSISDN, isIntoEsim, Regid, out code);
-                    if(code==0 )
+                    SummaryResponse _summary = Summary(MSISDN, isIntoEsim, Regid, out code);
+                    if (code == 0)
                     {
                         simPrice = _summary.Price;
                     }
 
                     if (NumberDetails.SimReplacement.ServesPaymentId != null || NumberDetails.SimReplacement.SkipPayment == true)
                     {
-                        if (!(NumberDetails.SimReplacement.SkipPayment==true))
+                        if (!(NumberDetails.SimReplacement.SkipPayment == true))
                         {
                             PaymentId = NumberDetails.SimReplacement.ServesPaymentId ?? 0;
-                            PaymentDetails = db.ServicePayment.FirstOrDefault(x => x.ID == PaymentId && x.IsConfirmed == true && x.PaymentStatus == (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed);
+                            PaymentDetails = db.ServicePayment.FirstOrDefault(x => x.ID == PaymentId && x.IsConfirmed == true &&  x.PaymentStatus == (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed);
                             if (PaymentDetails == null)
                             {
                                 Results.Response = (new ValidationMsg())[ResponseCode.NumberNotPaid].Result;
@@ -963,7 +960,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                             }
                             else
                             {
-                                PaymentTransactionId = PaymentDetails.PaymentTransactionId??0;
+                                PaymentTransactionId = PaymentDetails.PaymentTransactionId ?? 0;
                             }
                         }
                     }
@@ -996,12 +993,12 @@ namespace LP.WSC.Micro.SimReplacement.API
                             {
                                 if (NumberDetails.SimReplacement.ReplacementOperation == ereplacementOperation.eSIM.ToString())
                                 {
-                                    Results.SMDP_URL = ActivationResults.SMDB_URL;
+                                    Results.smdp_url = ActivationResults.SMDB_URL;
                                     NumberDetails.SimReplacement.IsActivated = true;
                                 }
                                 else
                                 {
-                                    Results.SMDP_URL = string.Empty;
+                                    Results.smdp_url = string.Empty;
                                     NumberDetails.SimReplacement.IsActivated = true;
                                 }
 
@@ -1051,12 +1048,12 @@ namespace LP.WSC.Micro.SimReplacement.API
                                 {
                                     if (NumberDetails.SimReplacement.ReplacementOperation == ereplacementOperation.eSIM.ToString())
                                     {
-                                        Results.SMDP_URL = ActivationResults.SMDB_URL;
+                                        Results.smdp_url = ActivationResults.SMDB_URL;
                                         NumberDetails.SimReplacement.IsActivated = true;
                                     }
                                     else
                                     {
-                                        Results.SMDP_URL = string.Empty;
+                                        Results.smdp_url = string.Empty;
                                         NumberDetails.SimReplacement.IsActivated = true;
                                     }
                                     db.SaveChanges();

@@ -278,6 +278,10 @@
       <Project>{c2a86888-c539-4ff1-a188-6312975096db}</Project>
       <Name>LP.WSC.Micro.DataContract.RechargeAccountBalance</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.Notification\LP.WSC.Micro.Notification.csproj">
+      <Project>{95B8E98F-7A9E-4B4C-A8C8-4C4BAA7F46A6}</Project>
+      <Name>LP.WSC.Micro.Notification</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
       <Name>LP.WSC.NobillCommunicator</Name>

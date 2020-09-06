@@ -605,7 +605,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.v2
                             }
                         }
                     }
-                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Automatic_Recharge_From_Card);
+                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Plan_Price_Auto_Refill);
                     const int WaitingpaymentconfirmationThresholdRecord = (int)RechargServiceStatus.Waitingpaymentconfirmation;
                     // if(paymentTypeId == 3)
                     // {

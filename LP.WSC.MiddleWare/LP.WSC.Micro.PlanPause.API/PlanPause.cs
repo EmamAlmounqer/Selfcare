@@ -164,6 +164,14 @@ namespace LP.WSC.Micro.PlanPause.API
                 //{
                     using (POPlanServices Client = new POPlanServices())
                     {
+
+                    //Add featcher flag  
+                    // check if the Planid for Angami 
+                    //get Custome subscribtions 
+
+                    // check is The Selected plan for the resume is Alurady Active with the customer with Sechuald Pause 
+
+                    //if yes Call cancel Sechualed pause for that plan-subscribtion ELSE Continue Nourmaly 
                         List<PaymentHistory> paymentHistory = Client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(regId), UID = registration?.AccountNumber }, ServiceIds = planIDs.ToIntegerList(), ProcessAction = eProcessAction.Resume }, out resultCode);
                         foreach (var item in paymentHistory)
                         {

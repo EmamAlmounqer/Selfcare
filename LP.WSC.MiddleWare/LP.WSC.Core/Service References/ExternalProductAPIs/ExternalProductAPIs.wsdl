@@ -112,6 +112,30 @@
   <wsdl:message name="IExternalProductAPIs_SelectProduct_OutputMessage">
     <wsdl:part name="parameters" element="tns:SelectProductResponse" />
   </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetFeaturesList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetFeaturesList" />
+  </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetFeaturesList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetFeaturesListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetProductFeaturesList_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetProductFeaturesList" />
+  </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetProductFeaturesList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetProductFeaturesListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetFeaturesTree_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetFeaturesTree" />
+  </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetFeaturesTree_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetFeaturesTreeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetProductFeaturesTree_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetProductFeaturesTree" />
+  </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetProductFeaturesTree_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetProductFeaturesTreeResponse" />
+  </wsdl:message>
   <wsdl:portType name="IExternalProductAPIs">
     <wsdl:operation name="GetActiveProducts">
       <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetActiveProducts" message="tns:IExternalProductAPIs_GetActiveProducts_InputMessage" />
@@ -176,6 +200,22 @@
     <wsdl:operation name="SelectProduct">
       <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/SelectProduct" message="tns:IExternalProductAPIs_SelectProduct_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/SelectProductResponse" message="tns:IExternalProductAPIs_SelectProduct_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFeaturesList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetFeaturesList" message="tns:IExternalProductAPIs_GetFeaturesList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetFeaturesListResponse" message="tns:IExternalProductAPIs_GetFeaturesList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProductFeaturesList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetProductFeaturesList" message="tns:IExternalProductAPIs_GetProductFeaturesList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetProductFeaturesListResponse" message="tns:IExternalProductAPIs_GetProductFeaturesList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFeaturesTree">
+      <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetFeaturesTree" message="tns:IExternalProductAPIs_GetFeaturesTree_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetFeaturesTreeResponse" message="tns:IExternalProductAPIs_GetFeaturesTree_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProductFeaturesTree">
+      <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetProductFeaturesTree" message="tns:IExternalProductAPIs_GetProductFeaturesTree_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetProductFeaturesTreeResponse" message="tns:IExternalProductAPIs_GetProductFeaturesTree_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IExternalProductAPIs" type="tns:IExternalProductAPIs">
@@ -318,6 +358,42 @@
     </wsdl:operation>
     <wsdl:operation name="SelectProduct">
       <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/SelectProduct" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFeaturesList">
+      <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetFeaturesList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProductFeaturesList">
+      <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetProductFeaturesList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFeaturesTree">
+      <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetFeaturesTree" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProductFeaturesTree">
+      <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetProductFeaturesTree" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

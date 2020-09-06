@@ -732,6 +732,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         NotifyPromoExpiry = 42,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AddShadowSubscriptionForExistingContentService = 43,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1401,6 +1404,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Nullable<System.DateTime> ExpiryDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.PlanDTO FreePlanField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int FreeServiceIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1532,6 +1538,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.PlanDTO FreePlan {
+            get {
+                return this.FreePlanField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FreePlanField, value) != true)) {
+                    this.FreePlanField = value;
+                    this.RaisePropertyChanged("FreePlan");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int FreeServiceId {
             get {
                 return this.FreeServiceIdField;
@@ -1657,6 +1676,195 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.SchedulingTypeField.Equals(value) != true)) {
                     this.SchedulingTypeField = value;
                     this.RaisePropertyChanged("SchedulingType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanDTO", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanDTO : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool AlreadyStartedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool AlreadyUsedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CommitmentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double DurationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PromotionDurationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long ValueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal WorthField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool AlreadyStarted {
+            get {
+                return this.AlreadyStartedField;
+            }
+            set {
+                if ((this.AlreadyStartedField.Equals(value) != true)) {
+                    this.AlreadyStartedField = value;
+                    this.RaisePropertyChanged("AlreadyStarted");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool AlreadyUsed {
+            get {
+                return this.AlreadyUsedField;
+            }
+            set {
+                if ((this.AlreadyUsedField.Equals(value) != true)) {
+                    this.AlreadyUsedField = value;
+                    this.RaisePropertyChanged("AlreadyUsed");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Commitment {
+            get {
+                return this.CommitmentField;
+            }
+            set {
+                if ((this.CommitmentField.Equals(value) != true)) {
+                    this.CommitmentField = value;
+                    this.RaisePropertyChanged("Commitment");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double Duration {
+            get {
+                return this.DurationField;
+            }
+            set {
+                if ((this.DurationField.Equals(value) != true)) {
+                    this.DurationField = value;
+                    this.RaisePropertyChanged("Duration");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ID {
+            get {
+                return this.IDField;
+            }
+            set {
+                if ((this.IDField.Equals(value) != true)) {
+                    this.IDField = value;
+                    this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PromotionDuration {
+            get {
+                return this.PromotionDurationField;
+            }
+            set {
+                if ((this.PromotionDurationField.Equals(value) != true)) {
+                    this.PromotionDurationField = value;
+                    this.RaisePropertyChanged("PromotionDuration");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TypeField, value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Unit {
+            get {
+                return this.UnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UnitField, value) != true)) {
+                    this.UnitField = value;
+                    this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((this.ValueField.Equals(value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Worth {
+            get {
+                return this.WorthField;
+            }
+            set {
+                if ((this.WorthField.Equals(value) != true)) {
+                    this.WorthField = value;
+                    this.RaisePropertyChanged("Worth");
                 }
             }
         }
@@ -1821,6 +2029,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Immediate = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Expired = 3,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -2511,6 +2722,12 @@ namespace LP.WSC.Core.POPlanServices {
         private System.DateTime ExpiresOnField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.PlanDTO FreePlanField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.PromotionSubscription FreePlanSubscriptionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int FutureServiceIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2723,6 +2940,32 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ExpiresOnField.Equals(value) != true)) {
                     this.ExpiresOnField = value;
                     this.RaisePropertyChanged("ExpiresOn");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.PlanDTO FreePlan {
+            get {
+                return this.FreePlanField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FreePlanField, value) != true)) {
+                    this.FreePlanField = value;
+                    this.RaisePropertyChanged("FreePlan");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.PromotionSubscription FreePlanSubscription {
+            get {
+                return this.FreePlanSubscriptionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FreePlanSubscriptionField, value) != true)) {
+                    this.FreePlanSubscriptionField = value;
+                    this.RaisePropertyChanged("FreePlanSubscription");
                 }
             }
         }
@@ -3113,6 +3356,243 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ZoneIDField.Equals(value) != true)) {
                     this.ZoneIDField = value;
                     this.RaisePropertyChanged("ZoneID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionSubscription", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PromotionSubscription : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal BonusAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal BonusPercentageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal DiscountAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal DiscountPercentageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> EndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int FreeServiceIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PluginCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.PromotionDTO PromotionDTOField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PromotionIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> RemainingDaysField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> RemaningCyclesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> StartDateField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal BonusAmount {
+            get {
+                return this.BonusAmountField;
+            }
+            set {
+                if ((this.BonusAmountField.Equals(value) != true)) {
+                    this.BonusAmountField = value;
+                    this.RaisePropertyChanged("BonusAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal BonusPercentage {
+            get {
+                return this.BonusPercentageField;
+            }
+            set {
+                if ((this.BonusPercentageField.Equals(value) != true)) {
+                    this.BonusPercentageField = value;
+                    this.RaisePropertyChanged("BonusPercentage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal DiscountAmount {
+            get {
+                return this.DiscountAmountField;
+            }
+            set {
+                if ((this.DiscountAmountField.Equals(value) != true)) {
+                    this.DiscountAmountField = value;
+                    this.RaisePropertyChanged("DiscountAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal DiscountPercentage {
+            get {
+                return this.DiscountPercentageField;
+            }
+            set {
+                if ((this.DiscountPercentageField.Equals(value) != true)) {
+                    this.DiscountPercentageField = value;
+                    this.RaisePropertyChanged("DiscountPercentage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> EndDate {
+            get {
+                return this.EndDateField;
+            }
+            set {
+                if ((this.EndDateField.Equals(value) != true)) {
+                    this.EndDateField = value;
+                    this.RaisePropertyChanged("EndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int FreeServiceId {
+            get {
+                return this.FreeServiceIdField;
+            }
+            set {
+                if ((this.FreeServiceIdField.Equals(value) != true)) {
+                    this.FreeServiceIdField = value;
+                    this.RaisePropertyChanged("FreeServiceId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PluginCode {
+            get {
+                return this.PluginCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PluginCodeField, value) != true)) {
+                    this.PluginCodeField = value;
+                    this.RaisePropertyChanged("PluginCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.PromotionDTO PromotionDTO {
+            get {
+                return this.PromotionDTOField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionDTOField, value) != true)) {
+                    this.PromotionDTOField = value;
+                    this.RaisePropertyChanged("PromotionDTO");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PromotionId {
+            get {
+                return this.PromotionIdField;
+            }
+            set {
+                if ((this.PromotionIdField.Equals(value) != true)) {
+                    this.PromotionIdField = value;
+                    this.RaisePropertyChanged("PromotionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> RemainingDays {
+            get {
+                return this.RemainingDaysField;
+            }
+            set {
+                if ((this.RemainingDaysField.Equals(value) != true)) {
+                    this.RemainingDaysField = value;
+                    this.RaisePropertyChanged("RemainingDays");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> RemaningCycles {
+            get {
+                return this.RemaningCyclesField;
+            }
+            set {
+                if ((this.RemaningCyclesField.Equals(value) != true)) {
+                    this.RemaningCyclesField = value;
+                    this.RaisePropertyChanged("RemaningCycles");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> StartDate {
+            get {
+                return this.StartDateField;
+            }
+            set {
+                if ((this.StartDateField.Equals(value) != true)) {
+                    this.StartDateField = value;
+                    this.RaisePropertyChanged("StartDate");
                 }
             }
         }
@@ -5200,6 +5680,9 @@ namespace LP.WSC.Core.POPlanServices {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefitField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.PromotionSubscription PromotionSubscriptionField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -5232,6 +5715,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.PromotionBenefitField, value) != true)) {
                     this.PromotionBenefitField = value;
                     this.RaisePropertyChanged("PromotionBenefit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.PromotionSubscription PromotionSubscription {
+            get {
+                return this.PromotionSubscriptionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionSubscriptionField, value) != true)) {
+                    this.PromotionSubscriptionField = value;
+                    this.RaisePropertyChanged("PromotionSubscription");
                 }
             }
         }
@@ -5320,10 +5816,19 @@ namespace LP.WSC.Core.POPlanServices {
         private bool CanSubscribeToServiceViaVMField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CurrentSubscriptionIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> ExpiryDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsCurrentServiceTrialField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsEligibleForTrialPeriodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.Service ServiceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.eServiceType ServiceProviderField;
@@ -5358,6 +5863,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CurrentSubscriptionId {
+            get {
+                return this.CurrentSubscriptionIdField;
+            }
+            set {
+                if ((this.CurrentSubscriptionIdField.Equals(value) != true)) {
+                    this.CurrentSubscriptionIdField = value;
+                    this.RaisePropertyChanged("CurrentSubscriptionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> ExpiryDate {
             get {
                 return this.ExpiryDateField;
@@ -5371,6 +5889,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsCurrentServiceTrial {
+            get {
+                return this.IsCurrentServiceTrialField;
+            }
+            set {
+                if ((this.IsCurrentServiceTrialField.Equals(value) != true)) {
+                    this.IsCurrentServiceTrialField = value;
+                    this.RaisePropertyChanged("IsCurrentServiceTrial");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool IsEligibleForTrialPeriod {
             get {
                 return this.IsEligibleForTrialPeriodField;
@@ -5379,6 +5910,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IsEligibleForTrialPeriodField.Equals(value) != true)) {
                     this.IsEligibleForTrialPeriodField = value;
                     this.RaisePropertyChanged("IsEligibleForTrialPeriod");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.Service Service {
+            get {
+                return this.ServiceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceField, value) != true)) {
+                    this.ServiceField = value;
+                    this.RaisePropertyChanged("Service");
                 }
             }
         }
@@ -5569,6 +6113,16 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPrice", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetNextRenewablePlansPriceAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithExpiredPromotions", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithExpiredPromotionsRe" +
+            "sponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithExpiredPromotionsRe" +
+            "sultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.PlanPrice GetNextRenewablePlansPriceWithExpiredPromotions(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithExpiredPromotions", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithExpiredPromotionsRe" +
+            "sponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetNextRenewablePlansPriceWithExpiredPromotionsAsync(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetLowBalanceFlags", ReplyAction="http://tempuri.org/IPlanService/GetLowBalanceFlagsResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetLowBalanceFlagsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -5997,6 +6551,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetNextRenewablePlansPriceAsync(string MSISDN) {
             return base.Channel.GetNextRenewablePlansPriceAsync(MSISDN);
+        }
+        
+        public LP.WSC.Core.POPlanServices.PlanPrice GetNextRenewablePlansPriceWithExpiredPromotions(string MSISDN) {
+            return base.Channel.GetNextRenewablePlansPriceWithExpiredPromotions(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetNextRenewablePlansPriceWithExpiredPromotionsAsync(string MSISDN) {
+            return base.Channel.GetNextRenewablePlansPriceWithExpiredPromotionsAsync(MSISDN);
         }
         
         public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.LowBalanceService> GetLowBalanceFlags(string MSISDN) {

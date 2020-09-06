@@ -174,15 +174,15 @@ namespace LP.WSC.Micro.DataContract.Customer
         public string ProductCategory { get; set; }
         [DataMember]
         public List<string> ProcessRestriction { get; set; }
-        [DataMember]
-        public List<ProductPaymentMethod> ProductPaymentMethods { get; set; }
+        //[DataMember]
+        //public List<ProductPaymentMethod> ProductPaymentMethods { get; set; }
         [DataMember]
         public List<AllowedFeature> AllowedFeatures { get; set; }
-        public Product() : base()
-        {
-            ProductPaymentMethods = new List<ProductPaymentMethod>();
-            AllowedFeatures = new List<AllowedFeature>();
-        }
+        //public Product() : base()
+        //{
+        //    ProductPaymentMethods = new List<ProductPaymentMethod>();
+        //    AllowedFeatures = new List<AllowedFeature>();
+        //}
 
 
 

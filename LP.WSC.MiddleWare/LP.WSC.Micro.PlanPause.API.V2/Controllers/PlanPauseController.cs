@@ -251,10 +251,10 @@ namespace LP.WSC.Micro.PlanPause.API.V2.Controllers
 
         [Route("CancelSchedule")]
         [HttpPost]
-        public booleanResult CancelSchedule(string MSISDN = null)
+        public booleanResult CancelSchedule(string MSISDN = null, int? subscriptionId = 0)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN  }/*,{ "subscriptionId", subscriptionId } */};
 
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
@@ -265,7 +265,7 @@ namespace LP.WSC.Micro.PlanPause.API.V2.Controllers
                 {
                     using (PlanPauseOperation opration = new PlanPauseOperation())
                     {
-                        returnParam = opration.CancelSchedulePausePlan(MSISDN);
+                        returnParam = opration.CancelSchedulePausePlan(MSISDN, subscriptionId ?? 0);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CancelSchedulePausePlan");
                         // return returnParam;

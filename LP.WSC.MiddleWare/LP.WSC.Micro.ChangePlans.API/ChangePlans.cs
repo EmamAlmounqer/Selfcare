@@ -80,7 +80,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                     }
                     else
                     {
-                        Client.ChangeNextPlans(MSISDN, servicesList, null, 0, 0, out resultCode);
+                        Client.ChangeNextPlans(MSISDN, servicesList, null, Client.GetProductCodeByMSISDN(regID, MSISDN), 0, out resultCode);
                     }
                     
 

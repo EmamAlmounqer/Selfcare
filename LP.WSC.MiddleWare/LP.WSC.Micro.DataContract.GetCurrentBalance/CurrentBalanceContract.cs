@@ -27,7 +27,7 @@ namespace LP.WSC.Micro.DataContract.GetCurrentBalance
         [DataMember]
         public int BonusThresholdValue { set; get; }
         [DataMember]
-        public int BonusWallet { set; get; }
+        public Decimal BonusWallet { set; get; }
 
 
     }

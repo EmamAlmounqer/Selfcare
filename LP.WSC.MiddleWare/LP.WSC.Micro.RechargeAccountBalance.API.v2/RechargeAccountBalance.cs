@@ -14,6 +14,7 @@ using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System.Threading.Tasks;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.NotificationContract;
+using LP.WSC.Micro.Notification;
 
 namespace LP.WSC.Micro.RechargeAccountBalance.API
 {
@@ -71,7 +72,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         return false;
                     }
 
-                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Amount_From_Card);
+                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.OneTime_Refill);
                     if (amount > 0)
                     {
                         if (amount >= _maximumAmountAllowedForOfflinePayment)
@@ -238,6 +239,17 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                         {
                                             oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Confirmcharged;
 
+                                            NotificationEngine notification = new NotificationEngine();
+                                            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = amount.ToString() });
+                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
+                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
+                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TopUpType", Value = "ONE-OFF" });
+                                            HttpClientContext.Add("OffilneTopUP", param);
+                                            HttpClientContext.Add("ResponseCode", "8");
+
+                                            // notification.CallNotification("AccountBalance/Recharge", bookednumber.Email, new Core.Utilites.PostEventData() { EventParam = param }, "Recharge").GetAwaiter().GetResult();
+
 
                                             result = true;
                                             db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
@@ -351,8 +363,23 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                     {
                                         if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                         {
+
                                             oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Confirmcharged;
                                             result = true;
+                                            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                            NotificationEngine notification = new NotificationEngine();
+
+                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = amount.ToString() });
+                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
+                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
+                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TopUpType", Value = "ONE-OFF" });
+                                            HttpClientContext.Add("TopUPForSubAccount", "8");
+
+
+                                            HttpClientContext.Add("OffilneTopUP", param);
+                                            HttpClientContext.Add("ResponseCode", "8");
+
+                                            //notification.CallNotification("AccountBalance/Recharge", bookednumber.Email, new Core.Utilites.PostEventData() { EventParam = param }, "Recharge").GetAwaiter().GetResult();
                                             db.UserCreditCard.Where(x => x.RegID == x.RegID && x.IsActive).ToList().ForEach(x => { x.IsDefultforRecurringPayment = false; });
                                             userCreditCard.IsDefultforRecurringPayment = true;
                                             db.SaveChanges();
@@ -770,7 +797,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 using (var db = new WSCEntities())
                 {
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
-                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Amount_From_Card);
+                    var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.OneTime_Refill);
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                     var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                     if (Booked_NumbersForAccessNumber == null)
@@ -860,7 +887,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         if (regId == RegIdForMSISDN.RegId)
                         {
                             string BenefitedUID = UserRegistration.AccountNumber;
-                            if (bookednumber!=null && (bookednumber.CRMAccountID!=null && bookednumber.CRMAccountID!=string.Empty))
+                            if (bookednumber != null && (bookednumber.CRMAccountID != null && bookednumber.CRMAccountID != string.Empty))
                             {
                                 BenefitedUID = bookednumber.CRMAccountID;
                             }
@@ -932,7 +959,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                 if (Convert.ToInt32(paymentresponse.Status) == 9)
                                 {
                                     paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
-                                   // cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                                    // cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
                                     DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
                                     comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
                                     responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, AmountWithVat, Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
@@ -1160,7 +1187,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 try
                 {
                     string ResponseCode;
-                    NobillRechargeConfiguration nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Amount_From_Card);
+                    NobillRechargeConfiguration nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.OneTime_Refill);
                     ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == paymentTransactionId);
                     OneTimeRechargeByCardLog onetimerechargebycardlog = db.OneTimeRechargeByCardLog.FirstOrDefault(x => x.ServicePaymentId == servicepayment.ID);
                     Core.Utilites.PostEventData postEventData = new Core.Utilites.PostEventData();
@@ -1593,7 +1620,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             //{
             using (var db = new WSCEntities())
             {
-                var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Amount_From_Card);
+                var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Quick_Refill);
                 var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.BookingStatus == 1);
                 if (bookednumber == null || bookednumber.RegId == 0)
                 {
@@ -1678,7 +1705,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     else
                         uid = accountDetails.AccountNum;
 
-                    paymentresponse = paymentgateway.PaymentV2(alias, Core.wsPaymentGateWay.eServiceTypes.QUICK_RECHARGE.ToString(), emailAddresss, -1, "ECOMMERCE", string.Empty, string.Empty, MSISDN, string.Empty, userIp, string.Empty, lstpayment.ToArray(), uid, ChannelID.ToLower() == "web" ? "WebTopup" : ChannelID,uid);
+                    paymentresponse = paymentgateway.PaymentV2(alias, Core.wsPaymentGateWay.eServiceTypes.QUICK_RECHARGE.ToString(), emailAddresss, -1, "ECOMMERCE", string.Empty, string.Empty, MSISDN, string.Empty, userIp, string.Empty, lstpayment.ToArray(), uid, ChannelID.ToLower() == "web" ? "WebTopup" : ChannelID, uid);
                     if (Convert.ToInt32(paymentresponse.Status) == -100)
                     {
                         responseCode = 27;

@@ -229,7 +229,7 @@ namespace LP.WSC.Micro.PlanPause.API.V2
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public bool CancelSchedulePausePlan(int regId,string MSISDN, out int responseCode)
+        public bool CancelSchedulePausePlan(int regId,string MSISDN, int subscriptionId, out int responseCode)
         {
             Registration registration = new Registration();
             string msisdn;
@@ -258,14 +258,14 @@ namespace LP.WSC.Micro.PlanPause.API.V2
                     if (registration != null)
                     {
 
-                        if (registration.ScheduledActionDate != null)
-                        {
-                            if (registration.ScheduledActionDate < DateTime.Now)
-                            {
-                                responseCode = 0;
-                                return true;
-                            }
-                            if (CancleCustomerPlansScheduleStatus(msisdn))
+                        //if (registration.ScheduledActionDate != null)
+                        //{
+                            //if (registration.ScheduledActionDate < DateTime.Now)
+                            //{
+                            //    responseCode = 0;
+                            //    return true;
+                            //}
+                            if (CancleCustomerPlansScheduleStatus(msisdn, subscriptionId))
                             {
                                 ScheduleHistory schedulehistory = new ScheduleHistory()
                                 {
@@ -283,12 +283,12 @@ namespace LP.WSC.Micro.PlanPause.API.V2
                                 responseCode = -1;
                                 return false;
                             }
-                        }
-                        else
-                        {
-                            responseCode = 0;
-                            return true;
-                        }
+                        //}
+                        //else
+                        //{
+                        //    responseCode = 0;
+                        //    return true;
+                        //}
                     }
                     else
                     {
@@ -367,12 +367,12 @@ namespace LP.WSC.Micro.PlanPause.API.V2
         /// </summary>
         /// <param name="MSISDN"></param>
         /// <returns></returns>
-        private bool CancleCustomerPlansScheduleStatus(string MSISDN)
+        private bool CancleCustomerPlansScheduleStatus(string MSISDN, int subscriptionId)
         {
             Core.POPlanServices.ResultCode resultcode = null;
             using (POPlanServices client = new POPlanServices())
             {
-                client.ApplyCustomerPlansScheduleStatus(MSISDN, Core.POPlanServices.eAutoRenewalScheduledActions.CancelSchedule, DateTime.Now, 0, out resultcode);
+                client.ApplyCustomerPlansScheduleStatus(MSISDN, Core.POPlanServices.eAutoRenewalScheduledActions.CancelSchedule, DateTime.Now, subscriptionId, out resultcode);
                 if (resultcode.MessageDetails == ResultCodeStatus.Success.ToString())
                 {
                     return true;
