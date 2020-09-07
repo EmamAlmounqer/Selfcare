@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.GetPackagesPricing.API
         /// <param name="MSISDN">971585003220</param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public GetPackagesData GetPackagesPricing(string MSISDN, int regId, out string responseCode)
+        public GetPackagesData GetPackagesPricing(string MSISDN, int regId, out string responseCode , bool isIncludePromotion = false)
         {
             GetPackagesData result = new GetPackagesData();
             responseCode = "-1";
@@ -30,7 +30,7 @@ namespace LP.WSC.Micro.GetPackagesPricing.API
             {
                 List<PlanPrice> packagePriceTables;
                 ResultCode Result;
-                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regId), out Result);
+                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regId), out Result , isIncludePromotion);
                 if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
                     result.PackagesPricingTable = new List<PackagesPricingTable>();
