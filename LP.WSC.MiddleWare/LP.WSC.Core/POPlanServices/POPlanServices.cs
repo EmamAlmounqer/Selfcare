@@ -334,7 +334,7 @@ namespace LP.WSC.Core.POPlanServices
             return paymentHistory;
         }
 
-        public List<PlanPrice> GetPackagePriceList(int ProductCode, out ResultCode resultCode)
+        public List<PlanPrice> GetPackagePriceList(int ProductCode, out ResultCode resultCode, bool? isIncludePromotion)
         {
             resultCode = _resultCode;
             List<PlanPrice> planPrice = new List<PlanPrice>();
