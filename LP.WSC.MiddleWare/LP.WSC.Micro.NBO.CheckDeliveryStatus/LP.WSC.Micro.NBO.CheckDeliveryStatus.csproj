@@ -240,10 +240,6 @@
       <Project>{132e888f-90d1-4d32-9292-8c1c5c6b97b7}</Project>
       <Name>LP.WSC.Micro.DataContract.NBO.CheckDeliveryStatus</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.DataContract.SaveSelectedPlansV3\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.csproj">
-      <Project>{87544bd9-094b-429b-9871-47e682dc4494}</Project>
-      <Name>LP.WSC.Micro.DataContract.SaveSelectedPlansV3</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.Family.DataContract.Cart\LP.WSC.Micro.Family.DataContract.Cart.csproj">
       <Project>{b6e5d33c-9ff3-4800-bf69-516189d9ef04}</Project>
       <Name>LP.WSC.Micro.Family.DataContract.Cart</Name>

@@ -473,10 +473,6 @@
       <Project>{f0d471b9-2d0f-4842-8694-94f41819c603}</Project>
       <Name>LP.WSC.Micro.DataContract.NBO.DeliveryInformation</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.DataContract.SaveSelectedPlansV3\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.csproj">
-      <Project>{87544bd9-094b-429b-9871-47e682dc4494}</Project>
-      <Name>LP.WSC.Micro.DataContract.SaveSelectedPlansV3</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
       <Name>LP.WSC.NobillCommunicator</Name>

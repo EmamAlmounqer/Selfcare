@@ -26,6 +26,8 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
             param.Add("ID", newID);
+            //param.Add("PromotionIDs", PromotionIDs);
+
             var outParam = new Dictionary<string, object>();
             ChangePlanResponse boolResult = new ChangePlanResponse();
             WebAPIResponse faildresponse;
@@ -296,7 +298,9 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
         public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds)
         {
             var param = new Dictionary<string, object>();
+            param.Add("MSISDN", MSISDN);
             param.Add("DistinationPlandIds", DistinationPlanIds);
+            //param.Add("PromotionIDs", PromotionIDs);
 
             var outParam = new Dictionary<string, object>();
             PlanUpgrade boolResult = new PlanUpgrade();

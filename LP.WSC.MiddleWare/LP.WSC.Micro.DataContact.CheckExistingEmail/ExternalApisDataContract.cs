@@ -774,6 +774,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public SummaryResult ExtrasSummary { get; set; }
+
+        [DataMember]
+        public string PromotionIDs { get; set; }
+        
     }
 
     [Serializable]

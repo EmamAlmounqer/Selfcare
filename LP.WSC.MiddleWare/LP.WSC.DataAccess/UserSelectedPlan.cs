@@ -27,6 +27,7 @@ namespace LP.WSC.DataAccess
         public Nullable<int> BookedNumberId { get; set; }
         public Nullable<int> PromotionId { get; set; }
         public bool IsPlanPaid { get; set; }
+        public string PromotionIDs { get; set; }
     
         public virtual ServicePayment ServicePayment { get; set; }
     }
