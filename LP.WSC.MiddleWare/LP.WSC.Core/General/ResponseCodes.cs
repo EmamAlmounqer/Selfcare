@@ -2613,7 +2613,7 @@ namespace LP.WSC.Core.General
         VerificationCodeIncorrect,
 
         [Description("There is No Main Number for this User.")]
-        [WSCEnumAttribute("-7202")]
+        [WSCEnumAttribute("-7203")]
         ThereisNoMainNumberforthisUser,
 
     }

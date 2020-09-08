@@ -45,7 +45,9 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public Promotion Promotion { set; get; }
         [DataMember]
         public List<Promotions> PlanPromotions { set; get; }
-
+        [DataMember]
+        public List<String> PromotionIDs { set; get; }
+        
 
     }
 

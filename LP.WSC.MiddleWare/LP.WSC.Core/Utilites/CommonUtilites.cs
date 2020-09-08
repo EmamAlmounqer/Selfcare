@@ -1702,7 +1702,7 @@ namespace LP.WSC.Core.Utilites
                                 flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.SIMActivated:
-                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1))
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus==1))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -3636,7 +3636,7 @@ namespace LP.WSC.Core.Utilites
         FamilyPayment = 22,
         VerifyCCWithRecharge = 23,
         QuickRecharge = 24,
-        EsimPayment=25
+        EsimPayment = 25
 
     }
 
@@ -3789,7 +3789,7 @@ namespace LP.WSC.Core.Utilites
         VOICE_OUT_ROM_LOCAL = 15,
         VOICE_OUT_ROM_HOME = 16,
         VOICE_OUT_ROM_INT = 17,
-        ANGHAMI=18
+        ANGHAMI = 18
     }
 
     [Serializable]

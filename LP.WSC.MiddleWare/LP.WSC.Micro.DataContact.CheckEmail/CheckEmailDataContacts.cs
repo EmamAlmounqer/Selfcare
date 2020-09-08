@@ -21,7 +21,16 @@ namespace LP.WSC.Micro.DataContact.CheckEmail
     [DataContract]
     public class CheckCredentialsResponse : ReturnResponse
     {
+       
 
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Response
+    {
+        [DataMember]
+        public bool IsSuccess { set; get; }
     }
     [Serializable]
     [DataContract]
@@ -30,7 +39,7 @@ namespace LP.WSC.Micro.DataContact.CheckEmail
         [DataMember]
         public string MSISDN { set; get; }
     }
-    
+
     [Serializable]
     [DataContract]
     public class CheckEmailStatus
@@ -63,4 +72,6 @@ namespace LP.WSC.Micro.DataContact.CheckEmail
         [DataMember]
         public string Email { set; get; }
     }
+
+   
 }

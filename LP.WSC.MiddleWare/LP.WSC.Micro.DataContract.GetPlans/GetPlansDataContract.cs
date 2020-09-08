@@ -302,6 +302,100 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
     [Serializable]
     [DataContract]
+    public class CurrentPacksResponse : ReturnResponse
+    {
+
+        [DataMember]
+        public List<Packs> Packs { set; get; }
+       
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Packs : ReturnResponse
+    {
+
+        [DataMember]
+        public string Code { set; get; }
+        [DataMember]
+        public List<Services>  Services { set; get; }
+        [DataMember]
+        public string Validity { set; get; }
+        [DataMember]
+        public decimal Price { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public int packagestatus { set; get; }
+        [DataMember]
+        public bool PausedRenewal { set; get; }
+        [DataMember]
+        public string ChargingType { set; get; }
+        [DataMember]
+        public string PackageType { set; get; }
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class Services : ReturnResponse
+    {
+
+        [DataMember]
+        public decimal Price { set; get; }
+        [DataMember]
+        public string Validity { set; get; }
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public decimal PriceVATExc { set; get; }
+        [DataMember]
+        public decimal VATPercentage { set; get; }
+        [DataMember]
+        public string ChargingType { set; get; }
+        [DataMember]
+        public string Name { set; get; }
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public decimal Value { set; get; }
+        [DataMember]
+        public string Unit { set; get; }
+        [DataMember]
+        public double Remaining { set; get; }
+        [DataMember]
+        public double Used { set; get; }
+        [DataMember]
+        public string RemainingUnit { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public bool isBooster { set; get; }
+        [DataMember]
+        public int SubscriptionID { set; get; }
+        [DataMember]
+        public string ResetDate { set; get; }
+        [DataMember]
+        public string CountryCode { set; get; }
+        [DataMember]
+        public bool PausedRenewal { set; get; }
+        [DataMember]
+        public bool IsChangeBase { set; get; }
+        [DataMember]
+        public string NextRenewalDate { set; get; }
+        [DataMember]
+        public int Ordinal { set; get; }
+        [DataMember]
+        public List<string> Countries { set; get; }
+       
+
+    }
+
+
+    [Serializable]
+    [DataContract]
     public class AvailablePlansResponse : ReturnResponse
     {
         [DataMember]

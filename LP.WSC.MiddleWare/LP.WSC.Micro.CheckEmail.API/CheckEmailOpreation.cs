@@ -39,7 +39,7 @@ namespace LP.WSC.Micro.CheckEmail.API
             string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") /*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
             CheckEmailResponse checkemailresp = new CheckEmailResponse()
             {
-                Response = (new ValidationMsg())[ResponseCode.Success].Result
+               Response = (new ValidationMsg())[ResponseCode.Success].Result
             };
             ResponseResult status = null;
             RegexUtilities regUtil = new RegexUtilities();
@@ -371,6 +371,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                         Results.Response = (new ValidationMsg())[ResponseCode.WrongUserNameOrPassword].Result;
                         return Results;
                     }
+                    //Results.Responses.IsSuccess = true;
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Results;
                 }

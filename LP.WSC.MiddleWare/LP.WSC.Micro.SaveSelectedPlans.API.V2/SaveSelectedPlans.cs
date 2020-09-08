@@ -305,7 +305,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             result.OriginalPriceVATExc = planprice.NetCostVATExc;
                             result.VATPercentage = planprice.VATPercentage;
                             result.DiscountedPriceVATExc = planprice.NetCostVATExc;
-
+                           
                             result.PlanPromotions = new List<Promotions>();
                             if (planprice.Promotions != null && planprice.Promotions.Count > 0)
                             {
@@ -330,6 +330,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
                             }
 
+                          
                         }
 
                     }

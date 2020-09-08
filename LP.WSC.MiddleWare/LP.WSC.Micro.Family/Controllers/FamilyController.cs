@@ -381,7 +381,7 @@ namespace LP.WSC.Micro.Family.Controllers
                     {
                         returnParam = opration.SetPrimary(MSISDN);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "commitReservation");
+                        audit.NotifyOutputParameters(outParam, "", "SetPrimary");
                         //return returnParam;
                     }
                 }

@@ -1376,7 +1376,9 @@ namespace LP.WSC.Micro.Family
                                     return Results;
                                 }
                             }
-                            bookedNumberDetails.IsPrimary = false;
+                            if(MainAccountDetails.Booked_Numbers.Any(x=>x.IsPrimary==true && (x.ReservationStatus==(int)ReservationType.commit||x.ReservationStatus== (int)ReservationType.initial))) bookedNumberDetails.IsPrimary = false;
+
+                            else bookedNumberDetails.IsPrimary = true;
                             bookedNumberDetails.Email = MainAccountDetails.Email;
                             bookedNumberDetails.RegId = MainAccountDetails.ID;
 

@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
 
         [Route("Current")]
         [HttpGet]
-        public LocalAndRoamingAndInternationalResponse Current(string MSISDN , bool IncludeExpiredPromo)
+        public LocalAndRoamingAndInternationalResponse Current(string MSISDN, bool IncludeExpiredPromo)
         {
 
             var outParam = new Dictionary<string, object>();
@@ -470,11 +470,11 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
         //}
         [Route("AvailablePlansByProductCode")]
         [HttpGet]
-        public AvailablePlansByProductCodeResponse AvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan ,string MSISDN)
+        public AvailablePlansByProductCodeResponse AvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN)
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "productCode", productCodes }, { "serviceTypes", serviceTypes }, { "includeVanityPlan", includeVanityPlan },{ "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "productCode", productCodes }, { "serviceTypes", serviceTypes }, { "includeVanityPlan", includeVanityPlan }, { "MSISDN", MSISDN } };
             AvailablePlansByProductCodeResponse returnParam = new AvailablePlansByProductCodeResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -483,7 +483,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan , MSISDN);
+                        returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetAvailablePlansByProductCode");
                         // return returnParam;
@@ -600,7 +600,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
 
         [Route("StopSubscriptionRenewal")]
         [HttpPost]
-        public StopSubscriptionRenewalResponse StopSubscriptionRenewal(string MSISDN, int  SubscriptionId)
+        public StopSubscriptionRenewalResponse StopSubscriptionRenewal(string MSISDN, int SubscriptionId)
         {
 
             var outParam = new Dictionary<string, object>();
@@ -677,7 +677,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
 
         [Route("GetContentSubscriptionStatus")]
         [HttpGet]
-        public GetContentSubscriptionStatusResponse GetContentSubscriptionStatus(string MSISDN, string  ServiceType)
+        public GetContentSubscriptionStatusResponse GetContentSubscriptionStatus(string MSISDN, string ServiceType)
         {
 
             var outParam = new Dictionary<string, object>();
@@ -701,6 +701,221 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                         // return returnParam;
                     }
                 }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+        [Route("CurrentPacks")]
+        [HttpGet]
+        public CurrentPacksResponse CurrentPacks(string MSISDN/*, bool IncludeExpiredPromo*/)
+        {
+
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+
+            CurrentPacksResponse returnParam = new CurrentPacksResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (GetPlansOperation opration = new GetPlansOperation())
+                    {
+                        //returnParam = opration.GetCurrentPlans(MSISDN, IncludeExpiredPromo);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "CurrentPacks");
+                        returnParam.Packs = new List<Packs>
+                        {
+                            new Packs{
+                            Code = "Mix1",
+                            Services = new List<Services>()
+                            {
+                                new Services
+                              {
+                               Price=69.99m,
+                               Validity="2020-09-25T18:33:04Z",
+                               ID= 177,
+                               PriceVATExc= 69.99m,
+                               VATPercentage= 0,
+                               ChargingType="NonRenewableBundle",
+                               Name="Pakistan325",
+                               Type= "VOICE-INT",
+                               Value=1.95E7m,
+                               Unit= "milliseconds",
+                               Remaining= 19500000,
+                               Used= 0,
+                               RemainingUnit= "milliseconds",
+                               ExpiryDate= "2020-09-25T18:33:04Z",
+                               isBooster= false,
+                               SubscriptionID= 127111,
+                               ResetDate= "2020-09-25T18:33:04Z",
+                               CountryCode= null,
+                               PausedRenewal= false,
+                               IsChangeBase= false,
+                               NextRenewalDate= null,
+                               Ordinal= 1,
+                               Countries= new List<string>(){ "KWT", "BHR", "ARE"},
+                            },
+                              new Services
+                                {
+                                Price=69.99m,
+                               Validity="2020-09-25T18:33:04Z",
+                               ID= 177,
+                               PriceVATExc= 69.99m,
+                               VATPercentage= 0,
+                               ChargingType="NonRenewableBundle",
+                               Name="Pakistan325",
+                               Type= "VOICE-INT",
+                               Value=1.95E7m,
+                               Unit= "milliseconds",
+                               Remaining= 19500000,
+                               Used= 0,
+                               RemainingUnit= "milliseconds",
+                               ExpiryDate= "2020-09-25T18:33:04Z",
+                               isBooster= false,
+                               SubscriptionID= 127111,
+                               ResetDate= "2020-09-25T18:33:04Z",
+                               CountryCode= null,
+                               PausedRenewal= false,
+                               IsChangeBase= false,
+                               NextRenewalDate= null,
+                               Ordinal= 2,
+                               Countries= null,
+                                }
+
+                            },
+                            Validity="2020-09-25T18:33:04Z",
+                            Price=140.99m,
+                            ExpiryDate= "2020-09-25T18:33:04Z",
+                            packagestatus= 2,
+                            PausedRenewal= false,
+                            ChargingType="NonRenewableBundle",
+                            PackageType= "Mix"
+                            },
+                            new Packs{
+                            Code = "Mix2",
+                            Services = new List<Services>()
+                            {
+                                new Services
+                              {
+                               Price=22.99m,
+                               Validity="2020-09-25T18:33:04Z",
+                               ID= 172,
+                               PriceVATExc= 69.99m,
+                               VATPercentage= 0,
+                               ChargingType="NonRenewableBundle",
+                               Name="50Min",
+                               Type= "VOICE-LCL",
+                               Value=1.95E7m,
+                               Unit= "milliseconds",
+                               Remaining= 19500000,
+                               Used= 0,
+                               RemainingUnit= "milliseconds",
+                               ExpiryDate= "2020-09-25T18:33:04Z",
+                               isBooster= false,
+                               SubscriptionID= 127111,
+                               ResetDate= "2020-09-25T18:33:04Z",
+                               CountryCode= null,
+                               PausedRenewal= false,
+                               IsChangeBase= false,
+                               NextRenewalDate= null,
+                               Ordinal= 3,
+                               Countries= null,
+                            },
+                              new Services
+                                {
+                                Price=69.99m,
+                               Validity="2020-09-25T18:33:04Z",
+                               ID= 177,
+                               PriceVATExc= 69.99m,
+                               VATPercentage= 0,
+                               ChargingType="NonRenewableBundle",
+                               Name="Pakistan325",
+                               Type= "VOICE-INT",
+                               Value=1.95E7m,
+                               Unit= "milliseconds",
+                               Remaining= 19500000,
+                               Used= 0,
+                               RemainingUnit= "milliseconds",
+                               ExpiryDate= "2020-09-25T18:33:04Z",
+                               isBooster= false,
+                               SubscriptionID= 127111,
+                               ResetDate= "2020-09-25T18:33:04Z",
+                               CountryCode= null,
+                               PausedRenewal= false,
+                               IsChangeBase= false,
+                               NextRenewalDate= null,
+                               Ordinal= 4,
+                               Countries= null,
+                                }
+
+
+                            },
+                            Validity="2020-09-25T18:33:04Z",
+                            Price=95.99m,
+                            ExpiryDate= "2020-09-25T18:33:04Z",
+                            packagestatus= 2,
+                            PausedRenewal= false,
+                            ChargingType="NonRenewableBundle",
+                            PackageType= "Mix"
+                            }
+
+                        };
+
+                         returnParam.Response.Code=8;
+                    }
+                }
+
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);

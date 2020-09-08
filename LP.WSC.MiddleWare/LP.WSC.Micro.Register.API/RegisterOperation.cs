@@ -742,8 +742,8 @@ namespace LP.WSC.Micro.Register.API
 
                 var responseResult = new { ErrorCode = "", ErrorMessage = "" };
                 dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
-
-                if (checkResponse.ErrorCode == "-3")
+                WSCEntities db = new WSCEntities();
+                if (checkResponse.ErrorCode == "-3" && !db.Registration.Any(x=>x.Email== Email))
                 {
                     results.Email = Email;
                     results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
