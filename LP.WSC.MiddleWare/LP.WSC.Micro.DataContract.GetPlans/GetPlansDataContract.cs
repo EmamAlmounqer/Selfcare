@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string ServiceStatus { get; set; }
         [DataMember]
         public int Commitment { get; set; }
-        
+
 
         public SubscribedPlan()
         {
@@ -97,7 +97,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal promotionDuration { get; set; }
         [DataMember]
         public string PromotionExpiryDate { get; set; }
-        
+
     }
     [Serializable]
     [DataContract]
@@ -307,7 +307,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
         [DataMember]
         public List<Packs> Packs { set; get; }
-       
+
 
     }
 
@@ -319,7 +319,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string Code { set; get; }
         [DataMember]
-        public List<Services>  Services { set; get; }
+        public List<Services> Services { set; get; }
         [DataMember]
         public string Validity { set; get; }
         [DataMember]
@@ -334,6 +334,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string ChargingType { set; get; }
         [DataMember]
         public string PackageType { set; get; }
+        [DataMember]
+        public double ValidityInDays { set; get; }
 
     }
 
@@ -388,8 +390,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public int Ordinal { set; get; }
         [DataMember]
+        public double ValidityInDays { set; get; }
+        [DataMember]
         public List<string> Countries { set; get; }
-       
+
 
     }
 
@@ -728,7 +732,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public int DaysOfTrailLeft { get; set; }
         [DataMember]
         public bool CanSubscribeToServiceViaVM { get; set; }
-        
+
 
     }
 
@@ -746,7 +750,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     //{
     //    [DataMember]
     //    public List<SubscriptionPlanV2> SubscriptionPlans { set; get; }
-       
+
 
 
     //}

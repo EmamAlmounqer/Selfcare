@@ -1856,6 +1856,40 @@ namespace LP.WSC.Micro.GetPlans.API
             return service;
         }
 
+        public CurrentPacksResponse GetCurrentPacks(string MSISDN, int  regId, out string responseCode)
+        {
+            CurrentPacksResponse CurrentPacksResponseobj = new CurrentPacksResponse();
+            CustomerSubscriptionInfo currents = null;
+            ResultCode resultCode = new ResultCode();
+            bool IfCanBoost = false;
+            using (POPlanServices client = new POPlanServices())
+            {
+                if (!string.IsNullOrWhiteSpace(MSISDN))
+                {
+                    MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                    Parallel.Invoke(() =>
+                   
+                    {
+                        currents = client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                    },
+                    
+                    () =>
+                    {
+                        IfCanBoost = client.CanBoost(MSISDN, out resultCode);
+                    });
+                    responseCode = resultCode.ErrorCode;
+                }
+                else
+                {
+                    responseCode = "-1";
+                    return new CurrentPacksResponse();
+                }
+            }
+
+            responseCode = "000";
+            return CurrentPacksResponseobj;
+        }
+
 
     }
 

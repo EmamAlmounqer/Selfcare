@@ -966,6 +966,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "V3", "V3", "{73C6C1FE-FDB4-
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.ChangePlans.API.V2", "LP.WSC.Micro.ChangePlans.API.V2\LP.WSC.Micro.ChangePlans.API.V2.csproj", "{FFF25200-7A71-4444-8412-F77D0491BF22}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Inbox", "Inbox", "{7F1BEE20-3F16-4994-BE6E-150B5FC63A81}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.Inbox.V1.DataContract", "LP.WSC.Micro.Inbox.V1.DataContract\LP.WSC.Micro.Inbox.V1.DataContract.csproj", "{DC46E283-EC5C-45A0-A957-60B3A88ADF3D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.Inbox.API.V1", "LP.WSC.Micro.Inbox.API.V1\LP.WSC.Micro.Inbox.API.V1.csproj", "{A74FE454-204C-4B4A-8CB6-152A123DCE28}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -4296,6 +4302,30 @@ Global
 		{FFF25200-7A71-4444-8412-F77D0491BF22}.Release|x64.Build.0 = Release|Any CPU
 		{FFF25200-7A71-4444-8412-F77D0491BF22}.Release|x86.ActiveCfg = Release|Any CPU
 		{FFF25200-7A71-4444-8412-F77D0491BF22}.Release|x86.Build.0 = Release|Any CPU
+		{DC46E283-EC5C-45A0-A957-60B3A88ADF3D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC46E283-EC5C-45A0-A957-60B3A88ADF3D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC46E283-EC5C-45A0-A957-60B3A88ADF3D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{DC46E283-EC5C-45A0-A957-60B3A88ADF3D}.Debug|x64.Build.0 = Debug|Any CPU
+		{DC46E283-EC5C-45A0-A957-60B3A88ADF3D}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{DC46E283-EC5C-45A0-A957-60B3A88ADF3D}.Debug|x86.Build.0 = Debug|Any CPU
+		{DC46E283-EC5C-45A0-A957-60B3A88ADF3D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC46E283-EC5C-45A0-A957-60B3A88ADF3D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC46E283-EC5C-45A0-A957-60B3A88ADF3D}.Release|x64.ActiveCfg = Release|Any CPU
+		{DC46E283-EC5C-45A0-A957-60B3A88ADF3D}.Release|x64.Build.0 = Release|Any CPU
+		{DC46E283-EC5C-45A0-A957-60B3A88ADF3D}.Release|x86.ActiveCfg = Release|Any CPU
+		{DC46E283-EC5C-45A0-A957-60B3A88ADF3D}.Release|x86.Build.0 = Release|Any CPU
+		{A74FE454-204C-4B4A-8CB6-152A123DCE28}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A74FE454-204C-4B4A-8CB6-152A123DCE28}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A74FE454-204C-4B4A-8CB6-152A123DCE28}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A74FE454-204C-4B4A-8CB6-152A123DCE28}.Debug|x64.Build.0 = Debug|Any CPU
+		{A74FE454-204C-4B4A-8CB6-152A123DCE28}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A74FE454-204C-4B4A-8CB6-152A123DCE28}.Debug|x86.Build.0 = Debug|Any CPU
+		{A74FE454-204C-4B4A-8CB6-152A123DCE28}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A74FE454-204C-4B4A-8CB6-152A123DCE28}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A74FE454-204C-4B4A-8CB6-152A123DCE28}.Release|x64.ActiveCfg = Release|Any CPU
+		{A74FE454-204C-4B4A-8CB6-152A123DCE28}.Release|x64.Build.0 = Release|Any CPU
+		{A74FE454-204C-4B4A-8CB6-152A123DCE28}.Release|x86.ActiveCfg = Release|Any CPU
+		{A74FE454-204C-4B4A-8CB6-152A123DCE28}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -4756,10 +4786,13 @@ Global
 		{01D46995-0833-48BB-A4FA-C6CD6547DF41} = {2B54135E-0321-4B3D-B6BB-2BC862AF51FF}
 		{73C6C1FE-FDB4-4CD3-B1FC-7BA26E547382} = {351C5522-F8B7-43FB-817A-1422AF3C1A1C}
 		{FFF25200-7A71-4444-8412-F77D0491BF22} = {73C6C1FE-FDB4-4CD3-B1FC-7BA26E547382}
+		{7F1BEE20-3F16-4994-BE6E-150B5FC63A81} = {8F6897C1-114E-440D-9487-4C56F0CD6B40}
+		{DC46E283-EC5C-45A0-A957-60B3A88ADF3D} = {7F1BEE20-3F16-4994-BE6E-150B5FC63A81}
+		{A74FE454-204C-4B4A-8CB6-152A123DCE28} = {7F1BEE20-3F16-4994-BE6E-150B5FC63A81}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
 	EndGlobalSection
 EndGlobal

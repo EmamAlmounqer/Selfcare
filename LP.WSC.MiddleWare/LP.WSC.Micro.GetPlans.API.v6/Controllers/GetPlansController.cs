@@ -804,6 +804,8 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                                IsChangeBase= false,
                                NextRenewalDate= null,
                                Ordinal= 1,
+                               ValidityInDays=30,
+                               
                                Countries= new List<string>(){ "KWT", "BHR", "ARE"},
                             },
                               new Services
@@ -831,10 +833,11 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                                NextRenewalDate= null,
                                Ordinal= 2,
                                Countries= null,
+                               ValidityInDays=30,
                                 }
 
                             },
-                            Validity="2020-09-25T18:33:04Z",
+                            Validity= "2020-09-25T18:33:04Z",
                             Price=140.99m,
                             ExpiryDate= "2020-09-25T18:33:04Z",
                             packagestatus= 2,
@@ -901,13 +904,15 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
 
 
                             },
-                            Validity="2020-09-25T18:33:04Z",
+                            Validity= "2020-09-25T18:33:04Z",
                             Price=95.99m,
                             ExpiryDate= "2020-09-25T18:33:04Z",
                             packagestatus= 2,
                             PausedRenewal= false,
                             ChargingType="NonRenewableBundle",
-                            PackageType= "Mix"
+                            PackageType= "Mix",
+                            ValidityInDays=30
+                           
                             }
 
                         };
