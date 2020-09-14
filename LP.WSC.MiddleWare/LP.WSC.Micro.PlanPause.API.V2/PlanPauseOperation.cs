@@ -59,7 +59,7 @@ namespace LP.WSC.Micro.PlanPause.API.V2
 
         }
 
-        public ResumePausedPlanResponse ResumePausedPlan(string planIDs, string MSISDN)
+        public ResumePausedPlanResponse ResumePausedPlan(string planIDs, string MSISDN,string PromotionIDs)
         {
             ResumePausedPlanResponse Response = new ResumePausedPlanResponse();
             string Email = string.Empty;
@@ -72,7 +72,7 @@ namespace LP.WSC.Micro.PlanPause.API.V2
                 {
                     Email = ClientContext.Instance["Email"].Trim();
                     int RegID = Convert.ToInt32(ClientContext.Instance["RegId"].Trim());
-                    Response.PaymentMethod = SchedulePausePlannObj.ResumePausedPlan(MSISDN, planIDs, RegID, out code, out resultCode);
+                    Response.PaymentMethod = SchedulePausePlannObj.ResumePausedPlan(MSISDN, planIDs, RegID, PromotionIDs, out code, out resultCode);
                     if (resultCode.ErrorCode == "000")
                     {
                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

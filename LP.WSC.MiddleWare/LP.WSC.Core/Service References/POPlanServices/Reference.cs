@@ -2758,6 +2758,9 @@ namespace LP.WSC.Core.POPlanServices {
         private LP.WSC.Core.POPlanServices.eMeasurementUnit MeasurementUnitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int OrdinalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PackCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2774,6 +2777,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> RenewalDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> RoamingPlanActivationDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.ePlanStatus RoamingPlanStatusField;
@@ -3101,6 +3107,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Ordinal {
+            get {
+                return this.OrdinalField;
+            }
+            set {
+                if ((this.OrdinalField.Equals(value) != true)) {
+                    this.OrdinalField = value;
+                    this.RaisePropertyChanged("Ordinal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string PackCode {
             get {
                 return this.PackCodeField;
@@ -3174,6 +3193,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.RenewalDateField.Equals(value) != true)) {
                     this.RenewalDateField = value;
                     this.RaisePropertyChanged("RenewalDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> RoamingPlanActivationDate {
+            get {
+                return this.RoamingPlanActivationDateField;
+            }
+            set {
+                if ((this.RoamingPlanActivationDateField.Equals(value) != true)) {
+                    this.RoamingPlanActivationDateField = value;
+                    this.RaisePropertyChanged("RoamingPlanActivationDate");
                 }
             }
         }
@@ -3677,6 +3709,12 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         InternationalPAYG = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ConsumptionBasedRenewable = 10,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ConsumptionBasedOnetime = 11,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -6036,10 +6074,10 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePrice", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Core.POPlanServices.PlanPrice GetPackagePrice(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest);
+        LP.WSC.Core.POPlanServices.PlanPrice GetPackagePrice(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest, bool includeOptionalPromotions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePrice", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceAsync(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest);
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceAsync(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest, bool includeOptionalPromotions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/PayForEvent", ReplyAction="http://tempuri.org/IPlanService/PayForEventResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/PayForEventResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -6057,10 +6095,10 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangeNextPlans", ReplyAction="http://tempuri.org/IPlanService/ChangeNextPlansResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ChangeNextPlansResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        void ChangeNextPlans(string MSISDN, System.Collections.Generic.List<int> ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId);
+        void ChangeNextPlans(string MSISDN, System.Collections.Generic.List<int> ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId, LP.WSC.Core.POPlanServices.PromotionRequest promotion);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangeNextPlans", ReplyAction="http://tempuri.org/IPlanService/ChangeNextPlansResponse")]
-        System.Threading.Tasks.Task ChangeNextPlansAsync(string MSISDN, System.Collections.Generic.List<int> ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId);
+        System.Threading.Tasks.Task ChangeNextPlansAsync(string MSISDN, System.Collections.Generic.List<int> ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId, LP.WSC.Core.POPlanServices.PromotionRequest promotion);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatus", ReplyAction="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatusResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatusResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -6147,17 +6185,17 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceList", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceListResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceList(int ProductCode);
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceList(int ProductCode, bool includeOptionalPromotions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceList", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetPackagePriceListAsync(int ProductCode);
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetPackagePriceListAsync(int ProductCode, bool includeOptionalPromotions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByCustomer", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByCustomerResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceListByCustomerResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceListByCustomer(int ProductCode, string msisdn);
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceListByCustomer(int ProductCode, string msisdn, bool includeOptionalPromotions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByCustomer", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByCustomerResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetPackagePriceListByCustomerAsync(int ProductCode, string msisdn);
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetPackagePriceListByCustomerAsync(int ProductCode, string msisdn, bool includeOptionalPromotions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetRecommendedBooster", ReplyAction="http://tempuri.org/IPlanService/GetRecommendedBoosterResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetRecommendedBoosterResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -6274,10 +6312,10 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefund", ReplyAction="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        void ChangePlanNowWithRefund(string MSISDN, System.Collections.Generic.List<int> serviceIds, int ProductCode);
+        void ChangePlanNowWithRefund(string MSISDN, System.Collections.Generic.List<int> serviceIds, int ProductCode, LP.WSC.Core.POPlanServices.PromotionRequest promotion);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefund", ReplyAction="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResponse")]
-        System.Threading.Tasks.Task ChangePlanNowWithRefundAsync(string MSISDN, System.Collections.Generic.List<int> serviceIds, int ProductCode);
+        System.Threading.Tasks.Task ChangePlanNowWithRefundAsync(string MSISDN, System.Collections.Generic.List<int> serviceIds, int ProductCode, LP.WSC.Core.POPlanServices.PromotionRequest promotion);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextBoosterValidty", ReplyAction="http://tempuri.org/IPlanService/GetNextBoosterValidtyResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetNextBoosterValidtyResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -6465,12 +6503,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.RenewAsync(MSISDN, TransactionId, SubscriptionId, PayID);
         }
         
-        public LP.WSC.Core.POPlanServices.PlanPrice GetPackagePrice(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest) {
-            return base.Channel.GetPackagePrice(subscribeRequest);
+        public LP.WSC.Core.POPlanServices.PlanPrice GetPackagePrice(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePrice(subscribeRequest, includeOptionalPromotions);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceAsync(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest) {
-            return base.Channel.GetPackagePriceAsync(subscribeRequest);
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceAsync(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceAsync(subscribeRequest, includeOptionalPromotions);
         }
         
         public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> PayForEvent(LP.WSC.Core.POPlanServices.SRECustomerInfo CustomerInfo, int EventID, string PaymentComment, int PaymentServiceType) {
@@ -6489,12 +6527,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.AddCustomerPromotionAsync(MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit);
         }
         
-        public void ChangeNextPlans(string MSISDN, System.Collections.Generic.List<int> ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId) {
-            base.Channel.ChangeNextPlans(MSISDN, ServiceIds, ChangeDate, ProductCode, packageTypeId);
+        public void ChangeNextPlans(string MSISDN, System.Collections.Generic.List<int> ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId, LP.WSC.Core.POPlanServices.PromotionRequest promotion) {
+            base.Channel.ChangeNextPlans(MSISDN, ServiceIds, ChangeDate, ProductCode, packageTypeId, promotion);
         }
         
-        public System.Threading.Tasks.Task ChangeNextPlansAsync(string MSISDN, System.Collections.Generic.List<int> ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId) {
-            return base.Channel.ChangeNextPlansAsync(MSISDN, ServiceIds, ChangeDate, ProductCode, packageTypeId);
+        public System.Threading.Tasks.Task ChangeNextPlansAsync(string MSISDN, System.Collections.Generic.List<int> ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId, LP.WSC.Core.POPlanServices.PromotionRequest promotion) {
+            return base.Channel.ChangeNextPlansAsync(MSISDN, ServiceIds, ChangeDate, ProductCode, packageTypeId, promotion);
         }
         
         public void ApplyCustomerPlansScheduleStatus(string MSISDN, LP.WSC.Core.POPlanServices.eAutoRenewalScheduledActions ScheduledAction, System.Nullable<System.DateTime> EffectiveDate, int SubscriptionId) {
@@ -6585,20 +6623,20 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.GetPredefinedPlansAsync(Request);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceList(int ProductCode) {
-            return base.Channel.GetPackagePriceList(ProductCode);
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceList(int ProductCode, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceList(ProductCode, includeOptionalPromotions);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetPackagePriceListAsync(int ProductCode) {
-            return base.Channel.GetPackagePriceListAsync(ProductCode);
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetPackagePriceListAsync(int ProductCode, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceListAsync(ProductCode, includeOptionalPromotions);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceListByCustomer(int ProductCode, string msisdn) {
-            return base.Channel.GetPackagePriceListByCustomer(ProductCode, msisdn);
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceListByCustomer(int ProductCode, string msisdn, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceListByCustomer(ProductCode, msisdn, includeOptionalPromotions);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetPackagePriceListByCustomerAsync(int ProductCode, string msisdn) {
-            return base.Channel.GetPackagePriceListByCustomerAsync(ProductCode, msisdn);
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetPackagePriceListByCustomerAsync(int ProductCode, string msisdn, bool includeOptionalPromotions) {
+            return base.Channel.GetPackagePriceListByCustomerAsync(ProductCode, msisdn, includeOptionalPromotions);
         }
         
         public LP.WSC.Core.POPlanServices.Service GetRecommendedBooster(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType ServiceType) {
@@ -6729,12 +6767,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.IsPlanUpgradeAsync(MSISDN, lstDestinationServiceIDs);
         }
         
-        public void ChangePlanNowWithRefund(string MSISDN, System.Collections.Generic.List<int> serviceIds, int ProductCode) {
-            base.Channel.ChangePlanNowWithRefund(MSISDN, serviceIds, ProductCode);
+        public void ChangePlanNowWithRefund(string MSISDN, System.Collections.Generic.List<int> serviceIds, int ProductCode, LP.WSC.Core.POPlanServices.PromotionRequest promotion) {
+            base.Channel.ChangePlanNowWithRefund(MSISDN, serviceIds, ProductCode, promotion);
         }
         
-        public System.Threading.Tasks.Task ChangePlanNowWithRefundAsync(string MSISDN, System.Collections.Generic.List<int> serviceIds, int ProductCode) {
-            return base.Channel.ChangePlanNowWithRefundAsync(MSISDN, serviceIds, ProductCode);
+        public System.Threading.Tasks.Task ChangePlanNowWithRefundAsync(string MSISDN, System.Collections.Generic.List<int> serviceIds, int ProductCode, LP.WSC.Core.POPlanServices.PromotionRequest promotion) {
+            return base.Channel.ChangePlanNowWithRefundAsync(MSISDN, serviceIds, ProductCode, promotion);
         }
         
         public System.Nullable<System.DateTime> GetNextBoosterValidty(string MSISDN, int boosterID) {

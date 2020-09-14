@@ -264,7 +264,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    planPrice = client.GetPackagePrice(subscribeRequest);
+                    planPrice = client.GetPackagePrice(subscribeRequest,true);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -342,7 +342,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    planPrice = client.GetPackagePriceList(ProductCode);
+                    planPrice = client.GetPackagePriceList(ProductCode,true);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -364,7 +364,7 @@ namespace LP.WSC.Core.POPlanServices
             throw new NotImplementedException();
         }
 
-        public void ChangeNextPlans(string MSISDN, List<int> serviceIds, DateTime? changeDate, int productCode, int packageTypeId, out ResultCode resultCode)
+        public void ChangeNextPlans(string MSISDN, List<int> serviceIds, DateTime? changeDate, int productCode, int packageTypeId,PromotionRequest promotion, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             List<PlanPrice> planPrice = new List<PlanPrice>();
@@ -372,7 +372,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.ChangeNextPlans(MSISDN, serviceIds, changeDate, productCode, packageTypeId);
+                    client.ChangeNextPlans(MSISDN, serviceIds, changeDate, productCode, packageTypeId , promotion);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -908,7 +908,7 @@ namespace LP.WSC.Core.POPlanServices
             }
             return false;
         }
-        public void ChangePlanNowWithRefund(string MSISDN, List<int> serviceIds, int productCode, out ResultCode resultCode)
+        public void ChangePlanNowWithRefund(string MSISDN, List<int> serviceIds, int productCode,PromotionRequest promotion, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
@@ -917,7 +917,7 @@ namespace LP.WSC.Core.POPlanServices
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
 
-                    client.ChangePlanNowWithRefund(MSISDN, serviceIds, productCode);
+                    client.ChangePlanNowWithRefund(MSISDN, serviceIds, productCode, promotion);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1339,7 +1339,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    planPrice = client.GetPackagePriceListByCustomer(ProductCode, MSISDN);
+                    planPrice = client.GetPackagePriceListByCustomer(ProductCode, MSISDN,true);
                 }
             }
             catch (FaultException<ResultCode> ex)

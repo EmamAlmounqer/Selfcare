@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.ChangePlans.API
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
 
-        public ChangePlanResponse ChangePlan(string MSISDN, string newID)
+        public ChangePlanResponse ChangePlan(string MSISDN, string newID,string PromotionIDs)
         {
             ChangePlanResponse result = new ChangePlanResponse();
             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
@@ -59,7 +59,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                     }
                 }
 
-                result.PaymentMethod = changePlans.ChangePlan(MSISDN, newID.Trim(), regId, out resultCode, out code);
+                result.PaymentMethod = changePlans.ChangePlan(MSISDN, newID.Trim(), PromotionIDs, regId, out resultCode, out code);
                 if (code == 0)
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -362,7 +362,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             return result;
         }
 
-        public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds)
+        public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds,string PromotionIDs)
         {
 
             PlanUpgrade result = new PlanUpgrade();
@@ -439,7 +439,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                     if (_PlanUpgradeCost.WalletNeededBalance <= checkResponse.RemainingBalanceValue)
                     {
 
-                        result = changePlans.UpgradePlan(MSISDN, DistinationPlanIds.Trim(), regId, out resultCode, out code);
+                        result = changePlans.UpgradePlan(MSISDN, DistinationPlanIds.Trim(), PromotionIDs.Trim(), regId, out resultCode, out code);
 
                         if (code == 0)
                         {

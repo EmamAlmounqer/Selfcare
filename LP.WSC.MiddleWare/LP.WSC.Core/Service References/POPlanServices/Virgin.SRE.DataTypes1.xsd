@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
@@ -456,12 +456,14 @@
       <xs:element minOccurs="0" name="IsUnlimited" type="xs:boolean" />
       <xs:element minOccurs="0" name="LastRenewalDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="MeasurementUnit" type="tns:eMeasurementUnit" />
+      <xs:element minOccurs="0" name="Ordinal" type="xs:int" />
       <xs:element minOccurs="0" name="PackCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PausedRenewal" type="xs:boolean" />
       <xs:element minOccurs="0" name="PlanRefundAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
       <xs:element minOccurs="0" name="RemainingBalance" type="xs:long" />
       <xs:element minOccurs="0" name="RenewalDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="RoamingPlanActivationDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="RoamingPlanStatus" type="tns:ePlanStatus" />
       <xs:element minOccurs="0" name="ServiceChargingType" type="tns:eServiceChargingType" />
       <xs:element minOccurs="0" name="ServiceCost" type="xs:decimal" />
@@ -579,6 +581,20 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">9</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ConsumptionBasedRenewable">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ConsumptionBasedOnetime">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">11</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>

@@ -1322,8 +1322,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             //AvailableTopupDenominationsResponse AutoTopUpList = new AvailableTopupDenominationsResponse();
             denomination AutoTopUpListDenomination = new denomination();
             denomination OneOffDenomination = new denomination();
-            LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit _evaluatePromotionAutoTopup = new V3.PromotionService.PromotionBenefit();
-            LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit _evaluatePromotionOneOff = new V3.PromotionService.PromotionBenefit();
+            //LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit _evaluatePromotionAutoTopup = new V3.PromotionService.PromotionBenefit();
+            //LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit _evaluatePromotionOneOff = new V3.PromotionService.PromotionBenefit();
             // AvailableTopupDenominationsResponse OneOffTopUp = new AvailableTopupDenominationsResponse();
             //AutoTopUpList. = new DataContract.AutoRechargeDetails.Denominations();
             //AutoTopUpList.DenominationsAutoTopUp = new List<denomination>();
@@ -1335,11 +1335,11 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             }
 
-            using (V3.PromotionService.PromotionServiceClient client = new V3.PromotionService.PromotionServiceClient())
-            {
-                _evaluatePromotionAutoTopup = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null);
-                _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null);
-            };
+            //using (V3.PromotionService.PromotionServiceClient client = new V3.PromotionService.PromotionServiceClient())
+            //{
+            //    _evaluatePromotionAutoTopup = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null);
+            //    _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null);
+            //};
             using (WSCEntities db = new WSCEntities())
             {
                 Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
@@ -1361,7 +1361,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 new denomination
                                 {
                                     Value = PromotionDenomination.Value ?? 0,
-                                    BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
+                                    BonusPercentage =0.15m,
 
 
 
@@ -1377,7 +1377,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             new denomination
                             {
                                 Value = PromotionDenomination.Value ?? 0,
-                                BonusPercentage = _evaluatePromotionOneOff.BonusPercentage,
+                                BonusPercentage = 0.5m,
                             };
 
                         Results.DenominationsTopUp.Add(OneOffDenomination);

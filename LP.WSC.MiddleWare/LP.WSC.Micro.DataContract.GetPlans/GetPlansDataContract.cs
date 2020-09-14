@@ -319,6 +319,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string Code { set; get; }
         [DataMember]
+        public int ID { set; get; }
+        [DataMember]
         public List<Services> Services { set; get; }
         [DataMember]
         public string Validity { set; get; }

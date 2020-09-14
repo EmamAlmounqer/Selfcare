@@ -38,7 +38,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                     using (ChangePlansOperation subscribePlansOperation = new ChangePlansOperation())
                     {
 
-                        boolResult = subscribePlansOperation.ChangePlan(MSISDN, newID);
+                        boolResult = subscribePlansOperation.ChangePlan(MSISDN, newID, PromotionIDs);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "ChangePlan");
                         boolResult.Response.Code = 8;
@@ -311,7 +311,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                     using (ChangePlansOperation subscribePlansOperation = new ChangePlansOperation())
                     {
 
-                        boolResult = subscribePlansOperation.UpgradePlan(MSISDN, DistinationPlanIds);
+                        boolResult = subscribePlansOperation.UpgradePlan(MSISDN, DistinationPlanIds, PromotionIDs);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "PlanUpgradeCost");
                         boolResult.Response.Code = 8;

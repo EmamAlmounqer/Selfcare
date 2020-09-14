@@ -910,11 +910,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                             break;
                         }
                     }
-                    if (bookednumber != null && bookednumber.PromotionID != null && (!IsSocial || (IsSocial && bookednumber.PromoCode.PromoDiscount.DiscountTypeID != (int)DataContact.SimReplacement.PromoDiscountType.AmountDiscount)))
-                    {
-                        Promotion promotionResult = GetPromotionEquation(Convert.ToInt32(bookednumber.PromoCode.PromoDiscount.PricingEquationID));
-                        promotion = new Core.PricingServices.Promotion { Type = promotionResult.Type, Value = promotionResult.Value };
-                    }
+                    //if (bookednumber != null && bookednumber.PromotionID != null && (!IsSocial || (IsSocial && bookednumber.PromoCode.PromoDiscount.DiscountTypeID != (int)DataContact.SimReplacement.PromoDiscountType.AmountDiscount)))
+                    //{
+                    //    Promotion promotionResult = GetPromotionEquation(Convert.ToInt32(bookednumber.PromoCode.PromoDiscount.PricingEquationID));
+                    //    promotion = new Core.PricingServices.Promotion { Type = promotionResult.Type, Value = promotionResult.Value };
+                    //}
                     planservices.GetPlanPrice(userselectedplan.SubscriptionTypeIDs.ToIntegerList(), promotion, out amount);
                    
                 }

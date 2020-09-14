@@ -184,6 +184,7 @@ namespace LP.WSC.Micro.Inbox.API.V1.Controllers
                         //returnParam = inboxOperation.deleteMessages(messageIds);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "deleteMessages");
+                        returnParam.Response.Code = 8;
                     }
                 }
                 catch (FaultException ex)
