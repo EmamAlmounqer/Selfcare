@@ -381,7 +381,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
 
         [Route("ReNewNow")]
         [HttpPost]
-        public RenewNow ReNewNow(string MSISDN)
+        public RenewNow ReNewNow(string MSISDN, string PromotionIDs)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
@@ -393,7 +393,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                 {
                     using (ChangePlansOperation opration = new ChangePlansOperation())
                     {
-                        returnParam = opration.ReNewNow(MSISDN);
+                        returnParam = opration.ReNewNow(MSISDN,  PromotionIDs);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RenewNow");
                         //return returnParam;

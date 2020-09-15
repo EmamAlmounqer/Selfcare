@@ -454,7 +454,7 @@ namespace LP.WSC.Micro.GetPlans.API
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public LocalAndRoamingAndInternationalResponse GetCurrentPlans(string MSISDN, int regId, bool IncludeExpiredPromo, out string responseCode)
+        public LocalAndRoamingAndInternationalResponse GetCurrentPlans(string MSISDN, int regId, bool IncludeExpiredPromo,bool isIncludePromotion, out string responseCode)
         {
             LocalAndRoamingAndInternationalResponse CurrentPlansResponseobj = new LocalAndRoamingAndInternationalResponse();
             List<SubscriptionPlanV2> SubscriptionPlansList = new List<SubscriptionPlanV2>();
@@ -1608,13 +1608,13 @@ namespace LP.WSC.Micro.GetPlans.API
         /// <param name="serviceTypes"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public List<AvailablePlansWithPackagesPricing> GetAvailablePlansByProductCodeAsync(string productCode, bool includeVanityPlan, int regId, string serviceTypes, string MSISDN, out string responseCode)
+        public List<AvailablePlansWithPackagesPricing> GetAvailablePlansByProductCodeAsync(string productCode, bool includeVanityPlan, int regId, string serviceTypes, string MSISDN,bool isIncludePromotion, out string responseCode)
         {
             List<AvailablePlansWithPackagesPricing> AvailablePlansWithPackagesPricingList = new List<AvailablePlansWithPackagesPricing>();
 
             foreach (var item in productCode.ToIntegerList())
             {
-                AvailablePlansWithPackagesPricingList.Add(GetAvailablePlansByProductCode(item, includeVanityPlan, regId, serviceTypes, MSISDN, out responseCode));
+                AvailablePlansWithPackagesPricingList.Add(GetAvailablePlansByProductCode(item, includeVanityPlan, regId, serviceTypes, MSISDN, isIncludePromotion, out responseCode));
             }
             responseCode = "000";
             return AvailablePlansWithPackagesPricingList;
@@ -1627,7 +1627,7 @@ namespace LP.WSC.Micro.GetPlans.API
         /// <param name="serviceTypes"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public AvailablePlansWithPackagesPricing GetAvailablePlansByProductCode(int productCode, bool includeVanityPlan, int regId, string serviceTypes, string MSISDN, out string responseCode)
+        public AvailablePlansWithPackagesPricing GetAvailablePlansByProductCode(int productCode, bool includeVanityPlan, int regId, string serviceTypes, string MSISDN,bool isIncludePromotion, out string responseCode)
         {
             responseCode = "0";
             AvailablePlansWithPackagesPricing result = new AvailablePlansWithPackagesPricing();
@@ -1856,7 +1856,7 @@ namespace LP.WSC.Micro.GetPlans.API
             return service;
         }
 
-        public CurrentPacksResponse GetCurrentPacks(string MSISDN, int regId, out string responseCode)
+        public CurrentPacksResponse GetCurrentPacks(string MSISDN, int regId, bool isIncludePromotion, out string responseCode)
         {
             NextRenewalDetails nextrenewaldetails = new NextRenewalDetails();
             CurrentPacksResponse CurrentPacksResponseobj = new CurrentPacksResponse();
@@ -1959,7 +1959,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         Services.CountryCode = Service.CountryCode;
                         Services.ExpiryDate = Service.ExpiresOn.ToWSCFormat();
                         Services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ServiceChargingType);
-
+                        //Services.ValidityInDays= Service.durationin
                         packs.Services.Add(Services);
 
 
@@ -1972,7 +1972,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     packs.PausedRenewal = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.PausedRenewal).FirstOrDefault();
                     packs.Price = 25;
-                    packs.packagestatus = (int)group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ServiceStatus ).FirstOrDefault();
+                    packs.packagestatus = (int)group.OrderBy(p => p.ServiceChargingType).Select(x => x.ServiceStatus ).FirstOrDefault();
                     packs.ValidityInDays = ((group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault()).Day - (group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.CreationDate).FirstOrDefault().Day));
                     packs.Validity = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault().Year == 9999 ? Validity : group.Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();
                     packs.ExpiryDate = group.Where(p=>p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();

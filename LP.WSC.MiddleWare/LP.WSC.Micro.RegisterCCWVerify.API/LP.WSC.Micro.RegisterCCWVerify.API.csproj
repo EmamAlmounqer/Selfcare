@@ -312,6 +312,10 @@
       <Project>{21AE774C-3E5D-4A5D-813B-80AC1DF8C732}</Project>
       <Name>LP.WSC.Micro.DataContract.Promotion</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.SaveSelectedPlansV3\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.csproj">
+      <Project>{87544bd9-094b-429b-9871-47e682dc4494}</Project>
+      <Name>LP.WSC.Micro.DataContract.SaveSelectedPlansV3</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />

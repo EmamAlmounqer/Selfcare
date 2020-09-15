@@ -253,7 +253,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         /// <param name="RegID"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public List<SavedPlan> GetSavedPlans(int RegID, out int responseCode)
+        public List<SavedPlan> GetSavedPlans(int RegID, bool isIncludePromotion, out int responseCode)
         {
             List<int> planID;
             var userSelectedPlan = new UserSelectedPlan();
@@ -645,7 +645,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             int code = 0;
             string packagedetails = "";
             bool isPlansPaid = false;
-            var saveplan = GetSavedPlans(RegID, out code);
+            var saveplan = GetSavedPlans(RegID,false, out code);
             if (saveplan != null)
             {
                 foreach (var items in saveplan)

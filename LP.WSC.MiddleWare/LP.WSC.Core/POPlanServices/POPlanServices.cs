@@ -372,7 +372,8 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.ChangeNextPlans(MSISDN, serviceIds, changeDate, productCode, packageTypeId , promotion);
+                    List<PromotionRequest> listOfPromtions = new List<PromotionRequest>();
+                    client.ChangeNextPlans(MSISDN, serviceIds, changeDate, productCode, packageTypeId , listOfPromtions);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -916,8 +917,8 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-
-                    client.ChangePlanNowWithRefund(MSISDN, serviceIds, productCode, promotion);
+                    List<PromotionRequest> listOfPromtions = new List<PromotionRequest>();
+                    client.ChangePlanNowWithRefund(MSISDN, serviceIds, productCode, listOfPromtions);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1305,7 +1306,7 @@ namespace LP.WSC.Core.POPlanServices
             return _addCustomerPromotion;
         }
 
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> EarlyRenew(string MSISDN, int TransactionId, int SubscriptionId, string PayID, out ResultCode resultCode)
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> EarlyRenew(string MSISDN, int TransactionId, int SubscriptionId, string PayID, List<PromotionRequest> POPromotions, out ResultCode resultCode)
         {
             System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> _earlyRenew = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory>();
             resultCode = _resultCode;
@@ -1313,7 +1314,8 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    _earlyRenew = client.EarlyRenew(MSISDN, TransactionId, SubscriptionId, PayID);
+                    
+                    _earlyRenew = client.EarlyRenew(MSISDN, TransactionId, SubscriptionId, PayID, POPromotions);
                     return _earlyRenew;
                 }
             }

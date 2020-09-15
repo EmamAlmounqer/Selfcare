@@ -533,7 +533,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             return result;
         }
 
-        public RenewNow ReNewNow(string MSISDN)
+        public RenewNow ReNewNow(string MSISDN,string PromotionIDs)
         {
             RenewNow result = new RenewNow();
             Core.POPlanServices.ResultCode resultCode;
@@ -553,9 +553,18 @@ namespace LP.WSC.Micro.ChangePlans.API
                     }
 
                 }
+                List<int> promotionIds = PromotionIDs.ToIntegerList();
+                List<PromotionRequest> POPromotions = new List<PromotionRequest>();
+               
+                foreach (int promo in promotionIds)
+                {
+                    PromotionRequest promotion = new PromotionRequest();
+                    promotion.PromotionId = promo;
+                    POPromotions.Add(promotion);
+                }
                 using (POPlanServices Client = new POPlanServices())
                 {
-                    ObjEarlyRenew = Client.EarlyRenew(MSISDN, 0, 0, null, out resultCode);
+                    ObjEarlyRenew = Client.EarlyRenew(MSISDN, 0, 0, null, POPromotions, out resultCode);
                     
                     if (resultCode.ErrorCode == "000" )
                     {

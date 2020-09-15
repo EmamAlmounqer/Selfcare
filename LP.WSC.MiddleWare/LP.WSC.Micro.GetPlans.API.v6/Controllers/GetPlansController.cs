@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
 
         [Route("Current")]
         [HttpGet]
-        public LocalAndRoamingAndInternationalResponse Current(string MSISDN, bool IncludeExpiredPromo)
+        public LocalAndRoamingAndInternationalResponse Current(string MSISDN, bool IncludeExpiredPromo, bool ? isIncludePromotion)
         {
 
             var outParam = new Dictionary<string, object>();
@@ -34,7 +34,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.GetCurrentPlans(MSISDN, IncludeExpiredPromo);
+                        returnParam = opration.GetCurrentPlans(MSISDN, IncludeExpiredPromo, isIncludePromotion??false);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCurrentPlans");
                         // return returnParam;
@@ -470,7 +470,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
         //}
         [Route("AvailablePlansByProductCode")]
         [HttpGet]
-        public AvailablePlansByProductCodeResponse AvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN)
+        public AvailablePlansByProductCodeResponse AvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN, bool? isIncludePromotion)
         {
 
             var outParam = new Dictionary<string, object>();
@@ -483,7 +483,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan, MSISDN);
+                        returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan, MSISDN, isIncludePromotion ?? false);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetAvailablePlansByProductCode");
                         // return returnParam;
@@ -757,7 +757,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
 
         [Route("CurrentPacks")]
         [HttpGet]
-        public CurrentPacksResponse CurrentPacks(string MSISDN/*, bool IncludeExpiredPromo*/)
+        public CurrentPacksResponse CurrentPacks(string MSISDN, bool? isIncludePromotion)
         {
 
             var outParam = new Dictionary<string, object>();
@@ -771,7 +771,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.CurrentPacks(MSISDN);
+                        returnParam = opration.CurrentPacks(MSISDN, isIncludePromotion??false);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CurrentPacks");
                         //returnParam.Packs = new List<Packs>

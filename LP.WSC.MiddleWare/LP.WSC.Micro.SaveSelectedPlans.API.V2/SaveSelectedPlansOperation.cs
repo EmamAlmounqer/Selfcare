@@ -132,7 +132,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
         }
 
-        public ConfirmationResponse Confirmation()
+        public ConfirmationResponse Confirmation(bool isIncludePromotion)
         {
 
             decimal multiplier = (decimal)Math.Pow(10, 2);
@@ -155,7 +155,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
             int responseCode = -1;
             bool isPlansPaid;
-            Response.SavedPlans = SaveSelectedPlansObj.GetSavedPlans(RegID, out responseCode);
+            Response.SavedPlans = SaveSelectedPlansObj.GetSavedPlans(RegID, isIncludePromotion, out responseCode);
 
             BookedNumber details = new BookedNumber();
             List<SubscriptionType> Promotions = new List<SubscriptionType>();
