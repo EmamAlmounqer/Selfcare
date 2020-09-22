@@ -28,6 +28,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
         private static string APIKey = ConfigurationManager.AppSettings["APIKey"];
         private static string[] _acceptedEmailStatus = ConfigurationManager.AppSettings["AcceptedEmailStatus"].Split('|');
         DataContract.UpdateEmail.APIResponse APIResultResponse = null;
+        private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
 
         public bool UpdateEmailRequest(string newEmail, string currentEmail, out ResponseCode responseCode)
         {
@@ -48,14 +49,14 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 {
                     VerifiEmailAddress(newEmail);
                 }
-                if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
+                //if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
+                //{
+                if (!_acceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
                 {
-                    if (!_acceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
-                    {
-                        responseCode = ResponseCode.InvalidEmail;
-                        return false;
-                    }
+                    responseCode = ResponseCode.InvalidEmail;
+                    return false;
                 }
+                //}
                 if (currentEmail.Equals(newEmail, StringComparison.CurrentCultureIgnoreCase))
                 {
                     responseCode = ResponseCode.PleaseUseDifferentEmail;
@@ -467,17 +468,19 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
         private void VerifiEmailAddress(string email)
         {
-            if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
+            using (WSCEntities db = new WSCEntities())
             {
-                using (WSCEntities db = new WSCEntities())
+                DateTime verificationAcceptedDate = DateTime.Now.AddDays(int.Parse(ConfigurationManager.AppSettings["VerificationExpiery"]) * -1);
+                HippoVerifiedEmails VerifiedEmail = db.HippoVerifiedEmails.Where(h => h.Email.ToLower() == email.ToLower() && h.VerificationDate >= verificationAcceptedDate).OrderByDescending(h => h.VerificationDate).FirstOrDefault();
+
+                APIResultResponse = new DataContract.UpdateEmail.APIResponse();
+                if (VerifiedEmail == null)
                 {
-                    DateTime verificationAcceptedDate = DateTime.Now.AddDays(int.Parse(ConfigurationManager.AppSettings["VerificationExpiery"]) * -1);
-                    HippoVerifiedEmails VerifiedEmail = db.HippoVerifiedEmails.Where(h => h.Email.ToLower() == email.ToLower() && h.VerificationDate >= verificationAcceptedDate).OrderByDescending(h => h.VerificationDate).FirstOrDefault();
-                    APIResultResponse = new DataContract.UpdateEmail.APIResponse();
-                    if (VerifiedEmail == null)
+                    if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
                     {
                         var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
                         var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
                         WebResponse webResponse = null;
 
                         try
@@ -510,11 +513,58 @@ namespace LP.WSC.Micro.UpdateEmail.API
                     }
                     else
                     {
-                        APIResultResponse.result = "success";
+                        var requestUrl = string.Format("{0}?email={1}", Internal_APIURl, email);
+                        var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+                        String username = ConfigurationManager.AppSettings["InternalEmailCheck_UserName"];
+                        String password = ConfigurationManager.AppSettings["InternalEmailCheck_Password"];
+                        String encoded = System.Convert.ToBase64String(System.Text.Encoding.GetEncoding("ISO-8859-1").GetBytes(username + ":" + password));
+                        myRequest.Headers.Add("Authorization", "Basic " + encoded);
+
+                        HttpWebResponse webResponse = null;
+
+                        try
+                        {
+                            webResponse = (HttpWebResponse)myRequest.GetResponse();
+
+                            if (webResponse.StatusCode == HttpStatusCode.OK)
+                            {
+                                APIResultResponse.result = "success";
+                            }
+                            //using (var reader = new StreamReader(webResponse.GetResponseStream()))
+                            //{
+                            //    dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
+                            //    APIResultResponse.result = result["result"];
+                            //    if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                            //    {
+                            //        db.HippoVerifiedEmails.Add(new HippoVerifiedEmails { Email = email, VerificationDate = DateTime.Now });
+                            //        db.SaveChanges();
+                            //    }
+                            //}
+                        }
+                        catch (Exception exception)
+                        {
+                            APIResultResponse.result = "failed";
+                            LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                            LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + Internal_APIURl, "Email : " + email);
+                        }
+                        finally
+                        {
+                            if (webResponse != null)
+                            {
+                                webResponse.Dispose();
+                            }
+                        }
                     }
+                }
+                else
+                {
+
+                    APIResultResponse.result = "success";
                 }
             }
         }
+
 
         public bool Update(string newEmail, string CurrentEmail, string password, out ResponseCode responseCode)
         {

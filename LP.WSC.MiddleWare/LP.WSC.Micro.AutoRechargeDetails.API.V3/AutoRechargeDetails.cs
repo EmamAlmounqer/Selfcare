@@ -48,7 +48,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         /// <returns></returns>
         public GetAutoRechargeDetailsV2Response GetAutoRechargeDetails(string MSISDN, int regId, out int responseCode)
         {
-           // LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit _evaluatePromotion = new V3.PromotionService.PromotionBenefit();
+            LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit _evaluatePromotion = new V3.PromotionService.PromotionBenefit();
             GetAutoRechargeDetailsV2Response GetAutoRechargeDetailsResponseObj = new GetAutoRechargeDetailsV2Response();
             NobillCustomerDetails NobillCustomerDetailsObj = new NobillCustomerDetails();
             PromotionDenominations PromoDetails = new PromotionDenominations();
@@ -69,10 +69,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 if (Booked_Numbers != null)
                 {
-                    //using (V3.PromotionService.PromotionServiceClient client = new V3.PromotionService.PromotionServiceClient())
-                    //{
-                    //    _evaluatePromotion = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null);
-                    //};
+                    using (V3.PromotionService.PromotionServiceClient client = new V3.PromotionService.PromotionServiceClient())
+                    {
+                        _evaluatePromotion = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null);
+                    };
                     Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1);
                     if (objThreshold != null)
                     {
@@ -107,9 +107,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
                             GetAutoRechargeDetailsResponseObj.PaymentMethodId = objThreshold.CardId ?? 0;
                             GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
-                           // GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
-                            //GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
-                           // GetAutoRechargeDetailsResponseObj.isBonusSet = _evaluatePromotion.IsAllowed;
+                           GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
+                            GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
+                            GetAutoRechargeDetailsResponseObj.isBonusSet = _evaluatePromotion.IsAllowed;
 
                         }
                         else
@@ -120,9 +120,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
                             GetAutoRechargeDetailsResponseObj.PaymentMethodId = objThreshold.CardId ?? 0;
                             GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
-                           // GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
-                           // GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
-                           // GetAutoRechargeDetailsResponseObj.isBonusSet = false;
+                           GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
+                           GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
+                            GetAutoRechargeDetailsResponseObj.isBonusSet = false;
                         }
                     }
                     else
@@ -1322,8 +1322,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             //AvailableTopupDenominationsResponse AutoTopUpList = new AvailableTopupDenominationsResponse();
             denomination AutoTopUpListDenomination = new denomination();
             denomination OneOffDenomination = new denomination();
-            //LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit _evaluatePromotionAutoTopup = new V3.PromotionService.PromotionBenefit();
-            //LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit _evaluatePromotionOneOff = new V3.PromotionService.PromotionBenefit();
+            LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit _evaluatePromotionAutoTopup = new V3.PromotionService.PromotionBenefit();
+            LP.WSC.Micro.AutoRechargeDetails.API.V3.PromotionService.PromotionBenefit _evaluatePromotionOneOff = new V3.PromotionService.PromotionBenefit();
             // AvailableTopupDenominationsResponse OneOffTopUp = new AvailableTopupDenominationsResponse();
             //AutoTopUpList. = new DataContract.AutoRechargeDetails.Denominations();
             //AutoTopUpList.DenominationsAutoTopUp = new List<denomination>();
@@ -1335,11 +1335,11 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             }
 
-            //using (V3.PromotionService.PromotionServiceClient client = new V3.PromotionService.PromotionServiceClient())
-            //{
-            //    _evaluatePromotionAutoTopup = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null);
-            //    _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null);
-            //};
+            using (V3.PromotionService.PromotionServiceClient client = new V3.PromotionService.PromotionServiceClient())
+            {
+                _evaluatePromotionAutoTopup = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null);
+                _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null);
+            };
             using (WSCEntities db = new WSCEntities())
             {
                 Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
@@ -1361,7 +1361,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 new denomination
                                 {
                                     Value = PromotionDenomination.Value ?? 0,
-                                    BonusPercentage =0.15m,
+                                    BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
 
 
 
@@ -1377,7 +1377,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             new denomination
                             {
                                 Value = PromotionDenomination.Value ?? 0,
-                                BonusPercentage = 0.5m,
+                                BonusPercentage = _evaluatePromotionOneOff.BonusPercentage,
                             };
 
                         Results.DenominationsTopUp.Add(OneOffDenomination);

@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         /// <param name="selectedSubscriptionTypeIDs"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public SaveSelectedPlanResponse SaveUserSelectedPlans(int RegID, string selectedSubscriptionTypeIDs,  string PromotionIDs, out int responseCode)
+        public SaveSelectedPlanResponse SaveUserSelectedPlans(int RegID, string selectedSubscriptionTypeIDs,  string PromotionCodes, out int responseCode)
         {
             bool DiscountFlag = false;
             SaveSelectedPlanResponse saveSelectedPlanResponse = new SaveSelectedPlanResponse();
@@ -119,7 +119,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     userOldPlan.DeviceId = deviceId;
                                 }
                                 userOldPlan.IsProductB = Convert.ToBoolean(IsProductB);
-                                if (PromotionIDs != null) userOldPlan.PromotionIDs = PromotionIDs;
+                                if (PromotionCodes != null) userOldPlan.PromotionIDs = PromotionCodes;
                             }
                             else
                             {
@@ -139,7 +139,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     userOldPlanBydeviceId.CreationDate = DateTime.Now;
                                     userOldPlanBydeviceId.RegId = RegID;
                                     userOldPlanBydeviceId.IsProductB = Convert.ToBoolean(IsProductB);
-                                    if (PromotionIDs != null) userOldPlan.PromotionIDs = PromotionIDs;
+                                    if (PromotionCodes != null) userOldPlan.PromotionIDs = PromotionCodes;
                                 }
                                 else
                                 {
@@ -157,7 +157,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     {
                                         UserSelectedPlanobj.DeviceId = deviceId;
                                     }
-                                    if (PromotionIDs != null) UserSelectedPlanobj.PromotionIDs = PromotionIDs;
+                                    if (PromotionCodes != null) UserSelectedPlanobj.PromotionIDs = PromotionCodes;
                                     db.UserSelectedPlan.Add(UserSelectedPlanobj);
                                 }
 
@@ -177,7 +177,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 {
                                     UserSelectedPlanobj.DeviceId = deviceId;
                                 }
-                                if (PromotionIDs != null) UserSelectedPlanobj.PromotionIDs = PromotionIDs;
+                                if (PromotionCodes != null) UserSelectedPlanobj.PromotionIDs = PromotionCodes;
                                 db.UserSelectedPlan.Add(UserSelectedPlanobj);
                             }
                         }
@@ -193,7 +193,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             userOldPlan.IsDiscounted = DiscountFlag;
                             userOldPlan.CreationDate = DateTime.Now;
                             userOldPlan.IsProductB = Convert.ToBoolean(IsProductB);
-                            if (PromotionIDs != null) userOldPlan.PromotionIDs = PromotionIDs;
+                            if (PromotionCodes != null) userOldPlan.PromotionIDs = PromotionCodes;
 
                         }
                         else
@@ -211,7 +211,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
 
                             };
-                            if (PromotionIDs != null) UserSelectedPlanobj.PromotionIDs = PromotionIDs;
+                            if (PromotionCodes != null) UserSelectedPlanobj.PromotionIDs = PromotionCodes;
                             db.UserSelectedPlan.Add(UserSelectedPlanobj);
                         }
                         db.SaveChanges();
@@ -315,7 +315,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     if (p.PromotionDTO != null)
 
                                     {
-                                        result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-") });
+                                        result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-"),PromotionCode=p.PromotionId+"_"+p.PluginCode });
                                     }
                                 });
                             }
@@ -662,21 +662,21 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         /// Get Packages Pricing
         /// </summary>
         /// <returns></returns>
-        public List<PlanPrice> GetPackagesPricing(int regId)
-        {
-            using (POPlanServices client = new POPlanServices())
-            {
-                Core.POPlanServices.ResultCode Result;
-                List<PlanPrice> packagePriceTables;
+        //public List<PlanPrice> GetPackagesPricing(int regId)
+        //{
+        //    using (POPlanServices client = new POPlanServices())
+        //    {
+        //        Core.POPlanServices.ResultCode Result;
+        //        List<PlanPrice> packagePriceTables;
 
-                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regId), out Result);
-                if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
-                {
-                    return packagePriceTables;
-                }
-                return null;
-            }
-        }
+        //        packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regId), out Result);
+        //        if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+        //        {
+        //            return packagePriceTables;
+        //        }
+        //        return null;
+        //    }
+        //}
         #region-------------------Converter-------------------------------
         private long ConvertMillisecondsToMinutes(double milliseconds)
         {

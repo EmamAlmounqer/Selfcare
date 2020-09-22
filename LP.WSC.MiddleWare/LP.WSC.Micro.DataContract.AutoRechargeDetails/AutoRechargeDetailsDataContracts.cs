@@ -34,12 +34,12 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
         public bool? TopUpPlanAmount { set; get; }
         [DataMember]
         public int PaymentMethodId { set; get; }
-    //    [DataMember]
-    //    public decimal BonusPercentage { set; get; }
-    //    [DataMember]
-    //    public bool isBonusSet { set; get; }
-    //    [DataMember]
-    //    public int BonusThresholdValue { set; get; }
+        [DataMember]
+        public decimal BonusPercentage { set; get; }
+        [DataMember]
+        public bool isBonusSet { set; get; }
+        [DataMember]
+        public int BonusThresholdValue { set; get; }
     }
 
     [Serializable]

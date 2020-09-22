@@ -13,7 +13,7 @@ namespace LP.WSC.Micro.GetPackagesPricing.API
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
 
-        public GetPackagesData GetPackagesPricing(string MSISDN)
+        public GetPackagesData GetPackagesPricing(string MSISDN,bool isIncludePromotion)
         {
             GetPackagesData Response = new GetPackagesData();
 
@@ -28,7 +28,7 @@ namespace LP.WSC.Micro.GetPackagesPricing.API
             if (!string.IsNullOrEmpty(MSISDN))
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
 
-            Response = PackagesPricingObj.GetPackagesPricing(MSISDN, RegId, out responseCode);
+            Response = PackagesPricingObj.GetPackagesPricing(MSISDN, RegId, isIncludePromotion, out responseCode);
             if (Response != null)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

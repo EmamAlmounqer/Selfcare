@@ -261,6 +261,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [DataMember]
         public bool IsPromoCode { set; get; }
 
+        [DataMember] public string PromotionCode { get; set; }
+
 
     }
 

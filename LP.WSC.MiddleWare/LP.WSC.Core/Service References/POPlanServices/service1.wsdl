@@ -509,6 +509,15 @@
   <wsdl:message name="IPlanService_GetContentSubscriptionStatus_SRECustomerInfoFault_FaultMessage">
     <wsdl:part xmlns:q54="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" name="detail" element="q54:SRECustomerInfo" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_GetNextRenewablePlansPriceWithOptions_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNextRenewablePlansPriceWithOptions" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetNextRenewablePlansPriceWithOptions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNextRenewablePlansPriceWithOptionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetNextRenewablePlansPriceWithOptions_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q55="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q55:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -785,6 +794,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetContentSubscriptionStatus" message="tns:IPlanService_GetContentSubscriptionStatus_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetContentSubscriptionStatusResponse" message="tns:IPlanService_GetContentSubscriptionStatus_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetContentSubscriptionStatusSRECustomerInfoFault" name="SRECustomerInfoFault" message="tns:IPlanService_GetContentSubscriptionStatus_SRECustomerInfoFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNextRenewablePlansPriceWithOptions">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithOptions" message="tns:IPlanService_GetNextRenewablePlansPriceWithOptions_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithOptionsResponse" message="tns:IPlanService_GetNextRenewablePlansPriceWithOptions_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithOptionsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetNextRenewablePlansPriceWithOptions_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -1448,6 +1462,18 @@
       </wsdl:output>
       <wsdl:fault name="SRECustomerInfoFault">
         <soap12:fault use="literal" name="SRECustomerInfoFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetNextRenewablePlansPriceWithOptions">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithOptions" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
   </wsdl:binding>

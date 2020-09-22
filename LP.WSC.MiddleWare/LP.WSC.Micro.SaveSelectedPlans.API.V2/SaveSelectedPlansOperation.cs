@@ -10,13 +10,14 @@ using RestSharp;
 using LP.WSC.Micro.DataContract.Extras;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.DataAccess;
+using LP.WSC.Core.Utilites;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API
 {
     public class SaveSelectedPlansOperation : OperationBase
     {
         private static string _summaryAPIURL = ConfigurationManager.AppSettings["SummaryAPIURL"];
-        public SaveSelectedPlanResponse SaveSelectedPlans(string selectedSubscriptionTypeIDs ,string PromotionIDs)
+        public SaveSelectedPlanResponse SaveSelectedPlans(string selectedSubscriptionTypeIDs, string PromotionCodes)
         {
             SaveSelectedPlanResponse Response = new SaveSelectedPlanResponse();
 
@@ -30,7 +31,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
             SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
             int responseCode = -1;
-            Response = SaveSelectedPlansObj.SaveUserSelectedPlans(RegID, selectedSubscriptionTypeIDs, PromotionIDs, out responseCode);
+            Response = SaveSelectedPlansObj.SaveUserSelectedPlans(RegID, selectedSubscriptionTypeIDs, PromotionCodes, out responseCode);
             if (Response != null && responseCode == 0)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -86,51 +87,51 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             return Response;
         }
 
-        public SavedPlanResponse GetSavedPlans()
-        {
-            SavedPlanResponse Response = new SavedPlanResponse();
+        //public SavedPlanResponse GetSavedPlans()
+        //{
+        //    SavedPlanResponse Response = new SavedPlanResponse();
 
-            int RegID = 0;
-            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
-            {
-                RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            }
-            //else
-            //{
-            //    Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-            //    return Response;
-            //}
-
-
-            SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
-            int responseCode = -1;
-            // bool isPlansPaid;
-            Response.SavePlans = SaveSelectedPlansObj.GetSavedPlans(RegID, out responseCode);
-
-            if (Response != null && responseCode == 0)
-            {
-
-                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                return Response;
-            }
-            else if (responseCode == -1)
-            {
-                Response.Response = (new ValidationMsg())[ResponseCode.Nosavedplanforthisuser].Result;
-                return Response;
-            }
-            if (responseCode == 3)
-            {
-                Response.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
-                return Response;
-            }
-            else
-            {
-                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                return Response;
-            }
+        //    int RegID = 0;
+        //    if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+        //    {
+        //        RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+        //    }
+        //    //else
+        //    //{
+        //    //    Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+        //    //    return Response;
+        //    //}
 
 
-        }
+        //    SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
+        //    int responseCode = -1;
+        //    // bool isPlansPaid;
+        //    Response.SavePlans = SaveSelectedPlansObj.GetSavedPlans(RegID, out responseCode);
+
+        //    if (Response != null && responseCode == 0)
+        //    {
+
+        //        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //        return Response;
+        //    }
+        //    else if (responseCode == -1)
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.Nosavedplanforthisuser].Result;
+        //        return Response;
+        //    }
+        //    if (responseCode == 3)
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
+        //        return Response;
+        //    }
+        //    else
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+        //        return Response;
+        //    }
+
+
+        //}
 
         public ConfirmationResponse Confirmation(bool isIncludePromotion)
         {
@@ -313,7 +314,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
         }
 
-        public PlanSubscriptionResponse Subscription(string MSISDN, int PlanID)
+        public PlanSubscriptionResponse Subscription(string MSISDN, int PlanID, string PromotionCodes)
         {
             ResultCode result = new ResultCode();
             try
@@ -330,21 +331,44 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     {
                         return new PlanSubscriptionResponse { Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result };
                     }
+                    List<PromotionRequest> promotionRequest = new List<PromotionRequest>();
+                    if (PromotionCodes != null)
+                    {
+                        List<string> promolist = PromotionCodes.ToStringList();
+                        foreach (string promo in promolist)
+                        {
+                            string[] strList = promo.Split('_');
+
+                            List<string> PromoDetailsList = new List<string>();
+                            for (int i = 0; i < strList.Length; i++)
+                            {
+                                PromoDetailsList.Add(strList[i].Trim());
+                            }
+                            PromotionRequest promoRequest = new PromotionRequest();
+                            promoRequest.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                            promoRequest.PluginCode = PromoDetailsList[1];
+                            promotionRequest.Add(promoRequest);
+                        }
+
+                    }
+
+
+
                     using (POPlanServices Client = new POPlanServices())
                     {
-                        payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { PlanID } }, out result);
+                        payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { PlanID }, Promotions = promotionRequest }, out result);
                     }
 
                     if (result.ErrorCode == "000")
                     {
                         //if (payments != null && payments.Count > 0)
                         //{
-                            foreach (PaymentHistory payment in payments)
-                            {
-                                response.Payments.Add(new PaymemtMethod { Amount = payment.PaidAmount, PaymentMethod = payment.PaymentMethod.ToString() });
-                            }
+                        foreach (PaymentHistory payment in payments)
+                        {
+                            response.Payments.Add(new PaymemtMethod { Amount = payment.PaidAmount, PaymentMethod = payment.PaymentMethod.ToString() });
+                        }
 
-                            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         //}
                         //else
                         //{
@@ -468,7 +492,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             _cartItemsCountResponse.CartItemsCount = 0;
             try
             {
-                ConfirmationResponse response = Confirmation();
+                ConfirmationResponse response = Confirmation(false);
                 _cartItemsCountResponse.CartItemsCount += response.isPlanPaid ? 0 : 1;
                 _cartItemsCountResponse.CartItemsCount += response.Extras.Where(e => e.Ispaid = false).Count();
             }

@@ -287,8 +287,10 @@ namespace LP.WSC.Micro.ExternalApis
                                     promo.PromotionDetails.Add("MSISDN", refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber);
                                     SavedPlanResponseObj.Promotion = new List<Promotion>();
                                     SavedPlanResponseObj.Promotion.Add(promo);
-                                    if (saveplan.PromotionIDs != null)
-                                        SavedPlanResponseObj.PromotionIDs = saveplan.PromotionIDs;
+
+                                    //if (saveplan.PromotionIDs != null)
+                                    //    SavedPlanResponseObj.PromotionIDs = saveplan.PromotionIDs;
+
                                     //SavedPlanResponseObj.Promotion.PromotionDetails.Add("Email", refererCustomerDetails.Email);
                                     //SavedPlanResponseObj.Promotion.PromotionDetails.Add("MSISDN", refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber);
                                 }

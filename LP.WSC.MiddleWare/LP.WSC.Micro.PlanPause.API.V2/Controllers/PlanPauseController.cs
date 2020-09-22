@@ -327,10 +327,10 @@ namespace LP.WSC.Micro.PlanPause.API.V2.Controllers
 
         [Route("Resume")]
         [HttpPost]
-        public ResumePausedPlanResponse Resume(string planIDs, string MSISDN , string PromotionIDs)
+        public ResumePausedPlanResponse Resume(string planIDs, string MSISDN , string PromotionCodes)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "planIDs", planIDs }, { "MSISDN", MSISDN },{ "PromotionIDs", PromotionIDs } };
+            var param = new Dictionary<string, object> { { "planIDs", planIDs }, { "MSISDN", MSISDN },{ "PromotionIDs", PromotionCodes } };
 
             ResumePausedPlanResponse returnParam = new ResumePausedPlanResponse();
             WebAPIResponse faildresponse;
@@ -341,7 +341,7 @@ namespace LP.WSC.Micro.PlanPause.API.V2.Controllers
                 {
                     using (PlanPauseOperation opration = new PlanPauseOperation())
                     {
-                        returnParam = opration.ResumePausedPlan(planIDs, MSISDN, PromotionIDs);
+                        returnParam = opration.ResumePausedPlan(planIDs, MSISDN, PromotionCodes);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ResumePausedPlan");
                       

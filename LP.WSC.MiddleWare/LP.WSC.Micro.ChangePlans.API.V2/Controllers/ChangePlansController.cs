@@ -21,12 +21,12 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
     {
         [Route("Plan")]
         [HttpPost]
-        public ChangePlanResponse Plan(string MSISDN, string newID, string PromotionIDs)
+        public ChangePlanResponse Plan(string MSISDN, string newID, string PromotionCodes)
         {
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
             param.Add("ID", newID);
-            param.Add("PromotionIDs", PromotionIDs);
+            param.Add("PromotionIDs", PromotionCodes);
 
             var outParam = new Dictionary<string, object>();
             ChangePlanResponse boolResult = new ChangePlanResponse();
@@ -38,7 +38,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                     using (ChangePlansOperation subscribePlansOperation = new ChangePlansOperation())
                     {
 
-                        boolResult = subscribePlansOperation.ChangePlan(MSISDN, newID, PromotionIDs);
+                        boolResult = subscribePlansOperation.ChangePlan(MSISDN, newID, PromotionCodes);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "ChangePlan");
                         boolResult.Response.Code = 8;
@@ -296,11 +296,11 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
 
         [Route("UpgradePlan")]
         [HttpPost]
-        public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds, string PromotionIDs)
+        public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds, string PromotionCodes)
         {
             var param = new Dictionary<string, object>();
             param.Add("DistinationPlandIds", DistinationPlanIds);
-            param.Add("PromotionIDs", PromotionIDs);
+            param.Add("PromotionIDs", PromotionCodes);
             var outParam = new Dictionary<string, object>();
             PlanUpgrade boolResult = new PlanUpgrade();
             WebAPIResponse faildresponse;
@@ -311,7 +311,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                     using (ChangePlansOperation subscribePlansOperation = new ChangePlansOperation())
                     {
 
-                        boolResult = subscribePlansOperation.UpgradePlan(MSISDN, DistinationPlanIds, PromotionIDs);
+                        boolResult = subscribePlansOperation.UpgradePlan(MSISDN, DistinationPlanIds, PromotionCodes);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "PlanUpgradeCost");
                         boolResult.Response.Code = 8;
@@ -381,10 +381,10 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
 
         [Route("ReNewNow")]
         [HttpPost]
-        public RenewNow ReNewNow(string MSISDN, string PromotionIDs)
+        public RenewNow ReNewNow(string MSISDN, string PromotionCodes)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN },{ "PromotionCodes", PromotionCodes } };
             RenewNow returnParam = new RenewNow();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -393,7 +393,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                 {
                     using (ChangePlansOperation opration = new ChangePlansOperation())
                     {
-                        returnParam = opration.ReNewNow(MSISDN,  PromotionIDs);
+                        returnParam = opration.ReNewNow(MSISDN, PromotionCodes);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RenewNow");
                         //return returnParam;

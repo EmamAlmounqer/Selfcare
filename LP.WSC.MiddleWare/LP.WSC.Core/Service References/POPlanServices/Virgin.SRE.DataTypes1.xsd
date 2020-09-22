@@ -271,6 +271,8 @@
       <xs:element minOccurs="0" name="Commitment" type="xs:int" />
       <xs:element minOccurs="0" name="Duration" type="xs:double" />
       <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="IsOptional" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsSelected" type="xs:boolean" />
       <xs:element minOccurs="0" name="PromotionDuration" type="xs:int" />
       <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
@@ -300,6 +302,7 @@
       <xs:enumeration value="LastRenew" />
       <xs:enumeration value="Immediate" />
       <xs:enumeration value="Expired" />
+      <xs:enumeration value="InActive" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="ScheduledCustomerPromotionType" nillable="true" type="tns:ScheduledCustomerPromotionType" />
@@ -831,6 +834,7 @@
       <xs:element minOccurs="0" name="IsActive" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsTrialService" type="xs:boolean" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="NotificationName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PackCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Promotions" nillable="true" type="tns:ArrayOfPromotionBenefit" />
       <xs:element minOccurs="0" name="ProviderCode" nillable="true" type="xs:string" />

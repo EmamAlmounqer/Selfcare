@@ -531,7 +531,9 @@ namespace LP.WSC.Micro.Activation.V2.API
             }
             using (WSCEntities db = new WSCEntities())
             {
+                
                 Booked_Numbers MSISDNDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) /*&& x.BookingStatus == 0)*/ /*&& x.BookingExpiryDate > DateTime.Now*/);
+                UserSelectedPlan userplanIds = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == MSISDNDetails.RegId);
                 if (MSISDNDetails != null)
                 {
 
@@ -547,9 +549,9 @@ namespace LP.WSC.Micro.Activation.V2.API
 
                         if (GetSIMResult.IsESIM == true)
                         {
-                            UserSelectedPlan userplanIds = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == MSISDNDetails.RegId);
+                            
 
-                            if (userplanIds != null)
+                            if (userplanIds != null && MSISDNDetails!=null)
                             {
                                 int prodactcode = 0;
                                 if (MSISDNDetails.ProductCode != null) prodactcode = Convert.ToInt32(MSISDNDetails.ProductCode);
@@ -561,7 +563,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                                     price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = prodactcode } }, out resultCode);
                                     if (price.Promotions != null)
                                     {
-                                        var Promotion = price.Promotions.ToList();
+                                        var Promotion = price.Promotions.Where(x => x.PromotionDTO != null).ToList();
                                         PromotionBenefit esimPromo = Promotion.FirstOrDefault(x => x.PromotionDTO.Type == "FreeSim" && x.PromotionDTO.Value == "eSIM");
                                         if (esimPromo != null)
                                         {
@@ -585,6 +587,28 @@ namespace LP.WSC.Micro.Activation.V2.API
                         GetSIMResult.IMSI = null;
                         GetSIMResult.IsESIM = false;
                         GetSIMResult.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]);
+                        if (userplanIds != null&&MSISDNDetails != null)
+                        {
+                            int prodactcode = 0;
+                            if (MSISDNDetails.ProductCode != null) prodactcode = Convert.ToInt32(MSISDNDetails.ProductCode);
+                            else prodactcode = Convert.ToInt32(MSISDNDetails.Registration.ProductCode);
+
+                            List<int> ListIDs = userplanIds.SubscriptionTypeIDs.ToIntegerList();
+                            using (POPlanServices Client = new POPlanServices())
+                            {
+                                price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = prodactcode } }, out resultCode);
+                                if (price.Promotions != null)
+                                {
+                                    var Promotion = price.Promotions.Where(x=>x.PromotionDTO!=null).ToList();
+                                    PromotionBenefit esimPromo = Promotion.FirstOrDefault(x => x.PromotionDTO.Type == "FreeSim" && x.PromotionDTO.Value == "eSIM");
+                                    if (esimPromo != null)
+                                    {
+                                        GetSIMResult.promotedEsim = true;
+                                        GetSIMResult.PlanName = esimPromo.PromotionDTO.Type;
+                                    }
+                                }
+                            }
+                        }
                         GetSIMResult.promotedEsim = false;
                         GetSIMResult.IsQSA = false;
                         GetSIMResult.PlanName = string.Empty;

@@ -30,8 +30,9 @@ namespace LP.WSC.Micro.ChangePlans.API
         /// <param name="result"></param>
         /// <param name="code"></param>
         /// <returns></returns>
-        public List<PaymentMethod> ChangePlan(string MSISDN, string newID,string PromotionIDs, int regID, out Core.POPlanServices.ResultCode result, out int code)
+        public List<PaymentMethod> ChangePlan(string MSISDN, string newID, string PromotionCodes, int regID, out Core.POPlanServices.ResultCode result, out int code)
         {
+
             CustomerSubscriptionInfo customerPlanInfo = new CustomerSubscriptionInfo();
             if (string.IsNullOrEmpty(newID) || newID.StartsWith(",") || !(Regex.Match(newID.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(newID.Trim(), @"([0-9]){1}$").Success))
             {
@@ -53,7 +54,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             List<PaymentMethod> PaymentMethodobj;
             using (WSCEntities db = new WSCEntities())
             {
-                
+
                 //var usercrdit = db.UserCreditCard.FirstOrDefault(x => x.RegID == regID && x.IsActive && x.PaymentType == 1);
                 //if (usercrdit != null)
                 //{
@@ -61,9 +62,33 @@ namespace LP.WSC.Micro.ChangePlans.API
 
                 using (POPlanServices Client = new POPlanServices())
                 {
+                    List<PromotionRequest> promotionRequest = new List<PromotionRequest>();
+                   
                     // code to fix IOT to be removed later -- Adham 
                     List<int> servicesList = newID.ToIntegerList();
-                    List<int> promotionIDs = PromotionIDs.ToIntegerList();
+                    List<int> promotionIDs = new List<int>();
+                    if (PromotionCodes != null)
+                    {
+                        List<string> promolist = PromotionCodes.ToStringList();
+                        foreach (string promo in promolist)
+                        {
+                            string[] strList = promo.Split('_');
+
+                            List<string> PromoDetailsList = new List<string>();
+                            for (int i = 0; i < strList.Length; i++)
+                            {
+                                PromoDetailsList.Add(strList[i].Trim());
+                            }
+                            PromotionRequest promoRequest = new PromotionRequest();
+                            promoRequest.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                            promoRequest.PluginCode = PromoDetailsList[1];
+                            promotionRequest.Add(promoRequest);
+                        }
+
+                    }
+
+
+
                     List<Service> services = Client.GetServices(new ServiceRequest { ProductCode = int.Parse(bookedNumber.ProductCode), ServiceTypes = new List<int> { (int)eServiceType.SERVICE_CHARGE } }, out resultCode);
                     foreach (Service service in services)
                     {
@@ -74,22 +99,19 @@ namespace LP.WSC.Micro.ChangePlans.API
                     //if (isEligibleChangePlan(usercrdit.CreditID, newID, MSISDN, regID))
                     //{
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                    customerPlanInfo= Client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                    if(customerPlanInfo.CustomerServices.Select(x=>x.ServiceChargingType).FirstOrDefault() == eServiceChargingType.PAYG)
+                    customerPlanInfo = Client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                    if (customerPlanInfo.CustomerServices.Select(x => x.ServiceChargingType).FirstOrDefault() == eServiceChargingType.PAYG)
                     {
-                       Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Subscribe, CustomerInfo = new SRECustomerInfo { Email = bookedNumber.Registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCodeByMSISDN(regID,MSISDN) }, ServiceIds = servicesList,Promotion=new PromotionRequest {PromotionId= promotionIDs.FirstOrDefault() }  }, out resultCode);
+                        Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.Subscribe, CustomerInfo = new SRECustomerInfo { Email = bookedNumber.Registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCodeByMSISDN(regID, MSISDN) }, ServiceIds = servicesList, Promotions = promotionRequest ?? new List<PromotionRequest>() }, out resultCode);
                     }
                     else
                     {
-                        PromotionRequest promotion = new PromotionRequest
-                        {
-                            PromotionId = promotionIDs.FirstOrDefault()
-                        };
-                        Client.ChangeNextPlans(MSISDN, servicesList, null, Client.GetProductCodeByMSISDN(regID, MSISDN), 0, promotion , out resultCode);
-                    }
-                    
 
-                   
+                        Client.ChangeNextPlans(MSISDN, servicesList, null, Client.GetProductCodeByMSISDN(regID, MSISDN), 0, promotionRequest, out resultCode);
+                    }
+
+
+
                     //Client.Subscribe(new SubscribeRequest() { ms})
                     //Client.ForceRetryActivateServicesAsync(MSISDN, usercrdit.CreditID);
                     //}
@@ -155,7 +177,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                    () =>
                    {
 
-                       availableServices = client.GetServices(new ServiceRequest { ProductCode = client.GetProductCodeByMSISDN(regID,MSISDN) }, out resultCode);
+                       availableServices = client.GetServices(new ServiceRequest { ProductCode = client.GetProductCodeByMSISDN(regID, MSISDN) }, out resultCode);
                        getPackagesPricing = GetPackagesPricing(regID);
                    });
 
@@ -239,7 +261,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             {
 
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                planPrice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCodeByMSISDN(regId, MSISDN) },ProcessAction= eProcessAction.Renew }, out resultCode);
+                planPrice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCodeByMSISDN(regId, MSISDN) }, ProcessAction = eProcessAction.Renew }, out resultCode);
                 planRefund = Client.GetPlanRefund(MSISDN, out resultCode);
             }
             result = resultCode;
@@ -304,7 +326,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             return booResult;
         }
 
-        public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds, string PromotionIDs, int regId, out Core.POPlanServices.ResultCode result, out int code)
+        public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds, string PromotionCodes, int regId, out Core.POPlanServices.ResultCode result, out int code)
         {
             PlanUpgrade result1 = new PlanUpgrade();
 
@@ -316,7 +338,32 @@ namespace LP.WSC.Micro.ChangePlans.API
 
             }
             List<int> ListIDs = DistinationPlanIds.ToIntegerList();
-            List<int> promotionIDs = PromotionIDs.ToIntegerList();
+            List<PromotionRequest> promotionRequest = new List<PromotionRequest>();
+
+
+
+            List<int> promotionIDs = new List<int>();
+            if (PromotionCodes != null)
+            {
+                List<string> promolist = PromotionCodes.ToStringList();
+                foreach (string promo in promolist)
+                {
+                    string[] strList = promo.Split('_');
+
+                    List<string> PromoDetailsList = new List<string>();
+                    for (int i = 0; i < strList.Length; i++)
+                    {
+                        PromoDetailsList.Add(strList[i].Trim());
+                    }
+                    PromotionRequest promoRequest = new PromotionRequest();
+                    promoRequest.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                    promoRequest.PluginCode = PromoDetailsList[1];
+                    promotionRequest.Add(promoRequest);
+                }
+
+            }
+
+
             ListIDs = ListIDs.Distinct().ToList();
             ListIDs = ListIDs.Where(p => p != -1 && p != 0).ToList();
             Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
@@ -327,8 +374,8 @@ namespace LP.WSC.Micro.ChangePlans.API
                 {
 
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                    PromotionRequest promotion = new PromotionRequest { PromotionId = promotionIDs.FirstOrDefault() };
-                    Client.ChangePlanNowWithRefund(MSISDN, ListIDs, Client.GetProductCodeByMSISDN(regId, MSISDN), promotion, out resultCode);
+                   
+                    Client.ChangePlanNowWithRefund(MSISDN, ListIDs, Client.GetProductCodeByMSISDN(regId, MSISDN), promotionRequest, out resultCode);
 
                 }
                 result = resultCode;

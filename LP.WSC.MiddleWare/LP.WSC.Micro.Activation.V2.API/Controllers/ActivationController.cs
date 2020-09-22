@@ -472,7 +472,7 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
                     {
                         returnParam = activationOperation.Modules(IncludeCustomerData);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "modules");
+                        audit.NotifyOutputParameters(outParam, "", "modulesv2");
                     }
                 }
                 catch (FaultException ex)

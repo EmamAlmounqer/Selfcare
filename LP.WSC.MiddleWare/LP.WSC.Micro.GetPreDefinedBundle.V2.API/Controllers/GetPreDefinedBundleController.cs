@@ -81,7 +81,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v2.API.Controllers
 
         [Route("PreDefined")]
         [HttpGet]
-        public GetPreDefinedBundlesByProductCodeResponse PreDefined(string productCodes,string MSISDN /*, string zonesIds*/)
+        public GetPreDefinedBundlesByProductCodeResponse PreDefined(string productCodes,string MSISDN , bool? isIncludePromotion = false)
         {
             var param = new Dictionary<string, object>();
 

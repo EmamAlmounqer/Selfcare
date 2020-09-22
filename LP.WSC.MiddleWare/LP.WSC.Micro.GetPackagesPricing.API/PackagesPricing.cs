@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.GetPackagesPricing.API
         /// <param name="MSISDN">971585003220</param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public GetPackagesData GetPackagesPricing(string MSISDN, int regId, out string responseCode)
+        public GetPackagesData GetPackagesPricing(string MSISDN, int regId, bool isIncludePromotion, out string responseCode)
         {
             GetPackagesData result = new GetPackagesData();
             responseCode = "-1";
@@ -30,7 +30,7 @@ namespace LP.WSC.Micro.GetPackagesPricing.API
             {
                 List<PlanPrice> packagePriceTables;
                 ResultCode Result;
-                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regId), out Result);
+                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regId), isIncludePromotion, out Result);
                 if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
                     result.PackagesPricingTable = new List<PackagesPricingTable>();
@@ -38,6 +38,7 @@ namespace LP.WSC.Micro.GetPackagesPricing.API
                     foreach (PlanPrice item in packagePriceTables)
                     {
                         List<PromotionDTO> lstPromotionDTOs = item.Promotions.Where(p => p.PromotionDTO != null).Select(x => x.PromotionDTO).ToList();
+                        List<PromotionBenefit> lstPromotion = item.Promotions.Where(p => p.PromotionDTO != null).ToList();
                         result.PackagesPricingTable.Add(new PackagesPricingTable()
                         {
                             Plans = item.ServiceIds,
@@ -49,11 +50,13 @@ namespace LP.WSC.Micro.GetPackagesPricing.API
                             Promotions = lstPromotionDTOs.Select(promo => new PackagePromotion()
                             {
                                 Value = promo.Value.Replace("_", "-"),
-                                Type = promo.Type
-                            }).ToList()
-
+                                Type = promo.Type,
+                                PromotionCode=item.Promotions.FirstOrDefault(x=> x.PromotionDTO != null && x.PromotionDTO.Value == promo.Value).PromotionId.ToString()+"_"+ item.Promotions.FirstOrDefault(x => x.PromotionDTO != null && x.PromotionDTO.Value == promo.Value).PluginCode
+                            }).ToList(),
+                            
                         });
 
+                      
                         //List<PromotionDTO> lstPromotionDTOs = planPrice.Promotions.Where(p => p.PromotionDTO != null).Select(x => x.PromotionDTO).ToList();
 
                         //if (lstPromotionDTOs != null && lstPromotionDTOs.Count > 0)

@@ -39,6 +39,7 @@ namespace LP.WSC.Micro.Product.API
             Product Product = new Product();
             return new GetProductListResponse
             {
+
                 Response = (new ValidationMsg())[ResponseCode.Success].Result,
                 ListProduct = Product.SelectProduct(customerDetails)
             };

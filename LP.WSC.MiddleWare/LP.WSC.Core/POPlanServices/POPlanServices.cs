@@ -334,7 +334,7 @@ namespace LP.WSC.Core.POPlanServices
             return paymentHistory;
         }
 
-        public List<PlanPrice> GetPackagePriceList(int ProductCode, out ResultCode resultCode)
+        public List<PlanPrice> GetPackagePriceList(int ProductCode,bool isIncludePromotion, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             List<PlanPrice> planPrice = new List<PlanPrice>();
@@ -342,7 +342,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    planPrice = client.GetPackagePriceList(ProductCode,true);
+                    planPrice = client.GetPackagePriceList(ProductCode, isIncludePromotion);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -364,7 +364,7 @@ namespace LP.WSC.Core.POPlanServices
             throw new NotImplementedException();
         }
 
-        public void ChangeNextPlans(string MSISDN, List<int> serviceIds, DateTime? changeDate, int productCode, int packageTypeId,PromotionRequest promotion, out ResultCode resultCode)
+        public void ChangeNextPlans(string MSISDN, List<int> serviceIds, DateTime? changeDate, int productCode, int packageTypeId, List<PromotionRequest> promotions, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             List<PlanPrice> planPrice = new List<PlanPrice>();
@@ -372,8 +372,8 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    List<PromotionRequest> listOfPromtions = new List<PromotionRequest>();
-                    client.ChangeNextPlans(MSISDN, serviceIds, changeDate, productCode, packageTypeId , listOfPromtions);
+                   
+                    client.ChangeNextPlans(MSISDN, serviceIds, changeDate, productCode, packageTypeId , promotions);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -909,7 +909,7 @@ namespace LP.WSC.Core.POPlanServices
             }
             return false;
         }
-        public void ChangePlanNowWithRefund(string MSISDN, List<int> serviceIds, int productCode,PromotionRequest promotion, out ResultCode resultCode)
+        public void ChangePlanNowWithRefund(string MSISDN, List<int> serviceIds, int productCode, List<PromotionRequest> promotions, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
@@ -917,8 +917,8 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    List<PromotionRequest> listOfPromtions = new List<PromotionRequest>();
-                    client.ChangePlanNowWithRefund(MSISDN, serviceIds, productCode, listOfPromtions);
+                   
+                    client.ChangePlanNowWithRefund(MSISDN, serviceIds, productCode, promotions);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1319,6 +1319,7 @@ namespace LP.WSC.Core.POPlanServices
                     return _earlyRenew;
                 }
             }
+
             catch (FaultException<ResultCode> ex)
             {
                 resultCode = ex.Detail;
@@ -1439,7 +1440,31 @@ namespace LP.WSC.Core.POPlanServices
             return results;
         }
 
-
+        public LP.WSC.Core.POPlanServices.PlanPrice GetNextRenewablePlansPriceWithOptions(string MSISDN,bool includeExpiredPromotions, bool includeInActivePromotions, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            LP.WSC.Core.POPlanServices.PlanPrice results = new LP.WSC.Core.POPlanServices.PlanPrice();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    results = client.GetNextRenewablePlansPriceWithOptions(MSISDN, includeExpiredPromotions, includeInActivePromotions);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetNextRenewablePlansPriceWithExpiredPromotions", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetNextRenewablePlansPriceWithExpiredPromotions", "", ex);
+            }
+            return results;
+        }
+        
 
         public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature> GetProductFeaturesTree(int ProductCode)
         {

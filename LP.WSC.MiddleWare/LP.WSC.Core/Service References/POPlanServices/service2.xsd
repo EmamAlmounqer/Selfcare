@@ -827,4 +827,20 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="GetNextRenewablePlansPriceWithOptions">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="includeExpiredPromotions" type="xs:boolean" />
+        <xs:element minOccurs="0" name="includeInActivePromotions" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetNextRenewablePlansPriceWithOptionsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q69="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetNextRenewablePlansPriceWithOptionsResult" nillable="true" type="q69:PlanPrice" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
 </xs:schema>

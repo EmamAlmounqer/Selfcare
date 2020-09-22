@@ -40,5 +40,6 @@ namespace LP.WSC.Micro.DataContract.GetPackagesPricing
     {
         [DataMember] public string Type { get; set; }
         [DataMember] public string Value { get; set; }
+        [DataMember] public string PromotionCode { get; set; }
     }
 }

@@ -97,6 +97,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal promotionDuration { get; set; }
         [DataMember]
         public string PromotionExpiryDate { get; set; }
+        [DataMember]
+        public string PromotionCode { get; set; }
 
     }
     [Serializable]
@@ -279,6 +281,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string PackName { get; set; }
         [DataMember]
+        public string PromotionCode { get; set; }
+        [DataMember]
         public NextPlansRenewalDetails NextPlansRenewalDetails { get; set; }
 
 
@@ -440,6 +444,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     {
         [DataMember] public string Type { get; set; }
         [DataMember] public string Value { get; set; }
+        [DataMember] public string PromotionCode { get; set; }
+        
     }
     [Serializable]
     [DataContract]

@@ -29,7 +29,7 @@ namespace LP.WSC.Micro.CheckEmail.API
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
-
+        private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
 
         APIResponse APIResultResponse = null;
         public CheckEmailResponse CheckEmail(string email)
@@ -39,7 +39,7 @@ namespace LP.WSC.Micro.CheckEmail.API
             string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") /*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
             CheckEmailResponse checkemailresp = new CheckEmailResponse()
             {
-               Response = (new ValidationMsg())[ResponseCode.Success].Result
+                Response = (new ValidationMsg())[ResponseCode.Success].Result
             };
             ResponseResult status = null;
             RegexUtilities regUtil = new RegexUtilities();
@@ -78,19 +78,19 @@ namespace LP.WSC.Micro.CheckEmail.API
                     {
                         status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                     }
-                    //else if (db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination))&& !(db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.ProductCode=="1")))
-                    //{
-                    //    List<Booked_Numbers> UserBookedNumber = db.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
-                    //    if(!(UserBookedNumber.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit /*&& (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)*/))))
-                    //    status = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
+                    else if (db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.Termination)) && !(db.Booked_Numbers.Any(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.ProductCode == "1")))
+                    {
+                        List<Booked_Numbers> UserBookedNumber = db.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
+                        if (!(UserBookedNumber.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit /*&& (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)*/))))
+                            status = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
 
-                    //    else if(UserBookedNumber.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit /*&& (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)*/)))
-                    //    {
-                    //        status = (new ValidationMsg())[ResponseCode.PrimayTermienatedAndhadAnotherActiveNumber].Result;
-                    //    }
-                    //}
+                        else if (UserBookedNumber.Any(y => y.RegId == user.ID && (y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit /*&& (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)*/)))
+                        {
+                            status = (new ValidationMsg())[ResponseCode.PrimayTermienatedAndhadAnotherActiveNumber].Result;
+                        }
+                    }
                     else if (!string.IsNullOrEmpty(user.Password))
-                    
+
                     {
                         status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
                     }
@@ -134,21 +134,21 @@ namespace LP.WSC.Micro.CheckEmail.API
                     {
                         status = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
                     }
-                    else if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
-                    {
-                        if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
-                        {
-                            status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
-                        }
-                        else
-                        {
-                            status = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
-                        }
-                    }
-                    else
+                    //else if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
+                    //{
+                    if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
                     {
                         status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                     }
+                    else
+                    {
+                        status = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                    }
+                    //}
+                    //else
+                    //{
+                    //    status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                    //}
 
 
                 }
@@ -161,18 +161,19 @@ namespace LP.WSC.Micro.CheckEmail.API
 
         private void VerifiEmailAddress(string email)
         {
-            if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
+            using (WSCEntities db = new WSCEntities())
             {
-                using (WSCEntities db = new WSCEntities())
-                {
-                    DateTime verificationAcceptedDate = DateTime.Now.AddDays(int.Parse(ConfigurationManager.AppSettings["VerificationExpiery"]) * -1);
-                    HippoVerifiedEmails VerifiedEmail = db.HippoVerifiedEmails.Where(h => h.Email.ToLower() == email.ToLower() && h.VerificationDate >= verificationAcceptedDate).OrderByDescending(h => h.VerificationDate).FirstOrDefault();
+                DateTime verificationAcceptedDate = DateTime.Now.AddDays(int.Parse(ConfigurationManager.AppSettings["VerificationExpiery"]) * -1);
+                HippoVerifiedEmails VerifiedEmail = db.HippoVerifiedEmails.Where(h => h.Email.ToLower() == email.ToLower() && h.VerificationDate >= verificationAcceptedDate).OrderByDescending(h => h.VerificationDate).FirstOrDefault();
 
-                    APIResultResponse = new APIResponse();
-                    if (VerifiedEmail == null)
+                APIResultResponse = new APIResponse();
+                if (VerifiedEmail == null)
+                {
+                    if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
                     {
                         var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
                         var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
                         WebResponse webResponse = null;
 
                         try
@@ -205,9 +206,54 @@ namespace LP.WSC.Micro.CheckEmail.API
                     }
                     else
                     {
+                        var requestUrl = string.Format("{0}?email={1}", Internal_APIURl, email);
+                        var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
 
-                        APIResultResponse.result = "success";
+                        String username = ConfigurationManager.AppSettings["InternalEmailCheck_UserName"];
+                        String password = ConfigurationManager.AppSettings["InternalEmailCheck_Password"];
+                        String encoded = System.Convert.ToBase64String(System.Text.Encoding.GetEncoding("ISO-8859-1").GetBytes(username + ":" + password));
+                        myRequest.Headers.Add("Authorization", "Basic " + encoded);
+
+                        HttpWebResponse webResponse = null;
+
+                        try
+                        {
+                            webResponse = (HttpWebResponse)myRequest.GetResponse();
+
+                            if (webResponse.StatusCode == HttpStatusCode.OK)
+                            {
+                                APIResultResponse.result = "success";
+                            }
+                            //using (var reader = new StreamReader(webResponse.GetResponseStream()))
+                            //{
+                            //    dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
+                            //    APIResultResponse.result = result["result"];
+                            //    if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                            //    {
+                            //        db.HippoVerifiedEmails.Add(new HippoVerifiedEmails { Email = email, VerificationDate = DateTime.Now });
+                            //        db.SaveChanges();
+                            //    }
+                            //}
+                        }
+                        catch (Exception exception)
+                        {
+                            APIResultResponse.result = "failed";
+                            LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                            LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + Internal_APIURl, "Email : " + email);
+                        }
+                        finally
+                        {
+                            if (webResponse != null)
+                            {
+                                webResponse.Dispose();
+                            }
+                        }
                     }
+                }
+                else
+                {
+
+                    APIResultResponse.result = "success";
                 }
             }
         }
@@ -358,7 +404,7 @@ namespace LP.WSC.Micro.CheckEmail.API
             CheckCredentialsResponse Results = new CheckCredentialsResponse();
             using (WSCEntities db = new WSCEntities())
             {
-                Registration UserDetails = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) ).FirstOrDefault();
+                Registration UserDetails = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
                 if (UserDetails != null)
                 {
                     if ((string.IsNullOrWhiteSpace(UserDetails.Password)))
@@ -392,7 +438,7 @@ namespace LP.WSC.Micro.CheckEmail.API
             MSISDNByIMSIResponse result = new MSISDNByIMSIResponse();
             NobillCommunicator.VMNobillAPIs.SubscribtionData customerDetails = new NobillCommunicator.VMNobillAPIs.SubscribtionData();
             int getAccountDetailsRespomse = NobillCustomerDetails.GetSubscribtionDataByImsi(IMSI, out customerDetails);
-            if(getAccountDetailsRespomse==0)
+            if (getAccountDetailsRespomse == 0)
             {
                 result.MSISDN = customerDetails.phone_numbers;
                 result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -400,7 +446,7 @@ namespace LP.WSC.Micro.CheckEmail.API
             }
             else
             {
-                result.Response= (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                 return result;
             }
         }
