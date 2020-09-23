@@ -2616,6 +2616,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7203")]
         ThereisNoMainNumberforthisUser,
 
+        [Description("you can't pay while the delivery request in progress ")]
+        [WSCEnumAttribute("-7204")]
+        youcantpaywhilethedeliveryrequestinprogress,
+
     }
 
     public class ValidationMsg

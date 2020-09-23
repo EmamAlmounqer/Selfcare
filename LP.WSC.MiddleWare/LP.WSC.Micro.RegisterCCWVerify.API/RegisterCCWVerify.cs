@@ -50,6 +50,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         private int ImageWidth = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageWidth"));
         private int ImageHeight = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageHeight"));
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private bool BlockPaymentAfterDelivery = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["BlockPaymentAfterDelivery"]);
 
 
         /// <summary>
@@ -320,6 +321,42 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             RegisterCreditCardWithVerificationResults CreditCard = new RegisterCreditCardWithVerificationResults();
             using (WSCEntities db = new WSCEntities())
             {
+                //-----------------------------block Payment if the customer Ask for delivery 
+                if (BlockPaymentAfterDelivery)
+                {
+                    bool IsTripCompleted = false;
+                    LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
+                    DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
+
+                    using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
+                    {
+
+                        if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID))
+                        {
+                            int DeliveryOperation = 0;
+                            try
+                            {
+                                IsTripCompleted = Client.IsTripCompleted(delivery.CareemBookingID, regId);
+                                tripInfo = Client.GetTripInformation(delivery.CareemBookingID, regId);
+                               
+                             if (!IsTripCompleted && delivery != null && tripInfo != null && tripInfo.status != "CANCELED" && tripInfo.status == "TRIP_ENDED")
+                                {
+
+                                    responseCode = ResponseCode.youcantpaywhilethedeliveryrequestinprogress;
+                                    return CreditCard;
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                delivery = null;
+                                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                            }
+
+
+                        }
+                    }
+                }
+                //----------------------------------------------------------------------------
                 try
                 {
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
@@ -756,6 +793,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         /// <returns></returns>
         public bool ConfirmUIPaymentAsync(string orderId, string status, int regId, out int responseCode)
         {
+
+
+
+
+
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
             System.Threading.Thread.Sleep(ConfirmSleep);
             var Response = paymentGateWayAPIs.ConfirmUIPaymentAsync(orderId, status);
@@ -1538,8 +1580,48 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             decimal paymentAmount = 0;
             bool isPlanPaid = false;
             string plansList = string.Empty;
+            
             using (WSCEntities db = new WSCEntities())
             {
+                //-----------------------------block Payment if the customer Ask for delivery 
+                if (BlockPaymentAfterDelivery)
+                {
+                    bool IsTripCompleted = false;
+                    LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
+                    DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
+
+                    using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
+                    {
+
+                        if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID))
+                        {
+                            int DeliveryOperation = 0;
+                            try
+                            {
+                                IsTripCompleted = Client.IsTripCompleted(delivery.CareemBookingID, regId);
+                                tripInfo = Client.GetTripInformation(delivery.CareemBookingID, regId);
+
+                                if (!IsTripCompleted && delivery != null && tripInfo != null && tripInfo.status != "CANCELED" && tripInfo.status == "TRIP_ENDED")
+                                {
+
+                                    responseCode = ResponseCode.youcantpaywhilethedeliveryrequestinprogress;
+                                    orderID = null;
+                                    statusID = null;
+                                    return result;
+                                    
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                delivery = null;
+                                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                            }
+
+
+                        }
+                    }
+                }
+                //----------------------------------------------------------------------------
                 try
                 {
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);

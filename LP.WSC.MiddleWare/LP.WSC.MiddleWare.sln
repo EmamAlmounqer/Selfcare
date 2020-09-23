@@ -585,6 +585,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.NBO.CancelReservation.API", "LP.WSC.Micro.NBO.CancelReservation.API\LP.WSC.Micro.NBO.CancelReservation.API.csproj", "{6E2FCAB4-66AA-4331-AD56-8296883033BC}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.RegisterCCWVerify.API", "LP.WSC.Micro.RegisterCCWVerify.API\LP.WSC.Micro.RegisterCCWVerify.API.csproj", "{3B0D9647-0FF7-473B-8DF4-A986747C6F8D}"
+	ProjectSection(ProjectDependencies) = postProject
+		{5D92CB95-BC2D-4846-990E-1C103C3D97E2} = {5D92CB95-BC2D-4846-990E-1C103C3D97E2}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.NBO.CommitReservation.API", "LP.WSC.Micro.NBO.CommitReservation.API\LP.WSC.Micro.NBO.CommitReservation.API.csproj", "{86EFC210-CC98-4F0A-99B6-0BF92E8DB460}"
 EndProject
@@ -4791,8 +4794,8 @@ Global
 		{DC46E283-EC5C-45A0-A957-60B3A88ADF3D} = {7F1BEE20-3F16-4994-BE6E-150B5FC63A81}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
 	EndGlobalSection
 EndGlobal

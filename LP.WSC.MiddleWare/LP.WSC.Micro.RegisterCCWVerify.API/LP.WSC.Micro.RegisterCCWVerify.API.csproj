@@ -54,6 +54,7 @@
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
+    <Reference Include="LP.WSC.Micro.NBO.DeliveryInformation, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL" />
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.3\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
     </Reference>
@@ -113,9 +114,32 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls.wsdl" />
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.RegisterCCWVerify.API.DeliveryCommunicator.BookingsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\ExternalApis\ExternalApis.disco" />
     <None Include="Connected Services\ExternalApis\configuration91.svcinfo" />
     <None Include="Connected Services\ExternalApis\configuration.svcinfo" />
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.disco" />
+    <None Include="Connected Services\DeliveryCommunicator\configuration91.svcinfo" />
+    <None Include="Connected Services\DeliveryCommunicator\configuration.svcinfo" />
+    <None Include="Connected Services\DeliveryCommunicator\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Connected Services\ExternalApis\LP.WSC.Micro.RegisterCCWVerify.API.ExternalApis.BookedNumberResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -226,6 +250,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Connected Services\DeliveryCommunicator\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Connected Services\ExternalApis\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -267,6 +296,13 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\ExternalApis\SCExternalApis.wsdl" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.activateOrderResult.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.BookingsResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.ProductsResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.ResponseResult.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TimeResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TrackInformationResponse.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse.datasource" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -308,6 +344,10 @@
       <Project>{088E8ED4-502B-43CB-90F5-1735258243D3}</Project>
       <Name>LP.WSC.Micro.DataContract.Extras</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj">
+      <Project>{2d00854d-d6bb-4bc6-bbee-4760b9c6f6e8}</Project>
+      <Name>LP.WSC.Micro.NBO.DeliveryInformation.API</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.Promotion\LP.WSC.Micro.DataContract.Promotion.csproj">
       <Project>{21AE774C-3E5D-4A5D-813B-80AC1DF8C732}</Project>
       <Name>LP.WSC.Micro.DataContract.Promotion</Name>
@@ -321,6 +361,7 @@
     <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\DeliveryCommunicator\" />
     <WCFMetadataStorage Include="Connected Services\ExternalApis\" />
   </ItemGroup>
   <PropertyGroup>
