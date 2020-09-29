@@ -28,6 +28,7 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using LP.WSC.Micro.ExternalApis;
 using LP.WSC.Micro.DataContact.RegisterCCWVerify;
+using LP.WSC.Micro.NBO.DeliveryInformation.API;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.API
 {
@@ -339,7 +340,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 IsTripCompleted = Client.IsTripCompleted(delivery.CareemBookingID, regId);
                                 tripInfo = Client.GetTripInformation(delivery.CareemBookingID, regId);
                                
-                             if (!IsTripCompleted && delivery != null && tripInfo != null && tripInfo.status != "CANCELED" && tripInfo.status == "TRIP_ENDED")
+                             if (!IsTripCompleted && delivery != null && tripInfo != null && tripInfo.status != "CANCELED" && tripInfo.status != "TRIP_ENDED")
                                 {
 
                                     responseCode = ResponseCode.youcantpaywhilethedeliveryrequestinprogress;
@@ -1206,6 +1207,40 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             RegisterCreditCardWithVerificationResults CreditCard = new RegisterCreditCardWithVerificationResults();
             using (WSCEntities db = new WSCEntities())
             {
+                if (BlockPaymentAfterDelivery)
+                {
+                    bool IsTripCompleted = false;
+                    LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse tripInfo = new LP.WSC.Micro.NBO.DeliveryInformation.DeliveryCommunicator.TripInformationResponse();
+                    DeliveryRequest delivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
+
+                    using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
+                    {
+
+                        if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID))
+                        {
+                            int DeliveryOperation = 0;
+                            try
+                            {
+                                IsTripCompleted = Client.IsTripCompleted(delivery.CareemBookingID, regId);
+                                tripInfo = Client.GetTripInformation(delivery.CareemBookingID, regId);
+
+                                if (!IsTripCompleted && delivery != null && tripInfo != null && tripInfo.status != "CANCELED" && tripInfo.status != "TRIP_ENDED")
+                                {
+
+                                    responseCode = ResponseCode.youcantpaywhilethedeliveryrequestinprogress;
+                                    return CreditCard;
+                                }
+                            }
+                            catch (Exception ex)
+                            {
+                                delivery = null;
+                                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                            }
+
+
+                        }
+                    }
+                }
                 try
                 {
                     decimal paymentAmount = decimal.Parse(ConfigurationManager.AppSettings["MadaCardRegRecharegAmount"]);
@@ -1601,7 +1636,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 IsTripCompleted = Client.IsTripCompleted(delivery.CareemBookingID, regId);
                                 tripInfo = Client.GetTripInformation(delivery.CareemBookingID, regId);
 
-                                if (!IsTripCompleted && delivery != null && tripInfo != null && tripInfo.status != "CANCELED" && tripInfo.status == "TRIP_ENDED")
+                                if (!IsTripCompleted && delivery != null && tripInfo != null && tripInfo.status != "CANCELED" && tripInfo.status != "TRIP_ENDED")
                                 {
 
                                     responseCode = ResponseCode.youcantpaywhilethedeliveryrequestinprogress;

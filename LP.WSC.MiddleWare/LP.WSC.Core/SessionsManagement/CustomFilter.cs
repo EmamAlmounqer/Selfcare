@@ -348,6 +348,12 @@ namespace LP.WSC.Core.SessionsManagement
                 HttpClientContext.Add("If-Modified-Since", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "If-Modified-Since").Value.FirstOrDefault());
             }
 
+            if (filterContext.Request.Headers.Contains("Virgin-Is-Push-Notification-Blocked-By-User"))
+            {
+                HttpClientContext.Add("Virgin-Is-Push-Notification-Blocked-By-User", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Virgin-Is-Push-Notification-Blocked-By-User").Value.FirstOrDefault());
+            }
+
+
             //ClientContext.SetAuthInfo(auth);
 
 

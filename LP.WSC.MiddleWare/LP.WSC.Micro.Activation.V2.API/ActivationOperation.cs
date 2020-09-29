@@ -1762,11 +1762,16 @@ namespace LP.WSC.Micro.Activation.V2.API
                                 }
                         }
 
-                        var ifUserHadServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.ServicePaymentId != null);
-                        if (ifUserHadServicePaymentId != null)
+                        var ifUserHadServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId /*&& x.ServicePaymentId != null*/);
+                        if (ifUserHadServicePaymentId != null && ifUserHadServicePaymentId.ServicePaymentId!=null)
                         {
                             isPlansPaid = db.ServicePayment.Any(x => x.ID == ifUserHadServicePaymentId.ServicePaymentId && x.IsConfirmed == true);
                         }
+                        else if(ifUserHadServicePaymentId != null && ifUserHadServicePaymentId.IsPlanPaid == true)
+                        {
+                            isPlansPaid = true;
+                        }
+                       
 
                         if (!isPlansPaid && delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID) && IsTripCompleted)
                         {
@@ -1808,9 +1813,9 @@ namespace LP.WSC.Micro.Activation.V2.API
                         user = db.Registration.Include("CustomerEligibililty").FirstOrDefault(p => p.ID == regId && p.IsActive);
 
                         Booked_Numbers userbookedNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == 1));
-                        if (IsTripCompleted && tripInfo != null && tripInfo.status == "TRIP_ENDED") DeliveryOperation = (int)eDelivery.SIMDelivered;
-                        else if (!IsTripCompleted && delivery != null && tripInfo != null && tripInfo.status != "CANCELED") DeliveryOperation = (int)eDelivery.DeliveryInProgress;
-                        else DeliveryOperation = (int)eDelivery.NoDelivery;
+                        if (IsTripCompleted && tripInfo != null && tripInfo.status == "TRIP_ENDED") DeliveryOperation = (int)DataContract.Activations.eDelivery.SIMDelivered;
+                        else if (!IsTripCompleted && delivery != null && tripInfo != null && tripInfo.status != "CANCELED") DeliveryOperation = (int)DataContract.Activations.eDelivery.DeliveryInProgress;
+                        else DeliveryOperation = (int)DataContract.Activations.eDelivery.NoDelivery;
                         if (userbookedNumber != null) EsimDetail = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && (x.BookedNumberID == userbookedNumber.ID || x.BookedNumberID == 0));
                         AbsherDetail = db.AbsherDetails.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegID == regId && /*x.ExpiryTime >= DateTime.Now &&*/ x.IsValid);
                         //------------------------------Notification For Delivery it will remove After ShipCallBack Deployed-------------------------------------------------------
@@ -2291,7 +2296,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                                         case (int)eFulfilment.SIMDelivery:
                                             if (_fulfuilments.Mandatory) mandatoryCounter = +1;
 
-                                            if (DeliveryOperation == (int)eDelivery.SIMDelivered) _modules.IsFulfilled = true;
+                                            if (DeliveryOperation == (int)DataContract.Activations.eDelivery.SIMDelivered) _modules.IsFulfilled = true;
                                             else _modules.IsFulfilled = false;
                                             _fulfuilments.Data = new data
                                             {
@@ -2428,13 +2433,13 @@ namespace LP.WSC.Micro.Activation.V2.API
                 bool IsAnyNumberChanged = user.Booked_Numbers.Where(bookedNo => bookedNo.RegId == user.ID).Any(bookedNo => bookedNo.BookingStatus == (int)eBookingStatus.NumberChanged);
 
                 if (tripInfo != null && tripInfo.status != null)
-                    DeliveryOperation = (int)eDelivery.SIMDelivered;
+                    DeliveryOperation = (int)DataContract.Activations.eDelivery.SIMDelivered;
                 else if (tripInfo.status != null && (tripInfo.status.ToUpper() == "UPCOMING") && !IsAnyNumberChanged)
-                    DeliveryOperation = (int)eDelivery.DeliveryRequested;
+                    DeliveryOperation = (int)DataContract.Activations.eDelivery.DeliveryRequested;
                 else if (!IsTripEnded && delivery != null && !IsAnyNumberChanged)
-                    DeliveryOperation = (int)eDelivery.DeliveryInProgress;
+                    DeliveryOperation = (int)DataContract.Activations.eDelivery.DeliveryInProgress;
                 else
-                    DeliveryOperation = (int)eDelivery.NoDelivery;
+                    DeliveryOperation = (int)DataContract.Activations.eDelivery.NoDelivery;
             }
         }
 

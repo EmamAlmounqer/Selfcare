@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://localhost/DeliveryService/DeliveryCommunicator.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/CallDeliveryAPIs" />
-  <xs:import schemaLocation="http://localhost/DeliveryService/DeliveryCommunicator.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/CallDeliveryAPIs.CarryDataContracts" />
+  <xs:import schemaLocation="http://10.4.1.39/SCAPI/DeliveryService/DeliveryCommunicator.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/CallDeliveryAPIs" />
+  <xs:import schemaLocation="http://10.4.1.39/SCAPI/DeliveryService/DeliveryCommunicator.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/CallDeliveryAPIs.CarryDataContracts" />
   <xs:element name="GetAvaiableCars">
     <xs:complexType>
       <xs:sequence>
@@ -140,6 +140,24 @@
       <xs:sequence>
         <xs:element minOccurs="0" name="IsTripEndedResult" type="xs:boolean" />
       </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateDeliveryRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="deliverybookingID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="status" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="eta" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Longitude" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Latitude" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="CancellationReason" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="CODAmountCollected" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateDeliveryRequestResponse">
+    <xs:complexType>
+      <xs:sequence />
     </xs:complexType>
   </xs:element>
   <xs:element name="IsTripCompleted">

@@ -12,6 +12,7 @@ using LP.WSC.NobillCommunicator;
 using System.Configuration;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.Utilites;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.CreditTransfer.V2.API
 {
@@ -289,17 +290,33 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
             {
                 using (WSCEntities db = new WSCEntities())
                 {
-                    Verification verficationTbl = db.Verification.Where(p => p.Code == request.VerificationCode && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
-                    if (verficationTbl == null)
+
+                    Registration UserReg = db.Registration.FirstOrDefault(x => x.ID == regId);
+                    if (UserReg == null)
                     {
-                        transferResult.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                        transferResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                         return transferResult;
                     }
-                    else
+                    POPlanServices client = new POPlanServices();
+                    System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature> ProductFeaturesTree = new List<Core.ExternalProductAPIs.Feature>();
+                    ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(UserReg.ProductCode));
+                    var ProductFeatures = ProductFeaturesTree.FirstOrDefault(x => x.Code == "otp_credit_transfer_verification");
+                    if(ProductFeatures!=null && ProductFeatures.Enabled==true)
                     {
-                        verficationTbl.Status = 0;
-                        db.SaveChanges();
+                        Verification verficationTbl = db.Verification.Where(p => p.Code == request.VerificationCode && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
+                        if (verficationTbl == null)
+                        {
+                            transferResult.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                            return transferResult;
+                        }
+                        else
+                        {
+                            verficationTbl.Status = 0;
+                            db.SaveChanges();
+                        }
                     }
+
+                   
                     if (!request.TransferFrom.StartsWith(COUNTRY_CODE))
                     {
                         request.TransferFrom = CommonUtilites.AddCountryCodeToMSISDN(request.TransferFrom);

@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public List<Promotions> PlanPromotions { set; get; }
         [DataMember]
         public List<String> PromotionIDs { set; get; }
-        
+
 
     }
 
@@ -103,10 +103,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public decimal SimPrice { set; get; }
         [DataMember]
         public bool IsEsim { set; get; }
-
-
+        [DataMember]
         public decimal PriceWithoutPlan { set; get; }
-
         [DataMember]
         public bool IsMNP { set; get; }
 
@@ -315,5 +313,10 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
     }
 
+    [Serializable]
+    [DataContract]
+    public class booleanResult : ReturnResponse
+    {
+    }
 
 }

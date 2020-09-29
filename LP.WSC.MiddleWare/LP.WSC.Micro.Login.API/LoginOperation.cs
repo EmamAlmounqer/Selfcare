@@ -37,7 +37,7 @@ namespace LP.WSC.Micro.Login.API
         private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
         private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
         private bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
-        private string testOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"]; 
+        private string testOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
         private ResponseResult Result;
         private ValidationMsg validationMsg;
 
@@ -547,7 +547,7 @@ namespace LP.WSC.Micro.Login.API
                 if (user != null)
                 {
                     bool OTPValidation = db.VerificationOTP.Any(x => x.Code == OTP && x.MSISDN == MSISDN && x.Status == 1 && x.ExpiryDate > DateTime.Now);
-                    if (OTPValidation || OTP==testOTP)
+                    if (OTPValidation || OTP == testOTP)
                     {
 
                         Core.CRMIntegration.ReadCustomerResponse CustomerData;
@@ -875,6 +875,31 @@ namespace LP.WSC.Micro.Login.API
 
                 }
                   ));
+                //-----------------------Block Push Notification
+                WSCEntities db = new WSCEntities();
+                var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);
+                if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && UserDetails != null && UserDetails.Booked_Numbers.Any(x => x.BookingStatus == 1 && x.ReservationStatus == 3))
+                {
+                    bool block = false;
+                   if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User")!=null && HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != string.Empty) 
+                        block = Convert.ToBoolean(HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User"));
+                    if (block)
+                    {
+                        UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                        {
+
+                            OperationType = "CHANGECHANNELPERMISSIONS",
+                            userChannelPermission = new NotificationContract.UserChannelPermission { Informative_PushIsEnable = false, Campaign_PushIsEnable = false },
+                            MSISDN = new List<string>() { UserDetails.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.ReservationStatus == 3 && x.IsPrimary == true).BookedNumber },
+                            Email = Email,
+                            DeviceId = new List<string>() { DeviceId },
+
+                        }
+                        );
+                    }
+
+                }
+                //---------------------------------------------------------------------
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
                 //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
@@ -1611,6 +1636,31 @@ namespace LP.WSC.Micro.Login.API
                 }
                     );
 
+                //-----------------------Block Push Notification
+                string DeviceId = Convert.ToString(HttpClientContext.Get("Virgin-Device-Id"));
+                var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);
+                if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && UserDetails != null && UserDetails.Booked_Numbers.Any(x => x.BookingStatus == 1 && x.ReservationStatus == 3))
+                {
+                    bool block = false;
+                    if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != string.Empty)
+                        block = Convert.ToBoolean(HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User"));
+                    if (block)
+                    {
+                        UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                        {
+
+                            OperationType = "CHANGECHANNELPERMISSIONS",
+                            userChannelPermission = new NotificationContract.UserChannelPermission { Informative_PushIsEnable = false, Campaign_PushIsEnable = false },
+                            MSISDN = new List<string>() { UserDetails.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.ReservationStatus == 3 && x.IsPrimary == true).BookedNumber },
+                            Email = UserDetails.Email,
+                            DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") },
+
+                        }
+                        );
+                    }
+
+                }
+
                 return logindata;
             }
         }
@@ -1758,6 +1808,29 @@ namespace LP.WSC.Micro.Login.API
 
                 }
                   ));
+                //-------------------------------------------------------------
+               // WSCEntities db = new WSCEntities();
+               // var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);
+                if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && MSISDN != null)
+                {
+                    bool block = Convert.ToBoolean(HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User"));
+                    if (block)
+                    {
+                        UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                        {
+
+                            OperationType = "CHANGECHANNELPERMISSIONS",
+                            userChannelPermission = new NotificationContract.UserChannelPermission { Informative_PushIsEnable = false, Campaign_PushIsEnable = false },
+                            MSISDN = new List<string>() { MSISDN },
+                            Email = Email,
+                            DeviceId = new List<string>() { DeviceId },
+
+                        }
+                        );
+                    }
+
+                }
+                //---------------------------------------------------------------------------------
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
                 //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();

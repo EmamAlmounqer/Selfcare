@@ -293,14 +293,28 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                         if (priceResultCode.ErrorCode == "000")
                         {
-                            result.DiscountedPrice = (float)planprice.NetCost;
-                            result.DiscountPercentage = (float)planprice.DiscountPercent;
-                            result.DiscountValue = (float)planprice.DiscountAmount;
-                            result.OriginalPrice = (float)planprice.NetCost;
-                            result.OriginalPriceVATExc = planprice.NetCostVATExc;
-                            result.VATPercentage = planprice.VATPercentage;
-                            result.DiscountedPriceVATExc = planprice.NetCostVATExc;
+                            if (userSelectedPlan.PromotionId != null && userSelectedPlan.PromotionId != 0)
+                            {
+                                result.DiscountedPrice = 0;
+                                result.DiscountPercentage = 0;
+                                result.DiscountValue = 0;
+                                result.OriginalPrice = 0;
+                                result.OriginalPriceVATExc = 0;
+                                result.VATPercentage = 0;
+                                result.DiscountedPriceVATExc = 0;
+                            }
+                            else
+                            {
 
+
+                                result.DiscountedPrice = (float)planprice.NetCost;
+                                result.DiscountPercentage = (float)planprice.DiscountPercent;
+                                result.DiscountValue = (float)planprice.DiscountAmount;
+                                result.OriginalPrice = (float)planprice.NetCost;
+                                result.OriginalPriceVATExc = planprice.NetCostVATExc;
+                                result.VATPercentage = planprice.VATPercentage;
+                                result.DiscountedPriceVATExc = planprice.NetCostVATExc;
+                            }
                             result.PlanPromotions = new List<Promotions>();
                             if (planprice.Promotions != null && planprice.Promotions.Count > 0)
                             {
@@ -355,6 +369,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         SubscriptionTypeobj.ID = AvailablePlans.ID;
                         result.Plans.Add(SubscriptionTypeobj);
                     }
+
                     result.OriginalPrice = float.Parse(selectedBundle.OriginalPrice.ToString());
                     result.DiscountValue = float.Parse(selectedBundle.DiscountValue.ToString());
                     result.DiscountPercentage = float.Parse(selectedBundle.DiscountPercentage.ToString());
@@ -663,7 +678,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 Core.POPlanServices.ResultCode Result;
                 List<PlanPrice> packagePriceTables;
 
-                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regId), out Result);
+                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regId), false, out Result);
                 if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
                     return packagePriceTables;
@@ -895,7 +910,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     BookedNumber bookedNumber = new BookedNumber();
 
                     vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
-                    IsEsim = context.ESimDetails.Any(x => x.BookedNumberID == number.ID && x.RegID == number.RegId && x.IsESIM == true && x.IsValid==true);
+                    IsEsim = context.ESimDetails.Any(x => x.BookedNumberID == number.ID && x.RegID == number.RegId && x.IsESIM == true && x.IsValid == true);
                     bookedNumber = new BookedNumber()
                     {
                         MSISDN = number.BookedNumber,
@@ -907,7 +922,12 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         IsMNP = number.IsMNP,
                         IsEsim = IsEsim
                     };
-
+                    if (isPlanPaid && number.VanityLevelId != 0 && number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial )
+                    {
+                        if(context.UserSelectedPlan.Any(p => p.RegId == RegId && ((p.ServicePaymentId != null && p.ServicePaymentId != 0))))
+                        isPlanPaid = true;
+                        else isPlanPaid = false;
+                    }
 
                     if (vanity.PromotionID != 0)
                     {

@@ -1088,6 +1088,8 @@ namespace LP.WSC.Micro.GetPlans.API
                             subscribedPlan.IsChangeBase = IsChangeBase;
                             subscribedPlan.ServiceStatus = ContentService.ServiceStatus.ToString();
                             subscribedPlan.Commitment = 1;
+                            if (ContentService.FreePlan != null) subscribedPlan.promotionDuration = ContentService.FreePlan.PromotionDuration;
+                            subscribedPlan.PromotionExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
                             SubscriptionContentService.CurrentPlans.Add(subscribedPlan);
 
 
@@ -1111,7 +1113,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             purchasablePlan.ZoneID = AvailableService.ZoneId ?? 0;
                             purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), AvailableService.ChargingType);
                             purchasablePlan.ID = AvailableService.Id;
-                            
+
                             SubscriptionContentService.NextRenew.Add(purchasablePlan);
 
 
@@ -1220,7 +1222,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         promotionDuration = freePlansService.FreePlan.PromotionDuration,
                                         ZoneID = PlansService.ZoneId ?? 0,
                                         PromotionExpiryDate = freePlansService.ExpiryDate.ToWSCFormat(),
-                                        PromotionCode= freePlansService.PromotionId.ToString()+ '_' +freePlansService.PluginCode
+                                        PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode
 
 
                                     });
@@ -1633,8 +1635,11 @@ namespace LP.WSC.Micro.GetPlans.API
         /// <param name="serviceTypes"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
+
         public AvailablePlansWithPackagesPricing GetAvailablePlansByProductCode(int productCode, bool includeVanityPlan, int regId, string serviceTypes, string MSISDN, bool isIncludePromotion, out string responseCode)
         {
+
+
             responseCode = "0";
             AvailablePlansWithPackagesPricing result = new AvailablePlansWithPackagesPricing();
             List<PurchasablePlan> plans = new List<PurchasablePlan>();
@@ -1673,11 +1678,22 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     else
                     {
+                        LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatus = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
+                        contentSubscriptionStatus = client.GetContentSubscriptionStatus(MSISDN, LP.WSC.Core.POPlanServices.eServiceType.ANGHAMI, out resultCode);
                         AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle/*, eServiceChargingType.StandaloneRenewable */} }, out resultCode);
                         AvailableAngamiService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.ANGHAMI }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
                         foreach (Service AngamiService in AvailableAngamiService)
                         {
-                            AvailableService.Add(AngamiService);
+                            if (contentSubscriptionStatus.IsEligibleForTrialPeriod != false)
+                            {
+                                AvailableService.Add(AngamiService);
+                            }
+                            else
+                            {
+                                if (AngamiService.Id != 181) AvailableService.Add(AngamiService);
+
+                            }
+
                         }
                     }
                     responseCode = resultCode.ErrorCode;
@@ -1763,8 +1779,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 {
                                     if (p.PromotionDTO != null)
                                     {
-                                        packPriceTable.Promotions.Add(new PackagePromotion() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-"), PromotionCode = p.PromotionId + "_" + p.PluginCode });
-
+                                        packPriceTable.Promotions.Add(new PackagePromotion() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-") });
                                     }
                                 });
                                 #endregion
@@ -1777,6 +1792,10 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
                 return result;
             }
+
+
+
+
 
 
         }
@@ -1904,7 +1923,7 @@ namespace LP.WSC.Micro.GetPlans.API
             if (currents.CustomerServices.Count > 0)
             {
                 var GroubServeses = currents.CustomerServices.GroupBy(x => x.SubscriptionId).ToList();
-                
+
                 foreach (var group in GroubServeses)
                 {
                     Packs packs = new Packs();
@@ -1948,7 +1967,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         Services.Name = Service.ServiceNameEn;
                         Services.PausedRenewal = Service.PausedRenewal;
                         Services.Price = Service.ServiceCost;
-                        Services.Type =  Service.ServiceType.ToString().Replace('_','-');
+                        Services.Type = Service.ServiceType.ToString().Replace('_', '-');
                         Services.Used = Service.UsedBalance;
                         Services.Validity = Service.ExpiresOn.Year == 9999 ? Validity : Service.ExpiresOn.ToWSCFormat();
                         Services.ResetDate = Service.RenewalDate.ToWSCFormat();
@@ -1985,7 +2004,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     packs.ExpiryDate = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();
                     packs.Code = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.PackCode).FirstOrDefault();
                     packs.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ServiceChargingType).FirstOrDefault());
-                    packs.ID = group.Select(x => x.SubscriptionId).FirstOrDefault();
+                    packs.SubscriptionId = group.Select(x => x.SubscriptionId).FirstOrDefault();
                     CurrentPacksResponseobj.Packs.Add(packs);
 
                 }

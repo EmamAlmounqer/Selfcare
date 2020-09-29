@@ -54,7 +54,6 @@
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
-    <Reference Include="LP.WSC.Micro.NBO.DeliveryInformation, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL" />
     <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.3\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
     </Reference>
@@ -114,26 +113,26 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls.wsdl" />
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator3.xsd">
-      <SubType>Designer</SubType>
-    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls1.wsdl" />
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.disco" />
     <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.RegisterCCWVerify.API.DeliveryCommunicator.BookingsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator41.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator42.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator43.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\ExternalApis\ExternalApis.disco" />
     <None Include="Connected Services\ExternalApis\configuration91.svcinfo" />
     <None Include="Connected Services\ExternalApis\configuration.svcinfo" />
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.disco" />
     <None Include="Connected Services\DeliveryCommunicator\configuration91.svcinfo" />
     <None Include="Connected Services\DeliveryCommunicator\configuration.svcinfo" />
     <None Include="Connected Services\DeliveryCommunicator\Reference.svcmap">

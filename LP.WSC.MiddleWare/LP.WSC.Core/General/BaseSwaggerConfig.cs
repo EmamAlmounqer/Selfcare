@@ -76,6 +76,14 @@ namespace LP.WSC.Core.General
                 required = false
             });
 
+            operation.parameters.Add(new Parameter
+            {
+                name = "Virgin-Is-Push-Notification-Blocked-By-User",
+                @in = "header",
+                type = "string",
+                required = false
+            });
+
         }
     }
     public class BaseSwaggerConfig : AddRequiredHeaderParameter

@@ -315,6 +315,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
     }
 
+
     [Serializable]
     [DataContract]
     public class Packs : ReturnResponse
@@ -323,7 +324,48 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string Code { set; get; }
         [DataMember]
-        public int ID { set; get; }
+        public int SubscriptionId { set; get; }
+        [DataMember]
+        public List<Services> Services { set; get; }
+        [DataMember]
+        public string Validity { set; get; }
+        [DataMember]
+        public decimal Price { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public int packagestatus { set; get; }
+        [DataMember]
+        public bool PausedRenewal { set; get; }
+        [DataMember]
+        public string ChargingType { set; get; }
+        [DataMember]
+        public string PackageType { set; get; }
+        [DataMember]
+        public double ValidityInDays { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class availablePacksResponse : ReturnResponse
+    {
+
+        [DataMember]
+        public List<availablePacks> Packs { set; get; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class availablePacks : ReturnResponse
+    {
+
+        [DataMember]
+        public string Code { set; get; }
+        [DataMember]
+        public int SubscriptionId { set; get; }
         [DataMember]
         public List<Services> Services { set; get; }
         [DataMember]
