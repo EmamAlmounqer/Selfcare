@@ -992,183 +992,183 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        //returnParam = opration.CurrentPacks(MSISDN, isIncludePromotion ?? false);
+                        returnParam = opration.AvailablePacks(MSISDN, producCodes , ServiceTypes, packType, filter, sort);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "AvailablePacks");
-                        returnParam.Packs = new List<availablePacks>
-                        {
-                            new availablePacks{
-                            Code = "Mix1",
-                            SubscriptionId=127621,
-                            Services = new List<Services>()
-                            {
-                                new Services
-                              {
-                               Price=21.000m,
-                               Validity="2020-10-17T11:10:36Z",
-                               ID= 174,
-                               PriceVATExc=21.0m,
-                               VATPercentage= 0.0m,
-                               ChargingType="Promotion",
-                               Name="1GB Social Data",
-                               Type= "DATA-SOCIAL",
-                               Value=1073741824.0m,
-                               Unit= "bytes",
-                               Remaining= 1073741824.0,
-                               Used= 0.0,
-                               RemainingUnit= "BYTES",
-                               ExpiryDate= "2020-10-17T11:10:36Z",
-                               isBooster= false,
-                               SubscriptionID= 127621,
-                               ResetDate= "2020-10-17T11:10:36Z",
-                               CountryCode= null,
-                               PausedRenewal= false,
-                               IsChangeBase= false,
-                               NextRenewalDate= "2020-10-17T11:10:36Z",
-                               Ordinal= 1,
-                               ValidityInDays=0,
+                        //returnParam.Packs = new List<availablePacks>
+                        //{
+                        //    new availablePacks{
+                        //    Code = "Mix1",
+                        //    SubscriptionId=127621,
+                        //    Services = new List<Services>()
+                        //    {
+                        //        new Services
+                        //      {
+                        //       Price=21.000m,
+                        //       Validity="2020-10-17T11:10:36Z",
+                        //       ID= 174,
+                        //       PriceVATExc=21.0m,
+                        //       VATPercentage= 0.0m,
+                        //       ChargingType="Promotion",
+                        //       Name="1GB Social Data",
+                        //       Type= "DATA-SOCIAL",
+                        //       Value=1073741824.0m,
+                        //       Unit= "bytes",
+                        //       Remaining= 1073741824.0,
+                        //       Used= 0.0,
+                        //       RemainingUnit= "BYTES",
+                        //       ExpiryDate= "2020-10-17T11:10:36Z",
+                        //       isBooster= false,
+                        //       SubscriptionID= 127621,
+                        //       ResetDate= "2020-10-17T11:10:36Z",
+                        //       CountryCode= null,
+                        //       PausedRenewal= false,
+                        //       IsChangeBase= false,
+                        //       NextRenewalDate= "2020-10-17T11:10:36Z",
+                        //       Ordinal= 1,
+                        //       ValidityInDays=0,
 
-                               Countries= null
-                            },
-                              new Services
-                                {
-                                Price=24.000m,
-                               Validity="2020-10-17T11:10:36Z",
-                               ID= 10,
-                               PriceVATExc= 24.0m,
-                               VATPercentage= 0,
-                               ChargingType="RenewableBundle",
-                               Name="1GB",
-                               Type= "DATA",
-                               Value=1073741824.0m,
-                               Unit= "bytes",
-                               Remaining= 1073741824.0,
-                               Used= 0,
-                               RemainingUnit= "BYTES",
-                               ExpiryDate= "2020-10-17T11:10:36Z",
-                               isBooster= false,
-                               SubscriptionID= 127621,
-                               ResetDate= "2020-10-17T11:10:36Z",
-                               CountryCode= null,
-                               PausedRenewal= false,
-                               IsChangeBase= true,
-                               NextRenewalDate= "2020-10-17T11:10:36Z",
-                               Ordinal= 2,
-                               Countries= null,
-                               ValidityInDays=0,
-                                }
-                              , new Services
-                                {
-                                Price=15.000m,
-                               Validity="2020-10-17T11:10:36Z",
-                               ID= 50,
-                               PriceVATExc= 15.0m,
-                               VATPercentage= 0,
-                               ChargingType="RenewableBundle",
-                               Name="100Min",
-                               Type= "VOICE-LCL",
-                               Value=6000000.0m,
-                               Unit= "milliseconds",
-                               Remaining= 1073741824.0,
-                               Used= 0,
-                               RemainingUnit= "MilliSeconds",
-                               ExpiryDate= "2020-10-17T11:10:36Z",
-                               isBooster= false,
-                               SubscriptionID= 127621,
-                               ResetDate= "2020-10-17T11:10:36Z",
-                               CountryCode= null,
-                               PausedRenewal= false,
-                               IsChangeBase= true,
-                               NextRenewalDate= "2020-10-17T11:10:36Z",
-                               Ordinal= 3,
-                               Countries= null,
-                               ValidityInDays=0,
-                                }
+                        //       Countries= null
+                        //    },
+                        //      new Services
+                        //        {
+                        //        Price=24.000m,
+                        //       Validity="2020-10-17T11:10:36Z",
+                        //       ID= 10,
+                        //       PriceVATExc= 24.0m,
+                        //       VATPercentage= 0,
+                        //       ChargingType="RenewableBundle",
+                        //       Name="1GB",
+                        //       Type= "DATA",
+                        //       Value=1073741824.0m,
+                        //       Unit= "bytes",
+                        //       Remaining= 1073741824.0,
+                        //       Used= 0,
+                        //       RemainingUnit= "BYTES",
+                        //       ExpiryDate= "2020-10-17T11:10:36Z",
+                        //       isBooster= false,
+                        //       SubscriptionID= 127621,
+                        //       ResetDate= "2020-10-17T11:10:36Z",
+                        //       CountryCode= null,
+                        //       PausedRenewal= false,
+                        //       IsChangeBase= true,
+                        //       NextRenewalDate= "2020-10-17T11:10:36Z",
+                        //       Ordinal= 2,
+                        //       Countries= null,
+                        //       ValidityInDays=0,
+                        //        }
+                        //      , new Services
+                        //        {
+                        //        Price=15.000m,
+                        //       Validity="2020-10-17T11:10:36Z",
+                        //       ID= 50,
+                        //       PriceVATExc= 15.0m,
+                        //       VATPercentage= 0,
+                        //       ChargingType="RenewableBundle",
+                        //       Name="100Min",
+                        //       Type= "VOICE-LCL",
+                        //       Value=6000000.0m,
+                        //       Unit= "milliseconds",
+                        //       Remaining= 1073741824.0,
+                        //       Used= 0,
+                        //       RemainingUnit= "MilliSeconds",
+                        //       ExpiryDate= "2020-10-17T11:10:36Z",
+                        //       isBooster= false,
+                        //       SubscriptionID= 127621,
+                        //       ResetDate= "2020-10-17T11:10:36Z",
+                        //       CountryCode= null,
+                        //       PausedRenewal= false,
+                        //       IsChangeBase= true,
+                        //       NextRenewalDate= "2020-10-17T11:10:36Z",
+                        //       Ordinal= 3,
+                        //       Countries= null,
+                        //       ValidityInDays=0,
+                        //        }
 
-                            },
-                            Validity= "2020-10-17T11:10:36Z",
-                            Price=25.0m,
-                            ExpiryDate= "2020-10-17T11:10:36Z",
-                            packagestatus= 2,
-                            PausedRenewal= false,
-                            ChargingType="RenewableBundle",
-                            PackageType= "Mix",
-                            ValidityInDays=0
-                            },
-                            new availablePacks{
-                            Code = "Mix2",
-                            SubscriptionId=127111,
-                            Services = new List<Services>()
-                            {
-                                new Services
-                              {
-                               Price=22.99m,
-                               Validity="2020-09-25T18:33:04Z",
-                               ID= 172,
-                               PriceVATExc= 69.99m,
-                               VATPercentage= 0,
-                               ChargingType="NonRenewableBundle",
-                               Name="50Min",
-                               Type= "VOICE-LCL",
-                               Value=1.95E7m,
-                               Unit= "milliseconds",
-                               Remaining= 19500000,
-                               Used= 0,
-                               RemainingUnit= "milliseconds",
-                               ExpiryDate= "2020-09-25T18:33:04Z",
-                               isBooster= false,
-                               SubscriptionID= 127111,
-                               ResetDate= "2020-09-25T18:33:04Z",
-                               CountryCode= null,
-                               PausedRenewal= false,
-                               IsChangeBase= false,
-                               NextRenewalDate= null,
-                               Ordinal= 4,
-                               Countries= null,
-                            },
-                              new Services
-                                {
-                                Price=69.99m,
-                               Validity="2020-09-25T18:33:04Z",
-                               ID= 177,
-                               PriceVATExc= 69.99m,
-                               VATPercentage= 0,
-                               ChargingType="NonRenewableBundle",
-                               Name="Pakistan325",
-                               Type= "VOICE-INT",
-                               Value=1.95E7m,
-                               Unit= "milliseconds",
-                               Remaining= 19500000,
-                               Used= 0,
-                               RemainingUnit= "milliseconds",
-                               ExpiryDate= "2020-09-25T18:33:04Z",
-                               isBooster= false,
-                               SubscriptionID= 127111,
-                               ResetDate= "2020-09-25T18:33:04Z",
-                               CountryCode= null,
-                               PausedRenewal= false,
-                               IsChangeBase= false,
-                               NextRenewalDate= null,
-                               Ordinal= 5,
-                               Countries= null,
-                                }
+                        //    },
+                        //    Validity= "2020-10-17T11:10:36Z",
+                        //    Price=25.0m,
+                        //    ExpiryDate= "2020-10-17T11:10:36Z",
+                        //    packagestatus= 2,
+                        //    PausedRenewal= false,
+                        //    ChargingType="RenewableBundle",
+                        //    PackageType= "Mix",
+                        //    ValidityInDays=0
+                        //    },
+                        //    new availablePacks{
+                        //    Code = "Mix2",
+                        //    SubscriptionId=127111,
+                        //    Services = new List<Services>()
+                        //    {
+                        //        new Services
+                        //      {
+                        //       Price=22.99m,
+                        //       Validity="2020-09-25T18:33:04Z",
+                        //       ID= 172,
+                        //       PriceVATExc= 69.99m,
+                        //       VATPercentage= 0,
+                        //       ChargingType="NonRenewableBundle",
+                        //       Name="50Min",
+                        //       Type= "VOICE-LCL",
+                        //       Value=1.95E7m,
+                        //       Unit= "milliseconds",
+                        //       Remaining= 19500000,
+                        //       Used= 0,
+                        //       RemainingUnit= "milliseconds",
+                        //       ExpiryDate= "2020-09-25T18:33:04Z",
+                        //       isBooster= false,
+                        //       SubscriptionID= 127111,
+                        //       ResetDate= "2020-09-25T18:33:04Z",
+                        //       CountryCode= null,
+                        //       PausedRenewal= false,
+                        //       IsChangeBase= false,
+                        //       NextRenewalDate= null,
+                        //       Ordinal= 4,
+                        //       Countries= null,
+                        //    },
+                        //      new Services
+                        //        {
+                        //        Price=69.99m,
+                        //       Validity="2020-09-25T18:33:04Z",
+                        //       ID= 177,
+                        //       PriceVATExc= 69.99m,
+                        //       VATPercentage= 0,
+                        //       ChargingType="NonRenewableBundle",
+                        //       Name="Pakistan325",
+                        //       Type= "VOICE-INT",
+                        //       Value=1.95E7m,
+                        //       Unit= "milliseconds",
+                        //       Remaining= 19500000,
+                        //       Used= 0,
+                        //       RemainingUnit= "milliseconds",
+                        //       ExpiryDate= "2020-09-25T18:33:04Z",
+                        //       isBooster= false,
+                        //       SubscriptionID= 127111,
+                        //       ResetDate= "2020-09-25T18:33:04Z",
+                        //       CountryCode= null,
+                        //       PausedRenewal= false,
+                        //       IsChangeBase= false,
+                        //       NextRenewalDate= null,
+                        //       Ordinal= 5,
+                        //       Countries= null,
+                        //        }
 
 
-                            },
-                            Validity= "2020-09-25T18:33:04Z",
-                            Price=95.99m,
-                            ExpiryDate= "2020-09-25T18:33:04Z",
-                            packagestatus= 2,
-                            PausedRenewal= false,
-                            ChargingType="NonRenewableBundle",
-                            PackageType= "Mix",
-                            ValidityInDays=30
+                        //    },
+                        //    Validity= "2020-09-25T18:33:04Z",
+                        //    Price=95.99m,
+                        //    ExpiryDate= "2020-09-25T18:33:04Z",
+                        //    packagestatus= 2,
+                        //    PausedRenewal= false,
+                        //    ChargingType="NonRenewableBundle",
+                        //    PackageType= "Mix",
+                        //    ValidityInDays=30
 
-                            }
+                        //    }
 
-                        };
+                        //};
 
-                        returnParam.Response.Code = 8;
+                        //returnParam.Response.Code = 8;
                     }
                 }
 

@@ -20,6 +20,8 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
         private static int waitToRetryGenerateDL = Convert.ToInt32(ConfigurationManager.AppSettings["waitToRetryGenerateDL"]);
         private string _URLForVerificationVVIP = System.Configuration.ConfigurationManager.AppSettings["URLForVerificationVVIP"];
         private static string _verficationCodeForVVIPExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeForVVIPExpiryPeriod"].ToString();
+        private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
+        private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
 
 
@@ -253,9 +255,9 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     else
                     {
                         Verification verficationTbl = registration.Verification.Where(p => p.MonitoredProcessID == (int)MonitoredProcesses.resetPassword || p.MonitoredProcessID == (int)MonitoredProcesses.ResetPasswordOTP).OrderByDescending(p => p.ID).FirstOrDefault();
-                        if (verficationTbl != null)
+                        if (verficationTbl != null || AllowTestEnviromentRegisterationOTP)
                         {
-                            if (verficationTbl.Code == code)
+                            if (verficationTbl.Code == code || TestEnviromentRegisterationOTP== code)
                             {
                                 HttpClientContext.Add("uniqueDeviceId", _MSISDNOrEmail);
 
@@ -285,7 +287,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                                         }
                                         if (ChannelID.ToLower() != "web")
                                         {
-                                            System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId()));
+                                           /* System.Threading.Tasks.Task.Run(() =>*/ CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId())/*)*/;
                                         }
                                     }
                                     else

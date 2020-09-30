@@ -2017,6 +2017,95 @@ namespace LP.WSC.Micro.GetPlans.API
             return CurrentPacksResponseobj;
         }
 
+        public List<availablePacks> AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort, int regId, out string responseCode)
+        {
+            LP.WSC.Micro.DataContract.GetPlans.Services Services = new LP.WSC.Micro.DataContract.GetPlans.Services();
+            List<availablePacks> AvailablePacks = new List<availablePacks>();
+           
+            responseCode = "0";
+            List<availablePacks> result = new List<availablePacks>();
+            //List<PurchasablePlan> plans = new List<PurchasablePlan>();
+            //List<int> RecommendedPlans = new List<int>();
+            //DateTime PlanRecommendationDate = DateTime.MinValue;
+            ResultCode resultCode;
+            //List<PlanPrice> packagePriceTables = new List<PlanPrice>();
+            List<Service> AvailableService = null;
+            //List<Service> AvailableAngamiService = null;
+            //bool ExtractStandAllownServesis = true;
+            if (string.IsNullOrEmpty(ServiceTypes) || ServiceTypes.StartsWith(",") || !(Regex.Match(ServiceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(ServiceTypes.Trim(), @"([0-9]){1}$").Success))
+            {
+                responseCode = "-1";
+                return result;
+            }
+            List<int> ListIDs = ServiceTypes.ToIntegerList();
+
+
+
+            if (ListIDs.Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA) || ListIDs.Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL))
+            {
+                ListIDs.Add((int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL);
+                ListIDs.Add((int)LP.WSC.Core.Utilites.PlanType.DATA);
+            }
+            ListIDs = ListIDs.Distinct().ToList();
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => ListIDs.Contains(p.ID)).ToList();
+                using (POPlanServices client = new POPlanServices())
+                {
+                    int productCodes = Convert.ToInt16(producCodes);
+
+                    AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
+                    if (AvailableService.Count > 0 && AvailableService != null)
+                    {
+                        var GroubServeses = AvailableService.GroupBy(x => x.Id).ToList();
+                        foreach (var group in GroubServeses)
+                        {
+                            availablePacks AvailablePack = new availablePacks();
+                            AvailablePack.Services = new List<DataContract.GetPlans.Services>();
+                            foreach (var Service in group)
+                            {
+                                double orignalSize = 0;
+                                string orignalUnit = string.Empty;
+                                if ((int)Service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA)
+                                {
+                                    orignalSize = GetSizeType(Service.InitialValue).Size;
+                                    orignalUnit = GetSizeType(Service.InitialValue).Type;
+                                }
+
+                                Services.ID = Service.Id;
+                                Services.Name = Service.Name;
+                                Services.Price = Service.Cost;
+                                Services.Type = (int)Service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)Service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)Service.ServiceType).Name.ToString() : Service.ServiceType.ToString();//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;
+                                Services.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(Service.Unit) : orignalUnit;
+                                Services.Validity = Service.DurationInDays.ToString();
+                                Services.Value = Service.InitialValue;
+                                Services.VATPercentage = Service.VATPercentage;
+                                Services.PriceVATExc = Service.CostVATExc;
+                                Services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
+                                if ((int)Service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)Service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                                {
+                                    Services.Value = ConvertMillisecondsToMinutes(Service.InitialValue);
+                                    Services.Unit = "milliseconds";
+                                }
+
+
+                                AvailablePack.Services.Add(Services);
+
+
+
+                            }
+                            AvailablePacks.Add(AvailablePack);
+                        }
+                    }
+                }
+
+            }
+            responseCode = "000";
+            return AvailablePacks;
+        }
+
+
+
 
     }
 

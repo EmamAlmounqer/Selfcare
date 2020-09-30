@@ -361,7 +361,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     [DataContract]
     public class availablePacks : ReturnResponse
     {
-
+        [DataMember]
+        public string ID { set; get; }
         [DataMember]
         public string Code { set; get; }
         [DataMember]

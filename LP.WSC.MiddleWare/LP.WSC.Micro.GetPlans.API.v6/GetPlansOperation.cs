@@ -16,7 +16,7 @@ namespace LP.WSC.Micro.GetPlans.API
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
 
-        public LocalAndRoamingAndInternationalResponse GetCurrentPlans(string MSISDN,bool IncludeExpiredPromo,bool isIncludePromotion)
+        public LocalAndRoamingAndInternationalResponse GetCurrentPlans(string MSISDN, bool IncludeExpiredPromo, bool isIncludePromotion)
         {
             LocalAndRoamingAndInternationalResponse Response = new LocalAndRoamingAndInternationalResponse();
             string Email = string.Empty;
@@ -219,7 +219,7 @@ namespace LP.WSC.Micro.GetPlans.API
         }
 
 
-        public AvailablePlansByProductCodeResponse GetAvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN,bool isIncludePromotion)
+        public AvailablePlansByProductCodeResponse GetAvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN, bool isIncludePromotion)
         {
             AvailablePlansByProductCodeResponse Response = new AvailablePlansByProductCodeResponse();
             string Email = null;
@@ -392,7 +392,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
             eserviceType = (LP.WSC.Core.POPlanServices.eServiceType)intServiceType;
 
-         
+
             LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatus = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
             using (WSCEntities db = new WSCEntities())
             {
@@ -411,7 +411,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         if (contentSubscriptionStatus.SubscriptionDate == null || contentSubscriptionStatus.ExpiryDate == null)
                         {
-                            if(contentSubscriptionStatus.IsEligibleForTrialPeriod) Response.DaysOfTrailLeft = 30;
+                            if (contentSubscriptionStatus.IsEligibleForTrialPeriod) Response.DaysOfTrailLeft = 30;
                             else Response.DaysOfTrailLeft = -1;
 
                         }
@@ -421,7 +421,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             DateTime DateOfSubscriptionDate = (DateTime)contentSubscriptionStatus.SubscriptionDate;
                             Response.DaysOfTrailLeft = Convert.ToInt32((DateOfExpiryDate.Date - DateOfSubscriptionDate.Date).TotalDays);
                         }
-                        
+
 
                         return Response;
                     }
@@ -441,7 +441,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
         }
 
-        public CurrentPacksResponse CurrentPacks (string MSISDN, bool isIncludePromotion)
+        public CurrentPacksResponse CurrentPacks(string MSISDN, bool isIncludePromotion)
         {
             CurrentPacksResponse Results = new CurrentPacksResponse();
             string Email = string.Empty;
@@ -469,7 +469,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Results = getPlansObj.GetCurrentPacks(MSISDN, regId,  isIncludePromotion, out responseCode);
+            Results = getPlansObj.GetCurrentPacks(MSISDN, regId, isIncludePromotion, out responseCode);
             if (Results != null && responseCode == "000")
                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             if (responseCode == "-1")
@@ -484,5 +484,30 @@ namespace LP.WSC.Micro.GetPlans.API
 
             return Results;
         }
+
+        public availablePacksResponse AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort)
+        {
+            availablePacksResponse Response = new availablePacksResponse();
+            string Email = null;
+            int regId = -1;
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            GetPlans getPlansObj = new GetPlans();
+            string responseCode = "-1";
+            Response.Packs = getPlansObj.AvailablePacks(MSISDN, producCodes, ServiceTypes, packType, filter, sort,regId, out responseCode);
+            if (responseCode == "-1")
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
+            }
+            if (Response != null && responseCode == "000")
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else if (responseCode == "-999")
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            return Response;
+        }
+
     }
 }
