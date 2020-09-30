@@ -293,7 +293,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                         if (priceResultCode.ErrorCode == "000")
                         {
-                            if (userSelectedPlan.PromotionId != null && userSelectedPlan.PromotionId != 0)
+                            if (userSelectedPlan.PromotionId != null && userSelectedPlan.PromotionId != 0&& bookednumber!=null && bookednumber.VanityLevelId!=0)
                             {
                                 result.DiscountedPrice = 0;
                                 result.DiscountPercentage = 0;

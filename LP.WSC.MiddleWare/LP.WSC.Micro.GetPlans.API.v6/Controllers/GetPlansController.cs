@@ -992,7 +992,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.AvailablePacks(MSISDN, producCodes , ServiceTypes, packType, filter, sort);
+                        returnParam = opration.AvailablePacks(MSISDN, producCodes, ServiceTypes, packType, filter, sort);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "AvailablePacks");
                         //returnParam.Packs = new List<availablePacks>

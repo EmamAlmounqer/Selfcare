@@ -622,7 +622,7 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
 
                     using (ActivationOperation activationOperation = new ActivationOperation())
                     {
-                        //returnParam = activationOperation.SendeSIMQR(MSISDN);
+                        returnParam = activationOperation.SubmitSimRequest(fullName,email, number, address);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "SubmitSimRequest");
                         returnParam.Response.Code = 8;

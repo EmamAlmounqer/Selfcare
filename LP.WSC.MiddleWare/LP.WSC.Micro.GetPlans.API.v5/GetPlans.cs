@@ -1883,7 +1883,7 @@ namespace LP.WSC.Micro.GetPlans.API
         {
             NextRenewalDetails nextrenewaldetails = new NextRenewalDetails();
             CurrentPacksResponse CurrentPacksResponseobj = new CurrentPacksResponse();
-            CurrentPacksResponseobj.Packs = new List<Packs>();
+            CurrentPacksResponseobj.Packs = new List<Pack>();
             CustomerSubscriptionInfo currents = null;
             ResultCode resultCode = new ResultCode();
             bool IfCanBoost = false;
@@ -1923,7 +1923,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                 foreach (var group in GroubServeses)
                 {
-                    Packs packs = new Packs();
+                    Pack packs = new Pack();
                     packs.Services = new List<DataContract.GetPlans.Services>();
                     foreach (var Service in group)
                     {

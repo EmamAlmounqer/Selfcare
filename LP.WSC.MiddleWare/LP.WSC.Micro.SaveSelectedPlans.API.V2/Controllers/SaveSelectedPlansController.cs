@@ -563,7 +563,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                 {
                     using (SaveSelectedPlansOperation opration = new SaveSelectedPlansOperation())
                     {
-                        //returnParam = opration.Subscription(MSISDN, PlanID, PromotionCodes);
+                        returnParam = opration.PackSubscribe(MSISDN, packCode);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PackSubscribe");
                         returnParam.Response.Code = 8;

@@ -310,7 +310,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     {
 
         [DataMember]
-        public List<Packs> Packs { set; get; }
+        public List<Pack> Packs { set; get; }
 
 
     }
@@ -318,7 +318,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
     [Serializable]
     [DataContract]
-    public class Packs : ReturnResponse
+    public class Pack : ReturnResponse
     {
 
         [DataMember]
@@ -385,6 +385,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string PackageType { set; get; }
         [DataMember]
         public double ValidityInDays { set; get; }
+        [DataMember]
+        public string packCode { get; set; }
+
 
     }
 
