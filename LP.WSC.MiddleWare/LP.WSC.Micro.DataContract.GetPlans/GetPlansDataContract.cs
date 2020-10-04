@@ -776,6 +776,41 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
     [Serializable]
     [DataContract]
+    public enum epackType
+    {
+        [EnumMember]
+        Mix = 7,
+
+        [EnumMember]
+        Single = 8,
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum esort
+    {
+        [EnumMember]
+        price_asc = 1,
+
+        [EnumMember]
+        price_desc = 2,
+
+        [EnumMember]
+        validity_asc = 3,
+
+        [EnumMember]
+        validity_desc = 4,
+
+
+    }
+
+
+
+
+    [Serializable]
+    [DataContract]
     public class GetContentSubscriptionStatusResponse : ReturnResponse
     {
         [DataMember]
@@ -797,6 +832,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
 
     }
+
+
+
 
     //[Serializable]
     //[DataContract]

@@ -169,6 +169,14 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 //Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                 //return Response;
             }
+
+            var plan = Response.SavedPlans.FirstOrDefault();
+            List<Promotions> promotions = plan.PlanPromotions;
+
+            if (promotions!=null  && promotions.Any(o=>o.Type== "FreeSim") && Response.NumberDetails!=null && Response.NumberDetails.IsEsim)
+            {
+                Response.NumberDetails.SimPrice = 0;
+            }
             if (Response != null && responseCode == 0)
             {
                 decimal planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
@@ -196,6 +204,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     }
                 }
 
+                
 
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
