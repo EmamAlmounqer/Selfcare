@@ -1947,6 +1947,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         string RemainingUnit = string.Empty;
                         double orignalSize = Service.InitialBalance;
                         string orignalUnit = string.Empty;
+                        
                         if (Service.CurrentServiceID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || Service.CurrentServiceID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || Service.CurrentServiceID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET)
                         {
                             Remaining = ConvertMillisecondsToMinutes(Service.RemainingBalance);
@@ -1997,6 +1998,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         Services.CountryCode = Service.CountryCode;
                         Services.ExpiryDate = Service.ExpiresOn.ToWSCFormat();
                         Services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ServiceChargingType);
+                        Services.TimeSegment = Service.TimeSegment.ToString();
                         //Services.ValidityInDays= Service.dura
                         packs.Services.Add(Services);
 
@@ -2017,6 +2019,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     packs.Code = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.PackCode).FirstOrDefault();
                     packs.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ServiceChargingType).FirstOrDefault());
                     packs.SubscriptionId = group.Select(x => x.SubscriptionId).FirstOrDefault();
+                  
                     CurrentPacksResponseobj.Packs.Add(packs);
 
                 }
@@ -2072,12 +2075,14 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
 
                 }
+                Dictionary<string, string> Filter = new Dictionary<string, string>();
+                Filter["Category"] = filter;
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => ListIDs.Contains(p.ID)).ToList();
                 using (POPlanServices client = new POPlanServices())
                 {
                     int productCodes = Convert.ToInt16(producCodes);
-                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel }, out resultCode);
-                    AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
+                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel,Filters= Filter }, out resultCode);
+                    AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } ,Filters= Filter }, out resultCode);
                     //--------------------fill the PredefinedPlan -------------------------------------
                     if (packType == 0 || packType == (int)epackType.Mix)
                     {
@@ -2114,6 +2119,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 services.CountryCode = Service.CountryCode;
                                 //services.ExpiryDate = Service.ExpiresOn.ToWSCFormat();
                                 services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
+                                services.TimeSegment = Service.TimeSegment.ToString();
                                 pack.Services.Add(services);
 
 
@@ -2126,7 +2132,10 @@ namespace LP.WSC.Micro.GetPlans.API
                             pack.ValidityInDays = PredefinedPlan.ServiceList.Select(x => x.DurationInDays).FirstOrDefault();
                             pack.ExpiryDate = PredefinedPlan.Validity.ToWSCFormat();
                             pack.ChargingType = PredefinedPlan.ServiceList.Select(x => x.ChargingType).FirstOrDefault().ToString();
-                            pack.packCode = "Mix" + "_" + PredefinedPlan.ServiceList.Select(x => x.PackCode).FirstOrDefault();
+                            pack.packCode = "Mix" + "_" + PredefinedPlan.PredefinedPlanNameEn;
+                          
+
+
 
                             AvailablePacks.Add(pack);
 
@@ -2166,6 +2175,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             services.CountryCode = availableService.CountryCode;
                             //services.ExpiryDate = Service.ExpiresOn.ToWSCFormat();
                             services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), availableService.ChargingType);
+                            services.TimeSegment = availableService.TimeSegment.ToString();
                             pack.Services.Add(services);
 
                             pack.ID = availableService.Id.ToString();
@@ -2175,25 +2185,44 @@ namespace LP.WSC.Micro.GetPlans.API
                             //pack.ExpiryDate = availableService.va.ToWSCFormat();
                             pack.ChargingType = availableService.ChargingType.ToString();
                             pack.packCode = "Single" + "_" + availableService.Id;
+                          
                             AvailablePacks.Add(pack);
 
 
                         }
                     }
 
-                    if(sort!=null && sort != string.Empty)
+                    if (sort != null && sort != string.Empty)
                     {
+                        List<availablePacks> SortAvailablePacks = new List<availablePacks>();
+
+
+
                         if (sort == esort.price_desc.ToString())
-                            AvailablePacks.OrderByDescending(x => x.Price);
+                            SortAvailablePacks = AvailablePacks.OrderByDescending(x => x.Price).ToList();
+
+
 
                         if (sort == esort.price_asc.ToString())
-                            AvailablePacks.OrderBy(x => x.Price);
+                            SortAvailablePacks = AvailablePacks.OrderBy(x => x.Price).ToList();
+
+
 
                         if (sort == esort.validity_asc.ToString())
-                            AvailablePacks.OrderBy(x => x.Validity);
+                            SortAvailablePacks = AvailablePacks.OrderBy(x => x.ValidityInDays).ToList();
+
+
 
                         if (sort == esort.validity_desc.ToString())
-                            AvailablePacks.OrderByDescending(x => x.Validity);
+                            SortAvailablePacks = AvailablePacks.OrderByDescending(x => x.ValidityInDays).ToList();
+
+
+
+
+                        responseCode = "000";
+                        return SortAvailablePacks;
+
+
 
                     }
 

@@ -430,7 +430,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         }
                         else if (result.ErrorCode == "020")
                         {
-                            response.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                            response.Response = (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
 
                         }
                         else if (result.ErrorCode == "061" || result.ErrorCode == "067" || result.ErrorCode == "072" || result.ErrorCode == "101")

@@ -166,6 +166,25 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     public class booleanResult : ReturnResponse
     {
     }
+
+    [Serializable]
+    [DataContract]
+    public class AddpaymentResult : ReturnResponse
+    {
+        [DataMember]
+        public int Count { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PaymentbooleanResult : ReturnResponse
+    {
+        [DataMember]
+        public int Count { get; set; }
+        [DataMember]
+        public List<string> Payids { get; set; }
+
+    }
     [Serializable]
     [DataContract]
     public class DevicePropertiesResponse : ReturnResponse

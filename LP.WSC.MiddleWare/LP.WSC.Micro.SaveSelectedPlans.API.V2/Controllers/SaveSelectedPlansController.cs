@@ -566,7 +566,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                         returnParam = opration.PackSubscribe(MSISDN, packCode);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PackSubscribe");
-                        returnParam.Response.Code = 8;
+                       // returnParam.Response.Code = 8;
                         //return returnParam;
                     }
                 }

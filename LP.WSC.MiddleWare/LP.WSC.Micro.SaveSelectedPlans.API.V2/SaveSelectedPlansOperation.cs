@@ -533,7 +533,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     
                     //------------------------------
                     var registration = db.Registration.FirstOrDefault(x => x.ID == RegID && x.IsActive);
-                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.BookingStatus == 1);
+                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && (x.ReservationStatus==3|| x.ReservationStatus==1));
                     if (bookednumber == null)
                     {
                         return new DataContract.SaveSelectedPlansV3.booleanResult

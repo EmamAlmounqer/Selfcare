@@ -484,6 +484,7 @@
       <xs:element minOccurs="0" name="ServiceType" type="tns:eServiceType" />
       <xs:element minOccurs="0" name="SubscriptionId" type="xs:int" />
       <xs:element minOccurs="0" name="SubscriptionServiceId" type="xs:int" />
+      <xs:element minOccurs="0" name="TimeSegment" type="tns:TimeSegment" />
       <xs:element minOccurs="0" name="UsedBalance" type="xs:long" />
       <xs:element minOccurs="0" name="UsedPrecent" type="xs:decimal" />
       <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
@@ -742,6 +743,14 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
+  <xs:simpleType name="TimeSegment">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="All" />
+      <xs:enumeration value="DayOnly" />
+      <xs:enumeration value="NightOnly" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="TimeSegment" nillable="true" type="tns:TimeSegment" />
   <xs:complexType name="FUPDetails">
     <xs:sequence>
       <xs:element minOccurs="0" name="FUPBalance" type="xs:decimal" />
@@ -832,6 +841,7 @@
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="InitialValue" type="xs:long" />
       <xs:element minOccurs="0" name="IsActive" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsHotOffer" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsTrialService" type="xs:boolean" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="NotificationName" nillable="true" type="xs:string" />
@@ -841,6 +851,7 @@
       <xs:element minOccurs="0" name="RoamingRateType" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceCategory" type="tns:eServiceCategory" />
       <xs:element minOccurs="0" name="ServiceType" type="tns:eServiceType" />
+      <xs:element minOccurs="0" name="TimeSegment" type="tns:TimeSegment" />
       <xs:element minOccurs="0" name="USSDCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Unit" type="tns:eMeasurementUnit" />
       <xs:element minOccurs="0" name="UnlimitedPresentation" type="xs:boolean" />
@@ -945,6 +956,7 @@
   <xs:complexType name="PredefinedPlan">
     <xs:sequence>
       <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="IsHotOffer" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsPopular" type="xs:boolean" />
       <xs:element minOccurs="0" name="PlanPrice" nillable="true" type="tns:PlanPrice" />
       <xs:element minOccurs="0" name="PredefinedPlanNameAr" nillable="true" type="xs:string" />

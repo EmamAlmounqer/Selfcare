@@ -486,11 +486,29 @@
     <Compile Include="OperationType.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="payment.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>payment.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="payment.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>payment.tt</DependentUpon>
+    </Compile>
+    <Compile Include="payment.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>payment.edmx</DependentUpon>
+    </Compile>
     <Compile Include="PaymentBatchTransactions.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="PaymentStatus.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentTransaction.cs">
+      <DependentUpon>payment.tt</DependentUpon>
     </Compile>
     <Compile Include="PaymentTransactions.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
@@ -843,6 +861,13 @@
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>WSCModel1.Designer.cs</LastGenOutput>
     </EntityDeploy>
+    <EntityDeploy Include="payment.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>payment.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="payment.edmx.diagram">
+      <DependentUpon>payment.edmx</DependentUpon>
+    </None>
     <None Include="WSCModel.edmx.diagram">
       <DependentUpon>WSCModel.edmx</DependentUpon>
     </None>
@@ -870,6 +895,16 @@
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>CreditTransferModel.edmx</DependentUpon>
       <LastGenOutput>CreditTransferModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="payment.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>payment.edmx</DependentUpon>
+      <LastGenOutput>payment.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="payment.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>payment.edmx</DependentUpon>
+      <LastGenOutput>payment.cs</LastGenOutput>
     </Content>
     <Content Include="WSCModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>

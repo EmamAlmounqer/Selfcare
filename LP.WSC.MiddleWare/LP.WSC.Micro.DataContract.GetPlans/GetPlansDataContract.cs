@@ -343,6 +343,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string PackageType { set; get; }
         [DataMember]
         public double ValidityInDays { set; get; }
+        [DataMember]
+        public string TimeSegment { get; set; }
 
     }
 
@@ -387,6 +389,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public double ValidityInDays { set; get; }
         [DataMember]
         public string packCode { get; set; }
+        
 
 
     }
@@ -445,6 +448,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public double ValidityInDays { set; get; }
         [DataMember]
         public List<string> Countries { set; get; }
+        [DataMember]
+        public string TimeSegment { get; set; }
 
 
     }

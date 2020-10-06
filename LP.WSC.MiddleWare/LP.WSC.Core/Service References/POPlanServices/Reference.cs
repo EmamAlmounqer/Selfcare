@@ -2863,6 +2863,9 @@ namespace LP.WSC.Core.POPlanServices {
         private int SubscriptionServiceIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.TimeSegment TimeSegmentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long UsedBalanceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3392,6 +3395,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.TimeSegment TimeSegment {
+            get {
+                return this.TimeSegmentField;
+            }
+            set {
+                if ((this.TimeSegmentField.Equals(value) != true)) {
+                    this.TimeSegmentField = value;
+                    this.RaisePropertyChanged("TimeSegment");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public long UsedBalance {
             get {
                 return this.UsedBalanceField;
@@ -3825,6 +3841,20 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ANGHAMI = 18,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TimeSegment", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum TimeSegment : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        All = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DayOnly = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NightOnly = 2,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -4349,6 +4379,9 @@ namespace LP.WSC.Core.POPlanServices {
         private bool IsActiveField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsHotOfferField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsTrialServiceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4374,6 +4407,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.eServiceType ServiceTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.TimeSegment TimeSegmentField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string USSDCodeField;
@@ -4660,6 +4696,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsHotOffer {
+            get {
+                return this.IsHotOfferField;
+            }
+            set {
+                if ((this.IsHotOfferField.Equals(value) != true)) {
+                    this.IsHotOfferField = value;
+                    this.RaisePropertyChanged("IsHotOffer");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool IsTrialService {
             get {
                 return this.IsTrialServiceField;
@@ -4772,6 +4821,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ServiceTypeField.Equals(value) != true)) {
                     this.ServiceTypeField = value;
                     this.RaisePropertyChanged("ServiceType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.TimeSegment TimeSegment {
+            get {
+                return this.TimeSegmentField;
+            }
+            set {
+                if ((this.TimeSegmentField.Equals(value) != true)) {
+                    this.TimeSegmentField = value;
+                    this.RaisePropertyChanged("TimeSegment");
                 }
             }
         }
@@ -5036,6 +5098,9 @@ namespace LP.WSC.Core.POPlanServices {
         private int IdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsHotOfferField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsPopularField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5072,6 +5137,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IdField.Equals(value) != true)) {
                     this.IdField = value;
                     this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsHotOffer {
+            get {
+                return this.IsHotOfferField;
+            }
+            set {
+                if ((this.IsHotOfferField.Equals(value) != true)) {
+                    this.IsHotOfferField = value;
+                    this.RaisePropertyChanged("IsHotOffer");
                 }
             }
         }
