@@ -35,7 +35,7 @@ namespace LP.WSC.Micro.Register.API
         {
             var UserAgent = HttpClientContext.Get("User-Agent");
             var Appversion = HttpClientContext.Get("Appversion");
-
+            //string Lang1 = HttpClientContext.Get(" Virgin-Lan");   
             HttpClientContext.Add("Virgin-Device-Id", DeviceID);
             string VDeviceID = HttpClientContext.Get("Virgin-Device-Id");
             POPlanServices cleint = new POPlanServices();
@@ -243,7 +243,10 @@ namespace LP.WSC.Micro.Register.API
                 // CommonUtilites.UpdateNotification(reg.ID, /*DeviceID*/Email, "Register");
                 Task.Run(() => CommonUtilites.UpdateNotification(reg.ID, DeviceID, "Register", null, Email));
             }
+
             HttpClientContext.Add("Email",/* DeviceID*/Email);
+            HttpClientContext.Add("Lang", lang);
+
             result.Response = validationMsg[ResponseCode.Success].Result;
             return result;
         }

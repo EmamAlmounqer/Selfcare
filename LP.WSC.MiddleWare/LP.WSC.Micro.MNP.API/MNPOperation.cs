@@ -623,35 +623,48 @@ namespace LP.WSC.Micro.MNP.API
             bool cancelRequests;
             WSCEntities db = new WSCEntities();
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            Booked_Numbers UserBookedNumber = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus==(int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.IsMNP == true);
+            Booked_Numbers UserBookedNumber = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.IsMNP == true);
             Access userSubAccount = db.Access.FirstOrDefault(x => x.BookedNumberID == UserBookedNumber.ID && x.RegID == regId);
-            if (UserBookedNumber.RegId == regId || userSubAccount!=null)
+            if (UserBookedNumber.RegId == regId || userSubAccount != null)
             {
                 if (UserBookedNumber.MNPStatusID != (int)eMNPStatus.Cancel)
                 {
-                    MNPService.MNPServiceClient client = new MNPService.MNPServiceClient();
-                    cancelRequests = client.CancelRequests(MSISDN, out CancelMNPErrorMessege);
-                    if (cancelRequests) Results.Status = (int)eMNPCancelationStatus.Success;
+                    if (UserBookedNumber.MNPStatusID == (int)eMNPStatus.Pending)
+                    {
+                        Results.Status = (int)eMNPCancelationStatus.Success;
+                        UserBookedNumber.ReservationStatus = (int)ReservationType.cancel;
+                        UserBookedNumber.CancelReservationTime = DateTime.Now;
+                        UserBookedNumber.MNPStatusID = (int)eMNPStatus.Cancel;
+                        UserBookedNumber.IsHidden = true;
+                        db.SaveChanges();
+
+                    }
                     else
                     {
-                        switch (CancelMNPErrorMessege)
+                        MNPService.MNPServiceClient client = new MNPService.MNPServiceClient();
+                        cancelRequests = client.CancelRequests(MSISDN, out CancelMNPErrorMessege);
+                        if (cancelRequests) Results.Status = (int)eMNPCancelationStatus.Success;
+                        else
                         {
-                            case "Request cancellation is not allowed":
-                                Results.Status = (int)eMNPCancelationStatus.CanNotBeCancel;
-                                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                return Results;
-                            case "Request cancellation is already in progress":
-                                Results.Status = (int)eMNPCancelationStatus.InProgress;
-                                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                return Results;
-                            default:
-                                Results.Status = (int)eMNPCancelationStatus.CanNotBeCancel;
-                                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                LP.WSC.Core.Logs.Logs.IntegrationError("MNPCancelation", "ErrorMessage=" + CancelMNPErrorMessege + "" + "ResponseCode=" + 0, null);
-                                return Results;
+                            switch (CancelMNPErrorMessege)
+                            {
+                                case "Request cancellation is not allowed":
+                                    Results.Status = (int)eMNPCancelationStatus.CanNotBeCancel;
+                                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Results;
+                                case "Request cancellation is already in progress":
+                                    Results.Status = (int)eMNPCancelationStatus.InProgress;
+                                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Results;
+                                default:
+                                    Results.Status = (int)eMNPCancelationStatus.CanNotBeCancel;
+                                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("MNPCancelation", "ErrorMessage=" + CancelMNPErrorMessege + "" + "ResponseCode=" + 0, null);
+                                    return Results;
+
+                            }
 
                         }
-
                     }
                 }
                 else Results.Status = (int)eMNPCancelationStatus.AlreadyCanceled;

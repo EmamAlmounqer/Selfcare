@@ -36,6 +36,7 @@ namespace LP.WSC.Micro.GetPlans.API
         private bool IsApplicableForDoubleData = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IsApplicableForDoubleData"));
         private static List<string> ServiceChargingTypeList = ConfigurationManager.AppSettings["ServiceChargingTypeList"]?.Split(',').ToList();
         private bool AggregateRoamingVoiceServices = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("AggregateRoamingVoiceServices"));
+        private bool IsKSA = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IsKSA"));
         private List<int> ContentServicesId = ConfigurationManager.AppSettings.Get("ContentServicesId").ToIntegerList();
         /// <summary>
         /// Get Package Price
@@ -2081,8 +2082,35 @@ namespace LP.WSC.Micro.GetPlans.API
                 using (POPlanServices client = new POPlanServices())
                 {
                     int productCodes = Convert.ToInt16(producCodes);
-                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel,Filters= Filter }, out resultCode);
-                    AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } ,Filters= Filter }, out resultCode);
+                    if(filter!=null)
+                    {
+                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter }, out resultCode);
+                        if(IsKSA)
+                        {
+                            AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle }, Filters = Filter }, out resultCode);
+                        }
+                        else
+                        {
+                            AvailableService = client.GetServices(new ServiceRequest { ProductCode = productCodes,  Filters = Filter }, out resultCode);
+                        }
+                       
+                    }
+                    else
+                    {
+                         PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel }, out resultCode);
+                      
+
+                        if (IsKSA)
+                        {
+                            AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
+                        }
+                        else
+                        {
+                            AvailableService = client.GetServices(new ServiceRequest { ProductCode = productCodes}, out resultCode);
+                        }
+                    }
+                   
+                   
                     //--------------------fill the PredefinedPlan -------------------------------------
                     if (packType == 0 || packType == (int)epackType.Mix)
                     {
@@ -2098,7 +2126,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
                                 //services.IsChangeBase = ;
-                                services.Name = Service.CustomerServiceName;
+                                services.Name = Service.Name;
                                 //services.PausedRenewal = Service.;
                                 services.Price = Service.Cost;
                                 services.Type = Service.ServiceType.ToString().Replace('_', '-');
@@ -2127,7 +2155,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             }
                             pack.ID = PredefinedPlan.Id.ToString();
-                            pack.PackageType = PredefinedPlan.PredefinedPlanNameEn;
+                            pack.PackageType = PredefinedPlan.PackageType;
                             pack.Price = PredefinedPlan.PlanPrice.NetCostVATExc;
                             pack.ValidityInDays = PredefinedPlan.ServiceList.Select(x => x.DurationInDays).FirstOrDefault();
                             pack.ExpiryDate = PredefinedPlan.Validity.ToWSCFormat();
@@ -2154,7 +2182,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             LP.WSC.Micro.DataContract.GetPlans.Services services = new LP.WSC.Micro.DataContract.GetPlans.Services();
                             services.ID = availableService.Id;
                             //services.IsChangeBase = ;
-                            services.Name = availableService.CustomerServiceName;
+                            services.Name = availableService.Name;
                             //services.PausedRenewal = Service.;
                             services.Price = availableService.Cost;
                             services.Type = availableService.ServiceType.ToString().Replace('_', '-');

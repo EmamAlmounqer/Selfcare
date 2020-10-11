@@ -141,7 +141,7 @@ namespace LP.WSC.Core.SessionsManagement
             var ControllerName = string.Empty;
             try
             {
-                 ControllerName = filterContext.Request.RequestUri.Segments[filterContext.Request.RequestUri.Segments.Length - 3];
+                ControllerName = filterContext.Request.RequestUri.Segments[filterContext.Request.RequestUri.Segments.Length - 3];
             }
             catch
             { }
@@ -195,23 +195,29 @@ namespace LP.WSC.Core.SessionsManagement
                 HttpClientContext.Add("Virgin-Device-Id", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Virgin-Device-Id").Value.FirstOrDefault());
             }
 
+
+
             if (filterContext.Request.Headers.Contains("Lang"))
             {
                 HttpClientContext.Add("Lang", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Lang").Value.FirstOrDefault());
             }
 
-            //if(filterContext.Request.Headers.Contains("Virgin-Device-Id") && filterContext.Request.Headers.Contains("Lang"))
-            //{
-            //    NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-            //    UpdateCustomerPreferences.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
-            //    {
-            //        Lang= HttpClientContext.Get("Lang"),
-            //        DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") }
-            //        ,OperationType="UPDATELANG"
-            //    }
-            //        );
+            if (filterContext.Request.Headers.Contains("Virgin-Device-Id") && filterContext.Request.Headers.Contains("Lang"))
+            {
+                NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                {
+                    Lang = HttpClientContext.Get("Lang"),
+                    DeviceId = new List<string>() { (string)HttpClientContext.Get("Virgin-Device-Id") },
 
-            //}
+                    OperationType = "UPDATELANG",
+                    WaitResponse = false
+
+
+                }
+                );
+
+            }
 
 
 
@@ -361,7 +367,7 @@ namespace LP.WSC.Core.SessionsManagement
 
             return new object();
         }
-         
+
         public void AfterCall(string operationName, string ControllerName/*, object returnValue*/)
         {
             PostEventData postEventData = new PostEventData();
@@ -500,6 +506,9 @@ namespace LP.WSC.Core.SessionsManagement
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("App_Lang")))
                         postEventData.EventParam.Add(new EventParam() { Name = "App_Lang", Value = HttpClientContext.Get("App_Lang") });
 
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Lang")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "Lang", Value = HttpClientContext.Get("Lang") });
+
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("RequestTopUP")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("RequestTopUP"));
 
@@ -526,7 +535,7 @@ namespace LP.WSC.Core.SessionsManagement
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("PromoRedeem")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("PromoRedeem"));
-                    
+
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                     {
                         ResponseCode = HttpClientContext.Get("ResponseCode");
@@ -566,7 +575,7 @@ namespace LP.WSC.Core.SessionsManagement
             }
         }
 
-        public   async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1)
+        public async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1)
         {
 
             var dateTime = DateTime.Now;
@@ -584,7 +593,7 @@ namespace LP.WSC.Core.SessionsManagement
                 neTrigger.UniqueDeviceId = uniqueDeviceId;
                 neTrigger.SystemCallerId = systemCallerId;
                 //--------------------------
-                if (neTrigger.APIName=="AutoRechargeDetails/AutomaticRechargefromCardForFailedRenewal")
+                if (neTrigger.APIName == "AutoRechargeDetails/AutomaticRechargefromCardForFailedRenewal")
                 {
                     neTrigger.APIName = "AutomaticRechargefromCardForFailedRenewal";
                 }

@@ -5104,6 +5104,12 @@ namespace LP.WSC.Core.POPlanServices {
         private bool IsPopularField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PackageTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PackageTypeIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.PlanPrice PlanPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5163,6 +5169,32 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IsPopularField.Equals(value) != true)) {
                     this.IsPopularField = value;
                     this.RaisePropertyChanged("IsPopular");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PackageType {
+            get {
+                return this.PackageTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PackageTypeField, value) != true)) {
+                    this.PackageTypeField = value;
+                    this.RaisePropertyChanged("PackageType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PackageTypeId {
+            get {
+                return this.PackageTypeIdField;
+            }
+            set {
+                if ((this.PackageTypeIdField.Equals(value) != true)) {
+                    this.PackageTypeIdField = value;
+                    this.RaisePropertyChanged("PackageTypeId");
                 }
             }
         }

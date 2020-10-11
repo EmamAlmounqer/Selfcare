@@ -958,6 +958,8 @@
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="IsHotOffer" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsPopular" type="xs:boolean" />
+      <xs:element minOccurs="0" name="PackageType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PackageTypeId" type="xs:int" />
       <xs:element minOccurs="0" name="PlanPrice" nillable="true" type="tns:PlanPrice" />
       <xs:element minOccurs="0" name="PredefinedPlanNameAr" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PredefinedPlanNameEn" nillable="true" type="xs:string" />
