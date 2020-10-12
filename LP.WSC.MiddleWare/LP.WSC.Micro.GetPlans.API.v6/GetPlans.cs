@@ -1904,6 +1904,7 @@ namespace LP.WSC.Micro.GetPlans.API
             ResultCode resultCode = new ResultCode();
             bool IfCanBoost = false;
             bool IsChangeBase = false;
+            List<Core.ExternalProductAPIs.Country> CountriesWithOperators= new List<Core.ExternalProductAPIs.Country>();
             using (POPlanServices client = new POPlanServices())
             {
                 if (!string.IsNullOrWhiteSpace(MSISDN))
@@ -1922,6 +1923,10 @@ namespace LP.WSC.Micro.GetPlans.API
                     () =>
                     {
                         nextrenewaldetails = client.GetNextRenewalDetails(MSISDN, 0, out resultCode);
+                    },
+                    () =>
+                    {
+                        CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
                     });
 
                     responseCode = resultCode.ErrorCode;
@@ -1933,6 +1938,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
             }
 
+           
             if (currents.CustomerServices.Count > 0)
             {
                 var GroubServeses = currents.CustomerServices.GroupBy(x => x.SubscriptionId).ToList();
@@ -1995,7 +2001,10 @@ namespace LP.WSC.Micro.GetPlans.API
                         Services.Remaining = Remaining;
                         Services.Ordinal = Service.Ordinal;
                         Services.NextRenewalDate = nextrenewaldetails.NextRenewalDate.ToWSCFormat();
-                        //Services.Countries=Service.ZoneID
+                        if (Service.ZoneID != null)
+                        {
+                            Services.Countries = CountriesWithOperators.Where(x => x.ZoneId == Service.ZoneID).Select(x => x.CountryCodeISO3).ToList();
+                        }
                         Services.CountryCode = Service.CountryCode;
                         Services.ExpiryDate = Service.ExpiresOn.ToWSCFormat();
                         Services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ServiceChargingType);
