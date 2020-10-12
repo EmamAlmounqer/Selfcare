@@ -2082,7 +2082,11 @@ namespace LP.WSC.Micro.GetPlans.API
                 using (POPlanServices client = new POPlanServices())
                 {
                     int productCodes = Convert.ToInt16(producCodes);
-                    if(filter!=null)
+
+                   ResultCode ResultCode;
+                   var CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out ResultCode);
+
+                    if (filter!=null)
                     {
                         PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter }, out resultCode);
                         if(IsKSA)
@@ -2143,8 +2147,12 @@ namespace LP.WSC.Micro.GetPlans.API
                                 //services.Remaining = Remaining;
                                 //services.Ordinal = Service.;
                                 //services.NextRenewalDate = nextrenewaldetails.NextRenewalDate.ToWSCFormat();
-                                //Services.Countries=Service.ZoneID
+                               
                                 services.CountryCode = Service.CountryCode;
+                                if (Service.ZoneIds != null)
+                                {
+                                    services.Countries = CountriesWithOperators.Where(x => Service.ZoneIds.Contains(x.ZoneId)).Select(x => x.CountryCodeISO3).ToList();
+                                }
                                 //services.ExpiryDate = Service.ExpiresOn.ToWSCFormat();
                                 services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
                                 services.TimeSegment = Service.TimeSegment.ToString();
@@ -2204,6 +2212,10 @@ namespace LP.WSC.Micro.GetPlans.API
                             //services.ExpiryDate = Service.ExpiresOn.ToWSCFormat();
                             services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), availableService.ChargingType);
                             services.TimeSegment = availableService.TimeSegment.ToString();
+                            if (availableService.ZoneIds != null)
+                            {
+                                services.Countries = CountriesWithOperators.Where(x => availableService.ZoneIds.Contains(x.ZoneId)).Select(x => x.CountryCodeISO3).ToList();
+                            }
                             pack.Services.Add(services);
 
                             pack.ID = availableService.Id.ToString();
