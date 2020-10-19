@@ -627,7 +627,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     Type = planType.Name,
                                     Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(subscription.MeasurementUnit) : orignalUnit,
                                     RemainingUnit = string.IsNullOrEmpty(RemainingUnit) ? subscription.MeasurementUnit.ToString() : RemainingUnit,
-                                    Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToString(),
+                                    Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToWSCFormat(),
                                     Value = string.IsNullOrEmpty(orignalSize.ToString()) ? subscription.InitialBalance : orignalSize,
                                     Price = (float)subscription.ServiceCost,
                                     ExpiryDate = subscription.ExpiresOn.ToWSCFormat(),
@@ -679,7 +679,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                 ObjPurchasablePlan.Name = AvailableServiceByServiceID.Name;
                                                 ObjPurchasablePlan.Price = (float)AvailableServiceByServiceID.Cost;
                                                 ObjPurchasablePlan.Type = (int)AvailableServiceByServiceID.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)AvailableServiceByServiceID.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)AvailableServiceByServiceID.ServiceType).Name.ToString() : AvailableServiceByServiceID.ServiceType.ToString();
-                                                ObjPurchasablePlan.Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToString();
+                                                ObjPurchasablePlan.Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToWSCFormat();
                                                 ObjPurchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? AvailableServiceByServiceID.InitialValue : orignalSize;
                                                 ObjPurchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(subscription.MeasurementUnit) : orignalUnit;
                                                 ObjPurchasablePlan.IsChangeBase = false;
@@ -712,7 +712,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     ObjPurchasablePlan.Name = AvailableServiceByServiceID.Name;
                                                     ObjPurchasablePlan.Price = (float)AvailableServiceByServiceID.Cost;
                                                     ObjPurchasablePlan.Type = (int)AvailableServiceByServiceID.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)AvailableServiceByServiceID.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)AvailableServiceByServiceID.ServiceType).Name.ToString() : AvailableServiceByServiceID.ServiceType.ToString();
-                                                    ObjPurchasablePlan.Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToString();
+                                                    ObjPurchasablePlan.Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToWSCFormat();
                                                     ObjPurchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? AvailableServiceByServiceID.InitialValue : orignalSize;
                                                     ObjPurchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(subscription.MeasurementUnit) : orignalUnit;
                                                     ObjPurchasablePlan.IsChangeBase = false;
@@ -728,7 +728,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     ObjPurchasablePlan.Name = AvailablePlans.Name;
                                                     ObjPurchasablePlan.Price = (float)AvailablePlans.Price;
                                                     ObjPurchasablePlan.Type = AvailablePlans.Type;
-                                                    ObjPurchasablePlan.Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToString();
+                                                    ObjPurchasablePlan.Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToWSCFormat();
                                                     ObjPurchasablePlan.Value = AvailablePlans.Value;
                                                     ObjPurchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(subscription.MeasurementUnit) : orignalUnit;
                                                     ObjPurchasablePlan.IsChangeBase = false;
@@ -750,7 +750,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             ObjPurchasablePlan.Name = subscription.ServiceNameEn;
                                             ObjPurchasablePlan.Price = (float)subscription.ServiceCost;
                                             ObjPurchasablePlan.Type = planType.Name;
-                                            ObjPurchasablePlan.Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToString();
+                                            ObjPurchasablePlan.Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToWSCFormat();
                                             ObjPurchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? subscription.InitialBalance : orignalSize;
                                             ObjPurchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(subscription.MeasurementUnit) : orignalUnit;
                                             ObjPurchasablePlan.IsChangeBase = IsChangeBase;

@@ -345,6 +345,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public double ValidityInDays { set; get; }
         [DataMember]
         public string TimeSegment { get; set; }
+        [DataMember]
+        public string packCode { get; set; }
+        [DataMember]
+        public bool CanBuyAgain { get; set; }
 
     }
 

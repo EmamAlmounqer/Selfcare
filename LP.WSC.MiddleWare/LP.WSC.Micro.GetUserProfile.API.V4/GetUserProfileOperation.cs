@@ -73,7 +73,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                         if (bookedNumber != null)
                         {
 
-                            Acces = db.Access.FirstOrDefault(z => /*z.RegID == user.ID && */z.BookedNumberID == bookedNumber.ID);
+                            Acces = db.Access.FirstOrDefault(z =>/* z.RegID == user.ID &&*/ z.BookedNumberID == bookedNumber.ID);
                             if (Acces == null)
                             {
                                 OwnerN = bookedNumber.TagName;
@@ -82,9 +82,24 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                             else
                             {
                                 Registration regidOwner = db.Registration.FirstOrDefault(z => z.ID == Acces.RegID);
+
                                 var OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 3 && z.BookingStatus == 1 && z.ProductCode == "1");
-                                OwnerN = OwnerBookedNumber.TagName;
-                                OWnerE = regidOwner.Email;
+                                if (OwnerBookedNumber == null)
+                                {
+                                    OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 8 && z.BookingStatus == 1 && z.ProductCode == "1");
+
+                                }
+
+                                if (OwnerBookedNumber == null)
+                                {
+                                    OwnerN = bookedNumber.TagName;
+                                    OWnerE = user.Email;
+                                }
+                                else
+                                {
+                                    OwnerN = OwnerBookedNumber.TagName;
+                                    OWnerE = regidOwner.Email;
+                                }
 
                             }
                         }

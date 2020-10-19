@@ -64,7 +64,7 @@ namespace LP.WSC.Micro.Register.API
                         if (bookednumber == null || bookednumber.Count <= 0)
                         {
 
-                            if (!(bookednumber.Any(x => x.ReservationStatus == (int)ReservationType.Termination)))
+                            if (!(db.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.Termination && x.RegId == registration.ID)))
                             {
                                 CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = registration.CustomerID, AccountNo = registration.AccountNumber, Action_Level = (int)Action_Level.Account });
                                 if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))

@@ -795,10 +795,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         public bool ConfirmUIPaymentAsync(string orderId, string status, int regId, out int responseCode)
         {
 
-
-
-
-
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
             System.Threading.Thread.Sleep(ConfirmSleep);
             var Response = paymentGateWayAPIs.ConfirmUIPaymentAsync(orderId, status);
@@ -812,7 +808,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     bool IsEligibileCheck = IsEligibile(Response.CARDNO, DateTime.Parse(Response.ExpiryDate));
                     if (IsEligibileCheck)
                     {
-                        ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC) && p.OrderID == orderId);
+                        ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC /*|| p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge*/) && p.OrderID == orderId);
                         if (servicePayment != null && servicePayment.PaymentTransactionId != 0)
                         {
                             ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
@@ -1290,6 +1286,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     db.OneTimeRechargeByCardLog.Add(oneTimeRechargeByCardLog);
 
                     db.SaveChanges();
+
 
                     if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     {

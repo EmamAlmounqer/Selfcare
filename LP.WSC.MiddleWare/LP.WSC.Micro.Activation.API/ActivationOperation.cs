@@ -205,6 +205,7 @@ namespace LP.WSC.Micro.Activation.API
                                             UserPlan.PromotionId = Result.Promotion.PromotionID; // wait for ValidateSimCard to return the PromotionId ID
                                             UserPlan.IsPlanPaid = true;
                                             eSimDetails.IsQSA = true;
+                                            SIMResult.IsQSA = true;
 
                                         }
                                         else
@@ -224,6 +225,7 @@ namespace LP.WSC.Micro.Activation.API
                                         UserPlan.BookedNumberId = UserBookedNumber.ID;
                                         UserPlan.IsPlanPaid = true;
                                         eSimDetails.IsQSA = true;
+                                        SIMResult.IsQSA = true;
                                         db.UserSelectedPlan.Add(UserPlan);
                                     }
                                 }
@@ -929,7 +931,7 @@ namespace LP.WSC.Micro.Activation.API
                                                 //selfActivation.Response.SuccessMessage = "";
 
                                                 selfActivation.Response = ActivationMapedResponseError(Convert.ToInt16(Results.ResponseCode));
-                                                LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + Results.ResponseMessage + "" + "ResponseCode=" + Results.ResponseCode, null);
+                                                //LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + Results.ResponseMessage + "" + "ResponseCode=" + Results.ResponseCode, null);
                                                 if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
                                                 {
                                                     db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;

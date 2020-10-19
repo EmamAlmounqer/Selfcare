@@ -528,7 +528,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     int planId = 0;
                     string Code = string.Empty;
 
-                    if (PromoDetailsList[0] == "Mix") Code = PromoDetailsList[1];
+                    if (PromoDetailsList[0] == "Mix" || PromoDetailsList[0] == "Pack") Code = PromoDetailsList[1];
                     else planId = Convert.ToInt16(PromoDetailsList[1]);
                     
                     //------------------------------

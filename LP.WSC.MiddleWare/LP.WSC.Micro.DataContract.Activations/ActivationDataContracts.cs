@@ -102,6 +102,8 @@ namespace LP.WSC.Micro.DataContract.Activations
     [DataContract]
     public class booleanResult : ReturnResponse
     {
+        [DataMember]
+        public bool IsQSA { get; set; }
     }
 
     [Serializable]
@@ -261,5 +263,18 @@ namespace LP.WSC.Micro.DataContract.Activations
 
     }
 
-  
+    [Serializable]
+    [DataContract]
+    public class RequestActivation : ReturnResponse
+    {
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class submitCustomerContact : ReturnResponse
+    {
+
+    }
+
 }

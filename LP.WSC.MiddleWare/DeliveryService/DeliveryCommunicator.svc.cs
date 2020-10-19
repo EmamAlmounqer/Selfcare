@@ -396,17 +396,40 @@ namespace DeliveryService
                 DeliveryRequest deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.CareemBookingID == bookingId && p.RegID == regId);
                 if (deliveryRequest != null)
                     DeliveryTracking = db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == bookingId);//&& (p.Status.ToLower() == TRIP_ENDED || p.Status.ToLower() == TRIP_STARTED || p.Status.ToLower() == TRIP_STARTED));
+                else
+                {
+                    bool isTripEnded = false;
+                    if(TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == CANCELED || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_CAPACITY || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_BLACK_OUT || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_NO_DRIVERS))
+                    {
+                        isTripEnded = true;
+                    }
+                    if (TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == DRIVER_HERE || TrackInformationResponseobj.status.ToLower() == TRIP_STARTED) && DeliveryTracking.TripEndedDate.HasValue && DeliveryTracking.TripEndedDate.Value.AddMinutes(ExpectedTime_TripEndedInMin) < DateTime.Now)
+                    {
+                        isTripEnded = true;
+                    }
+                    if(TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED))
+                    {
+                        isTripEnded = true;
+                    }
+                    DeliveryTracking = new DeliveryTrackingStatus() { CourierBookingID = bookingId, IsTripEnded = isTripEnded, LastUpdateDate = DateTime.Now, Status = TrackInformationResponseobj.status, ETA = TrackInformationResponseobj.eta.ToString(), Latitude = TrackInformationResponseobj.driver_location_details.latitude.ToString(), Longitude = TrackInformationResponseobj.driver_location_details.longitude.ToString(), RegId = regId, DeliveryRequestId = deliveryRequest.ID };
+                    db.DeliveryTrackingStatus.Add(DeliveryTracking);
+                    db.SaveChanges();
+                }
             }
             if (TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == CANCELED || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_CAPACITY || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_BLACK_OUT || TrackInformationResponseobj.status.ToLower() == REJECTED_DUE_TO_NO_DRIVERS))
+
             {
+               
                 return true;
             }
             else if (DeliveryTracking != null && TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == DRIVER_HERE || TrackInformationResponseobj.status.ToLower() == TRIP_STARTED) && DeliveryTracking.TripEndedDate.HasValue && DeliveryTracking.TripEndedDate.Value.AddMinutes(ExpectedTime_TripEndedInMin) < DateTime.Now)
             {
+               
                 return true;
             }
             else if (DeliveryTracking != null && TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED))
             {
+               
                 return true;
             }
             return false;

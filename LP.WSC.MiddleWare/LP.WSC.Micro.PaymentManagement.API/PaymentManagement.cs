@@ -13,6 +13,7 @@ using LP.Core.Utilities.Logging;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Micro.RechargeAccountBalance;
+using LP.WSC.Micro.RegisterCCWVerify;
 
 
 namespace LP.WSC.Micro.PaymentManagement.API
@@ -276,6 +277,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
         /// <returns></returns>
         public bool ConfirmOnlinePaymentTransaction(string orderId, string status, out int responseCode)
         {
+            PaymentsManagement paymentsManagement = new PaymentsManagement();
             NotificationEngine notification = new NotificationEngine();
             List<EventParam> parameterList = new List<EventParam>();
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
@@ -326,6 +328,13 @@ namespace LP.WSC.Micro.PaymentManagement.API
                             {
                                 recharge.Status = 3;
                             }
+                        }
+                        //---ask Adham
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge)
+                        {
+                            LP.WSC.Micro.RegisterCCWVerify.RegisterCCWVerify registerCCWVerify = new LP.WSC.Micro.RegisterCCWVerify.RegisterCCWVerify();
+                            registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(servicepayment.PaymentTransactionId??0, orderId, ePaymentStatus.COMPLETED, out responseCode);
+                            rechargeaccountbalance.ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId??0, orderId, ePaymentStatus.COMPLETED, out responseCode);
                         }
 
                         PlanTransactionHistory PlanTransactionHistory = db.PlanTransactionHistory.FirstOrDefault(x => x.PaymentTransactionsID == servicepayment.PaymentTransactionId);

@@ -362,6 +362,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                             UserSimDetails.ForEach(x => x.IsValid = false);
                             db.SaveChanges();
                         }
+                        
                         SIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
 

@@ -62,4 +62,41 @@ namespace LP.WSC.Micro.DataContract.CreditTransfer.V2
 
     }
 
+    [Serializable]
+    [DataContract]
+    public class InternatiolDenominationsResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<InternatiolDenomination> Denominations { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class InternatiolDenomination : ReturnResponse
+    {
+        [DataMember]
+        public int DestinationAmount { get; set; }
+        [DataMember]
+        public string DestinationCurrency { get; set; }
+        [DataMember]
+        public double LocalTransferTotalValue { get; set; }
+        [DataMember]
+        public double TransferFee { get; set; }
+
+    }
+    [Serializable]
+    [DataContract]
+
+    public class requestOTPForInternational : ReturnResponse
+    {
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class submitInternatiolDenomination : ReturnResponse
+    {
+
+    }
+
+
 }

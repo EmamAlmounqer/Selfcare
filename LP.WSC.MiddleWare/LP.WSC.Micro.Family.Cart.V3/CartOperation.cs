@@ -151,6 +151,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             if (number.RegId != regId) IsMain = false;
                             BookedNumber.isMain = IsMain;
                             BookedNumber.Status = GetStatus(number);
+                            BookedNumber.ActivationState = (int)eActivationState.InProgress;
                             if (SimDetails != null)
                             {
                                 BookedNumber.IMSI = SimDetails.IMSI ?? "";

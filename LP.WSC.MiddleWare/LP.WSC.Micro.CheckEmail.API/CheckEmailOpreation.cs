@@ -402,6 +402,7 @@ namespace LP.WSC.Micro.CheckEmail.API
         public CheckCredentialsResponse Credentials(string email, string password)
         {
             CheckCredentialsResponse Results = new CheckCredentialsResponse();
+            Results.Response = new DataContact.CheckEmail.Response();
             using (WSCEntities db = new WSCEntities())
             {
                 Registration UserDetails = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
@@ -409,21 +410,21 @@ namespace LP.WSC.Micro.CheckEmail.API
                 {
                     if ((string.IsNullOrWhiteSpace(UserDetails.Password)))
                     {
-                        Results.Response = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
+                        Results.Response.Response = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
                         return Results;
                     }
                     if (UserDetails.Password != CommonSecurity.EncryptPassword(password))
                     {
-                        Results.Response = (new ValidationMsg())[ResponseCode.WrongUserNameOrPassword].Result;
+                        Results.Response.Response = (new ValidationMsg())[ResponseCode.WrongUserNameOrPassword].Result;
                         return Results;
                     }
-                    //Results.Responses.IsSuccess = true;
-                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    Results.Response.IsSuccess = true;
+                    Results.Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Results;
                 }
                 else
                 {
-                    Results.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                    Results.Response.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                     return Results;
                 }
 

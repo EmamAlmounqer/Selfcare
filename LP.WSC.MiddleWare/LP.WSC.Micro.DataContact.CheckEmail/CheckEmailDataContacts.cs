@@ -21,13 +21,14 @@ namespace LP.WSC.Micro.DataContact.CheckEmail
     [DataContract]
     public class CheckCredentialsResponse : ReturnResponse
     {
-       
+        [DataMember]
+        public Response Response { set; get; }
 
     }
 
     [Serializable]
     [DataContract]
-    public class Response
+    public class Response: ReturnResponse
     {
         [DataMember]
         public bool IsSuccess { set; get; }

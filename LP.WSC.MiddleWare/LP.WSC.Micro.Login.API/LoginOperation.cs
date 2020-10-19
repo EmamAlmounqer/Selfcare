@@ -269,6 +269,7 @@ namespace LP.WSC.Micro.Login.API
                             if (card != null)
                             {
                                 Core.wsPaymentGateWay.CreditCardRegistrationResponse creditcardregistrationresponse = payment.GetCreditCardInfo(card.CreditID);
+                                LP.WSC.Core.Logs.Logs.IntegrationError("Login", "ErrorMessage=" + "Login"  + "" + "ResponseCode=" + creditcardregistrationresponse.ExpiryDate, null);
                                 UserProfileData.CardExpiryDate = Convert.ToDateTime(creditcardregistrationresponse.ExpiryDate).ToUniversalTime().ToString("dd-MM-yyyy HH:mm:ss");
                             }
                         }
