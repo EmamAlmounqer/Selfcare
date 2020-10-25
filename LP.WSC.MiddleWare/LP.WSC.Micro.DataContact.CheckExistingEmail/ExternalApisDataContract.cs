@@ -65,7 +65,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public string Code { get; set; }
-        
+
         [DataMember]
         public int ActualNumberOfUses { get; set; }
 
@@ -796,7 +796,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public string PromotionIDs { get; set; }
-        
+
     }
 
     [Serializable]
@@ -1889,11 +1889,11 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [EnumMember]
         Accepted = 5,
-        
+
 
         [EnumMember]
         Submitted = 6,
-        
+
     }
     [Serializable]
     [DataContract]
@@ -1926,8 +1926,64 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     //{
     //    [DataMember]
     //    public string Key { set; get; }
-        
+
     //    [DataMember]
     //    public Dictionary<string, string> ExtraData { set; get; }
     //}
+
+
+
+    [Serializable]
+    [DataContract]
+    public class GetEligibilityDetails : ReturnResponse
+    {
+        [DataMember]
+        public List<EligibilityDetail> EligibilityDetail { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class EligibilityDetail 
+    {
+
+        [DataMember]
+        public string Email { set; get; }
+        [DataMember]
+        public string BookedNumber { set; get; }
+
+        [DataMember]
+        public DateTime ReservationDate { set; get; }
+
+        [DataMember]
+        public string ReservationState { set; get; }
+
+        [DataMember]
+        public string ActivationState { set; get; }
+
+        [DataMember]
+        public bool IsEligible { set; get; }
+
+        [DataMember]
+        public string Name { set; get; }
+
+        [DataMember]
+        public string ContactNumber { set; get; }
+
+        [DataMember]
+        public string IDNumber { set; get; }
+
+        [DataMember]
+        public string IDType { set; get; }
+
+        [DataMember]
+        public string NationalityID { set; get; }
+
+        [DataMember]
+        public string CityID { set; get; }
+
+
+    }
+
+
+
 }

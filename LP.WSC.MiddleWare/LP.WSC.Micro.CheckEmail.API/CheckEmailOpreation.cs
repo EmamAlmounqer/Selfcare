@@ -136,7 +136,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                     }
                     //else if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
                     //{
-                    if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                        if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
                     {
                         status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                     }
@@ -206,47 +206,57 @@ namespace LP.WSC.Micro.CheckEmail.API
                     }
                     else
                     {
-                        var requestUrl = string.Format("{0}?email={1}", Internal_APIURl, email);
-                        var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
-
-                        String username = ConfigurationManager.AppSettings["InternalEmailCheck_UserName"];
-                        String password = ConfigurationManager.AppSettings["InternalEmailCheck_Password"];
-                        String encoded = System.Convert.ToBase64String(System.Text.Encoding.GetEncoding("ISO-8859-1").GetBytes(username + ":" + password));
-                        myRequest.Headers.Add("Authorization", "Basic " + encoded);
-
-                        HttpWebResponse webResponse = null;
-
-                        try
+                        if (bool.Parse(ConfigurationManager.AppSettings["UseCheckInternalService"]))
                         {
-                            webResponse = (HttpWebResponse)myRequest.GetResponse();
+                          
 
-                            if (webResponse.StatusCode == HttpStatusCode.OK)
+                            var requestUrl = string.Format("{0}?email={1}", Internal_APIURl, email);
+                            var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+                            String username = ConfigurationManager.AppSettings["InternalEmailCheck_UserName"];
+                            String password = ConfigurationManager.AppSettings["InternalEmailCheck_Password"];
+                            String encoded = System.Convert.ToBase64String(System.Text.Encoding.GetEncoding("ISO-8859-1").GetBytes(username + ":" + password));
+                            myRequest.Headers.Add("Authorization", "Basic " + encoded);
+
+                            HttpWebResponse webResponse = null;
+
+                            try
                             {
-                                APIResultResponse.result = "success";
+                                webResponse = (HttpWebResponse)myRequest.GetResponse();
+
+                                if (webResponse.StatusCode == HttpStatusCode.OK)
+                                {
+                                    APIResultResponse.result = "success";
+                                }
+                                //using (var reader = new StreamReader(webResponse.GetResponseStream()))
+                                //{
+                                //    dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
+                                //    APIResultResponse.result = result["result"];
+                                //    if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                                //    {
+                                //        db.HippoVerifiedEmails.Add(new HippoVerifiedEmails { Email = email, VerificationDate = DateTime.Now });
+                                //        db.SaveChanges();
+                                //    }
+                                //}
                             }
-                            //using (var reader = new StreamReader(webResponse.GetResponseStream()))
-                            //{
-                            //    dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
-                            //    APIResultResponse.result = result["result"];
-                            //    if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
-                            //    {
-                            //        db.HippoVerifiedEmails.Add(new HippoVerifiedEmails { Email = email, VerificationDate = DateTime.Now });
-                            //        db.SaveChanges();
-                            //    }
-                            //}
-                        }
-                        catch (Exception exception)
-                        {
-                            APIResultResponse.result = "failed";
-                            LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
-                            LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + Internal_APIURl, "Email : " + email);
-                        }
-                        finally
-                        {
-                            if (webResponse != null)
+                            catch (Exception exception)
                             {
-                                webResponse.Dispose();
+                                APIResultResponse.result = "failed";
+                                LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                                LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + Internal_APIURl, "Email : " + email);
                             }
+
+                            finally
+                            {
+                                if (webResponse != null)
+                                {
+                                    webResponse.Dispose();
+                                }
+                            }
+                        }
+                        else
+                        {
+                            APIResultResponse.result = "success";
                         }
                     }
                 }

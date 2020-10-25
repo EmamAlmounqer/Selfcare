@@ -405,15 +405,15 @@ namespace LP.WSC.Micro.Activation.API.Controllers
 
 
         #region Activation Error 
-       // [APIResponse(-7135, "Not Valid In Nobill.")]
-       // [APIResponse(-7137, "IMS IN otValidInNobill.")]
+        // [APIResponse(-7135, "Not Valid In Nobill.")]
+        // [APIResponse(-7137, "IMS IN otValidInNobill.")]
         [APIResponse(-7138, "Invalid Customer Id.")]
         [APIResponse(-7139, "Sim/Kit already activated.")]
-       // [APIResponse(-7140, "There is no available numbers at Nobill..!!")]
-      //[APIResponse(-7141, "Failed to get avilable numbers from nobill.")]
+        // [APIResponse(-7140, "There is no available numbers at Nobill..!!")]
+        //[APIResponse(-7141, "Failed to get avilable numbers from nobill.")]
         [APIResponse(-7142, "Cannot activation SIM, associated subscription type is not found.")]
         [APIResponse(-7143, "Maximum number of Postpaid Basic subscriptions reached.")]
-      //  [APIResponse(-7144, "Pre assigned number is not available at Nobill !!")]
+        //  [APIResponse(-7144, "Pre assigned number is not available at Nobill !!")]
         [APIResponse(-7145, "ID not found in NIC.")]
         [APIResponse(-7146, "DeviceId not registered.")]
         [APIResponse(-7147, "Not match NIC.")]
@@ -428,7 +428,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
         [APIResponse(-7156, "Minimum One Active SIM Should Remain.")]
         [APIResponse(-7157, "The Activation already in progress.")]
         [APIResponse(-7158, "Kit is not a vaild Virgin Kit.")]
-       // [APIResponse(-7159, "Invalid Geo Location.")]
+        // [APIResponse(-7159, "Invalid Geo Location.")]
         [APIResponse(-7160, "The Id type is restricted for this activation type.")]
         [APIResponse(-7161, "Expired Semati Token.")]
         // [APIResponse(-7162, "Invalid Semati Geofence.")]
@@ -451,7 +451,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> {};
+            var param = new Dictionary<string, object> { };
 
             SelfActivationResponse returnParam = new SelfActivationResponse();
             WebAPIResponse faildresponse;
@@ -537,10 +537,10 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 {
                     using (ActivationOperation activationOperation = new ActivationOperation())
                     {
-                        // returnParam = activationOperation.requestActivation();
+                        returnParam = activationOperation.RequestActivation();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RequestActivation");
-                        returnParam.Response.Code = 8;
+
                     }
 
                 }
@@ -601,12 +601,12 @@ namespace LP.WSC.Micro.Activation.API.Controllers
 
         [HttpPost]
         [Route("SubmitCustomerContact")]
-        public RequestActivation submitCustomerContact(string Name ,string  ContactNumber)
+        public submitCustomerContact submitCustomerContact(string Name, string ContactNumber)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "Name", Name },{ "ContactNumber", ContactNumber } };
+            var param = new Dictionary<string, object> { { "Name", Name }, { "ContactNumber", ContactNumber } };
 
-            RequestActivation returnParam = new RequestActivation();
+            submitCustomerContact returnParam = new submitCustomerContact();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -614,10 +614,10 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 {
                     using (ActivationOperation activationOperation = new ActivationOperation())
                     {
-                        // returnParam = activationOperation.requestActivation();
+                        returnParam = activationOperation.submitCustomerContact(Name, ContactNumber);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "submitCustomerContact");
-                        returnParam.Response.Code = 8;
+
                     }
 
                 }

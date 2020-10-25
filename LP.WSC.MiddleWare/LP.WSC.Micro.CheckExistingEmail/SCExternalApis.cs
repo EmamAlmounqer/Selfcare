@@ -3663,6 +3663,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
+
         public GetOnboardingFulfillmentsResponse GetOnboardingFulfillments(string email)
         {
             var outParam = new Dictionary<string, object>();
@@ -3977,105 +3978,105 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        public PaymentbooleanResult PaymentTool(string PaymentId)
-        {
-            var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object>
-            {
-            };
+        //public PaymentbooleanResult PaymentTool(string PaymentId)
+        //{
+        //    var outParam = new Dictionary<string, object>();
+        //    var param = new Dictionary<string, object>
+        //    {
+        //    };
 
-            PaymentbooleanResult returnParam = new PaymentbooleanResult();
-            using (Audit audit = new Audit(param, () => returnParam))
-            {
-                try
-                {
-                    ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.PaymentTool(PaymentId);
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "PaymentTool");
-                    return returnParam;
-                }
-                catch (FaultException ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    return returnParam;
-                }
-                catch (SessionTimeOutException stoe)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    return returnParam;
-                }
-                catch (UnAuthorizedException e)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(e, null);
-                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    return returnParam;
-                }
-                catch (LoginIdExpireException)
-                {
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    return returnParam;
-                }
-                catch (Exception ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //    PaymentbooleanResult returnParam = new PaymentbooleanResult();
+        //    using (Audit audit = new Audit(param, () => returnParam))
+        //    {
+        //        try
+        //        {
+        //            ExternalApisOperation opration = new ExternalApisOperation();
+        //            returnParam = opration.PaymentTool(PaymentId);
+        //            outParam.Add("returnParam", returnParam);
+        //            audit.NotifyOutputParameters(outParam, "", "PaymentTool");
+        //            return returnParam;
+        //        }
+        //        catch (FaultException ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+        //            return returnParam;
+        //        }
+        //        catch (SessionTimeOutException stoe)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+        //            return returnParam;
+        //        }
+        //        catch (UnAuthorizedException e)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(e, null);
+        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+        //            return returnParam;
+        //        }
+        //        catch (LoginIdExpireException)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+        //            return returnParam;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
 
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    return returnParam;
-                }
-            }
-        }
-        public AddpaymentResult AddPaymentTool(string  PaymentTransactionids)
-        {
-            var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object>
-            {
-            };
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+        //            return returnParam;
+        //        }
+        //    }
+        //}
+        //public AddpaymentResult AddPaymentTool(string  PaymentTransactionids)
+        //{
+        //    var outParam = new Dictionary<string, object>();
+        //    var param = new Dictionary<string, object>
+        //    {
+        //    };
 
-            AddpaymentResult returnParam = new AddpaymentResult();
-            using (Audit audit = new Audit(param, () => returnParam))
-            {
-                try
-                {
-                    ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.AddPaymentTool(PaymentTransactionids);
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "PaymentTool");
-                    return returnParam;
-                }
-                catch (FaultException ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    return returnParam;
-                }
-                catch (SessionTimeOutException stoe)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    return returnParam;
-                }
-                catch (UnAuthorizedException e)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(e, null);
-                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    return returnParam;
-                }
-                catch (LoginIdExpireException)
-                {
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    return returnParam;
-                }
-                catch (Exception ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //    AddpaymentResult returnParam = new AddpaymentResult();
+        //    using (Audit audit = new Audit(param, () => returnParam))
+        //    {
+        //        try
+        //        {
+        //            ExternalApisOperation opration = new ExternalApisOperation();
+        //            returnParam = opration.AddPaymentTool(PaymentTransactionids);
+        //            outParam.Add("returnParam", returnParam);
+        //            audit.NotifyOutputParameters(outParam, "", "PaymentTool");
+        //            return returnParam;
+        //        }
+        //        catch (FaultException ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+        //            return returnParam;
+        //        }
+        //        catch (SessionTimeOutException stoe)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+        //            return returnParam;
+        //        }
+        //        catch (UnAuthorizedException e)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(e, null);
+        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+        //            return returnParam;
+        //        }
+        //        catch (LoginIdExpireException)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+        //            return returnParam;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
 
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    return returnParam;
-                }
-            }
-        }
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+        //            return returnParam;
+        //        }
+        //    }
+        //}
     }
 }

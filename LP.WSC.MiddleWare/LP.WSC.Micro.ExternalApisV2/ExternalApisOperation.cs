@@ -441,7 +441,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     {
                         throw new Exception("NUmber is Active or in use");
                     }
-                    var inActivenumbers = bookednumbers.Where(x => x.BookingStatus == 0 &&  x.ReservationStatus!=4 || x.ReservationStatus!=5);
+                    var inActivenumbers = bookednumbers.Where(x => x.BookingStatus == 0 && x.ReservationStatus != 4 || x.ReservationStatus != 5);
 
                     foreach (var bookednumber in inActivenumbers)
                     {
@@ -468,8 +468,8 @@ namespace LP.WSC.Micro.ExternalApisV2
                         registration.AccountStatus = (int)AccountStatus.Terminated;
                         db.SaveChanges();
                     }
-                   
-                    ServicePayment UserPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId /*&& x.PaymentStatus == 4*/ && x.IsConfirmed == true);
+
+                    ServicePayment UserPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId && x.IsConfirmed == true);
                     if (UserPayment != null)
                     {
                         UserPayment.PaymentStatus = 7;
@@ -742,6 +742,47 @@ namespace LP.WSC.Micro.ExternalApisV2
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             }
             return Response;
+        }
+
+        public static GetEligibilityDetails GetEligibilityDetails(string Email, DateTime FromDate, DateTime ToDate)
+        {
+            GetEligibilityDetails Response = new GetEligibilityDetails();
+            Response.EligibilityDetail = new List<EligibilityDetail>();
+            List<EligibilityDetail> results = new List<EligibilityDetail>();
+            List<Registration> UsersDetails;
+            WSCEntities db = new WSCEntities();
+
+            if (Email != null)
+            {
+                UsersDetails = db.Registration.Where(x => x.Email == Email && x.IsActive == true).ToList();
+            }
+            else if (ToDate != default(DateTime) && FromDate != default(DateTime))
+            {
+                UsersDetails = db.Registration.Where(x => x.DateTime >= FromDate && x.DateTime <= ToDate && x.Booked_Numbers!=null).ToList();
+            }
+            else
+            {
+                ToDate = FromDate.AddDays(30);
+                UsersDetails = db.Registration.Where(x => x.DateTime >= FromDate && x.DateTime <= ToDate && x.Booked_Numbers != null).ToList();
+
+            }
+
+            foreach(Registration user in UsersDetails)
+            {
+                EligibilityDetail result = new EligibilityDetail();
+                Booked_Numbers LastBookedNumber = user.Booked_Numbers.OrderBy(x => x.ReservationTime).FirstOrDefault(x => x.IsPrimary == true && x.ProductCode=="1");
+                result.BookedNumber = LastBookedNumber.BookedNumber;
+                result.Email = user.Email;
+                result.ReservationDate = Convert.ToDateTime(LastBookedNumber.ReservationTime);
+                result.ReservationState = "";
+
+
+
+            }
+
+            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Response;
+
         }
 
     }

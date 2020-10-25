@@ -231,6 +231,9 @@
     <Compile Include="CustomerAdsConsumption.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CustomerContactInfo.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="CustomerDelivaryErrors.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

@@ -299,7 +299,9 @@ namespace LP.WSC.Micro.DataContract.Cart
         Activated = 2,
         [EnumMember]
         failed = 3,
-        
+        [EnumMember]
+        Initial = 4,
+
 
 
     }

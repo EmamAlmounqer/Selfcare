@@ -362,7 +362,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                             UserSimDetails.ForEach(x => x.IsValid = false);
                             db.SaveChanges();
                         }
-                        
+
                         SIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
 
@@ -1041,8 +1041,12 @@ namespace LP.WSC.Micro.Activation.V2.API
 
                             string ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
 
-                            if (ProductCategory == "IoT") Process = ActivationService.SelfActivationProcess.IOT;
-                            else Process = ActivationService.SelfActivationProcess.Family;
+                            if (ProductCategory == "IoT")
+                            { Process = ActivationService.SelfActivationProcess.IOT; }
+                            else
+                                Process = ActivationService.SelfActivationProcess.Family;
+
+
 
                             if (UserCommitNumber.ReservationStatus == (int)ReservationType.commit)
                             {
@@ -2613,6 +2617,165 @@ namespace LP.WSC.Micro.Activation.V2.API
             }
             return Results;
         }
+
+        public RequestActivation RequestActivation(string MSISDN)
+        {
+
+            ActivationService.SelfActivationProcess Process;
+            RequestActivation requestActivation = new RequestActivation();
+            string userIMSI;
+            bool isESIM = false;
+            ResultCode resultCode = new ResultCode();
+            POPlanServices POPlanServices = new POPlanServices();
+            int RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            using (WSCEntities db = new WSCEntities())
+            {
+                //Extra Call to get the Father Crm Account Id 
+                Registration ParentCrmAccountId = db.Registration.FirstOrDefault(x => x.ID == RegId);
+
+                Booked_Numbers UserCommitNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && ((x.ReservationStatus == 3 && x.BookingStatus == 0) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
+                if (UserCommitNumber != null)
+                {
+
+                    string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.ExpiryTime >= DateTime.Now && x.IsValid)?.Token ?? "";
+                    if (absherToken != "")
+                    {
+                        ESimDetails _eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == UserCommitNumber.RegId && x.IsValid == true && x.BookedNumberID == UserCommitNumber.ID);
+                        if (_eSimDetails != null)
+                        {
+                            userIMSI = _eSimDetails.IMSI;
+                            isESIM = _eSimDetails.IsESIM ?? false;
+
+
+                            POPlanServices POPlanclient = new POPlanServices();
+
+                            Core.ExternalProductAPIs.Product product = POPlanclient.GetProductById(Convert.ToInt32(UserCommitNumber.ProductCode));
+
+                            string ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
+
+                            if (ProductCategory == "IoT") Process = ActivationService.SelfActivationProcess.IOT;
+                            else Process = ActivationService.SelfActivationProcess.Family;
+
+                            if (UserCommitNumber.ReservationStatus == (int)ReservationType.commit)
+                            {
+                                UserCommitNumber.ActivationState = 1;
+                                db.SaveChanges();
+
+                                ActivationServiceClient(ParentCrmAccountId, UserCommitNumber, Process, absherToken, isESIM, userIMSI, RegId);
+
+
+                                requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return requestActivation;
+
+
+                            }
+                            else
+                            {
+                                requestActivation.Response = (new ValidationMsg())[ResponseCode.NumberNotPaid].Result;
+                                return requestActivation;
+
+                            }
+
+
+                        }
+                        else
+                        {
+                            requestActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveIMSI].Result;
+                            return requestActivation;
+                        }
+                    }
+                    else
+                    {
+                        requestActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                        return requestActivation;
+                    }
+                }
+                else
+                {
+                    requestActivation.Response = (new ValidationMsg())[ResponseCode.NoAvailablePhoneNumbersFound].Result;
+                    return requestActivation;
+                }
+
+            }
+
+
+
+
+        }
+
+
+        public void ActivationServiceClient(Registration ParentCrmAccountId, Booked_Numbers UserCommitNumber, ActivationService.SelfActivationProcess Process, string absherToken, bool isESIM, string userIMSI, int regId)
+        {
+            using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+            {
+                ActivationService.EngineLanguage language;
+                string lang = HttpClientContext.Get("Lang").ToLower();
+                if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
+                else language = ActivationService.EngineLanguage.Local;
+                var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
+                {
+                    Email = UserCommitNumber.Email,
+                    ParentCRMAccountId = ParentCrmAccountId.AccountNumber,
+                    MSISDN = UserCommitNumber.BookedNumber,
+                    Process = Process,
+                    IAMToken = absherToken,
+                    IsESIMActivation = isESIM,
+                    Brand = ActivationService.BrandsEnum.Virgin,
+                    Address = string.Empty,
+                    RatePlan = ratePlan,
+                    IsDefaultSubscription = true,
+                    Language = language,
+                    KitID = userIMSI ?? null,
+                    MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn
+                    {
+                        ContactNumber = UserCommitNumber.MNPContactNumber,
+                        MSISDN = UserCommitNumber.BookedNumber,
+                        OperatorID = UserCommitNumber.OperatorId ?? 0,
+                        IsPortIn = true
+                    } : new ActivationService.MNPPortIn()
+                });
+                using (WSCEntities db = new WSCEntities())
+                {
+                    if (Results.IsSuccess == true)
+                    {
+                        var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
+                        if (BookedNumber != null)
+                        {
+                            BookedNumber.ActivationState = 2;
+                            db.SaveChanges();
+                        }
+
+                    }
+                    else
+                    {
+
+                        var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
+                        if (BookedNumber != null)
+                        {
+                            BookedNumber.ActivationState = 3;
+                            db.SaveChanges();
+                        }
+                        if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
+                        {
+                            db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
+                            db.SaveChanges();
+                        }
+                        LP.WSC.Core.Logs.Logs.IntegrationError("requestActivation", "ErrorMessage=" + Results.ResponseMessage + "ResponseCode=" + Results.ResponseCode, null);
+
+
+                    }
+                }
+            }
+
+
+        }
+
+
+
+
+
+
+
     }
 
 

@@ -265,6 +265,11 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.CanceledByDriver.ToString();
                             return GetDeliverSIMTripTrackingobj;
                         }
+                       else if (deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Canceled && GetDeliverSIMTripTrackingobj.Status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && deliveryRequest.DriverCancelationReason!=null)
+                        {
+                            GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.CanceledByDriver.ToString();
+                            return GetDeliverSIMTripTrackingobj;
+                        }
                         else if (TrackInformationResponseobj != null && ((TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed) || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.REJECTED_DUE_TO_CAPACITY.ToString().ToLower() || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.REJECTED_DUE_TO_BLACK_OUT.ToString().ToLower() || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.REJECTED_DUE_TO_NO_DRIVERS.ToString().ToLower()) && deliveryRequest.RequestDateTime.AddSeconds(Convert.ToInt32(NoDeliveryFoundWaitInSec)) > DateTime.Now)
                         {
                             GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDriverAvailable.ToString();

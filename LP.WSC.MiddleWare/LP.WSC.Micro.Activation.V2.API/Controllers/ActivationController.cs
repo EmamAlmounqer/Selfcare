@@ -699,7 +699,7 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
                 {
                     using (ActivationOperation activationOperation = new ActivationOperation())
                     {
-                        // returnParam = activationOperation.requestActivation();
+                        returnParam = activationOperation.RequestActivation(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RequestActivation");
                         returnParam.Response.Code = 8;

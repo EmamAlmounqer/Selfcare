@@ -18,6 +18,7 @@ using System.Configuration;
 using LP.WSC.Core.POPlanServices;
 using Newtonsoft.Json;
 using LP.WSC.Core.Utilites;
+using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.Activation.API
 {
@@ -143,7 +144,7 @@ namespace LP.WSC.Micro.Activation.API
                         }
 
                         List<ESimDetails> usereSimDetails = db.ESimDetails.Where(x => x.RegID == regId).ToList();
-                       
+
 
                         usereSimDetails.ForEach(x => x.IsValid = false);
                         db.SaveChanges();
@@ -372,7 +373,7 @@ namespace LP.WSC.Micro.Activation.API
                                 price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = Convert.ToInt16(UserbookedNumber.ProductCode) } }, out resultCode);
                                 if (price.Promotions != null)
                                 {
-                                    var Promotion = price.Promotions.Where(x=>x.PromotionDTO!=null).ToList() ?? null;
+                                    var Promotion = price.Promotions.Where(x => x.PromotionDTO != null).ToList() ?? null;
 
                                     PromotionBenefit esimPromo = Promotion.FirstOrDefault(x => x.PromotionDTO.Type == "FreeSim" && x.PromotionDTO.Value == "eSIM");
                                     if (esimPromo != null)
@@ -835,7 +836,7 @@ namespace LP.WSC.Micro.Activation.API
                 Registration UserRegistrationDetails = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
                 Booked_Numbers UserCommitNumber = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3 && x.BookingStatus == 0) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
                 CustomerEligibililty customerEligibililtyDetails = UserRegistrationDetails.CustomerEligibililty;
-               
+
                 if (customerEligibililtyDetails != null)
                 {
                     if (UserCommitNumber != null)
@@ -1410,6 +1411,237 @@ namespace LP.WSC.Micro.Activation.API
 
             return _activationMapedResponseError;
         }
+
+        public RequestActivation RequestActivation()
+        {
+
+            RequestActivation requestActivation = new RequestActivation();
+            string userIMSI;
+            bool isESIM = false;
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            ResultCode resultCode = new ResultCode();
+            POPlanServices POPlanServices = new POPlanServices();
+            int userServicePaymentId = 0;
+            bool isPlansPaid = false;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration UserRegistrationDetails = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
+                Booked_Numbers UserCommitNumber = UserRegistrationDetails.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3 && x.BookingStatus == 0) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
+                CustomerEligibililty customerEligibililtyDetails = UserRegistrationDetails.CustomerEligibililty;
+
+                if (customerEligibililtyDetails != null)
+                {
+                    if (UserCommitNumber != null)
+                    {
+                        if (UserCommitNumber.IsMNP == true && UserCommitNumber.MNPStatusID == 6 && UserCommitNumber.ReservationStatus == 3)
+                        {
+                            requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return requestActivation;
+                        }
+                        string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid)?.Token ?? "";
+
+                        if (absherToken != "")
+                        {
+                            ESimDetails _eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
+                            if (_eSimDetails != null)
+                            {
+                                userIMSI = _eSimDetails.IMSI;
+                                isESIM = _eSimDetails.IsESIM ?? false;
+
+                                var ifUserHadServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.BookedNumberId == UserCommitNumber.ID/*&& x.ServicePaymentId != null*/);
+
+
+                                if (ifUserHadServicePaymentId != null)
+                                {
+                                    // Confirmation Api For Cheking The Payment 
+
+                                    if (ifUserHadServicePaymentId.ServicePayment != null)
+                                    {
+                                        userServicePaymentId = ifUserHadServicePaymentId.ServicePaymentId ?? 0;
+                                        isPlansPaid = db.ServicePayment.Any(x => x.ID == userServicePaymentId && x.IsConfirmed == true && x.RegId == UserRegistrationDetails.ID);
+                                    }
+                                    else
+                                    {
+                                        if (ifUserHadServicePaymentId.PromotionId != null && ifUserHadServicePaymentId.PromotionId != 0)
+                                        {
+                                            isPlansPaid = true;
+                                        }
+                                    }
+
+
+
+                                    if (isPlansPaid)
+                                    {
+                                        UserCommitNumber.ActivationState = 1;
+                                        db.SaveChanges();
+
+
+
+
+                                        Task.Run(() => ActivationServiceClient(UserRegistrationDetails, customerEligibililtyDetails, UserCommitNumber, absherToken, isESIM, userIMSI, regId));
+
+                                        requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                        return requestActivation;
+                                    }
+                                    else
+                                    {
+                                        requestActivation.Response = (new ValidationMsg())[ResponseCode.PlansNotPaid].Result;
+                                        return requestActivation;
+                                    }
+
+                                }
+                                else
+                                {
+                                    requestActivation.Response = (new ValidationMsg())[ResponseCode.PlansNotPaid].Result;
+                                    return requestActivation;
+
+                                }
+                                //}
+
+                            }
+                            else
+                            {
+                                requestActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveIMSI].Result;
+                                return requestActivation;
+                            }
+                        }
+                        else
+                        {
+                            requestActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                            return requestActivation;
+                        }
+                    }
+                    else
+                    {
+                        requestActivation.Response = (new ValidationMsg())[ResponseCode.NumberNotPaid].Result;
+                        return requestActivation;
+                    }
+                }
+                else
+                {
+                    requestActivation.Response = (new ValidationMsg())[ResponseCode.ValidateMSISDNFirst].Result;
+                    return requestActivation;
+                }
+            }
+
+        }
+
+        public void ActivationServiceClient(Registration UserRegistrationDetails, CustomerEligibililty customerEligibililtyDetails, Booked_Numbers UserCommitNumber, string absherToken, bool isESIM, string userIMSI, int regId)
+        {
+            using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
+            {
+                ActivationService.EngineLanguage language;
+                string lang = HttpClientContext.Get("Lang").ToLower();
+                if (lang == "ar") language = ActivationService.EngineLanguage.Foreign;
+                else language = ActivationService.EngineLanguage.Local;
+                var Results = client.ActivateByIAMToken(new ActivationService.ActivateByIAMTokenRequest
+                {
+                    Email = UserRegistrationDetails.Email,
+                    ParentCRMAccountId = UserRegistrationDetails.AccountNumber,
+                    Process = ActivationService.SelfActivationProcess.Normal,
+                    IDNumber = customerEligibililtyDetails.IDNumber,
+                    IDTypeCode = customerEligibililtyDetails.IDType,
+                    CountryCode = customerEligibililtyDetails.NationalityID,
+                    MSISDN = UserCommitNumber.BookedNumber,
+                    IAMToken = absherToken,
+                    IsESIMActivation = isESIM,
+                    Brand = ActivationService.BrandsEnum.Virgin,
+                    CityID = Convert.ToInt32(customerEligibililtyDetails.CityID),
+                    Address = string.Empty,
+                    RatePlan = ratePlan,
+                    IsDefaultSubscription = true,
+                    Language = language,
+                    KitID = userIMSI ?? null,
+                    MNPPortIn = UserCommitNumber.IsMNP ? new ActivationService.MNPPortIn
+                    {
+                        ContactNumber = UserCommitNumber.MNPContactNumber,
+                        MSISDN = UserCommitNumber.BookedNumber,
+                        OperatorID = UserCommitNumber.OperatorId ?? 0,
+                        IsPortIn = true
+                    } : new ActivationService.MNPPortIn()
+                });
+
+                using (WSCEntities db = new WSCEntities())
+                {
+                    if (Results.IsSuccess == true)
+                    {
+                        var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
+                        if (BookedNumber != null)
+                        {
+                            BookedNumber.ActivationState = 2;
+                            db.SaveChanges();
+                        }
+                    }
+                    else
+                    {
+                        var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
+                        if (BookedNumber != null)
+                        {
+                            BookedNumber.ActivationState = 3;
+                            db.SaveChanges();
+                        }
+
+
+                        if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
+                        {
+                            db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
+                            db.SaveChanges();
+                        }
+                        LP.WSC.Core.Logs.Logs.IntegrationError("requestActivation", "ErrorMessage=" + Results.ResponseMessage + "" + "ResponseCode=" + Results.ResponseCode, null);
+
+                    }
+
+                }
+            }
+        }
+
+        public submitCustomerContact submitCustomerContact(string Name, string ContactNumber)
+        {
+            submitCustomerContact Results = new DataContract.Activations.submitCustomerContact();
+            int regId = 0;
+            try
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Results;
+            }
+
+            if (regId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    //Registration UserDetail = db.Registration.FirstOrDefault(x => x.ID == regId);
+                    CustomerContactInfo info = new CustomerContactInfo
+                    {
+                        RegId = regId,
+                        ContactNumber = ContactNumber,
+                        Name = Name
+
+                    };
+                    db.CustomerContactInfo.Add(info);
+                    db.SaveChanges();
+
+                }
+            }
+            else
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Results;
+            }
+            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Results;
+
+        }
+
+
+
+
+
+
+
 
 
     }

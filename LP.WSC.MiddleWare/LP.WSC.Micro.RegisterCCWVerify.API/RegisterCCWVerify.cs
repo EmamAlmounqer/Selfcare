@@ -29,6 +29,7 @@ using System.Drawing.Imaging;
 using LP.WSC.Micro.ExternalApis;
 using LP.WSC.Micro.DataContact.RegisterCCWVerify;
 using LP.WSC.Micro.NBO.DeliveryInformation.API;
+using LP.WSC.Micro.RechargeAccountBalance;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.API
 {
@@ -621,6 +622,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         try
                         {
+                            if(servicePayment.ServiceId== (int)Core.Utilites.Services.VerifyCCWithRecharge)
+                            {
+                                RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
+                                rechargeaccountbalance.ConfirmOneTimeRecharge(servicePayment.PaymentTransactionId ?? 0, orderID, ePaymentStatus.COMPLETED, out responseCode);
+                            }
                             using (var pay = new PaymentGateWayAPIs())
                             {
                                 var payment = pay.GetPaymentTransactionById(paymentTransactionId);
@@ -808,7 +814,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     bool IsEligibileCheck = IsEligibile(Response.CARDNO, DateTime.Parse(Response.ExpiryDate));
                     if (IsEligibileCheck)
                     {
-                        ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC /*|| p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge*/) && p.OrderID == orderId);
+                        ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC || p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge) && p.OrderID == orderId);
                         if (servicePayment != null && servicePayment.PaymentTransactionId != 0)
                         {
                             ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);

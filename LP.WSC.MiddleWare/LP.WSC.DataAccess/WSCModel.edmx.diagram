@@ -341,6 +341,7 @@
         <EntityTypeShape EntityType="WSCModel.UserCreditCard" Width="1.5" PointX="16.375" PointY="28.75" />
         <EntityTypeShape EntityType="WSCModel.UserSelectedPlan" Width="1.5" PointX="5.25" PointY="17.5" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedPlan_ServicePayment" />
+        <EntityTypeShape EntityType="WSCModel.CustomerContactInfo" Width="1.5" PointX="29.375" PointY="10.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

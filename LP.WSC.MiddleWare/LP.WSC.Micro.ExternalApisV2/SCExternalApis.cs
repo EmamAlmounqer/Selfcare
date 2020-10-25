@@ -1515,5 +1515,110 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
             }
         }
+
+
+        public GetEligibilityDetails GetEligibilityDetails(string Email , DateTime FromDate, DateTime ToDate )
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {
+            { "Email", Email } , { "FromDate", FromDate}, {"ToDate",ToDate } };
+            GetEligibilityDetails returnParam = new GetEligibilityDetails();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                   
+                    //returnParam = ExternalApisOperation.GetCustomerDetailsAllStatus(Email);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "GetEligibilityDetails");
+                    returnParam.EligibilityDetail = new List<EligibilityDetail>()
+                    {
+                        new EligibilityDetail
+                        {
+                            Email="promoesim00009@mailinator.com",
+                            BookedNumber="966573993265",
+                            ReservationDate=Convert.ToDateTime("2020-10-22 17:10:14.010"),
+                            ReservationState="Commit",
+                            ActivationState="Active",
+                            Name="Test",
+                            ContactNumber="966573993265",
+                            CityID="1",
+                            IDNumber="2000000006",
+                            IDType="I",
+                            IsEligible=true,
+                            NationalityID="321",
+
+                        },
+                        new EligibilityDetail
+                        {
+                            Email="uattest01234@mailinator.com",
+                            BookedNumber="966573993321",
+                            ReservationDate=Convert.ToDateTime("2020-10-21 17:10:14.010"),
+                            ReservationState="Cancel",
+                            ActivationState="NotActive",
+                            Name="Test2",
+                            ContactNumber="966573993300",
+                            CityID="1",
+                            IDNumber="2000000006",
+                            IDType="I",
+                            IsEligible=true,
+                            NationalityID="321",
+                        },
+                         new EligibilityDetail
+                        {
+                            Email="plan1000001@mailinator.com",
+                            BookedNumber="966573993039",
+                            ReservationDate=Convert.ToDateTime("2020-10-20 17:10:14.010"),
+                            ReservationState="initial",
+                            ActivationState="NotActive",
+                            Name="Test2",
+                            ContactNumber="966573993039",
+                            CityID=string.Empty,
+                            IDNumber=string.Empty,
+                            IDType=string.Empty,
+                            IsEligible=false,
+                            NationalityID=string.Empty,
+                        },
+
+
+                    };
+                    returnParam.Response.IsSuccess = true;
+                    returnParam.Response.Code = 8;
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
     }
 }
