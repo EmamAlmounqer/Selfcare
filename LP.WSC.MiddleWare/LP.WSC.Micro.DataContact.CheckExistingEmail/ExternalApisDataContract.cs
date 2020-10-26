@@ -1938,12 +1938,12 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     public class GetEligibilityDetails : ReturnResponse
     {
         [DataMember]
-        public List<EligibilityDetail> EligibilityDetail { set; get; }
+        public List<UserDetail> UsersDetail { set; get; }
     }
 
     [Serializable]
     [DataContract]
-    public class EligibilityDetail 
+    public class UserDetail
     {
 
         [DataMember]
@@ -1952,16 +1952,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string BookedNumber { set; get; }
 
         [DataMember]
-        public DateTime ReservationDate { set; get; }
-
-        [DataMember]
         public string ReservationState { set; get; }
 
         [DataMember]
         public string ActivationState { set; get; }
-
-        [DataMember]
-        public bool IsEligible { set; get; }
 
         [DataMember]
         public string Name { set; get; }
@@ -1969,6 +1963,19 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string ContactNumber { set; get; }
 
+        [DataMember]
+        public DateTime Date { set; get; }
+
+        [DataMember]
+        public EligibilityDetail EligibilityDetail { set; get; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class EligibilityDetail
+    {
         [DataMember]
         public string IDNumber { set; get; }
 
@@ -1981,7 +1988,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string CityID { set; get; }
 
-
+        [DataMember]
+        public bool IsEligible { set; get; }
     }
 
 

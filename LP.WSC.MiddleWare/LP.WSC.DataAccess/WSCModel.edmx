@@ -499,10 +499,11 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Key>
             <PropertyRef Name="Id" />
           </Key>
-          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="RegId" Type="int" Nullable="false" />
           <Property Name="ContactNumber" Type="nvarchar" MaxLength="50" />
           <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="SubmitTime" Type="datetime" />
         </EntityType>
         <EntityType Name="CustomerDelivaryErrors">
           <Key>
@@ -9383,6 +9384,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="RegId" Type="Int32" Nullable="false" />
           <Property Name="ContactNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SubmitTime" Type="DateTime" Precision="3" />
         </EntityType>
         </Schema>
     </edmx:ConceptualModels>
@@ -11960,6 +11962,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="CustomerContactInfo">
             <EntityTypeMapping TypeName="WSCModel.CustomerContactInfo">
               <MappingFragment StoreEntitySet="CustomerContactInfo">
+                <ScalarProperty Name="SubmitTime" ColumnName="SubmitTime" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="ContactNumber" ColumnName="ContactNumber" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />

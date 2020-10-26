@@ -1529,62 +1529,62 @@ namespace LP.WSC.Micro.ExternalApisV2
                 try
                 {
                    
-                    //returnParam = ExternalApisOperation.GetCustomerDetailsAllStatus(Email);
+                    returnParam = ExternalApisOperation.GetEligibilityDetails(Email, FromDate, ToDate);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetEligibilityDetails");
-                    returnParam.EligibilityDetail = new List<EligibilityDetail>()
-                    {
-                        new EligibilityDetail
-                        {
-                            Email="promoesim00009@mailinator.com",
-                            BookedNumber="966573993265",
-                            ReservationDate=Convert.ToDateTime("2020-10-22 17:10:14.010"),
-                            ReservationState="Commit",
-                            ActivationState="Active",
-                            Name="Test",
-                            ContactNumber="966573993265",
-                            CityID="1",
-                            IDNumber="2000000006",
-                            IDType="I",
-                            IsEligible=true,
-                            NationalityID="321",
+                    //returnParam.EligibilityDetail = new List<EligibilityDetail>()
+                    //{
+                    //    new EligibilityDetail
+                    //    {
+                    //        Email="promoesim00009@mailinator.com",
+                    //        BookedNumber="966573993265",
+                    //        ReservationDate=Convert.ToDateTime("2020-10-22 17:10:14.010"),
+                    //        ReservationState="Commit",
+                    //        ActivationState="Active",
+                    //        Name="Test",
+                    //        ContactNumber="966573993265",
+                    //        CityID="1",
+                    //        IDNumber="2000000006",
+                    //        IDType="I",
+                    //        IsEligible=true,
+                    //        NationalityID="321",
 
-                        },
-                        new EligibilityDetail
-                        {
-                            Email="uattest01234@mailinator.com",
-                            BookedNumber="966573993321",
-                            ReservationDate=Convert.ToDateTime("2020-10-21 17:10:14.010"),
-                            ReservationState="Cancel",
-                            ActivationState="NotActive",
-                            Name="Test2",
-                            ContactNumber="966573993300",
-                            CityID="1",
-                            IDNumber="2000000006",
-                            IDType="I",
-                            IsEligible=true,
-                            NationalityID="321",
-                        },
-                         new EligibilityDetail
-                        {
-                            Email="plan1000001@mailinator.com",
-                            BookedNumber="966573993039",
-                            ReservationDate=Convert.ToDateTime("2020-10-20 17:10:14.010"),
-                            ReservationState="initial",
-                            ActivationState="NotActive",
-                            Name="Test2",
-                            ContactNumber="966573993039",
-                            CityID=string.Empty,
-                            IDNumber=string.Empty,
-                            IDType=string.Empty,
-                            IsEligible=false,
-                            NationalityID=string.Empty,
-                        },
+                    //    },
+                    //    new EligibilityDetail
+                    //    {
+                    //        Email="uattest01234@mailinator.com",
+                    //        BookedNumber="966573993321",
+                    //        ReservationDate=Convert.ToDateTime("2020-10-21 17:10:14.010"),
+                    //        ReservationState="Cancel",
+                    //        ActivationState="NotActive",
+                    //        Name="Test2",
+                    //        ContactNumber="966573993300",
+                    //        CityID="1",
+                    //        IDNumber="2000000006",
+                    //        IDType="I",
+                    //        IsEligible=true,
+                    //        NationalityID="321",
+                    //    },
+                    //     new EligibilityDetail
+                    //    {
+                    //        Email="plan1000001@mailinator.com",
+                    //        BookedNumber="966573993039",
+                    //        ReservationDate=Convert.ToDateTime("2020-10-20 17:10:14.010"),
+                    //        ReservationState="initial",
+                    //        ActivationState="NotActive",
+                    //        Name="Test2",
+                    //        ContactNumber="966573993039",
+                    //        CityID=string.Empty,
+                    //        IDNumber=string.Empty,
+                    //        IDType=string.Empty,
+                    //        IsEligible=false,
+                    //        NationalityID=string.Empty,
+                    //    },
 
 
-                    };
-                    returnParam.Response.IsSuccess = true;
-                    returnParam.Response.Code = 8;
+                    //};
+                    //returnParam.Response.IsSuccess = true;
+                    //returnParam.Response.Code = 8;
                     return returnParam;
                 }
                 catch (FaultException ex)

@@ -286,27 +286,10 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.Controllers
                 {
                     using (CreditTransferOperation creditTransferOperation = new CreditTransferOperation())
                     {
-                        //getInternatiolDenominations = creditTransferOperation.InternatiolDenominations(MSISDN);
+                        getInternatiolDenominations = creditTransferOperation.GetInternatiolDenominations(MSISDN);
                         outParam.Add("getInternatiolDenominations", getInternatiolDenominations);
                         audit.NotifyOutputParameters(outParam, "", "InternatiolDenominations");
-                        getInternatiolDenominations.Response.Code = 8;
-                        getInternatiolDenominations.Denominations = new List<InternatiolDenomination>()
-                        {
-                            new InternatiolDenomination
-                            {
-                                DestinationAmount = 10,
-                                DestinationCurrency = "SAR",
-                                LocalTransferTotalValue = 10.5,
-                                TransferFee = 0.5
-                            },
-                            new InternatiolDenomination
-                            {
-                                 DestinationAmount = 20,
-                                DestinationCurrency = "SAR",
-                                LocalTransferTotalValue = 20.5,
-                                TransferFee = 0.5
-                            }
-                    };
+                      
                     }
 
 
@@ -386,10 +369,10 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.Controllers
                 {
                     using (CreditTransferOperation creditTransferOperation = new CreditTransferOperation())
                     {
-                        // boolResult = creditTransferOperation.OTPForInternational(senderMSISDN,destinationMSISDN,destinationAmount,localTransferValue);
+                        boolResult = creditTransferOperation.requestOTPForInternational(senderMSISDN, destinationMSISDN, destinationAmount, localTransferValue);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "RequestOTPForInternational");
-                        boolResult.Response.Code = 8;
+
                     }
                 }
                 catch (FaultException ex)
@@ -467,10 +450,10 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.Controllers
                 {
                     using (CreditTransferOperation creditTransferOperation = new CreditTransferOperation())
                     {
-                        // boolResult = creditTransferOperation.submitInternatiolDenomination(senderMSISDN,destinationMSISDN,destinationAmount,localTransferValue , string OTP);
+                         boolResult = creditTransferOperation.submitInternatiolDenomination(senderMSISDN,destinationMSISDN,destinationAmount,localTransferValue , OTP);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "SubmitInternatiolDenomination");
-                        boolResult.Response.Code = 8;
+                      
                     }
                 }
                 catch (FaultException ex)

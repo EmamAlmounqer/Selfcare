@@ -702,7 +702,7 @@ namespace LP.WSC.Micro.Activation.V2.API.Controllers
                         returnParam = activationOperation.RequestActivation(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RequestActivation");
-                        returnParam.Response.Code = 8;
+                      
                     }
 
                 }

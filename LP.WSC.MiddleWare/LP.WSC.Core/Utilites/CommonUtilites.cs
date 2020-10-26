@@ -2093,8 +2093,8 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.UserContactSubmitted:
                                 if (SimActivated == true)
                                     break;
-                                //if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
-                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                if (db.CustomerContactInfo.Any(p => p.RegId == RegId))
+                                    flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
@@ -3603,7 +3603,10 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         choose_mnp = 63,
         [EnumMember]
-        choose_esim = 64
+        choose_esim = 64,
+        [EnumMember]
+        choose_random_number = 65
+       
     }
     public enum ScannedDocumentPageID
     {

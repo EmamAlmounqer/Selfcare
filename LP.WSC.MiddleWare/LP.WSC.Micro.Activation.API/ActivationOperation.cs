@@ -1618,7 +1618,8 @@ namespace LP.WSC.Micro.Activation.API
                     {
                         RegId = regId,
                         ContactNumber = ContactNumber,
-                        Name = Name
+                        Name = Name,
+                        SubmitTime=DateTime.Now
 
                     };
                     db.CustomerContactInfo.Add(info);

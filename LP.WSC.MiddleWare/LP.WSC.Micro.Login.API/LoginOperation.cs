@@ -38,6 +38,7 @@ namespace LP.WSC.Micro.Login.API
         private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
         private bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
         private string testOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
+        private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
         private ResponseResult Result;
         private ValidationMsg validationMsg;
 
@@ -269,7 +270,7 @@ namespace LP.WSC.Micro.Login.API
                             if (card != null)
                             {
                                 Core.wsPaymentGateWay.CreditCardRegistrationResponse creditcardregistrationresponse = payment.GetCreditCardInfo(card.CreditID);
-                                LP.WSC.Core.Logs.Logs.IntegrationError("Login", "ErrorMessage=" + "Login"  + "" + "ResponseCode=" + creditcardregistrationresponse.ExpiryDate, null);
+                                LP.WSC.Core.Logs.Logs.IntegrationError("Login", "ErrorMessage=" + "Login" + "" + "ResponseCode=" + creditcardregistrationresponse.ExpiryDate, null);
                                 UserProfileData.CardExpiryDate = Convert.ToDateTime(creditcardregistrationresponse.ExpiryDate).ToUniversalTime().ToString("dd-MM-yyyy HH:mm:ss");
                             }
                         }
@@ -882,7 +883,7 @@ namespace LP.WSC.Micro.Login.API
                 if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && UserDetails != null && UserDetails.Booked_Numbers.Any(x => x.BookingStatus == 1 && x.ReservationStatus == 3))
                 {
                     bool block = false;
-                   if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User")!=null && HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != string.Empty) 
+                    if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != string.Empty)
                         block = Convert.ToBoolean(HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User"));
                     if (block)
                     {
@@ -1757,6 +1758,21 @@ namespace LP.WSC.Micro.Login.API
                 logindata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
                 return logindata;
             }
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                string subscriptionType = string.Empty;
+                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
+                if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                {
+                    //Validate the subscription type before proceed with registrtion
+                    if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                    {
+                        logindata.Response = validationMsg[ResponseCode.SubscriptionTypeIsNotDigital].Result;
+                        return logindata;
+                       
+                    }
+                }
+            }
 
             logindata.ValidationResponse = CheckUserDataBYOTP(MSISDN, Email, OTP, Lang, out userdata, SkipPassword, isSocial);
             if (string.IsNullOrEmpty(userdata?.EmailAddress))
@@ -1810,8 +1826,8 @@ namespace LP.WSC.Micro.Login.API
                 }
                   ));
                 //-------------------------------------------------------------
-               // WSCEntities db = new WSCEntities();
-               // var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);
+                // WSCEntities db = new WSCEntities();
+                // var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);
                 if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && MSISDN != null)
                 {
                     bool block = Convert.ToBoolean(HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User"));

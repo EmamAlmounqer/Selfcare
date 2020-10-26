@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="b15c8d08-d033-4eec-b3f2-8db1b4550303" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.1.132.49/FRiENDi.TransferTo.UAT/ICT.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ICT.wsdl" MetadataType="Wsdl" ID="acfdeb33-e311-4316-821d-eb9cc9d54f49" SourceId="1" SourceUrl="http://10.1.132.49/FRiENDi.TransferTo.UAT/ICT.svc?wsdl" />
+    <MetadataFile FileName="ICT.xsd" MetadataType="Schema" ID="babc9838-8580-43d8-88dc-413c3064e3ef" SourceId="1" SourceUrl="http://10.1.132.49/FRiENDi.TransferTo.UAT/ICT.svc?xsd=xsd1" />
+    <MetadataFile FileName="ICT1.xsd" MetadataType="Schema" ID="6b276749-ca72-47f2-a411-1a1f449c2592" SourceId="1" SourceUrl="http://10.1.132.49/FRiENDi.TransferTo.UAT/ICT.svc?xsd=xsd0" />
+    <MetadataFile FileName="ICT2.xsd" MetadataType="Schema" ID="8dae7914-aa70-499d-9419-a89d89bf6e99" SourceId="1" SourceUrl="http://10.1.132.49/FRiENDi.TransferTo.UAT/ICT.svc?xsd=xsd2" />
+    <MetadataFile FileName="ICT.disco" MetadataType="Disco" ID="dcf17982-ed6f-4d1e-9d17-d54e8aa89449" SourceId="1" SourceUrl="http://10.1.132.49/FRiENDi.TransferTo.UAT/ICT.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

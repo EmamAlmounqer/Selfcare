@@ -18,5 +18,6 @@ namespace LP.WSC.DataAccess
         public int RegId { get; set; }
         public string ContactNumber { get; set; }
         public string Name { get; set; }
+        public Nullable<System.DateTime> SubmitTime { get; set; }
     }
 }

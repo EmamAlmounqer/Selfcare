@@ -95,6 +95,8 @@ namespace LP.WSC.Micro.DataContract.CreditTransfer.V2
     [DataContract]
     public class submitInternatiolDenomination : ReturnResponse
     {
+        [DataMember]
+        public decimal NewWalletBalance { get; set; }
 
     }
 
