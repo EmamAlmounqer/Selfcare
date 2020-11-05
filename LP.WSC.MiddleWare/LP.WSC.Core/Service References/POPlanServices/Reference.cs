@@ -1728,6 +1728,9 @@ namespace LP.WSC.Core.POPlanServices {
         private double DurationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string GroupNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1809,6 +1812,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.DurationField.Equals(value) != true)) {
                     this.DurationField = value;
                     this.RaisePropertyChanged("Duration");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string GroupName {
+            get {
+                return this.GroupNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.GroupNameField, value) != true)) {
+                    this.GroupNameField = value;
+                    this.RaisePropertyChanged("GroupName");
                 }
             }
         }
@@ -3841,6 +3857,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ANGHAMI = 18,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        STARZPLAY = 19,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]

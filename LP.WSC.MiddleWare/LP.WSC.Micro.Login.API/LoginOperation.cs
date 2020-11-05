@@ -1648,7 +1648,7 @@ namespace LP.WSC.Micro.Login.API
                         block = Convert.ToBoolean(HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User"));
                     if (block)
                     {
-                        UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                        Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
                         {
 
                             OperationType = "CHANGECHANNELPERMISSIONS",
@@ -1658,7 +1658,8 @@ namespace LP.WSC.Micro.Login.API
                             DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") },
 
                         }
-                        );
+                        ));
+
                     }
 
                 }

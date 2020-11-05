@@ -1472,7 +1472,7 @@ namespace LP.WSC.Micro.Activation.API
 
                                     if (isPlansPaid)
                                     {
-                                        UserCommitNumber.ActivationState = 1;
+                                        //UserCommitNumber.ActivationState = 1;
                                         db.SaveChanges();
 
 
@@ -1566,20 +1566,20 @@ namespace LP.WSC.Micro.Activation.API
                     if (Results.IsSuccess == true)
                     {
                         var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
-                        if (BookedNumber != null)
-                        {
-                            BookedNumber.ActivationState = 2;
-                            db.SaveChanges();
-                        }
+                        //if (BookedNumber != null)
+                        //{
+                        //    BookedNumber.ActivationState = 2;
+                        //    db.SaveChanges();
+                        //}
                     }
                     else
                     {
                         var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
-                        if (BookedNumber != null)
-                        {
-                            BookedNumber.ActivationState = 3;
-                            db.SaveChanges();
-                        }
+                        //if (BookedNumber != null)
+                        //{
+                        //    BookedNumber.ActivationState = 3;
+                        //    db.SaveChanges();
+                        //}
 
 
                         if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])

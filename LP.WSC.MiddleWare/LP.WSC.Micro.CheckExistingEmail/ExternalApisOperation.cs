@@ -1471,6 +1471,19 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
+        public static bool ConfirmOneTimeRecharge(int paymentTransactionId, string orderID, ePaymentStatus status, out int responseCode)
+        {
+            bool response = false;
+            //var responseCode = new ResponseCode();
+            int responseCode1 = 1;
+            var externalApi = new ExternalApis();
+            response = externalApi.ConfirmOneTimeRecharge(paymentTransactionId, orderID, status,out responseCode1);
+            responseCode = responseCode1;
+           // if(responseCode1 == 0)
+            return response;
+        }
+
+
 
     }
 }

@@ -23,70 +23,70 @@ namespace LP.WSC.Core.NotificationIntegration
         private string MessageSummary = System.Configuration.ConfigurationManager.AppSettings["MessageSummaryAPIURL"];
 
         private string NotificationTimeout = System.Configuration.ConfigurationManager.AppSettings["NotificationTimeout"] ?? "5000";
-        public bool UpdateCustomerPreferences(NotificationContract.UpdateCustomerPreferencesRequest objUpdateCustomerPreferencesRequest)
-        {
-            using (WSCEntities db = new WSCEntities())
-            {
-                CustomerPreferencesLogs log = new CustomerPreferencesLogs();
-                log.Request = new JavaScriptSerializer().Serialize(objUpdateCustomerPreferencesRequest);
-                log.datetime = DateTime.Now;
-                log.AIPName = objUpdateCustomerPreferencesRequest.OperationType;
-                try
-                {
-                    using (var client = new HttpClient())
-                    {
-                        client.BaseAddress = new Uri(NotificationURL);
-                        client.DefaultRequestHeaders.Accept.Clear();
-                        client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-                        //client.Timeout = TimeSpan.FromMilliseconds(Convert.ToDouble(NotificationTimeout));
-                        var response = client.PostAsJsonAsync<NotificationContract.UpdateCustomerPreferencesRequest>("api/NotificationMGMT/UpdateCustomerPreferences", objUpdateCustomerPreferencesRequest);
+        //public bool UpdateCustomerPreferences(NotificationContract.UpdateCustomerPreferencesRequest objUpdateCustomerPreferencesRequest)
+        //{
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        CustomerPreferencesLogs log = new CustomerPreferencesLogs();
+        //        log.Request = new JavaScriptSerializer().Serialize(objUpdateCustomerPreferencesRequest);
+        //        log.datetime = DateTime.Now;
+        //        log.AIPName = objUpdateCustomerPreferencesRequest.OperationType;
+        //        try
+        //        {
+        //            using (var client = new HttpClient())
+        //            {
+        //                client.BaseAddress = new Uri(NotificationURL);
+        //                client.DefaultRequestHeaders.Accept.Clear();
+        //                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+        //                //client.Timeout = TimeSpan.FromMilliseconds(Convert.ToDouble(NotificationTimeout));
+        //                var response = client.PostAsJsonAsync<NotificationContract.UpdateCustomerPreferencesRequest>("api/NotificationMGMT/UpdateCustomerPreferences", objUpdateCustomerPreferencesRequest);
 
-                        var response2 = response.GetAwaiter().GetResult();
-                        if (response2.IsSuccessStatusCode)
-                        {
-                            var result = response2.Content.ReadAsStringAsync();
-                            result.Wait();
-                            NotificationContract.UpdateCustomerPreferencesResponse Result = JsonConvert.DeserializeObject<NotificationContract.UpdateCustomerPreferencesResponse>(result.Result);
-                            log.Response = new JavaScriptSerializer().Serialize(Result);
-                            if (Result.Code == "0")
-                            {
-                                db.CustomerPreferencesLogs.Add(log);
-                                db.SaveChanges();
-                                return true;
-                            }
-                            else
-                            {
-                                db.CustomerPreferencesLogs.Add(log);
-                                db.SaveChanges();
-                                LP.WSC.Core.Logs.Logs.IntegrationError("Notification-UpdateCustomerPreferencesRequest", "ErrorCode: " + Result.Code + " message: " + Result.Message, result);
-                                return false;
-                            }
-                        }
-                        else
-                        {
-                            db.CustomerPreferencesLogs.Add(log);
-                            db.SaveChanges();
-                            LP.WSC.Core.Logs.Logs.IntegrationError("Notification-UpdateCustomerPreferencesRequest", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
-                            return false;
-                        }
+        //                var response2 = response.GetAwaiter().GetResult();
+        //                if (response2.IsSuccessStatusCode)
+        //                {
+        //                    var result = response2.Content.ReadAsStringAsync();
+        //                    result.Wait();
+        //                    NotificationContract.UpdateCustomerPreferencesResponse Result = JsonConvert.DeserializeObject<NotificationContract.UpdateCustomerPreferencesResponse>(result.Result);
+        //                    log.Response = new JavaScriptSerializer().Serialize(Result);
+        //                    if (Result.Code == "0")
+        //                    {
+        //                        db.CustomerPreferencesLogs.Add(log);
+        //                        db.SaveChanges();
+        //                        return true;
+        //                    }
+        //                    else
+        //                    {
+        //                        db.CustomerPreferencesLogs.Add(log);
+        //                        db.SaveChanges();
+        //                        LP.WSC.Core.Logs.Logs.IntegrationError("Notification-UpdateCustomerPreferencesRequest", "ErrorCode: " + Result.Code + " message: " + Result.Message, result);
+        //                        return false;
+        //                    }
+        //                }
+        //                else
+        //                {
+        //                    db.CustomerPreferencesLogs.Add(log);
+        //                    db.SaveChanges();
+        //                    LP.WSC.Core.Logs.Logs.IntegrationError("Notification-UpdateCustomerPreferencesRequest", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
+        //                    return false;
+        //                }
 
-                    }
-                }
-                catch (HttpRequestException e)
-                {
-                    log.Exception = new JavaScriptSerializer().Serialize(e.ToString());
-                    return false;
-                }
-                catch (Exception ex)
-                {
-                    log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
-                    return false;
-                }
+        //            }
+        //        }
+        //        catch (HttpRequestException e)
+        //        {
+        //            log.Exception = new JavaScriptSerializer().Serialize(e.ToString());
+        //            return false;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
+        //            return false;
+        //        }
 
-            }
+        //    }
 
 
-        }
+        //}
 
 
 

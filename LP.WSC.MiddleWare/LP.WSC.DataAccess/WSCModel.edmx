@@ -11,7 +11,7 @@
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="RegID" Type="int" Nullable="false" />
-          <Property Name="Token" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Token" Type="nvarchar" MaxLength="4000" Nullable="false" />
           <Property Name="ExpiryTime" Type="datetime" Nullable="false" />
           <Property Name="IsValid" Type="bit" Nullable="false" />
         </EntityType>
@@ -4583,7 +4583,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
     <edmx:ConceptualModels>
       <Schema Namespace="WSCModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityContainer Name="WSCEntities" annotation:LazyLoadingEnabled="true">
-          <EntitySet Name="AbsherDetails" EntityType="WSCModel.AbsherDetails" />
           <EntitySet Name="Access" EntityType="WSCModel.Access" />
           <EntitySet Name="AccessOption" EntityType="WSCModel.AccessOption" />
           <EntitySet Name="AccessType" EntityType="WSCModel.AccessType" />
@@ -5282,17 +5281,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="UserSelectedPlan" EntitySet="UserSelectedPlan" />
           </AssociationSet>
           <EntitySet Name="CustomerContactInfo" EntityType="WSCModel.CustomerContactInfo" />
+          <EntitySet Name="AbsherDetails" EntityType="WSCModel.AbsherDetails" />
           </EntityContainer>
-        <EntityType Name="AbsherDetails">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="RegID" Type="Int32" Nullable="false" />
-          <Property Name="Token" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ExpiryTime" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="IsValid" Type="Boolean" Nullable="false" />
-        </EntityType>
         <EntityType Name="Access">
           <Key>
             <PropertyRef Name="AccessId" />
@@ -5490,7 +5480,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="DeliveryRequest" Relationship="WSCModel.FK_DeliveryRequest_Booked_Numbers" FromRole="Booked_Numbers" ToRole="DeliveryRequest" />
           <Property Name="SimReplacementId" Type="Int32" />
           <NavigationProperty Name="SimReplacement" Relationship="WSCModel.FK_Booked_Numbers_SimReplacement" FromRole="Booked_Numbers" ToRole="SimReplacement" />
-          <Property Name="ActivationState" Type="Int32" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -9386,23 +9375,22 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="SubmitTime" Type="DateTime" Precision="3" />
         </EntityType>
+        <EntityType Name="AbsherDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="Token" Type="String" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="ExpiryTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsValid" Type="Boolean" Nullable="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
         <EntityContainerMapping StorageEntityContainer="WSCModelStoreContainer" CdmEntityContainer="WSCEntities">
-          <EntitySetMapping Name="AbsherDetails">
-            <EntityTypeMapping TypeName="WSCModel.AbsherDetails">
-              <MappingFragment StoreEntitySet="AbsherDetails">
-                <ScalarProperty Name="IsValid" ColumnName="IsValid" />
-                <ScalarProperty Name="ExpiryTime" ColumnName="ExpiryTime" />
-                <ScalarProperty Name="Token" ColumnName="Token" />
-                <ScalarProperty Name="RegID" ColumnName="RegID" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="Access">
             <EntityTypeMapping TypeName="WSCModel.Access">
               <MappingFragment StoreEntitySet="Access">
@@ -9527,7 +9515,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="Booked_Numbers">
             <EntityTypeMapping TypeName="WSCModel.Booked_Numbers">
               <MappingFragment StoreEntitySet="Booked_Numbers">
-                <ScalarProperty Name="ActivationState" ColumnName="ActivationState" />
                 <ScalarProperty Name="SimReplacementId" ColumnName="SimReplacementId" />
                 <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
                 <ScalarProperty Name="DeliveryRequestId" ColumnName="DeliveryRequestId" />
@@ -11967,6 +11954,17 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="ContactNumber" ColumnName="ContactNumber" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AbsherDetails">
+            <EntityTypeMapping TypeName="WSCModel.AbsherDetails">
+              <MappingFragment StoreEntitySet="AbsherDetails">
+                <ScalarProperty Name="IsValid" ColumnName="IsValid" />
+                <ScalarProperty Name="ExpiryTime" ColumnName="ExpiryTime" />
+                <ScalarProperty Name="Token" ColumnName="Token" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

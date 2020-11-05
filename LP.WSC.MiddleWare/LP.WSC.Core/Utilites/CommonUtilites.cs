@@ -2043,7 +2043,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingMNPApproval:
-                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial && x.BookingStatus == 1) && x.BookingExpiryDate >= DateTime.Now && x.IsMNP == true && x.MNPStatusID == 6))
+                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) && x.BookingExpiryDate >= DateTime.Now && x.IsMNP == true && x.MNPStatusID == 6))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2075,7 +2075,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.SimImsiScaned:
                                 if (SimActivated == true)
                                     break;
-                                else if (SimActivated == false && db.ESimDetails.Any(p => p.RegID == RegId && p.IMSI != null && p.IsValid == true))
+                                else if (db.ESimDetails.Any(p => p.RegID == RegId && p.IMSI != null && p.IsValid == true))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2084,8 +2084,13 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.PaymentPending:
                                 if (SimActivated == true)
                                     break;
-                                else if (SimActivated == false && db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0))
-                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0))
+                                {
+                                    if((db.UserSelectedPlan.Any(x => x.RegId == RegId && x.IsPlanPaid == true && db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0 && p.VanityLevelId == 0))))
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                    else flowStatusFlags.Add(item.FlagsName, true);
+                                    break;
+                                }
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
@@ -2119,7 +2124,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.AbsherTokenIsValid:
                                 if (SimActivated == true)
                                     break;
-                                else if (SimActivated == false && db.AbsherDetails.Any(p => p.RegID == RegId && p.IsValid == true && p.Token != null && p.ExpiryTime > DateTime.Now))
+                                else if (db.AbsherDetails.Any(p => p.RegID == RegId && p.IsValid == true && p.Token != null && p.ExpiryTime > DateTime.Now))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2127,23 +2132,24 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.ActivationInProgress:
                                 if (SimActivated == true)
                                     break;
-                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3|| p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState!=null && p.ActivationState==1 )))
-                                    flowStatusFlags.Add(item.FlagsName, true);
+                                //if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 1)))
+                                //    flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
                             case (int)FlowStatusFlags.AbsherNeeded:
 
-                                if (SimActivated == false && !db.AbsherDetails.Any(p => p.RegID == RegId && p.IsValid == true && p.Token != null && p.ExpiryTime > DateTime.Now))
+                                if (!db.AbsherDetails.Any(p => p.RegID == RegId && p.IsValid == true && p.Token != null && p.ExpiryTime > DateTime.Now))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
                             case (int)FlowStatusFlags.SimAttached:
-
-                                if (SimActivated == false && db.ESimDetails.Any(p => p.RegID == RegId && p.IsESIM == true && p.IsValid == true) || db.ESimDetails.Any(p => p.RegID == RegId && p.IsESIM == true && p.IsValid == true))
+                                if (SimActivated == true)
+                                    break;
+                                if (db.ESimDetails.Any(p => p.RegID == RegId && p.IsESIM == true && p.IsValid == true) || db.ESimDetails.Any(p => p.RegID == RegId && p.IMSI != null && p.IsValid == true))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2850,11 +2856,13 @@ namespace LP.WSC.Core.Utilites
                     {
                         UpdateCustomerPreferencesRequestobj.MSISDN = new List<string>();
                     }
-                    return NotificationWrapperobj.UpdateCustomerPreferences(UpdateCustomerPreferencesRequestobj);
+                    Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(UpdateCustomerPreferencesRequestobj));
+                    return true;
                 }
                 else
                 {
-                    return NotificationWrapperobj.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest { Email = userreg.Email, OperationType = Operation });
+                    Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest { Email = userreg.Email, OperationType = Operation }));
+                    return true;
                 }
             }
 
@@ -3605,8 +3613,11 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         choose_esim = 64,
         [EnumMember]
-        choose_random_number = 65
-       
+        choose_random_number = 65,
+        [EnumMember]
+        choose_qsa = 66,
+        
+
     }
     public enum ScannedDocumentPageID
     {
@@ -4068,7 +4079,8 @@ namespace LP.WSC.Core.Utilites
         VOICE_OUT_ROM_LOCAL = 15,
         VOICE_OUT_ROM_HOME = 16,
         VOICE_OUT_ROM_INT = 17,
-        ANGHAMI = 18
+        ANGHAMI = 18,
+        STARZPLAY = 19
     }
 
     [Serializable]

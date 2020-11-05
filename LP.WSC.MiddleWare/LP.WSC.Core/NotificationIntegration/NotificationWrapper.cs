@@ -19,7 +19,7 @@ namespace LP.WSC.Core.NotificationIntegration
     {
         private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.84/LP.Virgin.NE.ExSystemAPI/";
 
-        public bool  UpdateCustomerPreferences( NotificationContract.UpdateCustomerPreferencesRequest objUpdateCustomerPreferencesRequest)
+        public bool UpdateCustomerPreferences(NotificationContract.UpdateCustomerPreferencesRequest objUpdateCustomerPreferencesRequest)
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -36,7 +36,6 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
                         var response = client.PostAsJsonAsync<NotificationContract.UpdateCustomerPreferencesRequest>("api/NotificationMGMT/UpdateCustomerPreferences", objUpdateCustomerPreferencesRequest);
-
                         var response2 = response.GetAwaiter().GetResult();
                         if (response2.IsSuccessStatusCode)
                         {
@@ -66,6 +65,7 @@ namespace LP.WSC.Core.NotificationIntegration
                             return false;
                         }
 
+
                     }
                 }
                 catch (HttpRequestException e)
@@ -78,9 +78,9 @@ namespace LP.WSC.Core.NotificationIntegration
                     log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
                     return false;
                 }
-        
+
             }
-            
+
 
         }
 
@@ -98,7 +98,7 @@ namespace LP.WSC.Core.NotificationIntegration
         //        CustomerPreferencesLogs log = new CustomerPreferencesLogs();
         //        log.Request = new JavaScriptSerializer().Serialize(objChangEmailRequest);
         //        log.datetime = DateTime.Now;
-               
+
         //        try
         //        {
         //            using (var client = new HttpClient())
@@ -183,7 +183,7 @@ namespace LP.WSC.Core.NotificationIntegration
 
                         PostEventData __PostEventData = new PostEventData();
                         var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/ChangeEmail?Oldmsisdn={0}&newmsisdn={1}&WaitResponse={2}", Oldmsisdn, newmsisdn, WaitResponse), __PostEventData);
-                       
+
 
                         var response2 = response.GetAwaiter().GetResult();
                         if (response2.IsSuccessStatusCode)
@@ -267,7 +267,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         request1.AddParameter("oldemail", objChangEmailRequest.oldEmail, ParameterType.QueryString);
                         request1.AddParameter("newEmail", objChangEmailRequest.NewEmail, ParameterType.QueryString);
                         request1.AddParameter("WaitResponse", true, ParameterType.QueryString);
-                       
+
                         response1 = client1.Execute(request1);
 
 
@@ -277,7 +277,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         if (response1.IsSuccessful)
                         {
                             var result = response1.Content;
-                           // result.Wait();
+                            // result.Wait();
                             NotificationContract.ChangEmailResponse Result = JsonConvert.DeserializeObject<NotificationContract.ChangEmailResponse>(result);
                             log.Response = new JavaScriptSerializer().Serialize(Result);
                             if (Result.Code == "0")
@@ -318,11 +318,11 @@ namespace LP.WSC.Core.NotificationIntegration
             }
         }
 
-        public bool MergeAccount(string currentEmail , string ParentEmail, string msisdn, bool IsParent, bool WaitResponse = false)
+        public bool MergeAccount(string currentEmail, string ParentEmail, string msisdn, bool IsParent, bool WaitResponse = false)
         {
 
             return true;
-            
+
             using (WSCEntities db = new WSCEntities())
             {
                 NotificationContract.MergeAccountRequest objMergeAccountRequest = new NotificationContract.MergeAccountRequest()
@@ -330,8 +330,8 @@ namespace LP.WSC.Core.NotificationIntegration
                     currentEmail = currentEmail,
                     ParentEmail = ParentEmail,
                     msisdn = msisdn,
-                    IsParent= IsParent,
-                    WaitResponse= WaitResponse
+                    IsParent = IsParent,
+                    WaitResponse = WaitResponse
                 };
                 CustomerPreferencesLogs log = new CustomerPreferencesLogs();
                 log.Request = new JavaScriptSerializer().Serialize(objMergeAccountRequest);

@@ -1647,6 +1647,7 @@ namespace LP.WSC.Micro.GetPlans.API
             List<PlanPrice> packagePriceTables = new List<PlanPrice>();
             List<Service> AvailableService = null;
             List<Service> AvailableAngamiService = null;
+            List<Service> AvailableSTARZPLAYService = null;
             bool ExtractStandAllownServesis = true;
             if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
@@ -1670,7 +1671,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 {
                     productCode = productCode <= 0 ? client.GetProductCode(regId) : productCode;
 
-                    if (!ListIDs.Contains((int)eServiceType.ANGHAMI))
+                    if (!ListIDs.Contains((int)eServiceType.ANGHAMI)&& !ListIDs.Contains((int)eServiceType.STARZPLAY))
                     {
                         AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                     }
@@ -1679,17 +1680,28 @@ namespace LP.WSC.Micro.GetPlans.API
                         LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatus = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
                         contentSubscriptionStatus = client.GetContentSubscriptionStatus(MSISDN, LP.WSC.Core.POPlanServices.eServiceType.ANGHAMI, out resultCode);
                         AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle/*, eServiceChargingType.StandaloneRenewable */} }, out resultCode);
-                        AvailableAngamiService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.ANGHAMI }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
-                        foreach (Service AngamiService in AvailableAngamiService)
+                        if (ListIDs.Contains((int)eServiceType.ANGHAMI))
                         {
-                            if (contentSubscriptionStatus.IsEligibleForTrialPeriod != false)
+                            AvailableAngamiService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.ANGHAMI }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            foreach (Service AngamiService in AvailableAngamiService)
                             {
-                                AvailableService.Add(AngamiService);
-                            }
-                            else
-                            {
-                                if (AngamiService.Id != 181) AvailableService.Add(AngamiService);
+                                if (contentSubscriptionStatus.IsEligibleForTrialPeriod != false)
+                                {
+                                    AvailableService.Add(AngamiService);
+                                }
+                                else
+                                {
+                                    if (AngamiService.Id != 181) AvailableService.Add(AngamiService);
 
+                                }
+                            }
+                        }
+                        if (ListIDs.Contains((int)eServiceType.STARZPLAY))
+                        {
+                            AvailableSTARZPLAYService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.STARZPLAY }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            foreach (var STARZPLAY in AvailableSTARZPLAYService)
+                            {
+                                AvailableService.Add(STARZPLAY);
                             }
 
                         }

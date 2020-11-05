@@ -256,7 +256,7 @@ namespace LP.WSC.Core.POPlanServices
             return customerSubscriptionInfo;
         }
 
-        public PlanPrice GetPackagePrice(SubscribeRequest subscribeRequest, out ResultCode resultCode)
+        public PlanPrice GetPackagePrice(SubscribeRequest subscribeRequest, bool isIncludePromotion, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             PlanPrice planPrice = new PlanPrice();
@@ -264,7 +264,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    planPrice = client.GetPackagePrice(subscribeRequest,true);
+                    planPrice = client.GetPackagePrice(subscribeRequest, isIncludePromotion);
                 }
             }
             catch (FaultException<ResultCode> ex)

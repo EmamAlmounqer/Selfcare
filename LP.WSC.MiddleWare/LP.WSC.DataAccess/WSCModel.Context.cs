@@ -25,7 +25,6 @@ namespace LP.WSC.DataAccess
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<AbsherDetails> AbsherDetails { get; set; }
         public virtual DbSet<Access> Access { get; set; }
         public virtual DbSet<AccessOption> AccessOption { get; set; }
         public virtual DbSet<AccessType> AccessType { get; set; }
@@ -228,5 +227,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<ESimDetails> ESimDetails { get; set; }
         public virtual DbSet<UserSelectedPlan> UserSelectedPlan { get; set; }
         public virtual DbSet<CustomerContactInfo> CustomerContactInfo { get; set; }
+        public virtual DbSet<AbsherDetails> AbsherDetails { get; set; }
     }
 }

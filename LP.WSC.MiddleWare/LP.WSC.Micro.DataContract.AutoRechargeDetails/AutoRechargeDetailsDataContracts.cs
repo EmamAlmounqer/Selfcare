@@ -131,7 +131,7 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
     public class denomination
     {
         [DataMember]
-        public int Value { set; get; }
+        public double Value { set; get; }
         [DataMember]
         public decimal BonusPercentage { set; get; }
 

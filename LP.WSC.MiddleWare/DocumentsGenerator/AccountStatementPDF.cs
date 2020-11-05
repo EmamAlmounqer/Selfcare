@@ -924,7 +924,7 @@ namespace DocumentsGenerator
 
                     //#region ---------Footer Image----------
 
-                    //iTextSharp.text.Image footerImg = iTextSharp.text.Image.GetInstance(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_footerImg));
+                    //iTextSharp.text.Image footerImg = iTextSharp.text.Image.GetInstance();
                     //footerImg.ScalePercent(24f);
                     //footerImg.Border = iTextSharp.text.Rectangle.NO_BORDER;
                     //footerImg.BorderWidth = 0f;

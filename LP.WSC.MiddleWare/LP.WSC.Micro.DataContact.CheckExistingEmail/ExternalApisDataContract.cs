@@ -1992,6 +1992,39 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public bool IsEligible { set; get; }
     }
 
+    /// <summary>
+    /// ///////////////////////
+    /// </summary>
+
+    [Serializable]
+    public enum Services
+    {
+        BookingNumber = 1,
+        OneTimeRecharge = 2,
+        RecurrentRecharge = 3,
+        ThresholdRecharge = 4,
+        subscribBilling = 5,
+        PayPostPaidBill = 6,
+        IncreaseCreditLimit = 7,
+        VerifyCC = 8,
+        ExchangePP = 9,
+        TopUpForSubAccount = 10
+
+    }
+
+    public enum RechargService
+    {
+
+        Amount_From_Card = 1,
+        Automatic_Recharge_From_Card = 2,
+        PlanAmount_Recharge_From_Card = 3,
+        Amount_Of_Discount = 4,
+
+        Auto_Refill = 5,
+        Plan_Price_Auto_Refill = 6,
+        Quick_Refill = 7,
+        OneTime_Refill = 8
+    }
 
 
 }

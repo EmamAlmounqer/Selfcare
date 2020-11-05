@@ -28,7 +28,6 @@
         <AssociationConnector Association="WSCModel.FK_PromotionHistory_PromoCode" />
         <AssociationConnector Association="WSCModel.FK_Registration_PromoCode" />
         <AssociationConnector Association="WSCModel.FK_PromotionHistory_PromoDiscount" />
-        <EntityTypeShape EntityType="WSCModel.AbsherDetails" Width="1.5" PointX="0.75" PointY="9.75" />
         <EntityTypeShape EntityType="WSCModel.Access" Width="1.5" PointX="7.5" PointY="65.25" />
         <EntityTypeShape EntityType="WSCModel.AccessOption" Width="1.5" PointX="3" PointY="29.75" />
         <EntityTypeShape EntityType="WSCModel.AccessType" Width="1.5" PointX="5.25" PointY="29.625" />
@@ -341,6 +340,7 @@
         <EntityTypeShape EntityType="WSCModel.UserCreditCard" Width="1.5" PointX="16.375" PointY="28.75" />
         <EntityTypeShape EntityType="WSCModel.UserSelectedPlan" Width="1.5" PointX="5.25" PointY="17.5" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedPlan_ServicePayment" />
+        <EntityTypeShape EntityType="WSCModel.AbsherDetails" Width="1.5" PointX="29.375" PointY="10.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -76,7 +76,6 @@ namespace LP.WSC.DataAccess
         public Nullable<int> DeliveryRequestId { get; set; }
         public bool IsHidden { get; set; }
         public Nullable<int> SimReplacementId { get; set; }
-        public Nullable<int> ActivationState { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }
