@@ -81,6 +81,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                             }
                             PromotionRequest promoRequest = new PromotionRequest();
                             promoRequest.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                            if(PromoDetailsList.Count>1)
                             promoRequest.PluginCode = PromoDetailsList[1];
                             promotionRequest.Add(promoRequest);
                         }
@@ -233,7 +234,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                 Core.POPlanServices.ResultCode Result;
                 List<PlanPrice> packagePriceTables;
 
-                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regID), out Result);
+                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regID),true, out Result);
                 if (Result.MessageDetails == ResultCodeStatus.Success.ToString())
                 {
                     return packagePriceTables;
@@ -261,7 +262,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             {
 
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                planPrice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCodeByMSISDN(regId, MSISDN) }, ProcessAction = eProcessAction.Renew }, out resultCode);
+                planPrice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCodeByMSISDN(regId, MSISDN) }, ProcessAction = eProcessAction.Renew },true, out resultCode);
                 planRefund = Client.GetPlanRefund(MSISDN, out resultCode);
             }
             result = resultCode;
@@ -345,6 +346,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             List<int> promotionIDs = new List<int>();
             if (PromotionCodes != null)
             {
+                PromotionCodes.Trim();
                 List<string> promolist = PromotionCodes.ToStringList();
                 foreach (string promo in promolist)
                 {
@@ -357,7 +359,8 @@ namespace LP.WSC.Micro.ChangePlans.API
                     }
                     PromotionRequest promoRequest = new PromotionRequest();
                     promoRequest.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
-                    promoRequest.PluginCode = PromoDetailsList[1];
+                    if (PromoDetailsList.Count > 1)
+                        promoRequest.PluginCode = PromoDetailsList[1];
                     promotionRequest.Add(promoRequest);
                 }
 

@@ -4403,7 +4403,9 @@ namespace LP.WSC.Core.Utilites
         [Description("ChildSubscription")]
         ChildSubscription = 37,
         [Description("DevicePrice")]
-        DEVICE_PRICE = 38
+        DEVICE_PRICE = 38,
+       [Description("ESIM_PRICE")]
+        ESIM_PRICE = 39
 
     }
     public enum ePaymentMethod

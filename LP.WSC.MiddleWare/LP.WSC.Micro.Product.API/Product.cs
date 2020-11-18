@@ -235,6 +235,7 @@ namespace LP.WSC.Micro.Product.API
                             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
                             if (registration.ProductCode == null) registration.ProductCode = "1";
                              ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(registration.ProductCode));
+                            registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
 
                         }
                         else
@@ -242,8 +243,10 @@ namespace LP.WSC.Micro.Product.API
                             product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels.Id.ToString() ?? "0" });
                             if (registration.ProductCode == null) registration.ProductCode = "1";
                             ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(registration.ProductCode));
+                            registration.ProductCode = product.ProductCode.ToString();
                         }
-                        registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
+                       // registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
+                        if (registration.ProductCode == null) registration.ProductCode = "1";
                         //}
                         //else
                         //{

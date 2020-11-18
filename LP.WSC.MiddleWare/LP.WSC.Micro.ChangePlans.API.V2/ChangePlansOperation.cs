@@ -439,7 +439,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                     if (_PlanUpgradeCost.WalletNeededBalance <= checkResponse.RemainingBalanceValue)
                     {
 
-                        result = changePlans.UpgradePlan(MSISDN, DistinationPlanIds.Trim(), PromotionCodes.Trim(), regId, out resultCode, out code);
+                        result = changePlans.UpgradePlan(MSISDN, DistinationPlanIds.Trim(), PromotionCodes, regId, out resultCode, out code);
 
                         if (code == 0)
                         {
@@ -569,7 +569,8 @@ namespace LP.WSC.Micro.ChangePlans.API
                         }
                         PromotionRequest promoRequest = new PromotionRequest();
                         promoRequest.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
-                        promoRequest.PluginCode = PromoDetailsList[1];
+                        if (PromoDetailsList.Count > 1)
+                            promoRequest.PluginCode = PromoDetailsList[1];
                         promotionRequest.Add(promoRequest);
                     }
 

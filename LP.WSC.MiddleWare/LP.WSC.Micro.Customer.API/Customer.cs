@@ -214,6 +214,10 @@ namespace LP.WSC.Micro.Customer.API
         {
             using (WSCEntities db = new WSCEntities())
             {
+                if(string.IsNullOrEmpty(productCode) || string.IsNullOrWhiteSpace(productCode))
+                {
+                    productCode = "1";
+                }
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID);
                 if (registration != null)
                 {

@@ -288,7 +288,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         var productCode = Client.GetProductCode(RegID);
                         DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
                         ResultCode priceResultCode;
-                        planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, out priceResultCode);
+                        planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 }},true, out priceResultCode);
                         // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
 
                         if (priceResultCode.ErrorCode == "000")
@@ -922,9 +922,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         IsMNP = number.IsMNP,
                         IsEsim = IsEsim
                     };
-                    if (isPlanPaid && number.VanityLevelId != 0 && number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial )
+                    if (isPlanPaid /*&& number.VanityLevelId != 0*/ && number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial )
                     {
-                        if(context.UserSelectedPlan.Any(p => p.RegId == RegId && ((p.ServicePaymentId != null && p.ServicePaymentId != 0))))
+                        if(context.UserSelectedPlan.Any(p => p.RegId == RegId && ((p.ServicePaymentId != null && p.ServicePaymentId != 0)))&& number.ServicePaymentId!=null)
                         isPlanPaid = true;
                         else isPlanPaid = false;
                     }

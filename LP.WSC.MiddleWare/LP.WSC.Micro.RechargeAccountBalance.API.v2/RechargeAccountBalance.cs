@@ -1572,7 +1572,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             {
                 PlanPrice packagePrice;
                 ResultCode Result;
-                packagePrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = planId, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out Result);
+                packagePrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = planId, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } },true, out Result);
                 if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
                     return packagePrice.NetCost;

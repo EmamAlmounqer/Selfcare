@@ -1359,7 +1359,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 {
                     if (PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value && PromotionDenomination.EnableMinimumThresholdBalance == true)
                     {
-                        if (PromotionDenomination.Value > 50)
+                        if (PromotionDenomination.Value > 5)
                         {
 
                             AutoTopUpListDenomination =
