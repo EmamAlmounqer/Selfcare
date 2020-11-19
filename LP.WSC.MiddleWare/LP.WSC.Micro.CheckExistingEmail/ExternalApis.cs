@@ -288,14 +288,38 @@ namespace LP.WSC.Micro.ExternalApis
                                     SavedPlanResponseObj.Promotion = new List<Promotion>();
                                     SavedPlanResponseObj.Promotion.Add(promo);
 
-                                    //if (saveplan.PromotionIDs != null)
-                                    //    SavedPlanResponseObj.PromotionIDs = saveplan.PromotionIDs;
+
 
                                     //SavedPlanResponseObj.Promotion.PromotionDetails.Add("Email", refererCustomerDetails.Email);
                                     //SavedPlanResponseObj.Promotion.PromotionDetails.Add("MSISDN", refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber);
                                 }
                             }
 
+
+
+                            if (saveplan.PromotionIDs != null)
+                            {
+                                SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
+                                saveplan.PromotionIDs.Trim();
+                                List<string> promolist = saveplan.PromotionIDs.ToStringList();
+                                foreach (string promo in promolist)
+                                {
+                                    PromotionIDs Promotion = new PromotionIDs();
+                                    string[] strList = promo.Split('_');
+
+                                    List<string> PromoDetailsList = new List<string>();
+                                    for (int i = 0; i < strList.Length; i++)
+                                    {
+                                        PromoDetailsList.Add(strList[i].Trim());
+                                    }
+                                    PromotionRequest promoRequest = new PromotionRequest();
+                                    Promotion.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                    if (PromoDetailsList.Count > 1)
+                                        Promotion.PluginCode = PromoDetailsList[1];
+
+                                    SavedPlanResponseObj.PromotionIDs.Add(Promotion);
+                                }
+                            }
                         }
                         else
                         {
@@ -5639,7 +5663,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                 if (responseCode == 0)
                                 {
-                                   
+
                                     /*if (*/
                                     UpdateServiceStatus(paymentTransactionId, ServiceStatus.Success, out responseCode1);/*)*/
                                     //{

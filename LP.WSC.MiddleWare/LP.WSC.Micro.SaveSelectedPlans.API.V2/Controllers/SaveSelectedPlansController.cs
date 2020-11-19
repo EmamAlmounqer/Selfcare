@@ -175,7 +175,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { {"isIncludePromotion", isIncludePromotion } };
 
             ConfirmationResponse returnParam = new ConfirmationResponse();
             WebAPIResponse faildresponse;

@@ -16,7 +16,26 @@ namespace LP.WSC.Micro.DataContact.WebAppleSession
     public class StartAppleSessionForWebResponse : ReturnResponse
     {
         [DataMember]
-        public string SessionTokenId { set; get; }
+        public string merchantSessionIdentifier { set; get; }
+        [DataMember]
+        public long epochTimestamp { set; get; }
+        [DataMember]
+        public long expiresAt { set; get; }
+        [DataMember]
+        public string nonce { set; get; }
+        [DataMember]
+        public string merchantIdentifier { set; get; }
+        [DataMember]
+        public string domainName { set; get; }
+        [DataMember]
+        public string displayName { set; get; }
+        [DataMember]
+        public string signature { set; get; }
+        [DataMember]
+        public string operationalAnalyticsIdentifier { set; get; }
+        [DataMember]
+        public int retries { set; get; }
+
     }
     [Serializable]
     [DataContract]

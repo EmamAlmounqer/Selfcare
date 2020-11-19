@@ -795,9 +795,22 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public SummaryResult ExtrasSummary { get; set; }
 
         [DataMember]
-        public string PromotionIDs { get; set; }
+        public List<PromotionIDs> PromotionIDs { get; set; }
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class PromotionIDs 
+    {
+        [DataMember]
+        public int PromotionId { get; set; }
+
+        [DataMember]
+        public string PluginCode { set; get; }
+
+    }
+
 
     [Serializable]
     [DataContract]

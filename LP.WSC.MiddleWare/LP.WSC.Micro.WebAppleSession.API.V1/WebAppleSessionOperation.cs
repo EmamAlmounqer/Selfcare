@@ -30,11 +30,13 @@ namespace LP.WSC.Micro.WebAppleSession.API.V1
 {
     public class WebAppleSessionOperation : OperationBase
     {
-        private static string P12P12FileandKeyFile = ConfigurationManager.AppSettings["P12FileandKey"];
-        private static string cir = ConfigurationManager.AppSettings["cir"];
-        private static string Key = ConfigurationManager.AppSettings["Key"];
+ 
         private static string P12File = ConfigurationManager.AppSettings["P12File"];
-
+        private static string AppleUrl= ConfigurationManager.AppSettings["AppleUrl"];
+        private static string merchantIdentifier = ConfigurationManager.AppSettings["merchantIdentifier"];
+        private static string displayName= ConfigurationManager.AppSettings["displayName"];
+        private static string initiative = ConfigurationManager.AppSettings["initiative"];
+        private static string initiativeContext= ConfigurationManager.AppSettings["initiativeContext"];
 
         public StartAppleSessionForWebResponse StartAppleSessionForWeb()
         {
@@ -46,13 +48,13 @@ namespace LP.WSC.Micro.WebAppleSession.API.V1
                 certificates.Import(P12File, "", X509KeyStorageFlags.MachineKeySet | X509KeyStorageFlags.PersistKeySet);
 
                 ServicePointManager.ServerCertificateValidationCallback = (a, b, c, d) => true;
-                HttpWebRequest req = (HttpWebRequest)WebRequest.Create("https://apple-pay-gateway-cert.apple.com/paymentservices/startSession");
+                HttpWebRequest req = (HttpWebRequest)WebRequest.Create(AppleUrl);
                 req.AllowAutoRedirect = true;
                 req.ClientCertificates = certificates;
                 req.Method = "POST";
                 req.ContentType = "application/json";
 
-                string postData = string.Format("{{\"merchantIdentifier\":\"{0}\",\"displayName\":\"{1}\",\"initiative\":\"{2}\",\"initiativeContext\":\"{3}\"}}", "merchant.com.applepay.virginmobile", "Virgin Mobile", "web", "Virgin.com");
+                string postData = string.Format("{{\"merchantIdentifier\":\"{0}\",\"displayName\":\"{1}\",\"initiative\":\"{2}\",\"initiativeContext\":\"{3}\"}}", merchantIdentifier, displayName, initiative, initiativeContext );
                 byte[] postBytes = Encoding.UTF8.GetBytes(postData);
 
                 req.ContentLength = postBytes.Length;
@@ -70,10 +72,19 @@ namespace LP.WSC.Micro.WebAppleSession.API.V1
                     JavaScriptSerializer ser = new JavaScriptSerializer();
                     dynamic result = ser.Deserialize<dynamic>(line);
 
-                    results.SessionTokenId = result["merchantSessionIdentifier"];
+                    results.merchantSessionIdentifier = result["merchantSessionIdentifier"];
+                    results.epochTimestamp= result["epochTimestamp"];
+                    results.expiresAt = result["expiresAt"];
+                    results.nonce = result["nonce"];
+                    results.merchantIdentifier = result["merchantIdentifier"];
+                    results.domainName = result["domainName"];
+                    results.displayName = result["displayName"];
+                    results.signature = result["signature"];
+                    results.operationalAnalyticsIdentifier = result["operationalAnalyticsIdentifier"];
+                    results.retries = result["retries"];
                     results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-                    Newtonsoft.Json.JsonConvert.DeserializeObject<dynamic>(line);
+                    //Newtonsoft.Json.JsonConvert.DeserializeObject<dynamic>(line);
                 }
 
                 stream.Close();
@@ -81,7 +92,8 @@ namespace LP.WSC.Micro.WebAppleSession.API.V1
             catch (Exception e)
             {
                 results.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
-                results.SessionTokenId = null;
+                results.merchantSessionIdentifier = null;
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-StartAppleSessionForWeb", "ErrorCode: " + e + " message: " + e);
             }
 
             return results;
