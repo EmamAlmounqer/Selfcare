@@ -335,7 +335,7 @@ namespace LP.WSC.Micro.Activation.API
                                 List<int> ListIDs = userplanIds.SubscriptionTypeIDs.ToIntegerList();
                                 using (POPlanServices Client = new POPlanServices())
                                 {
-                                    price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = Convert.ToInt16(UserbookedNumber.ProductCode) } }, out resultCode);
+                                    price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = Convert.ToInt16(UserbookedNumber.ProductCode) } },true, out resultCode);
                                     if (price.Promotions != null)
                                     {
                                         var Promotion = price.Promotions.Where(x => x.PromotionDTO != null).ToList() ?? null;
@@ -370,7 +370,7 @@ namespace LP.WSC.Micro.Activation.API
                             List<int> ListIDs = userplanIds.SubscriptionTypeIDs.ToIntegerList();
                             using (POPlanServices Client = new POPlanServices())
                             {
-                                price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = Convert.ToInt16(UserbookedNumber.ProductCode) } }, out resultCode);
+                                price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = Convert.ToInt16(UserbookedNumber.ProductCode) } },true, out resultCode);
                                 if (price.Promotions != null)
                                 {
                                     var Promotion = price.Promotions.Where(x => x.PromotionDTO != null).ToList() ?? null;
@@ -1566,20 +1566,20 @@ namespace LP.WSC.Micro.Activation.API
                     if (Results.IsSuccess == true)
                     {
                         var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
-                        //if (BookedNumber != null)
-                        //{
-                        //    BookedNumber.ActivationState = 2;
-                        //    db.SaveChanges();
-                        //}
+                        if (BookedNumber != null)
+                        {
+                            BookedNumber.ActivationState = 2;
+                            db.SaveChanges();
+                        }
                     }
                     else
                     {
                         var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
-                        //if (BookedNumber != null)
-                        //{
-                        //    BookedNumber.ActivationState = 3;
-                        //    db.SaveChanges();
-                        //}
+                        if (BookedNumber != null)
+                        {
+                            BookedNumber.ActivationState = 3;
+                            db.SaveChanges();
+                        }
 
 
                         if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])

@@ -1068,7 +1068,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     //}
                     //else
                     //{
-                    planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList(), CustomerInfo = new SRECustomerInfo() { MSISDN = bookednumber.BookedNumber, ProductCode = POPlanServices.GetProductCode(regId), Email = email, UID = crmAccountNumber }, paymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard }, out resultCode);
+                    planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList(), CustomerInfo = new SRECustomerInfo() { MSISDN = bookednumber.BookedNumber, ProductCode = POPlanServices.GetProductCode(regId), Email = email, UID = crmAccountNumber }, paymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard },true, out resultCode);
                     //}
                 }
             }

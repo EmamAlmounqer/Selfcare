@@ -127,6 +127,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string ServiceType { get; set; }
         [DataMember]
+        public SocialChannels SocialChannels { get; set; }
+        [DataMember]
         public bool IsNextRenewalPlanSameToCurrent { get; set; }
 
     }
@@ -135,6 +137,12 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     {
         public string Type { set; get; }
         public double Size { set; get; }
+    }
+
+    public class SocialChannels
+    {
+        public string Code { set; get; }
+        public bool IsLimited { set; get; }
     }
 
     [Serializable]
@@ -393,7 +401,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public double ValidityInDays { set; get; }
         [DataMember]
         public string packCode { get; set; }
-        
+
 
 
     }
@@ -500,7 +508,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember] public string Type { get; set; }
         [DataMember] public string Value { get; set; }
         [DataMember] public string PromotionCode { get; set; }
-        
+
     }
     [Serializable]
     [DataContract]

@@ -772,8 +772,14 @@ namespace LP.WSC.Micro.GetPlans.API
                                         }
 
                                     }
+                                    //if (subscriptionPlan.ServiceType == "DATA_SOCIAL".Replace('_','-'))
+                                    //{
+                                    //    subscriptionPlan.SocialChannels = new SocialChannels();
+                                    //    subscriptionPlan.SocialChannels.Code=
 
-                                    if (subscriptionPlan.NextRenew == null)
+                                    //}
+
+                                        if (subscriptionPlan.NextRenew == null)
                                     {
                                         subscriptionPlan.NextRenew = new List<PurchasablePlan>();
                                         PurchasablePlan ObjPurchasablePlan = new PurchasablePlan();
@@ -792,6 +798,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                     }
 
                                 }
+
+                               
 
 
                             }
