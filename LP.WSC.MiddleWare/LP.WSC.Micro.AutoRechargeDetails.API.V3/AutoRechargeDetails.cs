@@ -1359,7 +1359,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 {
                     if (PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value && PromotionDenomination.EnableMinimumThresholdBalance == true)
                     {
-                        if (PromotionDenomination.Value > 5)
+                        if (PromotionDenomination.Value > 50)
                         {
 
                             AutoTopUpListDenomination =
@@ -1368,6 +1368,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 {
                                     Value = PromotionDenomination.Value ?? 0,
                                     BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
+                                   
+                                    WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ?Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance):0
 
 
 
@@ -1384,6 +1386,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             {
                                 Value = PromotionDenomination.Value ?? 0,
                                 BonusPercentage = _evaluatePromotionOneOff.BonusPercentage,
+                                WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
                             };
 
                         Results.DenominationsTopUp.Add(OneOffDenomination);
@@ -1400,6 +1403,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     {
                                         Value = PromotionDenomination.Value ?? 0,
                                         BonusPercentage = 0,
+                                        WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
                                     };
 
                             Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
@@ -1410,6 +1414,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             {
                                 Value = PromotionDenomination.Value ?? 0,
                                 BonusPercentage = 0,
+                                WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
                             };
 
                         Results.DenominationsTopUp.Add(OneOffDenomination);

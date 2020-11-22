@@ -135,5 +135,8 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
         [DataMember]
         public decimal BonusPercentage { set; get; }
 
+        [DataMember]
+        public decimal WalletTopupTriggerValue{ set; get; }
+
     }
 }

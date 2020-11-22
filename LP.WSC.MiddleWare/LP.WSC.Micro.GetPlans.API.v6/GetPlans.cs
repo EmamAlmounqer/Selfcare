@@ -649,6 +649,16 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                 );
 
+                                if (subscriptionPlan.ServiceType == "DATA_SOCIAL".Replace('_', '-') && subscriptionPlan.SocialChannels!=null)
+                                {
+                                    subscriptionPlan.SocialChannels = new SocialChannels();
+
+                                    subscriptionPlan.SocialChannels.Code = subscriptionPlan.SocialChannels.Code;
+                                    subscriptionPlan.SocialChannels.IsLimited = subscriptionPlan.SocialChannels.IsLimited;
+
+
+                                }
+
                                 if (IsChangeBase /*|| (subscription.ServiceChargingType == eServiceChargingType.Promotion && IsChangeBase==false)*/)
                                 {
                                     subscriptionPlan.IsNextRenewalPlanSameToCurrent = subscription.IsNextRenewalPlanSameCurrentPlan;
@@ -772,14 +782,9 @@ namespace LP.WSC.Micro.GetPlans.API
                                         }
 
                                     }
-                                    //if (subscriptionPlan.ServiceType == "DATA_SOCIAL".Replace('_','-'))
-                                    //{
-                                    //    subscriptionPlan.SocialChannels = new SocialChannels();
-                                    //    subscriptionPlan.SocialChannels.Code=
+                                   
 
-                                    //}
-
-                                        if (subscriptionPlan.NextRenew == null)
+                                    if (subscriptionPlan.NextRenew == null)
                                     {
                                         subscriptionPlan.NextRenew = new List<PurchasablePlan>();
                                         PurchasablePlan ObjPurchasablePlan = new PurchasablePlan();
