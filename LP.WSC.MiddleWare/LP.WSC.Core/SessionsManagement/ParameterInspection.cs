@@ -15,7 +15,7 @@ using LP.WSC.Core.NotificationContract;
 using Newtonsoft.Json;
 using LP.WSC.DataAccess;
 using System.Web.Script.Serialization;
-
+using System.Text;
 
 namespace LP.WSC.Core.SessionsManagement
 {
@@ -26,6 +26,8 @@ namespace LP.WSC.Core.SessionsManagement
         private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://nobill-seta.apps.vmmea.local";
         private string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"] ?? "api/v1/nobill-service/sendNotificationByApiName";
         public string NotificationAuthorization = System.Configuration.ConfigurationManager.AppSettings["NotificationAuthorization"];
+        public string NotificationUser = System.Configuration.ConfigurationManager.AppSettings["NotificationUser"];
+        public string NotificationPassword = System.Configuration.ConfigurationManager.AppSettings["NotificationPassword"];
         private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,SetPassword,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,NotifyNobillTrigger,HandleSRETrigger,MNPStatus";        
         public ParameterInspection(string[] inputParameterNames, string[] outputParameterNames)
         {
@@ -397,6 +399,10 @@ namespace LP.WSC.Core.SessionsManagement
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                        var authenticationString = Convert.ToBase64String(Encoding.ASCII.GetBytes(string.Format("{0}:{1}", NotificationUser, NotificationPassword)));
+                        //var authenticationString = $"{NotificationUser}:{NotificationPassword}";
+                        var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(authenticationString));
+                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
                         HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl+"?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
                         response.EnsureSuccessStatusCode();

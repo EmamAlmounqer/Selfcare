@@ -2790,7 +2790,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     List<int> ListIDs = UserSelectedPlanDetails.SubscriptionTypeIDs.ToIntegerList();
                     POPlanServices clinet = new POPlanServices();
                     PlanPrice planPrice;
-                    planPrice = clinet.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = clinet.GetProductCode(UserRegistrationDetails.ID) } }, out resultCode);
+                    planPrice = clinet.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = clinet.GetProductCode(UserRegistrationDetails.ID) } },true, out resultCode);
                     var promotions = planPrice.Promotions.Select(x => x.PromotionDTO).ToList<PromotionDTO>();
                     if (promotions != null)
                     {
