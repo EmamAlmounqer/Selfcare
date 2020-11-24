@@ -17,7 +17,9 @@ namespace LP.WSC.Core.NotificationIntegration
 {
     public class NotificationWrapper
     {
-        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.84/LP.Virgin.NE.ExSystemAPI/";
+        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://nobill-seta.apps.vmmea.local";
+        public string NotificationAuthorization = System.Configuration.ConfigurationManager.AppSettings["NotificationAuthorization"] ;
+        public string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
 
         public bool UpdateCustomerPreferences(NotificationContract.UpdateCustomerPreferencesRequest objUpdateCustomerPreferencesRequest)
         {
@@ -31,11 +33,12 @@ namespace LP.WSC.Core.NotificationIntegration
                 {
                     using (var client = new HttpClient())
                     {
+                        client.DefaultRequestHeaders.Add("Authorization", NotificationAuthorization);
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-                        var response = client.PostAsJsonAsync<NotificationContract.UpdateCustomerPreferencesRequest>("api/NotificationMGMT/UpdateCustomerPreferences", objUpdateCustomerPreferencesRequest);
+                        var response = client.PostAsJsonAsync<NotificationContract.UpdateCustomerPreferencesRequest>(UpdateCustomerPreferencesUrl, objUpdateCustomerPreferencesRequest);
                         var response2 = response.GetAwaiter().GetResult();
                         if (response2.IsSuccessStatusCode)
                         {

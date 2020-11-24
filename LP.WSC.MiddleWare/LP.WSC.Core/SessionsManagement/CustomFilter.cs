@@ -22,7 +22,9 @@ namespace LP.WSC.Core.SessionsManagement
 
     {
 
-        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
+        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://nobill-seta.apps.vmmea.local";
+        private string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"] ?? "api/v1/nobill-service/sendNotificationByApiName";
+        public string NotificationAuthorization = System.Configuration.ConfigurationManager.AppSettings["NotificationAuthorization"];
 
         private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "ResetPasswordOTP,Reservation,Set,CommitReservation,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF,RechargeFromOtherCard,RechargeOnlinePayment,RandomConfirmation,Verification,RechargeByVoucher,PAYGData,RegisterByMSISDN,OTP,FlowStatusFlag,Redeem,CheckEmailVerification,AutomaticRechargefromCardForFailedRenewal,Recharge";
 
@@ -602,11 +604,12 @@ namespace LP.WSC.Core.SessionsManagement
                 {
                     using (var client = new HttpClient())
                     {
+                        client.DefaultRequestHeaders.Add("Authorization", NotificationAuthorization);
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
-                        HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/SendNotificationByApiName?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
+                        HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl+"?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
                         response.EnsureSuccessStatusCode();
 
 
