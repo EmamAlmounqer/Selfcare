@@ -534,7 +534,7 @@ namespace LP.WSC.Micro.Activation.V2.API
             {
 
                 Booked_Numbers MSISDNDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) /*&& x.BookingStatus == 0)*/ /*&& x.BookingExpiryDate > DateTime.Now*/);
-                UserSelectedPlan userplanIds = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == MSISDNDetails.RegId);
+                UserSelectedPlan userplanIds = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == MSISDNDetails.RegId &&x.BookedNumberId == MSISDNDetails.ID);
                 if (MSISDNDetails != null)
                 {
 
