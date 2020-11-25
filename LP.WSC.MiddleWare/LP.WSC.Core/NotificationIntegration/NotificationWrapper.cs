@@ -41,20 +41,23 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-
-                        var authenticationString = Convert.ToBase64String(Encoding.ASCII.GetBytes(string.Format("{0}:{1}", NotificationUser, NotificationPassword)));
-                        //var authenticationString = $"{NotificationUser}:{NotificationPassword}";
-                        var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(authenticationString));
-                        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
-
+                        if (!string.IsNullOrWhiteSpace(NotificationUser) && !string.IsNullOrWhiteSpace(NotificationPassword))
+                        {
+                            var authenticationString = Convert.ToBase64String(Encoding.ASCII.GetBytes(string.Format("{0}:{1}", NotificationUser, NotificationPassword)));
+                            //var authenticationString = $"{NotificationUser}:{NotificationPassword}";
+                            var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(authenticationString));
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
+                        }
+                        log.Request += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
                         var response = client.PostAsJsonAsync<NotificationContract.UpdateCustomerPreferencesRequest>(UpdateCustomerPreferencesUrl, objUpdateCustomerPreferencesRequest);
                         var response2 = response.GetAwaiter().GetResult();
                         if (response2.IsSuccessStatusCode)
                         {
                             var result = response2.Content.ReadAsStringAsync();
                             result.Wait();
+                           
+                            log.Response = new JavaScriptSerializer().Serialize(result?.Result);
                             NotificationContract.UpdateCustomerPreferencesResponse Result = JsonConvert.DeserializeObject<NotificationContract.UpdateCustomerPreferencesResponse>(result.Result);
-                            log.Response = new JavaScriptSerializer().Serialize(Result);
                             if (Result.Code == "0")
                             {
                                 db.CustomerPreferencesLogs.Add(log);
@@ -82,12 +85,16 @@ namespace LP.WSC.Core.NotificationIntegration
                 }
                 catch (HttpRequestException e)
                 {
-                    log.Exception = new JavaScriptSerializer().Serialize(e.ToString());
+                    log.Exception = e.ToString();
+                    db.CustomerPreferencesLogs.Add(log);
+                    db.SaveChanges();
                     return false;
                 }
                 catch (Exception ex)
                 {
-                    log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
+                    log.Exception = ex.ToString();
+                    db.CustomerPreferencesLogs.Add(log);
+                    db.SaveChanges();
                     return false;
                 }
 
