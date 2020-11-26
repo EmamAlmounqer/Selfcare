@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
@@ -278,6 +278,7 @@
       <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Value" type="xs:long" />
+      <xs:element minOccurs="0" name="WalletTopupTriggerValue" nillable="true" type="xs:decimal" />
       <xs:element minOccurs="0" name="Worth" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
@@ -483,6 +484,7 @@
       <xs:element minOccurs="0" name="ServiceNameEn" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceStatus" type="tns:eSubscriptionStatus" />
       <xs:element minOccurs="0" name="ServiceType" type="tns:eServiceType" />
+      <xs:element minOccurs="0" name="SocialChannels" nillable="true" type="tns:ArrayOfSocialChannel" />
       <xs:element minOccurs="0" name="SubscriptionId" type="xs:int" />
       <xs:element minOccurs="0" name="SubscriptionServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="TimeSegment" type="tns:TimeSegment" />
@@ -751,6 +753,19 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
+  <xs:complexType name="ArrayOfSocialChannel">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="SocialChannel" nillable="true" type="tns:SocialChannel" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSocialChannel" nillable="true" type="tns:ArrayOfSocialChannel" />
+  <xs:complexType name="SocialChannel">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsLimited" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SocialChannel" nillable="true" type="tns:SocialChannel" />
   <xs:simpleType name="TimeSegment">
     <xs:restriction base="xs:string">
       <xs:enumeration value="All" />
@@ -859,6 +874,7 @@
       <xs:element minOccurs="0" name="RoamingRateType" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceCategory" type="tns:eServiceCategory" />
       <xs:element minOccurs="0" name="ServiceType" type="tns:eServiceType" />
+      <xs:element minOccurs="0" name="SocialChannels" nillable="true" type="tns:ArrayOfSocialChannel" />
       <xs:element minOccurs="0" name="TimeSegment" type="tns:TimeSegment" />
       <xs:element minOccurs="0" name="USSDCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Unit" type="tns:eMeasurementUnit" />

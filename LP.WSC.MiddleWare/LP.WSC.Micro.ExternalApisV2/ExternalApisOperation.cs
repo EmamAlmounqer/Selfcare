@@ -474,7 +474,15 @@ namespace LP.WSC.Micro.ExternalApisV2
                     {
                         UserPayment.PaymentStatus = 7;
                         UserPayment.IsConfirmed = false;
+
                         db.SaveChanges();
+                    }
+                    UserSelectedPlan userplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                    if(userplan!=null && userplan.ServicePaymentId!=null)
+                    {
+                        userplan.ServicePaymentId = null;
+                        db.SaveChanges();
+
                     }
                 }
                 else

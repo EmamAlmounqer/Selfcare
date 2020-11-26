@@ -357,6 +357,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string packCode { get; set; }
         [DataMember]
         public bool CanBuyAgain { get; set; }
+        [DataMember]
+        public SocialChannels SocialChannels { get; set; }
 
     }
 

@@ -1528,6 +1528,7 @@ namespace LP.WSC.Micro.Activation.API
 
         public void ActivationServiceClient(Registration UserRegistrationDetails, CustomerEligibililty customerEligibililtyDetails, Booked_Numbers UserCommitNumber, string absherToken, bool isESIM, string userIMSI, int regId)
         {
+            RequestActivation requestActivation = new RequestActivation();
             using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
             {
                 ActivationService.EngineLanguage language;
@@ -1587,7 +1588,8 @@ namespace LP.WSC.Micro.Activation.API
                             db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
                             db.SaveChanges();
                         }
-                        LP.WSC.Core.Logs.Logs.IntegrationError("requestActivation", "ErrorMessage=" + Results.ResponseMessage + "" + "ResponseCode=" + Results.ResponseCode, null);
+                        requestActivation.Response = ActivationMapedResponseError(Convert.ToInt16(Results.ResponseCode));
+                        LP.WSC.Core.Logs.Logs.IntegrationError("RequestActivationV1", "ErrorMessage=" + requestActivation.Response.ErrorMessage + "" + "ResponseCode=" + requestActivation.Response.Code, null);
 
                     }
 

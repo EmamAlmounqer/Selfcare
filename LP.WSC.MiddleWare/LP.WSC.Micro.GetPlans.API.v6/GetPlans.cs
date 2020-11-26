@@ -649,12 +649,12 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                 );
 
-                                if (subscriptionPlan.ServiceType == "DATA_SOCIAL".Replace('_', '-') && subscriptionPlan.SocialChannels!=null)
+                                if (subscription.ServiceType.ToString() == "DATA_SOCIAL" && subscription.SocialChannels!= null)
                                 {
                                     subscriptionPlan.SocialChannels = new SocialChannels();
 
-                                    subscriptionPlan.SocialChannels.Code = subscriptionPlan.SocialChannels.Code;
-                                    subscriptionPlan.SocialChannels.IsLimited = subscriptionPlan.SocialChannels.IsLimited;
+                                    subscriptionPlan.SocialChannels.Code = subscription.SocialChannels.Select(x=>x.Code).FirstOrDefault();
+                                    subscriptionPlan.SocialChannels.IsLimited = subscription.SocialChannels.Select(x => x.IsLimited).FirstOrDefault();
 
 
                                 }
@@ -2112,7 +2112,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         Services.Remaining = Remaining;
                         Services.Ordinal = Service.Ordinal;
                         Services.NextRenewalDate = nextrenewaldetails.NextRenewalDate.ToWSCFormat();
-                        if (Service.ZoneID != null)
+                        if (Service.ZoneID != null && Service.ZoneID != 0)
                         {
                             string ISO3 = null;
                             Services.Countries = new List<string>();
@@ -2123,6 +2123,20 @@ namespace LP.WSC.Micro.GetPlans.API
                         Services.ExpiryDate = Service.ExpiresOn.ToWSCFormat();
                         Services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ServiceChargingType);
                         Services.TimeSegment = Service.TimeSegment.ToString();
+
+                        if (Service.ServiceType.ToString() == "DATA_SOCIAL" && Service.SocialChannels != null)
+                        {
+                            packs.SocialChannels = new SocialChannels();
+
+                            packs.SocialChannels.Code = Service.SocialChannels.Select(x=>x.Code).FirstOrDefault();
+                            packs.SocialChannels.IsLimited = Service.SocialChannels.Select(x => x.IsLimited).FirstOrDefault(); 
+
+
+                        }
+                        else
+                        {
+                            packs.SocialChannels = null;
+                        }
                         packs.Services.Add(Services);
 
 
