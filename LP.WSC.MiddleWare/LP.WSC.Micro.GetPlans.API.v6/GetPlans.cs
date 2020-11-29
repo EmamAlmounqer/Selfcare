@@ -2123,19 +2123,23 @@ namespace LP.WSC.Micro.GetPlans.API
                         Services.ExpiryDate = Service.ExpiresOn.ToWSCFormat();
                         Services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ServiceChargingType);
                         Services.TimeSegment = Service.TimeSegment.ToString();
+                        //if(Service.FreePlan!=null)
+                        //Services.WalletTopupTriggerValue = Service.FreePlan.WalletTopupTriggerValue;
 
-                        if (Service.ServiceType.ToString() == "DATA_SOCIAL" && Service.SocialChannels != null)
+                        if (Service.ServiceType.ToString() == "DATA_SOCIAL" && Service.SocialChannels != null &&  Service.SocialChannels.Count>0)
                         {
-                            packs.SocialChannels = new SocialChannels();
+                            Services.SocialChannels = new SocialChannels();
 
-                            packs.SocialChannels.Code = Service.SocialChannels.Select(x=>x.Code).FirstOrDefault();
-                            packs.SocialChannels.IsLimited = Service.SocialChannels.Select(x => x.IsLimited).FirstOrDefault(); 
+                            Services.SocialChannels.Code = Service.SocialChannels.Select(x=>x.Code).FirstOrDefault();
+                            Services.SocialChannels.IsLimited = Service.SocialChannels.Select(x => x.IsLimited).FirstOrDefault();
 
+                            if (Service.FreePlan != null)
+                                Services.WalletTopupTriggerValue = Service.FreePlan.WalletTopupTriggerValue;
 
                         }
                         else
                         {
-                            packs.SocialChannels = null;
+                            Services.SocialChannels = null;
                         }
                         packs.Services.Add(Services);
 

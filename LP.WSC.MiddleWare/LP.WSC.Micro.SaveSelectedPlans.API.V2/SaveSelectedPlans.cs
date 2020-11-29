@@ -293,7 +293,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         var productCode = Client.GetProductCode(RegID);
                         DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
                         ResultCode priceResultCode;
-                        planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, true, out priceResultCode);
+                        planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, isIncludePromotion, out priceResultCode);
                         // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
 
                         if (priceResultCode.ErrorCode == "000")
@@ -346,16 +346,16 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                         else
                                         {
                                             IsSelected = "false";
-                                            if (p.FreePlan != null && !p.FreePlan.IsOptional && isIncludePromotion == false)
+                                            if (p.FreePlan != null && !p.FreePlan.IsOptional /*&& isIncludePromotion == false*/)
                                             {
                                                 result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected+"}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
                                             }
-                                            else
-                                            {
-                                                IsSelected = false.ToString();
-                                                if (p.FreePlan != null)
-                                                    result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",") + "IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
-                                            }
+                                            //else
+                                            //{
+                                            //    IsSelected = false.ToString();
+                                            //    if (p.FreePlan != null)
+                                            //        result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",") + "IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+                                            //}
                                         }
 
                                     }

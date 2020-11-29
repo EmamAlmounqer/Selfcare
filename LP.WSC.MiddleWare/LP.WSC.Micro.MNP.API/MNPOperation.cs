@@ -622,7 +622,15 @@ namespace LP.WSC.Micro.MNP.API
             string CancelMNPErrorMessege;
             bool cancelRequests;
             WSCEntities db = new WSCEntities();
-            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            int regId = 0;
+            try { 
+             regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Results;
+            }
             Booked_Numbers UserBookedNumber = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.IsMNP == true);
             Access userSubAccount = db.Access.FirstOrDefault(x => x.BookedNumberID == UserBookedNumber.ID && x.RegID == regId);
             if (UserBookedNumber.RegId == regId || userSubAccount != null)

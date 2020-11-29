@@ -164,8 +164,15 @@ namespace LP.WSC.Micro.CheckEligibility.API
                                 checkEligibility = client.CheckEligibilityService(new ActivationService.EligibilityServiceRequest { IDNumber = IDNumber, IDType = IDType, NationalityCode = NationalityID, SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid });
                                 Result.IsEligible = checkEligibility.IsEligible;
                                 UserRegistration.CustomerEligibililty.IsEligibile = checkEligibility.IsEligible;
-
                                 db.SaveChanges();
+
+                                UserRegistration.CustomerEligibililty.IsEligibleForAbsher = client.IsIdTypeEligibleForAbsher(UserRegistration.CustomerEligibililty.IDType);
+                                Result.IsEligible = UserRegistration.CustomerEligibililty.IsEligibleForAbsher ?? false;
+                                db.SaveChanges();
+
+
+
+
                                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Result;
                             }
@@ -220,7 +227,7 @@ namespace LP.WSC.Micro.CheckEligibility.API
                                 return Result;
                             }
                         }
-                        catch(Exception ex)
+                        catch (Exception ex)
                         {
                             LP.WSC.Core.Logs.Logs.IntegrationError("Activation-IsIdTypeEligibleForAbsher", regId.ToString(), ex);
                             Result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
