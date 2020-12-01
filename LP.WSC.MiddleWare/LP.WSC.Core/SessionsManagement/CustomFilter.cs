@@ -397,6 +397,7 @@ namespace LP.WSC.Core.SessionsManagement
                 {
                     //ResponseCode = ((ReturnResponse)returnValue).Response.Code.ToString();
 
+
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("BookedNumber")))
                         postEventData.EventParam.Add(new EventParam() { Name = "BookedNumber", Value = HttpClientContext.Get("BookedNumber") });
 

@@ -9,7 +9,7 @@ namespace LP.Core.Utilities.Logging
     /// <summary>
     /// Trace listener that writes formatted messages to the Visual Studio debugger output.
     /// </summary>
-    [ConfigurationElementType(typeof (CustomTraceListenerData))]
+    //[ConfigurationElementType(typeof (CustomTraceListenerData))]
     public class DebugTraceListener : CustomTraceListener
     {
         public override void TraceData(TraceEventCache eventCache, string source, TraceEventType eventType, int id,

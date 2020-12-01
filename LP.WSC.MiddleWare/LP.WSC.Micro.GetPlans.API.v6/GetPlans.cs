@@ -879,6 +879,8 @@ namespace LP.WSC.Micro.GetPlans.API
                     //check if the next renew has a free plan , that match a current month promo plan
                     if (planPrice.Promotions != null && planPrice.Promotions.Any(p => p.FreeServiceId != 0))
                     {
+                        WSCEntities db = new WSCEntities();
+                        var plantypesc = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA /*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT*/ || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.ANGHAMI||  x.ID == (int)LP.WSC.Core.Utilites.PlanType.STARZPLAY).ToList();
                         //WSCEntities db = new WSCEntities();
                         //plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA /*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT*/ || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_ON_NET || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL/*|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM*/|| x.ID == (int)LP.WSC.Core.Utilites.PlanType.ANGHAMI).ToList();
                         //listing the free plans promo
@@ -893,14 +895,14 @@ namespace LP.WSC.Micro.GetPlans.API
                                 orignalUnit = GetSizeType(freePlanService.InitialValue).Type;
                                 //check if the current plans has the same promo
                                 //var sameTypePlanPromo = CurrentPlansResponseobj.Local.SubscriptionPlans.Where(p => (p.NextRenew.ChargingType == null || p.NextRenew.ChargingType != eServiceChargingType.RenewableBundle.ToString()) && p.CurrentPlans.Any(s => s.ChargingType == eServiceChargingType.Promotion.ToString() && s.Type.Replace("-", "_") == freePlanService.ServiceType.ToString())).FirstOrDefault();
-                                if (!CurrentPlansResponseobj.Local.SubscriptionPlans.Select(x => x.ServiceType).Contains(freePlanService.ServiceType.ToString().Replace("_", "-")) && freePlanService.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString())
+                                if (!CurrentPlansResponseobj.Local.SubscriptionPlans.Select(x => x.ServiceType).Contains(freePlanService.ServiceType.ToString().Replace("_", "-")) && freePlanService.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() && freePlanService.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString())
                                 {
                                     var sameTypePlanPromo = CurrentPlansResponseobj.Local.SubscriptionPlans.Where(p => (p.NextRenew.Select(x => x.ChargingType) == null || p.NextRenew.Select(x => x.ChargingType).ToString() != eServiceChargingType.RenewableBundle.ToString()) && p.CurrentPlans != null && p.CurrentPlans.Any(s => s.ChargingType == eServiceChargingType.Promotion.ToString() && s.Type.Replace("-", "_") == freePlanService.ServiceType.ToString())).FirstOrDefault();
                                     if (freePlanPromo != null && sameTypePlanPromo == null)
                                     {
                                         sameTypePlanPromo = new SubscriptionPlanV2();
                                         sameTypePlanPromo.CurrentPlans = new List<SubscribedPlan>();
-                                        sameTypePlanPromo.ServiceType = (int)freePlanService.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).Name.ToString() : freePlanService.ServiceType.ToString();
+                                        sameTypePlanPromo.ServiceType = (int)freePlanService.ServiceType == plantypesc.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).ID ? plantypesc.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).Name.ToString() : freePlanService.ServiceType.ToString();
                                         CurrentPlansResponseobj.Local.SubscriptionPlans.Add(sameTypePlanPromo);
 
                                     }
@@ -919,7 +921,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         {
                                             Name = freePlanService.Name,
                                             Price = (float)freePlanService.Cost,
-                                            Type = (int)freePlanService.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).Name.ToString() : freePlanService.ServiceType.ToString(),//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;*/
+                                            Type = (int)freePlanService.ServiceType == plantypesc.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).ID ? plantypesc.FirstOrDefault(p => p.ID == (int)freePlanService.ServiceType).Name.ToString() : freePlanService.ServiceType.ToString(),//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;*/
                                             Validity = freePlanService.DurationInDays == -1 ? Validity : purchasablePlan = freePlanService.DurationInDays.ToString(),
                                             Value = freePlanService.InitialValue,
                                             Unit = UnitMaping(freePlanService.Unit),
@@ -1005,7 +1007,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                         foreach (var service in unAddedServices)
                                         {
-                                            if (service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString())
+                                            if (service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() && service.ServiceType.ToString() != LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString())
                                             {
                                                 CurrentPlansResponseobj.Local.SubscriptionPlans.Add(new SubscriptionPlanV2
                                                 {
@@ -1108,6 +1110,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             if (ContentService.FreePlan != null) subscribedPlan.promotionDuration = ContentService.FreePlan.PromotionDuration;
                             subscribedPlan.PromotionExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
                             SubscriptionContentService.CurrentPlans.Add(subscribedPlan);
+                            SubscriptionContentService.ServiceType = subscribedPlan.Type;
 
 
 
@@ -1142,6 +1145,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 purchasablePlan.ID = AvailableService.Id;
 
                                 SubscriptionContentService.NextRenew.Add(purchasablePlan);
+                                SubscriptionContentService.ServiceType = purchasablePlan.Type;
                                 // ListOfAvailableServiceThatLeft.Remove(AvailableService);
                             }
 
@@ -1149,7 +1153,8 @@ namespace LP.WSC.Micro.GetPlans.API
                         }
 
                         subscriptionPlan.IsNextRenewalPlanSameToCurrent = true;
-                        SubscriptionContentService.ServiceType = plantypesName.FirstOrDefault();
+                       
+                       // SubscriptionContentService.ServiceType = plantypesName.FirstOrDefault();
                         CurrentPlansResponseobj.ContentServices.Add(SubscriptionContentService);
                     }
 
@@ -1252,7 +1257,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         foreach (var freePlansService in freePlansServicesWithExpiredPromo.Promotions)
                         {
 
-                            if (freePlansService.FreePlan != null && freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString())
+                            if (freePlansService.FreePlan != null && freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.ANGHAMI.ToString() && freePlansService.FreePlan.Type.ToString() == LP.WSC.Core.Utilites.PlanType.STARZPLAY.ToString())
                             {
                                 List<Service> freePlansServices = new List<Core.POPlanServices.Service>();
                                 freePlansServices = client1.GetServices(new ServiceRequest() { ServiceIds = new List<int> { freePlansService.FreePlan.ID }, MSISDN = MSISDN }, out ResultCode);
