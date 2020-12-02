@@ -1187,11 +1187,20 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 try
                 {
                     string ResponseCode;
-                    NobillRechargeConfiguration nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.OneTime_Refill);
+
+                    NobillRechargeConfiguration nobillRechargeConfiguration = new NobillRechargeConfiguration();
                     ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == paymentTransactionId);
                     OneTimeRechargeByCardLog onetimerechargebycardlog = db.OneTimeRechargeByCardLog.FirstOrDefault(x => x.ServicePaymentId == servicepayment.ID);
                     Core.Utilites.PostEventData postEventData = new Core.Utilites.PostEventData();
 
+                    if (servicepayment!=null && servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
+                    {
+                        nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Quick_Refill);
+                    }
+                    else
+                    {
+                        nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.OneTime_Refill);
+                    }
                     if (status == ePaymentStatus.COMPLETED)
                     {
                         if (servicepayment != null)

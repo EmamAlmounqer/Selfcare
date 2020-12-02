@@ -274,6 +274,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
         public TransferResult Transfer(CreditTransferRequest request)
         {
+            
             request.TransferTo = request.TransferTo.Replace(" ", string.Empty);
             TransferResult transferResult = new TransferResult() { Response = (new ValidationMsg())[ResponseCode.Success].Result };
             string verficationCode = string.Empty;

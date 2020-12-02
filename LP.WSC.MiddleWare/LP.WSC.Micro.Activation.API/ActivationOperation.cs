@@ -335,7 +335,7 @@ namespace LP.WSC.Micro.Activation.API
                                 List<int> ListIDs = userplanIds.SubscriptionTypeIDs.ToIntegerList();
                                 using (POPlanServices Client = new POPlanServices())
                                 {
-                                    price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = Convert.ToInt16(UserbookedNumber.ProductCode) } },true, out resultCode);
+                                    price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = Convert.ToInt16(UserbookedNumber.ProductCode) } }, true, out resultCode);
                                     if (price.Promotions != null)
                                     {
                                         var Promotion = price.Promotions.Where(x => x.PromotionDTO != null).ToList() ?? null;
@@ -370,7 +370,7 @@ namespace LP.WSC.Micro.Activation.API
                             List<int> ListIDs = userplanIds.SubscriptionTypeIDs.ToIntegerList();
                             using (POPlanServices Client = new POPlanServices())
                             {
-                                price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = Convert.ToInt16(UserbookedNumber.ProductCode) } },true, out resultCode);
+                                price = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { MSISDN = null, ProductCode = Convert.ToInt16(UserbookedNumber.ProductCode) } }, true, out resultCode);
                                 if (price.Promotions != null)
                                 {
                                     var Promotion = price.Promotions.Where(x => x.PromotionDTO != null).ToList() ?? null;
@@ -1450,7 +1450,6 @@ namespace LP.WSC.Micro.Activation.API
 
                                 var ifUserHadServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId && x.BookedNumberId == UserCommitNumber.ID/*&& x.ServicePaymentId != null*/);
 
-
                                 if (ifUserHadServicePaymentId != null)
                                 {
                                     // Confirmation Api For Cheking The Payment 
@@ -1472,14 +1471,9 @@ namespace LP.WSC.Micro.Activation.API
 
                                     if (isPlansPaid)
                                     {
-                                        //UserCommitNumber.ActivationState = 1;
+                                        UserCommitNumber.ActivationState = 1;
                                         db.SaveChanges();
-
-
-
-
                                         Task.Run(() => ActivationServiceClient(UserRegistrationDetails, customerEligibililtyDetails, UserCommitNumber, absherToken, isESIM, userIMSI, regId));
-
                                         requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         return requestActivation;
                                     }
@@ -1621,7 +1615,7 @@ namespace LP.WSC.Micro.Activation.API
                         RegId = regId,
                         ContactNumber = ContactNumber,
                         Name = Name,
-                        SubmitTime=DateTime.Now
+                        SubmitTime = DateTime.Now
 
                     };
                     db.CustomerContactInfo.Add(info);
