@@ -88,60 +88,69 @@ namespace LP.WSC.Micro.PAYGManagement.API
                     if (BookedNumber != null)
                     {
                         HttpClientContext.Add("AlternativeEmail", BookedNumber);
-                        bool serviceStatus = NobillCustomerDetails.GetListCustomerServicesData(BookedNumber, INServiceName, out returnValue);
-                        if (returnValue == 0)
+                        try
                         {
-                            if (IsActivate)
+                            bool serviceStatus = NobillCustomerDetails.GetListCustomerServicesData(BookedNumber, INServiceName, out returnValue);
+
+                            if (returnValue == 0)
                             {
-                                if (!serviceStatus)
+                                if (IsActivate)
                                 {
-                                    int AddServiceResults = NobillCustomerDetails.AddCustomerService(BookedNumber, INServiceName);
-                                    if (AddServiceResults == 0)
+                                    if (!serviceStatus)
                                     {
-                                        boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                        HttpClientContext.Add("ResponseCode", "Enabled");
+                                        int AddServiceResults = NobillCustomerDetails.AddCustomerService(BookedNumber, INServiceName);
+                                        if (AddServiceResults == 0)
+                                        {
+                                            boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            HttpClientContext.Add("ResponseCode", "Enabled");
+                                        }
+                                        else
+                                        {
+
+                                            boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                            HttpClientContext.Add("ResponseCode", "FAILED");
+                                            LP.WSC.Core.Logs.Logs.IntegrationError("PAYGData", "ErrorMessage=" + AddServiceResults + "" + "ResponseCode=" + AddServiceResults, null);
+                                        }
                                     }
                                     else
                                     {
-
-                                        boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                        boolResult.Response = (new ValidationMsg())[ResponseCode.ServiceActive].Result;
                                         HttpClientContext.Add("ResponseCode", "FAILED");
                                     }
                                 }
                                 else
                                 {
-                                    boolResult.Response = (new ValidationMsg())[ResponseCode.ServiceActive].Result;
-                                    HttpClientContext.Add("ResponseCode", "FAILED");
+                                    if (serviceStatus)
+                                    {
+                                        int DeleteServiceResults = NobillCustomerDetails.RemoveCustomerService(BookedNumber, INServiceName);
+                                        if (DeleteServiceResults == 0)
+                                        {
+                                            boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            HttpClientContext.Add("ResponseCode", "Disabled");
+                                        }
+                                        else
+                                        {
+                                            boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                            HttpClientContext.Add("ResponseCode", "FAILED");
+                                        }
+                                    }
+                                    else
+                                    {
+                                        boolResult.Response = (new ValidationMsg())[ResponseCode.ServiceNotActive].Result;
+                                        HttpClientContext.Add("ResponseCode", "FAILED");
+                                    }
                                 }
                             }
                             else
                             {
-                                if (serviceStatus)
-                                {
-                                    int DeleteServiceResults = NobillCustomerDetails.RemoveCustomerService(BookedNumber, INServiceName);
-                                    if (DeleteServiceResults == 0)
-                                    {
-                                        boolResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                        HttpClientContext.Add("ResponseCode", "Disabled");
-                                    }
-                                    else
-                                    {
-                                        boolResult.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                                        HttpClientContext.Add("ResponseCode", "FAILED");
-                                    }
-                                }
-                                else
-                                {
-                                    boolResult.Response = (new ValidationMsg())[ResponseCode.ServiceNotActive].Result;
-                                    HttpClientContext.Add("ResponseCode", "FAILED");
-                                }
+                                boolResult.Response = (new ValidationMsg())[ResponseCode.NoPAYGServes].Result;
+                                HttpClientContext.Add("ResponseCode", "FAILED");
+                                return boolResult;
                             }
                         }
-                        else
+                        catch (Exception e)
                         {
-                            boolResult.Response = (new ValidationMsg())[ResponseCode.NoPAYGServes].Result;
-                            HttpClientContext.Add("ResponseCode", "FAILED");
-                            return boolResult;
+                            LP.WSC.Core.Logs.Logs.IntegrationError("PAYGData", "ErrorMessage=" + e.Message + "" + "ResponseCode=" + e, null);
                         }
                     }
                     else

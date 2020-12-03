@@ -732,10 +732,11 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             List<InternationalPlan> ListRomaingPlanobj = new List<InternationalPlan>();
             List<Service> AvailableService = null;
             ResultCode resultCode;
+            ResultCode resultCode1;
             AvailableInternationalPack response = new AvailableInternationalPack();
             List<InternationalPack> RoamingPackList = new List<InternationalPack>();
             InternationalPack RoamingPack = new InternationalPack();
-            List<PredefinedPlan> PredefinedPlanList = new List<PredefinedPlan>();
+            List<Service> PredefinedPlanList = new List<Service>();
             Regions regionsObj = new Regions();
             List<InternationalPLan> RoamingPLans = new List<InternationalPLan>();
             InternationalPLan RoamingPLan = new InternationalPLan();
@@ -756,17 +757,19 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             }
             using (POPlanServices planServicesclient = new POPlanServices())
             {
-                PredefinedPlanList = planServicesclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = _PackageTypeID, ProductCode = Convert.ToInt32(ProductCode) }, out resultCode);
+                //PredefinedPlanList = planServicesclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = _PackageTypeID, ProductCode = Convert.ToInt32(ProductCode) }, out resultCode);
+
+                 PredefinedPlanList = planServicesclient.GetServices(new ServiceRequest { PackageTypeID = _PackageTypeID, ProductCode = Convert.ToInt32(ProductCode) }, out resultCode1 );
 
                 zones = clientExternal.GetZones(null);
 
                 if (PredefinedPlanList != null)
                 {
 
-                    foreach (var PredefinedPlan in PredefinedPlanList)
+                    foreach (var Service in PredefinedPlanList)
                     {
-                        foreach (var Service in PredefinedPlan.ServiceList)
-                        {
+                        //foreach (var Service in PredefinedPlan)
+                        //{
                             RoamingPLan = new InternationalPLan
                             {
                                 ID = Service.Id,
@@ -785,14 +788,14 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
 
                             ZoneIds.AddRange(Service.ZoneIds);
                             RoamingPLans.Add(RoamingPLan);
-                        }
+                        //}
                         List<int> DZoneIds = ZoneIds.Distinct().ToList();
                         RoamingPack = new InternationalPack
                         {
-                            Code = PredefinedPlan.PredefinedPlanNameEn,
+                            Code = Service.Name,
                             Validity = string.Empty,
-                            ValidityInDays = Convert.ToDecimal(PredefinedPlan.ServiceList.FirstOrDefault().AccurateDurationInDays),
-                            Price = PredefinedPlan.PlanPrice.NetCost,
+                            ValidityInDays = Convert.ToDecimal(Service.AccurateDurationInDays),
+                            Price = Service.Cost,
                             ZonesIDs = DZoneIds,
                             Countries = zones.Where(x => DZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).Distinct().ToList(),
                             Services = RoamingPLans
@@ -863,6 +866,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             }
             using (POPlanServices AvailablePlansclient = new POPlanServices())
             {
+
                 availablePlans = AvailablePlansclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = _PackageTypeID, ProductCode = Convert.ToInt32(ProductCode) }, out resultCode);
                 zones = clientExternal.GetZones(null);
                 var zoneIDsOfCountry = zones.Where(z => z.Countries.Any(y => y.CountryCodeISO3 == CountryCode)).Select(z => z.Id).ToList();
