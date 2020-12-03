@@ -581,6 +581,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
             Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
             List<Core.ExternalProductAPIs.Product> products = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
             string AccountNumber = null;
+            string Lang = (string)HttpClientContext.Get("Lang");
             using (WSCEntities db = new WSCEntities())
             {
 
@@ -766,6 +767,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                             parameterList.Add(new EventParam() { Name = "IsNewEmail", Value = "FALSE" });
                             parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "TRUE" });
                             parameterList.Add(new EventParam() { Name = "NewEmail", Value = newEmail });
+                            parameterList.Add(new EventParam() { Name = "lang", Value = Lang });
                             notification.CallNotification("UpdateEmail/ConfirmUpdateEmail", CurrentEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.OldEmail").GetAwaiter().GetResult();
 
                             if (!CommonUtilites.UpdateNotification(user.ID, deviceId, "UpdateEmail", null, newEmail))
