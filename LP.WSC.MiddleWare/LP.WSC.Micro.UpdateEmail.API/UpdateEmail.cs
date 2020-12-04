@@ -685,10 +685,10 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
                     #region ---------Update email in CAS & SRE----------
 
-                    if (ActiveNumber != null)
-                    {
-                        iSEmailUpdatedInCAS = CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, newEmail);
-                    }
+                    //if (ActiveNumber != null)
+                    //{
+                    //    iSEmailUpdatedInCAS = CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, newEmail);
+                    //}
 
                     #endregion ---------Update email in CAS & SRE----------
 

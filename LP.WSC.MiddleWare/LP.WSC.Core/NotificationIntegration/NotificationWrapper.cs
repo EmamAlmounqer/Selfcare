@@ -41,7 +41,7 @@ namespace LP.WSC.Core.NotificationIntegration
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-                       
+
                         if (!string.IsNullOrWhiteSpace(NotificationUser) && !string.IsNullOrWhiteSpace(NotificationPassword))
                         {
                             var authenticationString = Convert.ToBase64String(Encoding.ASCII.GetBytes(string.Format("{0}:{1}", NotificationUser, NotificationPassword)));
@@ -50,13 +50,15 @@ namespace LP.WSC.Core.NotificationIntegration
                             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
                         }
                         log.Request += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
-                        var response = client.PostAsJsonAsync<NotificationContract.UpdateCustomerPreferencesRequest>(UpdateCustomerPreferencesUrl, objUpdateCustomerPreferencesRequest);
+                        var response = client.PostAsJsonAsync<NotificationContract.UpdateCustomerPreferencesRequest>(UpdateCustomerPreferencesUrl, objUpdateCustomerPreferencesRequest); 
                         var response2 = response.GetAwaiter().GetResult();
+                        //var response2 = await response;
+                        //response.await
                         if (response2.IsSuccessStatusCode)
                         {
                             var result = response2.Content.ReadAsStringAsync();
                             result.Wait();
-                           
+
                             log.Response = new JavaScriptSerializer().Serialize(result?.Result);
                             NotificationContract.UpdateCustomerPreferencesResponse Result = JsonConvert.DeserializeObject<NotificationContract.UpdateCustomerPreferencesResponse>(result.Result);
                             if (Result.Code == "0")
