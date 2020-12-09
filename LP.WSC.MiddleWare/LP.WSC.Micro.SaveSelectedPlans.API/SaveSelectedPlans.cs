@@ -26,6 +26,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         private int NumberPlansCanBeSelectedFromUser = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberPlansCanBeSelectedFromUser"]);
         private int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
         private Boolean IsVanityWithPromo = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsVanityWithPromo"]);
+        private Boolean ReplaceSubscriptionTypeIDsWith50 = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ReplaceSubscriptionTypeIDsWith50"]);
         /// Save User Selected Plans
         /// </summary>
         /// <param name="RegID"></param>
@@ -43,18 +44,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             bool vanityCheckResult = false;
             bool promoWithSocialCheckResult = false;
 
-            //vanityCheckResult = ValidateTheSelectedPlanWithTheNumberVanity(selectedSubscriptionTypeIDs, RegID);
-            //if (vanityCheckResult != true)
-            //{
-            //    responseCode = 7;
-            //    return saveSelectedPlanResponse;
-            //}
-            //promoWithSocialCheckResult = ValidateTheSelectedSocialPlanWithPromo(selectedSubscriptionTypeIDs, RegID);
-            //if (promoWithSocialCheckResult != true)
-            //{
-            //    responseCode = 8;
-            //    return saveSelectedPlanResponse;
-            //}
+          
             if (RegID != 0)
             {
                 if (string.IsNullOrEmpty(selectedSubscriptionTypeIDs) || selectedSubscriptionTypeIDs.StartsWith(",") || !(Regex.Match(selectedSubscriptionTypeIDs.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(selectedSubscriptionTypeIDs.Trim(), @"([0-9]){1}$").Success))
@@ -68,6 +58,17 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     responseCode = 5;
                     LP.WSC.Core.Logs.Logs.Error(null, string.Format("Invalid Number Of selectedSubscriptionTypeIDs regId={0},Plans={1},deviceId={2}", RegID.ToString(), selectedSubscriptionTypeIDs, deviceId));
                     return saveSelectedPlanResponse;
+                }
+
+                if(ReplaceSubscriptionTypeIDsWith50)
+                {
+                    if(selectedSubscriptionTypeIDs!=null)
+                    {
+                        if(selectedSubscriptionTypeIDs=="0,10" || selectedSubscriptionTypeIDs == "10,0")
+                        {
+                            selectedSubscriptionTypeIDs = "50,10";
+                        }
+                    }
                 }
 
                 using (WSCEntities db = new WSCEntities())
@@ -896,7 +897,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             using (WSCEntities context = new WSCEntities())
             {
                 //POPlanServices.ResultCode resultCode = new POPlanServices.ResultCode();
-                numbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit) && (x.BookingExpiryDate > DateTime.Now || x.BookingExpiryDate == null)).ToList<Booked_Numbers>();
+                numbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit) && (x.BookingExpiryDate > DateTime.Now || x.BookingExpiryDate == null || x.IsMNP)).ToList<Booked_Numbers>();
                 if (context.UserSelectedPlan.Any(p => p.RegId == RegId && ((p.ServicePaymentId != null && p.ServicePaymentId != 0) || (p.PromotionId != null && p.PromotionId != 0))) /*|| Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(numbers.FirstOrDefault()?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value)*/)
                     isPlanPaid = true;
                 else

@@ -26,6 +26,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         private int NumberPlansCanBeSelectedFromUser = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberPlansCanBeSelectedFromUser"]);
         private int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
         private Boolean IsVanityWithPromo = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsVanityWithPromo"]);
+        private Boolean ReplaceSubscriptionTypeIDsWith50 = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ReplaceSubscriptionTypeIDsWith50"]);
         /// Save User Selected Plans
         /// </summary>
         /// <param name="RegID"></param>
@@ -70,6 +71,16 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     return saveSelectedPlanResponse;
                 }
 
+                if (ReplaceSubscriptionTypeIDsWith50)
+                {
+                    if (selectedSubscriptionTypeIDs != null)
+                    {
+                        if (selectedSubscriptionTypeIDs == "0,10" || selectedSubscriptionTypeIDs == "10,0")
+                        {
+                            selectedSubscriptionTypeIDs = "50,10";
+                        }
+                    }
+                }
                 using (WSCEntities db = new WSCEntities())
                 {
                     int bookedNumberId;

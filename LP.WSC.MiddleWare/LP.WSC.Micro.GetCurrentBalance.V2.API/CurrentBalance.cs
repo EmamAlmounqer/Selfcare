@@ -17,6 +17,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.V2.API
         private string BalanceCurrency = System.Configuration.ConfigurationManager.AppSettings["BalanceCurrency"];
         private string BounceCounter = System.Configuration.ConfigurationManager.AppSettings["BounceCounter"];
         private static List<string> ListOfRestrictedProcess = System.Configuration.ConfigurationManager.AppSettings["ListOfRestrictedProcess"]?.Split(',').ToList();
+        private decimal BonusPercentage= Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["BonusPercentage"]);
         /// <summary>
         /// Get Current Balance
         /// </summary>
@@ -57,11 +58,11 @@ namespace LP.WSC.Micro.GetCurrentBalance.V2.API
                 try
                 {
 
-                    using (PromotionService2.PromotionServiceClient client = new PromotionService2.PromotionServiceClient())
-                    {
+                    //using (PromotionService2.PromotionServiceClient client = new PromotionService2.PromotionServiceClient())
+                    //{
 
-                        _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null);
-                    };
+                    //    _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null);
+                    //};
                     int aggCounterID = int.Parse(AggWalletCounter);
                     bool checkRegulareWallet = false;
                     //incase the aggCounterID is 0 => feature is off, or if the customer has no such counter=>go the old way
@@ -94,7 +95,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.V2.API
                                 }
                                 result.Currency = BalanceCurrency;
 
-                                result.BonusPercentage = 0.05m;
+                                result.BonusPercentage = BonusPercentage;
                                 result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
 
                                 if (ThreSholdDetails != null)
@@ -128,7 +129,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.V2.API
                             result.RemainingBalance = Convert.ToDecimal(accountDetails.Balance).ToString() + " " + accountDetails.BalanceCurrency;
                             result.Currency = accountDetails.BalanceCurrency;
                             result.RemainingBalanceValue = Convert.ToDecimal(accountDetails.Balance);
-                            result.BonusPercentage = 0.05m;
+                            result.BonusPercentage = BonusPercentage;
                             result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
                             result.BounsWallet = 0;
                             if (ThreSholdDetails != null)

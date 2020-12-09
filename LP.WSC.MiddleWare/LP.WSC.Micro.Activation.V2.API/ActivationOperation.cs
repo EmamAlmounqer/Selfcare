@@ -535,7 +535,7 @@ namespace LP.WSC.Micro.Activation.V2.API
             {
 
                 Booked_Numbers MSISDNDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3) /*&& x.BookingStatus == 0)*/ /*&& x.BookingExpiryDate > DateTime.Now*/);
-                UserSelectedPlan userplanIds = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == MSISDNDetails.RegId &&x.BookedNumberId == MSISDNDetails.ID);
+                UserSelectedPlan userplanIds = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == MSISDNDetails.RegId && x.BookedNumberId == MSISDNDetails.ID);
                 if (MSISDNDetails != null)
                 {
 
@@ -1796,7 +1796,7 @@ namespace LP.WSC.Micro.Activation.V2.API
 
                         }
 
-                        if (userbookedNumber.ServicePaymentId == null && isPlansPaid==true)
+                        if (userbookedNumber.ServicePaymentId == null && isPlansPaid == true)
                         {
                             if (ifUserHadServicePaymentId.IsPlanPaid == true && userbookedNumber.VanityLevelId == 0)
                             {
@@ -2647,7 +2647,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                 Booked_Numbers UserCommitNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && ((x.ReservationStatus == 3 && x.BookingStatus == 0) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
                 if (UserCommitNumber != null)
                 {
-                   
+
                     string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == RegId && x.ExpiryTime >= DateTime.Now && x.IsValid)?.Token ?? "";
                     if (absherToken != "")
                     {
@@ -2761,20 +2761,21 @@ namespace LP.WSC.Micro.Activation.V2.API
                     else
                     {
 
-                        var BookedNumber = db.Booked_Numbers.FirstOrDefault(x =>/* x.RegId == regId &&*/x.BookedNumber== UserCommitNumber.BookedNumber && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
+                        var BookedNumber = db.Booked_Numbers.FirstOrDefault(x =>/* x.RegId == regId &&*/x.BookedNumber == UserCommitNumber.BookedNumber && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
                         if (BookedNumber != null)
                         {
                             BookedNumber.ActivationState = 3;
                             db.SaveChanges();
+                            requestActivation.Response = ActivationMapedResponseError(Convert.ToInt16(Results.ResponseCode));
+                            LP.WSC.Core.Logs.Logs.IntegrationError("RequestActivationV2", "ErrorMessage=" + requestActivation.Response.ErrorMessage + "" + "ResponseCode=" + requestActivation.Response.Code, null);
+
                         }
                         if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
                         {
                             db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
                             db.SaveChanges();
                         }
-                        requestActivation.Response = ActivationMapedResponseError(Convert.ToInt16(Results.ResponseCode));
-                        LP.WSC.Core.Logs.Logs.IntegrationError("RequestActivationV2", "ErrorMessage=" + requestActivation.Response.ErrorMessage + "" + "ResponseCode=" + requestActivation.Response.Code, null);
-                      
+
 
 
                     }

@@ -427,44 +427,44 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             //we call the PlanServiceClient Api to get the plan by the MSISDN and the product code
 
 
-            //var plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL).ToList();
+            var plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL).ToList();
 
-            //if (!(notificationResponse == "Digital"))
-            //{
-            //    using (PlanServiceClient client = new PlanServiceClient())
-            //    {
-            //        AvailableService = client.GetServices(new ServiceRequest { MSISDN = booked_numbers.BookedNumber, ProductCode = int.Parse(booked_numbers.ProductCode), IncludeDisabledServices = true });
-            //    }
-            //    foreach (var subscription in AvailableService)
-            //    {
+            if (!(notificationResponse == "Digital"))
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    AvailableService = client.GetServices(new ServiceRequest { MSISDN = booked_numbers.BookedNumber, ProductCode = int.Parse(booked_numbers.ProductCode), IncludeDisabledServices = true });
+                }
+                foreach (var subscription in AvailableService)
+                {
 
-            //        if (subscription.ServiceType.ToString() == "DATA")
-            //        {
-            //            data = subscription.Name;
-            //        }
-            //        else if (subscription.ServiceType.ToString() == "VOICE_INT")
-            //        {
-            //            voice_INT = subscription.Name;
-            //        }
-            //        else if (subscription.ServiceType.ToString() == "VOICE_LCL")
-            //        {
-            //            voice_LCL = subscription.Name;
-            //        }
-            //        else if (subscription.ServiceType.ToString() == "DATA_SOCIAL")
-            //        {
-            //            data_SOCIAL = subscription.Name;
-            //        }
+                    if (subscription.ServiceType.ToString() == "DATA")
+                    {
+                        data = subscription.Name;
+                    }
+                    else if (subscription.ServiceType.ToString() == "VOICE_INT")
+                    {
+                        voice_INT = subscription.Name;
+                    }
+                    else if (subscription.ServiceType.ToString() == "VOICE_LCL")
+                    {
+                        voice_LCL = subscription.Name;
+                    }
+                    else if (subscription.ServiceType.ToString() == "DATA_SOCIAL")
+                    {
+                        data_SOCIAL = subscription.Name;
+                    }
 
 
-            //        totalamount = +subscription.CostVATExc;
+                    totalamount = +subscription.CostVATExc;
 
-            //    }
+                }
 
-            //    if (DevicePrice != 0)
-            //    {
-            //        totalamount = DevicePrice;
-            //    }
-            //}
+                if (DevicePrice != 0)
+                {
+                    totalamount = DevicePrice;
+                }
+            }
 
             if (notificationResponse == "Digital")
             {

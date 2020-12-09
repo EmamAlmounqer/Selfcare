@@ -2001,7 +2001,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.NumberSelected:
                                 if (SimActivated == true)
                                     break;
-                                else if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now) || number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingExpiryDate >= DateTime.Now))
+                                else if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial /*&& x.BookingExpiryDate >= DateTime.Now*/) || number.Any(x => x.ReservationStatus == (int)ReservationType.commit /*&& x.BookingExpiryDate >= DateTime.Now*/))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2027,7 +2027,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.IsMnp:
                                 if (SimActivated == true)
                                     break;
-                                else if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now || x.ReservationStatus == (int)ReservationType.commit) && x.IsMNP == true))
+                                else if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial /*&& x.BookingExpiryDate >= DateTime.Now*/ || x.ReservationStatus == (int)ReservationType.commit) && x.IsMNP == true))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2036,14 +2036,14 @@ namespace LP.WSC.Core.Utilites
 
                             case (int)FlowStatusFlags.HasPendingInitialReservation:
 
-                                if (SimActivated == false && number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now && x.IsMNP == false))
+                                if (SimActivated == false && number.Any(x => x.ReservationStatus == (int)ReservationType.initial/* && x.BookingExpiryDate >= DateTime.Now*/ && x.IsMNP == false))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingMNPApproval:
-                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) && x.BookingExpiryDate >= DateTime.Now && x.IsMNP == true && x.MNPStatusID == 6))
+                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) /*&& x.BookingExpiryDate >= DateTime.Now */&& x.IsMNP == true && x.MNPStatusID == 6))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);

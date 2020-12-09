@@ -16,6 +16,8 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
         private string AggWalletCounter = System.Configuration.ConfigurationManager.AppSettings["AggWalletCounter"];
         private string BalanceCurrency = System.Configuration.ConfigurationManager.AppSettings["BalanceCurrency"];
         private string BounceCounter = System.Configuration.ConfigurationManager.AppSettings["BounceCounter"];
+        private bool IsAllowedBonas = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsAllowedBonas"]);
+        private decimal BonusPercentage = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["BonusPercentage"]);
 
         /// <summary>
         /// Get Current Balance
@@ -64,34 +66,34 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                     if (aggCounterID > 0)
                     {
 
-                        using (PromotionService1.PromotionServiceClient client = new PromotionService1.PromotionServiceClient())
-                        {
+                        //using (PromotionService1.PromotionServiceClient client = new PromotionService1.PromotionServiceClient())
+                        //{
 
-                            _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null);
-                        };
+                        //    _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null);
+                        //};
                         Counter[] counterStrike = null;
                         int getAccountCountersResult = CreditManagementAPIs.GetAccountCounters(MSISDN, out counterStrike);
                         if (getAccountCountersResult == 0)
                         {
                             var aggWalletCounter = counterStrike.FirstOrDefault(x => x.ID == aggCounterID.ToString());
-                           var BonusWalletCounter = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString());
+                           //var BonusWalletCounter = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString());
                             if (aggWalletCounter != null)
                             {
-                                if (BonusWalletCounter != null)
-                                {
-                                    result.RemainingBalance = (Convert.ToDecimal(aggWalletCounter.CounterValue) + Convert.ToDecimal(BonusWalletCounter.CounterValue)).ToString() + " " + BalanceCurrency;
-                                    result.BounsWallet = Convert.ToDecimal(BonusWalletCounter.CounterValue);
-                                    result.RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue) + Convert.ToDecimal(BonusWalletCounter.CounterValue);
-                                }
-                                else
-                                {
+                                //if (BonusWalletCounter != null && IsAllowedBonas)
+                                //{
+                                //    result.RemainingBalance = (Convert.ToDecimal(aggWalletCounter.CounterValue) + Convert.ToDecimal(BonusWalletCounter.CounterValue)).ToString() + " " + BalanceCurrency;
+                                //    result.BounsWallet = Convert.ToDecimal(BonusWalletCounter.CounterValue);
+                                //    result.RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue) + Convert.ToDecimal(BonusWalletCounter.CounterValue);
+                                //}
+                                //else
+                                //{
                                     result.RemainingBalance = Convert.ToDecimal(aggWalletCounter.CounterValue).ToString() + "" + BalanceCurrency;
                                     result.RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue);
                                     result.BounsWallet = 0;
-                                }
+                                //}
                                 result.Currency = BalanceCurrency;
                                 
-                                result.BonusPercentage = 0.05m;
+                                result.BonusPercentage = BonusPercentage;
                                 result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
 
                                 if (ThreSholdDetails != null)
@@ -125,7 +127,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                             result.RemainingBalance = Convert.ToDecimal(accountDetails.Balance).ToString() + " " + accountDetails.BalanceCurrency;
                             result.Currency = accountDetails.BalanceCurrency;
                             result.RemainingBalanceValue = Convert.ToDecimal(accountDetails.Balance);
-                            result.BonusPercentage = 0.05m;
+                            result.BonusPercentage = BonusPercentage;
                             result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
                             result.BounsWallet = 0;
                             if (ThreSholdDetails != null)

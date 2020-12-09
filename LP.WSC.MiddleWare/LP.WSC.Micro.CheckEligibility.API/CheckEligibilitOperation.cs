@@ -165,10 +165,14 @@ namespace LP.WSC.Micro.CheckEligibility.API
                                 Result.IsEligible = checkEligibility.IsEligible;
                                 UserRegistration.CustomerEligibililty.IsEligibile = checkEligibility.IsEligible;
                                 db.SaveChanges();
-
-                                UserRegistration.CustomerEligibililty.IsEligibleForAbsher = client.IsIdTypeEligibleForAbsher(UserRegistration.CustomerEligibililty.IDType);
-                                Result.IsEligible = UserRegistration.CustomerEligibililty.IsEligibleForAbsher ?? false;
-                                db.SaveChanges();
+                                if (checkEligibility.IsEligible)
+                                {
+                                    UserRegistration.CustomerEligibililty.IsEligibleForAbsher = client.IsIdTypeEligibleForAbsher(UserRegistration.CustomerEligibililty.IDType);
+                                    //UserRegistration.CustomerEligibililty.IsEligibleForAbsher ?? false;
+                                    db.SaveChanges();
+                                }
+                              
+                              
 
 
 
