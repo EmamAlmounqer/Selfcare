@@ -985,6 +985,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.WebAppleSessio
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DataContact.WebAppleSession", "LP.WSC.Micro.DataContact.WebAppleSession\LP.WSC.Micro.DataContact.WebAppleSession.csproj", "{CF563C06-F967-4A40-B8FB-40782A9B97E7}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SaveSelectedPlans.Api-v3", "SaveSelectedPlans.Api-v3", "{89EB2AC6-6994-46E7-9D30-914931176312}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.SaveSelectedPlans.API.V3", "LP.WSC.Micro.SaveSelectedPlans.V3.API\LP.WSC.Micro.SaveSelectedPlans.API.V3.csproj", "{92EA67CD-1BBD-42F2-BAA9-A2070B4563A6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -4387,6 +4391,18 @@ Global
 		{CF563C06-F967-4A40-B8FB-40782A9B97E7}.Release|x64.Build.0 = Release|Any CPU
 		{CF563C06-F967-4A40-B8FB-40782A9B97E7}.Release|x86.ActiveCfg = Release|Any CPU
 		{CF563C06-F967-4A40-B8FB-40782A9B97E7}.Release|x86.Build.0 = Release|Any CPU
+		{92EA67CD-1BBD-42F2-BAA9-A2070B4563A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{92EA67CD-1BBD-42F2-BAA9-A2070B4563A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{92EA67CD-1BBD-42F2-BAA9-A2070B4563A6}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{92EA67CD-1BBD-42F2-BAA9-A2070B4563A6}.Debug|x64.Build.0 = Debug|Any CPU
+		{92EA67CD-1BBD-42F2-BAA9-A2070B4563A6}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{92EA67CD-1BBD-42F2-BAA9-A2070B4563A6}.Debug|x86.Build.0 = Debug|Any CPU
+		{92EA67CD-1BBD-42F2-BAA9-A2070B4563A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{92EA67CD-1BBD-42F2-BAA9-A2070B4563A6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{92EA67CD-1BBD-42F2-BAA9-A2070B4563A6}.Release|x64.ActiveCfg = Release|Any CPU
+		{92EA67CD-1BBD-42F2-BAA9-A2070B4563A6}.Release|x64.Build.0 = Release|Any CPU
+		{92EA67CD-1BBD-42F2-BAA9-A2070B4563A6}.Release|x86.ActiveCfg = Release|Any CPU
+		{92EA67CD-1BBD-42F2-BAA9-A2070B4563A6}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -4855,6 +4871,8 @@ Global
 		{07B176A4-74C4-43D9-99F2-DAD82DD91139} = {B5C59720-98F9-436B-93BA-A329712CBE34}
 		{43452B53-9A67-4CB7-85E8-78A9AB0AB296} = {07B176A4-74C4-43D9-99F2-DAD82DD91139}
 		{CF563C06-F967-4A40-B8FB-40782A9B97E7} = {07B176A4-74C4-43D9-99F2-DAD82DD91139}
+		{89EB2AC6-6994-46E7-9D30-914931176312} = {C0F5CF2A-6518-48AF-802F-AB80F4AD6935}
+		{92EA67CD-1BBD-42F2-BAA9-A2070B4563A6} = {89EB2AC6-6994-46E7-9D30-914931176312}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35

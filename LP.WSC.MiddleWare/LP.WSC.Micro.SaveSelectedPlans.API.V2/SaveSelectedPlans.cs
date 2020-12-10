@@ -357,7 +357,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                         else
                                         {
                                             IsSelected = "false";
-                                            if (p.FreePlan != null && !p.FreePlan.IsOptional /*&& isIncludePromotion == false*/)
+                                            if (p.FreePlan != null /*&& p.FreePlan.IsOptional*/ /*&& isIncludePromotion == false*/)
                                             {
                                                 result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected+"}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
                                             }

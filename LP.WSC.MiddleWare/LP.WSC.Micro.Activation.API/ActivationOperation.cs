@@ -1471,7 +1471,7 @@ namespace LP.WSC.Micro.Activation.API
 
                                     if (isPlansPaid)
                                     {
-                                        //UserCommitNumber.ActivationState = 1;
+                                        UserCommitNumber.ActivationState = 1;
                                         db.SaveChanges();
                                         Task.Run(() => ActivationServiceClient(UserRegistrationDetails, customerEligibililtyDetails, UserCommitNumber, absherToken, isESIM, userIMSI, regId));
                                         requestActivation.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1563,7 +1563,7 @@ namespace LP.WSC.Micro.Activation.API
                         var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
                         if (BookedNumber != null)
                         {
-                           // BookedNumber.ActivationState = 2;
+                            BookedNumber.ActivationState = 2;
                             db.SaveChanges();
                         }
                     }
@@ -1572,7 +1572,7 @@ namespace LP.WSC.Micro.Activation.API
                         var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
                         if (BookedNumber != null)
                         {
-                           // BookedNumber.ActivationState = 3;
+                            BookedNumber.ActivationState = 3;
                             db.SaveChanges();
                             requestActivation.Response = ActivationMapedResponseError(Convert.ToInt16(Results.ResponseCode));
                             LP.WSC.Core.Logs.Logs.IntegrationError("RequestActivationV1", "ErrorMessage=" + requestActivation.Response.ErrorMessage + "" + "ResponseCode=" + requestActivation.Response.Code, null);
