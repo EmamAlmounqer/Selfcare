@@ -495,7 +495,7 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         public NobillCalls() {
-            this.Url = "http://10.1.132.49/FRiENDiAPIsUAT/NobillCalls.asmx";
+            this.Url = "http://10.1.132.49/FRiENDiAPIs/NobillCalls.asmx";
             if ((this.IsLocalFileSystemWebService(this.Url) == true)) {
                 this.UseDefaultCredentials = true;
                 this.useDefaultCredentialsSetExplicitly = false;

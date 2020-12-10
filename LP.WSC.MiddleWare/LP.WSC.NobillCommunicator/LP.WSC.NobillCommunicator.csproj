@@ -214,10 +214,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <WebReferenceUrl Include="http://10.1.132.49/FRiENDiAPIsUAT/NobillCalls.asmx">
+    <WebReferenceUrl Include="http://10.1.132.49/FRiENDiAPIs/NobillCalls.asmx">
       <UrlBehavior>Static</UrlBehavior>
       <RelPath>Web References\VMNobillAPIs\</RelPath>
-      <UpdateFromURL>http://10.1.132.49/FRiENDiAPIsUAT/NobillCalls.asmx</UpdateFromURL>
+      <UpdateFromURL>http://10.1.132.49/FRiENDiAPIs/NobillCalls.asmx</UpdateFromURL>
       <ServiceLocationURL>
       </ServiceLocationURL>
       <CachedDynamicPropName>

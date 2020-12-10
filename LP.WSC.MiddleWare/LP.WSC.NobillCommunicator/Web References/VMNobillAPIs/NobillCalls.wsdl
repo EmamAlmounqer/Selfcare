@@ -10940,10 +10940,10 @@
   </wsdl:binding>
   <wsdl:service name="NobillCalls">
     <wsdl:port name="NobillCallsSoap" binding="tns:NobillCallsSoap">
-      <soap:address location="http://10.1.132.49/FRiENDiAPIsUAT/NobillCalls.asmx" />
+      <soap:address location="http://10.1.132.49/FRiENDiAPIs/NobillCalls.asmx" />
     </wsdl:port>
     <wsdl:port name="NobillCallsSoap12" binding="tns:NobillCallsSoap12">
-      <soap12:address location="http://10.1.132.49/FRiENDiAPIsUAT/NobillCalls.asmx" />
+      <soap12:address location="http://10.1.132.49/FRiENDiAPIs/NobillCalls.asmx" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

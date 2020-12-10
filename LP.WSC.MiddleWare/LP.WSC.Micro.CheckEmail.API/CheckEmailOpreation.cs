@@ -342,7 +342,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                 }
                 else
                 {
-                    Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
+                    //Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
 
                     //Core.ActvationService.ActivationDetailsResponse response = client.GetActivationDetails(MSISDN);
                     string subscriptionType = string.Empty;
