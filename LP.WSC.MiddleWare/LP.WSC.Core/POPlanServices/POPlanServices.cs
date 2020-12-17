@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using LP.WSC.Core.PlanServices;
 using LP.WSC.Core.SessionsManagement;
+using System.ServiceModel.Channels;
 
 namespace LP.WSC.Core.POPlanServices
 {
@@ -25,6 +26,8 @@ namespace LP.WSC.Core.POPlanServices
 
         };
 
+
+
         private static List<ExternalProductAPIs.Product> _products;
         static POPlanServices()
         {
@@ -33,15 +36,25 @@ namespace LP.WSC.Core.POPlanServices
 
         public List<PredefinedPlan> GetPredefinedPlans(ServiceRequest serviceRequest, out ResultCode resultCode)
         {
+
             resultCode = _resultCode;
             List<PredefinedPlan> predefinedPlan = new List<PredefinedPlan>();
             try
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    predefinedPlan = client.GetPredefinedPlans(serviceRequest);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        predefinedPlan = client.GetPredefinedPlans(serviceRequest);
+                    }
+
+
                 }
+
             }
+
             catch (FaultException<ResultCode> ex)
             {
                 resultCode = ex.Detail;
@@ -64,7 +77,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    availableServices = client.GetServices(serviceRequest);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        availableServices = client.GetServices(serviceRequest);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -89,7 +106,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    lowBalanceService = client.GetLowBalanceFlags(msisdn);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        lowBalanceService = client.GetLowBalanceFlags(msisdn);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -114,7 +135,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    planPrice = client.GetNextRenewablePlansPrice(msisdn);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        planPrice = client.GetNextRenewablePlansPrice(msisdn);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -139,7 +164,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    subscriptionRecommendedPlans = client.GetSubscriptionRecommendedPlans(msisdn);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        subscriptionRecommendedPlans = client.GetSubscriptionRecommendedPlans(msisdn);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -189,7 +218,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.ApplyCustomerPlansScheduleStatus(msisdn, RenewalScheduledActions, effectiveDate, subscriptionId);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        client.ApplyCustomerPlansScheduleStatus(msisdn, RenewalScheduledActions, effectiveDate, subscriptionId);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -214,7 +247,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    customerSubscriptionInfo = client.GetCustomerSubscriptionInfo(msisdn);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        customerSubscriptionInfo = client.GetCustomerSubscriptionInfo(msisdn);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -239,7 +276,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    customerSubscriptionInfo = client.GetNextBoosterValidty(msisdn, boosterId);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        customerSubscriptionInfo = client.GetNextBoosterValidty(msisdn, boosterId);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -264,7 +305,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    planPrice = client.GetPackagePrice(subscribeRequest, isIncludePromotion);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        planPrice = client.GetPackagePrice(subscribeRequest, isIncludePromotion);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -291,7 +336,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    nextRenewalDetails = client.GetNextRenewalDetails(MSISDN, subscriptionId);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        nextRenewalDetails = client.GetNextRenewalDetails(MSISDN, subscriptionId);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -316,7 +365,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    paymentHistory = client.Subscribe(subscribeRequest);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        paymentHistory = client.Subscribe(subscribeRequest);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -334,7 +387,7 @@ namespace LP.WSC.Core.POPlanServices
             return paymentHistory;
         }
 
-        public List<PlanPrice> GetPackagePriceList(int ProductCode,bool isIncludePromotion, out ResultCode resultCode)
+        public List<PlanPrice> GetPackagePriceList(int ProductCode, bool isIncludePromotion, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             List<PlanPrice> planPrice = new List<PlanPrice>();
@@ -342,7 +395,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    planPrice = client.GetPackagePriceList(ProductCode, isIncludePromotion);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        planPrice = client.GetPackagePriceList(ProductCode, isIncludePromotion);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -372,8 +429,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                   
-                    client.ChangeNextPlans(MSISDN, serviceIds, changeDate, productCode, packageTypeId , promotions);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        client.ChangeNextPlans(MSISDN, serviceIds, changeDate, productCode, packageTypeId, promotions);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -398,7 +458,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    _PlanRefund = client.GetPlanRefund(MSISDN);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        _PlanRefund = client.GetPlanRefund(MSISDN);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -423,7 +487,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    service = client.GetRecommendedBooster(MSISDN, serviceType);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        service = client.GetRecommendedBooster(MSISDN, serviceType);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -448,7 +516,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    SubscriptionsActionHistory = client.GetSubscriptionActionHistory(msisdn, fromDate, toDate, includePaymentHistory, includeServices);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        SubscriptionsActionHistory = client.GetSubscriptionActionHistory(msisdn, fromDate, toDate, includePaymentHistory, includeServices);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -473,7 +545,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    return client.CheckAbilityToPurchaseService(MSISDN, serviceType, planIDs);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        return client.CheckAbilityToPurchaseService(MSISDN, serviceType, planIDs);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -497,7 +573,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.NotifyOnlinePaymentSREProcessStartAsync(MSISDN, serviceType, ServiceIds);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        client.NotifyOnlinePaymentSREProcessStartAsync(MSISDN, serviceType, ServiceIds);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -521,7 +601,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    paymentHistory = client.PayForEvent(customerInfo, eventId, paymentComment, serviceType);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        paymentHistory = client.PayForEvent(customerInfo, eventId, paymentComment, serviceType);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -546,7 +630,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    eventCharging = client.GetEventChargingDetails(eventId);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        eventCharging = client.GetEventChargingDetails(eventId);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -570,7 +658,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.UpdateCustomerInfo(customerInfo);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        client.UpdateCustomerInfo(customerInfo);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -594,7 +686,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    promotionBenefit = client.CheckAbilityForPromotion(productCode, PromotionId, MSISDN, ServiceIds);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        promotionBenefit = client.CheckAbilityForPromotion(productCode, PromotionId, MSISDN, ServiceIds);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -617,7 +713,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.ForceRetrySubsriptionAsync(customerInfo);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        client.ForceRetrySubsriptionAsync(customerInfo);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -641,7 +741,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    lPromotionBenefit = client.GetScheduledCustomerPromotion(MSISDN);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        lPromotionBenefit = client.GetScheduledCustomerPromotion(MSISDN);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -666,7 +770,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                 {
-                    countriesList = client.GetCountries(lang);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        countriesList = client.GetCountries(lang);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -691,7 +799,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                 {
-                    countriesList = client.GetCountriesWithOperators(serviceType, lang);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        countriesList = client.GetCountriesWithOperators(serviceType, lang);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -716,7 +828,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                 {
-                    product = client.GetProductByCode(productCode);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        product = client.GetProductByCode(productCode);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -747,10 +863,14 @@ namespace LP.WSC.Core.POPlanServices
                     {
                         using (PlanServiceClient planClient = new PlanServiceClient())
                         {
-                            var nextRenewalDetails = planClient.GetNextRenewalDetails(registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber, 0);
-                            if (nextRenewalDetails.ContractRemainingRenewal == 0)
+                            using (new OperationContextScope(client.InnerChannel))
                             {
-                                product.ProcessRestriction.RemoveAll(x => ProcessRestrictionExcludedList.Contains(x));
+                                OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                                var nextRenewalDetails = planClient.GetNextRenewalDetails(registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber, 0);
+                                if (nextRenewalDetails.ContractRemainingRenewal == 0)
+                                {
+                                    product.ProcessRestriction.RemoveAll(x => ProcessRestrictionExcludedList.Contains(x));
+                                }
                             }
                         }
                     }
@@ -778,7 +898,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                 {
-                    product = client.GetProductById(productId);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        product = client.GetProductById(productId);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -801,7 +925,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.RetrySubsription(new SubscribeRequest() { CustomerInfo = new SRECustomerInfo() { MSISDN = msisdn }, ProcessAction = eProcessAction.AutoRenew }, 0);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        client.RetrySubsription(new SubscribeRequest() { CustomerInfo = new SRECustomerInfo() { MSISDN = msisdn }, ProcessAction = eProcessAction.AutoRenew }, 0);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -824,7 +952,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.RetrySubsriptionAsync(new SubscribeRequest() { CustomerInfo = new SRECustomerInfo() { MSISDN = msisdn }, ProcessAction = eProcessAction.AutoRenew }, 0);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        client.RetrySubsriptionAsync(new SubscribeRequest() { CustomerInfo = new SRECustomerInfo() { MSISDN = msisdn }, ProcessAction = eProcessAction.AutoRenew }, 0);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -846,7 +978,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.RetrySubsriptionSync(new SubscribeRequest() { CustomerInfo = new SRECustomerInfo() { MSISDN = msisdn }, ProcessAction = eProcessAction.AutoRenew }, 0);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        client.RetrySubsriptionSync(new SubscribeRequest() { CustomerInfo = new SRECustomerInfo() { MSISDN = msisdn }, ProcessAction = eProcessAction.AutoRenew }, 0);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -870,7 +1006,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                 {
-                    product = client.GetProducts(CustomerParameters);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        product = client.GetProducts(CustomerParameters);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -893,7 +1033,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    return client.IsPlanUpgrade(MSISDN, serviceIds);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        return client.IsPlanUpgrade(MSISDN, serviceIds);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -917,8 +1061,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                   
-                    client.ChangePlanNowWithRefund(MSISDN, serviceIds, productCode, promotions);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        client.ChangePlanNowWithRefund(MSISDN, serviceIds, productCode, promotions);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -943,15 +1090,19 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                 {
-                    if (CustomerParameters.ExtraData != null)
-                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id"); //(string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
-                    else
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        CustomerParameters.ExtraData = new Dictionary<string, string>();
-                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
-                    }
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        if (CustomerParameters.ExtraData != null)
+                            CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id"); //(string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
+                        else
+                        {
+                            CustomerParameters.ExtraData = new Dictionary<string, string>();
+                            CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
+                        }
 
-                    product = client.SelectProducts(CustomerParameters);
+                        product = client.SelectProducts(CustomerParameters);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -976,7 +1127,11 @@ namespace LP.WSC.Core.POPlanServices
                 {
                     using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                     {
-                        _products = client.GetProducts(new ExternalProductAPIs.CustomerParameters { });
+                        using (new OperationContextScope(client.InnerChannel))
+                        {
+                            OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                            _products = client.GetProducts(new ExternalProductAPIs.CustomerParameters { });
+                        }
                     }
                     productPaymentMethods = _products.FirstOrDefault(x => x.ProductCode == productCode)?.ProductPaymentMethods;
                 }
@@ -1006,7 +1161,11 @@ namespace LP.WSC.Core.POPlanServices
                 {
                     using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                     {
-                        _products = client.GetActiveProducts();
+                        using (new OperationContextScope(client.InnerChannel))
+                        {
+                            OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                            _products = client.GetActiveProducts();
+                        }
                     }
                     product = _products.Where(x => x.ProductAttributes.FirstOrDefault(p => p.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value.ToLower() == productCategory.ToLower()).ToList();
                 }
@@ -1033,7 +1192,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                 {
-                    productCategory = client.GetProductByCode(productCode).ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.ProductCategory.ToString().ToLower())?.Value;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        productCategory = client.GetProductByCode(productCode).ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.ProductCategory.ToString().ToLower())?.Value;
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1064,7 +1227,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    return client.IsCustomerSubscribedToPlan(msisdn, null);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        return client.IsCustomerSubscribedToPlan(msisdn, null);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1105,7 +1272,7 @@ namespace LP.WSC.Core.POPlanServices
         {
             using (WSCEntities db = new WSCEntities())
             {
-                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus==1|| x.ReservationStatus==3) );
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                 if (BookedNumberDetails != null && BookedNumberDetails.ProductCode != null)
                     return Convert.ToInt32(BookedNumberDetails.ProductCode);
                 else
@@ -1134,7 +1301,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    return client.CanBoost(MSISDN);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        return client.CanBoost(MSISDN);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1160,8 +1331,12 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                   Results= client.CanBoostForServiceTypes(MSISDN, serviceIds);
-                   return Results;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        Results = client.CanBoostForServiceTypes(MSISDN, serviceIds);
+                        return Results;
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1185,7 +1360,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.ManageSubscription(request);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        client.ManageSubscription(request);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1210,8 +1389,12 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    _promotionBenefit = client.EvaluatePromotion(ProductCode, PromotionId, pluginCode, MSISDN, ServiceIds);
-                    return _promotionBenefit;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        _promotionBenefit = client.EvaluatePromotion(ProductCode, PromotionId, pluginCode, MSISDN, ServiceIds);
+                        return _promotionBenefit;
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1237,8 +1420,12 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    _promotionBenefit = client.RedeemPromotion(ProductCode, PromotionId, pluginCode, MSISDN, ServiceIds);
-                    return _promotionBenefit;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        _promotionBenefit = client.RedeemPromotion(ProductCode, PromotionId, pluginCode, MSISDN, ServiceIds);
+                        return _promotionBenefit;
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1263,8 +1450,12 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    _promotionDetails = client.GetPromotionDetails(ProductCode, PromotionId, pluginCode);
-                    return _promotionDetails;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        _promotionDetails = client.GetPromotionDetails(ProductCode, PromotionId, pluginCode);
+                        return _promotionDetails;
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1288,8 +1479,12 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    _addCustomerPromotion = client.AddCustomerPromotion(MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit);
-                    return _addCustomerPromotion;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        _addCustomerPromotion = client.AddCustomerPromotion(MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit);
+                        return _addCustomerPromotion;
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1314,9 +1509,12 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    
-                    _earlyRenew = client.EarlyRenew(MSISDN, TransactionId, SubscriptionId, PayID, POPromotions);
-                    return _earlyRenew;
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        _earlyRenew = client.EarlyRenew(MSISDN, TransactionId, SubscriptionId, PayID, POPromotions);
+                        return _earlyRenew;
+                    }
                 }
             }
 
@@ -1342,7 +1540,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    planPrice = client.GetPackagePriceListByCustomer(ProductCode, MSISDN,true);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        planPrice = client.GetPackagePriceListByCustomer(ProductCode, MSISDN, true);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1362,20 +1564,24 @@ namespace LP.WSC.Core.POPlanServices
         public ExternalProductAPIs.Product SelectProduct(CustomerParameters CustomerParameters)
         {
 
-           ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
+            ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
             try
             {
                 using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                 {
-                    if (CustomerParameters.ExtraData != null)
-                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
-                    else
+                    using (new OperationContextScope(client.InnerChannel))
                     {
-                        CustomerParameters.ExtraData = new Dictionary<string, string>();
-                        CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
-                    }
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        if (CustomerParameters.ExtraData != null)
+                            CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
+                        else
+                        {
+                            CustomerParameters.ExtraData = new Dictionary<string, string>();
+                            CustomerParameters.ExtraData["DeviceID"] = (string)SessionsManagement.HttpClientContext.Get("Virgin-Device-Id");
+                        }
 
-                    product = client.SelectProduct(CustomerParameters);
+                        product = client.SelectProduct(CustomerParameters);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1398,7 +1604,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    results= client.GetContentSubscriptionStatus(msisdn, serviceType);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        results = client.GetContentSubscriptionStatus(msisdn, serviceType);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1423,7 +1633,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    results = client.GetNextRenewablePlansPriceWithExpiredPromotions(MSISDN);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        results = client.GetNextRenewablePlansPriceWithExpiredPromotions(MSISDN);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1440,7 +1654,7 @@ namespace LP.WSC.Core.POPlanServices
             return results;
         }
 
-        public LP.WSC.Core.POPlanServices.PlanPrice GetNextRenewablePlansPriceWithOptions(string MSISDN,bool includeExpiredPromotions, bool includeInActivePromotions, out ResultCode resultCode)
+        public LP.WSC.Core.POPlanServices.PlanPrice GetNextRenewablePlansPriceWithOptions(string MSISDN, bool includeExpiredPromotions, bool includeInActivePromotions, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             LP.WSC.Core.POPlanServices.PlanPrice results = new LP.WSC.Core.POPlanServices.PlanPrice();
@@ -1448,7 +1662,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    results = client.GetNextRenewablePlansPriceWithOptions(MSISDN, includeExpiredPromotions, includeInActivePromotions);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        results = client.GetNextRenewablePlansPriceWithOptions(MSISDN, includeExpiredPromotions, includeInActivePromotions);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1464,7 +1682,7 @@ namespace LP.WSC.Core.POPlanServices
             }
             return results;
         }
-        
+
 
         public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature> GetProductFeaturesTree(int ProductCode)
         {
@@ -1474,7 +1692,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                 {
-                    ProductFeaturesTree = client.GetProductFeaturesTree(ProductCode);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        ProductFeaturesTree = client.GetProductFeaturesTree(ProductCode);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1497,7 +1719,11 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                 {
-                    ProductFeaturesTree = client.GetProductFeaturesList(ProductCode);
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        ProductFeaturesTree = client.GetProductFeaturesList(ProductCode);
+                    }
                 }
             }
             catch (FaultException<ResultCode> ex)

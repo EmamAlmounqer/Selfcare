@@ -15,6 +15,7 @@ using System.Configuration;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Core;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
 
 namespace LP.WSC.Micro.MNP.API
 {
@@ -31,6 +32,7 @@ namespace LP.WSC.Micro.MNP.API
         {
             string verficationCode = string.Empty;
             MNPResponse MNPResult = new MNPResponse();
+            CustomerData customerDataDetails;
             if ((MSISDN.StartsWith(COUNTRY_CODE) && MSISDN.Length == 12) || (MSISDN.StartsWith("05") && MSISDN.Length == 10))
             {
                 if (!MSISDN.StartsWith(COUNTRY_CODE))
@@ -46,6 +48,16 @@ namespace LP.WSC.Micro.MNP.API
                     {
                         MNPResult.Response = (new ValidationMsg())[ResponseCode.MsisdnAlreadyRegistered].Result;
                         return MNPResult;
+                    }
+                    //-------------------------------------------------------------------------------------------------------------------
+                    //-----------Check If Number VM -------------------------------------------------------------------------------
+                    int customerDetails = NobillCustomerDetails.GetCustomerData(MSISDN, out customerDataDetails);
+                    if (customerDetails == 0)
+                    {
+
+                        MNPResult.Response = (new ValidationMsg())[ResponseCode.VMNumber].Result;
+                        return MNPResult;
+                        
                     }
                     //-------------------------------------------------------------------------------------------------------------------
                     VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1);

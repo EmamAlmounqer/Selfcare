@@ -2132,9 +2132,9 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.ActivationInProgress:
                                 if (SimActivated == true)
                                     break;
-                                //if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 1)))
-                                //    flowStatusFlags.Add(item.FlagsName, true);
-                                //else
+                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 1)))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
@@ -2158,9 +2158,9 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.ActivationFailed:
                                 if (SimActivated == true)
                                     break;
-                                //if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 3)))
-                                //    flowStatusFlags.Add(item.FlagsName, true);
-                                //else
+                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 3)))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
                                     flowStatusFlags.Add(item.FlagsName, false);
 
                                 break;

@@ -133,6 +133,8 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && p.CareemBookingID == deliveryBookingID);
                     }
 
+                    AbsherDetails AbsherDetail = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid && x.ExpiryTime > DateTime.Now);
+
                     GetDeliveryTripTrackingResponse GetDeliverSIMTripTrackingobj = new GetDeliveryTripTrackingResponse() { ETA = -1, Latitude = Convert.ToDouble(deliveryRequest?.Latitude), Longitude = Convert.ToDouble(deliveryRequest?.Longitude), Status = UIRequestStatus.NoDeliveryFound.ToString(), DisableCancelDelivery = false };
                     TimeSpan TimeOfDay = DateTime.Now.TimeOfDay;
                     bool IsDeliveryWorkingHours = db.Courier.Any(p => p.IsEnabled && (p.CourierWorkingTime.Any(x => x.WorkingStartTime <= TimeOfDay && x.WorkingEndTime >= TimeOfDay)));
@@ -145,7 +147,17 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         }
                         else
                         {
-                            GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDeliveryFound.ToString();
+                            if (AbsherDetail == null)
+                            {
+                                GetDeliverSIMTripTrackingobj.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                                responsecode = "-856";
+                               
+                            }
+                            else
+                            {
+                                GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDeliveryFound.ToString();
+                            }
+
                         }
                         return GetDeliverSIMTripTrackingobj;
                     }
@@ -157,7 +169,15 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         }
                         else
                         {
-                            GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDeliveryFound.ToString();
+                            if (AbsherDetail == null)
+                            {
+                                GetDeliverSIMTripTrackingobj.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                                responsecode = "-856";
+                            }
+                            else
+                            {
+                                GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDeliveryFound.ToString();
+                            }
                         }
                         return GetDeliverSIMTripTrackingobj;
                     }
@@ -191,7 +211,15 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             }
                             else
                             {
-                                GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDeliveryFound.ToString();
+                                if (AbsherDetail == null)
+                                {
+                                    GetDeliverSIMTripTrackingobj.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                                    responsecode = "-856";
+                                }
+                                else
+                                {
+                                    GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDeliveryFound.ToString();
+                                }
                             }
                             return GetDeliverSIMTripTrackingobj;
                         }
@@ -265,7 +293,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.CanceledByDriver.ToString();
                             return GetDeliverSIMTripTrackingobj;
                         }
-                       else if (deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Canceled && GetDeliverSIMTripTrackingobj.Status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && deliveryRequest.DriverCancelationReason!=null)
+                        else if (deliveryRequest.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Canceled && GetDeliverSIMTripTrackingobj.Status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.CANCELED.ToString().ToLower() && deliveryRequest.DriverCancelationReason != null)
                         {
                             GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.CanceledByDriver.ToString();
                             return GetDeliverSIMTripTrackingobj;
@@ -283,7 +311,15 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             }
                             else
                             {
-                                GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDeliveryFound.ToString();
+                                if (AbsherDetail == null)
+                                {
+                                    GetDeliverSIMTripTrackingobj.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                                    responsecode = "-856";
+                                }
+                                else
+                                {
+                                    GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDeliveryFound.ToString();
+                                }
                             }
                             return GetDeliverSIMTripTrackingobj;
                         }
@@ -307,7 +343,15 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             }
                             else
                             {
-                                GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDeliveryFound.ToString();
+                                if (AbsherDetail == null)
+                                {
+                                    GetDeliverSIMTripTrackingobj.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                                    responsecode = "-856";
+                                }
+                                else
+                                {
+                                    GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.NoDeliveryFound.ToString();
+                                }
                             }
                             return GetDeliverSIMTripTrackingobj;
                         }

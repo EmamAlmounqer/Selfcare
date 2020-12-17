@@ -975,6 +975,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
                                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
                                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TopUpType", Value = "ONE-OFF" });
+                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "AutoTopUp_Bonus", Value = "ONE-OFF" });
                                             HttpClientContext.Add("OnlineTopUP", param);
                                             HttpClientContext.Add("ResponseCode", "Recharge");
 

@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.DataContract.Promotion
         public string Type { set; get; }
         [DataMember]
         public decimal Value { set; get; }
-       
+
     }
 
 
@@ -51,7 +51,7 @@ namespace LP.WSC.Micro.DataContract.Promotion
         public string Type { set; get; }
         [DataMember]
         public IConvertible Value { set; get; }
-        
+
     }
 
     public class CheckPromoCodeResults : ReturnResponse
@@ -59,7 +59,7 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [DataMember]
         public string Type { set; get; }
         [DataMember]
-        public string  Value { set; get; }
+        public string Value { set; get; }
     }
 
     [Serializable]
@@ -123,7 +123,7 @@ namespace LP.WSC.Micro.DataContract.Promotion
         Recurring = 5,
         [EnumMember]
         Zomato = 6,
-       [EnumMember]
+        [EnumMember]
         CashBack = 7,
     }
 
@@ -159,9 +159,9 @@ namespace LP.WSC.Micro.DataContract.Promotion
 
     public enum EligibilityType
     {
-        SignUp=1,
-        AfterSales=2,
-        ALL=3
+        SignUp = 1,
+        AfterSales = 2,
+        ALL = 3
     }
 
     [Serializable]
@@ -178,4 +178,45 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [DataMember]
         public string PromoCode { get; set; }
     }
+
+
+    [Serializable]
+    [DataContract]
+    public class AvailableEventsPromotionResponse : ReturnResponse
+    {
+        [DataMember]
+        public string Code { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public string DTO { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class RewardsHistoryRespons : ReturnResponse
+    {
+        [DataMember]
+        public string Currency { set; get; }
+        [DataMember]
+        public string TotalRewards { set; get; }
+        [DataMember]
+        public List<Reward> Rewards { set; get; }
+
+    }
+
+    public class Reward
+    {
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public string Amount { set; get; }
+        [DataMember]
+        public string Datetime { set; get; }
+        [DataMember]
+        public string Percentage { set; get; }
+    }
+
+
+
 }

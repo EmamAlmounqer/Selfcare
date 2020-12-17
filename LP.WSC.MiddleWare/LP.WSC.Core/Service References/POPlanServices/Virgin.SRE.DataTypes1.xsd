@@ -423,6 +423,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="Disabled">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eSubscriptionStatus" nillable="true" type="tns:eSubscriptionStatus" />
@@ -857,6 +864,8 @@
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="CustomerServiceName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DiscoveryPluginCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DiscoveryPluginID" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="DurationInDays" type="xs:int" />
       <xs:element minOccurs="0" name="EventId" type="xs:int" />
       <xs:element minOccurs="0" name="GLCode" nillable="true" type="xs:string" />

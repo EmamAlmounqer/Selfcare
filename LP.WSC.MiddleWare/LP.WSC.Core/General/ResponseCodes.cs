@@ -2620,6 +2620,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7204")]
         youcantpaywhilethedeliveryrequestinprogress,
 
+        [Description("This Is A VM Number ")]
+        [WSCEnumAttribute("-7205")]
+        VMNumber,
+
     }
 
     public class ValidationMsg

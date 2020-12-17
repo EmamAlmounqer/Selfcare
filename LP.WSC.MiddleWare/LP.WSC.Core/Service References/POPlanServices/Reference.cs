@@ -2548,6 +2548,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Hibernated = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Disabled = 6,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -4470,6 +4473,12 @@ namespace LP.WSC.Core.POPlanServices {
         private string CustomerServiceNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DiscoveryPluginCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> DiscoveryPluginIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int DurationInDaysField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4715,6 +4724,32 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.CustomerServiceNameField, value) != true)) {
                     this.CustomerServiceNameField = value;
                     this.RaisePropertyChanged("CustomerServiceName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string DiscoveryPluginCode {
+            get {
+                return this.DiscoveryPluginCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DiscoveryPluginCodeField, value) != true)) {
+                    this.DiscoveryPluginCodeField = value;
+                    this.RaisePropertyChanged("DiscoveryPluginCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> DiscoveryPluginID {
+            get {
+                return this.DiscoveryPluginIDField;
+            }
+            set {
+                if ((this.DiscoveryPluginIDField.Equals(value) != true)) {
+                    this.DiscoveryPluginIDField = value;
+                    this.RaisePropertyChanged("DiscoveryPluginID");
                 }
             }
         }

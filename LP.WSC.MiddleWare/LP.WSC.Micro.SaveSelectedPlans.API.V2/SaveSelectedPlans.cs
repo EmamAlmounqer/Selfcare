@@ -150,7 +150,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     userOldPlanBydeviceId.CreationDate = DateTime.Now;
                                     userOldPlanBydeviceId.RegId = RegID;
                                     userOldPlanBydeviceId.IsProductB = Convert.ToBoolean(IsProductB);
-                                     userOldPlan.PromotionIDs = PromotionCodes;
+                                    userOldPlan.PromotionIDs = PromotionCodes;
                                 }
                                 else
                                 {
@@ -204,7 +204,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             userOldPlan.IsDiscounted = DiscountFlag;
                             userOldPlan.CreationDate = DateTime.Now;
                             userOldPlan.IsProductB = Convert.ToBoolean(IsProductB);
-                             userOldPlan.PromotionIDs = PromotionCodes;
+                            userOldPlan.PromotionIDs = PromotionCodes;
 
                         }
                         else
@@ -275,6 +275,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             SavedPlan result = new SavedPlan();
             result.Promotion = null;
             PlanPrice planprice = null;
+            string Channelid = (string)HttpClientContext.Get("ChannelID");
             List<SavedPlan> SavedPlans = new List<SavedPlan>();
             string deviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
             if (RegID == 0 && string.IsNullOrWhiteSpace(deviceId))
@@ -347,11 +348,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                                             if (p.FreePlan != null && p.FreePlan.IsOptional && PluginCodes.Contains(p.PluginCode))
                                             {
-                                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false","") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+
+
+
+                                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":true", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+
                                             }
                                             else if (p.FreePlan != null && !p.FreePlan.IsOptional)
                                             {
-                                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false","") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+
+
+
+                                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":true", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+
                                             }
                                         }
                                         else
@@ -359,16 +368,20 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                             IsSelected = "false";
                                             if (p.FreePlan != null /*&& p.FreePlan.IsOptional*/ /*&& isIncludePromotion == false*/)
                                             {
-                                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected+"}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
-                                            }
-                                            //else
-                                            //{
-                                            //    IsSelected = false.ToString();
-                                            //    if (p.FreePlan != null)
-                                            //        result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",") + "IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
-                                            //}
-                                        }
 
+
+                                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":true", "") + "\"IsSelected\":" + IsSelected +/* ",\"promotionDuration\":" +""  + */"}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+
+
+                                                //else
+                                                //{
+                                                //    IsSelected = false.ToString();
+                                                //    if (p.FreePlan != null)
+                                                //        result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",") + "IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+                                                //}
+                                            }
+
+                                        }
                                     }
                                 });
                             }

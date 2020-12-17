@@ -485,6 +485,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
             booleanResult returnParam = new booleanResult();
 
             var param = new Dictionary<string, object>();
+            param.Add("MSISDNOrEmail", MSISDNOrEmail);
             param.Add("code", code);
             var outParam = new Dictionary<string, object>();
             WebAPIResponse faildresponse;

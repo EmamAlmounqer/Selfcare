@@ -96,6 +96,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public decimal PromotionDuration { get; set; }
         [DataMember]
+        public decimal promotionDuration { get; set; }
+        [DataMember]
         public string PromotionExpiryDate { get; set; }
         [DataMember]
         public string PromotionCode { get; set; }
