@@ -2194,8 +2194,6 @@ namespace LP.WSC.Micro.GetPlans.API
         public List<availablePacks> AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort, int regId, out string responseCode)
         {
             LP.WSC.Micro.DataContract.GetPlans.Services Services = new LP.WSC.Micro.DataContract.GetPlans.Services();
-            Core.ExternalProductAPIs.ExternalProductAPIsClient clientExternal = new Core.ExternalProductAPIs.ExternalProductAPIsClient();
-            List<Core.ExternalProductAPIs.Zone> zones = new List<Core.ExternalProductAPIs.Zone>();
             List<availablePacks> AvailablePacks = new List<availablePacks>();
             List<PlanPrice> packagePriceTables = new List<PlanPrice>();
             responseCode = "0";
@@ -2242,9 +2240,9 @@ namespace LP.WSC.Micro.GetPlans.API
                 using (POPlanServices client = new POPlanServices())
                 {
                     int productCodes = Convert.ToInt16(producCodes);
+
                     ResultCode ResultCode;
                     var CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out ResultCode);
-                    zones = clientExternal.GetZones(null);
 
                     if (filter != null)
                     {
@@ -2256,7 +2254,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         }
                         else
                         {
-                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter }, out resultCode);
+                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode);
                             AvailableService = client.GetServices(new ServiceRequest { ProductCode = productCodes, Filters = Filter }, out resultCode);
                         }
 
@@ -2313,7 +2311,6 @@ namespace LP.WSC.Micro.GetPlans.API
                                 //services.NextRenewalDate = nextrenewaldetails.NextRenewalDate.ToWSCFormat();
 
                                 services.CountryCode = Service.CountryCode;
-
                                 if (Service.ZoneIds != null)
                                 {
                                     services.Countries = CountriesWithOperators.Where(x => Service.ZoneIds.Contains(x.ZoneId)).Select(x => x.CountryCodeISO3).ToList();
@@ -2385,16 +2382,8 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                 foreach (int ZoneId in availableService.ZoneIds)
                                 {
-                                    //var zoneIDsOfCountry = zones.Where(z => z.Countries.Any(y => y.CountryCodeISO3 == CountryCode)).Select(z => z.Id).ToList();
-                                    var zoneIDsOfCountrys = zones.FirstOrDefault(z => z.Id == ZoneId);
-                                    foreach (var country in zoneIDsOfCountrys.Countries)
-                                    {
-                                        ISO3 = country.CountryCodeISO3;
-                                        services.Countries.Add(ISO3);
-
-                                    }
-
-                                    //ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneId)).CountryCodeISO3;
+                                    ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneId)).CountryCodeISO3;
+                                    services.Countries.Add(ISO3);
                                 }
 
 
