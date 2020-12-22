@@ -2026,7 +2026,19 @@ namespace LP.WSC.Micro.GetPlans.API
 
             if (currents.CustomerServices.Count > 0)
             {
-                var GroubServeses = currents.CustomerServices.GroupBy(x => x.SubscriptionId).ToList();
+                foreach (var m in currents.CustomerServices)
+                {
+                    if (m.SubscriptionId == 0)
+                    {
+                        int id = m.SubscriptionId;
+                    }
+                    if (m.ServiceChargingType.ToString() == "PAYG")
+                    {
+                        string service = m.ServiceChargingType.ToString();
+                    }
+                }
+
+                    var GroubServeses = currents.CustomerServices.GroupBy(x => x.SubscriptionId).ToList();
 
                 foreach (var group in GroubServeses)
                 {
@@ -2182,6 +2194,8 @@ namespace LP.WSC.Micro.GetPlans.API
         public List<availablePacks> AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort, int regId, out string responseCode)
         {
             LP.WSC.Micro.DataContract.GetPlans.Services Services = new LP.WSC.Micro.DataContract.GetPlans.Services();
+            Core.ExternalProductAPIs.ExternalProductAPIsClient clientExternal = new Core.ExternalProductAPIs.ExternalProductAPIsClient();
+            List<Core.ExternalProductAPIs.Zone> zones = new List<Core.ExternalProductAPIs.Zone>();
             List<availablePacks> AvailablePacks = new List<availablePacks>();
             List<PlanPrice> packagePriceTables = new List<PlanPrice>();
             responseCode = "0";
@@ -2228,9 +2242,9 @@ namespace LP.WSC.Micro.GetPlans.API
                 using (POPlanServices client = new POPlanServices())
                 {
                     int productCodes = Convert.ToInt16(producCodes);
-
                     ResultCode ResultCode;
                     var CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out ResultCode);
+                    zones = clientExternal.GetZones(null);
 
                     if (filter != null)
                     {
@@ -2299,6 +2313,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 //services.NextRenewalDate = nextrenewaldetails.NextRenewalDate.ToWSCFormat();
 
                                 services.CountryCode = Service.CountryCode;
+
                                 if (Service.ZoneIds != null)
                                 {
                                     services.Countries = CountriesWithOperators.Where(x => Service.ZoneIds.Contains(x.ZoneId)).Select(x => x.CountryCodeISO3).ToList();
@@ -2370,8 +2385,16 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                 foreach (int ZoneId in availableService.ZoneIds)
                                 {
-                                    ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneId)).CountryCodeISO3;
-                                    services.Countries.Add(ISO3);
+                                    //var zoneIDsOfCountry = zones.Where(z => z.Countries.Any(y => y.CountryCodeISO3 == CountryCode)).Select(z => z.Id).ToList();
+                                    var zoneIDsOfCountrys = zones.FirstOrDefault(z => z.Id == ZoneId);
+                                    foreach (var country in zoneIDsOfCountrys.Countries)
+                                    {
+                                        ISO3 = country.CountryCodeISO3;
+                                        services.Countries.Add(ISO3);
+
+                                    }
+
+                                    //ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneId)).CountryCodeISO3;
                                 }
 
 
@@ -2408,12 +2431,23 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
                         if (sort == esort.validity_asc.ToString())
-                            SortAvailablePacks = AvailablePacks.OrderBy(x => x.ValidityInDays).ToList();
+                        {
+                            SortAvailablePacks = AvailablePacks.Where(x => x.ValidityInDays > -1).OrderBy(x => x.ValidityInDays).ToList();
+                            SortAvailablePacks.AddRange(AvailablePacks.Where(x => x.ValidityInDays == -1).ToList());
+
+
+
+                        }
+
 
 
 
                         if (sort == esort.validity_desc.ToString())
-                            SortAvailablePacks = AvailablePacks.OrderByDescending(x => x.ValidityInDays).ToList();
+                        {
+                            SortAvailablePacks = AvailablePacks.Where(x => x.ValidityInDays == -1).ToList();
+                            SortAvailablePacks.AddRange(AvailablePacks.Where(x => x.ValidityInDays > -1).OrderByDescending(x => x.ValidityInDays).ToList());
+
+                        }
 
 
 

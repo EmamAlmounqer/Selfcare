@@ -756,7 +756,9 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             }
             using (POPlanServices planServicesclient = new POPlanServices())
             {
-                PredefinedPlanList = planServicesclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = _PackageTypeID, ProductCode = Convert.ToInt32(ProductCode) }, out resultCode);
+                List<int> ListIDs = new List<int>();
+                ListIDs.Add(4);
+                PredefinedPlanList = planServicesclient.GetServices(new ServiceRequest { ProductCode = Convert.ToInt32(ProductCode), ServiceTypes = ListIDs }, out resultCode);
 
                 zones = clientExternal.GetZones(null);
 
@@ -853,6 +855,8 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             {
                 if (process.ToLower() == "roaming") _PackageTypeID = (int)PackageTypeID.Roming;
                 else _PackageTypeID = (int)PackageTypeID.International;
+                
+
 
             }
             else
@@ -863,7 +867,10 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             }
             using (POPlanServices AvailablePlansclient = new POPlanServices())
             {
-                availablePlans = AvailablePlansclient.GetPredefinedPlans(new ServiceRequest { PackageTypeID = _PackageTypeID, ProductCode = Convert.ToInt32(ProductCode) }, out resultCode);
+                List<int> ListIDs = new List<int>();
+                ListIDs.Add(4);
+
+                availablePlans = AvailablePlansclient.GetServices(new ServiceRequest {  ProductCode = Convert.ToInt32(ProductCode) , ServiceTypes= ListIDs }, out resultCode);
                 zones = clientExternal.GetZones(null);
                 var zoneIDsOfCountry = zones.Where(z => z.Countries.Any(y => y.CountryCodeISO3 == CountryCode)).Select(z => z.Id).ToList();
                 availablePlans = availablePlans.Where(p => p.ServiceList.Any(m => zoneIDsOfCountry.Any(z => m.ZoneIds.Contains(z)))).ToList();
