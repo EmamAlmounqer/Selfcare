@@ -67,6 +67,13 @@ namespace LP.WSC.Core.Utilites
         private static bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
         private static bool Dislable_3ds = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["dislable_3ds"]);
 
+        public string NotificationAuthorization = System.Configuration.ConfigurationManager.AppSettings["NotificationAuthorization"];
+        public static string NotificationUser = System.Configuration.ConfigurationManager.AppSettings["NotificationUser"];
+        public static string NotificationPassword = System.Configuration.ConfigurationManager.AppSettings["NotificationPassword"];
+        public static string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
+        public static string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"];
+
+
         #region =============== Members ================
 
         // private string htmlpathEn = ConfigurationManager.AppSettings.Get(@"htmlpathEn");
@@ -3061,8 +3068,18 @@ namespace LP.WSC.Core.Utilites
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                        if (!string.IsNullOrWhiteSpace(NotificationUser) && !string.IsNullOrWhiteSpace(NotificationPassword))
+                        {
+                            var authenticationString = Convert.ToBase64String(Encoding.ASCII.GetBytes(string.Format("{0}:{1}", NotificationUser, NotificationPassword)));
+                            //var authenticationString = $"{NotificationUser}:{NotificationPassword}";
+                            var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(authenticationString));
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
+                        }
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
-                        HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/SendNotificationByApiName?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
+                        neTrigger.PostEventData += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
+                        HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl + "?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
+                        response.EnsureSuccessStatusCode();
+
 
                         neTrigger.Result = response.StatusCode.ToString();
                         if (response.IsSuccessStatusCode)

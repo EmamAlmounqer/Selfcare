@@ -74,7 +74,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     {
                         _evaluatePromotion = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null);
                     };
-                    Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1);
+                    Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1 && x.IsActive==1 );
                     if (objThreshold != null && objThreshold.Amount > 0) PromoDetails = db.PromotionDenominations.FirstOrDefault(x => x.Value == objThreshold.Amount);
                     else PromoDetails = db.PromotionDenominations.FirstOrDefault();
                     if (objThreshold != null)
