@@ -342,7 +342,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string ExpiryDate { set; get; }
         [DataMember]
-        public int packagestatus { set; get; }
+        public string packagestatus { set; get; }
         [DataMember]
         public bool PausedRenewal { set; get; }
         [DataMember]
@@ -462,6 +462,11 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<string> Countries { set; get; }
         [DataMember]
         public string TimeSegment { get; set; }
+        [DataMember]
+        public List<SocialChannels> SocialChannels { get; set; }
+        [DataMember]
+        public decimal WalletTopupTriggerValue { get; set; }
+
 
 
     }
