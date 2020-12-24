@@ -2026,7 +2026,16 @@ namespace LP.WSC.Micro.GetPlans.API
 
             if (currents.CustomerServices.Count > 0)
             {
-                var GroubServeses = currents.CustomerServices.GroupBy(x => x.SubscriptionId).ToList();
+                var GroubServeses = currents.CustomerServices.Where(y => y.SubscriptionServiceId != 0).GroupBy(x => x.SubscriptionId).ToList();
+
+                var ServiceWith0sub = currents.CustomerServices.Where(y => y.SubscriptionServiceId == 0).GroupBy(p => p.CurrentServiceID).ToList();
+                if (ServiceWith0sub != null)
+                {
+                    foreach (var Service in ServiceWith0sub)
+                    {
+                        GroubServeses.Add(Service);
+                    }
+                }
 
                 foreach (var group in GroubServeses)
                 {
@@ -2123,8 +2132,8 @@ namespace LP.WSC.Micro.GetPlans.API
                         Services.ExpiryDate = Service.ExpiresOn == new DateTime() ? null : Service.ExpiresOn.ToWSCFormat();
                         Services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ServiceChargingType);
                         Services.TimeSegment = Service.TimeSegment.ToString();
-                        if(Service.FreePlan!=null)
-                        Services.WalletTopupTriggerValue = Service.FreePlan.WalletTopupTriggerValue??0;
+                        if (Service.FreePlan != null)
+                            Services.WalletTopupTriggerValue = Service.FreePlan.WalletTopupTriggerValue ?? 0;
                         if (Service.ServiceType.ToString() == "DATA_SOCIAL" && Service.SocialChannels != null)
                         {
                             Services.SocialChannels = new List<SocialChannels>();
@@ -2258,7 +2267,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         }
                         else
                         {
-                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter }, out resultCode);
+                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode);
                             AvailableService = client.GetServices(new ServiceRequest { ProductCode = productCodes, Filters = Filter }, out resultCode);
                         }
 

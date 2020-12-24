@@ -465,7 +465,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public List<SocialChannels> SocialChannels { get; set; }
         [DataMember]
-        public decimal WalletTopupTriggerValue { get; set; }
+        public decimal? WalletTopupTriggerValue { get; set; }
 
 
 
