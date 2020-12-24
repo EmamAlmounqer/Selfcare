@@ -9,11 +9,13 @@ using VMSA.Common.ErrorHandling;
 using LP.WSC.Micro.DataContract.Promotion;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.Promotion.API.v2
 {
     public class PromotionOperation : OperationBase
     {
+        private int DefaultProduct = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings.Get("DeflateProduct") ?? "1");
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
         private Promotion PromotionObj = new Promotion();
@@ -138,7 +140,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 Booked_Numbers BookedNumberDetails;
                 if (ClientContext.Instance["MSISDN"] != null || MSISDN != null)
                 {
-                    BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 );
+                    BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                     if (BookedNumberDetails == null)
                     {
 
@@ -202,7 +204,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
             {
                 if (MSISDN != null)
                 {
-                    BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 );
+                    BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                     if (BookedNumberDetails == null)
                     {
                         Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
@@ -264,6 +266,140 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
         }
 
+        public booleanResult RedeemEventPromotion(string EventName, string MSISDN, string Code)
+        {
+            booleanResult Response = new booleanResult();
+            ResponseCode responseCode;
+            if (ClientContext.Instance != null)
+            {
+                PromotionRequest promoRequest = new PromotionRequest();
+                int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                if (Code != null)
+                {
 
+                    string[] strList = Code.Split('_');
+
+                    List<string> PromoDetailsList = new List<string>();
+                    for (int i = 0; i < strList.Length; i++)
+                    {
+                        PromoDetailsList.Add(strList[i].Trim());
+                    }
+
+                    using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
+                    {
+                        client.RedeemPromotion(GetProductCodeByMSISDN(RegID, MSISDN), Convert.ToInt16(PromoDetailsList[0]), PromoDetailsList[1], MSISDN, null);
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    };
+
+
+                    return Response;
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.NoPromoCode].Result;
+                    return Response;
+                }
+
+
+
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
+        public int GetProductCodeByMSISDN(int regId, string MSISDN)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                if (BookedNumberDetails != null && BookedNumberDetails.ProductCode != null)
+                    return Convert.ToInt32(BookedNumberDetails.ProductCode);
+                else
+                    return DefaultProduct;
+            }
+        }
+
+        public List<AvailableEventsPromotionResponse> GetAvailableEventsPromotion(string EventName, string MSISDN, out ResponseResult ListResult)
+        {
+            List<AvailableEventsPromotionResponse> Response = new List<AvailableEventsPromotionResponse>();
+            ResponseCode responseCode;
+            if (ClientContext.Instance != null)
+            {
+                if (EventName == "OpenDashboard")
+                {
+                    int promoId = 16;
+                    string plugincode = "dashboard";
+
+                    int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                    using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
+                    {
+                        LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), promoId, plugincode, MSISDN, null);
+
+                        if (promo != null)
+                        {
+                            AvailableEventsPromotionResponse AvEvents = new AvailableEventsPromotionResponse()
+                            {
+                                Type = promo.PromotionDTO.Type,
+                                DTO = promo.PromotionDTO.Value,
+                                Code = promo.PromotionId.ToString() + '_' + promo.PluginCode
+                            };
+                            Response.Add(AvEvents);
+
+                        }
+                        ListResult = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Response;
+                    };
+                }
+                else
+                {
+                    ListResult = (new ValidationMsg())[ResponseCode.NoPromoCode].Result;
+                    return Response;
+                }
+            }
+            else
+            {
+                ListResult = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
+        public RewardsHistoryRespons GetRewardsHistory(string MSISDN)
+        {
+            RewardsHistoryRespons Response = new RewardsHistoryRespons();
+            List<DWH_Events> DWH_events;
+            List<int> DWH_Events_IDs;
+            using (WSCEntities db = new WSCEntities())
+            {
+                DWH_events = db.DWH_Events.Where(p => p.IncludedInPaymentHistory == true).ToList();
+                DWH_Events_IDs = DWH_events.Select(e => e.dev_event_id).ToList();
+
+                DateTime fromdate = DateTime.Now;
+                DWHStagingDataEntities Ddb = new DWHStagingDataEntities();
+                List<GetEventCharges_Result> events = Ddb.GetEventCharges(MSISDN, fromdate.AddDays(-30), DateTime.Now).Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
+
+                if (events != null)
+                {
+                    Response.Currency = "SAR";
+                    // Response.TotalRewards = events.ForEach(x => x.amount);
+
+                    foreach (var Event in events)
+                    {
+                        Reward reward = new Reward();
+                        reward.Amount = Convert.ToDouble(Event.amount);
+                        reward.Datetime = Event.timestamp.ToWSCFormat();
+                        Response.Rewards.Add(reward);
+                    }
+
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Response;
+                }
+
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
+        }
     }
 }

@@ -199,7 +199,7 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [DataMember]
         public string Currency { set; get; }
         [DataMember]
-        public string TotalRewards { set; get; }
+        public double TotalRewards { set; get; }
         [DataMember]
         public List<Reward> Rewards { set; get; }
 
@@ -210,11 +210,11 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [DataMember]
         public string Type { set; get; }
         [DataMember]
-        public string Amount { set; get; }
+        public double Amount { set; get; }
         [DataMember]
         public string Datetime { set; get; }
         [DataMember]
-        public string Percentage { set; get; }
+        public double Percentage { set; get; }
     }
 
 

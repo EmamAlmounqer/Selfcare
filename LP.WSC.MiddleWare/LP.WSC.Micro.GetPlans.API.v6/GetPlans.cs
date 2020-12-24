@@ -2131,7 +2131,6 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         currents = client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
                     },
-
                     () =>
                     {
                         IfCanBoost = client.CanBoost(MSISDN, out resultCode);

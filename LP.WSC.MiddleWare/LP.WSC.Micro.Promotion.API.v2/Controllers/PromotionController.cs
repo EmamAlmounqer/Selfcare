@@ -393,7 +393,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
 
         [HttpGet]
         [Route("AvailableEventsPromotion")]
-        public List<AvailableEventsPromotionResponse> GetAvailableEventsPromotion(string EventName, string MSISDN)
+        public List<AvailableEventsPromotionResponse> GetAvailableEventsPromotion(string EventName,string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "EventName", EventName }, { "MSISDN", MSISDN } };
@@ -408,22 +408,22 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                     using (PromotionOperation opration = new PromotionOperation())
                     {
 
-                        //returnParam = opration.ValidatePromoCode();
-                        returnParam = new List<AvailableEventsPromotionResponse>()
-                        {
-                            new AvailableEventsPromotionResponse
-                            {
-                                Code="2_Anghami6M",
-                                Type="FreePlan",
-                                DTO="{\"ID\":187,\"Type\":\"DATA-SOCIAL\",\"Unit\":\"BYTES\",\"Value\":-1,\"Duration\":0.0,\"Commitment\":0,\"PromotionDuration\":0,\"AlreadyUsed\":false,\"AlreadyStarted\":false,\"Worth\":0.0,\"IsOptional\":false,\"IsSelected\":false,\"GroupName\":\"\",\"WalletTopupTriggerValue\":0.0}",
-                            },
-                            new AvailableEventsPromotionResponse
-                            {
-                                Code="2_StarzPlay6M",
-                                Type="FreePlan",
-                                DTO="{\"ID\":194,\"Type\":\"STARZPLAY\",\"Unit\":\"BYTES\",\"Value\":0,\"Duration\":30.0,\"Commitment\":1,\"PromotionDuration\":180,\"AlreadyUsed\":false,\"AlreadyStarted\":false,\"Worth\":7.000,\"IsOptional\":true,\"IsSelected\":false,\"GroupName\":\"Content6M\",\"WalletTopupTriggerValue\":0.0}",
-                            }
-                        };
+                        returnParam = opration.GetAvailableEventsPromotion(EventName, MSISDN,out ListResult);
+                        //returnParam = new List<AvailableEventsPromotionResponse>()
+                        //{
+                        //    new AvailableEventsPromotionResponse
+                        //    {
+                        //        Code="2_Anghami6M",
+                        //        Type="FreePlan",
+                        //        DTO="{\"ID\":187,\"Type\":\"DATA-SOCIAL\",\"Unit\":\"BYTES\",\"Value\":-1,\"Duration\":0.0,\"Commitment\":0,\"PromotionDuration\":0,\"AlreadyUsed\":false,\"AlreadyStarted\":false,\"Worth\":0.0,\"IsOptional\":false,\"IsSelected\":false,\"GroupName\":\"\",\"WalletTopupTriggerValue\":0.0}",
+                        //    },
+                        //    new AvailableEventsPromotionResponse
+                        //    {
+                        //        Code="2_StarzPlay6M",
+                        //        Type="FreePlan",
+                        //        DTO="{\"ID\":194,\"Type\":\"STARZPLAY\",\"Unit\":\"BYTES\",\"Value\":0,\"Duration\":30.0,\"Commitment\":1,\"PromotionDuration\":180,\"AlreadyUsed\":false,\"AlreadyStarted\":false,\"Worth\":7.000,\"IsOptional\":true,\"IsSelected\":false,\"GroupName\":\"Content6M\",\"WalletTopupTriggerValue\":0.0}",
+                        //    }
+                        //};
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "AvailableEventsPromotion");
                         return returnParam;
@@ -500,22 +500,22 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                     {
                         //returnParam = opration.ValidatePromoCode();
                         returnParam.Currency = "SAR";
-                        returnParam.TotalRewards = "322.54";
+                        returnParam.TotalRewards = 322.54;
                         returnParam.Rewards = new List<Reward>()
                         {
                             new Reward
                             {
                                  Type= "Topup",
-                                 Amount= "4.5",
+                                 Amount= 4.5,
                                  Datetime="2020-11-01T21:00:00Z",
-                                 Percentage= "5"
+                                 Percentage= 5
                             },
                             new Reward
                             {
                                  Type= "AutoTopup",
-                                 Amount= "14.5",
+                                 Amount= 14.5,
                                  Datetime="2019-06-06T21:00:00Z",
-                                 Percentage= "15"
+                                 Percentage= 15
                             }
                              
                         };
@@ -580,7 +580,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
 
         [HttpPost]
         [Route("RedeemEventPromotion")]
-        public booleanResult RedeemEventPromotion(string EventName, string MSISDN ,string Code)
+        public booleanResult RedeemEventPromotion(string EventName,string MSISDN,string Code)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "EventName", EventName }, { "MSISDN", MSISDN }, { "Code", Code } };
@@ -593,8 +593,8 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                      //returnParam = opration.RedeemPromoCode(MSISDN, Code);
-                        returnParam.Response.Code = 8;
+                       returnParam = opration.RedeemEventPromotion(EventName, MSISDN, Code);
+                        //returnParam.Response.Code = 8;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RedeemEventPromotion");
                         //return returnParam;
