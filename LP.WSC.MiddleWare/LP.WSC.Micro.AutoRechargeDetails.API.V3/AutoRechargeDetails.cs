@@ -34,7 +34,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         private DateTime WalletPromotionStartDate = Convert.ToDateTime(System.Configuration.ConfigurationManager.AppSettings["WalletPromotionStartDate"]);
 
         private decimal AutoTopUpBonusPercentage = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["AutoTop-upBonusPercentage"]);
-        
+        private decimal BonusPercentage = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["BonusPercentage"]);
+
 
 
 
@@ -109,10 +110,18 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
                             GetAutoRechargeDetailsResponseObj.PaymentMethodId = objThreshold.CardId ?? 0;
                             GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
-                            GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
+                            //GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
+                            GetAutoRechargeDetailsResponseObj.BonusPercentage = BonusPercentage;
                             GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
-                            GetAutoRechargeDetailsResponseObj.isBonusSet = _evaluatePromotion.IsAllowed;
+                            if (objThreshold.MinimumRechargeBalance >= 10)
+                            {
+                                GetAutoRechargeDetailsResponseObj.isBonusSet = true;
 
+                            }
+                            else
+                            {
+                                GetAutoRechargeDetailsResponseObj.isBonusSet = false;
+                            }
                         }
                         else
                         {
@@ -1367,9 +1376,11 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 new denomination
                                 {
                                     Value = PromotionDenomination.Value ?? 0,
-                                    BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
-                                   
-                                    WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ?Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance):0
+                                    //BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
+                                    BonusPercentage = PromotionDenomination.AutoTopUpInPeriodPromotion ?? 0,
+
+
+                                    WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
 
 
 
@@ -1385,7 +1396,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             new denomination
                             {
                                 Value = PromotionDenomination.Value ?? 0,
-                                BonusPercentage = _evaluatePromotionOneOff.BonusPercentage,
+                                //BonusPercentage = _evaluatePromotionOneOff.BonusPercentage,
+                                BonusPercentage = PromotionDenomination.OneOffTopUpInPeriodPromotion ?? 0,
                                 WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
                             };
 

@@ -462,6 +462,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<string> Countries { set; get; }
         [DataMember]
         public string TimeSegment { get; set; }
+        [DataMember]
+        public SocialChannels SocialChannels { get; set; }
+        [DataMember]
+        public decimal? WalletTopupTriggerValue { get; set; }
 
 
     }

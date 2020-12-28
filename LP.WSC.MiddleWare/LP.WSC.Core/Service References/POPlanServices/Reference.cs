@@ -1752,6 +1752,9 @@ namespace LP.WSC.Core.POPlanServices {
         private long ValueField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> WalletTopupTriggerValueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal WorthField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -1916,6 +1919,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ValueField.Equals(value) != true)) {
                     this.ValueField = value;
                     this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> WalletTopupTriggerValue {
+            get {
+                return this.WalletTopupTriggerValueField;
+            }
+            set {
+                if ((this.WalletTopupTriggerValueField.Equals(value) != true)) {
+                    this.WalletTopupTriggerValueField = value;
+                    this.RaisePropertyChanged("WalletTopupTriggerValue");
                 }
             }
         }
@@ -2532,6 +2548,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Hibernated = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Disabled = 6,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -2871,6 +2890,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.eServiceType ServiceTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.SocialChannel> SocialChannelsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int SubscriptionIdField;
@@ -3385,6 +3407,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.SocialChannel> SocialChannels {
+            get {
+                return this.SocialChannelsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SocialChannelsField, value) != true)) {
+                    this.SocialChannelsField = value;
+                    this.RaisePropertyChanged("SocialChannels");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int SubscriptionId {
             get {
                 return this.SubscriptionIdField;
@@ -3860,6 +3895,67 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         STARZPLAY = 19,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SocialChannel", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class SocialChannel : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsLimitedField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CodeField, value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsLimited {
+            get {
+                return this.IsLimitedField;
+            }
+            set {
+                if ((this.IsLimitedField.Equals(value) != true)) {
+                    this.IsLimitedField = value;
+                    this.RaisePropertyChanged("IsLimited");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -4377,6 +4473,12 @@ namespace LP.WSC.Core.POPlanServices {
         private string CustomerServiceNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DiscoveryPluginCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> DiscoveryPluginIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int DurationInDaysField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4426,6 +4528,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.eServiceType ServiceTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.SocialChannel> SocialChannelsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.TimeSegment TimeSegmentField;
@@ -4619,6 +4724,32 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.CustomerServiceNameField, value) != true)) {
                     this.CustomerServiceNameField = value;
                     this.RaisePropertyChanged("CustomerServiceName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string DiscoveryPluginCode {
+            get {
+                return this.DiscoveryPluginCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DiscoveryPluginCodeField, value) != true)) {
+                    this.DiscoveryPluginCodeField = value;
+                    this.RaisePropertyChanged("DiscoveryPluginCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> DiscoveryPluginID {
+            get {
+                return this.DiscoveryPluginIDField;
+            }
+            set {
+                if ((this.DiscoveryPluginIDField.Equals(value) != true)) {
+                    this.DiscoveryPluginIDField = value;
+                    this.RaisePropertyChanged("DiscoveryPluginID");
                 }
             }
         }
@@ -4840,6 +4971,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ServiceTypeField.Equals(value) != true)) {
                     this.ServiceTypeField = value;
                     this.RaisePropertyChanged("ServiceType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.SocialChannel> SocialChannels {
+            get {
+                return this.SocialChannelsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SocialChannelsField, value) != true)) {
+                    this.SocialChannelsField = value;
+                    this.RaisePropertyChanged("SocialChannels");
                 }
             }
         }
