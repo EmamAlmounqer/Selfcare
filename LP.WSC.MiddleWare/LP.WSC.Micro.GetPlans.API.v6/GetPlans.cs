@@ -2058,6 +2058,8 @@ namespace LP.WSC.Micro.GetPlans.API
                         serviceid = group.Select(x => x.CurrentServiceID).ToList();
                         AvailableService = client1.GetServices(new ServiceRequest { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), ServiceIds = serviceid }, out resultCode);
                     }
+                    try
+                        { 
                     foreach (var Service in group)
                     {
                         LP.WSC.Micro.DataContract.GetPlans.Services Services = new LP.WSC.Micro.DataContract.GetPlans.Services();
@@ -2121,7 +2123,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         Services.Remaining = Remaining;
                         Services.Ordinal = Service.Ordinal;
                         Services.NextRenewalDate = nextrenewaldetails.NextRenewalDate.ToWSCFormat();
-                        if (Service.ZoneID != null)
+                        if (Service.ZoneID != null && Service.ZoneID!=0)
                         {
                             string ISO3 = null;
                             Services.Countries = new List<string>();
@@ -2158,7 +2160,13 @@ namespace LP.WSC.Micro.GetPlans.API
                     else
                         packs.PackageType = group.Select(p => p.ServiceType).FirstOrDefault().ToString().Replace("_", "-");
 
-
+                    }
+                    catch
+                    {
+                        List<int> serviceid;
+                        serviceid = group.Select(x => x.CurrentServiceID).ToList();
+                    }
+                    
 
 
 
