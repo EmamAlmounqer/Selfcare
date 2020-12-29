@@ -34,7 +34,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         private DateTime WalletPromotionStartDate = Convert.ToDateTime(System.Configuration.ConfigurationManager.AppSettings["WalletPromotionStartDate"]);
 
         private decimal AutoTopUpBonusPercentage = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["AutoTop-upBonusPercentage"]);
-        
+
+        private string ThresholdsAutoTopUpValue = System.Configuration.ConfigurationManager.AppSettings["ThresholdsAutoTopUpValue"];
+
+
 
 
 
@@ -66,7 +69,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 {
                     MSISDN = COUNTRY_CODE + MSISDN;
                 }
-
+               var ThresholdValue= ThresholdsAutoTopUpValue.ToDoubleList();
                 var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 if (Booked_Numbers != null)
                 {
@@ -103,7 +106,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         if (objThreshold.MinimumRechargeBalance > 0)
                         {
                             //string counterID = NobillCustomerDetailsObj.GetCounterValue(MSISDN, CounterID);
-                            GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = Convert.ToDecimal(Convert.ToDouble(10));
+                            GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = Convert.ToDecimal(Convert.ToDouble(objThreshold.MinimumRechargeBalance));
                             GetAutoRechargeDetailsResponseObj.RechargeAmount = objThreshold.Amount;
                             GetAutoRechargeDetailsResponseObj.AutoRechargeStatus = objThreshold.IsActive == 1 ? true : false;
                             GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
@@ -112,11 +115,12 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
                             GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
                             GetAutoRechargeDetailsResponseObj.isBonusSet = _evaluatePromotion.IsAllowed;
+                            GetAutoRechargeDetailsResponseObj.ThresholdsAutoTopUp = ThresholdValue;
 
                         }
                         else
                         {
-                            GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = 10;
+                            GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = Convert.ToDecimal(Convert.ToDouble(objThreshold.MinimumRechargeBalance));
                             GetAutoRechargeDetailsResponseObj.RechargeAmount = objThreshold.Amount;
                             GetAutoRechargeDetailsResponseObj.AutoRechargeStatus = objThreshold.IsActive == 1 ? true : false;
                             GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
@@ -125,6 +129,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
                             GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
                             GetAutoRechargeDetailsResponseObj.isBonusSet = false;
+                            GetAutoRechargeDetailsResponseObj.ThresholdsAutoTopUp = ThresholdValue;
                         }
                     }
                     else
@@ -136,6 +141,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
                         GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
                         GetAutoRechargeDetailsResponseObj.isBonusSet = false;
+                        GetAutoRechargeDetailsResponseObj.ThresholdsAutoTopUp = ThresholdValue;
                         return GetAutoRechargeDetailsResponseObj;
                     }
                 }

@@ -84,7 +84,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                     if (promocode != null && promocode.PluginCode != null)
                     {
-                        if (db.RedeemedPromotion.Count(x => x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
+                        if (db.RedeemedPromotion.Count(x => x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses && promocode.MaxNumberOfUses!=0)
                         {
                             Results.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
                             return Results;
@@ -233,10 +233,13 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 }
                 if (db.RedeemedPromotion.Count(x => x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
                 {
+                    if (promocode.MaxNumberOfUses != 0)
+                    {
 
-                    responseCode = ResponseCode.PromoNotValidAnyMore;
+                        responseCode = ResponseCode.PromoNotValidAnyMore;
 
-                    return promotion;
+                        return promotion;
+                    }
                 }
 
                 if (promocode != null && promocode.PluginCode != null)
@@ -259,7 +262,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         else
                         {
                             UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                            if(planDetails!=null)
+                            if (planDetails != null)
                             {
                                 List<int> servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
                                 promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, servicesList, out resultCode);
@@ -268,7 +271,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             {
                                 promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, null, out resultCode);
                             }
-                           
+
                         }
 
                         if (resultCode.ErrorCode == "000")

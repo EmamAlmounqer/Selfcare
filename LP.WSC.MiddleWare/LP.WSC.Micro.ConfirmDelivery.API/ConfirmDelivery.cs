@@ -57,7 +57,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
 
             using (WSCEntities db = new WSCEntities())
             {
-                if (db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime > DateTime.Now && x.IsValid) == null)
+                bool haveActiveBookedNumber = db.Booked_Numbers.Any(x => x.RegId == regId && x.BookingStatus == 1 && x.IsPrimary);
+                if (db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime > DateTime.Now && x.IsValid) == null && !haveActiveBookedNumber)
                 {
                     Response_Code = "-6";
                     return ConfirmDeliveryResponseobj;

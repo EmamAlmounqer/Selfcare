@@ -1619,7 +1619,7 @@ namespace LP.WSC.Micro.Login.API
                 logindata.SessionID = NewSessionId;
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 //TO:DO Concurrent-Sessions should be 1 and valid for 1 hour
-                var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(ClientContext.Instance["RegId"], ClientContext.Instance["ChannelID"] ?? "Web"));
+                var ConcurrentSessions = /*Task.Run(() => */CommonSession.CheckConcurrentSessions(ClientContext.Instance["RegId"], ClientContext.Instance["ChannelID"] ?? "Web")/*)*/;
                 //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
                 ClientContext.Instance.Add("IsLogin", "True");
                 ClientContext.Instance.Add("IsConnected", "True");

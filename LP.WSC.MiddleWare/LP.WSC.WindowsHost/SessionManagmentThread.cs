@@ -49,13 +49,56 @@ namespace LP.WSC.WindowsHost
         protected override bool PeriodicCheck()
         {
             PostEventData postEventData = new PostEventData();
+            //-------------Old Table 
+            //try
+            //{
+            //    string LoginId = string.Empty;
+            //    LoginId = Connect();
+            //    using (WSCEntities db = new WSCEntities())
+            //    {
+            //        var session = db.WSCAPISession.Where(z => (z.APIKey == "IsConnected" || z.APIKey == "ReleaseBlockedTime")).ToList();
+            //        var channelsObj = db.SCChannels;
+            //        foreach (var se in session)
+            //        {
+            //            if (db.WSCAPISession != null)
+            //            {
+            //                string DeviceId = string.Empty;
+            //                string RegId = string.Empty;
+            //                DeviceId = db.WSCAPISession.FirstOrDefault(z => z.WSCAPISessionID == se.WSCAPISessionID && z.APIKey == "DeviceID")?.APIValue;
+            //                RegId = db.WSCAPISession.FirstOrDefault(z => z.WSCAPISessionID == se.WSCAPISessionID && z.APIKey == "RegId")?.APIValue;
+            //                var userSessions_Channels = db.WSCAPISession.FirstOrDefault(z => z.WSCAPISessionID == se.WSCAPISessionID && z.APIKey == "ChannelID");
+            //                if (userSessions_Channels == null)
+            //                {
+
+            //                    LogOut(DeviceId, RegId, LoginId, se);
+            //                }
+            //                else
+            //                {
+            //                    var channel = channelsObj.Where(z => z.ID.Trim().ToLower() == userSessions_Channels.APIValue.Trim().ToLower()).FirstOrDefault();
+            //                    if (se.CreationDate.Value.AddMinutes(Convert.ToInt32(channel.LoginIDTimeOut)) < DateTime.Now)
+            //                    {
+            //                        LogOut(DeviceId, RegId, LoginId, se);
+            //                    }
+            //                }
+            //            }
+            //        }
+            //        return true;
+            //    }
+            //}
+            //catch (Exception ex)
+            //{
+            //    LPLogger.Error(ex);
+            //    return true;
+            //}
+            //-------------
+            //-------------New Table 
             try
             {
                 string LoginId = string.Empty;
                 LoginId = Connect();
                 using (WSCEntities db = new WSCEntities())
                 {
-                    var session = db.WSCAPISession.Where(z => (z.APIKey == "IsConnected" || z.APIKey == "ReleaseBlockedTime")).ToList();
+                    var session = db.WSCSession.Where(z => (z.WSCSessionData.FirstOrDefault().APIKey == "IsConnected" || z.WSCSessionData.FirstOrDefault().APIKey == "ReleaseBlockedTime")).ToList();
                     var channelsObj = db.SCChannels;
                     foreach (var se in session)
                     {
@@ -63,20 +106,21 @@ namespace LP.WSC.WindowsHost
                         {
                             string DeviceId = string.Empty;
                             string RegId = string.Empty;
-                            DeviceId = db.WSCAPISession.FirstOrDefault(z => z.WSCAPISessionID == se.WSCAPISessionID && z.APIKey == "DeviceID")?.APIValue;
-                            RegId = db.WSCAPISession.FirstOrDefault(z => z.WSCAPISessionID == se.WSCAPISessionID && z.APIKey == "RegId")?.APIValue;
-                            var userSessions_Channels = db.WSCAPISession.FirstOrDefault(z => z.WSCAPISessionID == se.WSCAPISessionID && z.APIKey == "ChannelID");
+                            DeviceId = db.WSCSession.FirstOrDefault(z => z.WSCAPISessionID == se.WSCAPISessionID).WSCSessionData.FirstOrDefault(x => x.APIKey == "DeviceID").APIValue;
+                            RegId = db.WSCSession.FirstOrDefault(z => z.WSCAPISessionID == se.WSCAPISessionID).WSCSessionData.FirstOrDefault(x => x.APIKey == "RegId").APIValue;
+                            
+                            var userSessions_Channels = db.WSCSession.FirstOrDefault(z => z.WSCAPISessionID == se.WSCAPISessionID).WSCSessionData.FirstOrDefault(x => x.APIKey == "ChannelID");
                             if (userSessions_Channels == null)
                             {
 
-                                LogOut(DeviceId, RegId, LoginId,se);
+                                LogOut(DeviceId, RegId, LoginId, se);
                             }
                             else
                             {
                                 var channel = channelsObj.Where(z => z.ID.Trim().ToLower() == userSessions_Channels.APIValue.Trim().ToLower()).FirstOrDefault();
                                 if (se.CreationDate.Value.AddMinutes(Convert.ToInt32(channel.LoginIDTimeOut)) < DateTime.Now)
                                 {
-                                    LogOut(DeviceId, RegId, LoginId,se);
+                                    LogOut(DeviceId, RegId, LoginId, se);
                                 }
                             }
                         }
@@ -111,7 +155,7 @@ namespace LP.WSC.WindowsHost
             return string.Empty;
         }
 
-        private void LogOut(string DeviceId,string RegId,string LoginId,WSCAPISession WSCAPISession)
+        private void LogOut(string DeviceId, string RegId, string LoginId, WSCSession WSCAPISession)
         {
             IRestResponse response = null;
             RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseURL"]);
@@ -120,7 +164,7 @@ namespace LP.WSC.WindowsHost
             request.AddHeader("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
             request.AddHeader("UserIP", "10.10.10.10");
             request.AddHeader("ChannelID", "Web");
-            request.AddHeader("LoginId",LoginId);
+            request.AddHeader("LoginId", LoginId);
             request.AddParameter("sessionId", WSCAPISession.WSCAPISessionID);
             response = client.Execute(request);
             if (response.IsSuccessful)

@@ -341,6 +341,10 @@
         <EntityTypeShape EntityType="WSCModel.UserSelectedPlan" Width="1.5" PointX="5.25" PointY="17.5" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedPlan_ServicePayment" />
         <EntityTypeShape EntityType="WSCModel.AbsherDetails" Width="1.5" PointX="29.375" PointY="10.75" />
+        <EntityTypeShape EntityType="WSCModel.WSCSession" Width="1.5" PointX="29.375" PointY="13.875" />
+        <EntityTypeShape EntityType="WSCModel.WSCSessionData" Width="1.5" PointX="31.625" PointY="14" />
+        <AssociationConnector Association="WSCModel.FK_WSCSession_WSCSession" />
+        <AssociationConnector Association="WSCModel.FK_WSCSessionData_WSCSessionData" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

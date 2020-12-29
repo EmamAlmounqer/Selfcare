@@ -48,20 +48,24 @@ namespace LP.WSC.Core.SessionsManagement
 
         public static bool ClearSessionsDB(string SessionID)
         {
-            //using (WSCEntities db = new WSCEntities())
-            //{
-            //    var sessionOut = db.WSCAPISession.Where(z => z.WSCAPISessionID == SessionID).ToList();
-            //    foreach (var seOut in sessionOut)
-            //    {
-            //        db.WSCAPISession.Remove(seOut);
-            //    }
-            //    db.SaveChanges();
-            //}
+            //-------------------New Table-----------------------------------
             using (WSCEntities db = new WSCEntities())
             {
-                db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCAPISession]  where WSCAPISessionID='" + SessionID.ToString() + "'");
-                db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCAPISession]  where WSCAPISessionID='" + SessionID.ToString() + "'");
+                var sessionOut = db.WSCSession.FirstOrDefault(z => z.WSCAPISessionID == SessionID);
+                foreach (var seOut in sessionOut.WSCSessionData)
+                {
+                    db.WSCSessionData.Remove(seOut);
+                }
+                db.WSCSession.Remove(sessionOut);
+                db.SaveChanges();
             }
+            //------------------------------------------------
+            //---------------Old Table
+            //using (WSCEntities db = new WSCEntities())
+            //{
+            //    db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCAPISession]  where WSCAPISessionID='" + SessionID.ToString() + "'");
+            //    db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCAPISession]  where WSCAPISessionID='" + SessionID.ToString() + "'");
+            //}
             return true;
         }
 
@@ -85,14 +89,24 @@ namespace LP.WSC.Core.SessionsManagement
 
             using (WSCEntities db = new WSCEntities())
             {
+                //-------------Old Table ----------------------
+                //var list = db.WSCAPISession.Where(z => z.APIValue == Email && z.WSCAPISessionID != SessionID).Select(si => si.WSCAPISessionID).ToList();
 
-                var list = db.WSCAPISession.Where(z => z.APIValue == Email && z.WSCAPISessionID != SessionID).Select(si => si.WSCAPISessionID).ToList();
+                //foreach (var seOut in list)
+                //{
+
+                //    LogOutSession(seOut);
+                //}
+
+                //-----------------New Table -----------
+                var list = db.WSCSession.Where(z => z.WSCSessionData.FirstOrDefault().APIValue == Email && z.WSCAPISessionID != SessionID).Select(si => si.WSCAPISessionID).ToList();
 
                 foreach (var seOut in list)
                 {
 
                     LogOutSession(seOut);
                 }
+                //-------------------------------------------------------
 
             }
             return true;
@@ -134,12 +148,36 @@ namespace LP.WSC.Core.SessionsManagement
 
         public static bool ClearAllDbSessionsESB(WSCEntities db, string email)
         {
+            //--------------Old Table----------------------
+            //try
+            //{
+            //    var list = db.WSCAPISession.Where(z => z.APIValue == email && z.APIKey == "Email").Select(si => si.WSCAPISessionID).ToList();
+            //    foreach (var seOut in list)
+            //    {
+            //        db.Database.ExecuteSqlCommand("delete from [WSCAPISession]  where WSCAPISessionID='" + seOut + "'");
+
+
+            //    }
+            //    return true;
+            //}
+            //catch (Exception ex)
+            //{
+            //    LP.WSC.Core.Logs.Logs.ESBErrorLogs("TerminationAccount-CallBackService-ClearAllDbSessionsESB", "Email:" + email);
+            //    return true;
+            //}
+            //--------------------------------------
+
+            //--------------New Table------------------------
             try
             {
-                var list = db.WSCAPISession.Where(z => z.APIValue == email && z.APIKey == "Email").Select(si => si.WSCAPISessionID).ToList();
+                var list = db.WSCSession.Where(z => z.WSCSessionData.FirstOrDefault().APIValue == email && z.WSCSessionData.FirstOrDefault().APIKey == "Email")/*.Select(si => si.WSCAPISessionID)*/.ToList();
                 foreach (var seOut in list)
                 {
-                    db.Database.ExecuteSqlCommand("delete from [WSCAPISession]  where WSCAPISessionID='" + seOut + "'");
+
+                    db.Database.ExecuteSqlCommand("delete from [WSCSessionData]  where SessionID='" + seOut.ID + "'");
+                    db.Database.ExecuteSqlCommand("delete from [WSCSession]  where WSCAPISessionID='" + seOut.WSCAPISessionID + "'");
+
+
                 }
                 return true;
             }
@@ -148,6 +186,8 @@ namespace LP.WSC.Core.SessionsManagement
                 LP.WSC.Core.Logs.Logs.ESBErrorLogs("TerminationAccount-CallBackService-ClearAllDbSessionsESB", "Email:" + email);
                 return true;
             }
+
+            //---------------------------------------------
         }
     }
 }

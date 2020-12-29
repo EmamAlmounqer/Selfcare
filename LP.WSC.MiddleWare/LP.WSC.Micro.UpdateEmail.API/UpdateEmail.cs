@@ -380,12 +380,24 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         string CurrentsessionID = ClientContext.APISessionId();
                         System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(currentEmail, CurrentsessionID));
 
+                        //-----------------------Old Table ---------------------------
                         var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == currentEmail) && z.WSCAPISessionID == CurrentsessionID);
                         if (currentSession != null)
                         {
                             currentSession.APIValue = updateEmailRequest.NewEmail;
                         }
                         db.SaveChanges();
+                        //---------------------- ---------------------------
+                        //-------------New Table ---------------------
+
+                        var currentSessionNew = db.WSCSession.OrderByDescending(p => p.ID).FirstOrDefault(z => /*z.APIKey == "Email" && (z.APIValue == currentEmail) &&*/ z.WSCAPISessionID == CurrentsessionID);
+                        if (currentSessionNew != null)
+                        {
+                            currentSessionNew.WSCSessionData.FirstOrDefault(x=>x.APIKey== "Email").APIValue = updateEmailRequest.NewEmail;
+                        }
+                        db.SaveChanges();
+
+                        //---------------------------------------------
 
                         #endregion ---------Update email in TaxInvoiceSystem DB----------
 
@@ -741,14 +753,22 @@ namespace LP.WSC.Micro.UpdateEmail.API
                             }
                             string CurrentsessionID = ClientContext.APISessionId();
                             System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(CurrentEmail, CurrentsessionID));
-
+                            //------------------------------Old Table------------------------------
                             var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == CurrentEmail) && z.WSCAPISessionID == CurrentsessionID);
                             if (currentSession != null)
                             {
                                 currentSession.APIValue = newEmail;
                             }
                             db.SaveChanges();
-
+                            //------------------------------------------------------------
+                            //-------------------------New Table-----------------------------------
+                            var currentSessionNew = db.WSCSession.OrderByDescending(p => p.ID).FirstOrDefault(z => /*z.APIKey == "Email" && (z.APIValue == currentEmail) &&*/ z.WSCAPISessionID == CurrentsessionID);
+                            if (currentSessionNew != null)
+                            {
+                                currentSessionNew.WSCSessionData.FirstOrDefault(x => x.APIKey == "Email").APIValue = newEmail;
+                            }
+                            db.SaveChanges();
+                            //------------------------------------------------------------
                             #endregion ---------Update email in selfCare DB ---------
                             #region ---------Update email in NE----------
                             NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();

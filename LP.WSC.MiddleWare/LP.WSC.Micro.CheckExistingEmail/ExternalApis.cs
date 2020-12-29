@@ -5022,14 +5022,20 @@ namespace LP.WSC.Micro.ExternalApis
                         }
                         string CurrentsessionID = ClientContext.APISessionId();
                         CommonSession.ClearSessionsDBExceptSessionID(OldEmail, CurrentsessionID);
-
+                        //--------------------Old Table--------------
                         var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == OldEmail) && z.WSCAPISessionID == CurrentsessionID);
                         if (currentSession != null)
                         {
                             currentSession.APIValue = NewEmail;
                         }
                         db.SaveChanges();
-
+                        //--------------------New Table--------------
+                        var currentSessionNew = db.WSCSession.OrderByDescending(p => p.ID).FirstOrDefault(z => /*z.APIKey == "Email" && (z.APIValue == currentEmail) &&*/ z.WSCAPISessionID == CurrentsessionID);
+                        if (currentSessionNew != null)
+                        {
+                            currentSessionNew.WSCSessionData.FirstOrDefault(x => x.APIKey == "Email").APIValue = NewEmail;
+                        }
+                        db.SaveChanges();
                         #endregion ---------Update email in TaxInvoiceSystem DB----------
                     }
                     else

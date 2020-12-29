@@ -818,6 +818,12 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>WSCModel.edmx</DependentUpon>
     </Compile>
+    <Compile Include="WSCSession.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="WSCSessionData.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="_DWHStagingData.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

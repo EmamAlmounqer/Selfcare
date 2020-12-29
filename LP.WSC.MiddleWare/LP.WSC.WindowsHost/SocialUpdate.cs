@@ -141,23 +141,45 @@ namespace LP.WSC.WindowsHost
        
         private static void LogoutUser(WSCEntities db, RegistrationLoginProvider regLoginProviderItem)
         {
+            
             PostEventData postEventData = new PostEventData();
             string RegId = (string)CallContext.GetData("RegId");
             string DeviceId = (string)CallContext.GetData("RegId");
-            var userSession = db.WSCAPISession.FirstOrDefault(z => z.APIValue == regLoginProviderItem.RegId.ToString() && z.APIKey == "RegId");
 
-            if (userSession != null)
+            //-------------old Table---------------
+            //var userSession = db.WSCAPISession.FirstOrDefault(z => z.APIValue == regLoginProviderItem.RegId.ToString() && z.APIKey == "RegId");
+
+            //if (userSession != null)
+            //{
+
+            //    var SocialL = db.WSCAPISession.FirstOrDefault(z => z.WSCAPISessionID == userSession.WSCAPISessionID);
+            //    if (SocialL.APIValue == "True" && SocialL.APIKey == "IsSocialLogin")
+            //    {
+            //        string LoginId = string.Empty;
+            //        LoginId= Connect();
+            //        LogOut(LoginId, userSession);
+                    
+            //    }
+            //}
+            //-------------old Table---------------
+
+            //------------New Table--------------
+            var userSessionD= db.WSCSessionData.FirstOrDefault(z => z.APIValue == regLoginProviderItem.RegId.ToString() && z.APIKey == "RegId");
+            var userSessionNew = db.WSCSession.FirstOrDefault(z => z.ID== userSessionD.SessionID);
+            if (userSessionD != null)
             {
 
-                var SocialL = db.WSCAPISession.FirstOrDefault(z => z.WSCAPISessionID == userSession.WSCAPISessionID);
-                if (SocialL.APIValue == "True" && SocialL.APIKey == "IsSocialLogin")
+                var SocialL = db.WSCSession.FirstOrDefault(z => z.WSCAPISessionID == userSessionNew.WSCAPISessionID);
+                if (SocialL.WSCSessionData.FirstOrDefault(x => x.APIValue == "True") != null && SocialL.WSCSessionData.FirstOrDefault(x => x.APIKey == "IsSocialLogin") != null)
                 {
                     string LoginId = string.Empty;
-                    LoginId= Connect();
-                    LogOut(LoginId, userSession);
-                    
+                    LoginId = Connect();
+                    LogOut(LoginId, userSessionNew);
+
                 }
             }
+
+
         }
 
         private static string Connect()
@@ -180,7 +202,7 @@ namespace LP.WSC.WindowsHost
             return string.Empty;
         }
 
-        private static void LogOut(string LoginId, WSCAPISession WSCAPISession)
+        private static void LogOut(string LoginId, WSCSession WSCAPISession)
         {
             IRestResponse response = null;
             RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseURL"]);

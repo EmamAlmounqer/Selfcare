@@ -788,6 +788,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     {
                                         subscriptionPlan.NextRenew = new List<PurchasablePlan>();
                                         PurchasablePlan ObjPurchasablePlan = new PurchasablePlan();
+                                        subscriptionPlan.IsNextRenewalPlanSameToCurrent = true;
                                         subscriptionPlan.NextRenew.Add(ObjPurchasablePlan);
                                     }
 
@@ -798,6 +799,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     if (currents.IsHibernateRequested || subscriptionPlan?.NextRenew == null)
                                     {
                                         subscriptionPlan.NextRenew = new List<PurchasablePlan>();
+                                        subscriptionPlan.IsNextRenewalPlanSameToCurrent = true;
                                         PurchasablePlan ObjPurchasablePlan = new PurchasablePlan();
 
                                     }

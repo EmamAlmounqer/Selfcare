@@ -11,7 +11,7 @@
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="RegID" Type="int" Nullable="false" />
-          <Property Name="Token" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Token" Type="nvarchar" MaxLength="4000" Nullable="false" />
           <Property Name="ExpiryTime" Type="datetime" Nullable="false" />
           <Property Name="IsValid" Type="bit" Nullable="false" />
         </EntityType>
@@ -2427,6 +2427,23 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="ChannelID" Type="nvarchar" MaxLength="50" />
           <Property Name="CreationDate" Type="datetime" />
         </EntityType>
+        <EntityType Name="WSCSession">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CreationDate" Type="datetime" />
+          <Property Name="WSCAPISessionID" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="WSCSessionData">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="APIKey" Type="nvarchar" MaxLength="100" />
+          <Property Name="APIValue" Type="nvarchar" MaxLength="500" />
+          <Property Name="SessionID" Type="int" Nullable="false" />
+        </EntityType>
         <Association Name="FK_Access_AccessType">
           <End Role="AccessType" Type="Self.AccessType" Multiplicity="1" />
           <End Role="Access" Type="Self.Access" Multiplicity="*" />
@@ -3807,6 +3824,30 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_WSCSession_WSCSession">
+          <End Role="WSCSession" Type="Self.WSCSession" Multiplicity="1" />
+          <End Role="WSCSession1" Type="Self.WSCSession" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="WSCSession">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WSCSession1">
+              <PropertyRef Name="ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WSCSessionData_WSCSessionData">
+          <End Role="WSCSession" Type="Self.WSCSession" Multiplicity="1" />
+          <End Role="WSCSessionData" Type="Self.WSCSessionData" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="WSCSession">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WSCSessionData">
+              <PropertyRef Name="SessionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="WSCModelStoreContainer">
           <EntitySet Name="AbsherDetails" EntityType="Self.AbsherDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Access" EntityType="Self.Access" Schema="dbo" store:Type="Tables" />
@@ -4002,6 +4043,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="WSCAPIRoles" EntityType="Self.WSCAPIRoles" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="WSCAPISession" EntityType="Self.WSCAPISession" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="WSCAPIUsers" EntityType="Self.WSCAPIUsers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WSCSession" EntityType="Self.WSCSession" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="WSCSessionData" EntityType="Self.WSCSessionData" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AccessTypeOptions" EntityType="Self.AccessTypeOptions" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [AccessTypeOptions].[AccessTypeID] AS [AccessTypeID], 
@@ -4576,6 +4619,14 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_WSCAPIUsers_SCChannels" Association="Self.FK_WSCAPIUsers_SCChannels">
             <End Role="SCChannels" EntitySet="SCChannels" />
             <End Role="WSCAPIUsers" EntitySet="WSCAPIUsers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WSCSession_WSCSession" Association="Self.FK_WSCSession_WSCSession">
+            <End Role="WSCSession" EntitySet="WSCSession" />
+            <End Role="WSCSession1" EntitySet="WSCSession" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WSCSessionData_WSCSessionData" Association="Self.FK_WSCSessionData_WSCSessionData">
+            <End Role="WSCSession" EntitySet="WSCSession" />
+            <End Role="WSCSessionData" EntitySet="WSCSessionData" />
           </AssociationSet>
         </EntityContainer>
       </Schema></edmx:StorageModels>
@@ -5282,6 +5333,16 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="UserSelectedPlan" EntitySet="UserSelectedPlan" />
           </AssociationSet>
           <EntitySet Name="CustomerContactInfo" EntityType="WSCModel.CustomerContactInfo" />
+          <EntitySet Name="WSCSession" EntityType="WSCModel.WSCSession" />
+          <EntitySet Name="WSCSessionData" EntityType="WSCModel.WSCSessionData" />
+          <AssociationSet Name="FK_WSCSession_WSCSession" Association="WSCModel.FK_WSCSession_WSCSession">
+            <End Role="WSCSession" EntitySet="WSCSession" />
+            <End Role="WSCSession1" EntitySet="WSCSession" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WSCSessionData_WSCSessionData" Association="WSCModel.FK_WSCSessionData_WSCSessionData">
+            <End Role="WSCSession" EntitySet="WSCSession" />
+            <End Role="WSCSessionData" EntitySet="WSCSessionData" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -5289,7 +5350,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="RegID" Type="Int32" Nullable="false" />
-          <Property Name="Token" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Token" Type="String" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="true" />
           <Property Name="ExpiryTime" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="IsValid" Type="Boolean" Nullable="false" />
         </EntityType>
@@ -9386,6 +9447,51 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="SubmitTime" Type="DateTime" Precision="3" />
         </EntityType>
+        <EntityType Name="WSCSession">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CreationDate" Type="DateTime" Precision="3" />
+          <Property Name="WSCAPISessionID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="WSCSession1" Relationship="WSCModel.FK_WSCSession_WSCSession" FromRole="WSCSession" ToRole="WSCSession1" />
+          <NavigationProperty Name="WSCSession2" Relationship="WSCModel.FK_WSCSession_WSCSession" FromRole="WSCSession1" ToRole="WSCSession" />
+          <NavigationProperty Name="WSCSessionData" Relationship="WSCModel.FK_WSCSessionData_WSCSessionData" FromRole="WSCSession" ToRole="WSCSessionData" />
+        </EntityType>
+        <EntityType Name="WSCSessionData">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="APIKey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="APIValue" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="SessionID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="WSCSession" Relationship="WSCModel.FK_WSCSessionData_WSCSessionData" FromRole="WSCSessionData" ToRole="WSCSession" />
+        </EntityType>
+        <Association Name="FK_WSCSession_WSCSession">
+          <End Type="WSCModel.WSCSession" Role="WSCSession" Multiplicity="1" />
+          <End Type="WSCModel.WSCSession" Role="WSCSession1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="WSCSession">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WSCSession1">
+              <PropertyRef Name="ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WSCSessionData_WSCSessionData">
+          <End Type="WSCModel.WSCSession" Role="WSCSession" Multiplicity="1" />
+          <End Type="WSCModel.WSCSessionData" Role="WSCSessionData" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="WSCSession">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WSCSessionData">
+              <PropertyRef Name="SessionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -11967,6 +12073,25 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="ContactNumber" ColumnName="ContactNumber" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WSCSession">
+            <EntityTypeMapping TypeName="WSCModel.WSCSession">
+              <MappingFragment StoreEntitySet="WSCSession">
+                <ScalarProperty Name="WSCAPISessionID" ColumnName="WSCAPISessionID" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WSCSessionData">
+            <EntityTypeMapping TypeName="WSCModel.WSCSessionData">
+              <MappingFragment StoreEntitySet="WSCSessionData">
+                <ScalarProperty Name="SessionID" ColumnName="SessionID" />
+                <ScalarProperty Name="APIValue" ColumnName="APIValue" />
+                <ScalarProperty Name="APIKey" ColumnName="APIKey" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
