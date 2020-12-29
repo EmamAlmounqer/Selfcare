@@ -1537,7 +1537,7 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
             <PropertyRef Name="id" />
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Value" Type="int" />
+          <Property Name="Value"  Type="decimal" Precision="18" Scale="2" />
           <Property Name="AutoTopUpInPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
           <Property Name="AutoTopUpOutPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
           <Property Name="OneOffTopUpInPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
@@ -5490,6 +5490,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="DeliveryRequest" Relationship="WSCModel.FK_DeliveryRequest_Booked_Numbers" FromRole="Booked_Numbers" ToRole="DeliveryRequest" />
           <Property Name="SimReplacementId" Type="Int32" />
           <NavigationProperty Name="SimReplacement" Relationship="WSCModel.FK_Booked_Numbers_SimReplacement" FromRole="Booked_Numbers" ToRole="SimReplacement" />
+          <Property Name="ActivationState" Type="Int32" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -9298,7 +9299,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <PropertyRef Name="id" />
           </Key>
           <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Value" Type="Int32" />
+          <Property Name="Value" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="AutoTopUpInPeriodPromotion" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="AutoTopUpOutPeriodPromotion" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="OneOffTopUpInPeriodPromotion" Type="Decimal" Precision="18" Scale="2" />
@@ -9526,6 +9527,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="Booked_Numbers">
             <EntityTypeMapping TypeName="WSCModel.Booked_Numbers">
               <MappingFragment StoreEntitySet="Booked_Numbers">
+                <ScalarProperty Name="ActivationState" ColumnName="ActivationState" />
                 <ScalarProperty Name="SimReplacementId" ColumnName="SimReplacementId" />
                 <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
                 <ScalarProperty Name="DeliveryRequestId" ColumnName="DeliveryRequestId" />

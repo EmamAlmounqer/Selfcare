@@ -1366,7 +1366,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
                                 new denomination
                                 {
-                                    Value = PromotionDenomination.Value ?? 0,
+                                    Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
                                     BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
                                    
                                     WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ?Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance):0
@@ -1384,7 +1384,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         OneOffDenomination =
                             new denomination
                             {
-                                Value = PromotionDenomination.Value ?? 0,
+                                Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
                                 BonusPercentage = _evaluatePromotionOneOff.BonusPercentage,
                                 WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
                             };
@@ -1401,7 +1401,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
                                     new denomination
                                     {
-                                        Value = PromotionDenomination.Value ?? 0,
+                                        Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
                                         BonusPercentage = 0,
                                         WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
                                     };
@@ -1412,7 +1412,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         OneOffDenomination =
                             new denomination
                             {
-                                Value = PromotionDenomination.Value ?? 0,
+                                Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
                                 BonusPercentage = 0,
                                 WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
                             };
