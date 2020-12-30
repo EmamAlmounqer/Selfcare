@@ -4491,7 +4491,18 @@ namespace LP.WSC.Core.Utilites
 
             return intList;
         }
+        public static List<double> ToDoubleList(this String str)
+        {
+            string[] strList = str.Split(',');
+            List<double> intList = new List<double>();
 
+            for (int i = 0; i < strList.Length; i++)
+            {
+                intList.Add(double.Parse(strList[i].Trim()));
+            }
+
+            return intList;
+        }
 
         public static List<string> ToStringList(this String str)
         {

@@ -34,7 +34,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         private DateTime WalletPromotionStartDate = Convert.ToDateTime(System.Configuration.ConfigurationManager.AppSettings["WalletPromotionStartDate"]);
 
         private decimal AutoTopUpBonusPercentage = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["AutoTop-upBonusPercentage"]);
-        
+        private string ThresholdsAutoTopUpValue = System.Configuration.ConfigurationManager.AppSettings["ThresholdsAutoTopUpValue"];
 
 
 
@@ -66,7 +66,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 {
                     MSISDN = COUNTRY_CODE + MSISDN;
                 }
-
+                var ThresholdValue = ThresholdsAutoTopUpValue.ToDoubleList();
                 var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 if (Booked_Numbers != null)
                 {
@@ -112,6 +112,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
                             GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
                             GetAutoRechargeDetailsResponseObj.isBonusSet = _evaluatePromotion.IsAllowed;
+                            GetAutoRechargeDetailsResponseObj.ThresholdsAutoTopUp = ThresholdValue;
 
                         }
                         else
@@ -125,6 +126,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
                             GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
                             GetAutoRechargeDetailsResponseObj.isBonusSet = false;
+                            GetAutoRechargeDetailsResponseObj.ThresholdsAutoTopUp = ThresholdValue;
                         }
                     }
                     else
@@ -136,6 +138,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
                         GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
                         GetAutoRechargeDetailsResponseObj.isBonusSet = false;
+                        GetAutoRechargeDetailsResponseObj.ThresholdsAutoTopUp = ThresholdValue;
                         return GetAutoRechargeDetailsResponseObj;
                     }
                 }
@@ -1359,8 +1362,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 {
                     if (PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value && PromotionDenomination.EnableMinimumThresholdBalance == true)
                     {
-                        if (PromotionDenomination.Value > 50 || PromotionDenomination.Value == 10)
-                        {
+                        //if (PromotionDenomination.Value > 50 || PromotionDenomination.Value == 10)
+                        //{
 
                             AutoTopUpListDenomination =
 
@@ -1378,7 +1381,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
 
                             Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
-                        }
+                        //}
 
 
                         OneOffDenomination =
@@ -1395,8 +1398,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     }
                     else
                     {
-                        if (PromotionDenomination.Value > 50 || PromotionDenomination.Value==10)
-                        {
+                        //if (PromotionDenomination.Value > 50 || PromotionDenomination.Value==10)
+                        //{
                             AutoTopUpListDenomination =
 
                                     new denomination
@@ -1407,7 +1410,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     };
 
                             Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
-                        }
+                        //}
 
                         OneOffDenomination =
                             new denomination

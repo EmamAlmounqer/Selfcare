@@ -40,6 +40,9 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
         public bool isBonusSet { set; get; }
         [DataMember]
         public int BonusThresholdValue { set; get; }
+        [DataMember]
+        public List<double> ThresholdsAutoTopUp { set; get; }
+
     }
 
     [Serializable]
