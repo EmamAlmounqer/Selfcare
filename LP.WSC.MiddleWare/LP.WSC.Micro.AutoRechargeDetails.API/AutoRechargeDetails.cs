@@ -282,8 +282,15 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             {
 
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                // ------------------------Old Table-------------- -
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //------------------------  ---------------
+                //-------------------New Table--------------------
+                // string FatherRegid = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.WSCSessionData.FirstOrDefault().APIKey == "RegId").WSCSessionData.FirstOrDefault().APIValue;
+                ////------------------------  ---------------
+
+                //int FatherRegidInt = int.Parse(FatherRegid);
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => (x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1) || (x.BookedNumber == MSISDN && x.ReservationStatus == 1));
                 int RegId = (int)RegIdForMSISDN.RegId;
                 if (RegIdForMSISDN == null)
@@ -447,8 +454,14 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             {
 
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                 // ------------------------Old Table-------------- -
+                 //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                 //------------------------  ---------------
+                 //-------------------New Table--------------------
+                 //string FatherRegid = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.WSCSessionData.FirstOrDefault().APIKey == "RegId").WSCSessionData.FirstOrDefault().APIValue;
+                //------------------------  ---------------
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                //int FatherRegidInt = int.Parse(FatherRegid);
                 var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => (x.BookedNumber == MSISDN && x.ReservationStatus == 3) && x.BookingStatus == 1 || (x.BookedNumber == MSISDN && x.ReservationStatus == 1));
                 int RegId = (int)RegIdForMSISDN.RegId;
                 if (RegIdForMSISDN == null)

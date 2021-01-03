@@ -133,8 +133,9 @@ namespace LP.WSC.Micro.CheckEligibility.API
                 {
                     if (UserSessionId != null)
                     {
-                        string UserRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == UserSessionId && x.APIKey == "RegId").APIValue;
-                        int UserRegidInt = int.Parse(UserRegid);
+                        //string UserRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == UserSessionId && x.APIKey == "RegId").APIValue;
+                        //int UserRegidInt = int.Parse(UserRegid);
+                        int UserRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                         Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == UserRegidInt);
                         if (UserRegistration.CustomerEligibililty == null)
                         {

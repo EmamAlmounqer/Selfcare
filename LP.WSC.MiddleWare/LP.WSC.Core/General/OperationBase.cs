@@ -332,7 +332,7 @@ namespace LP.WSC.Core.General
 
                     var Sessions = db.WSCSession.Include("WSCSessionData").FirstOrDefault(z => z.WSCAPISessionID == APISessionId);
 
-                    if (Sessions != null)
+                    if (Sessions == null)
                         NotValidSessionId = true;
 
                     foreach (var se in Sessions.WSCSessionData)
@@ -626,8 +626,8 @@ namespace LP.WSC.Core.General
                 try
                 {
                     string APISessionId = ClientContext.APISessionId();
-                    var session = db.WSCSession.Where(z => z.WSCAPISessionID == APISessionId && z.WSCSessionData.FirstOrDefault().APIKey == "IsConnected").FirstOrDefault();
-                    if (session != null)
+                    var session = db.WSCSession.Include("WSCSessionData").Where(z => z.WSCAPISessionID == APISessionId).FirstOrDefault();/* && z.WSCSessionData.FirstOrDefault().APIKey == "IsConnected").FirstOrDefault();*/
+                    if (session != null && session.WSCSessionData.FirstOrDefault(x=>x.APIKey== "IsConnected")!=null)
                     {
                         session.CreationDate = DateTime.Now;
                         db.SaveChanges();

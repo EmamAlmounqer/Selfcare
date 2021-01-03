@@ -82,8 +82,14 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 ResultCode resultCode = new ResultCode();
                 List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                //------------------------Old Table---------------
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //------------------------  ---------------
+                //-------------------New Table--------------------
+                //string FatherRegid = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.WSCSessionData.FirstOrDefault().APIKey == "RegId").WSCSessionData.FirstOrDefault().APIValue;
+                //------------------------  ---------------
+                // int FatherRegidInt = int.Parse(FatherRegid);
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
                 if (user.ID == FatherRegidInt || access != null)
                 {
@@ -697,8 +703,14 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 ResultCode resultCode = new ResultCode();
                 List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                //------------------------Old Table---------------
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //------------------------  ---------------
+                //-------------------New Table--------------------
+                //string FatherRegid = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.WSCSessionData.FirstOrDefault().APIKey == "RegId").WSCSessionData.FirstOrDefault().APIValue;
+                ////------------------------  ---------------
+                //int FatherRegidInt = int.Parse(FatherRegid);
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
                 if (user.ID == FatherRegidInt || access != null)
                 {
@@ -1543,8 +1555,14 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 ResultCode resultCode = new ResultCode();
                 List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                //------------------------Old Table---------------
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //------------------------  ---------------
+                //-------------------New Table--------------------
+                //string FatherRegid = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.WSCSessionData.FirstOrDefault().APIKey == "RegId").WSCSessionData.FirstOrDefault().APIValue;
+                ////------------------------  ---------------
+                //int FatherRegidInt = int.Parse(FatherRegid);
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
                 if (user.ID == FatherRegidInt || access != null)
                 {
@@ -1658,8 +1676,14 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 ResultCode resultCode = new ResultCode();
                 List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                //------------------------Old Table---------------
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //------------------------  ---------------
+                //-------------------New Table--------------------
+                //string FatherRegid = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.WSCSessionData.FirstOrDefault().APIKey == "RegId").WSCSessionData.FirstOrDefault().APIValue;
+                ////------------------------  ---------------
+                //int FatherRegidInt = int.Parse(FatherRegid);
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
                 if (user.ID == FatherRegidInt || access != null)
                 {

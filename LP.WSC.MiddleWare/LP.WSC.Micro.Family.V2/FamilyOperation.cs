@@ -128,8 +128,9 @@ namespace LP.WSC.Micro.Family.V2
 
 
                     string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                    string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                    int FatherRegidInt = int.Parse(FatherRegid);
+                    //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                    //int FatherRegidInt = int.Parse(FatherRegid);
+                    int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                     var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
                     var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == FatherRegidInt && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                     var checkEmail = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
@@ -511,8 +512,9 @@ namespace LP.WSC.Micro.Family.V2
                 try
                 {
                     string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                    string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                    int FatherRegidInt = int.Parse(FatherRegid);
+                    //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                    //int FatherRegidInt = int.Parse(FatherRegid);
+                    int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                     string OldMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.RegId == FatherRegidInt && x.IsPrimary == true).BookedNumber;
                     var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
                     var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
@@ -583,8 +585,9 @@ namespace LP.WSC.Micro.Family.V2
                 try
                 {
                     string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                    string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                    int FatherRegidInt = int.Parse(FatherRegid);
+                    //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                    //int FatherRegidInt = int.Parse(FatherRegid);
+                    int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                     var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.Email == Email);
 
                     if (bookedNumberId != null)
@@ -668,8 +671,9 @@ namespace LP.WSC.Micro.Family.V2
                         msisdn1 = msisdn;
                     }
                     string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                    string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                    int FatherRegidInt = int.Parse(FatherRegid);
+                    //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                    //int FatherRegidInt = int.Parse(FatherRegid);
+                    int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
 
                     var userEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == msisdn1 && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                     if (userEmail != null)

@@ -52,11 +52,17 @@ namespace LP.WSC.Micro.Login.API
         public booleanResult LogOutSessionNotification(string sessionId)
         {
             booleanResult result = new booleanResult();
-            WSCAPISession userSessions = null;
+            //WSCAPISession userSessions = null;
+             WSCSession userSessions = null;
             string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id");//WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
             using (WSCEntities db = new WSCEntities())
             {
-                userSessions = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId");
+                //-----------Old Table------------------
+               // userSessions = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId");
+                //---------------------------------------
+                //----------New Table------------------
+                userSessions = db.WSCSession.Include("WSCSessionData").FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(y=>y.APIKey == "RegId")!=null);
+                //---------------------------------------
             }
             CommonSession.ClearSessionsDB(sessionId);
             ClientContext.ClearSession(sessionId);
@@ -64,7 +70,13 @@ namespace LP.WSC.Micro.Login.API
             result.Response = validationMsg[ResponseCode.Success].Result;
             if (DeviceId != null && userSessions != null)
             {
-                CommonUtilites.UpdateNotification(Convert.ToInt32(userSessions.APIValue), DeviceId, "LogOut", lang: (string)HttpClientContext.Get("Lang"));
+                //-----------Old Table------------------
+                //CommonUtilites.UpdateNotification(Convert.ToInt32(userSessions.APIValue), DeviceId, "LogOut", lang: (string)HttpClientContext.Get("Lang"));
+                //---------------------------------------
+                //----------New Table------------------
+                CommonUtilites.UpdateNotification(Convert.ToInt32(userSessions.WSCSessionData.FirstOrDefault().APIValue), DeviceId, "LogOut", lang: (string)HttpClientContext.Get("Lang"));
+                //---------------------------------------
+
             }
             return result;
         }
@@ -74,7 +86,7 @@ namespace LP.WSC.Micro.Login.API
             string ChannelID = HttpClientContext.Get("ChannelID");
             using (WSCEntities db = new WSCEntities())
             {
-                string userRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId")?.APIValue;
+                string userRegid = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(c=>c.APIKey == "RegId")!=null)? .WSCSessionData.FirstOrDefault().APIValue;
                 if (userRegid != null)
                 {
 
@@ -1619,7 +1631,7 @@ namespace LP.WSC.Micro.Login.API
                 logindata.SessionID = NewSessionId;
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 //TO:DO Concurrent-Sessions should be 1 and valid for 1 hour
-                var ConcurrentSessions = /*Task.Run(() => */CommonSession.CheckConcurrentSessions(ClientContext.Instance["RegId"], ClientContext.Instance["ChannelID"] ?? "Web")/*)*/;
+                var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(ClientContext.Instance["RegId"], ClientContext.Instance["ChannelID"] ?? "Web"));
                 //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
                 ClientContext.Instance.Add("IsLogin", "True");
                 ClientContext.Instance.Add("IsConnected", "True");

@@ -54,8 +54,9 @@ namespace LP.WSC.Micro.Family
                     if (response.IsSuccessful == true)
                     {
                         FatherSession = (string)HttpClientContext.Get("APISessionId");
-                        string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSession && x.APIKey == "RegId").APIValue;
-                        FatherRegidInt = int.Parse(FatherRegid);
+                        //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSession && x.APIKey == "RegId").APIValue;
+                        //FatherRegidInt = int.Parse(FatherRegid);
+                        FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                         var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
                         var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == FatherRegidInt && x.ReservationStatus == (int)ReservationType.commit);
                        // var booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == _bookingCode).OrderByDescending(x => x.ID).FirstOrDefault();

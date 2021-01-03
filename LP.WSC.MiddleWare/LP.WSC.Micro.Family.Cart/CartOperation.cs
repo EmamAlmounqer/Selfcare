@@ -27,8 +27,9 @@ namespace LP.WSC.Micro.Family.Cart
 
                     Cart CartObj = new Cart();
                     string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                    string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                    int FatherRegidInt = int.Parse(FatherRegid);
+                    //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                    //int FatherRegidInt = int.Parse(FatherRegid);
+                    int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                     var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
 
                     List<FamilySimCard> details = new List<FamilySimCard>();

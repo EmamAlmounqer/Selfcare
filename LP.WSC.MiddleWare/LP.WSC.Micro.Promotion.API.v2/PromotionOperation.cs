@@ -137,6 +137,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
             using (WSCEntities db = new WSCEntities())
             {
+                PromoForLater UserPromoDetails = null;
                 Booked_Numbers BookedNumberDetails;
                 if (ClientContext.Instance["MSISDN"] != null || MSISDN != null)
                 {
@@ -147,9 +148,18 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         Result.Response = (new ValidationMsg())[ResponseCode.ThereNoBookedNumberForThisUser].Result;
                         return Result;
                     }
+                    else
+                    {
+                        UserPromoDetails = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(x => x.RegID == regId && x.IsReserved == true && x.BookedNumberID == BookedNumberDetails.ID);
+                    }
                 }
 
-                PromoForLater UserPromoDetails = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(x => x.RegID == regId && x.IsReserved == true);
+                if (MSISDN == null)
+                {
+                    UserPromoDetails = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(x => x.RegID == regId && x.IsReserved == true);
+                }
+
+
                 if (UserPromoDetails != null)
                     PromoDetails = db.PromoCode.FirstOrDefault(x => x.ID == UserPromoDetails.PromoCodeID);
                 else

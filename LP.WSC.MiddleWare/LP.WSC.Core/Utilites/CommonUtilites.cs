@@ -3878,7 +3878,13 @@ namespace LP.WSC.Core.Utilites
 
         private static void LogoutUser(WSCEntities db, RegistrationLoginProvider regLoginProviderItem)
         {
-            var userSession = db.WSCAPISession.FirstOrDefault(z => z.APIValue == regLoginProviderItem.RegId.ToString() && z.APIKey == "RegId");
+            //---------------------Old Table--------------------
+            //var userSession = db.WSCAPISession.FirstOrDefault(z => z.APIValue == regLoginProviderItem.RegId.ToString() && z.APIKey == "RegId");
+            //--------------------------------------------------
+            //-------------------New Table----------------------
+            var userSession = db.WSCSession.Include("WSCSessionData").FirstOrDefault(z => z.WSCSessionData.FirstOrDefault(y=>y.APIValue == regLoginProviderItem.RegId.ToString())!=null && z.WSCSessionData.FirstOrDefault(x=>x.APIKey== "RegId")!=null);
+            //--------------------------------------------------
+
             if (userSession != null)
             {
                 SessionsManagement.CommonSession.ClearSessionsDB(userSession.WSCAPISessionID);

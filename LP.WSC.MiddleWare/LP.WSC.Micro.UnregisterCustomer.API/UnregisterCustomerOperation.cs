@@ -31,14 +31,22 @@ namespace LP.WSC.Micro.UnregisterCustomer.API
 
         public UnRegisterCustomerResponse UnRegisterCustomer(string deviceID, string password)
         {
-            List<WSCAPISession> RegidsByDeviceID = new List<WSCAPISession>();
+           // List<WSCAPISession> RegidsByDeviceID = new List<WSCAPISession>();
+            List<WSCSession> RegidsByDeviceID = new List<WSCSession>();
             int responseCode = -1;
             UnRegisterCustomerResponse Results = new UnRegisterCustomerResponse();
             using (WSCEntities db = new WSCEntities())
             {
                 List<int> ListOfRegistrationIds = new List<int>();
-                List<string> DeviceDetails = db.WSCAPISession.Where(x => x.APIValue == deviceID && x.APIKey == "DeviceID").Select(x => x.WSCAPISessionID).ToList();
-                if (DeviceDetails != null) RegidsByDeviceID = db.WSCAPISession.Where(x => DeviceDetails.Contains(x.WSCAPISessionID) && x.APIKey == "RegId").DistinctBy(x => x.APIValue).ToList();
+                //----------------OldTable---------------------------
+                //List<string> DeviceDetails = db.WSCAPISession.Where(x => x.APIValue == deviceID && x.APIKey == "DeviceID").Select(x => x.WSCAPISessionID).ToList();
+                //if (DeviceDetails != null) RegidsByDeviceID = db.WSCAPISession.Where(x => DeviceDetails.Contains(x.WSCAPISessionID) && x.APIKey == "RegId").DistinctBy(x => x.APIValue).ToList();
+                //----------------------------------------------------
+                //----------------New Table---------------------------
+                List<string> DeviceDetails = db.WSCSession.Include("WSCSessionData").Where(x => x.WSCSessionData.FirstOrDefault().APIValue == deviceID && x.WSCSessionData.FirstOrDefault().APIKey == "DeviceID").Select(x => x.WSCAPISessionID).ToList();
+                if (DeviceDetails != null) RegidsByDeviceID = db.WSCSession.Include("WSCSessionData").Where(x => DeviceDetails.Contains(x.WSCAPISessionID) && x.WSCSessionData.FirstOrDefault().APIKey == "RegId").DistinctBy(x => x.WSCSessionData.FirstOrDefault().APIValue).ToList();
+                //----------------------------------------------------
+
                 else
                 {
                     Results.Response = validationMsg[ResponseCode.NotRegisteredInWSC].Result;
@@ -47,7 +55,7 @@ namespace LP.WSC.Micro.UnregisterCustomer.API
 
                 foreach (var RegidByDeviceID in RegidsByDeviceID)
                 {
-                    ListOfRegistrationIds.Add(Convert.ToInt32(RegidByDeviceID.APIValue));
+                    ListOfRegistrationIds.Add(Convert.ToInt32(RegidByDeviceID.WSCSessionData.FirstOrDefault().APIValue));
                 }
                 if ((ListOfRegistrationIds != null || ListOfRegistrationIds.Count != 0) && password == LimitedPassword)
                 {

@@ -13,7 +13,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
 {
     public class ActivationController : ApiControllerMaster
     {
-        [Route("Modules")]
+     [Route("Modules")]
         [HttpGet]
         public ModulesResponse Modules(bool IncludeCustomerData)
         {
