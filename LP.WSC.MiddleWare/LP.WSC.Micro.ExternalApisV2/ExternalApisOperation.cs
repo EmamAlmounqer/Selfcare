@@ -93,7 +93,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                             {
                                 insertedList.Add(new PromoCode
                                 {
-                                    //PromoTypeID = 1,
+                                    PromoTypeID = 1,
                                     Status = p.StatusID > 0 ? p.StatusID : 1,
                                     Code = p.Code,
                                     ExpiryDate = p.ExpiryDate,

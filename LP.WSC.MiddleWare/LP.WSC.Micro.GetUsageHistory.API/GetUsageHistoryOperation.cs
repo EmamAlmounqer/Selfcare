@@ -25,6 +25,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
         private static string FetchDataFromNobillInMin = System.Configuration.ConfigurationManager.AppSettings["FetchDataFromNobillInMin"] ?? "60";
         private static string _planRenewalActions = System.Configuration.ConfigurationManager.AppSettings["PlanRenewalActions"];
         private static List<int> DataSocialServiceIDs = System.Configuration.ConfigurationManager.AppSettings["DataSocialServiceIDs"].Split(',').Select(int.Parse).ToList();
+        
+
 
         public UsageHistorySummaryResponse GetUsageHistorySummary(string planTypes, string MSISDN, int filterId)
         {
@@ -1769,6 +1771,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
 
         internal UsageHistoryDetailsResponse GetAccountHistoryByType_Details(string fromDate, string toDate, string eventType, string msisdn, string planTypes, out int responseCode)
         {
+            int Id = 0;
             responseCode = 0;
             UsageHistoryDetailsResponse result = new UsageHistoryDetailsResponse();
             UserAccountHistoryRequest request = new UserAccountHistoryRequest();
@@ -1857,6 +1860,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 {
                     Calls_UsagePlan.Add(new Calls_Details()
                     {
+                        Id=Id+1,
                         //Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
                         //Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
                         Unit = "milliseconds",
@@ -1868,6 +1872,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                         Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : ((AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle)),
 
                     });
+                    Id = Id + 1;
                 }
             }
 
@@ -1878,6 +1883,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             foreach (GetSMSHistory_Result call in GetDWHData.SMSHistory)
                 SMS_UsagePlan.Add(new SMS_Details()
                 {
+                    Id = Id + 1,
                     Timestamp = call.localtimestamp.ToWSCFormat(),
                     TrafficRecordType = call.calltype == 0 ? "InBound" : "OutBound",
                     Destination = call.ano,
@@ -1887,6 +1893,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                     Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
 
                 });
+            Id = Id + 1;
 
             #endregion ---------SMS----------
 
@@ -1906,6 +1913,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 SizeType data = GetSizeType(Convert.ToDouble(record.usedquota));
                 Data_UsagePlan.Add(new Data_Details()
                 {
+                    Id = Id + 1,
                     Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
                     Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
                     Unit = data.Type,
@@ -1915,12 +1923,14 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                     Timestamp = record.localtimestamp.ToWSCFormat()
 
                 });
+                Id = Id + 1;
             }
             foreach (GetDataUsage_Result record in GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).ToList())
             {
                 SizeType SocialData = GetSizeType(Convert.ToDouble(record.usedquota));
                 Data_UsagePlan.Add(new Data_Details()
                 {
+                    Id = Id + 1,
                     Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
                     Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
                     Unit = SocialData.Type,
@@ -1929,6 +1939,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                     Source = Enum.GetName(typeof(eServiceChargingType), (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
                     Timestamp = record.localtimestamp.ToWSCFormat()
                 });
+                Id = Id + 1;
             }
 
             #endregion ---------DataUsage & SocialDataUsage----------
@@ -1946,6 +1957,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 SizeType RoamingData = GetSizeType(Convert.ToDouble(record.usedquota));
                 Data_UsagePlan.Add(new Data_Details()
                 {
+                    Id = Id + 1,
                     Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
                     Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
                     Unit = RoamingData.Type,
@@ -1955,6 +1967,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                     Timestamp = record.localtimestamp.ToWSCFormat()
 
                 });
+                Id = Id + 1;
             }
 
             #endregion ---------GetRoamingDataUsage---------

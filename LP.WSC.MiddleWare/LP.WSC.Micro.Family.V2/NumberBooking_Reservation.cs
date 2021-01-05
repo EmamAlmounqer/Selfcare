@@ -771,7 +771,7 @@ namespace LP.WSC.Micro.Family.V2
                 int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 List<Registration> UserRegistrations = db.Registration.Where(x => x.ID == FatherRegidInt || x.Email == Email).ToList<Registration>();
                 var FatherRegistration = UserRegistrations.FirstOrDefault(x => x.ID == FatherRegidInt);
-                var RegidByEmail = UserRegistrations.FirstOrDefault(x => x.Email == Email);
+                var RegidByEmail = UserRegistrations.FirstOrDefault(x => x.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase));
                 if (RegidByEmail == null)
                 {
                     responseCode = 7;

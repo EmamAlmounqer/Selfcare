@@ -47,8 +47,8 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
     {
         //[DataMember]
         //public string Name { get; set; }
-        //[DataMember]
-        //public string Type { get; set; }
+        [DataMember]
+        public int Id { get; set; }
         [DataMember]
         public double Duration { get; set; }
         [DataMember]
@@ -69,6 +69,8 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
     [DataContract]
     public class Data_Details
     {
+        [DataMember]
+        public int Id { get; set; }
         [DataMember]
         public string Name { get; set; }
         [DataMember]
@@ -93,6 +95,8 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         //public string Name { get; set; }
         //[DataMember]
         //public string Type { get; set; }
+        [DataMember]
+        public int Id { get; set; }
         [DataMember]
         public double Value { get; set; }
         [DataMember]
