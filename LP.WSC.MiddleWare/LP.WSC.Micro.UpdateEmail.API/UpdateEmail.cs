@@ -595,7 +595,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 if (user.Password == CommonSecurity.EncryptPassword(password))
                 {
                     List<Booked_Numbers> bookednumber = db.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
-                    bool iSEmailUpdatedInCAS = false;
+                    bool iSEmailUpdatedInCAS = true;
                     bool iSEmailUpdatedInNotificationEngine = true;
 
                     List<string> listOfProdactCodes = bookednumber.Select(x => x.ProductCode).Distinct().ToList();
@@ -685,10 +685,10 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
                     #region ---------Update email in CAS & SRE----------
 
-                    if (ActiveNumber != null)
-                    {
-                        iSEmailUpdatedInCAS = CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, newEmail);
-                    }
+                    //if (ActiveNumber != null)
+                    //{
+                    //    iSEmailUpdatedInCAS = CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, newEmail);
+                    //}
 
                     #endregion ---------Update email in CAS & SRE----------
 
@@ -717,7 +717,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         if (!productcategory.Contains("Family"))
                         {
 
-                            CRMResponse = CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = newEmail, Action_Level = 1 });
+                            CRMResponse = CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = newEmail, accountno = AccountNumber, Action_Level = 1 });
                         }
                         else
                         {

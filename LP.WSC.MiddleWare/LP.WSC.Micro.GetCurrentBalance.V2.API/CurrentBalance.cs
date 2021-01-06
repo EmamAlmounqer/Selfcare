@@ -82,8 +82,8 @@ namespace LP.WSC.Micro.GetCurrentBalance.V2.API
                                 if (!ListOfRestrictedProcess.Contains(process) && BonusWalletCounter != null)
 
                                 {
-                                    result.RemainingBalance = (Convert.ToDecimal(aggWalletCounter.CounterValue) + Convert.ToDecimal(BonusWalletCounter.CounterValue)).ToString() + " " + BalanceCurrency;
-                                    result.RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue) + Convert.ToDecimal(BonusWalletCounter.CounterValue);
+                                    result.RemainingBalance =/* (*/Convert.ToDecimal(aggWalletCounter.CounterValue) /*+ Convert.ToDecimal(BonusWalletCounter.CounterValue)).ToString()*/ + " " + BalanceCurrency;
+                                    result.RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue) /*+ Convert.ToDecimal(BonusWalletCounter.CounterValue)*/;
                                     result.BounsWallet = Convert.ToDecimal(BonusWalletCounter.CounterValue);
                                 }
                                 else

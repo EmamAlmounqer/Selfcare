@@ -79,9 +79,9 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                             {
                                 if (BonusWalletCounter != null)
                                 {
-                                    result.RemainingBalance = (Convert.ToDecimal(aggWalletCounter.CounterValue) + Convert.ToDecimal(BonusWalletCounter.CounterValue)).ToString() + " " + BalanceCurrency;
+                                    result.RemainingBalance = /*(*/Convert.ToDecimal(aggWalletCounter.CounterValue) /*+ Convert.ToDecimal(BonusWalletCounter.CounterValue)).ToString() +*/ +" " + BalanceCurrency;
                                     result.BounsWallet = Convert.ToDecimal(BonusWalletCounter.CounterValue);
-                                    result.RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue) + Convert.ToDecimal(BonusWalletCounter.CounterValue);
+                                    result.RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue); /*+ Convert.ToDecimal(BonusWalletCounter.CounterValue);*/
                                 }
                                 else
                                 {

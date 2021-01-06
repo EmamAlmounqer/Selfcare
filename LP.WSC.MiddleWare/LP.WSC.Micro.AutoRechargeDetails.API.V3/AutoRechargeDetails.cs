@@ -36,6 +36,11 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         private decimal AutoTopUpBonusPercentage = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["AutoTop-upBonusPercentage"]);
         private string ThresholdsAutoTopUpValue = System.Configuration.ConfigurationManager.AppSettings["ThresholdsAutoTopUpValue"];
 
+        private decimal BonusPercentageTopUp = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["BonusPercentageTopUp"]);
+        private decimal BonusPercentageAutoTopUp = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["BonusPercentageAutoTopUp"]);
+
+        
+
 
 
 
@@ -1360,8 +1365,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 Denominations = db.PromotionDenominations.ToList();
                 foreach (var PromotionDenomination in Denominations)
                 {
-                    if (PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value && PromotionDenomination.EnableMinimumThresholdBalance == true)
-                    {
+                    //if (PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value && PromotionDenomination.EnableMinimumThresholdBalance == true)
+                    //{
                         //if (PromotionDenomination.Value > 50 || PromotionDenomination.Value == 10)
                         //{
 
@@ -1370,8 +1375,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 new denomination
                                 {
                                     Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
-                                    BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
-                                   
+                                    BonusPercentage = BonusPercentageAutoTopUp,//_evaluatePromotionAutoTopup.BonusPercentage,
+
+
                                     WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ?Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance):0
 
 
@@ -1388,40 +1394,40 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             new denomination
                             {
                                 Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
-                                BonusPercentage = _evaluatePromotionOneOff.BonusPercentage,
+                                BonusPercentage = BonusPercentageTopUp,//_evaluatePromotionOneOff.BonusPercentage,
                                 WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
                             };
 
                         Results.DenominationsTopUp.Add(OneOffDenomination);
 
 
-                    }
-                    else
-                    {
-                        //if (PromotionDenomination.Value > 50 || PromotionDenomination.Value==10)
-                        //{
-                            AutoTopUpListDenomination =
+                    //}
+                    //else
+                    //{
+                    //    //if (PromotionDenomination.Value > 50 || PromotionDenomination.Value==10)
+                    //    //{
+                    //        AutoTopUpListDenomination =
 
-                                    new denomination
-                                    {
-                                        Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
-                                        BonusPercentage = 0,
-                                        WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
-                                    };
+                    //                new denomination
+                    //                {
+                    //                    Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
+                    //                    BonusPercentage = 0,
+                    //                    WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
+                    //                };
 
-                            Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
-                        //}
+                    //        Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
+                    //    //}
 
-                        OneOffDenomination =
-                            new denomination
-                            {
-                                Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
-                                BonusPercentage = 0,
-                                WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
-                            };
+                    //    OneOffDenomination =
+                    //        new denomination
+                    //        {
+                    //            Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
+                    //            BonusPercentage = 0,
+                    //            WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
+                    //        };
 
-                        Results.DenominationsTopUp.Add(OneOffDenomination);
-                    }
+                    //    Results.DenominationsTopUp.Add(OneOffDenomination);
+                    //}
                 }
 
                 //Results.Add(AutoTopUpList);

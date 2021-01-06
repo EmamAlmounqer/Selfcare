@@ -32,6 +32,7 @@ namespace LP.WSC.Micro.ChangePlans.API
         /// <returns></returns>
         public List<PaymentMethod> ChangePlan(string MSISDN, string newID, int regID, out Core.POPlanServices.ResultCode result, out int code)
         {
+            List<PromotionRequest> promotions = new List<PromotionRequest>();
             CustomerSubscriptionInfo customerPlanInfo = new CustomerSubscriptionInfo();
             if (string.IsNullOrEmpty(newID) || newID.StartsWith(",") || !(Regex.Match(newID.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(newID.Trim(), @"([0-9]){1}$").Success))
             {
@@ -80,7 +81,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                     }
                     else
                     {
-                        Client.ChangeNextPlans(MSISDN, servicesList, null, Client.GetProductCodeByMSISDN(regID, MSISDN), 0, out resultCode);
+                        Client.ChangeNextPlans(MSISDN, servicesList, null, Client.GetProductCodeByMSISDN(regID, MSISDN), 0, promotions, out resultCode);
                     }
                     
 
@@ -206,7 +207,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                 Core.POPlanServices.ResultCode Result;
                 List<PlanPrice> packagePriceTables;
 
-                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regID), out Result);
+                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regID),false, out Result);
                 if (Result.MessageDetails == ResultCodeStatus.Success.ToString())
                 {
                     return packagePriceTables;
@@ -234,7 +235,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             {
 
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                planPrice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCodeByMSISDN(regId, MSISDN) },ProcessAction= eProcessAction.Renew }, out resultCode);
+                planPrice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCodeByMSISDN(regId, MSISDN) },ProcessAction= eProcessAction.Renew },false, out resultCode);
                 planRefund = Client.GetPlanRefund(MSISDN, out resultCode);
             }
             result = resultCode;
@@ -321,7 +322,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                 {
 
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                    Client.ChangePlanNowWithRefund(MSISDN, ListIDs, Client.GetProductCodeByMSISDN(regId, MSISDN), out resultCode);
+                    Client.ChangePlanNowWithRefund(MSISDN, ListIDs, Client.GetProductCodeByMSISDN(regId, MSISDN), null, out resultCode);
 
                 }
                 result = resultCode;
