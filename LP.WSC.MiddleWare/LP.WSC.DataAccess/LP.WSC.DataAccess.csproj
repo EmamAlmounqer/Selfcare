@@ -318,6 +318,9 @@
     <Compile Include="FulfillmentPreRequisites.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="GetAdjustmentDetails_Result.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
     <Compile Include="GetCallHistory_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>

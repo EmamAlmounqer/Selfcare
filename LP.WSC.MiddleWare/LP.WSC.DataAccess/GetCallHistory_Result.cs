@@ -10,7 +10,7 @@
 namespace LP.WSC.DataAccess
 {
     using System;
-
+    
     public partial class GetCallHistory_Result
     {
         public int ID { get; set; }
@@ -21,7 +21,7 @@ namespace LP.WSC.DataAccess
         public int duration { get; set; }
         public decimal amount { get; set; }
         public string tariff { get; set; }
-        public int? CallZone { get; set; }
+        public int CallZone { get; set; }
         public string countertypename { get; set; }
         public string internalreferenceid { get; set; }
     }
