@@ -218,5 +218,61 @@ namespace LP.WSC.Micro.DataContract.Promotion
     }
 
 
+    //[Serializable]
+    //[DataContract]
+    //public class UserAccountHistoryRequest
+    //{
+    //    [DataMember]
+    //    public string MSISDN { get; set; }
+    //    [DataMember]
+    //    public DateTime fromDate { get; set; }
+    //    [DataMember]
+    //    public DateTime toDate { get; set; }
+    //    [DataMember]
+    //    public eEventType eventType { get; set; }
+    //    [DataMember]
+    //    public int quantity { get; set; }
+    //}
 
+    [Serializable]
+    [DataContract]
+    public enum eEventType
+    {
+        [EnumMember]
+        undefined = -1,
+        [EnumMember]
+        all = 0,
+        [EnumMember]
+        call = 1,
+        [EnumMember]
+        sms = 2,
+        [EnumMember]
+        data = 3,
+        [EnumMember]
+        recharge = 4,
+        [EnumMember]
+        credittransfer = 5,
+        [EnumMember]
+        adjustments = 6,
+        [EnumMember]
+        events = 7,
+        [EnumMember]
+        creditcardrecharge = 8,
+        [EnumMember]
+        InternationalCall = 9,
+        [EnumMember]
+        InternationalSMS = 10,
+        [EnumMember]
+        Plans = 11,
+        [EnumMember]
+        AutomaticRecharge = 12,
+        [EnumMember]
+        RoamingCall_Out = 13,
+        [EnumMember]
+        RoamingCall_In = 14,
+        [EnumMember]
+        RoamingSMS = 15,
+        [EnumMember]
+        RoamingData = 16
+    }
 }

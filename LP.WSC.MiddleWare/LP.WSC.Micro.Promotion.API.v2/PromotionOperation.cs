@@ -10,6 +10,8 @@ using LP.WSC.Micro.DataContract.Promotion;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using LP.WSC.NobillCommunicator;
 
 namespace LP.WSC.Micro.Promotion.API.v2
 {
@@ -18,6 +20,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
         private int DefaultProduct = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings.Get("DeflateProduct") ?? "1");
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
+        private static string FetchDataFromNobillInMin = System.Configuration.ConfigurationManager.AppSettings["FetchDataFromNobillInMin"] ?? "60";
         private Promotion PromotionObj = new Promotion();
 
         //public ValidateAndReservePromoCodeResponseV5 ValidateAndReservePromoCode(string promoCode, string idNumber, string MSISDN)
@@ -385,31 +388,47 @@ namespace LP.WSC.Micro.Promotion.API.v2
             {
                 DWH_events = db.DWH_Events.Where(p => p.IncludedInPaymentHistory == true).ToList();
                 DWH_Events_IDs = DWH_events.Select(e => e.dev_event_id).ToList();
-
-                DateTime fromdate = DateTime.Now;
+                //--------------------------------------------------------------------------------------------------------
+                DateTime varTime = DateTime.Now.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
+                //DateTime fromdate = DateTime.Now;
+                DateTime toDate = DateTime.Now;
                 DWHStagingDataEntities Ddb = new DWHStagingDataEntities();
-                List<GetEventCharges_Result> events = Ddb.GetEventCharges(MSISDN, fromdate.AddDays(-30), DateTime.Now).Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
+                NobillCommunicator.UserAccountHistoryRequest request = new UserAccountHistoryRequest();
+                request.MSISDN = MSISDN;
+                request.fromDate = toDate.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
+                request.toDate = toDate;
+                List<LP.WSC.NobillCommunicator.NobilAccountHistory.UserAccountHistory> finalData = NobilAccountHistory.GetTransactionsDataWithStaticCounterRecordIndexs(request).ToList();
+                //--------------------------------------------------------------------------------------------------------------------------------------------------------
 
-                if (events != null)
-                {
-                    Response.Currency = "SAR";
-                    // Response.TotalRewards = events.ForEach(x => x.amount);
 
-                    foreach (var Event in events)
-                    {
-                        Reward reward = new Reward();
-                        reward.Amount = Convert.ToDouble(Event.amount);
-                        reward.Datetime = Event.timestamp.ToWSCFormat();
-                        Response.Rewards.Add(reward);
-                    }
+                // List<GetEventCharges_Result> events = Ddb.GetEventCharges(MSISDN, fromdate.AddDays(-30), DateTime.Now).Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
 
-                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return Response;
-                }
+                //if (events != null)
+                //{
+                //    Response.Currency = "SAR";
+                //    // Response.TotalRewards = events.ForEach(x => x.amount);
+
+                //    foreach (var Event in events)
+                //    {
+                //        Reward reward = new Reward();
+                //        reward.Amount = Convert.ToDouble(Event.amount);
+                //        reward.Datetime = Event.timestamp.ToWSCFormat();
+                //        Response.Rewards.Add(reward);
+                //    }
+
+
+
+
+
+
 
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
             }
+
+            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Response;
         }
     }
 }
+

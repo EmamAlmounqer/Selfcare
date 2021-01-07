@@ -211,6 +211,10 @@
       <Project>{21ae774c-3e5d-4a5d-813b-80ac1df8c732}</Project>
       <Name>LP.WSC.Micro.DataContract.Promotion</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
+      <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
+      <Name>LP.WSC.NobillCommunicator</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
