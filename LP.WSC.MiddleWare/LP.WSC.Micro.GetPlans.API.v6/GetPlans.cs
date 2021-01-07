@@ -2056,7 +2056,9 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         List<int> serviceid;
                         serviceid = group.Select(x => x.CurrentServiceID).ToList();
-                        AvailableService = client1.GetServices(new ServiceRequest { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), ServiceIds = serviceid }, out resultCode);
+                        if(group.Select(x => x.ServiceChargingType).FirstOrDefault()== eServiceChargingType.Promotion)
+                        AvailableService = client1.GetServices(new ServiceRequest {/* ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN),*/ ServiceIds = serviceid,ServiceChargingType=new List<eServiceChargingType>() {eServiceChargingType.Promotion },MSISDN= MSISDN }, out resultCode);
+                        else AvailableService = client1.GetServices(new ServiceRequest { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), ServiceIds = serviceid }, out resultCode);
                     }
                     try
                         { 
@@ -2183,13 +2185,13 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (PredefinedPlanService != null && PredefinedPlanService.Count > 0)
                     {
                         packs.ValidityInDays = PredefinedPlanService.Select(x => x.ServiceList).FirstOrDefault().Select(x => x.DurationInDays).FirstOrDefault();
-                        packs.Price = PredefinedPlanService.Select(x => x.PlanPrice).FirstOrDefault().NetCost;
+                        packs.Price = prices;//PredefinedPlanService.Select(x => x.PlanPrice).FirstOrDefault().NetCost;
                         packs.packCode = "Pack" + "_" + PredefinedPlanService.Select(x => x.PredefinedPlanNameEn).FirstOrDefault();
                     }
                     else
                     {
                         packs.ValidityInDays = AvailableService.Select(x => x.DurationInDays).FirstOrDefault();
-                        packs.Price = AvailableService.Select(x => x.Cost).FirstOrDefault();
+                        packs.Price = prices;//AvailableService.Select(x => x.Cost).FirstOrDefault();
                         packs.packCode = "Single" + "_" + AvailableService.Select(x => x.Id).FirstOrDefault();
                     }
                     packs.Validity = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault() == new DateTime() ? null : group.Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();
