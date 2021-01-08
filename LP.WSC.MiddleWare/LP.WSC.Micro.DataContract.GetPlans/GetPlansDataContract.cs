@@ -855,7 +855,17 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
     }
 
-
+    public enum ServiceFilter
+    {
+        [EnumMember]
+        NoFilter = 0,
+        [EnumMember]
+        HotOffers = 1,
+        [EnumMember]
+        BestSellers = 2,
+        [EnumMember]
+        BestValue = 3,
+    }
 
 
     //[Serializable]

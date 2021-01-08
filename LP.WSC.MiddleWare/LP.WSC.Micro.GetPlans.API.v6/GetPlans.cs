@@ -2057,7 +2057,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         List<int> serviceid;
                         serviceid = group.Select(x => x.CurrentServiceID).ToList();
                         if(group.Select(x => x.ServiceChargingType).FirstOrDefault()== eServiceChargingType.Promotion)
-                        AvailableService = client1.GetServices(new ServiceRequest {/* ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN),*/ ServiceIds = serviceid,ServiceChargingType=new List<eServiceChargingType>() {eServiceChargingType.Promotion },MSISDN= MSISDN }, out resultCode);
+                        AvailableService = client1.GetServices(new ServiceRequest { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), ServiceIds = serviceid,ServiceChargingType=new List<eServiceChargingType>() {eServiceChargingType.Promotion }/*,MSISDN= MSISDN*/ }, out resultCode);
                         else AvailableService = client1.GetServices(new ServiceRequest { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), ServiceIds = serviceid }, out resultCode);
                     }
                     try
@@ -2111,7 +2111,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         if (Service.PackCode != null && PredefinedPlanService != null && PredefinedPlanService.Count > 0)
                         {
 
-                            Services.ValidityInDays = Services.ValidityInDays = PredefinedPlanService.Select(x => x.ServiceList).FirstOrDefault().Select(x => x.DurationInDays).FirstOrDefault();
+                            Services.ValidityInDays = Services.ValidityInDays = PredefinedPlanService.Where(x =>x.PredefinedPlanNameEn == Service.PackCode).Select(c=>c.ServiceList).FirstOrDefault().Select(x => x.DurationInDays).FirstOrDefault();
                         }
                         else
                         {
@@ -2184,7 +2184,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     //packs.ValidityInDays = ((group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault()).Day - (group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.CreationDate).FirstOrDefault().Day));
                     if (PredefinedPlanService != null && PredefinedPlanService.Count > 0)
                     {
-                        packs.ValidityInDays = PredefinedPlanService.Select(x => x.ServiceList).FirstOrDefault().Select(x => x.DurationInDays).FirstOrDefault();
+                        packs.ValidityInDays = PredefinedPlanService.Where(x => x.PredefinedPlanNameEn == group.Select(t=>t.PackCode).FirstOrDefault()).Select(c => c.ServiceList).FirstOrDefault().Select(x => x.DurationInDays).FirstOrDefault();
                         packs.Price = prices;//PredefinedPlanService.Select(x => x.PlanPrice).FirstOrDefault().NetCost;
                         packs.packCode = "Pack" + "_" + PredefinedPlanService.Select(x => x.PredefinedPlanNameEn).FirstOrDefault();
                     }
@@ -2258,6 +2258,13 @@ namespace LP.WSC.Micro.GetPlans.API
 
                 }
                 Dictionary<string, string> Filter = new Dictionary<string, string>();
+                if (filter == "hot_offers")
+                    filter = ServiceFilter.HotOffers.ToString();
+                if (filter == "best_value")
+                    filter = ServiceFilter.BestValue.ToString();
+                if (filter == "best_seller")
+                    filter = ServiceFilter.BestSellers.ToString();
+                
                 Filter["Category"] = filter;
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => ListIDs.Contains(p.ID)).ToList();
                 using (POPlanServices client = new POPlanServices())
