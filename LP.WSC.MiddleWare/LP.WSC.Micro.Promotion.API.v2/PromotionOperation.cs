@@ -12,6 +12,7 @@ using LP.WSC.DataAccess;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
+using System.Data.SqlClient;
 
 namespace LP.WSC.Micro.Promotion.API.v2
 {
@@ -21,6 +22,13 @@ namespace LP.WSC.Micro.Promotion.API.v2
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
         private static string FetchDataFromNobillInMin = System.Configuration.ConfigurationManager.AppSettings["FetchDataFromNobillInMin"] ?? "60";
+        private string adjustmenttypeForAutoTopUp = System.Configuration.ConfigurationManager.AppSettings["adjustmenttypeForAutoTopUp"];
+        private string adjustmenttypeForTopUp = System.Configuration.ConfigurationManager.AppSettings["adjustmenttypeForTopUp"];
+        private string Currency = System.Configuration.ConfigurationManager.AppSettings["Currency"];
+
+
+
+
         private Promotion PromotionObj = new Promotion();
 
         //public ValidateAndReservePromoCodeResponseV5 ValidateAndReservePromoCode(string promoCode, string idNumber, string MSISDN)
@@ -381,53 +389,88 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
         public RewardsHistoryRespons GetRewardsHistory(string MSISDN)
         {
+            List<GetAdjustmentDetails_Result> PromoHistory = new List<GetAdjustmentDetails_Result>();
             RewardsHistoryRespons Response = new RewardsHistoryRespons();
-            List<DWH_Events> DWH_events;
-            List<int> DWH_Events_IDs;
-            using (WSCEntities db = new WSCEntities())
+            if (ClientContext.Instance != null)
             {
-                DWH_events = db.DWH_Events.Where(p => p.IncludedInPaymentHistory == true).ToList();
-                DWH_Events_IDs = DWH_events.Select(e => e.dev_event_id).ToList();
-                //--------------------------------------------------------------------------------------------------------
-                DateTime varTime = DateTime.Now.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
-                //DateTime fromdate = DateTime.Now;
-                DateTime toDate = DateTime.Now;
-                DWHStagingDataEntities Ddb = new DWHStagingDataEntities();
+                MSISDN = "966570001122";
+                //------------------------DWH Call---------------------------------------------------------------------------------------
+
+                DateTime fromDateWH = DateTime.Now.AddMonths(-3);
+                DateTime ToDateWH = DateTime.Now;
+
+                System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities Ddb = new DWHStagingDataEntities()) { PromoHistory = Ddb.Database.SqlQuery<GetAdjustmentDetails_Result>("exec GetAdjustmentDetails @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", MSISDN), new SqlParameter("fromDate", fromDateWH), new SqlParameter("toDate", ToDateWH)).ToList(); } });
+                //------------------------DWH Call---------------------------------------------------------------------------------------
+
+                //-------------------------------------------Nobill call-------------------------------------------------------------
+                DateTime toDateNobill = DateTime.Now;
                 NobillCommunicator.UserAccountHistoryRequest request = new UserAccountHistoryRequest();
                 request.MSISDN = MSISDN;
-                request.fromDate = toDate.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
-                request.toDate = toDate;
+                request.fromDate = toDateNobill.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
+                request.toDate = toDateNobill;
                 List<LP.WSC.NobillCommunicator.NobilAccountHistory.UserAccountHistory> finalData = NobilAccountHistory.GetTransactionsDataWithStaticCounterRecordIndexs(request).ToList();
+                foreach (NobilAccountHistory.UserAccountHistory item in finalData)
+                {
+                    if (item.eventTypeField == NobillCommunicator.eEventType.adjustments.ToString())
+                    {
+                        PromoHistory.Add(new GetAdjustmentDetails_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, /*duration = Convert.ToInt32(item.durationField),*/ timestamp = Convert.ToDateTime(item.dateTimeOrdering), msisdn = item.phoneNumberField, internalreferenceid = item.InternalReferenceId/*, countertypename = item.CounterTypeName*/, adjustmenttype = item.adjustmentTypeField, adjustment_reason = item.adjustmentReasonField });
+                    }
+                }
                 //--------------------------------------------------------------------------------------------------------------------------------------------------------
+                //------------------------------Reomve Dublicated 
+                PromoHistory = PromoHistory.DistinctBy(p => p.internalreferenceid).ToList();
+                //------------------------DWH Call---------------------------------------------------------------------------------------
+
+                double totalAmount = 0;
+                Response.Rewards = new List<Reward>();
+                foreach (var promo in PromoHistory)
+                {
+                   
+                    Reward reward = new Reward();
+
+                    if (promo.adjustmenttype == adjustmenttypeForAutoTopUp)
+                    {
+                        reward.Amount = Convert.ToDouble(promo.amount);
+                        reward.Datetime = promo.timestamp.ToWSCFormat();
+                        reward.Percentage = 0.15;
+                        reward.Type = "AutoTopUp";
+                        totalAmount += Convert.ToDouble(promo.amount);
+                        Response.Rewards.Add(reward);
+                    }
+                    else if (promo.adjustmenttype == adjustmenttypeForTopUp)
+                    {
+                        reward.Amount = Convert.ToDouble(promo.amount);
+                        reward.Datetime = promo.timestamp.ToWSCFormat();
+                        reward.Percentage = 0.05;
+                        reward.Type = "TopUp";
+                        totalAmount += Convert.ToDouble(promo.amount);
+                        Response.Rewards.Add(reward);
+                    }
+                    else if (promo.adjustmenttype == "voucher")
+                    {
+                        reward.Amount = Convert.ToDouble(promo.amount);
+                        reward.Datetime = promo.timestamp.ToWSCFormat();
+                        reward.Percentage = 0.05;
+                        reward.Type = "TopUp";
+                        totalAmount += Convert.ToDouble(promo.amount);
+                        Response.Rewards.Add(reward);
+                    }
 
 
-                // List<GetEventCharges_Result> events = Ddb.GetEventCharges(MSISDN, fromdate.AddDays(-30), DateTime.Now).Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
+                }
 
-                //if (events != null)
-                //{
-                //    Response.Currency = "SAR";
-                //    // Response.TotalRewards = events.ForEach(x => x.amount);
-
-                //    foreach (var Event in events)
-                //    {
-                //        Reward reward = new Reward();
-                //        reward.Amount = Convert.ToDouble(Event.amount);
-                //        reward.Datetime = Event.timestamp.ToWSCFormat();
-                //        Response.Rewards.Add(reward);
-                //    }
-
-
-
-
-
-
-
+                Response.TotalRewards = totalAmount;
+                Response.Currency = Currency;
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
             }
+            else
+            {
 
-            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            return Response;
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+
         }
     }
 }

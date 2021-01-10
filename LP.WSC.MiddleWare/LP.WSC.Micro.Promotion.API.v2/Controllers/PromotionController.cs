@@ -393,7 +393,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
 
         [HttpGet]
         [Route("AvailableEventsPromotion")]
-        public List<AvailableEventsPromotionResponse> GetAvailableEventsPromotion(string EventName,string MSISDN)
+        public List<AvailableEventsPromotionResponse> GetAvailableEventsPromotion(string EventName, string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "EventName", EventName }, { "MSISDN", MSISDN } };
@@ -408,7 +408,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                     using (PromotionOperation opration = new PromotionOperation())
                     {
 
-                        returnParam = opration.GetAvailableEventsPromotion(EventName, MSISDN,out ListResult);
+                        returnParam = opration.GetAvailableEventsPromotion(EventName, MSISDN, out ListResult);
                         //returnParam = new List<AvailableEventsPromotionResponse>()
                         //{
                         //    new AvailableEventsPromotionResponse
@@ -498,30 +498,9 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                        //returnParam = opration.ValidatePromoCode();
-                        returnParam.Currency = "SAR";
-                        returnParam.TotalRewards = 322.54;
-                        returnParam.Rewards = new List<Reward>()
-                        {
-                            new Reward
-                            {
-                                 Type= "Topup",
-                                 Amount= 4.5,
-                                 Datetime="2020-11-01T21:00:00Z",
-                                 Percentage= 5
-                            },
-                            new Reward
-                            {
-                                 Type= "AutoTopup",
-                                 Amount= 14.5,
-                                 Datetime="2019-06-06T21:00:00Z",
-                                 Percentage= 15
-                            }
-                             
-                        };
+                        returnParam = opration.GetRewardsHistory(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetRewardsHistory");
-                        returnParam.Response.Code = 8;
                     }
                 }
                 catch (FaultException ex)
@@ -580,7 +559,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
 
         [HttpPost]
         [Route("RedeemEventPromotion")]
-        public booleanResult RedeemEventPromotion(string EventName,string MSISDN,string Code)
+        public booleanResult RedeemEventPromotion(string EventName, string MSISDN, string Code)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "EventName", EventName }, { "MSISDN", MSISDN }, { "Code", Code } };
@@ -593,7 +572,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 {
                     using (PromotionOperation opration = new PromotionOperation())
                     {
-                       returnParam = opration.RedeemEventPromotion(EventName, MSISDN, Code);
+                        returnParam = opration.RedeemEventPromotion(EventName, MSISDN, Code);
                         //returnParam.Response.Code = 8;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RedeemEventPromotion");
@@ -653,7 +632,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                 }
             }
         }
-        
+
 
     }
 }
