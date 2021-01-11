@@ -21,9 +21,9 @@ namespace LP.WSC.DataAccess
             this.LostSIMsLogs = new HashSet<LostSIMsLogs>();
             this.MNPStaging = new HashSet<MNPStaging>();
             this.ShipmentDetails = new HashSet<ShipmentDetails>();
-            this.Threshold = new HashSet<Threshold>();
             this.CustomerAdsConsumption = new HashSet<CustomerAdsConsumption>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
+            this.Threshold = new HashSet<Threshold>();
         }
     
         public int ID { get; set; }
@@ -99,12 +99,12 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<ShipmentDetails> ShipmentDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Threshold> Threshold { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CustomerAdsConsumption> CustomerAdsConsumption { get; set; }
         public virtual PromoCode PromoCode { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
         public virtual SimReplacement SimReplacement { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Threshold> Threshold { get; set; }
     }
 }

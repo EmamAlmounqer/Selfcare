@@ -11,7 +11,7 @@
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="RegID" Type="int" Nullable="false" />
-          <Property Name="Token" Type="nvarchar" MaxLength="4000" Nullable="false" />
+          <Property Name="Token" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="ExpiryTime" Type="datetime" Nullable="false" />
           <Property Name="IsValid" Type="bit" Nullable="false" />
         </EntityType>
@@ -495,9 +495,12 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="BookedNumberID" Type="int" Nullable="false" />
           <Property Name="ConsumptionTime" Type="datetime" Nullable="false" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.CustomerContactInfo' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="CustomerContactInfo">
           <Key>
             <PropertyRef Name="Id" />
+            
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="RegId" Type="int" Nullable="false" />
@@ -816,7 +819,7 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="IsValid" Type="bit" Nullable="false" />
           <Property Name="IsESIM" Type="bit" />
           <Property Name="BookedNumberID" Type="int" />
-          <Property Name="IsQSA" Type="bit" Nullable="false" />
+          <Property Name="IsQSA" Type="bit" />
         </EntityType>
         <EntityType Name="ExchangePricePlan">
           <Key>
@@ -1537,7 +1540,7 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
             <PropertyRef Name="id" />
           </Key>
           <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Value"  Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Value" Type="decimal" Precision="18" Scale="2" />
           <Property Name="AutoTopUpInPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
           <Property Name="AutoTopUpOutPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
           <Property Name="OneOffTopUpInPeriodPromotion" Type="decimal" Precision="18" Scale="2" />
@@ -1868,6 +1871,7 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="MethodName" Type="nvarchar" MaxLength="100" />
           <Property Name="POFunctionKey" Type="nvarchar" MaxLength="100" />
+          <Property Name="POFeatureKey" Type="varchar" MaxLength="255" />
         </EntityType>
         <EntityType Name="SCModules">
           <Key>
@@ -2077,8 +2081,8 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Amount" Type="decimal" Precision="18" Scale="0" />
-          <Property Name="MinimumRechargeBalance" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="MinimumRechargeBalance" Type="decimal" Precision="18" Scale="2" />
           <Property Name="IsActive" Type="int" />
           <Property Name="LastUpdate" Type="datetime" />
           <Property Name="CardId" Type="int" />
@@ -3846,7 +3850,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="CreditTransferLog" EntityType="Self.CreditTransferLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CRM_LogTransaction" EntityType="Self.CRM_LogTransaction" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerAdsConsumption" EntityType="Self.CustomerAdsConsumption" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="CustomerContactInfo" EntityType="Self.CustomerContactInfo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerDelivaryErrors" EntityType="Self.CustomerDelivaryErrors" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerEligibililty" EntityType="Self.CustomerEligibililty" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerFlowStatusFlags" EntityType="Self.CustomerFlowStatusFlags" Schema="dbo" store:Type="Tables" />
@@ -4040,6 +4043,15 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
     [connected].[DateTime] AS [DateTime], 
     [connected].[ExpiryTime] AS [ExpiryTime]
     FROM [dbo].[connected] AS [connected]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="CustomerContactInfo" EntityType="Self.CustomerContactInfo" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [CustomerContactInfo].[Id] AS [Id], 
+    [CustomerContactInfo].[RegId] AS [RegId], 
+    [CustomerContactInfo].[ContactNumber] AS [ContactNumber], 
+    [CustomerContactInfo].[Name] AS [Name], 
+    [CustomerContactInfo].[SubmitTime] AS [SubmitTime]
+    FROM [dbo].[CustomerContactInfo] AS [CustomerContactInfo]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="NobillRechargeConfiguration" EntityType="Self.NobillRechargeConfiguration" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -4722,7 +4734,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="SubscribeBilling" EntityType="WSCModel.SubscribeBilling" />
           <EntitySet Name="SubscribeBillingTransaction" EntityType="WSCModel.SubscribeBillingTransaction" />
           <EntitySet Name="SubscripthionPlan" EntityType="WSCModel.SubscripthionPlan" />
-          <EntitySet Name="Threshold" EntityType="WSCModel.Threshold" />
           <EntitySet Name="ThresholdTransaction" EntityType="WSCModel.ThresholdTransaction" />
           <EntitySet Name="ThresholdType" EntityType="WSCModel.ThresholdType" />
           <EntitySet Name="TransactionStatus" EntityType="WSCModel.TransactionStatus" />
@@ -4838,10 +4849,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_ShipmentDetails_Booked_Numbers" Association="WSCModel.FK_ShipmentDetails_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="ShipmentDetails" EntitySet="ShipmentDetails" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Threshold_Booked_Numbers" Association="WSCModel.FK_Threshold_Booked_Numbers">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="Threshold" EntitySet="Threshold" />
           </AssociationSet>
           <AssociationSet Name="FK_BoostersHistory_Registration" Association="WSCModel.FK_BoostersHistory_Registration">
             <End Role="Registration" EntitySet="Registration" />
@@ -5123,14 +5130,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="TransactionStatus" EntitySet="TransactionStatus" />
             <End Role="SubscribeBillingTransaction" EntitySet="SubscribeBillingTransaction" />
           </AssociationSet>
-          <AssociationSet Name="FK_Threshold_Registration" Association="WSCModel.FK_Threshold_Registration">
-            <End Role="ThresholdType" EntitySet="ThresholdType" />
-            <End Role="Threshold" EntitySet="Threshold" />
-          </AssociationSet>
-          <AssociationSet Name="FK_ThresholdTransaction_Threshold" Association="WSCModel.FK_ThresholdTransaction_Threshold">
-            <End Role="Threshold" EntitySet="Threshold" />
-            <End Role="ThresholdTransaction" EntitySet="ThresholdTransaction" />
-          </AssociationSet>
           <AssociationSet Name="FK_ThresholdTransaction_TransactionStatus" Association="WSCModel.FK_ThresholdTransaction_TransactionStatus">
             <End Role="TransactionStatus" EntitySet="TransactionStatus" />
             <End Role="ThresholdTransaction" EntitySet="ThresholdTransaction" />
@@ -5282,6 +5281,19 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="UserSelectedPlan" EntitySet="UserSelectedPlan" />
           </AssociationSet>
           <EntitySet Name="CustomerContactInfo" EntityType="WSCModel.CustomerContactInfo" />
+          <EntitySet Name="Threshold" EntityType="WSCModel.Threshold" />
+          <AssociationSet Name="FK_Threshold_Booked_Numbers" Association="WSCModel.FK_Threshold_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="Threshold" EntitySet="Threshold" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Threshold_Registration" Association="WSCModel.FK_Threshold_Registration">
+            <End Role="ThresholdType" EntitySet="ThresholdType" />
+            <End Role="Threshold" EntitySet="Threshold" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ThresholdTransaction_Threshold" Association="WSCModel.FK_ThresholdTransaction_Threshold">
+            <End Role="Threshold" EntitySet="Threshold" />
+            <End Role="ThresholdTransaction" EntitySet="ThresholdTransaction" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -5289,7 +5301,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="RegID" Type="Int32" Nullable="false" />
-          <Property Name="Token" Type="String" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="Token" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="ExpiryTime" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="IsValid" Type="Boolean" Nullable="false" />
         </EntityType>
@@ -5483,7 +5495,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="LostSIMsLogs" Relationship="WSCModel.FK_LostSIMsLogs_Booked_Numbers" FromRole="Booked_Numbers" ToRole="LostSIMsLogs" />
           <NavigationProperty Name="MNPStaging" Relationship="WSCModel.FK_MNPStaging_Booked_Numbers1" FromRole="Booked_Numbers" ToRole="MNPStaging" />
           <NavigationProperty Name="ShipmentDetails" Relationship="WSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
-          <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
           <Property Name="IsHidden" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="CustomerAdsConsumption" Relationship="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" FromRole="Booked_Numbers" ToRole="CustomerAdsConsumption" />
           <NavigationProperty Name="PromoCode" Relationship="WSCModel.FK_Booked_Numbers_PromoCode" FromRole="Booked_Numbers" ToRole="PromoCode" />
@@ -5491,6 +5502,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="SimReplacementId" Type="Int32" />
           <NavigationProperty Name="SimReplacement" Relationship="WSCModel.FK_Booked_Numbers_SimReplacement" FromRole="Booked_Numbers" ToRole="SimReplacement" />
           <Property Name="ActivationState" Type="Int32" />
+          <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -6842,6 +6854,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="MethodName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="POFunctionKey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="POFeatureKey" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="SCModules">
           <Key>
@@ -7043,26 +7056,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Data" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="CounterID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
-        <EntityType Name="Threshold">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Amount" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="MinimumRechargeBalance" Type="Decimal" Precision="18" Scale="0" />
-          <Property Name="IsActive" Type="Int32" />
-          <Property Name="LastUpdate" Type="DateTime" Precision="3" />
-          <Property Name="CardId" Type="Int32" />
-          <Property Name="Status" Type="Int32" />
-          <Property Name="RegId" Type="Int32" Nullable="false" />
-          <Property Name="TypeID" Type="Int32" Nullable="false" />
-          <Property Name="BookedNumberID" Type="Int32" />
-          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Threshold" ToRole="Booked_Numbers" />
-          <NavigationProperty Name="ThresholdType" Relationship="WSCModel.FK_Threshold_Registration" FromRole="Threshold" ToRole="ThresholdType" />
-          <NavigationProperty Name="ThresholdTransaction" Relationship="WSCModel.FK_ThresholdTransaction_Threshold" FromRole="Threshold" ToRole="ThresholdTransaction" />
-          <Property Name="TopUpPlanAmount" Type="Boolean" />
-          <Property Name="CreationDate" Type="DateTime" Precision="3" />
-        </EntityType>
         <EntityType Name="ThresholdTransaction">
           <Key>
             <PropertyRef Name="Id" />
@@ -7073,8 +7066,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="PaymentTransactionId" Type="Int32" />
           <Property Name="StatusId" Type="Int32" />
           <Property Name="CheckPaymentDate" Type="DateTime" Precision="3" />
-          <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_ThresholdTransaction_Threshold" FromRole="ThresholdTransaction" ToRole="Threshold" />
           <NavigationProperty Name="TransactionStatus" Relationship="WSCModel.FK_ThresholdTransaction_TransactionStatus" FromRole="ThresholdTransaction" ToRole="TransactionStatus" />
+          <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_ThresholdTransaction_Threshold" FromRole="ThresholdTransaction" ToRole="Threshold" />
         </EntityType>
         <EntityType Name="ThresholdType">
           <Key>
@@ -7738,18 +7731,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="ShipmentDetails">
-              <PropertyRef Name="BookedNumberID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Threshold_Booked_Numbers">
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="0..1" />
-          <End Type="WSCModel.Threshold" Role="Threshold" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Threshold">
               <PropertyRef Name="BookedNumberID" />
             </Dependent>
           </ReferentialConstraint>
@@ -8594,30 +8575,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_Threshold_Registration">
-          <End Type="WSCModel.ThresholdType" Role="ThresholdType" Multiplicity="1" />
-          <End Type="WSCModel.Threshold" Role="Threshold" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ThresholdType">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Threshold">
-              <PropertyRef Name="TypeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_ThresholdTransaction_Threshold">
-          <End Type="WSCModel.Threshold" Role="Threshold" Multiplicity="0..1" />
-          <End Type="WSCModel.ThresholdTransaction" Role="ThresholdTransaction" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Threshold">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="ThresholdTransaction">
-              <PropertyRef Name="ThresholdId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_ThresholdTransaction_TransactionStatus">
           <End Type="WSCModel.TransactionStatus" Role="TransactionStatus" Multiplicity="0..1" />
           <End Type="WSCModel.ThresholdTransaction" Role="ThresholdTransaction" Multiplicity="*" />
@@ -9342,7 +9299,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="IsValid" Type="Boolean" Nullable="false" />
           <Property Name="IsESIM" Type="Boolean" />
           <Property Name="BookedNumberID" Type="Int32" />
-          <Property Name="IsQSA" Type="Boolean" Nullable="false" />
+          <Property Name="IsQSA" Type="Boolean" />
         </EntityType>
         <EntityType Name="UserSelectedPlan">
           <Key>
@@ -9386,6 +9343,62 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="SubmitTime" Type="DateTime" Precision="3" />
         </EntityType>
+        <EntityType Name="Threshold">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="MinimumRechargeBalance" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="IsActive" Type="Int32" />
+          <Property Name="LastUpdate" Type="DateTime" Precision="3" />
+          <Property Name="CardId" Type="Int32" />
+          <Property Name="Status" Type="Int32" />
+          <Property Name="RegId" Type="Int32" Nullable="false" />
+          <Property Name="TypeID" Type="Int32" Nullable="false" />
+          <Property Name="BookedNumberID" Type="Int32" />
+          <Property Name="TopUpPlanAmount" Type="Boolean" />
+          <Property Name="CreationDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Threshold" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="ThresholdType" Relationship="WSCModel.FK_Threshold_Registration" FromRole="Threshold" ToRole="ThresholdType" />
+          <NavigationProperty Name="ThresholdTransaction" Relationship="WSCModel.FK_ThresholdTransaction_Threshold" FromRole="Threshold" ToRole="ThresholdTransaction" />
+        </EntityType>
+        <Association Name="FK_Threshold_Booked_Numbers">
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="0..1" />
+          <End Type="WSCModel.Threshold" Role="Threshold" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Threshold">
+              <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Threshold_Registration">
+          <End Type="WSCModel.ThresholdType" Role="ThresholdType" Multiplicity="1" />
+          <End Type="WSCModel.Threshold" Role="Threshold" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ThresholdType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Threshold">
+              <PropertyRef Name="TypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ThresholdTransaction_Threshold">
+          <End Type="WSCModel.Threshold" Role="Threshold" Multiplicity="0..1" />
+          <End Type="WSCModel.ThresholdTransaction" Role="ThresholdTransaction" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Threshold">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ThresholdTransaction">
+              <PropertyRef Name="ThresholdId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -10910,6 +10923,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="SCMethods">
             <EntityTypeMapping TypeName="WSCModel.SCMethods">
               <MappingFragment StoreEntitySet="SCMethods">
+                <ScalarProperty Name="POFeatureKey" ColumnName="POFeatureKey" />
                 <ScalarProperty Name="POFunctionKey" ColumnName="POFunctionKey" />
                 <ScalarProperty Name="MethodName" ColumnName="MethodName" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
@@ -11105,24 +11119,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="MonthlyFees" ColumnName="MonthlyFees" />
                 <ScalarProperty Name="SubscriptionType" ColumnName="SubscriptionType" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Threshold">
-            <EntityTypeMapping TypeName="WSCModel.Threshold">
-              <MappingFragment StoreEntitySet="Threshold">
-                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
-                <ScalarProperty Name="TopUpPlanAmount" ColumnName="TopUpPlanAmount" />
-                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
-                <ScalarProperty Name="TypeID" ColumnName="TypeID" />
-                <ScalarProperty Name="RegId" ColumnName="RegId" />
-                <ScalarProperty Name="Status" ColumnName="Status" />
-                <ScalarProperty Name="CardId" ColumnName="CardId" />
-                <ScalarProperty Name="LastUpdate" ColumnName="LastUpdate" />
-                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
-                <ScalarProperty Name="MinimumRechargeBalance" ColumnName="MinimumRechargeBalance" />
-                <ScalarProperty Name="Amount" ColumnName="Amount" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -11966,6 +11962,24 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="ContactNumber" ColumnName="ContactNumber" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Threshold">
+            <EntityTypeMapping TypeName="WSCModel.Threshold">
+              <MappingFragment StoreEntitySet="Threshold">
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="TopUpPlanAmount" ColumnName="TopUpPlanAmount" />
+                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
+                <ScalarProperty Name="TypeID" ColumnName="TypeID" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="CardId" ColumnName="CardId" />
+                <ScalarProperty Name="LastUpdate" ColumnName="LastUpdate" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="MinimumRechargeBalance" ColumnName="MinimumRechargeBalance" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>

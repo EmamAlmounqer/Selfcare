@@ -164,7 +164,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<SubscribeBilling> SubscribeBilling { get; set; }
         public virtual DbSet<SubscribeBillingTransaction> SubscribeBillingTransaction { get; set; }
         public virtual DbSet<SubscripthionPlan> SubscripthionPlan { get; set; }
-        public virtual DbSet<Threshold> Threshold { get; set; }
         public virtual DbSet<ThresholdTransaction> ThresholdTransaction { get; set; }
         public virtual DbSet<ThresholdType> ThresholdType { get; set; }
         public virtual DbSet<TransactionStatus> TransactionStatus { get; set; }
@@ -228,5 +227,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<ESimDetails> ESimDetails { get; set; }
         public virtual DbSet<UserSelectedPlan> UserSelectedPlan { get; set; }
         public virtual DbSet<CustomerContactInfo> CustomerContactInfo { get; set; }
+        public virtual DbSet<Threshold> Threshold { get; set; }
     }
 }

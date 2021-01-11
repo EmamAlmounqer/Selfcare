@@ -189,7 +189,6 @@
         <EntityTypeShape EntityType="WSCModel.SubscribeBilling" Width="1.5" PointX="8.25" PointY="41.875" />
         <EntityTypeShape EntityType="WSCModel.SubscribeBillingTransaction" Width="1.5" PointX="10.5" PointY="42" />
         <EntityTypeShape EntityType="WSCModel.SubscripthionPlan" Width="1.5" PointX="24.75" PointY="32.125" />
-        <EntityTypeShape EntityType="WSCModel.Threshold" Width="1.5" PointX="6" PointY="32.625" />
         <EntityTypeShape EntityType="WSCModel.ThresholdTransaction" Width="1.5" PointX="10.5" PointY="33.5" />
         <EntityTypeShape EntityType="WSCModel.ThresholdType" Width="1.5" PointX="3.75" PointY="0.75" />
         <EntityTypeShape EntityType="WSCModel.TransactionStatus" Width="1.5" PointX="8.25" PointY="34.5" />
@@ -241,7 +240,6 @@
         <AssociationConnector Association="WSCModel.FK_LostSIMsLogs_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_MNPStaging_Booked_Numbers1" />
         <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_BoostersHistory_Registration" />
         <AssociationConnector Association="WSCModel.FK_MonitoredProcess_BusinessProcess" />
         <AssociationConnector Association="WSCModel.FK_ChangeNumberLog_Registration" />
@@ -325,8 +323,6 @@
         <AssociationConnector Association="WSCModel.FK_Settings_CategoryId" />
         <AssociationConnector Association="WSCModel.FK_SubscribBillingTransaction_SubscribBilling" />
         <AssociationConnector Association="WSCModel.FK_SubscribBillingTransaction_TransactionStatus" />
-        <AssociationConnector Association="WSCModel.FK_Threshold_Registration" />
-        <AssociationConnector Association="WSCModel.FK_ThresholdTransaction_Threshold" />
         <AssociationConnector Association="WSCModel.FK_ThresholdTransaction_TransactionStatus" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" />
         <AssociationConnector Association="WSCModel.FK_VanityLevelPromotions_VanityLevels" />
@@ -334,6 +330,10 @@
         <AssociationConnector Association="WSCModel.FK_WSCAPIRoles_WSCAPIUsers" />
         <AssociationConnector Association="WSCModel.CourierProvince" />
         <AssociationConnector Association="WSCModel.AccessTypeOptions" />
+        <EntityTypeShape EntityType="WSCModel.Threshold" Width="1.5" PointX="6.375" PointY="31.375" />
+        <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Threshold_Registration" />
+        <AssociationConnector Association="WSCModel.FK_ThresholdTransaction_Threshold" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

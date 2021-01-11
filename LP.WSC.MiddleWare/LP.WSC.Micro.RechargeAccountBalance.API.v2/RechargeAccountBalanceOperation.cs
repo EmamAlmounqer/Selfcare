@@ -468,5 +468,14 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
             return result;
         }
+
+        public booleanResult SetOneOffPaymentMethod(int PaymentMethodId)
+        {
+            booleanResult Result = new booleanResult();
+
+            Result.Response= (new ValidationMsg())[ResponseCode.Success].Result;
+            return Result;
+        }
+
     }
 }
