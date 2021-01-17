@@ -490,7 +490,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     }
                 }
             }
-            
+
             result = RechargeAccountBalanceobj.OnlineOneOffApplePay(apple_data, apple_signature, apple_transactionId, apple_ephemeralPublicKey, apple_publicKeyHash, apple_displayName, apple_network, apple_type, Apple_ApplicationData, amount, MSISDN, out responseCode);
 
             if (responseCode == 0)
@@ -538,5 +538,39 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             return result;
 
         }
+
+
+        public booleanResult SetOneOffPaymentMethod(int PaymentMethodId)
+        {
+            booleanResult Result = new booleanResult();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                int Regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    List<UserCreditCard> userCreditCards = db.UserCreditCard.Where(x => x.RegID == Regid && x.IsActive ==true).ToList();
+                    UserCreditCard SelectedCard = userCreditCards.FirstOrDefault(x => x.CreditID == PaymentMethodId);
+                    if (SelectedCard != null)
+                    {
+                        userCreditCards.ForEach(x => x.IsDefaultForTopUp = false);
+                        SelectedCard.IsDefaultForTopUp = true;
+                        db.SaveChanges();
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.InvalidPaymentMethodId].Result;
+                 
+                    }
+                   
+                }
+            }
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            }
+            return Result;
+        }
+
     }
 }
