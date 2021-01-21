@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="94922753-50d9-4ea5-9632-bb4cbe74e543" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="PromotionService.disco" MetadataType="Disco" ID="383e3436-ef33-4dfe-90e9-668b60f2247f" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc?disco" />
+    <MetadataFile FileName="PromotionService.wsdl" MetadataType="Wsdl" ID="eee15d65-9cee-45a9-8735-d682232d6220" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc?wsdl" />
+    <MetadataFile FileName="PromotionService.xsd" MetadataType="Schema" ID="17d04318-b3e3-4eb6-a5a1-0cbc285cc9c7" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc?xsd=xsd3" />
+    <MetadataFile FileName="PromotionService1.xsd" MetadataType="Schema" ID="03e6a54d-0322-4425-96c3-a820e597ff64" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc?xsd=xsd1" />
+    <MetadataFile FileName="PromotionService2.xsd" MetadataType="Schema" ID="2111513f-3cd7-44ba-8df0-836f22069c2b" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc?xsd=xsd4" />
+    <MetadataFile FileName="PromotionService3.xsd" MetadataType="Schema" ID="385c0618-a1a0-4eda-b510-e9a2c7d00be9" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc?xsd=xsd2" />
+    <MetadataFile FileName="PromotionService4.xsd" MetadataType="Schema" ID="520a42e3-7f30-4bcf-940c-c3f560207b2c" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.SRE.Services/PromotionService.svc?xsd=xsd0" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>
