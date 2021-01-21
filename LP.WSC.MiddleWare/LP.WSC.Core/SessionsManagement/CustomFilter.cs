@@ -33,7 +33,7 @@ namespace LP.WSC.Core.SessionsManagement
         public string NotificationPassword = System.Configuration.ConfigurationManager.AppSettings["NotificationPassword"];
 
         public string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
-         public string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"];
+         public string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"]; 
 
         public override void OnActionExecuting(System.Web.Http.Controllers.HttpActionContext filterContext)
         {
@@ -627,9 +627,7 @@ namespace LP.WSC.Core.SessionsManagement
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
                         neTrigger.PostEventData += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
                         HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl + "?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
-                        response.EnsureSuccessStatusCode();
-
-
+                        //response.EnsureSuccessStatusCode();
 
                         neTrigger.Result = response.StatusCode.ToString();
                         if (response.IsSuccessStatusCode)
