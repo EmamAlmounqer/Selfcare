@@ -89,7 +89,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             Results.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
                             return Results;
                         }
-                        bool UserHadPromo = db.RedeemedPromotion.Any(x => x.RegID == bookednumber.RegId && x.BookedNumberID == bookednumber.ID &&);
+                        bool UserHadPromo = db.RedeemedPromotion.Any(x => x.RegID == bookednumber.RegId && x.BookedNumberID == bookednumber.ID && x.PromoCodeID== promocode.ID);
                         if (!UserHadPromo)
                         {
                             using (POPlanServices client = new POPlanServices())
