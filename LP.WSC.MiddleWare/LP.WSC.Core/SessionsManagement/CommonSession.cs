@@ -27,7 +27,7 @@ namespace LP.WSC.Core.SessionsManagement
 
                 //-------------------New Table-------------------------
                 var userSessions = db.WSCSession.Include("WSCSessionData").Where(z => z.WSCSessionData.Any(c => c.APIValue == RegID) && z.WSCSessionData.Any(m=>m.APIKey == "RegId")).Select(si => si.WSCAPISessionID).ToList();
-                var userSessions_Channels = db.WSCSession.Include("WSCSessionData").Where(z => userSessions.Contains(z.WSCAPISessionID) && z.WSCSessionData.Where(x=>x.APIKey == "ChannelID")!=null).ToList();
+                var userSessions_Channels = db.WSCSession.Include("WSCSessionData").Where(z => userSessions.Contains(z.WSCAPISessionID) && z.WSCSessionData.Any(x=>x.APIKey == "ChannelID")).ToList();
                 var channel = db.SCChannels.Where(z => z.ID.ToLower() == Channel.ToLower()).FirstOrDefault();
                 var concurrentSessions_Channel = userSessions_Channels.Where(z => z.WSCSessionData.FirstOrDefault().APIValue == channel.ID).OrderBy(z => z.CreationDate).ToList();
                 //-------------------------------------------

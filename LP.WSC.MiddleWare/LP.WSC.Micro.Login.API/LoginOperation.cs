@@ -863,7 +863,7 @@ namespace LP.WSC.Micro.Login.API
             string channelId = (string)HttpClientContext.Get("ChannelID") ?? "Web";
             if (logindata.ValidationResponse.loginStatus == LoginStatus.EmailAddressNotVerfied)
             {
-                var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
+                var ConcurrentSessions = /*Task.Run(() =>*/ CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId)/*)*/;
                 // DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
                 ClientContext.Instance.Add("IsLogin", "True");
                 ClientContext.Instance.Add("IsConnected", "True");
@@ -915,7 +915,7 @@ namespace LP.WSC.Micro.Login.API
                 }
                 //---------------------------------------------------------------------
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
-                var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
+                var ConcurrentSessions = /*Task.Run(() => */CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId)/*)*/;
                 //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
                 ClientContext.Instance.Add("IsLogin", "True");
                 ClientContext.Instance.Add("Email", Email);
