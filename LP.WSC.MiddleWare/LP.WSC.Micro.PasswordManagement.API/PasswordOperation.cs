@@ -397,6 +397,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
 
         internal ResponseResult ValidateVerificationCode(string code, string MSISDNOrEmail)
         {
+            bool IsEmail = false;
             ResponseResult responseResult = new ResponseResult();
             string email = null;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
@@ -408,7 +409,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                 string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
                 using (var db = new WSCEntities())
                 {
-                    if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05"))
+                    if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05") || !MSISDNOrEmail.Contains("@"))
                     {
 
                         if (!MSISDNOrEmail.StartsWith(COUNTRY_CODE))
@@ -418,11 +419,11 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         Booked_Numbers MSISDNEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDNOrEmail && x.BookingStatus == 1 && x.ReservationStatus == 3);
                         if (MSISDNEmail == null)
                         {
-                            
-                            VerificationOTP ValidateOTP = db.VerificationOTP.FirstOrDefault(x => x.MSISDN == MSISDNOrEmail &&  x.Code==code);
-                            if (ValidateOTP!=null)
+
+                            VerificationOTP ValidateOTP = db.VerificationOTP.FirstOrDefault(x => x.MSISDN == MSISDNOrEmail && x.Code == code);
+                            if (ValidateOTP != null)
                             {
-                                if(ValidateOTP.ExpiryDate>DateTime.Now && ValidateOTP.Status==1)
+                                if (ValidateOTP.ExpiryDate > DateTime.Now && ValidateOTP.Status == 1)
                                 {
                                     HttpClientContext.Add("ResponseCode", "8");
                                     return (new ValidationMsg())[ResponseCode.Success].Result;
@@ -431,14 +432,18 @@ namespace LP.WSC.Micro.PasswordManagement.API
                                 {
                                     return (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
                                 }
-                                
+
                             }
                             else { return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result; }
 
                         }
                         email = MSISDNEmail.Email;
                     }
-                    else { email = MSISDNOrEmail; }
+                    else
+                    {
+                        email = MSISDNOrEmail;
+                        IsEmail = true;
+                    }
 
                 }
 
@@ -447,10 +452,25 @@ namespace LP.WSC.Micro.PasswordManagement.API
 
             using (var db = new WSCEntities())
             {
+                VerificationOTP verficationTblOTP = null;
                 bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
                 string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
 
                 var verficationTbl = db.Verification.OrderByDescending(z => z.CodeDateTime).FirstOrDefault(x => x.Registration.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && x.Code == code);
+                if (verficationTbl == null)
+                {
+
+                    if (IsEmail)
+                    {
+                        Booked_Numbers UserNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == MSISDNOrEmail && x.BookingStatus == 1 && x.ReservationStatus == 3 && x.IsPrimary);
+                        verficationTblOTP = db.VerificationOTP.OrderByDescending(z => z.CodeDateTime).FirstOrDefault(x => x.Code == code /*&& x.ExpiryDate > DateTime.Now*/ && x.MSISDN == UserNumber.BookedNumber);
+                    }
+                    else
+                    {
+                        verficationTblOTP = db.VerificationOTP.OrderByDescending(z => z.CodeDateTime).FirstOrDefault(x => x.Code == code /*&& x.ExpiryDate > DateTime.Now*/ && x.MSISDN == MSISDNOrEmail);
+                    }
+
+                }
                 if (verficationTbl != null)
                 {
                     if (verficationTbl.Code == code)
@@ -462,6 +482,30 @@ namespace LP.WSC.Micro.PasswordManagement.API
                                 verficationTbl.Registration.IsEmailVerified = true;
                                 db.SaveChanges();
                             }
+                            HttpClientContext.Add("ResponseCode", "8");
+                            return (new ValidationMsg())[ResponseCode.Success].Result;
+                        }
+                        else
+                        {
+                            return (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                        }
+                    }
+                    else
+                    {
+                        return (new ValidationMsg())[ResponseCode.InvalidCode].Result;
+                    }
+                }
+                else if (verficationTblOTP != null)
+                {
+                    if (verficationTblOTP.Code == code)
+                    {
+                        if (verficationTblOTP.ExpiryDate > DateTime.Now && verficationTblOTP.Status == 1)
+                        {
+                            ////if (verficationTblOTP.MonitoredProcessID == (int)MonitoredProcesses.resetPassword || verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode || verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode)
+                            ////{
+                            //verficationTbl.Registration.IsEmailVerified = true;
+                            //db.SaveChanges();
+                            ////}
                             HttpClientContext.Add("ResponseCode", "8");
                             return (new ValidationMsg())[ResponseCode.Success].Result;
                         }

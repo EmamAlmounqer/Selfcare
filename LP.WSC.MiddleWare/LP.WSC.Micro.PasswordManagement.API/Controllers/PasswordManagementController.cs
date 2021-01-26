@@ -486,6 +486,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
 
             var param = new Dictionary<string, object>();
             param.Add("code", code);
+            param.Add("MSISDNOrEmail", MSISDNOrEmail);
             var outParam = new Dictionary<string, object>();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))

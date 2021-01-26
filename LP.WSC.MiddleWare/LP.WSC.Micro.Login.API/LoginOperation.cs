@@ -548,6 +548,10 @@ namespace LP.WSC.Micro.Login.API
                 //-------------------------------------------------------
                 if (user != null)
                 {
+                    if (!MSISDN.StartsWith(COUNTRY_CODE))
+                    {
+                        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    }
                     bool OTPValidation = db.VerificationOTP.Any(x => x.Code == OTP && x.MSISDN == MSISDN && x.Status == 1 && x.ExpiryDate > DateTime.Now);
                     if (OTPValidation || OTP == testOTP)
                     {

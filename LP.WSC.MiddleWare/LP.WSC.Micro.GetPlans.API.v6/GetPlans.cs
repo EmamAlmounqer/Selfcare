@@ -2137,15 +2137,15 @@ namespace LP.WSC.Micro.GetPlans.API
                                 else
                                 {
                                     List<int> zoneIds = AvailableService.Select(x => x.ZoneIds).FirstOrDefault().ToList();
-                                    foreach ( int ZoneID in zoneIds)
+                                    foreach (int ZoneID in zoneIds)
                                     {
                                         ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneID)).CountryCodeISO3;
                                         Services.Countries.Add(ISO3);
                                     }
                                 }
-                                   
 
-                               
+
+
                             }
                             Services.CountryCode = Service.CountryCode;
                             Services.ExpiryDate = Service.ExpiresOn == new DateTime() ? null : Service.ExpiresOn.ToWSCFormat();
@@ -2427,8 +2427,25 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                 foreach (int ZoneId in availableService.ZoneIds)
                                 {
-                                    ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneId)).CountryCodeISO3;
-                                    services.Countries.Add(ISO3);
+                                    //if (availableService.Zones != null)
+                                    //{
+                                    //    ISO3 = availableService.Zones.Select(x => x.Name).FirstOrDefault();
+                                    //    services.Countries.Add(ISO3);
+                                    //}
+                                    //else
+                                    //{
+                                    if (ZoneId == 2)
+                                    {
+                                        ISO3 = "GCC";
+                                        services.Countries.Add(ISO3);
+                                    }
+                                    else
+                                    {
+                                        ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneId)).CountryCodeISO3;
+                                        services.Countries.Add(ISO3);
+                                    }
+
+                                    //}
                                 }
 
 
