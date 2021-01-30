@@ -2148,6 +2148,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             }
                             Services.CountryCode = Service.CountryCode;
+                            
                             Services.ExpiryDate = Service.ExpiresOn == new DateTime() ? null : Service.ExpiresOn.ToWSCFormat();
                             Services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ServiceChargingType);
                             Services.TimeSegment = Service.TimeSegment.ToString();
@@ -2214,7 +2215,15 @@ namespace LP.WSC.Micro.GetPlans.API
                     packs.Code = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.PackCode).FirstOrDefault();
                     packs.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ServiceChargingType).FirstOrDefault());
                     packs.SubscriptionId = group.Select(x => x.SubscriptionId).FirstOrDefault();
-                    packs.CanBuyAgain = true;
+                    if( group.FirstOrDefault(x=>x.ServiceChargingType== eServiceChargingType.Promotion)!=null)
+                    {
+                        packs.CanBuyAgain = false;
+                    }
+                    else
+                    {
+                        packs.CanBuyAgain = true;
+                    }
+                   
 
                     CurrentPacksResponseobj.Packs.Add(packs);
 

@@ -9,8 +9,8 @@ namespace LP.WSC.NobillCommunicator
 {
     public class NobilAccountHistory
     {
-        private static string userName = ConfigurationManager.AppSettings.Get("NobillCallsServiceUserName") ?? "wsc";
-        private static string password = ConfigurationManager.AppSettings.Get("NobillCallsServicePassword") ?? "p@ssw0rd";
+        private static string userName = ConfigurationManager.AppSettings["NobillCallsServiceUserName"] ?? "apita_test";
+        private static string password = ConfigurationManager.AppSettings["NobillCallsServicePassword"] ?? "Api@2020!";
 
         public static UserAccountHistory[] GetTransactionData(UserAccountHistoryRequest request)
         {

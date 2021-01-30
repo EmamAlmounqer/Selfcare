@@ -6,8 +6,8 @@ namespace LP.WSC.NobillCommunicator
 {
     public static class CreditManagementAPIs
     {
-        private static string userName = ConfigurationManager.AppSettings["NobillCallsServiceUserName"] ?? "wsc";
-        private static string password = ConfigurationManager.AppSettings["NobillCallsServicePassword"] ?? "p@ssw0rd";
+        private static string userName = ConfigurationManager.AppSettings["NobillCallsServiceUserName"] ?? "apita_test";
+        private static string password = ConfigurationManager.AppSettings["NobillCallsServicePassword"] ?? "Api@2020!";
 
         public const int NobillSuccessCode = 0;
 

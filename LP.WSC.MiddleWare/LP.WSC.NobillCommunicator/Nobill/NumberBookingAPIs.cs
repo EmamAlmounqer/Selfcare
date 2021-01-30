@@ -10,8 +10,8 @@ namespace LP.WSC.NobillCommunicator
 {
     public static class NumberBookingAPIs
     {
-        private static string userName = ConfigurationManager.AppSettings["NobillCallsServiceUserName"]??"wsc";
-        private static string password = ConfigurationManager.AppSettings["NobillCallsServicePassword"]??"p@ssw0rd";
+        private static string userName = ConfigurationManager.AppSettings["NobillCallsServiceUserName"] ?? "apita_test";
+        private static string password = ConfigurationManager.AppSettings["NobillCallsServicePassword"] ?? "Api@2020!";
 
         public static NumberManagementCalls.Response GetRandomNumbers(string searchPattern, int pageSize)
         {

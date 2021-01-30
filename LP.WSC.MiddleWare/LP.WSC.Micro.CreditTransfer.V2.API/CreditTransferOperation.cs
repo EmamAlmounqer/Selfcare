@@ -191,6 +191,8 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     HttpClientContext.Add("VerficationCode", verficationCode);
                     HttpClientContext.Add("uniqueDeviceId", currentCustomerMSISDN);
 
+
+                    //notification.CallNotification("CreditTransfer/Transfer", Email, new PostEventData() { EventParam = parameterList }, "Sender").GetAwaiter().GetResult();
                     //NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                     //UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
                     //{

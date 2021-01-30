@@ -215,7 +215,7 @@
   </ItemGroup>
   <ItemGroup>
     <WebReferenceUrl Include="http://10.1.132.49/FRiENDiAPIsUAT/NobillCalls.asmx">
-      <UrlBehavior>Static</UrlBehavior>
+      <UrlBehavior>Dynamic</UrlBehavior>
       <RelPath>Web References\VMNobillAPIs\</RelPath>
       <UpdateFromURL>http://10.1.132.49/FRiENDiAPIsUAT/NobillCalls.asmx</UpdateFromURL>
       <ServiceLocationURL>
@@ -227,10 +227,10 @@
     </WebReferenceUrl>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Web References\VMNobillAPIs\NobillCalls.disco" />
+    <None Include="Service References\NumberManagementCalls\NumberManagementCalls.disco" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\NumberManagementCalls\NumberManagementCalls.disco" />
+    <None Include="Web References\VMNobillAPIs\NobillCalls.disco" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
