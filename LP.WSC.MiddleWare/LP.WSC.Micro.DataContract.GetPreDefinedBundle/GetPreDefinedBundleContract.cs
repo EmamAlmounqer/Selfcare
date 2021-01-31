@@ -24,7 +24,22 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember]
         public List<GetPreDefinedBundlesByProductCode> PreDefinedBundles { set; get; }
     }
-
+    [Serializable]
+    [DataContract]
+    public class GetPreDefinedBundlesByProductCodeV3Response : ReturnResponse
+    {
+        [DataMember]
+        public List<GetPreDefinedBundlesByProductCodeV3> PreDefinedBundles { set; get; }
+    }
+    [Serializable]
+    [DataContract]
+    public class GetPreDefinedBundlesByProductCodeV3
+    {
+        [DataMember]
+        public List<PreDefinedBundleV3> PreDefinedBundle { set; get; }
+        [DataMember]
+        public int ProductCode { set; get; }
+    }
     [Serializable]
     [DataContract]
     public class GetPreDefinedBundlesByProductCode
@@ -62,6 +77,53 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         public decimal OriginalPriceVATExc { set; get; }
         [DataMember]
         public List<PreDefinedPlan> Plan { set; get; }
+    }
+    [Serializable]
+    [DataContract]
+    public class PreDefinedBundleV3
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public bool IsPopular { get; set; }
+        [DataMember]
+        public decimal OriginalPrice { set; get; }
+        [DataMember]
+        public decimal DiscountPercentage { set; get; }
+        [DataMember]
+        public decimal DiscountedPrice { set; get; }
+        [DataMember]
+        public decimal DiscountValue { set; get; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public decimal DiscountedPriceVATExc { set; get; }
+        [DataMember]
+        public decimal OriginalPriceVATExc { set; get; }
+        [DataMember]
+        public List<PreDefinedPlan> Plan { set; get; }
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
+        [DataMember]
+        public string PaymentFrequency { get; set; }
+        [DataMember]
+        public string PlanCode { get; set; }
+
+
+
+    }
+    [Serializable]
+    [DataContract]
+    public class PackagePromotion
+    {
+        [DataMember] public string Type { get; set; }
+        [DataMember] public string Value { get; set; }
+        [DataMember] public string PromotionCode { get; set; }
+
     }
     [Serializable]
     [DataContract]

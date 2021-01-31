@@ -571,7 +571,7 @@ namespace LP.WSC.Core.General
                 var session = db.WSCSession.FirstOrDefault(z => z.WSCAPISessionID == APISessionId);
                 if (session != null)
                 {
-                    foreach (var se in session.WSCSessionData)
+                    foreach (var se in session.WSCSessionData.ToList())
                     {
                         db.WSCSessionData.Remove(se);
                     }
