@@ -329,7 +329,11 @@ namespace LP.WSC.Micro.Activation.API
                                 return GetSIMResult;
                             }
                             //Registration UserRegistration = UserbookedNumber.Registration.FirstOrDefault(x => x.ID == regId);
-
+                            if (usereSimDetails.BookedNumberID != UserbookedNumber.ID)
+                            {
+                                usereSimDetails.BookedNumberID = UserbookedNumber.ID;
+                                db.SaveChanges();
+                            }
                             if (userplanIds != null)
                             {
                                 List<int> ListIDs = userplanIds.SubscriptionTypeIDs.ToIntegerList();
@@ -353,6 +357,14 @@ namespace LP.WSC.Micro.Activation.API
                             {
                                 GetSIMResult.promotedEsim = false;
                                 GetSIMResult.PlanName = null;
+                            }
+                        }
+                        else
+                        {
+                            if(usereSimDetails.BookedNumberID!= UserbookedNumber.ID)
+                            {
+                                usereSimDetails.BookedNumberID = UserbookedNumber.ID;
+                                db.SaveChanges();
                             }
                         }
 
