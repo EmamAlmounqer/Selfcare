@@ -89,7 +89,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 foreach (Booked_Numbers number in numbers)
                 {
                     var Access = context.Access.FirstOrDefault(x => x.BookedNumberID == number.ID);
-                    threshold = context.Threshold.FirstOrDefault(x => x.BookedNumberID == number.ID);
+                    threshold = context.Threshold.FirstOrDefault(x => x.BookedNumberID == number.ID && x.IsActive==1);
                     vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
                     UserSelectedAddOns userAddon = new UserSelectedAddOns();
                     UserSelectedAddOnsDetails userAddonDetails = null;
@@ -133,7 +133,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     {
                         bookedNumber.NumberPrice = vanity.Price;
                     }
-                    if (userAddonDetails != null && threshold != null)
+                    if (userAddonDetails != null && threshold != null )
                     {
                         bookedNumber.IsMonthlyTopup = true;
                         bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails.Value);
@@ -249,7 +249,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 RoamingRateType = x.RoamingRateType,
                 ServiceCategory = x.ServiceCategory,
                 ServiceType = (int)x.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)x.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)x.ServiceType).Name.ToString() : x.ServiceType.ToString(),
-                Unit = Enum.GetName(typeof(eMeasurementUnit), x.Unit),
+                Unit = Enum.GetName(typeof(Core.ExternalProductAPIs.eMeasurementUnit), x.Unit),
                 UnlimitedPresentation = x.UnlimitedPresentation,
                 USSDCode = x.USSDCode,
                 VATPercentage = x.VATPercentage,

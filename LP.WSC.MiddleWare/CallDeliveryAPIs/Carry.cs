@@ -207,7 +207,7 @@ namespace CallDeliveryAPIs
                     objResponse.cancelation_reason = response.order.track.cancelation_reason;
                 }
                 //driver_location_details
-                if (!string.IsNullOrEmpty( response.order.track.driver_location ))
+                if (!string.IsNullOrEmpty( response.order.track.driver_location ) && response.order.track.driver_location!="undefined,undefined")
                 {
 
                     objResponse.driver_location_details.latitude = Convert.ToDouble((response.order.track.driver_location.Split(','))[0]);

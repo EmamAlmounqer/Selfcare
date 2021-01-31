@@ -93,7 +93,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                             {
                                 insertedList.Add(new PromoCode
                                 {
-                                    //PromoTypeID = 1,
+                                    PromoTypeID = 1,
                                     Status = p.StatusID > 0 ? p.StatusID : 1,
                                     Code = p.Code,
                                     ExpiryDate = p.ExpiryDate,
@@ -441,7 +441,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     {
                         throw new Exception("NUmber is Active or in use");
                     }
-                    var inActivenumbers = bookednumbers.Where(x => x.BookingStatus == 0 &&  x.ReservationStatus!=4 || x.ReservationStatus!=5);
+                    var inActivenumbers = bookednumbers.Where(x => x.BookingStatus == 0 && x.ReservationStatus != 4 || x.ReservationStatus != 5);
 
                     foreach (var bookednumber in inActivenumbers)
                     {
@@ -468,13 +468,21 @@ namespace LP.WSC.Micro.ExternalApisV2
                         registration.AccountStatus = (int)AccountStatus.Terminated;
                         db.SaveChanges();
                     }
-                   
-                    ServicePayment UserPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId /*&& x.PaymentStatus == 4*/ && x.IsConfirmed == true);
+
+                    ServicePayment UserPayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId && x.IsConfirmed == true);
                     if (UserPayment != null)
                     {
                         UserPayment.PaymentStatus = 7;
                         UserPayment.IsConfirmed = false;
+
                         db.SaveChanges();
+                    }
+                    UserSelectedPlan userplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                    if(userplan!=null && userplan.ServicePaymentId!=null)
+                    {
+                        userplan.ServicePaymentId = null;
+                        db.SaveChanges();
+
                     }
                 }
                 else
@@ -742,6 +750,89 @@ namespace LP.WSC.Micro.ExternalApisV2
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             }
             return Response;
+        }
+
+        public static GetEligibilityDetails GetEligibilityDetails(string Email, DateTime FromDate, DateTime ToDate)
+        {
+            GetEligibilityDetails Response = new GetEligibilityDetails();
+            Response.UsersDetail = new List<UserDetail>();
+            List<UserDetail> results = new List<UserDetail>();
+            List<Registration> UsersDetails;
+            List<CustomerContactInfo> ContactInfo = new List<CustomerContactInfo>();
+            WSCEntities db = new WSCEntities();
+
+            if (!string.IsNullOrWhiteSpace(Email))
+            {
+                UsersDetails = db.Registration.Where(x => x.Email == Email && x.IsActive == true).ToList();
+                List<int> Regids = UsersDetails.Select(x => x.ID).ToList();
+                ContactInfo = db.CustomerContactInfo.Where(x => Regids.Contains(x.RegId)).ToList();
+            }
+            else if (ToDate != default(DateTime) && FromDate != default(DateTime))
+            {
+                ContactInfo = db.CustomerContactInfo.Where(x => x.SubmitTime >= FromDate && x.SubmitTime <= ToDate ).ToList();
+                List<int> Regids = ContactInfo.Select(x => x.RegId).ToList();
+                UsersDetails = db.Registration.Where(x => Regids.Contains(x.ID)).ToList();
+
+            }
+            else
+            {
+                ToDate = FromDate.AddDays(30);
+                ContactInfo = db.CustomerContactInfo.Where(x => x.SubmitTime >= FromDate && x.SubmitTime <= ToDate ).ToList();
+                List<int> Regids = ContactInfo.Select(x => x.RegId).ToList();
+                UsersDetails = db.Registration.Where(x => Regids.Contains(x.ID)).ToList();
+
+            }
+
+            foreach (Registration user in UsersDetails)
+            {
+                try
+                {
+
+                    if (user.Booked_Numbers != null && user.Booked_Numbers.Count > 0)
+                    {
+                        UserDetail result = new UserDetail();
+                        Booked_Numbers LastBookedNumber = user.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.IsPrimary == true && x.ProductCode == "1");
+                        result.BookedNumber = LastBookedNumber.BookedNumber;
+                        result.Email = user.Email;
+                        result.ReservationState = ((ReservationType)Enum.ToObject(typeof(ReservationType), LastBookedNumber.ReservationStatus)).ToString();
+                        if (LastBookedNumber.BookingStatus == 1)
+                            result.ActivationState = "Active";
+                        else result.ActivationState = "NotActive";
+                        if (user.CustomerEligibililty != null)
+                        {
+                            result.EligibilityDetail = new EligibilityDetail();
+                            result.EligibilityDetail.CityID = user.CustomerEligibililty.CityID;
+                            result.EligibilityDetail.IDNumber = user.CustomerEligibililty.IDNumber;
+                            result.EligibilityDetail.IDType = user.CustomerEligibililty.IDType;
+                            result.EligibilityDetail.IsEligible = user.CustomerEligibililty.IsEligibile ?? false;
+                            result.EligibilityDetail.NationalityID = user.CustomerEligibililty.NationalityID;
+                        }
+
+                        CustomerContactInfo info = ContactInfo.OrderByDescending(x => x.SubmitTime).FirstOrDefault(x => x.RegId == user.ID);
+                        if (info != null)
+                        {
+                            result.ContactNumber = info.ContactNumber;
+                            result.Name = info.Name;
+                            result.Date = info.SubmitTime ?? default(DateTime);
+                        }
+
+                        results.Add(result);
+
+
+                    }
+                }
+                catch
+                {
+                    Response.UsersDetail = results;
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Response;
+                }
+
+            }
+            Response.UsersDetail = results;
+            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Response;
+
         }
 
     }

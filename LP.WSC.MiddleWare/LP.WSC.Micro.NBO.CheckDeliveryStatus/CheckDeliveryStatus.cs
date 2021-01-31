@@ -342,9 +342,15 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
 
                 string RequestSecTokn = db.SCChannels.FirstOrDefault(c => c.ChannelName == "Android").ChannelToken;
                 string RequestLoginid = db.ConnectedUsers.OrderByDescending(c => c.ExpiryTime).FirstOrDefault().LoginID;
-                string RequestSessionid = db.WSCAPISession.OrderByDescending(s => s.ID).FirstOrDefault(s => s.APIValue == UserInformation.ID.ToString() && s.APIKey == "RegId").WSCAPISessionID;
-                string RequestDevice = db.WSCAPISession.FirstOrDefault(s => s.WSCAPISessionID == RequestSessionid && s.APIKey == "DeviceID").APIValue;
+                //------------------Old Table---------------------
+                //string RequestSessionid = db.WSCAPISession.OrderByDescending(s => s.ID).FirstOrDefault(s => s.APIValue == UserInformation.ID.ToString() && s.APIKey == "RegId").WSCAPISessionID;
+                //string RequestDevice = db.WSCAPISession.FirstOrDefault(s => s.WSCAPISessionID == RequestSessionid && s.APIKey == "DeviceID").APIValue;
+                //-------------------------------------------------
 
+                //------------------ New Table---------------------
+                string RequestSessionid = db.WSCSession.Include("WSCSessionData").OrderByDescending(s => s.ID).FirstOrDefault(s => s.WSCSessionData.FirstOrDefault(x => x.APIValue == UserInformation.ID.ToString()) != null && s.WSCSessionData.FirstOrDefault(c => c.APIKey == "RegId") != null).WSCAPISessionID;
+                string RequestDevice = db.WSCSession.Include("WSCSessionData").FirstOrDefault(s => s.WSCAPISessionID == RequestSessionid && s.WSCSessionData.FirstOrDefault(x => x.APIKey == "DeviceID") != null).WSCSessionData.FirstOrDefault().APIValue;
+                //-------------------------------------------------
 
                 if (!ActiveNumber)//------- Main Account to Activate ------------------------
                 {

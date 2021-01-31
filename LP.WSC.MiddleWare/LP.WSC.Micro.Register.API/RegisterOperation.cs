@@ -35,7 +35,7 @@ namespace LP.WSC.Micro.Register.API
         {
             var UserAgent = HttpClientContext.Get("User-Agent");
             var Appversion = HttpClientContext.Get("Appversion");
-
+            //string Lang1 = HttpClientContext.Get(" Virgin-Lan");   
             HttpClientContext.Add("Virgin-Device-Id", DeviceID);
             string VDeviceID = HttpClientContext.Get("Virgin-Device-Id");
             POPlanServices cleint = new POPlanServices();
@@ -64,7 +64,7 @@ namespace LP.WSC.Micro.Register.API
                         if (bookednumber == null || bookednumber.Count <= 0)
                         {
 
-                            if (bookednumber.Any(x => x.ReservationStatus == (int)ReservationType.Termination))
+                            if (!(db.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.Termination && x.RegId == registration.ID)))
                             {
                                 CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = registration.CustomerID, AccountNo = registration.AccountNumber, Action_Level = (int)Action_Level.Account });
                                 if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))
@@ -243,7 +243,10 @@ namespace LP.WSC.Micro.Register.API
                 // CommonUtilites.UpdateNotification(reg.ID, /*DeviceID*/Email, "Register");
                 Task.Run(() => CommonUtilites.UpdateNotification(reg.ID, DeviceID, "Register", null, Email));
             }
+
             HttpClientContext.Add("Email",/* DeviceID*/Email);
+            HttpClientContext.Add("Lang", lang);
+
             result.Response = validationMsg[ResponseCode.Success].Result;
             return result;
         }
@@ -742,8 +745,8 @@ namespace LP.WSC.Micro.Register.API
 
                 var responseResult = new { ErrorCode = "", ErrorMessage = "" };
                 dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
-
-                if (checkResponse.ErrorCode == "-3")
+                WSCEntities db = new WSCEntities();
+                if (checkResponse.ErrorCode == "-3" && !db.Registration.Any(x=>x.Email== Email))
                 {
                     results.Email = Email;
                     results.Response = (new ValidationMsg())[ResponseCode.Success].Result;

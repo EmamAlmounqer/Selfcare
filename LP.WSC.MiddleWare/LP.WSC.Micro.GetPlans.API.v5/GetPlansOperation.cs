@@ -16,7 +16,7 @@ namespace LP.WSC.Micro.GetPlans.API
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
 
-        public LocalAndRoamingAndInternationalResponse GetCurrentPlans(string MSISDN)
+        public LocalAndRoamingAndInternationalResponse GetCurrentPlans(string MSISDN/*, bool IncludeExpiredPromo*//*, bool isIncludePromotion*/)
         {
             LocalAndRoamingAndInternationalResponse Response = new LocalAndRoamingAndInternationalResponse();
             string Email = string.Empty;
@@ -44,7 +44,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Response = getPlansObj.GetCurrentPlans(MSISDN, regId, out responseCode);
+            Response = getPlansObj.GetCurrentPlans(MSISDN, regId/*, IncludeExpiredPromo*//*, isIncludePromotion*/, out responseCode);
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             if (responseCode == "-1")
@@ -219,7 +219,7 @@ namespace LP.WSC.Micro.GetPlans.API
         }
 
 
-        public AvailablePlansByProductCodeResponse GetAvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN)
+        public AvailablePlansByProductCodeResponse GetAvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN/*, bool isIncludePromotion*/)
         {
             AvailablePlansByProductCodeResponse Response = new AvailablePlansByProductCodeResponse();
             string Email = null;
@@ -231,7 +231,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Response.AvailablePlansWithPackagesPricing = getPlansObj.GetAvailablePlansByProductCodeAsync(productCodes, includeVanityPlan, regId, serviceTypes, MSISDN, out responseCode);
+            Response.AvailablePlansWithPackagesPricing = getPlansObj.GetAvailablePlansByProductCodeAsync(productCodes, includeVanityPlan, regId, serviceTypes, MSISDN/*, isIncludePromotion*/, out responseCode);
             if (responseCode == "-1")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;

@@ -34,12 +34,16 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
         public bool? TopUpPlanAmount { set; get; }
         [DataMember]
         public int PaymentMethodId { set; get; }
-    //    [DataMember]
-    //    public decimal BonusPercentage { set; get; }
-    //    [DataMember]
-    //    public bool isBonusSet { set; get; }
-    //    [DataMember]
-    //    public int BonusThresholdValue { set; get; }
+        [DataMember]
+        public decimal BonusPercentage { set; get; }
+        [DataMember]
+        public bool isBonusSet { set; get; }
+        [DataMember]
+        public int BonusThresholdValue { set; get; }
+        [DataMember]
+        public List<double> ThresholdsAutoTopUp { set; get; }
+
+        
     }
 
     [Serializable]
@@ -131,9 +135,12 @@ namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
     public class denomination
     {
         [DataMember]
-        public int Value { set; get; }
+        public double Value { set; get; }
         [DataMember]
         public decimal BonusPercentage { set; get; }
+
+        [DataMember]
+        public decimal WalletTopupTriggerValue{ set; get; }
 
     }
 }

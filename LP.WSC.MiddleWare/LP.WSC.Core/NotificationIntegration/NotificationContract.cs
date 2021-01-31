@@ -69,6 +69,14 @@ namespace LP.WSC.Core.NotificationIntegration
         {
             public UserChannelPermission()
             {
+                Informative_PushIsEnable = true;
+                Informative_SMSIsEnable = true;
+                Informative_EmailIsEnable = true;
+                Informative_InboxIsEnable = true;
+                Campaign_PushIsEnable = true;
+                Campaign_SMSIsEnable = true;
+                Campaign_EmailIsEnable = true;
+                Campaign_InboxIsEnable = true;
 
             }
 
@@ -80,6 +88,7 @@ namespace LP.WSC.Core.NotificationIntegration
             public bool Campaign_SMSIsEnable { get; set; }
             public bool Campaign_EmailIsEnable { get; set; }
             public bool Campaign_InboxIsEnable { get; set; }
+
         }
        
         public class SCCustomerDetails

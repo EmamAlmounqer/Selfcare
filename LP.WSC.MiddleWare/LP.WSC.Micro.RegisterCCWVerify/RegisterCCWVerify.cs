@@ -448,6 +448,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                                     }
                                     if (oldCreditCard != null)
                                     {
+                                        
                                         paymentgateway.ReplaceCreditCard(oldCreditCard.CreditID, cardid.ID);
                                         if (userselectedplan != null && servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment)
                                         {
@@ -528,7 +529,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                                     //});
 
                                     #endregion ---------Home screen Notification for CC Expire----------
-
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("Login", "ErrorMessage=" + (int)paymenttransaction.RegId + "" + "ResponseCode=" + cardid.ID, null);
                                     db.SaveChanges();
                                 }
                             }
@@ -910,11 +911,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                             break;
                         }
                     }
-                    if (bookednumber != null && bookednumber.PromotionID != null && (!IsSocial || (IsSocial && bookednumber.PromoCode.PromoDiscount.DiscountTypeID != (int)DataContact.SimReplacement.PromoDiscountType.AmountDiscount)))
-                    {
-                        Promotion promotionResult = GetPromotionEquation(Convert.ToInt32(bookednumber.PromoCode.PromoDiscount.PricingEquationID));
-                        promotion = new Core.PricingServices.Promotion { Type = promotionResult.Type, Value = promotionResult.Value };
-                    }
+                    //if (bookednumber != null && bookednumber.PromotionID != null && (!IsSocial || (IsSocial && bookednumber.PromoCode.PromoDiscount.DiscountTypeID != (int)DataContact.SimReplacement.PromoDiscountType.AmountDiscount)))
+                    //{
+                    //    Promotion promotionResult = GetPromotionEquation(Convert.ToInt32(bookednumber.PromoCode.PromoDiscount.PricingEquationID));
+                    //    promotion = new Core.PricingServices.Promotion { Type = promotionResult.Type, Value = promotionResult.Value };
+                    //}
                     planservices.GetPlanPrice(userselectedplan.SubscriptionTypeIDs.ToIntegerList(), promotion, out amount);
                    
                 }

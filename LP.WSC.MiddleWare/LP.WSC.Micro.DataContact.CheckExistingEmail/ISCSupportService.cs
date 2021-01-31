@@ -109,5 +109,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         CustomerDetailsAllStatusResponse GetCustomerDetailsAllStatus(string Email);
+
+        [OperationContract]
+        GetEligibilityDetails GetEligibilityDetails(string Email, DateTime FromDate, DateTime ToDate);
     }
 }

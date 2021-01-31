@@ -141,14 +141,14 @@ namespace LP.WSC.Micro.PaymentHistory.API
                 Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                 return Response;
             }
-           
+
             DateTime FromDate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(fromDate));
             DateTime ToDate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(toDate));
             ToDate = ToDate.AddDays(1);
             PaymentHistory PaymentHistoryObj = new PaymentHistory();
-            if(ToDate < UserActivationDateTime)
+            if (ToDate < UserActivationDateTime)
             {
-                
+
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
             }
@@ -876,18 +876,27 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
         private static string GetEnumDescription(Enum value)
         {
-            FieldInfo fi = value.GetType().GetField(value.ToString());
+            try
+            {
 
-            DescriptionAttribute[] attributes =
-                (DescriptionAttribute[])fi.GetCustomAttributes(
-                typeof(DescriptionAttribute),
-                false);
 
-            if (attributes != null &&
-                attributes.Length > 0)
-                return attributes[0].Description;
-            else
+                FieldInfo fi = value.GetType().GetField(value.ToString());
+
+                DescriptionAttribute[] attributes =
+                    (DescriptionAttribute[])fi.GetCustomAttributes(
+                    typeof(DescriptionAttribute),
+                    false);
+
+                if (attributes != null &&
+                    attributes.Length > 0)
+                    return attributes[0].Description;
+                else
+                    return value.ToString();
+            }
+            catch
+            {
                 return value.ToString();
+            }
         }
     }
     public class SizeType

@@ -227,5 +227,8 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<SimReplacement> SimReplacement { get; set; }
         public virtual DbSet<ESimDetails> ESimDetails { get; set; }
         public virtual DbSet<UserSelectedPlan> UserSelectedPlan { get; set; }
+        public virtual DbSet<CustomerContactInfo> CustomerContactInfo { get; set; }
+        public virtual DbSet<WSCSession> WSCSession { get; set; }
+        public virtual DbSet<WSCSessionData> WSCSessionData { get; set; }
     }
 }

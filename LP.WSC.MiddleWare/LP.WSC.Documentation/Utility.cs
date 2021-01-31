@@ -72,12 +72,21 @@ namespace LP.WSC.Documentation
             string deviceid = string.Empty;
             using (WSCEntities db = new WSCEntities())
             {
-               var wscapisession = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "DeviceID");
-
-                if(wscapisession != null)
+                //-------------Old Table--------------------
+                //var wscapisession = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "DeviceID");
+                //if (wscapisession != null)
+                //{
+                //    deviceid = wscapisession.APIValue;
+                //}
+                //-----------------------------------
+                //-------------Old new--------------------
+                var wscapisession = db.WSCSession.Include("WSCSessionData").FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault().APIKey == "DeviceID");
+               
+                if (wscapisession != null)
                 {
-                    deviceid = wscapisession.APIValue;
+                    deviceid = wscapisession.WSCSessionData.FirstOrDefault().APIValue;
                 }
+                //----------------------------------------
             }
 
             return deviceid;

@@ -58,7 +58,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                             {
                                 user.Password = CommonSecurity.EncryptPassword(newPassword);
                                 db.SaveChanges();
-                                CommonSession.ClearSessionsDBExceptSessionID(Email, ClientContext.APISessionId());
+                                System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(Email, ClientContext.APISessionId()));
                             }
                             else
                             {

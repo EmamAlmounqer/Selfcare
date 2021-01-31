@@ -924,7 +924,16 @@ namespace LP.WSC.Micro.SimReplacement.API
                         Results.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
                         return Results;
                     }
-                    ESimDetails IMSIDetails = db.ESimDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == Regid && x.BookedNumberID == NumberDetails.ID);
+                    ESimDetails IMSIDetails = null;
+                    if (NumberDetails.ProductCode=="2")
+                    {
+                        IMSIDetails = db.ESimDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == NumberDetails.RegId && x.BookedNumberID == NumberDetails.ID);
+                    }
+                    else
+                    {
+                        IMSIDetails = db.ESimDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == Regid && x.BookedNumberID == NumberDetails.ID);
+                    }
+                    
 
                     if (IMSIDetails == null)
                     {

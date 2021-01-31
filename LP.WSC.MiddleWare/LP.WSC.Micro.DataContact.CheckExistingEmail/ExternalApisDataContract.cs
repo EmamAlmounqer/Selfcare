@@ -65,7 +65,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public string Code { get; set; }
-        
+
         [DataMember]
         public int ActualNumberOfUses { get; set; }
 
@@ -165,6 +165,25 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     [DataContract]
     public class booleanResult : ReturnResponse
     {
+    }
+
+    [Serializable]
+    [DataContract]
+    public class AddpaymentResult : ReturnResponse
+    {
+        [DataMember]
+        public int Count { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PaymentbooleanResult : ReturnResponse
+    {
+        [DataMember]
+        public int Count { get; set; }
+        [DataMember]
+        public List<string> Payids { get; set; }
+
     }
     [Serializable]
     [DataContract]
@@ -776,9 +795,22 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public SummaryResult ExtrasSummary { get; set; }
 
         [DataMember]
-        public string PromotionIDs { get; set; }
-        
+        public List<PromotionIDs> PromotionIDs { get; set; }
+
     }
+
+    [Serializable]
+    [DataContract]
+    public class PromotionIDs 
+    {
+        [DataMember]
+        public int PromotionId { get; set; }
+
+        [DataMember]
+        public string PluginCode { set; get; }
+
+    }
+
 
     [Serializable]
     [DataContract]
@@ -1870,11 +1902,11 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [EnumMember]
         Accepted = 5,
-        
+
 
         [EnumMember]
         Submitted = 6,
-        
+
     }
     [Serializable]
     [DataContract]
@@ -1907,8 +1939,105 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     //{
     //    [DataMember]
     //    public string Key { set; get; }
-        
+
     //    [DataMember]
     //    public Dictionary<string, string> ExtraData { set; get; }
     //}
+
+
+
+    [Serializable]
+    [DataContract]
+    public class GetEligibilityDetails : ReturnResponse
+    {
+        [DataMember]
+        public List<UserDetail> UsersDetail { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class UserDetail
+    {
+
+        [DataMember]
+        public string Email { set; get; }
+        [DataMember]
+        public string BookedNumber { set; get; }
+
+        [DataMember]
+        public string ReservationState { set; get; }
+
+        [DataMember]
+        public string ActivationState { set; get; }
+
+        [DataMember]
+        public string Name { set; get; }
+
+        [DataMember]
+        public string ContactNumber { set; get; }
+
+        [DataMember]
+        public DateTime Date { set; get; }
+
+        [DataMember]
+        public EligibilityDetail EligibilityDetail { set; get; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class EligibilityDetail
+    {
+        [DataMember]
+        public string IDNumber { set; get; }
+
+        [DataMember]
+        public string IDType { set; get; }
+
+        [DataMember]
+        public string NationalityID { set; get; }
+
+        [DataMember]
+        public string CityID { set; get; }
+
+        [DataMember]
+        public bool IsEligible { set; get; }
+    }
+
+    /// <summary>
+    /// ///////////////////////
+    /// </summary>
+
+    [Serializable]
+    public enum Services
+    {
+        BookingNumber = 1,
+        OneTimeRecharge = 2,
+        RecurrentRecharge = 3,
+        ThresholdRecharge = 4,
+        subscribBilling = 5,
+        PayPostPaidBill = 6,
+        IncreaseCreditLimit = 7,
+        VerifyCC = 8,
+        ExchangePP = 9,
+        TopUpForSubAccount = 10
+
+    }
+
+    public enum RechargService
+    {
+
+        Amount_From_Card = 1,
+        Automatic_Recharge_From_Card = 2,
+        PlanAmount_Recharge_From_Card = 3,
+        Amount_Of_Discount = 4,
+
+        Auto_Refill = 5,
+        Plan_Price_Auto_Refill = 6,
+        Quick_Refill = 7,
+        OneTime_Refill = 8
+    }
+
+
 }

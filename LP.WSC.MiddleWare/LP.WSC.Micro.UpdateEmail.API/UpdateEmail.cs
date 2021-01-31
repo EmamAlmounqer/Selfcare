@@ -28,6 +28,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
         private static string APIKey = ConfigurationManager.AppSettings["APIKey"];
         private static string[] _acceptedEmailStatus = ConfigurationManager.AppSettings["AcceptedEmailStatus"].Split('|');
         DataContract.UpdateEmail.APIResponse APIResultResponse = null;
+        private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
 
         public bool UpdateEmailRequest(string newEmail, string currentEmail, out ResponseCode responseCode)
         {
@@ -48,14 +49,14 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 {
                     VerifiEmailAddress(newEmail);
                 }
-                if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
+                //if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
+                //{
+                if (!_acceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
                 {
-                    if (!_acceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
-                    {
-                        responseCode = ResponseCode.InvalidEmail;
-                        return false;
-                    }
+                    responseCode = ResponseCode.InvalidEmail;
+                    return false;
                 }
+                //}
                 if (currentEmail.Equals(newEmail, StringComparison.CurrentCultureIgnoreCase))
                 {
                     responseCode = ResponseCode.PleaseUseDifferentEmail;
@@ -379,12 +380,24 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         string CurrentsessionID = ClientContext.APISessionId();
                         System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(currentEmail, CurrentsessionID));
 
-                        var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == currentEmail) && z.WSCAPISessionID == CurrentsessionID);
-                        if (currentSession != null)
+                        //-----------------------Old Table ---------------------------
+                        //var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == currentEmail) && z.WSCAPISessionID == CurrentsessionID);
+                        //if (currentSession != null)
+                        //{
+                        //    currentSession.APIValue = updateEmailRequest.NewEmail;
+                        //}
+                        //db.SaveChanges();
+                        //---------------------- ---------------------------
+                        //-------------New Table ---------------------
+
+                        var currentSession = db.WSCSession.Include("WSCSessionData").OrderByDescending(p => p.ID).FirstOrDefault(z => /*z.APIKey == "Email" && (z.APIValue == currentEmail) &&*/ z.WSCAPISessionID == CurrentsessionID);
+                        if (currentSession != null && currentSession.WSCSessionData.Count > 0)
                         {
-                            currentSession.APIValue = updateEmailRequest.NewEmail;
+                            currentSession.WSCSessionData.FirstOrDefault(x=>x.APIKey== "Email").APIValue = updateEmailRequest.NewEmail;
                         }
                         db.SaveChanges();
+
+                        //---------------------------------------------
 
                         #endregion ---------Update email in TaxInvoiceSystem DB----------
 
@@ -467,17 +480,19 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
         private void VerifiEmailAddress(string email)
         {
-            if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
+            using (WSCEntities db = new WSCEntities())
             {
-                using (WSCEntities db = new WSCEntities())
+                DateTime verificationAcceptedDate = DateTime.Now.AddDays(int.Parse(ConfigurationManager.AppSettings["VerificationExpiery"]) * -1);
+                HippoVerifiedEmails VerifiedEmail = db.HippoVerifiedEmails.Where(h => h.Email.ToLower() == email.ToLower() && h.VerificationDate >= verificationAcceptedDate).OrderByDescending(h => h.VerificationDate).FirstOrDefault();
+
+                APIResultResponse = new DataContract.UpdateEmail.APIResponse();
+                if (VerifiedEmail == null)
                 {
-                    DateTime verificationAcceptedDate = DateTime.Now.AddDays(int.Parse(ConfigurationManager.AppSettings["VerificationExpiery"]) * -1);
-                    HippoVerifiedEmails VerifiedEmail = db.HippoVerifiedEmails.Where(h => h.Email.ToLower() == email.ToLower() && h.VerificationDate >= verificationAcceptedDate).OrderByDescending(h => h.VerificationDate).FirstOrDefault();
-                    APIResultResponse = new DataContract.UpdateEmail.APIResponse();
-                    if (VerifiedEmail == null)
+                    if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
                     {
                         var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
                         var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
                         WebResponse webResponse = null;
 
                         try
@@ -510,11 +525,61 @@ namespace LP.WSC.Micro.UpdateEmail.API
                     }
                     else
                     {
-                        APIResultResponse.result = "success";
+                        if (bool.Parse(ConfigurationManager.AppSettings["UseCheckInternalService"]))
+                        {
+                            var requestUrl = string.Format("{0}?email={1}", Internal_APIURl, email);
+                            var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+                            String username = ConfigurationManager.AppSettings["InternalEmailCheck_UserName"];
+                            String password = ConfigurationManager.AppSettings["InternalEmailCheck_Password"];
+                            String encoded = System.Convert.ToBase64String(System.Text.Encoding.GetEncoding("ISO-8859-1").GetBytes(username + ":" + password));
+                            myRequest.Headers.Add("Authorization", "Basic " + encoded);
+
+                            HttpWebResponse webResponse = null;
+
+                            try
+                            {
+                                webResponse = (HttpWebResponse)myRequest.GetResponse();
+
+                                if (webResponse.StatusCode == HttpStatusCode.OK)
+                                {
+                                    APIResultResponse.result = "success";
+                                }
+                                //using (var reader = new StreamReader(webResponse.GetResponseStream()))
+                                //{
+                                //    dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
+                                //    APIResultResponse.result = result["result"];
+                                //    if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                                //    {
+                                //        db.HippoVerifiedEmails.Add(new HippoVerifiedEmails { Email = email, VerificationDate = DateTime.Now });
+                                //        db.SaveChanges();
+                                //    }
+                                //}
+                            }
+                            catch (Exception exception)
+                            {
+                                APIResultResponse.result = "failed";
+                                LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                                LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + Internal_APIURl, "Email : " + email);
+                            }
+                            finally
+                            {
+                                if (webResponse != null)
+                                {
+                                    webResponse.Dispose();
+                                }
+                            }
+                        }
                     }
+                }
+                else
+                {
+
+                    APIResultResponse.result = "success";
                 }
             }
         }
+
 
         public bool Update(string newEmail, string CurrentEmail, string password, out ResponseCode responseCode)
         {
@@ -528,6 +593,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
             Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
             List<Core.ExternalProductAPIs.Product> products = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
             string AccountNumber = null;
+            string Lang = (string)HttpClientContext.Get("Lang");
             using (WSCEntities db = new WSCEntities())
             {
 
@@ -687,14 +753,22 @@ namespace LP.WSC.Micro.UpdateEmail.API
                             }
                             string CurrentsessionID = ClientContext.APISessionId();
                             System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(CurrentEmail, CurrentsessionID));
-
-                            var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == CurrentEmail) && z.WSCAPISessionID == CurrentsessionID);
-                            if (currentSession != null)
+                            //------------------------------Old Table------------------------------
+                            //var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == CurrentEmail) && z.WSCAPISessionID == CurrentsessionID);
+                            //if (currentSession != null)
+                            //{
+                            //    currentSession.APIValue = newEmail;
+                            //}
+                            //db.SaveChanges();
+                            //------------------------------------------------------------
+                            //-------------------------New Table-----------------------------------
+                            var currentSession = db.WSCSession.Include("WSCSessionData").OrderByDescending(p => p.ID).FirstOrDefault(z => /*z.APIKey == "Email" && (z.APIValue == currentEmail) &&*/ z.WSCAPISessionID == CurrentsessionID);
+                            if (currentSession != null && currentSession.WSCSessionData.Count>0)
                             {
-                                currentSession.APIValue = newEmail;
+                                currentSession.WSCSessionData.FirstOrDefault(x => x.APIKey == "Email").APIValue = newEmail;
                             }
                             db.SaveChanges();
-
+                            //------------------------------------------------------------
                             #endregion ---------Update email in selfCare DB ---------
                             #region ---------Update email in NE----------
                             NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
@@ -713,6 +787,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                             parameterList.Add(new EventParam() { Name = "IsNewEmail", Value = "FALSE" });
                             parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "TRUE" });
                             parameterList.Add(new EventParam() { Name = "NewEmail", Value = newEmail });
+                            parameterList.Add(new EventParam() { Name = "lang", Value = Lang });
                             notification.CallNotification("UpdateEmail/ConfirmUpdateEmail", CurrentEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.OldEmail").GetAwaiter().GetResult();
 
                             if (!CommonUtilites.UpdateNotification(user.ID, deviceId, "UpdateEmail", null, newEmail))

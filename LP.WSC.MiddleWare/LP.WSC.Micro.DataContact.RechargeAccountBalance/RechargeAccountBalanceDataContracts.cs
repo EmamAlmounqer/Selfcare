@@ -98,4 +98,19 @@ namespace LP.WSC.Micro.DataContact.RechargeAccountBalance
         public double Balance { get; set; }
     }
 
+
+    [DataContract]
+    [Serializable]
+    public class OnlineOneOffApplePayResponse : ReturnResponse
+    {
+        [DataMember]
+        public double RechargeAmount { set; get; }
+
+        [DataMember]
+        public double RechargeAmountWithVat { get; set; }
+
+        [DataMember]
+        public double Balance { get; set; }
+    }
+
 }

@@ -158,6 +158,10 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                     Registration userReg = db.Registration.Where(p => p.ID == regId && p.IsActive == true).FirstOrDefault();
                     Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1).FirstOrDefault();
 
+                    if(number==null)
+                    {
+                        number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 8 && n.BookingStatus == 1 && n.IsPrimary).FirstOrDefault();
+                    }
                     //string BenefitedUID = userReg.AccountNumber;
                     //if (number != null && (number.CRMAccountID != null || number.CRMAccountID != string.Empty))
                     //{

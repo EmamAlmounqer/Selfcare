@@ -70,8 +70,9 @@ namespace LP.WSC.Micro.Family.V2
             {
 
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //int FatherRegidInt = int.Parse(FatherRegid);
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
                 var RegidByEmail = db.Registration.FirstOrDefault(x => x.Email == Email);
                 if (RegidByEmail == null)
@@ -497,10 +498,11 @@ namespace LP.WSC.Micro.Family.V2
 
 
             string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
-            string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
+            //string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
+            int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (process.ToLower() == "family")
             {
-                if (registration.ID == Int32.Parse(accessRegid))
+                if (registration.ID == FatherRegidInt)
                 {
                     process = "family_same_email_onboarding";
                 }
@@ -589,11 +591,11 @@ namespace LP.WSC.Micro.Family.V2
             }
 
 
-            if (int.Parse(accessRegid) != registration.ID)
+            if (FatherRegidInt != registration.ID)
             {
                 int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
                 Access acces = new Access();
-                acces.RegID = int.Parse(accessRegid);
+                acces.RegID = FatherRegidInt;
                 acces.BookedNumberID = booked_id;
                 acces.AccessTypeID = 1;
                 acces.TagName = TageName;
@@ -764,11 +766,12 @@ namespace LP.WSC.Micro.Family.V2
                 //  int RegidByEmail = db.Registration.FirstOrDefault(x => x.Email == Email).ID;
                 //  deviceID = (string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //int FatherRegidInt = int.Parse(FatherRegid);
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 List<Registration> UserRegistrations = db.Registration.Where(x => x.ID == FatherRegidInt || x.Email == Email).ToList<Registration>();
                 var FatherRegistration = UserRegistrations.FirstOrDefault(x => x.ID == FatherRegidInt);
-                var RegidByEmail = UserRegistrations.FirstOrDefault(x => x.Email == Email);
+                var RegidByEmail = UserRegistrations.FirstOrDefault(x => x.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase));
                 if (RegidByEmail == null)
                 {
                     responseCode = 7;

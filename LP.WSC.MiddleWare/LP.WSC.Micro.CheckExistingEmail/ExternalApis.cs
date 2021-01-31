@@ -257,7 +257,7 @@ namespace LP.WSC.Micro.ExternalApis
                             else
                             {
                                 SavedPlanResponseObj.ProductCode = DefaultProduct;
-                              
+
                             }
                             //else
                             //{
@@ -287,12 +287,70 @@ namespace LP.WSC.Micro.ExternalApis
                                     promo.PromotionDetails.Add("MSISDN", refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber);
                                     SavedPlanResponseObj.Promotion = new List<Promotion>();
                                     SavedPlanResponseObj.Promotion.Add(promo);
-                                    if (saveplan.PromotionIDs != null)
-                                        SavedPlanResponseObj.PromotionIDs = saveplan.PromotionIDs;
+
+
+
                                     //SavedPlanResponseObj.Promotion.PromotionDetails.Add("Email", refererCustomerDetails.Email);
                                     //SavedPlanResponseObj.Promotion.PromotionDetails.Add("MSISDN", refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber);
                                 }
                             }
+
+
+
+                            if (saveplan.PromotionIDs != null)
+                            {
+                                SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
+                                saveplan.PromotionIDs.Trim();
+                                List<string> promolist = saveplan.PromotionIDs.ToStringList();
+                                foreach (string promo in promolist)
+                                {
+                                    PromotionIDs Promotion = new PromotionIDs();
+                                    string[] strList = promo.Split('_');
+
+                                    List<string> PromoDetailsList = new List<string>();
+                                    for (int i = 0; i < strList.Length; i++)
+                                    {
+                                        PromoDetailsList.Add(strList[i].Trim());
+                                    }
+                                    PromotionRequest promoRequest = new PromotionRequest();
+                                    Promotion.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                    if (PromoDetailsList.Count > 1)
+                                        Promotion.PluginCode = PromoDetailsList[1];
+
+                                    SavedPlanResponseObj.PromotionIDs.Add(Promotion);
+                                }
+                            }
+
+                            PromoForLater UserPromation = db.PromoForLater.FirstOrDefault(x => /*x.BookedNumberID == number.ID &&*/ x.RegID == bookednumbers.RegId && x.IsReserved == true);
+                            if (UserPromation != null)
+                            {
+
+                                PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                                if (promocode != null/* && promocode.PluginCode != null*/)
+                                {
+                                    if (SavedPlanResponseObj.PromotionIDs != null && saveplan.PromotionIDs!=null)
+                                    {
+                                        PromotionIDs Promotion = new PromotionIDs();
+                                        Promotion.PluginCode = promocode.PluginCode;
+                                        Promotion.PromotionId = promocode.PromoID;
+                                        SavedPlanResponseObj.PromotionIDs.Add(Promotion);
+   
+                                    }
+                                    else
+                                    {
+                                        SavedPlanResponseObj.PromotionIDs = new List<PromotionIDs>();
+                                        PromotionIDs Promotion = new PromotionIDs();
+                                        Promotion.PluginCode = promocode.PluginCode;
+                                        Promotion.PromotionId = promocode.PromoID;
+                                        SavedPlanResponseObj.PromotionIDs.Add(Promotion);
+                                    }
+                                }
+
+
+                            }
+
+
+
 
                         }
                         else
@@ -615,7 +673,7 @@ namespace LP.WSC.Micro.ExternalApis
                         PromotedESIM = true
 
                     };
-                    if(bookedNumber.IsEsim)
+                    if (bookedNumber.IsEsim)
                     {
                         bookedNumber.SimPrice = ESIMPrice;
                     }
@@ -1521,9 +1579,9 @@ namespace LP.WSC.Micro.ExternalApis
                                         LP.WSC.Core.Logs.Logs.IntegrationError("Renwal-GetPromotionDetails", "ErrorCode: " + "Unknown" + " message: " + ex);
                                     }
                                     //----------------------------------------------------------------------------------------------
-                                    AddPromoresult = client.RedeemPromotion(Convert.ToInt16(number.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, number.BookedNumber, ServiceId, out resultCode);
-                                    if (resultCode.ErrorCode == "000")
-                                    {
+                                    //AddPromoresult = client.RedeemPromotion(Convert.ToInt16(number.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, number.BookedNumber, ServiceId, out resultCode);
+                                    //if (resultCode.ErrorCode == "000")
+                                    //{
 
                                         RedeemedPromotion UserPromoData = new RedeemedPromotion()
                                         {
@@ -1548,17 +1606,17 @@ namespace LP.WSC.Micro.ExternalApis
                                         HttpClientContext.Add("Redeem", param);
                                         HttpClientContext.Add("ResponseCode", "Success");
 
-                                    }
-                                    else
-                                    {
-                                        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode });
-                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString() ?? null });
-                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
-                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
-                                        HttpClientContext.Add("Redeem", param);
-                                        HttpClientContext.Add("ResponseCode", "Failed");
-                                    }
+                                    //}
+                                    //else
+                                    //{
+                                    //    List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                    //    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode });
+                                    //    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString() ?? null });
+                                    //    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
+                                    //    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
+                                    //    HttpClientContext.Add("Redeem", param);
+                                    //    HttpClientContext.Add("ResponseCode", "Failed");
+                                    //}
                                 }
                             }
 
@@ -3995,7 +4053,10 @@ namespace LP.WSC.Micro.ExternalApis
             string ChannelId = null;
             using (var db = new WSCEntities())
             {
+                //---------------Old Table----------------------
                 WSCAPISession session = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(p => p.APIKey == "Email" && p.APIValue == email);
+               // ----------------------------------------------
+
                 if (session != null)
                 {
                     WSCAPISession channel = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(p => p.WSCAPISessionID == session.WSCAPISessionID && p.APIKey == "ChannelID");
@@ -4004,6 +4065,21 @@ namespace LP.WSC.Micro.ExternalApis
                         ChannelId = channel.APIValue;
                     }
                 }
+                //----------------------------------------------
+                //---------------New Table----------------------
+                // WSCSession session = db.WSCSession.Include("WSCSessionData")./*OrderByDescending(p => p.ID).*/FirstOrDefault(p => (p.WSCSessionData.FirstOrDefault(c=>c.APIKey == "Email")!=null) && (p.WSCSessionData.FirstOrDefault(x=>x.APIValue==email)!=null));
+                //WSCSession session = db.WSCSession.Include("WSCSessionData").FirstOrDefault(p => (p.WSCSessionData.Any(x => x.APIKey == "Email")) && (p.WSCSessionData.Any(x => x.APIValue == email)));
+
+                //if (session != null)
+                //{
+                //    //WSCSession channel = db.WSCSession.Include("WSCSessionData").OrderByDescending(p => p.ID).FirstOrDefault(p => p.WSCAPISessionID == session.WSCAPISessionID && p.WSCSessionData.FirstOrDefault(x=>x.APIKey== "ChannelID")!=null );
+                //    List<WSCSessionData> channel = session.WSCSessionData.ToList();
+                //    if (channel.Count > 0 && channel.FirstOrDefault(x => x.APIKey == "ChannelID") != null)
+                //    {
+                //        ChannelId = channel.FirstOrDefault(x => x.APIKey == "ChannelID").APIValue;
+                //    }
+                //}
+                //------------------------------------------
                 return ChannelId;
             }
         }
@@ -4013,6 +4089,7 @@ namespace LP.WSC.Micro.ExternalApis
             string SessionId = null;
             using (var db = new WSCEntities())
             {
+                //------------Old Table-------------------
                 WSCAPISession session = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(p => p.APIKey == "Email" && p.APIValue == email);
                 if (session != null)
                 {
@@ -4022,6 +4099,18 @@ namespace LP.WSC.Micro.ExternalApis
                         SessionId = Session.APIValue;
                     }
                 }
+                //-----------------------------------
+                //------------New Table-------------------
+                //WSCSession session = db.WSCSession.Include("WSCSessionData").FirstOrDefault(p => (p.WSCSessionData.Any(x => x.APIKey == "Email")) && (p.WSCSessionData.Any(x => x.APIValue == email)));
+
+                //if (session != null)
+                //{
+                //    List<WSCSessionData> channel = session.WSCSessionData.ToList();
+                //    if (channel.Count > 0 && channel.FirstOrDefault(x => x.APIKey == "DeviceID") != null)
+                //    {
+                //        SessionId = channel.FirstOrDefault(x => x.APIKey == "DeviceID").APIValue;
+                //    }
+                //}
                 return SessionId;
             }
         }
@@ -4501,7 +4590,12 @@ namespace LP.WSC.Micro.ExternalApis
                     //response = client1.Execute(request);
 
                     string SRegId = UserReg.ID.ToString();
+                    //-----------------Old Table-------------------
                     var FatherSessionid = db.WSCAPISession.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.APIValue == UserReg.Email);
+                    //--------------------------------------------
+                    //----------------New Table-------------------
+                    //var FatherSessionid = db.WSCSession.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.WSCSessionData.FirstOrDefault(m => m.APIValue == UserReg.Email) != null);
+                    //--------------------------------------------
                     if (request.AccountType.ToLower() == "family")
                     {
                         if (request.MainAccountEmail == request.SubAccountEmail)
@@ -4996,14 +5090,20 @@ namespace LP.WSC.Micro.ExternalApis
                         }
                         string CurrentsessionID = ClientContext.APISessionId();
                         CommonSession.ClearSessionsDBExceptSessionID(OldEmail, CurrentsessionID);
-
+                        //--------------------Old Table--------------
                         var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == OldEmail) && z.WSCAPISessionID == CurrentsessionID);
                         if (currentSession != null)
                         {
                             currentSession.APIValue = NewEmail;
                         }
                         db.SaveChanges();
-
+                        //--------------------New Table--------------
+                        //var currentSession = db.WSCSession.Include("WSCSessionData").OrderByDescending(p => p.ID).FirstOrDefault(z => /*z.APIKey == "Email" && (z.APIValue == currentEmail) &&*/ z.WSCAPISessionID == CurrentsessionID);
+                        //if (currentSession != null && currentSession.WSCSessionData.Count > 0)
+                        //{
+                        //    currentSession.WSCSessionData.FirstOrDefault(x => x.APIKey == "Email").APIValue = NewEmail;
+                        //}
+                        //db.SaveChanges();
                         #endregion ---------Update email in TaxInvoiceSystem DB----------
                     }
                     else
@@ -5588,6 +5688,111 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
 
+        }
+
+        public bool ConfirmOneTimeRecharge(int paymentTransactionId, string orderID, ePaymentStatus status, out int responseCode)
+        {
+            bool result = false;
+            responseCode = 1;
+            string comment = string.Empty;
+            ResponseCode responseCode1;
+            PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+
+                    NobillRechargeConfiguration nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Amount_From_Card);
+                    ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == paymentTransactionId);
+                    OneTimeRechargeByCardLog onetimerechargebycardlog = db.OneTimeRechargeByCardLog.FirstOrDefault(x => x.ServicePaymentId == servicepayment.ID);
+                    PostEventData postEventData = new PostEventData();
+
+
+                    if (status == ePaymentStatus.COMPLETED)
+                    {
+                        if (servicepayment != null)
+                        {
+                            if (!servicepayment.IsServiceDelivered /*|| servicepayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithRecharge*/)
+                            {
+                                var payment = paymentgateway.GetPaymentTransactionById(paymentTransactionId);
+                                Registration userReg = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId && x.IsActive);
+                                //paymentgateway.ConfirmPaymentByOrderId(payment.OrderID);
+                                if (!string.IsNullOrWhiteSpace(payment.CardALIAS))
+                                {
+                                    var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
+                                    if (cardInfo.CARDNO != null)
+                                    {
+                                        DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
+                                        comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
+                                    }
+                                    else
+                                    {
+                                        comment = "ApplePay;" + servicepayment.PAYID;
+                                    }
+                                }
+                                else
+                                {
+                                    comment = "ApplePay;" + servicepayment.PAYID;
+                                }
+                                responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+                                if (responseCode == 0)
+                                {
+
+                                    /*if (*/
+                                    UpdateServiceStatus(paymentTransactionId, ServiceStatus.Success, out responseCode1);/*)*/
+                                                                                                                        //{
+                                    if (responseCode == 0)
+                                    {
+                                        onetimerechargebycardlog.Status = 1;
+
+                                        db.SaveChanges();
+                                        return true;
+                                    }
+                                    //}
+                                }
+                                else
+                                {
+                                    responseCode = -1;
+                                    UpdateServiceStatus(paymentTransactionId, ServiceStatus.Success, out responseCode1);
+                                    //UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.FailedPermanently);
+                                    return false;
+                                }
+
+                            }
+                            else
+                            {
+                                responseCode = 0;
+                                return true;
+                            }
+                        }
+                        else
+                        {
+                            responseCode = -2;
+                            return false;
+                        }
+                    }
+                    else if (status == ePaymentStatus.DECLINED)
+                    {
+
+                        var oneTimeRechargeByCardLog = db.OneTimeRechargeByCardLog.FirstOrDefault(x => x.ServicePaymentId == servicepayment.ID);
+                        if (oneTimeRechargeByCardLog != null)
+                            oneTimeRechargeByCardLog.Status = 0;//(int)RechargServiceStatus.Failed;
+                        db.SaveChanges();
+                        responseCode = 5;
+                        return true;
+                    }
+                    else
+                    {
+                        responseCode = 5;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.ESBErrorLogs("ConfirmOneTimeRecharge-ConfirmOneTimeRechargen", " paymentTransactionId: " + paymentTransactionId, ex);
+                }
+
+            }
+            return result;
         }
 
 

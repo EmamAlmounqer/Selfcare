@@ -43,6 +43,7 @@ namespace LP.WSC.Micro.Family
         private string APIKey = ConfigurationManager.AppSettings["APIKey"];
         APIResponse APIResultResponse = null;
         private string[] AcceptedEmailStatus = ConfigurationManager.AppSettings["AcceptedEmailStatus"].Split('|');
+        private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
 
         public CommitResult commitReservation(List<string> bookingCode)
         {
@@ -122,12 +123,13 @@ namespace LP.WSC.Micro.Family
                 {
 
                     string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                    string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                    int FatherRegidInt = int.Parse(FatherRegid);
+                    //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                    //int FatherRegidInt = int.Parse(FatherRegid);
+                    int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                     var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt); // to get the crmId
                                                                                                           // var checkEmail = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1); //check if the email exist
                     var checkEmailRegistration = db.Registration.FirstOrDefault(x => x.Email == Email);
-                    if(FatherRegistration.ProductCode==null)
+                    if (FatherRegistration.ProductCode == null)
                     {
                         FatherRegistration.ProductCode = "1";
                     }
@@ -539,8 +541,9 @@ namespace LP.WSC.Micro.Family
                 try
                 {
                     string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                    string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                    int FatherRegidInt = int.Parse(FatherRegid);
+                    //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                    //int FatherRegidInt = int.Parse(FatherRegid);
+                    int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                     var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
                     var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                     if (bookedNumberId == null)
@@ -573,7 +576,7 @@ namespace LP.WSC.Micro.Family
                                 bool callNotification = UpdateCustomerPreferences.ToParent(bookednumber.Email, MSISDN, false);
                                 //---------------------Update Prodact Offering with new Primary Number--------------------------------------------------
                                 POPlanServices POPlanClient = new POPlanServices();
-                                POPlanClient.UpdateCustomerInfo(new SRECustomerInfo() { Email= bookednumber.Email , SponsorCustomerMSISDN = MSISDN }, out resultCode);
+                                POPlanClient.UpdateCustomerInfo(new SRECustomerInfo() { Email = bookednumber.Email, SponsorCustomerMSISDN = MSISDN }, out resultCode);
 
                             }
                             else
@@ -618,10 +621,11 @@ namespace LP.WSC.Micro.Family
                 try
                 {
                     string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                    string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                    int FatherRegidInt = int.Parse(FatherRegid);
+                    //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                    //int FatherRegidInt = int.Parse(FatherRegid);
+                    int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                     var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.Email == Email);
-                     
+
                     if (bookedNumberId != null)
                     {
                         if (bookedNumberId.RegId == FatherRegidInt)//if for the father the tage name save in the booked number on the booked number table
@@ -1241,14 +1245,14 @@ namespace LP.WSC.Micro.Family
                         }
                         if (!IsMainAccount)
                         {
-                            
+
                             booleanResult RegistNewEmailResponse = Register(NewEmail, lang, ChannelID);
                             if (!RegistNewEmailResponse.Response.IsSuccess && RegistNewEmailResponse.Response.Code != 0)
                             {
                                 Results.Response = RegistNewEmailResponse.Response;
                                 return Results;
                             }
-                            
+
                             //------------------------Assigne Number for the New Registartion --------------------------
                             Registration NewRegistrationDetails = db.Registration.FirstOrDefault(x => x.Email == NewEmail);
                             process = "family_new_email_onboarding";
@@ -1274,7 +1278,7 @@ namespace LP.WSC.Micro.Family
                             //-------------------------delete Account from CRM And Create New One for the New Email if the Number Is Commited --------------------------
                             if (bookedNumberDetails.ReservationStatus == (int)ReservationType.commit)
                             {
-                                if(bookedNumberDetails.CRMAccountID==null)
+                                if (bookedNumberDetails.CRMAccountID == null)
                                 {
                                     bookedNumberDetails.CRMAccountID = db.Registration.FirstOrDefault(x => x.ID == MainAccountRegId).AccountNumber;
                                 }
@@ -1295,7 +1299,7 @@ namespace LP.WSC.Micro.Family
                                 //    throw new ApplicationException();
                                 //}
 
-                                UpdateNewEmailResponse UdateEmail = CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest() { contactid = bookedNumberDetails.Registration.CustomerID, accountno = bookedNumberDetails.CRMAccountID,oldemail= bookedNumberDetails.Email,newemail= NewEmail, Action_Level = (int)Action_Level.Account });
+                                UpdateNewEmailResponse UdateEmail = CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest() { contactid = bookedNumberDetails.Registration.CustomerID, accountno = bookedNumberDetails.CRMAccountID, oldemail = bookedNumberDetails.Email, newemail = NewEmail, Action_Level = (int)Action_Level.Account });
                                 if (UdateEmail.StatusCode != (int)CRMEnums.CRM_Response.Success /*|| UdateEmail.Data == null || string.IsNullOrEmpty(UdateEmail.Data.ContactId)*/)
                                 {
                                     LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation, in RegisterByMSISDN API , Email=" + bookedNumberDetails.Email, "ErrorCode: " + UdateEmail.StatusCode + " message: " + UdateEmail.Status, UdateEmail.Data);
@@ -1346,7 +1350,7 @@ namespace LP.WSC.Micro.Family
                             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
                             bookedNumberDetails.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                             //-------------------------modify CRM Account Number -------------------
-                            if (bookedNumberDetails.ReservationStatus == (int)ReservationType.commit )
+                            if (bookedNumberDetails.ReservationStatus == (int)ReservationType.commit)
                             {
 
                                 //CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = bookedNumberDetails.Registration.CustomerID, AccountNo = bookedNumberDetails.CRMAccountID, Action_Level = (int)Action_Level.Account });
@@ -1376,7 +1380,9 @@ namespace LP.WSC.Micro.Family
                                     return Results;
                                 }
                             }
-                            bookedNumberDetails.IsPrimary = false;
+                            if (MainAccountDetails.Booked_Numbers.Any(x => x.IsPrimary == true && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial))) bookedNumberDetails.IsPrimary = false;
+
+                            else bookedNumberDetails.IsPrimary = true;
                             bookedNumberDetails.Email = MainAccountDetails.Email;
                             bookedNumberDetails.RegId = MainAccountDetails.ID;
 
@@ -1526,18 +1532,19 @@ namespace LP.WSC.Micro.Family
 
         private void VerifiEmailAddress(string email)
         {
-            if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
+            using (WSCEntities db = new WSCEntities())
             {
-                using (WSCEntities db = new WSCEntities())
-                {
-                    DateTime verificationAcceptedDate = DateTime.Now.AddDays(int.Parse(ConfigurationManager.AppSettings["VerificationExpiery"]) * -1);
-                    HippoVerifiedEmails VerifiedEmail = db.HippoVerifiedEmails.Where(h => h.Email.ToLower() == email.ToLower() && h.VerificationDate >= verificationAcceptedDate).OrderByDescending(h => h.VerificationDate).FirstOrDefault();
+                DateTime verificationAcceptedDate = DateTime.Now.AddDays(int.Parse(ConfigurationManager.AppSettings["VerificationExpiery"]) * -1);
+                HippoVerifiedEmails VerifiedEmail = db.HippoVerifiedEmails.Where(h => h.Email.ToLower() == email.ToLower() && h.VerificationDate >= verificationAcceptedDate).OrderByDescending(h => h.VerificationDate).FirstOrDefault();
 
-                    APIResultResponse = new APIResponse();
-                    if (VerifiedEmail == null)
+                APIResultResponse = new APIResponse();
+                if (VerifiedEmail == null)
+                {
+                    if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
                     {
                         var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
                         var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
                         WebResponse webResponse = null;
 
                         try
@@ -1570,9 +1577,57 @@ namespace LP.WSC.Micro.Family
                     }
                     else
                     {
+                        if (bool.Parse(ConfigurationManager.AppSettings["UseCheckInternalService"]))
+                        {
+                            var requestUrl = string.Format("{0}?email={1}", Internal_APIURl, email);
+                            var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
 
-                        APIResultResponse.result = "success";
+                            String username = ConfigurationManager.AppSettings["InternalEmailCheck_UserName"];
+                            String password = ConfigurationManager.AppSettings["InternalEmailCheck_Password"];
+                            String encoded = System.Convert.ToBase64String(System.Text.Encoding.GetEncoding("ISO-8859-1").GetBytes(username + ":" + password));
+                            myRequest.Headers.Add("Authorization", "Basic " + encoded);
+
+                            HttpWebResponse webResponse = null;
+
+                            try
+                            {
+                                webResponse = (HttpWebResponse)myRequest.GetResponse();
+
+                                if (webResponse.StatusCode == HttpStatusCode.OK)
+                                {
+                                    APIResultResponse.result = "success";
+                                }
+                                //using (var reader = new StreamReader(webResponse.GetResponseStream()))
+                                //{
+                                //    dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
+                                //    APIResultResponse.result = result["result"];
+                                //    if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                                //    {
+                                //        db.HippoVerifiedEmails.Add(new HippoVerifiedEmails { Email = email, VerificationDate = DateTime.Now });
+                                //        db.SaveChanges();
+                                //    }
+                                //}
+                            }
+                            catch (Exception exception)
+                            {
+                                APIResultResponse.result = "failed";
+                                LP.WSC.Core.Logs.Logs.Error(exception, "Email : " + email);
+                                LP.WSC.Core.Logs.Logs.IntegrationError("the check email- " + Internal_APIURl, "Email : " + email);
+                            }
+                            finally
+                            {
+                                if (webResponse != null)
+                                {
+                                    webResponse.Dispose();
+                                }
+                            }
+                        }
                     }
+                }
+                else
+                {
+
+                    APIResultResponse.result = "success";
                 }
             }
         }

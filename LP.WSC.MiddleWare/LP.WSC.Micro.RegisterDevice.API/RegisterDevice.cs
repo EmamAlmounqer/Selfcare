@@ -9,6 +9,7 @@ using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.RegisterDevice;
 using System.Configuration;
 using LP.WSC.Core.NotificationIntegration;
+using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.RegisterDevice.API
 {
@@ -279,13 +280,15 @@ namespace LP.WSC.Micro.RegisterDevice.API
             {
                 IOSTokenList = new List<string>();
                 IOSTokenList.Add(token);
-                return notification.UpdateCustomerPreferences(new NotificationContract.UpdateCustomerPreferencesRequest() { DeviceId = DeviceIdList, IOSToken = IOSTokenList, OperationType = "DeviceRegistration", /*SMSIsEnable = true, EmailIsEnable = true, InAppIsEnable = true, PushIsEnable = true,*/ userChannelPermission = new NotificationContract.UserChannelPermission(), WaitResponse=false });
+                Task.Run(() => notification.UpdateCustomerPreferences(new NotificationContract.UpdateCustomerPreferencesRequest() { DeviceId = DeviceIdList, IOSToken = IOSTokenList, OperationType = "DeviceRegistration", /*SMSIsEnable = true, EmailIsEnable = true, InAppIsEnable = true, PushIsEnable = true,*/ userChannelPermission = new NotificationContract.UserChannelPermission(), WaitResponse = false }));
+                return true;
             }
             else
             {
                 AndroidTokenList = new List<string>();
                 AndroidTokenList.Add(token);
-                return notification.UpdateCustomerPreferences(new NotificationContract.UpdateCustomerPreferencesRequest() { DeviceId = DeviceIdList, AndroidToken = AndroidTokenList, OperationType = "DeviceRegistration", /*SMSIsEnable = true, EmailIsEnable = true, InAppIsEnable = true, PushIsEnable = true,*/ userChannelPermission = new NotificationContract.UserChannelPermission(), WaitResponse = false });
+                Task.Run(() => notification.UpdateCustomerPreferences(new NotificationContract.UpdateCustomerPreferencesRequest() { DeviceId = DeviceIdList, AndroidToken = AndroidTokenList, OperationType = "DeviceRegistration", /*SMSIsEnable = true, EmailIsEnable = true, InAppIsEnable = true, PushIsEnable = true,*/ userChannelPermission = new NotificationContract.UserChannelPermission(), WaitResponse = false }));
+                return true;
             }
         }
     }

@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string ServiceStatus { get; set; }
         [DataMember]
         public int Commitment { get; set; }
-        
+
 
         public SubscribedPlan()
         {
@@ -94,10 +94,14 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string ServiceStatus { get; set; }
         [DataMember]
+        public decimal PromotionDuration { get; set; }
+        [DataMember]
         public decimal promotionDuration { get; set; }
         [DataMember]
         public string PromotionExpiryDate { get; set; }
-        
+        [DataMember]
+        public string PromotionCode { get; set; }
+
     }
     [Serializable]
     [DataContract]
@@ -125,6 +129,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string ServiceType { get; set; }
         [DataMember]
+        public SocialChannels SocialChannels { get; set; }
+        [DataMember]
         public bool IsNextRenewalPlanSameToCurrent { get; set; }
 
     }
@@ -133,6 +139,12 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     {
         public string Type { set; get; }
         public double Size { set; get; }
+    }
+
+    public class SocialChannels
+    {
+        public string Code { set; get; }
+        public bool IsLimited { set; get; }
     }
 
     [Serializable]
@@ -279,6 +291,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string PackName { get; set; }
         [DataMember]
+        public string PromotionCode { get; set; }
+        [DataMember]
         public NextPlansRenewalDetails NextPlansRenewalDetails { get; set; }
 
 
@@ -299,6 +313,166 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<SubscriptionPlanV2> ContentServices { set; get; }
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class CurrentPacksResponse : ReturnResponse
+    {
+
+        [DataMember]
+        public List<Pack> Packs { set; get; }
+
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class Pack : ReturnResponse
+    {
+
+        [DataMember]
+        public string Code { set; get; }
+        [DataMember]
+        public int SubscriptionId { set; get; }
+        [DataMember]
+        public List<Services> Services { set; get; }
+        [DataMember]
+        public string Validity { set; get; }
+        [DataMember]
+        public decimal Price { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public int packagestatus { set; get; }
+        [DataMember]
+        public bool PausedRenewal { set; get; }
+        [DataMember]
+        public string ChargingType { set; get; }
+        [DataMember]
+        public string PackageType { set; get; }
+        [DataMember]
+        public double ValidityInDays { set; get; }
+        [DataMember]
+        public string TimeSegment { get; set; }
+        [DataMember]
+        public string packCode { get; set; }
+        [DataMember]
+        public bool CanBuyAgain { get; set; }
+        //[DataMember]
+        //public SocialChannels SocialChannels { get; set; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class availablePacksResponse : ReturnResponse
+    {
+
+        [DataMember]
+        public List<availablePacks> Packs { set; get; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class availablePacks : ReturnResponse
+    {
+        [DataMember]
+        public string ID { set; get; }
+        [DataMember]
+        public string Code { set; get; }
+        [DataMember]
+        public int SubscriptionId { set; get; }
+        [DataMember]
+        public List<Services> Services { set; get; }
+        [DataMember]
+        public string Validity { set; get; }
+        [DataMember]
+        public decimal Price { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public int packagestatus { set; get; }
+        [DataMember]
+        public bool PausedRenewal { set; get; }
+        [DataMember]
+        public string ChargingType { set; get; }
+        [DataMember]
+        public string PackageType { set; get; }
+        [DataMember]
+        public double ValidityInDays { set; get; }
+        [DataMember]
+        public string packCode { get; set; }
+
+
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class Services : ReturnResponse
+    {
+
+        [DataMember]
+        public decimal Price { set; get; }
+        [DataMember]
+        public string Validity { set; get; }
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public decimal PriceVATExc { set; get; }
+        [DataMember]
+        public decimal VATPercentage { set; get; }
+        [DataMember]
+        public string ChargingType { set; get; }
+        [DataMember]
+        public string Name { set; get; }
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public decimal Value { set; get; }
+        [DataMember]
+        public string Unit { set; get; }
+        [DataMember]
+        public double Remaining { set; get; }
+        [DataMember]
+        public double Used { set; get; }
+        [DataMember]
+        public string RemainingUnit { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public bool isBooster { set; get; }
+        [DataMember]
+        public int SubscriptionID { set; get; }
+        [DataMember]
+        public string ResetDate { set; get; }
+        [DataMember]
+        public string CountryCode { set; get; }
+        [DataMember]
+        public bool PausedRenewal { set; get; }
+        [DataMember]
+        public bool IsChangeBase { set; get; }
+        [DataMember]
+        public string NextRenewalDate { set; get; }
+        [DataMember]
+        public int Ordinal { set; get; }
+        [DataMember]
+        public double ValidityInDays { set; get; }
+        [DataMember]
+        public List<string> Countries { set; get; }
+        [DataMember]
+        public string TimeSegment { get; set; }
+        [DataMember]
+        public SocialChannels SocialChannels { get; set; }
+        [DataMember]
+        public decimal? WalletTopupTriggerValue { get; set; }
+
+    }
+
 
     [Serializable]
     [DataContract]
@@ -340,6 +514,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     {
         [DataMember] public string Type { get; set; }
         [DataMember] public string Value { get; set; }
+        [DataMember] public string PromotionCode { get; set; }
+
     }
     [Serializable]
     [DataContract]
@@ -624,6 +800,41 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
     [Serializable]
     [DataContract]
+    public enum epackType
+    {
+        [EnumMember]
+        Mix = 7,
+
+        [EnumMember]
+        Single = 8,
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum esort
+    {
+        [EnumMember]
+        price_asc = 1,
+
+        [EnumMember]
+        price_desc = 2,
+
+        [EnumMember]
+        validity_asc = 3,
+
+        [EnumMember]
+        validity_desc = 4,
+
+
+    }
+
+
+
+
+    [Serializable]
+    [DataContract]
     public class GetContentSubscriptionStatusResponse : ReturnResponse
     {
         [DataMember]
@@ -634,7 +845,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public int DaysOfTrailLeft { get; set; }
         [DataMember]
         public bool CanSubscribeToServiceViaVM { get; set; }
-        
+
 
     }
 
@@ -646,13 +857,16 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
     }
 
+
+
+
     //[Serializable]
     //[DataContract]
     //public class ContentServices
     //{
     //    [DataMember]
     //    public List<SubscriptionPlanV2> SubscriptionPlans { set; get; }
-       
+
 
 
     //}

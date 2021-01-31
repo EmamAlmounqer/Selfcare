@@ -860,4 +860,7 @@ namespace LP.WSC.Micro.DataContact.Login
         [DataMember]
         public string Email { set; get; }
     }
+
+   
+    
 }

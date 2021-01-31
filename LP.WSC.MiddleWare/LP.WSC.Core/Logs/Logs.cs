@@ -65,7 +65,7 @@ namespace LP.WSC.Core.Logs
                 db.SaveChanges();
             }
         }
-        public static void Information(string message,string invokedMethodName, object data = null)
+        public static void Information(string message, string invokedMethodName, object data = null)
         {
             using (LogsEntities db = new LogsEntities())
             {
@@ -74,7 +74,7 @@ namespace LP.WSC.Core.Logs
                     _InvokedMethodName = (string)HttpClientContext.Get("MethodName");
 
                 StringBuilder details = new StringBuilder("");
-                
+
                 Log LogObj = new Log();
                 //LogObj.Channel = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"] ?? "";
                 LogObj.Channel = (string)HttpClientContext.Get("ChannelID") ?? "";
@@ -86,7 +86,7 @@ namespace LP.WSC.Core.Logs
                 {
                     LogObj.RegID = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
                 }
-                LogObj.Source = string.IsNullOrWhiteSpace(_InvokedMethodName)?invokedMethodName:_InvokedMethodName;
+                LogObj.Source = string.IsNullOrWhiteSpace(_InvokedMethodName) ? invokedMethodName : _InvokedMethodName;
                 LogObj.Message = message;
                 LogObj.Details = details.ToString();
                 LogObj.Type = LogsType.Information.ToString();
@@ -104,8 +104,16 @@ namespace LP.WSC.Core.Logs
             {
                 LogObj = new Log();
                 string InvokedMethodName = ClientContext.InvokedMethodName();
-                if (string.IsNullOrEmpty(InvokedMethodName) && HttpContext.Current.Items["MethodName"] != null)
-                    InvokedMethodName = HttpContext.Current.Items["MethodName"].ToString();
+                try
+                {
+                    if (string.IsNullOrEmpty(InvokedMethodName) && HttpContext.Current.Items["MethodName"] != null)
+                        InvokedMethodName = HttpContext.Current.Items["MethodName"].ToString();
+                }
+                catch
+                {
+                    InvokedMethodName = methodName;
+                }
+
                 LogObj.Channel = (string)HttpClientContext.Get("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/ ?? "";
                 LogObj.DateTime = DateTime.Now;
                 LogObj.Server = GetCurrentHostIP();

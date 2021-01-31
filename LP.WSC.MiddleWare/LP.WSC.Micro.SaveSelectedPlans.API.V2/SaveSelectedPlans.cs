@@ -26,13 +26,14 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         private int NumberPlansCanBeSelectedFromUser = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberPlansCanBeSelectedFromUser"]);
         private int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
         private Boolean IsVanityWithPromo = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsVanityWithPromo"]);
+        private Boolean ReplaceSubscriptionTypeIDsWith50 = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ReplaceSubscriptionTypeIDsWith50"]);
         /// Save User Selected Plans
         /// </summary>
         /// <param name="RegID"></param>
         /// <param name="selectedSubscriptionTypeIDs"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public SaveSelectedPlanResponse SaveUserSelectedPlans(int RegID, string selectedSubscriptionTypeIDs,  string PromotionIDs, out int responseCode)
+        public SaveSelectedPlanResponse SaveUserSelectedPlans(int RegID, string selectedSubscriptionTypeIDs, string PromotionCodes, out int responseCode)
         {
             bool DiscountFlag = false;
             SaveSelectedPlanResponse saveSelectedPlanResponse = new SaveSelectedPlanResponse();
@@ -70,6 +71,16 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     return saveSelectedPlanResponse;
                 }
 
+                if (ReplaceSubscriptionTypeIDsWith50)
+                {
+                    if (selectedSubscriptionTypeIDs != null)
+                    {
+                        if (selectedSubscriptionTypeIDs == "0,10" || selectedSubscriptionTypeIDs == "10,0")
+                        {
+                            selectedSubscriptionTypeIDs = "50,10";
+                        }
+                    }
+                }
                 using (WSCEntities db = new WSCEntities())
                 {
                     int bookedNumberId;
@@ -119,7 +130,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     userOldPlan.DeviceId = deviceId;
                                 }
                                 userOldPlan.IsProductB = Convert.ToBoolean(IsProductB);
-                                if (PromotionIDs != null) userOldPlan.PromotionIDs = PromotionIDs;
+                                userOldPlan.PromotionIDs = PromotionCodes;
                             }
                             else
                             {
@@ -139,7 +150,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     userOldPlanBydeviceId.CreationDate = DateTime.Now;
                                     userOldPlanBydeviceId.RegId = RegID;
                                     userOldPlanBydeviceId.IsProductB = Convert.ToBoolean(IsProductB);
-                                    if (PromotionIDs != null) userOldPlan.PromotionIDs = PromotionIDs;
+                                    userOldPlan.PromotionIDs = PromotionCodes;
                                 }
                                 else
                                 {
@@ -157,7 +168,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     {
                                         UserSelectedPlanobj.DeviceId = deviceId;
                                     }
-                                    if (PromotionIDs != null) UserSelectedPlanobj.PromotionIDs = PromotionIDs;
+                                    UserSelectedPlanobj.PromotionIDs = PromotionCodes;
                                     db.UserSelectedPlan.Add(UserSelectedPlanobj);
                                 }
 
@@ -177,7 +188,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 {
                                     UserSelectedPlanobj.DeviceId = deviceId;
                                 }
-                                if (PromotionIDs != null) UserSelectedPlanobj.PromotionIDs = PromotionIDs;
+                                UserSelectedPlanobj.PromotionIDs = PromotionCodes;
                                 db.UserSelectedPlan.Add(UserSelectedPlanobj);
                             }
                         }
@@ -193,7 +204,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             userOldPlan.IsDiscounted = DiscountFlag;
                             userOldPlan.CreationDate = DateTime.Now;
                             userOldPlan.IsProductB = Convert.ToBoolean(IsProductB);
-                            if (PromotionIDs != null) userOldPlan.PromotionIDs = PromotionIDs;
+                            userOldPlan.PromotionIDs = PromotionCodes;
 
                         }
                         else
@@ -211,7 +222,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
 
                             };
-                            if (PromotionIDs != null) UserSelectedPlanobj.PromotionIDs = PromotionIDs;
+                            UserSelectedPlanobj.PromotionIDs = PromotionCodes;
                             db.UserSelectedPlan.Add(UserSelectedPlanobj);
                         }
                         db.SaveChanges();
@@ -253,7 +264,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         /// <param name="RegID"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public List<SavedPlan> GetSavedPlans(int RegID, out int responseCode)
+        public List<SavedPlan> GetSavedPlans(int RegID, bool isIncludePromotion, out int responseCode)
         {
             List<int> planID;
             var userSelectedPlan = new UserSelectedPlan();
@@ -264,6 +275,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             SavedPlan result = new SavedPlan();
             result.Promotion = null;
             PlanPrice planprice = null;
+            string Channelid = (string)HttpClientContext.Get("ChannelID");
             List<SavedPlan> SavedPlans = new List<SavedPlan>();
             string deviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
             if (RegID == 0 && string.IsNullOrWhiteSpace(deviceId))
@@ -284,16 +296,16 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                 //if (bookednumber != null && bookednumber.PromotionID != null)
                 //    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
-                if (userSelectedPlan != null)
+                if (userSelectedPlan != null && userSelectedPlan.IsPlanPaid==false)
                 {
                     result.Plans = GetAvailable(userSelectedPlan.SubscriptionTypeIDs, out planID);
-
+                    string IsSelected = "true";
                     using (POPlanServices Client = new POPlanServices())
                     {
                         var productCode = Client.GetProductCode(RegID);
                         DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
                         ResultCode priceResultCode;
-                        planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, out priceResultCode);
+                        planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, isIncludePromotion, out priceResultCode);
                         // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
 
                         if (priceResultCode.ErrorCode == "000")
@@ -313,9 +325,63 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 planprice.Promotions.ForEach(p =>
                                 {
                                     if (p.PromotionDTO != null)
-
                                     {
-                                        result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-") });
+                                        if (userSelectedPlan.PromotionIDs != null)
+                                        {
+
+                                            List<string> promolist = (userSelectedPlan.PromotionIDs.ToStringList());
+                                            List<string> PluginCodes = new List<string>();
+                                            foreach (string promo in promolist)
+                                            {
+                                                string[] strList = promo.Split('_');
+
+                                                List<string> PromoDetailsList = new List<string>();
+                                                for (int i = 0; i < strList.Length; i++)
+                                                {
+                                                    PromoDetailsList.Add(strList[i].Trim());
+                                                }
+                                                PluginCodes.Add(PromoDetailsList[1]);
+
+
+                                            }
+
+
+                                            if (p.FreePlan != null && p.FreePlan.IsOptional && PluginCodes.Contains(p.PluginCode))
+                                            {
+
+
+
+                                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":true", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+
+                                            }
+                                            else if (p.FreePlan != null && !p.FreePlan.IsOptional)
+                                            {
+
+
+
+                                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":true", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+
+                                            }
+                                        }
+                                        else
+                                        {
+                                            IsSelected = "false";
+                                            if (p.FreePlan != null /*&& p.FreePlan.IsOptional*/ /*&& isIncludePromotion == false*/)
+                                            {
+
+
+                                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":true", "") + "\"IsSelected\":" + IsSelected +/* ",\"promotionDuration\":" +""  + */"}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+
+
+                                                //else
+                                                //{
+                                                //    IsSelected = false.ToString();
+                                                //    if (p.FreePlan != null)
+                                                //        result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",") + "IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+                                                //}
+                                            }
+
+                                        }
                                     }
                                 });
                             }
@@ -323,12 +389,14 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             var PromoForLater = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(z => z.RegID == RegID);
                             if (PromoForLater != null)
                             {
+                                List<int> serviceId = userSelectedPlan.SubscriptionTypeIDs.ToIntegerList();
                                 var promoCode = db.PromoCode.FirstOrDefault(z => z.ID == PromoForLater.PromoCodeID);
                                 ResultCode responseResult;
-                                PromotionBenefit benefit = Client.EvalutePromotion(productCode, promoCode.PromoID, promoCode.PluginCode, null, null, out responseResult);
+                                PromotionBenefit benefit = Client.EvalutePromotion(productCode, promoCode.PromoID, promoCode.PluginCode, null, serviceId, out responseResult);
                                 if (responseResult.ErrorCode == "000")
                                     result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
                             }
+
 
                         }
 
@@ -644,7 +712,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             int code = 0;
             string packagedetails = "";
             bool isPlansPaid = false;
-            var saveplan = GetSavedPlans(RegID, out code);
+            var saveplan = GetSavedPlans(RegID, false, out code);
             if (saveplan != null)
             {
                 foreach (var items in saveplan)
@@ -661,21 +729,21 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         /// Get Packages Pricing
         /// </summary>
         /// <returns></returns>
-        public List<PlanPrice> GetPackagesPricing(int regId)
-        {
-            using (POPlanServices client = new POPlanServices())
-            {
-                Core.POPlanServices.ResultCode Result;
-                List<PlanPrice> packagePriceTables;
+        //public List<PlanPrice> GetPackagesPricing(int regId)
+        //{
+        //    using (POPlanServices client = new POPlanServices())
+        //    {
+        //        Core.POPlanServices.ResultCode Result;
+        //        List<PlanPrice> packagePriceTables;
 
-                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regId), out Result);
-                if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
-                {
-                    return packagePriceTables;
-                }
-                return null;
-            }
-        }
+        //        packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regId), out Result);
+        //        if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+        //        {
+        //            return packagePriceTables;
+        //        }
+        //        return null;
+        //    }
+        //}
         #region-------------------Converter-------------------------------
         private long ConvertMillisecondsToMinutes(double milliseconds)
         {
@@ -900,7 +968,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     BookedNumber bookedNumber = new BookedNumber();
 
                     vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
-                    IsEsim = context.ESimDetails.Any(x => x.BookedNumberID == number.ID && x.RegID == number.RegId && x.IsESIM == true && x.IsValid==true);
+                    IsEsim = context.ESimDetails.Any(x => x.BookedNumberID == number.ID && x.RegID == number.RegId && x.IsESIM == true && x.IsValid == true);
                     bookedNumber = new BookedNumber()
                     {
                         MSISDN = number.BookedNumber,
@@ -912,6 +980,13 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         IsMNP = number.IsMNP,
                         IsEsim = IsEsim
                     };
+
+                    if (isPlanPaid /*&& number.VanityLevelId != 0*/ && number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial)
+                    {
+                        if (context.UserSelectedPlan.Any(p => p.RegId == RegId && ((p.ServicePaymentId != null && p.ServicePaymentId != 0))) && number.ServicePaymentId != null)
+                            isPlanPaid = true;
+                        else isPlanPaid = false;
+                    }
 
 
                     if (vanity.PromotionID != 0)

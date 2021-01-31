@@ -978,6 +978,19 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
 
     [Serializable]
     [DataContract]
+    public class GetFlowStatusV4Response : ReturnResponse
+    {
+    
+        [DataMember]
+        public Dictionary<string, bool> FlowStatusFlags { get; set; }
+        public GetFlowStatusV4Response() : base()
+        {
+            FlowStatusFlags = new Dictionary<string, bool>();
+        }
+    }
+
+    [Serializable]
+    [DataContract]
     public class IspasswordSetResponse : ReturnResponse
     {
         [DataMember]

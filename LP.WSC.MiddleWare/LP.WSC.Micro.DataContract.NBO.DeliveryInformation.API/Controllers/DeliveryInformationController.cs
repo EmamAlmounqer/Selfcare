@@ -117,7 +117,8 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         returnParam = opration.GetDeliverSIMTripTracking(deliveryBookingID);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetDeliverSIMTripTracking");
-                        return returnParam;
+                        //if()
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)

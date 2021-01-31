@@ -106,6 +106,25 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Connected Services\CreditTransferNewService\CreditTransferService.wsdl" />
+    <None Include="Connected Services\CreditTransferNewService\CreditTransferService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\CreditTransferNewService\CreditTransferService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\CreditTransferNewService\CreditTransferService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Connected Services\CreditTransferNewService\LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferNewService.TransferCreditResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\CreditTransferNewService\LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferNewService.TransferCreditWithoutPinforSCResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\CreditTransferNewService\LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferNewService.ValidateTransferInputsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Connected Services\CreditTransferService\configuration91.svcinfo" />
     <None Include="Connected Services\CreditTransferService\configuration.svcinfo" />
     <None Include="Connected Services\CreditTransferService\CreditTransferService1.disco" />
@@ -118,6 +137,13 @@
     </None>
     <None Include="Connected Services\CreditTransferService\CreditTransferService32.xsd">
       <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\CreditTransferNewService\CreditTransferService.disco" />
+    <None Include="Connected Services\CreditTransferNewService\configuration91.svcinfo" />
+    <None Include="Connected Services\CreditTransferNewService\configuration.svcinfo" />
+    <None Include="Connected Services\CreditTransferNewService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <Content Include="Connected Services\CreditTransferService\LP.WSC.Micro.CreditTransfer.V2.API.CreditTransferService.CreditTransferForSpecialPurposeResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -138,6 +164,19 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\IntCreditTransferService\ICT.disco" />
+    <None Include="Connected Services\IntCreditTransferService\configuration91.svcinfo" />
+    <None Include="Connected Services\IntCreditTransferService\configuration.svcinfo" />
+    <Content Include="Connected Services\IntCreditTransferService\LP.WSC.Micro.CreditTransfer.V2.API.IntCreditTransferService.GetDenominationsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\IntCreditTransferService\LP.WSC.Micro.CreditTransfer.V2.API.IntCreditTransferService.product.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\IntCreditTransferService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Global.asax" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
@@ -146,7 +185,17 @@
   <ItemGroup>
     <Compile Include="App_Start\SwaggerConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Connected Services\CreditTransferNewService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Connected Services\CreditTransferService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\IntCreditTransferService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -162,6 +211,16 @@
   <ItemGroup>
     <Content Include="packages.config" />
     <Content Include="LoggingConfiguration.config" />
+    <None Include="Connected Services\IntCreditTransferService\ICT.wsdl" />
+    <None Include="Connected Services\IntCreditTransferService\ICT.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IntCreditTransferService\ICT1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\IntCreditTransferService\ICT2.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Properties\PublishProfiles\CreditTransferV2API.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
@@ -205,7 +264,9 @@
     <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\CreditTransferNewService\" />
     <WCFMetadataStorage Include="Connected Services\CreditTransferService\" />
+    <WCFMetadataStorage Include="Connected Services\IntCreditTransferService\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

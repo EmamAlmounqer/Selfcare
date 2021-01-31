@@ -15,6 +15,7 @@ using LP.WSC.DataAccess;
 using System.Web.Script.Serialization;
 using System.Net.Http.Headers;
 using LP.WSC.Core.NotificationIntegration;
+using System.Text;
 
 namespace LP.WSC.Core.SessionsManagement
 {
@@ -25,6 +26,14 @@ namespace LP.WSC.Core.SessionsManagement
         private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
 
         private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "ResetPasswordOTP,Reservation,Set,CommitReservation,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF,RechargeFromOtherCard,RechargeOnlinePayment,RandomConfirmation,Verification,RechargeByVoucher,PAYGData,RegisterByMSISDN,OTP,FlowStatusFlag,Redeem,CheckEmailVerification,AutomaticRechargefromCardForFailedRenewal,Recharge";
+
+        public string NotificationAuthorization = System.Configuration.ConfigurationManager.AppSettings["NotificationAuthorization"];
+
+        public string NotificationUser = System.Configuration.ConfigurationManager.AppSettings["NotificationUser"];
+        public string NotificationPassword = System.Configuration.ConfigurationManager.AppSettings["NotificationPassword"];
+
+        public string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
+         public string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"]; 
 
         public override void OnActionExecuting(System.Web.Http.Controllers.HttpActionContext filterContext)
         {
@@ -141,7 +150,7 @@ namespace LP.WSC.Core.SessionsManagement
             var ControllerName = string.Empty;
             try
             {
-                 ControllerName = filterContext.Request.RequestUri.Segments[filterContext.Request.RequestUri.Segments.Length - 3];
+                ControllerName = filterContext.Request.RequestUri.Segments[filterContext.Request.RequestUri.Segments.Length - 3];
             }
             catch
             { }
@@ -195,21 +204,27 @@ namespace LP.WSC.Core.SessionsManagement
                 HttpClientContext.Add("Virgin-Device-Id", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Virgin-Device-Id").Value.FirstOrDefault());
             }
 
+
+
             if (filterContext.Request.Headers.Contains("Lang"))
             {
                 HttpClientContext.Add("Lang", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Lang").Value.FirstOrDefault());
             }
 
-            //if(filterContext.Request.Headers.Contains("Virgin-Device-Id") && filterContext.Request.Headers.Contains("Lang"))
+            //if (filterContext.Request.Headers.Contains("Virgin-Device-Id") && filterContext.Request.Headers.Contains("Lang"))
             //{
             //    NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-            //    UpdateCustomerPreferences.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+            //    UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
             //    {
-            //        Lang= HttpClientContext.Get("Lang"),
-            //        DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") }
-            //        ,OperationType="UPDATELANG"
+            //        Lang = HttpClientContext.Get("Lang"),
+            //        DeviceId = new List<string>() { (string)HttpClientContext.Get("Virgin-Device-Id") },
+
+            //        OperationType = "UPDATELANG",
+            //        WaitResponse = false
+
+
             //    }
-            //        );
+            //    );
 
             //}
 
@@ -348,6 +363,12 @@ namespace LP.WSC.Core.SessionsManagement
                 HttpClientContext.Add("If-Modified-Since", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "If-Modified-Since").Value.FirstOrDefault());
             }
 
+            if (filterContext.Request.Headers.Contains("Virgin-Is-Push-Notification-Blocked-By-User"))
+            {
+                HttpClientContext.Add("Virgin-Is-Push-Notification-Blocked-By-User", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Virgin-Is-Push-Notification-Blocked-By-User").Value.FirstOrDefault());
+            }
+
+
             //ClientContext.SetAuthInfo(auth);
 
 
@@ -355,7 +376,7 @@ namespace LP.WSC.Core.SessionsManagement
 
             return new object();
         }
-         
+
         public void AfterCall(string operationName, string ControllerName/*, object returnValue*/)
         {
             PostEventData postEventData = new PostEventData();
@@ -384,6 +405,7 @@ namespace LP.WSC.Core.SessionsManagement
                 if (!string.IsNullOrEmpty(items))
                 {
                     //ResponseCode = ((ReturnResponse)returnValue).Response.Code.ToString();
+
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("BookedNumber")))
                         postEventData.EventParam.Add(new EventParam() { Name = "BookedNumber", Value = HttpClientContext.Get("BookedNumber") });
@@ -494,6 +516,9 @@ namespace LP.WSC.Core.SessionsManagement
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("App_Lang")))
                         postEventData.EventParam.Add(new EventParam() { Name = "App_Lang", Value = HttpClientContext.Get("App_Lang") });
 
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Lang")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "Lang", Value = HttpClientContext.Get("Lang") });
+
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("RequestTopUP")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("RequestTopUP"));
 
@@ -520,7 +545,7 @@ namespace LP.WSC.Core.SessionsManagement
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("PromoRedeem")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("PromoRedeem"));
-                    
+
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                     {
                         ResponseCode = HttpClientContext.Get("ResponseCode");
@@ -560,7 +585,7 @@ namespace LP.WSC.Core.SessionsManagement
             }
         }
 
-        public   async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1)
+        public async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1)
         {
 
             var dateTime = DateTime.Now;
@@ -578,7 +603,7 @@ namespace LP.WSC.Core.SessionsManagement
                 neTrigger.UniqueDeviceId = uniqueDeviceId;
                 neTrigger.SystemCallerId = systemCallerId;
                 //--------------------------
-                if (neTrigger.APIName=="AutoRechargeDetails/AutomaticRechargefromCardForFailedRenewal")
+                if (neTrigger.APIName == "AutoRechargeDetails/AutomaticRechargefromCardForFailedRenewal")
                 {
                     neTrigger.APIName = "AutomaticRechargefromCardForFailedRenewal";
                 }
@@ -590,10 +615,19 @@ namespace LP.WSC.Core.SessionsManagement
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-                        client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
-                        HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/SendNotificationByApiName?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
-                        response.EnsureSuccessStatusCode();
 
+
+                        if (!string.IsNullOrWhiteSpace(NotificationUser) && !string.IsNullOrWhiteSpace(NotificationPassword))
+                        {
+                            var authenticationString = Convert.ToBase64String(Encoding.ASCII.GetBytes(string.Format("{0}:{1}", NotificationUser, NotificationPassword)));
+                          
+                            var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(authenticationString));
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
+                        }
+                        client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
+                        neTrigger.PostEventData += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
+                        HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl + "?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
+                        //response.EnsureSuccessStatusCode();
 
                         neTrigger.Result = response.StatusCode.ToString();
                         if (response.IsSuccessStatusCode)

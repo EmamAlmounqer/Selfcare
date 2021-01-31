@@ -1363,6 +1363,128 @@ namespace LP.WSC.Micro.ExternalApis
 
             return response;
         }
+
+        public PaymentbooleanResult PaymentTool(string PaymentId)
+        {
+            int count = 0;
+            PaymentbooleanResult response = new PaymentbooleanResult();
+            // var responseCode = new ResponseCode();
+            List<string> notpayed = new List<string>();
+            List<String> payids = PaymentId.ToStringList();
+            WSCEntities context = new WSCEntities();
+            List<ServicePayment> payments = context.ServicePayment.Where(x => payids.Contains(x.PAYID)).ToList();
+            foreach (string payid in payids)
+            {
+                var payment1 = payments.FirstOrDefault(x => x.PAYID == payid);
+                if (payment1 != null)
+                {
+                    count += 1;
+                    payment1.IsConfirmed = true;
+                    payment1.IsServiceDelivered = true;
+                    payment1.PaymentStatus = 4;
+                }
+                else
+                {
+                    notpayed.Add(payid);
+                }
+
+            }
+            context.SaveChanges();
+            response.Count = count;
+            response.Payids = notpayed;
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
+
+        public AddpaymentResult AddPaymentTool(string PaymentTransactionid)
+        {
+            int count = 0;
+            AddpaymentResult response = new AddpaymentResult();
+            // var responseCode = new ResponseCode();
+            List<string> notpayed = new List<string>();
+            List<int> payids = new List<int>();
+            payids = PaymentTransactionid.ToIntegerList();
+            WSCEntities context = new WSCEntities();
+            PaymentEntities db = new PaymentEntities();
+            List<PaymentTransaction> paymentT = db.PaymentTransactions.Where(x => payids.Contains(x.ID)).ToList();
+            List<ServicePayment> userSerPayRecords = context.ServicePayment.Where(x => payids.Contains(x.PaymentTransactionId ?? 0)).ToList();
+            foreach (int payid in payids)
+            {
+                var paS = userSerPayRecords.FirstOrDefault(x => x.PaymentTransactionId == payid);
+                var paT = paymentT.FirstOrDefault(x => x.ID == payid);
+                if (paS != null)
+                {
+                    if (paS.IsConfirmed == false || paS.IsConfirmed==null)
+                    {
+                        count += 1;
+                        paS.IsConfirmed = true;
+                        paS.IsServiceDelivered = true;
+                        paS.PaymentStatus = 4;
+                        paS.OrderID = paT.OrderID;
+                        paS.PAYID = paT.PaymentID;
+                       
+                    }
+                    if (paT.StatusID != 4)
+                    {
+                        paT.StatusID = 4;
+                        paT.ErrorDescription = "Success";
+                    }
+                }
+                else
+                {
+                    Registration regid = context.Registration.FirstOrDefault(x => x.Email == paT.UserEmail);
+                    var servicepayment = new ServicePayment
+                    {
+
+                        ServiceId = 2,
+                        MSISDN = regid.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.IsPrimary == true).BookedNumber ?? null,
+                        PaymentTransactionId = paT.ID,
+                        Amount = paT.Amount,
+                        ChannelId = null,
+                        CreationDate = DateTime.Now,
+                        RegId = regid.ID,
+                        PAYID = paT.PaymentID,
+                        OrderID = paT.OrderID,
+                        PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed,
+                        IsConfirmed = true,
+                        IsServiceDelivered = true,
+
+                    };
+                    paT.StatusID = 4;
+                    paT.ErrorDescription = "Success";
+                    count += 1;
+                    context.ServicePayment.Add(servicepayment);
+
+                }
+
+
+            }
+
+
+
+            db.SaveChanges();
+            context.SaveChanges();
+            response.Count = count;
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+
+        }
+
+
+        public static bool ConfirmOneTimeRecharge(int paymentTransactionId, string orderID, ePaymentStatus status, out int responseCode)
+        {
+            bool response = false;
+            //var responseCode = new ResponseCode();
+            int responseCode1 = 1;
+            var externalApi = new ExternalApis();
+            response = externalApi.ConfirmOneTimeRecharge(paymentTransactionId, orderID, status,out responseCode1);
+            responseCode = responseCode1;
+           // if(responseCode1 == 0)
+            return response;
+        }
+
+
+
     }
 }
 

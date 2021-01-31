@@ -50,11 +50,18 @@ namespace LP.WSC.Micro.Login.API.V2
         public booleanResult LogOutSessionNotification(string sessionId)
         {
             booleanResult result = new booleanResult();
-            WSCAPISession userSessions = null;
+            //WSCAPISession userSessions = null;
+            WSCSession userSessions = null;
             string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id");//WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
             using (WSCEntities db = new WSCEntities())
             {
-                userSessions = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId");
+                //----------------------OldTable---------------
+               // userSessions = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId");
+                //-------------------------------------
+                //----------------------NewTable---------------
+                userSessions = db.WSCSession.Include("WSCSessionData").FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(p=>p.APIKey == "RegId")!=null);
+                //-------------------------------------
+
             }
             CommonSession.ClearSessionsDB(sessionId);
             ClientContext.ClearSession(sessionId);
@@ -62,7 +69,7 @@ namespace LP.WSC.Micro.Login.API.V2
             result.Response = validationMsg[ResponseCode.Success].Result;
             if (DeviceId != null && userSessions != null)
             {
-                CommonUtilites.UpdateNotification(Convert.ToInt32(userSessions.APIValue), DeviceId, "LogOut", lang: (string)HttpClientContext.Get("Lang"));
+                CommonUtilites.UpdateNotification(Convert.ToInt32(userSessions.WSCSessionData.FirstOrDefault().APIValue), DeviceId, "LogOut", lang: (string)HttpClientContext.Get("Lang"));
             }
             return result;
         }
@@ -72,8 +79,14 @@ namespace LP.WSC.Micro.Login.API.V2
             string ChannelID = HttpClientContext.Get("ChannelID");
             using (WSCEntities db = new WSCEntities())
             {
-                string userRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId").APIValue;
+                //------------Old Table-------------------
+                //string userRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId").APIValue;
+                //int userRegidInt = int.Parse(userRegid);
+                //---------------------------------------
+                //------------New Table-------------------
+                string userRegid = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault().APIKey == "RegId").WSCSessionData.FirstOrDefault().APIValue;
                 int userRegidInt = int.Parse(userRegid);
+                //---------------------------------------
 
                 List<Booked_Numbers> _bookedNumbers = db.Booked_Numbers.Where(x => x.RegId == userRegidInt && x.ReservationStatus == 1).ToList();
                 if (_bookedNumbers != null && _bookedNumbers.Count > 0)

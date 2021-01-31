@@ -207,6 +207,14 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         DevicePropertiesResponse GetDevicePropertyByEmail(string Email);
+        //[OperationContract]
+        //PaymentbooleanResult PaymentTool(string PaymentId);
 
+        //[OperationContract]
+        //AddpaymentResult AddPaymentTool(string PaymentId);
+        //[OperationContract]
+        //bool ConfirmOneTimeRecharge(int paymentTransactionId, string orderID, ePaymentStatus status, out int responseCode);
+        //[OperationContract]
+        //bool _ConfirmPayfortPayment(int paymentTransactionID, string cardid, string orderId, ePaymentStatus status, string callBackData, int DeliveryCount, out int responseCode);
     }
 }

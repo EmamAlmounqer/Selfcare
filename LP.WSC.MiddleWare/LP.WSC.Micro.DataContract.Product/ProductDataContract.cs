@@ -63,11 +63,28 @@ namespace LP.WSC.Micro.DataContract.Product
         public int CommitmentDuration { get; set; }
         [DataMember]
         public List<ProductPaymentMethod> ProductPaymentMethods { get; set; }
+        [DataMember]
+        public List<AllowedFeature> AllowedFeatures { get; set; }
+
 
         public Product() : base()
         {
             ProductPaymentMethods = new List<ProductPaymentMethod>();
         }
+    }
+
+    [DataContract]
+    [Serializable]
+    public class AllowedFeature
+    {
+        [DataMember]
+        public int ID { get; set; }
+        [DataMember]
+        public string Code { get; set; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string FullName { get; set; }
     }
     [DataContract]
     [Serializable]

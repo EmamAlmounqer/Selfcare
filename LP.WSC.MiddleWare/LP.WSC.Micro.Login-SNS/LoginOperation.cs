@@ -46,11 +46,18 @@ namespace LP.WSC.Micro.Login_SNS
         public booleanResult LogOutSessionNotification(string sessionId)
         {
             booleanResult result = new booleanResult();
-            WSCAPISession userSessions = null;
+            //WSCAPISession userSessions = null;
+            WSCSession userSessions = null;
             string DeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
             using(WSCEntities db =new WSCEntities())
             {
-                userSessions = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId");
+                //---------------------Old Table-------------
+               // userSessions = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId");
+                //---------------------------------
+                //--------------------New Table-------------
+                userSessions = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault().APIKey == "RegId");
+                //---------------------------------
+
             }
             CommonSession.ClearSessionsDB(sessionId);
             ClientContext.ClearSession(sessionId);
@@ -58,7 +65,13 @@ namespace LP.WSC.Micro.Login_SNS
             result.Response = validationMsg[ResponseCode.Success].Result;
             if (DeviceId != null && userSessions != null)
             {
-                CommonUtilites.UpdateNotification(Convert.ToInt32(userSessions.APIValue), DeviceId, "LogOut");
+                //---------------Old Table----------------------
+                //CommonUtilites.UpdateNotification(Convert.ToInt32(userSessions.APIValue), DeviceId, "LogOut");
+                //------------------------------------
+                //---------------New Table----------------------
+                CommonUtilites.UpdateNotification(Convert.ToInt32(userSessions.WSCSessionData.FirstOrDefault().APIValue), DeviceId, "LogOut");
+                //------------------------------------
+
             }
             return result;
         }

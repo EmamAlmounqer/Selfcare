@@ -249,7 +249,10 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                 transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
                                 transaction.PaymentMethod = _method;//Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                                 transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
-                                transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)detail.ServiceType);
+                                if (detail.ServiceType.ToString() == "ESIM_PRICE")
+                                    transaction.ServiceType = "ESIM_PRICE";
+                                else
+                                    transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)detail.ServiceType);
                                 TotalAmount += Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
                                 transaction.ServiceTypeDetails = null;
 

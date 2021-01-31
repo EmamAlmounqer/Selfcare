@@ -12,6 +12,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.Integration;
+using LP.WSC.Micro.DataContract.Product;
 
 namespace LP.WSC.Micro.Product.API
 {
@@ -135,6 +136,8 @@ namespace LP.WSC.Micro.Product.API
         /// <returns></returns>
         public List<DataContract.Product.Product> SelectProduct(Dictionary<string, string> customerDetails)
         {
+            List<AllowedFeature> allowedFeatures = new List<AllowedFeature>();
+            AllowedFeature allowedFeature = new AllowedFeature();
             List<DataContract.Product.Product> productListResult = new List<DataContract.Product.Product>();
             DataContract.Product.Product ProductResult = new DataContract.Product.Product();
             //Dictionary<string, string> customerDetailsDic = new Dictionary<string, string>();
@@ -142,7 +145,7 @@ namespace LP.WSC.Micro.Product.API
             //    customerDetailsDic = customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
             using (POPlanServices client = new POPlanServices())
             {
-
+                System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature> ProductFeaturesTree = new List<Core.ExternalProductAPIs.Feature>();
                 List<Core.ExternalProductAPIs.Product> productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
                 if (productList != null && productList.Count > 0)
                 {
@@ -165,14 +168,36 @@ namespace LP.WSC.Micro.Product.API
                             ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
                             CommitmentDiscountPercent = Convert.ToDouble(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentAvgDiscountPercent.ToString().ToLower())?.Value),
                             CommitmentDuration = Convert.ToInt32(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value)
+
+
                         };
+                        ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(product.ProductCode));
+
+                        if (ProductFeaturesTree.Count > 0 && ProductFeaturesTree != null)
+                        {
+                            foreach (var ProductFeatures in ProductFeaturesTree)
+                            {
+                                allowedFeature = new AllowedFeature();
+                                allowedFeature.Code = ProductFeatures.Code;
+                                allowedFeature.FullName = ProductFeatures.FullName;
+                                allowedFeature.ID = ProductFeatures.ID;
+                                allowedFeature.Name = ProductFeatures.Name;
+                                allowedFeatures.Add(allowedFeature);
+                            }
+                            ProductResult.AllowedFeatures = allowedFeatures;
+                            allowedFeatures = new List<AllowedFeature>();
+                        }
+                     
                         foreach (var item in product.ProductPaymentMethods)
                         {
                             ProductResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
                         }
+                     
+                       
                         productListResult.Add(ProductResult);
 
                     }
+                    
                 }
             }
             return productListResult;
@@ -184,6 +209,8 @@ namespace LP.WSC.Micro.Product.API
         /// <returns></returns>
         public DataContract.Product.Product SelectAndSaveProduct(int regId, Dictionary<string, string> customerDetails, out ResponseCode responseCode)
         {
+            List<AllowedFeature> allowedFeatures = new List<AllowedFeature>();
+            AllowedFeature allowedFeature = new AllowedFeature();
             DataContract.Product.Product productResult = new DataContract.Product.Product();
             List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
@@ -194,6 +221,7 @@ namespace LP.WSC.Micro.Product.API
             {
                 using (WSCEntities db = new WSCEntities())
                 {
+                    System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature> ProductFeaturesTree = new List<Core.ExternalProductAPIs.Feature>();
                     Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId);
                     Core.POPlanServices.ResultCode resultCode;
                     Booked_Numbers booked_Number = registration.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
@@ -205,13 +233,20 @@ namespace LP.WSC.Micro.Product.API
                         if (customerDetails != null && customerDetails.Count > 0)
                         {
                             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+                            if (registration.ProductCode == null) registration.ProductCode = "1";
+                             ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(registration.ProductCode));
+                            registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
+
                         }
                         else
                         {
                             product = client.SelectProduct(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels.Id.ToString() ?? "0" });
-
+                            if (registration.ProductCode == null) registration.ProductCode = "1";
+                            ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(registration.ProductCode));
+                            registration.ProductCode = product.ProductCode.ToString();
                         }
-                        registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
+                       // registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
+                        if (registration.ProductCode == null) registration.ProductCode = "1";
                         //}
                         //else
                         //{
@@ -230,7 +265,7 @@ namespace LP.WSC.Micro.Product.API
                         responseCode = ResponseCode.Accountnotfound;
                         return productResult;
                     }
-                    if (productList.Count==0 || productList==null)
+                    if (productList.Count == 0 || productList == null)
                     {
 
                         productResult = new DataContract.Product.Product()
@@ -255,6 +290,23 @@ namespace LP.WSC.Micro.Product.API
                         {
                             productResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
                         }
+
+                        if (ProductFeaturesTree.Count > 0 && ProductFeaturesTree != null)
+                        {
+                            foreach (var ProductFeatures in ProductFeaturesTree)
+                            {
+                                allowedFeature = new AllowedFeature();
+                                allowedFeature.Code = ProductFeatures.Code;
+                                allowedFeature.FullName = ProductFeatures.FullName;
+                                allowedFeature.ID = ProductFeatures.ID;
+                                allowedFeature.Name = ProductFeatures.Name;
+                                allowedFeatures.Add(allowedFeature);
+                            }
+
+                        }
+                        productResult.AllowedFeatures = allowedFeatures;
+
+
                     }
 
                     else
@@ -283,7 +335,22 @@ namespace LP.WSC.Micro.Product.API
                             {
                                 productResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
                             }
+
                         }
+                        if (ProductFeaturesTree.Count > 0 && ProductFeaturesTree != null)
+                        {
+                            foreach (var ProductFeatures in ProductFeaturesTree)
+                            {
+                                allowedFeature = new AllowedFeature();
+                                allowedFeature.Code = ProductFeatures.Code;
+                                allowedFeature.FullName = ProductFeatures.FullName;
+                                allowedFeature.ID = ProductFeatures.ID;
+                                allowedFeature.Name = ProductFeatures.Name;
+                                allowedFeatures.Add(allowedFeature);
+                            }
+
+                        }
+                        productResult.AllowedFeatures = allowedFeatures;
                     }
                     responseCode = ResponseCode.Success;
                     return productResult;

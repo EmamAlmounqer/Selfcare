@@ -12,6 +12,7 @@ using LP.WSC.NobillCommunicator;
 using System.Configuration;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.Utilites;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.CreditTransfer.V2.API
 {
@@ -273,6 +274,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
         public TransferResult Transfer(CreditTransferRequest request)
         {
+            
             request.TransferTo = request.TransferTo.Replace(" ", string.Empty);
             TransferResult transferResult = new TransferResult() { Response = (new ValidationMsg())[ResponseCode.Success].Result };
             string verficationCode = string.Empty;
@@ -289,17 +291,33 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
             {
                 using (WSCEntities db = new WSCEntities())
                 {
-                    Verification verficationTbl = db.Verification.Where(p => p.Code == request.VerificationCode && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
-                    if (verficationTbl == null)
+
+                    Registration UserReg = db.Registration.FirstOrDefault(x => x.ID == regId);
+                    if (UserReg == null)
                     {
-                        transferResult.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                        transferResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                         return transferResult;
                     }
-                    else
+                    POPlanServices client = new POPlanServices();
+                    System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature> ProductFeaturesTree = new List<Core.ExternalProductAPIs.Feature>();
+                    ProductFeaturesTree = client.GetProductFeaturesList(Convert.ToInt32(UserReg.ProductCode));
+                    var ProductFeatures = ProductFeaturesTree.FirstOrDefault(x => x.Code == "otp_credit_transfer_verification");
+                    if (ProductFeatures != null && ProductFeatures.Enabled == true)
                     {
-                        verficationTbl.Status = 0;
-                        db.SaveChanges();
+                        Verification verficationTbl = db.Verification.Where(p => p.Code == request.VerificationCode && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
+                        if (verficationTbl == null)
+                        {
+                            transferResult.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                            return transferResult;
+                        }
+                        else
+                        {
+                            verficationTbl.Status = 0;
+                            db.SaveChanges();
+                        }
                     }
+
+
                     if (!request.TransferFrom.StartsWith(COUNTRY_CODE))
                     {
                         request.TransferFrom = CommonUtilites.AddCountryCodeToMSISDN(request.TransferFrom);
@@ -401,6 +419,297 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
             notification.CallNotification("CreditTransfer/Transfer", Email, new PostEventData() { EventParam = parameterList }, "Sender").GetAwaiter().GetResult();
 
             return transferResult;
+        }
+
+        public requestOTPForInternational requestOTPForInternational(string senderMSISDN, string destinationMSISDN, int destinationAmount, double localTransferValue)
+        {
+            requestOTPForInternational Results = new DataContract.CreditTransfer.V2.requestOTPForInternational();
+            string statusMessage;
+            string verficationCode;
+            LP.WSC.Micro.CreditTransfer.V2.API.IntCreditTransferService.product[] products;
+            destinationMSISDN = destinationMSISDN.Replace(" ", string.Empty);
+            int regId = 0;
+            try { regId = Convert.ToInt32(ClientContext.Instance["RegId"]); }
+            catch
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Results;
+            }
+
+
+            HttpClientContext.Add("ResponseCode", "9");
+            using (WSCEntities db = new WSCEntities())
+            {
+                if (!senderMSISDN.StartsWith(COUNTRY_CODE))
+                {
+                    senderMSISDN = CommonUtilites.AddCountryCodeToMSISDN(senderMSISDN);
+                }
+                var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.BookedNumber == senderMSISDN && p.ReservationStatus == 3 && p.BookingStatus == 1);
+                if (bookedNumber != null)
+                {
+                    senderMSISDN = bookedNumber.BookedNumber;
+                }
+                else
+                {
+                    Results.Response = (new ValidationMsg())[ResponseCode.InvalidSourcePhoneNumber].Result;
+                    return Results;
+                }
+
+                using (IntCreditTransferService.ICTClient client = new IntCreditTransferService.ICTClient())
+                {
+                  int  clientResult = client.GetDenominations(senderMSISDN, out products);
+                    if (clientResult == 0 && products != null)
+                    {
+                        HttpClientContext.Add("ResponseCode", "Failed");
+                        //predefined error codes
+                        switch (clientResult)
+                        {
+                            case 20:
+                            case 26:
+                                Results.Response = (new ValidationMsg())[ResponseCode.InvalidSourcePhoneNumber].Result;
+                                return Results;
+
+                            case 27:
+                            case 33:
+                                Results.Response = (new ValidationMsg())[ResponseCode.TransferToIsNOTVMCust].Result;
+                                return Results;
+                            case 40:
+                                Results.Response = (new ValidationMsg())[ResponseCode.HalfOfBalanceExceeded].Result;
+                                return Results;
+
+
+                        }
+                        Results.Response = new ResponseResult() { Code = int.Parse($"2727{clientResult}"), ErrorMessage = "" };
+                        return Results;
+
+
+                    }
+
+                    #region --------- Save Credit-Transfer and Generate verficationCode ----------
+
+
+                    Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.CreditTransfer);
+                    if (ExistVerification != null)
+                        verficationCode = ExistVerification.Code;
+                    else
+                    {
+                        verficationCode = CommonUtilites.GeneratePin();
+                        //ADD RECORD TO VERFICATION TABLED:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.CreditTransfer.API\Global.asax
+                        Verification verficationTbl = (new Verification
+                        {
+                            RegID = regId,
+                            Code = verficationCode,
+                            CodeDateTime = DateTime.Now,
+                            MonitoredProcessID = (int)MonitoredProcesses.CreditTransfer,
+                            ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                            Status = 1
+                        });
+                        db.Verification.Add(verficationTbl);
+                        db.SaveChanges();
+                    }
+
+
+
+                    #endregion --------- Save Credit-Transfer and Generate verficationCode ----------
+
+                    #region ---------Generate Deeplink & Notification Parameters----------
+
+
+                    DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+                    List<@params> param = new List<@params>();
+                    param.Add(new @params { key = "Amount", value = destinationAmount.ToString() });
+                    param.Add(new @params { key = "MSISDN", value = destinationMSISDN.ToString() });
+                    param.Add(new @params { key = "code", value = verficationCode });
+                    string Url = deepLinkingGeneration.GetDeepLinking("profile", "Credit Transfer OTP", param);
+
+                    HttpClientContext.Add("URl_VerificationCode_DP", Url);
+                    HttpClientContext.Add("VerficationCode", verficationCode);
+                    HttpClientContext.Add("uniqueDeviceId", senderMSISDN);
+
+                    //NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                    //UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                    //{
+                    //    Lang = HttpClientContext.Get("Lang"),
+                    //    DeviceId = new List<string>() { (string)HttpClientContext.Get("Virgin-Device-Id") },
+                    //    Email = Email,
+                    //    OperationType = "UPDATELANG",
+                    //    WaitResponse = false
+
+
+                    //}
+
+                    #endregion ---------Generate Deeplink & Notification Parameters----------
+
+                }
+
+                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Results;
+            }
+
+
+
+        }
+
+        public submitInternatiolDenomination submitInternatiolDenomination(string senderMSISDN, string destinationMSISDN, int destinationAmount, double localTransferValue, string OTP)
+        {
+            submitInternatiolDenomination results = new DataContract.CreditTransfer.V2.submitInternatiolDenomination();
+            int regId = 0;
+            AccountData accountData = null;
+            string statusMessage;
+            try { regId = Convert.ToInt32(ClientContext.Instance["RegId"]); }
+            catch
+            {
+                results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return results;
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                Registration UserReg = db.Registration.FirstOrDefault(x => x.ID == regId);
+                if (UserReg == null)
+                {
+                    results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                    return results;
+                }
+                Verification verficationTbl = db.Verification.Where(p => p.Code == OTP && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
+                if (verficationTbl == null)
+                {
+                    results.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                    return results;
+                }
+                else
+                {
+                    verficationTbl.Status = 0;
+                    db.SaveChanges();
+                }
+
+
+                if (!senderMSISDN.StartsWith(COUNTRY_CODE))
+                {
+                    senderMSISDN = CommonUtilites.AddCountryCodeToMSISDN(senderMSISDN);
+                }
+
+                using (IntCreditTransferService.ICTClient client = new IntCreditTransferService.ICTClient())
+                {
+
+                    string denomination = destinationAmount.ToString();
+                    string localvalue = localTransferValue.ToString();
+                    int result = client.Transfer(senderMSISDN, destinationMSISDN, denomination, localvalue,"");
+
+
+                    if (result != 0)
+                    {
+                        //predefined error codes
+                        switch (result)
+                        {
+                            case 20:
+                            case 26:
+                                results.Response = (new ValidationMsg())[ResponseCode.InvalidSourcePhoneNumber].Result;
+                                return results;
+
+                            case 27:
+                            case 33:
+                                results.Response = (new ValidationMsg())[ResponseCode.TransferToIsNOTVMCust].Result;
+                                return results;
+                            case 40:
+                                results.Response = (new ValidationMsg())[ResponseCode.HalfOfBalanceExceeded].Result;
+                                return results;
+
+                        }
+
+                        HttpClientContext.Add("ResponseCode", "Failed");
+                        //dynamic messages
+                        results.Response = new ResponseResult() { Code = int.Parse($"2727{result}"), ErrorMessage = "" };
+                        return results;
+                    }
+
+                    int Bulance = NobillCustomerDetails.GetAccountData(senderMSISDN, out accountData);
+                    results.NewWalletBalance = Convert.ToDecimal(accountData.Balance);
+                    results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    NotificationEngine notification = new NotificationEngine();
+                    List<EventParam> parameterList = new List<EventParam>();
+
+                    parameterList = new List<EventParam>();
+                    parameterList.Add(new EventParam() { Name = "TransferAmount", Value = destinationAmount.ToString() });
+                    parameterList.Add(new EventParam() { Name = "MSISDN", Value = senderMSISDN });
+
+
+
+                    notification.CallNotification("CreditTransfer/submitInternatiolDenomination", senderMSISDN, new PostEventData() { EventParam = parameterList }, "Receiver").GetAwaiter().GetResult();
+
+
+                    parameterList = new List<EventParam>();
+                    parameterList.Add(new EventParam() { Name = "Amount", Value = destinationAmount.ToString() });
+                    parameterList.Add(new EventParam() { Name = "MSISDN", Value = destinationMSISDN });
+
+                    notification.CallNotification("CreditTransfer/submitInternatiolDenomination", destinationMSISDN, new PostEventData() { EventParam = parameterList }, "Sender").GetAwaiter().GetResult();
+
+                    return results;
+
+
+                }
+
+            }
+
+
+
+
+        }
+
+
+        public InternatiolDenominationsResponse GetInternatiolDenominations(string MSISDN)
+        {
+            InternatiolDenominationsResponse Results = new InternatiolDenominationsResponse();
+            Results.Denominations = new List<InternatiolDenomination>();
+            List<InternatiolDenomination> ListofDenominations = new List<InternatiolDenomination>();
+            int regId = 0;
+
+            try
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Results;
+            }
+
+            WSCEntities db = new WSCEntities();
+            Registration UserReg = db.Registration.FirstOrDefault(x => x.ID == regId);
+            if (UserReg == null)
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Results;
+            }
+
+            LP.WSC.Micro.CreditTransfer.V2.API.IntCreditTransferService.product[] products;
+            int clientResult;
+            using (IntCreditTransferService.ICTClient client = new IntCreditTransferService.ICTClient())
+            {
+                clientResult = client.GetDenominations(MSISDN, out products);
+                if (clientResult == 0 && products != null)
+                {
+                    foreach (var product in products)
+                    {
+                        InternatiolDenomination Denomination = new InternatiolDenomination();
+                        Denomination.DestinationCurrency = product.destCurrency;
+                        Denomination.DestinationAmount = Convert.ToInt16(product.destAmount);
+                        Denomination.LocalTransferTotalValue = Convert.ToDouble(product.localAmount);
+                        Denomination.TransferFee = 0;
+
+                        ListofDenominations.Add(Denomination);
+
+                    }
+                    Results.Denominations = ListofDenominations;
+                    Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Results;
+                }
+
+
+            }
+
+            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Results;
         }
     }
 }

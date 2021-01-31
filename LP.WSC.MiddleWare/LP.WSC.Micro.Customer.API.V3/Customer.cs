@@ -55,7 +55,7 @@ namespace LP.WSC.Micro.Customer.API
 
         public List<NumberwithFamilyDetails> GetCustomerNumbers(int regID, out ResponseCode responseCode)
         {
-            string _eSIMUrl = string.Empty;
+          
             List<string> numbers = new List<string>();
             List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
 
@@ -63,7 +63,7 @@ namespace LP.WSC.Micro.Customer.API
 
             using (WSCEntities db = new WSCEntities())
             {
-
+                string _eSIMUrl = string.Empty;
                 // CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
                 string bookedNumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber;
@@ -102,6 +102,10 @@ namespace LP.WSC.Micro.Customer.API
                             {
                                 _eSIMUrl = Activationclient.GetSMDPByMSISDN(number.BookedNumber);
                             }
+                        }
+                        else
+                        {
+                            _eSIMUrl = string.Empty;
                         }
 
                         int productId = int.Parse(number.ProductCode);
@@ -384,15 +388,15 @@ namespace LP.WSC.Micro.Customer.API
                                 ProcessRestriction = product?.ProcessRestriction
 
                             };
-                            foreach (var item in product.ProductPaymentMethods)
-                            {
-                                ProductResult.ProductPaymentMethods.Add(new ProductPaymentMethod
-                                {
-                                    Id = (int)item.PaymentMethodId,
-                                    Name = item.PaymentMethodId.ToString(),
-                                    Priority = item.Priority
-                                });
-                            }
+                            //foreach (var item in product.ProductPaymentMethods)
+                            //{
+                            //    ProductResult.ProductPaymentMethods.Add(new ProductPaymentMethod
+                            //    {
+                            //        Id = (int)item.PaymentMethodId,
+                            //        Name = item.PaymentMethodId.ToString(),
+                            //        Priority = item.Priority
+                            //    });
+                            //}
                         }
                     }
                 }

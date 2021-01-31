@@ -57,7 +57,7 @@ namespace LP.WSC.Micro.RechargeByVoucher.API
                 if (responseCode == 0)
                 {
 
-                    //Math.Ceiling(((RefillAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier
+                  
                     if (voucherRefillDetails != null)
                     {
                         rechargeResponse = new RechargeByVoucherResponse();

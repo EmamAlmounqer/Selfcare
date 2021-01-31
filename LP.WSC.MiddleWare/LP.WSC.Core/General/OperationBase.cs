@@ -290,19 +290,52 @@ namespace LP.WSC.Core.General
             //WebHeaderCollection headers = req.Headers;
             APISession session = new APISession();
             DicCollection dic = new DicCollection();
+            //----------------------------------------------Old Table---------------------------------------------------------------------
+            //try
+            //{
+            //    using (WSCEntities db = new WSCEntities())
+            //    {
+            //        string APISessionId = ClientContext.APISessionId();
 
+            //        var Sessions = db.WSCAPISession.Where(z => z.WSCAPISessionID == APISessionId).ToList();
+
+            //        if (Sessions.Count == 0)
+            //            NotValidSessionId = true;
+
+            //        foreach (var se in Sessions)
+            //        {
+            //            dic.Add(se.APIKey, se.APIValue, WSCClientContextOption.SavetoDB);
+            //        }
+            //    }
+            //}
+            //catch
+            //{
+            //}
+            //ClientContext.FinishGetSession(true);
+            //if (!NotValidSessionId)
+            //{
+            //    session.SetWSCSession(dic);
+
+            //    ClientContext.Instance = session;
+            //}
+            //else
+            //{
+            //    ClientContext.ClearOnlySession(ClientContext.APISessionId());
+            //}
+            //-------------------------------------------------------------------------------------------------------------------
+            //-------------------------------------------------New Table------------------------------------------------------------------
             try
             {
                 using (WSCEntities db = new WSCEntities())
                 {
                     string APISessionId = ClientContext.APISessionId();
 
-                    var Sessions = db.WSCAPISession.Where(z => z.WSCAPISessionID == APISessionId).ToList();
+                    var Sessions = db.WSCSession.Include("WSCSessionData").FirstOrDefault(z => z.WSCAPISessionID == APISessionId);
 
-                    if (Sessions.Count == 0)
+                    if (Sessions == null)
                         NotValidSessionId = true;
 
-                    foreach (var se in Sessions)
+                    foreach (var se in Sessions.WSCSessionData)
                     {
                         dic.Add(se.APIKey, se.APIValue, WSCClientContextOption.SavetoDB);
                     }
@@ -323,7 +356,7 @@ namespace LP.WSC.Core.General
                 ClientContext.ClearOnlySession(ClientContext.APISessionId());
             }
 
-
+            //-------------------------------------------------------------------------------------------------------------------
 
         }
         public bool ADD_METHOD()
@@ -495,36 +528,78 @@ namespace LP.WSC.Core.General
 
         private void SaveSessiontoDb(object obj)
         {
+            //-----------------Old Table-----------------------------
             APISession Sessionobj = obj as APISession;
+            //using (WSCEntities db = new WSCEntities())
+            //{
+
+
+            //    string APISessionId = GloAPISessionID;
+            //    DicCollection Dic = ClientContext.GetInstancebyKey(APISessionId).GetWSCSession();
+            //    var session = db.WSCAPISession.Where(z => z.WSCAPISessionID == APISessionId).ToList();
+
+            //    foreach (var se in session)
+            //    {
+            //        db.WSCAPISession.Remove(se);
+            //    }
+            //    db.SaveChanges();
+            //    foreach (var dic in Dic.Where(z => z.option == WSCClientContextOption.SavetoDB))
+            //    {
+            //        WSCAPISession WSCse = new WSCAPISession();
+            //        WSCse.WSCAPISessionID = GloAPISessionID;
+            //        WSCse.APIKey = dic.Id;
+            //        WSCse.CreationDate = DateTime.Now;
+            //        WSCse.APIValue = dic.value;
+            //        if (db.WSCAPISession.FirstOrDefault(z => z.WSCAPISessionID == GloAPISessionID && z.APIKey == dic.Id) == null)
+            //        {
+            //            db.WSCAPISession.Add(WSCse);
+            //        }
+
+            //    }
+            //    db.SaveChanges();
+            //}
+            //-----------------Old Table-----------------------------
+            //-----------------Neq Table-----------------------------
+
+            //APISession Sessionobj = obj as APISession;
             using (WSCEntities db = new WSCEntities())
             {
 
 
                 string APISessionId = GloAPISessionID;
                 DicCollection Dic = ClientContext.GetInstancebyKey(APISessionId).GetWSCSession();
-                var session = db.WSCAPISession.Where(z => z.WSCAPISessionID == APISessionId).ToList();
-
-                foreach (var se in session)
+                var session = db.WSCSession.FirstOrDefault(z => z.WSCAPISessionID == APISessionId);
+                if (session != null)
                 {
-                    db.WSCAPISession.Remove(se);
+                    foreach (var se in session.WSCSessionData.ToList())
+                    {
+                        db.WSCSessionData.Remove(se);
+                    }
+                    db.WSCSession.Remove(session);
+                    db.SaveChanges();
                 }
-                db.SaveChanges();
+
+                WSCSession WSCse = new WSCSession();
+                WSCse.WSCAPISessionID = GloAPISessionID;
+                WSCse.CreationDate = DateTime.Now;
+                db.WSCSession.Add(WSCse);
                 foreach (var dic in Dic.Where(z => z.option == WSCClientContextOption.SavetoDB))
                 {
-                    WSCAPISession WSCse = new WSCAPISession();
-                    WSCse.WSCAPISessionID = GloAPISessionID;
-                    WSCse.APIKey = dic.Id;
-                    WSCse.CreationDate = DateTime.Now;
-                    WSCse.APIValue = dic.value;
-                    if (db.WSCAPISession.FirstOrDefault(z => z.WSCAPISessionID == GloAPISessionID && z.APIKey == dic.Id) == null)
+                    WSCSessionData WSCseD = new WSCSessionData();
+
+                    WSCseD.APIKey = dic.Id;
+
+                    WSCseD.APIValue = dic.value;
+                    WSCseD.SessionID = WSCse.ID;
+                    if (db.WSCSessionData.FirstOrDefault(z => z.SessionID == WSCse.ID && z.APIKey == dic.Id) == null)
                     {
-                        db.WSCAPISession.Add(WSCse);
+                        db.WSCSessionData.Add(WSCseD);
                     }
 
                 }
                 db.SaveChanges();
             }
-
+            //-----------------Neq Table-----------------------------
 
         }
 
@@ -533,11 +608,26 @@ namespace LP.WSC.Core.General
             APISession Sessionobj = obj as APISession;
             using (WSCEntities db = new WSCEntities())
             {
+                //--------------Old Table ----------------------------------
+                //try
+                //{
+                //    string APISessionId = ClientContext.APISessionId();
+                //    var session = db.WSCAPISession.Where(z => z.WSCAPISessionID == APISessionId && z.APIKey == "IsConnected").FirstOrDefault();
+                //    if (session != null)
+                //    {
+                //        session.CreationDate = DateTime.Now;
+                //        db.SaveChanges();
+                //    }
+                //}
+                //catch
+                //{
+                //}
+                //--------------New Table ----------------------------------
                 try
                 {
                     string APISessionId = ClientContext.APISessionId();
-                    var session = db.WSCAPISession.Where(z => z.WSCAPISessionID == APISessionId && z.APIKey == "IsConnected").FirstOrDefault();
-                    if (session != null)
+                    var session = db.WSCSession.Include("WSCSessionData").Where(z => z.WSCAPISessionID == APISessionId).FirstOrDefault();/* && z.WSCSessionData.FirstOrDefault().APIKey == "IsConnected").FirstOrDefault();*/
+                    if (session != null && session.WSCSessionData.FirstOrDefault(x=>x.APIKey== "IsConnected")!=null)
                     {
                         session.CreationDate = DateTime.Now;
                         db.SaveChanges();
@@ -546,7 +636,7 @@ namespace LP.WSC.Core.General
                 catch
                 {
                 }
-
+                //--------------New Table ----------------------------------
             }
         }
         internal bool IsLogin()

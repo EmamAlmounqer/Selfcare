@@ -282,8 +282,15 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             {
 
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                // ------------------------Old Table-------------- -
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //------------------------  ---------------
+                //-------------------New Table--------------------
+                // string FatherRegid = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.WSCSessionData.FirstOrDefault().APIKey == "RegId").WSCSessionData.FirstOrDefault().APIValue;
+                ////------------------------  ---------------
+
+                //int FatherRegidInt = int.Parse(FatherRegid);
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => (x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1) || (x.BookedNumber == MSISDN && x.ReservationStatus == 1));
                 int RegId = (int)RegIdForMSISDN.RegId;
                 if (RegIdForMSISDN == null)
@@ -397,8 +404,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         //}
                         if (checkMSISDNIfActive == null) // if the number is not active he will take ontime recharge
                         {
+                            bool IsSchedule = true;
                             AutoRechargeDetails _oneTime = new AutoRechargeDetails();
-                            _oneTime.OneTime(MSISDN, amount, out response);
+                            _oneTime.OneTime(MSISDN, amount, IsSchedule, out response);
                             if (response != 0)
                             {
                                 response = -1;
@@ -432,7 +440,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 return resultFinal;
             }
         }
-        public bool OneTime(string MSISDN, decimal amount, out int response)
+        public bool OneTime(string MSISDN, decimal amount,bool IsSchedule, out int response)
         {
             // NobillCustomerDetails NobillCustomerDetailsObj = new NobillCustomerDetails();
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
@@ -446,8 +454,14 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             {
 
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                 // ------------------------Old Table-------------- -
+                 //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                 //------------------------  ---------------
+                 //-------------------New Table--------------------
+                 //string FatherRegid = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.WSCSessionData.FirstOrDefault().APIKey == "RegId").WSCSessionData.FirstOrDefault().APIValue;
+                //------------------------  ---------------
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                //int FatherRegidInt = int.Parse(FatherRegid);
                 var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => (x.BookedNumber == MSISDN && x.ReservationStatus == 3) && x.BookingStatus == 1 || (x.BookedNumber == MSISDN && x.ReservationStatus == 1));
                 int RegId = (int)RegIdForMSISDN.RegId;
                 if (RegIdForMSISDN == null)
@@ -490,11 +504,22 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     var customerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 2 && p.StatusId == 1 && p.BookedNumberId == Booked_Numbers.ID).OrderByDescending(p => p.CreationDate).FirstOrDefault();
 
                     //Remove the un selected Add ons in case it is not paid
-
+                    
                     if (customerAddOns != null /*&& customerAddOns.ServicePaymentId == null*/)
                     {
                         db.UserSelectedAddOnsDetails.RemoveRange(customerAddOns.UserSelectedAddOnsDetails);
                         db.UserSelectedAddOns.Remove(customerAddOns);
+                    }
+
+                    //UnActive  Threshold  Recourd  ons in case it is not paid
+                    if(IsSchedule== false)
+                    {
+                        Threshold ScheduleRech = db.Threshold.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.IsActive == 1);
+                        if(ScheduleRech!=null && Booked_Numbers.BookingStatus==0)
+                        {
+                            ScheduleRech.IsActive = 0;
+                        }
+                          
                     }
 
 

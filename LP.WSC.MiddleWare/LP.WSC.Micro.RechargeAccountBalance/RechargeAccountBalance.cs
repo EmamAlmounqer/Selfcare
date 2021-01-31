@@ -443,7 +443,14 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                     ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == paymentTransactionId);
                     OneTimeRechargeByCardLog onetimerechargebycardlog = db.OneTimeRechargeByCardLog.FirstOrDefault(x => x.ServicePaymentId == servicepayment.ID);
                     PostEventData postEventData = new PostEventData();
-
+                    if (servicepayment != null && servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
+                    {
+                        nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Quick_Refill);
+                    }
+                    else
+                    {
+                        nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.OneTime_Refill);
+                    }
 
                     if (status == ePaymentStatus.COMPLETED)
                     {
@@ -453,12 +460,19 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                             {
                                 var payment = paymentgateway.GetPaymentTransactionById(paymentTransactionId);
                                 Registration userReg = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId && x.IsActive);
-                                paymentgateway.ConfirmPaymentByOrderId(payment.OrderID);
-                                var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
-                                if (cardInfo.CARDNO != null)
+                                //paymentgateway.ConfirmPaymentByOrderId(payment.OrderID);
+                                if (!string.IsNullOrWhiteSpace(payment.CardALIAS))
                                 {
-                                    DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
-                                    comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
+                                    var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
+                                    if (cardInfo.CARDNO != null)
+                                    {
+                                        DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
+                                        comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
+                                    }
+                                    else
+                                    {
+                                        comment = "ApplePay;" + servicepayment.PAYID;
+                                    }
                                 }
                                 else
                                 {

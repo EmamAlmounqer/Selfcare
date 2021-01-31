@@ -61,10 +61,6 @@
       <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.3\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Users\adhama\Desktop\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging, Version=4.1.0.0, Culture=neutral, PublicKeyToken=e44a2bc38ed2c13c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\LP.WSC.Micro.RechargeAccountBalance.API.v2\bin\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
@@ -166,6 +162,10 @@
     <ProjectReference Include="..\LP.WSC.Micro.RechargeAccountBalance\LP.WSC.Micro.RechargeAccountBalance.csproj">
       <Project>{572cc5dd-2895-48c1-98ee-e3749bce14b7}</Project>
       <Name>LP.WSC.Micro.RechargeAccountBalance</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.RegisterCCWVerify\LP.WSC.Micro.RegisterCCWVerify.csproj">
+      <Project>{cc171f90-dc36-4869-94d9-a7382ce04939}</Project>
+      <Name>LP.WSC.Micro.RegisterCCWVerify</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>

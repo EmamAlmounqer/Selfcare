@@ -269,8 +269,253 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API.Controllers
                 }
             }
         }
+
+        [HttpGet]
+        [Route("InternatiolDenominations")]
+        public InternatiolDenominationsResponse GetInternatiolDenominations(string MSISDN)
+        {
+            var param = new Dictionary<string, object>();
+            param.Add("MSISDN", MSISDN);
+            var outParam = new Dictionary<string, object>();
+
+            InternatiolDenominationsResponse getInternatiolDenominations = new InternatiolDenominationsResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => getInternatiolDenominations))
+            {
+                try
+                {
+                    using (CreditTransferOperation creditTransferOperation = new CreditTransferOperation())
+                    {
+                        getInternatiolDenominations = creditTransferOperation.GetInternatiolDenominations(MSISDN);
+                        outParam.Add("getInternatiolDenominations", getInternatiolDenominations);
+                        audit.NotifyOutputParameters(outParam, "", "InternatiolDenominations");
+                      
+                    }
+
+
+
+
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    getInternatiolDenominations.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = getInternatiolDenominations.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    getInternatiolDenominations.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = getInternatiolDenominations.Response.Code;
+                    faildresponse.ErrorMessage = getInternatiolDenominations.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    getInternatiolDenominations.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = getInternatiolDenominations.Response.Code;
+                    faildresponse.ErrorMessage = getInternatiolDenominations.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    getInternatiolDenominations.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = getInternatiolDenominations.Response.Code;
+                    faildresponse.ErrorMessage = getInternatiolDenominations.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    getInternatiolDenominations.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+                if (getInternatiolDenominations.Response.Code == 8)
+                    return SendResponse(getInternatiolDenominations, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = getInternatiolDenominations.Response.Code;
+                    faildresponse.ErrorMessage = getInternatiolDenominations.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return getInternatiolDenominations;
+                }
+            }
+
+        }
+        [HttpPost]
+        [Route("RequestOTPForInternational")]
+        public requestOTPForInternational requestOTPForInternational(string senderMSISDN, string destinationMSISDN, int destinationAmount, double localTransferValue)
+        {
+            var param = new Dictionary<string, object>();
+            param.Add("senderMSISDN", senderMSISDN);
+            param.Add("destinationMSISDN", destinationMSISDN);
+            param.Add("destinationAmount", destinationAmount);
+            param.Add("localTransferValue", localTransferValue);
+            var outParam = new Dictionary<string, object>();
+
+            requestOTPForInternational boolResult = new requestOTPForInternational();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => boolResult))
+            {
+                try
+                {
+                    using (CreditTransferOperation creditTransferOperation = new CreditTransferOperation())
+                    {
+                        boolResult = creditTransferOperation.requestOTPForInternational(senderMSISDN, destinationMSISDN, destinationAmount, localTransferValue);
+                        outParam.Add("boolResult", boolResult);
+                        audit.NotifyOutputParameters(outParam, "", "RequestOTPForInternational");
+
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    boolResult.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+                if (boolResult.Response.Code == 8)
+                    return SendResponse(boolResult, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return boolResult;
+                }
+            }
+
+
+        }
+        [HttpPost]
+        [Route("SubmitInternatiolDenomination")]
+        public submitInternatiolDenomination submitInternatiolDenomination(string senderMSISDN, string destinationMSISDN, int destinationAmount, double localTransferValue, string OTP)
+        {
+            var param = new Dictionary<string, object>();
+            param.Add("senderMSISDN", senderMSISDN);
+            param.Add("destinationMSISDN", destinationMSISDN);
+            param.Add("destinationAmount", destinationAmount);
+            param.Add("localTransferValue", localTransferValue);
+            param.Add("OTP", OTP);
+            var outParam = new Dictionary<string, object>();
+
+            submitInternatiolDenomination boolResult = new submitInternatiolDenomination();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => boolResult))
+            {
+                try
+                {
+                    using (CreditTransferOperation creditTransferOperation = new CreditTransferOperation())
+                    {
+                         boolResult = creditTransferOperation.submitInternatiolDenomination(senderMSISDN,destinationMSISDN,destinationAmount,localTransferValue , OTP);
+                        outParam.Add("boolResult", boolResult);
+                        audit.NotifyOutputParameters(outParam, "", "SubmitInternatiolDenomination");
+                      
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    boolResult.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+                if (boolResult.Response.Code == 8)
+                    return SendResponse(boolResult, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return boolResult;
+                }
+            }
+
+
+        }
     }
 }
+
+
+
 
 
 

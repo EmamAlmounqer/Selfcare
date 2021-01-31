@@ -308,8 +308,8 @@ namespace LP.WSC.Core.General
 
         public void SaveCreditCard_Payfort_(WSCEntities db, int cardid, int RegId, string brand, string name)
         {
-            bool IsDefaultForTopUp= false;
-            bool IsDefultforRecurringPayment= false;
+            bool IsDefaultForTopUp = false;
+            bool IsDefultforRecurringPayment = false;
             bool SupportRecurringPayment = false;
             var paymentgateway = new PaymentGateWayAPIs();
             var oldCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == RegId && x.IsActive /*&& x.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort*/);
@@ -329,7 +329,7 @@ namespace LP.WSC.Core.General
             int _PaymentType = 0;
             if (brand != "ApplePay") _PaymentType = (int)ePaymentTypes.CreditCardPayfort;
             else _PaymentType = (int)ePaymentTypes.ApplePay;
-            var cardinClient = db.UserCreditCard.FirstOrDefault(x => x.CreditID == cardid);
+            var cardinClient = db.UserCreditCard.FirstOrDefault(x => x.CreditID == cardid && x.RegID == RegId);
             if (cardinClient == null)
             {
                 var newcreitcard = new UserCreditCard
@@ -346,6 +346,7 @@ namespace LP.WSC.Core.General
                 db.UserCreditCard.Add(newcreitcard);
             }
             else cardinClient.IsActive = true;
+
             db.SaveChanges();
 
         }
@@ -422,7 +423,7 @@ namespace LP.WSC.Core.General
             }
         }
 
-        
+
     }
 
 }

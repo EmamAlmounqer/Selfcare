@@ -8,6 +8,11 @@
         <Function Name="BlockSubscriber" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
         </Function>
+        <Function Name="GetAdjustmentDetails" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
         <Function Name="GetCallHistory" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
           <Parameter Name="fromDate" Type="datetime" Mode="In" />
@@ -173,6 +178,11 @@
             <Parameter Name="toDate" Mode="In" Type="DateTime" />
           </FunctionImport>
           <FunctionImport Name="GetVoucherRefills" ReturnType="Collection(DWHStagingDataModel.GetVoucherRefills_Result)">
+            <Parameter Name="msisdn" Mode="In" Type="String" />
+            <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+            <Parameter Name="toDate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="GetAdjustmentDetails" ReturnType="Collection(DWHStagingDataModel.GetAdjustmentDetails_Result)">
             <Parameter Name="msisdn" Mode="In" Type="String" />
             <Parameter Name="fromDate" Mode="In" Type="DateTime" />
             <Parameter Name="toDate" Mode="In" Type="DateTime" />
@@ -530,6 +540,22 @@
           <Property Type="String" Name="serialno" Nullable="true" MaxLength="100" />
           <Property Type="String" Name="msisdn" Nullable="true" MaxLength="50" />
         </ComplexType>
+        <ComplexType Name="GetAdjustmentDetails_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="adjustmenttype" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="timestamp" Nullable="true" Precision="23" />
+          <Property Type="Decimal" Name="amount" Nullable="true" Precision="18" Scale="3" />
+          <Property Type="String" Name="currency" Nullable="true" MaxLength="10" />
+          <Property Type="String" Name="adjustment_reason" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="reasonproductname" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="additional_info" Nullable="true" MaxLength="200" />
+          <Property Type="String" Name="admin_name" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="accessmethod" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="200" />
+          <Property Type="String" Name="vouchertype" Nullable="true" MaxLength="200" />
+          <Property Type="String" Name="serialno" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="msisdn" Nullable="true" MaxLength="50" />
+        </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -879,6 +905,26 @@
           <FunctionImportMapping FunctionImportName="GetVoucherRefills" FunctionName="DWHStagingDataModel.Store.GetVoucherRefills">
             <ResultMapping>
               <ComplexTypeMapping TypeName="DWHStagingDataModel.GetVoucherRefills_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="adjustmenttype" ColumnName="adjustmenttype" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="adjustment_reason" ColumnName="adjustment_reason" />
+                <ScalarProperty Name="reasonproductname" ColumnName="reasonproductname" />
+                <ScalarProperty Name="additional_info" ColumnName="additional_info" />
+                <ScalarProperty Name="admin_name" ColumnName="admin_name" />
+                <ScalarProperty Name="accessmethod" ColumnName="accessmethod" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+                <ScalarProperty Name="vouchertype" ColumnName="vouchertype" />
+                <ScalarProperty Name="serialno" ColumnName="serialno" />
+                <ScalarProperty Name="msisdn" ColumnName="msisdn" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetAdjustmentDetails" FunctionName="DWHStagingDataModel.Store.GetAdjustmentDetails">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetAdjustmentDetails_Result">
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="adjustmenttype" ColumnName="adjustmenttype" />
                 <ScalarProperty Name="timestamp" ColumnName="timestamp" />

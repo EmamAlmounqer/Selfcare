@@ -169,6 +169,14 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 //Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                 //return Response;
             }
+
+            var plan = Response.SavedPlans.FirstOrDefault();
+            List<Promotions> promotions = plan.PlanPromotions;
+
+            if (promotions!=null  && promotions.Any(o=>o.Type== "FreeSim") && Response.NumberDetails!=null && Response.NumberDetails.IsEsim)
+            {
+                Response.NumberDetails.SimPrice = 0;
+            }
             if (Response != null && responseCode == 0)
             {
                 decimal planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
@@ -196,6 +204,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     }
                 }
 
+                
 
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
@@ -421,7 +430,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         }
                         else if (result.ErrorCode == "020")
                         {
-                            response.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                            response.Response = (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
 
                         }
                         else if (result.ErrorCode == "061" || result.ErrorCode == "067" || result.ErrorCode == "072" || result.ErrorCode == "101")

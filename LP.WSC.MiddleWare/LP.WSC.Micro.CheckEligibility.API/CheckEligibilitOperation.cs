@@ -133,8 +133,9 @@ namespace LP.WSC.Micro.CheckEligibility.API
                 {
                     if (UserSessionId != null)
                     {
-                        string UserRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == UserSessionId && x.APIKey == "RegId").APIValue;
-                        int UserRegidInt = int.Parse(UserRegid);
+                        //string UserRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == UserSessionId && x.APIKey == "RegId").APIValue;
+                        //int UserRegidInt = int.Parse(UserRegid);
+                        int UserRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                         Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == UserRegidInt);
                         if (UserRegistration.CustomerEligibililty == null)
                         {
@@ -164,8 +165,19 @@ namespace LP.WSC.Micro.CheckEligibility.API
                                 checkEligibility = client.CheckEligibilityService(new ActivationService.EligibilityServiceRequest { IDNumber = IDNumber, IDType = IDType, NationalityCode = NationalityID, SubscriptionType = ActivationService.ActivationSubscriptionType.Postpaid });
                                 Result.IsEligible = checkEligibility.IsEligible;
                                 UserRegistration.CustomerEligibililty.IsEligibile = checkEligibility.IsEligible;
-
                                 db.SaveChanges();
+                                if (checkEligibility.IsEligible)
+                                {
+                                    UserRegistration.CustomerEligibililty.IsEligibleForAbsher = client.IsIdTypeEligibleForAbsher(UserRegistration.CustomerEligibililty.IDType);
+                                    //UserRegistration.CustomerEligibililty.IsEligibleForAbsher ?? false;
+                                    db.SaveChanges();
+                                }
+                              
+                              
+
+
+
+
                                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Result;
                             }
@@ -220,7 +232,7 @@ namespace LP.WSC.Micro.CheckEligibility.API
                                 return Result;
                             }
                         }
-                        catch(Exception ex)
+                        catch (Exception ex)
                         {
                             LP.WSC.Core.Logs.Logs.IntegrationError("Activation-IsIdTypeEligibleForAbsher", regId.ToString(), ex);
                             Result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.1.132.49/FRiENDi.TransferTo.UAT/ICT.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/FRiENDi.USSD.Integration" />
+  <xs:element name="GetDenominations">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="destMsisdn" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDenominationsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetDenominationsResult" type="xs:int" />
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/FRiENDi.USSD.Integration" minOccurs="0" name="products" nillable="true" type="q1:ArrayOfproduct" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Transfer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="srcPhoneNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="destPhoneNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="denomination" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="localvalue" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="destCurrency" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TransferResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="TransferResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifySuccessfulTransaction">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="transactionReferenceNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="logID" nillable="true" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifySuccessfulTransactionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="NotifySuccessfulTransactionResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="WirteLog">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="logType" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="logSource" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="description" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="channel" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="transactionID" nillable="true" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="WirteLogResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="WirteLogResult" nillable="true" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

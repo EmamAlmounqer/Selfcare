@@ -88,6 +88,10 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=5.0.414.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\LP.WSC.Micro.CheckExistingEmail\bin\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Configuration.Design">
       <HintPath>..\..\..\..\OMSMatrix\CoreModules\Utilities\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll</HintPath>
     </Reference>
@@ -182,6 +186,10 @@
     <ProjectReference Include="..\LP.WSC.Micro.NBO.CommitReservation\LP.WSC.Micro.NBO.CommitReservation.csproj">
       <Project>{e05ff71b-e269-415a-aba6-e0ce49a8a5a2}</Project>
       <Name>LP.WSC.Micro.NBO.CommitReservation</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.RechargeAccountBalance\LP.WSC.Micro.RechargeAccountBalance.csproj">
+      <Project>{572cc5dd-2895-48c1-98ee-e3749bce14b7}</Project>
+      <Name>LP.WSC.Micro.RechargeAccountBalance</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.RegisterCCWVerify\LP.WSC.Micro.RegisterCCWVerify.csproj">
       <Project>{cc171f90-dc36-4869-94d9-a7382ce04939}</Project>

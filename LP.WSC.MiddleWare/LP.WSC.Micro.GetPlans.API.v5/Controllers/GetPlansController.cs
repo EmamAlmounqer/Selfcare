@@ -18,13 +18,14 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
     public class GetPlansController : ApiControllerMaster
     {
 
+
         [Route("Current")]
         [HttpGet]
-        public LocalAndRoamingAndInternationalResponse Current(string MSISDN)
+        public LocalAndRoamingAndInternationalResponse Current(string MSISDN/*, bool IncludeExpiredPromo*//*, bool? isIncludePromotion = false*/)
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }/*, { "isIncludePromotion", isIncludePromotion }*/ };
 
             LocalAndRoamingAndInternationalResponse returnParam = new LocalAndRoamingAndInternationalResponse();
             WebAPIResponse faildresponse;
@@ -34,9 +35,9 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.GetCurrentPlans(MSISDN);
+                        returnParam = opration.GetCurrentPlans(MSISDN/*,*//* IncludeExpiredPromo*//*, isIncludePromotion ?? false*/);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "GetCurrentPlans");
+                        audit.NotifyOutputParameters(outParam, "", "GetCurrentPlansv4");
                         // return returnParam;
                     }
                 }
@@ -470,11 +471,11 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
         //}
         [Route("AvailablePlansByProductCode")]
         [HttpGet]
-        public AvailablePlansByProductCodeResponse AvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan ,string MSISDN)
+        public AvailablePlansByProductCodeResponse AvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string MSISDN/*, bool? isIncludePromotion = false*/)
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "productCode", productCodes }, { "serviceTypes", serviceTypes }, { "includeVanityPlan", includeVanityPlan },{ "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "productCode", productCodes }, { "serviceTypes", serviceTypes }/*, { "includeVanityPlan", includeVanityPlan }*/, { "MSISDN", MSISDN }/*, { "isIncludePromotion", isIncludePromotion }*/ };
             AvailablePlansByProductCodeResponse returnParam = new AvailablePlansByProductCodeResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -483,9 +484,9 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan , MSISDN);
+                        returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan, MSISDN/*, isIncludePromotion ?? false*/);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "GetAvailablePlansByProductCode");
+                        audit.NotifyOutputParameters(outParam, "", "GetAvailablePlansByProductCodev3");
                         // return returnParam;
                     }
                 }

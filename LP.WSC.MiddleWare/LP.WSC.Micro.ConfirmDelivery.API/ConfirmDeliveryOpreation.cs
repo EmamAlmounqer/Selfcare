@@ -77,6 +77,11 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     Response.Response = (new ValidationMsg())[ResponseCode.NoDriverAvailable].Result;
                     return Response;
                 }
+                else if (Response_Code == "-6")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+                    return Response;
+                }
                 else
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.nodriverfoundfordeliverynowTryagainlater].Result;

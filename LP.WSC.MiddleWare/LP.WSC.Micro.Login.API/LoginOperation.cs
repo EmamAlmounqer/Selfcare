@@ -37,7 +37,8 @@ namespace LP.WSC.Micro.Login.API
         private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
         private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
         private bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
-        private string testOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"]; 
+        private string testOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
+        private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
         private ResponseResult Result;
         private ValidationMsg validationMsg;
 
@@ -51,11 +52,17 @@ namespace LP.WSC.Micro.Login.API
         public booleanResult LogOutSessionNotification(string sessionId)
         {
             booleanResult result = new booleanResult();
-            WSCAPISession userSessions = null;
+            //WSCAPISession userSessions = null;
+             WSCSession userSessions = null;
             string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id");//WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
             using (WSCEntities db = new WSCEntities())
             {
-                userSessions = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId");
+                //-----------Old Table------------------
+               // userSessions = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId");
+                //---------------------------------------
+                //----------New Table------------------
+                userSessions = db.WSCSession.Include("WSCSessionData").FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(y=>y.APIKey == "RegId")!=null);
+                //---------------------------------------
             }
             CommonSession.ClearSessionsDB(sessionId);
             ClientContext.ClearSession(sessionId);
@@ -63,7 +70,13 @@ namespace LP.WSC.Micro.Login.API
             result.Response = validationMsg[ResponseCode.Success].Result;
             if (DeviceId != null && userSessions != null)
             {
-                CommonUtilites.UpdateNotification(Convert.ToInt32(userSessions.APIValue), DeviceId, "LogOut", lang: (string)HttpClientContext.Get("Lang"));
+                //-----------Old Table------------------
+                //CommonUtilites.UpdateNotification(Convert.ToInt32(userSessions.APIValue), DeviceId, "LogOut", lang: (string)HttpClientContext.Get("Lang"));
+                //---------------------------------------
+                //----------New Table------------------
+                CommonUtilites.UpdateNotification(Convert.ToInt32(userSessions.WSCSessionData.FirstOrDefault().APIValue), DeviceId, "LogOut", lang: (string)HttpClientContext.Get("Lang"));
+                //---------------------------------------
+
             }
             return result;
         }
@@ -73,7 +86,7 @@ namespace LP.WSC.Micro.Login.API
             string ChannelID = HttpClientContext.Get("ChannelID");
             using (WSCEntities db = new WSCEntities())
             {
-                string userRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId")?.APIValue;
+                string userRegid = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(c=>c.APIKey == "RegId")!=null)? .WSCSessionData.FirstOrDefault().APIValue;
                 if (userRegid != null)
                 {
 
@@ -269,6 +282,7 @@ namespace LP.WSC.Micro.Login.API
                             if (card != null)
                             {
                                 Core.wsPaymentGateWay.CreditCardRegistrationResponse creditcardregistrationresponse = payment.GetCreditCardInfo(card.CreditID);
+                                LP.WSC.Core.Logs.Logs.IntegrationError("Login", "ErrorMessage=" + "Login" + "" + "ResponseCode=" + creditcardregistrationresponse.ExpiryDate, null);
                                 UserProfileData.CardExpiryDate = Convert.ToDateTime(creditcardregistrationresponse.ExpiryDate).ToUniversalTime().ToString("dd-MM-yyyy HH:mm:ss");
                             }
                         }
@@ -547,7 +561,7 @@ namespace LP.WSC.Micro.Login.API
                 if (user != null)
                 {
                     bool OTPValidation = db.VerificationOTP.Any(x => x.Code == OTP && x.MSISDN == MSISDN && x.Status == 1 && x.ExpiryDate > DateTime.Now);
-                    if (OTPValidation || OTP==testOTP)
+                    if (OTPValidation || OTP == testOTP)
                     {
 
                         Core.CRMIntegration.ReadCustomerResponse CustomerData;
@@ -875,6 +889,31 @@ namespace LP.WSC.Micro.Login.API
 
                 }
                   ));
+                //-----------------------Block Push Notification
+                WSCEntities db = new WSCEntities();
+                var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);
+                if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && UserDetails != null && UserDetails.Booked_Numbers.Any(x => x.BookingStatus == 1 && x.ReservationStatus == 3))
+                {
+                    bool block = false;
+                    if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != string.Empty)
+                        block = Convert.ToBoolean(HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User"));
+                    if (block)
+                    {
+                        UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                        {
+
+                            OperationType = "CHANGECHANNELPERMISSIONS",
+                            userChannelPermission = new NotificationContract.UserChannelPermission { Informative_PushIsEnable = false, Campaign_PushIsEnable = false },
+                            MSISDN = new List<string>() { UserDetails.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.ReservationStatus == 3 && x.IsPrimary == true).BookedNumber },
+                            Email = Email,
+                            DeviceId = new List<string>() { DeviceId },
+
+                        }
+                        );
+                    }
+
+                }
+                //---------------------------------------------------------------------
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
                 //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
@@ -1611,6 +1650,32 @@ namespace LP.WSC.Micro.Login.API
                 }
                     );
 
+                //-----------------------Block Push Notification
+                string DeviceId = Convert.ToString(HttpClientContext.Get("Virgin-Device-Id"));
+                var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);
+                if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && UserDetails != null && UserDetails.Booked_Numbers.Any(x => x.BookingStatus == 1 && x.ReservationStatus == 3))
+                {
+                    bool block = false;
+                    if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != string.Empty)
+                        block = Convert.ToBoolean(HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User"));
+                    if (block)
+                    {
+                        Task.Run(() => UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                        {
+
+                            OperationType = "CHANGECHANNELPERMISSIONS",
+                            userChannelPermission = new NotificationContract.UserChannelPermission { Informative_PushIsEnable = false, Campaign_PushIsEnable = false },
+                            MSISDN = new List<string>() { UserDetails.Booked_Numbers.FirstOrDefault(x => x.BookingStatus == 1 && x.ReservationStatus == 3 && x.IsPrimary == true).BookedNumber },
+                            Email = UserDetails.Email,
+                            DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") },
+
+                        }
+                        ));
+
+                    }
+
+                }
+
                 return logindata;
             }
         }
@@ -1706,6 +1771,21 @@ namespace LP.WSC.Micro.Login.API
                 logindata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
                 return logindata;
             }
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                string subscriptionType = string.Empty;
+                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
+                if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                {
+                    //Validate the subscription type before proceed with registrtion
+                    if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                    {
+                        logindata.Response = validationMsg[ResponseCode.SubscriptionTypeIsNotDigital].Result;
+                        return logindata;
+                       
+                    }
+                }
+            }
 
             logindata.ValidationResponse = CheckUserDataBYOTP(MSISDN, Email, OTP, Lang, out userdata, SkipPassword, isSocial);
             if (string.IsNullOrEmpty(userdata?.EmailAddress))
@@ -1758,6 +1838,29 @@ namespace LP.WSC.Micro.Login.API
 
                 }
                   ));
+                //-------------------------------------------------------------
+                // WSCEntities db = new WSCEntities();
+                // var UserDetails = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceId);
+                if (HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User") != null && MSISDN != null)
+                {
+                    bool block = Convert.ToBoolean(HttpClientContext.Get("Virgin-Is-Push-Notification-Blocked-By-User"));
+                    if (block)
+                    {
+                        UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                        {
+
+                            OperationType = "CHANGECHANNELPERMISSIONS",
+                            userChannelPermission = new NotificationContract.UserChannelPermission { Informative_PushIsEnable = false, Campaign_PushIsEnable = false },
+                            MSISDN = new List<string>() { MSISDN },
+                            Email = Email,
+                            DeviceId = new List<string>() { DeviceId },
+
+                        }
+                        );
+                    }
+
+                }
+                //---------------------------------------------------------------------------------
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 var ConcurrentSessions = Task.Run(() => CommonSession.CheckConcurrentSessions(logindata.Profile.UID.ToString(), channelId));
                 //DeviceWithSessionBinding.CheckDeviceWithSessionBinding();

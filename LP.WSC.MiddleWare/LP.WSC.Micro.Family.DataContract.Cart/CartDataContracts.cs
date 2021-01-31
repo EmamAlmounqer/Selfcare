@@ -282,5 +282,27 @@ namespace LP.WSC.Micro.DataContract.Cart
 
         [DataMember]
         public int MNPStatus { set; get; }
+
+        [DataMember]
+        public int ActivationState { set; get; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum eActivationState
+    {
+        [EnumMember]
+        InProgress = 1,
+        [EnumMember]
+        Activated = 2,
+        [EnumMember]
+        failed = 3,
+        [EnumMember]
+        Initial = 4,
+
+
+
     }
 }

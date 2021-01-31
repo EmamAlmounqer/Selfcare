@@ -15,10 +15,9 @@ namespace LP.WSC.Micro.GetPackagesPricing.API.Controllers
     [RoutePrefix("")]
     public class PackagesPricingController : ApiControllerMaster
     {
-        
         [Route("Pricing")]
         [HttpGet]
-        public GetPackagesData Pricing([FromUri]string MSISDN, bool? isIncludePromotion = false)
+        public GetPackagesData Pricing([FromUri]string MSISDN , bool ? isIncludePromotion = false)
         {
 
             var outParam = new Dictionary<string, object>();
@@ -32,7 +31,7 @@ namespace LP.WSC.Micro.GetPackagesPricing.API.Controllers
                 {
                     using (PackagesPricingOperation opration = new PackagesPricingOperation())
                     {
-                        returnParam = opration.GetPackagesPricing(MSISDN,isIncludePromotion.Value);
+                        returnParam = opration.GetPackagesPricing(MSISDN, isIncludePromotion??false);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetPackagesPricing");
                        // return returnParam;

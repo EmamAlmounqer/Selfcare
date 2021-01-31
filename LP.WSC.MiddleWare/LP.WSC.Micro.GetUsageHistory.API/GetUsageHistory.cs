@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
         private static bool _includeRoamingSMS = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IncludeRoamingSMS"]);
         private static bool _includeDataUsage = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IncludeDataUsage"]);
         private static bool _includeRoamingDataUsage = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IncludeRoamingDataUsage"]);
-
+        
 
         public History GetAccountHistoryByType(UserAccountHistoryRequest request, string type)
         {

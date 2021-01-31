@@ -51,7 +51,7 @@ namespace LP.WSC.Micro.PlanPause.API.V2
 
                         registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
                         var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1 && x.BookedNumber == MSISDN);
-                         msisdn = bookednumber?.BookedNumber == null ? "" : bookednumber?.BookedNumber;
+                        msisdn = bookednumber?.BookedNumber == null ? "" : bookednumber?.BookedNumber;
                     }
                     if (registration != null)
                     {
@@ -134,7 +134,7 @@ namespace LP.WSC.Micro.PlanPause.API.V2
         /// <param name="code"></param>
         /// <param name="result"></param>
         /// <returns></returns>
-        public List<PaymentMethod> ResumePausedPlan(string MSISDN, string planIDs, int regId, out int code, out Core.POPlanServices.ResultCode result)
+        public List<PaymentMethod> ResumePausedPlan(string MSISDN, string planIDs, int regId, string PromotionCodes, out int code, out Core.POPlanServices.ResultCode result)
         {
             Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
             decimal CrditCard = 0;
@@ -145,6 +145,30 @@ namespace LP.WSC.Micro.PlanPause.API.V2
                 MSISDN = string.Empty;
             else
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+
+
+            List<PromotionRequest> promotionRequest = new List<PromotionRequest>();
+
+            if (PromotionCodes != null)
+            {
+                List<string> promolist = PromotionCodes.ToStringList();
+                foreach (string promo in promolist)
+                {
+                    string[] strList = promo.Split('_');
+
+                    List<string> PromoDetailsList = new List<string>();
+                    for (int i = 0; i < strList.Length; i++)
+                    {
+                        PromoDetailsList.Add(strList[i].Trim());
+                    }
+                    PromotionRequest promoRequest = new PromotionRequest();
+                    promoRequest.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                    promoRequest.PluginCode = PromoDetailsList[1];
+                    promotionRequest.Add(promoRequest);
+                }
+
+            }
+
             using (WSCEntities db = new WSCEntities())
             {
                 var registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
@@ -174,53 +198,53 @@ namespace LP.WSC.Micro.PlanPause.API.V2
                     return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
                 }
 
-                var usercrdit = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
-                if (usercrdit != null)
+                //var usercrdit = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
+                //if (usercrdit != null)
+                //{
+                using (POPlanServices Client = new POPlanServices())
                 {
-                    using (POPlanServices Client = new POPlanServices())
+                    List<PaymentHistory> paymentHistory = Client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(regId), UID = registration?.AccountNumber }, ServiceIds = planIDs.ToIntegerList(), ProcessAction = eProcessAction.Resume, Promotions = promotionRequest }, out resultCode);
+                    foreach (var item in paymentHistory)
                     {
-                        List<PaymentHistory> paymentHistory = Client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { CardId = usercrdit.CreditID, MSISDN = MSISDN, ProductCode = Client.GetProductCode(regId), UID = registration?.AccountNumber }, ServiceIds = planIDs.ToIntegerList(), ProcessAction = eProcessAction.Resume }, out resultCode);
-                        foreach (var item in paymentHistory)
+                        if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard)
                         {
-                            if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard)
-                            {
-                                PaymentMethodobj.Add(new PaymentMethod() { Amount = Convert.ToDouble(item.PaidAmount), Name = "CrditCard" });
-                            }
-                            else if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet)
-                            {
-                                PaymentMethodobj.Add(new PaymentMethod() { Amount = Convert.ToDouble(item.PaidAmount), Name = "Balance" });
-                            }
+                            PaymentMethodobj.Add(new PaymentMethod() { Amount = Convert.ToDouble(item.PaidAmount), Name = "CrditCard" });
                         }
-                        if (resultCode.ErrorCode == "000")
+                        else if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet)
                         {
-                            registration.IsPlanPaused = false;
-                            registration.ScheduledActionDate = null;
-                            ScheduleHistory ScheduleHistory = new ScheduleHistory
-                            {
-                                Action = eScheduledActionHistory.ResumePausedPlan.ToString(),
-                                RegId = regId,
-                                DateTime = DateTime.Now
-                            };
-                            db.SaveChanges();
-                            code = 0;
-                            result = resultCode;
-                            return PaymentMethodobj;
-                        }
-                        else
-                        {
-                            code = 0;
-                            result = resultCode;
-                            LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SubscribeBooster", "MSISDN=" + MSISDN + ",Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
-                            return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+                            PaymentMethodobj.Add(new PaymentMethod() { Amount = Convert.ToDouble(item.PaidAmount), Name = "Balance" });
                         }
                     }
+                    if (resultCode.ErrorCode == "000")
+                    {
+                        registration.IsPlanPaused = false;
+                        registration.ScheduledActionDate = null;
+                        ScheduleHistory ScheduleHistory = new ScheduleHistory
+                        {
+                            Action = eScheduledActionHistory.ResumePausedPlan.ToString(),
+                            RegId = regId,
+                            DateTime = DateTime.Now
+                        };
+                        db.SaveChanges();
+                        code = 0;
+                        result = resultCode;
+                        return PaymentMethodobj;
+                    }
+                    else
+                    {
+                        code = 0;
+                        result = resultCode;
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SubscribeBooster", "MSISDN=" + MSISDN + ",Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+                    }
                 }
-                else
-                {
-                    result = resultCode;
-                    code = 5;//Saved credit card not found.
-                    return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
-                }
+                //}
+                //else
+                //{
+                //    result = resultCode;
+                //    code = 5;//Saved credit card not found.
+                //    return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+                //}
             }
         }
         /// <summary>
@@ -229,7 +253,7 @@ namespace LP.WSC.Micro.PlanPause.API.V2
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public bool CancelSchedulePausePlan(int regId,string MSISDN, int subscriptionId, out int responseCode)
+        public bool CancelSchedulePausePlan(int regId, string MSISDN, int subscriptionId, out int responseCode)
         {
             Registration registration = new Registration();
             string msisdn;
@@ -260,29 +284,29 @@ namespace LP.WSC.Micro.PlanPause.API.V2
 
                         //if (registration.ScheduledActionDate != null)
                         //{
-                            //if (registration.ScheduledActionDate < DateTime.Now)
-                            //{
-                            //    responseCode = 0;
-                            //    return true;
-                            //}
-                            if (CancleCustomerPlansScheduleStatus(msisdn, subscriptionId))
+                        //if (registration.ScheduledActionDate < DateTime.Now)
+                        //{
+                        //    responseCode = 0;
+                        //    return true;
+                        //}
+                        if (CancleCustomerPlansScheduleStatus(msisdn, subscriptionId))
+                        {
+                            ScheduleHistory schedulehistory = new ScheduleHistory()
                             {
-                                ScheduleHistory schedulehistory = new ScheduleHistory()
-                                {
-                                    Action = eScheduledActionHistory.CancelHibernation.ToString(),
-                                    DateTime = DateTime.Now,
-                                    RegId = regId
-                                };
-                                db.ScheduleHistory.Add(schedulehistory);
-                                registration.IsPlanPaused = false;
-                                registration.ScheduledActionDate = null;
-                                db.SaveChanges();
-                            }
-                            else
-                            {
-                                responseCode = -1;
-                                return false;
-                            }
+                                Action = eScheduledActionHistory.CancelHibernation.ToString(),
+                                DateTime = DateTime.Now,
+                                RegId = regId
+                            };
+                            db.ScheduleHistory.Add(schedulehistory);
+                            registration.IsPlanPaused = false;
+                            registration.ScheduledActionDate = null;
+                            db.SaveChanges();
+                        }
+                        else
+                        {
+                            responseCode = -1;
+                            return false;
+                        }
                         //}
                         //else
                         //{

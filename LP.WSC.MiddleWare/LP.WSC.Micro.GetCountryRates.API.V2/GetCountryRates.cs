@@ -723,7 +723,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             code = 0;
             return GetSearchHistoryResponseobj;
         }
-        
+
         public AvailableInternationalPack GetPreDefinedPlans(string process, string ProductCode, out string responseCode)
         {
             Core.ExternalProductAPIs.ExternalProductAPIsClient clientExternal = new Core.ExternalProductAPIs.ExternalProductAPIsClient();
@@ -867,11 +867,6 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                 zones = clientExternal.GetZones(null);
                 var zoneIDsOfCountry = zones.Where(z => z.Countries.Any(y => y.CountryCodeISO3 == CountryCode)).Select(z => z.Id).ToList();
                 availablePlans = availablePlans.Where(p => p.ServiceList.Any(m => zoneIDsOfCountry.Any(z => m.ZoneIds.Contains(z)))).ToList();
-
-                //var zoneIDsOfCountry = zones.SelectMany(z => new { (z.Countries.select(y => y.CountryCodeISO3 == CountryCode), z.Id});
-                // var zoneIDsOfCountry = zones.Where(z => z.Countries.SelectMany(x=>new {x.CountryCodeISO3.Contains(CountryCode) , x.Id}));
-                //availablePlans = availablePlans.Where(p => p.ServiceList.Any(m => zoneIDsOfCountry.Any(z => m.ZoneIds.Contains(z)))).ToList();
-
                 if (availablePlans != null)
                 {
 

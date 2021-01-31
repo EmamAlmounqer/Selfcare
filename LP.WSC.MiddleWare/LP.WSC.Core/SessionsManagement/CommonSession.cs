@@ -18,10 +18,21 @@ namespace LP.WSC.Core.SessionsManagement
                     RegID = ClientContext.Instance["RegId"];
                 if (string.IsNullOrEmpty(Channel))
                     Channel = ClientContext.Instance["ChannelID"] ?? "Web";
-                var userSessions = db.WSCAPISession.Where(z => z.APIValue == RegID && z.APIKey == "RegId").Select(si => si.WSCAPISessionID).ToList();
-                var userSessions_Channels = db.WSCAPISession.Where(z => userSessions.Contains(z.WSCAPISessionID) && z.APIKey == "ChannelID").ToList();
+                //-------------------Old Table-------------------------
+                //var userSessions = db.WSCAPISession.Where(z => z.APIValue == RegID && z.APIKey == "RegId").Select(si => si.WSCAPISessionID).ToList();
+                //var userSessions_Channels = db.WSCAPISession.Where(z => userSessions.Contains(z.WSCAPISessionID) && z.APIKey == "ChannelID").ToList();
+                // var channel = db.SCChannels.Where(z => z.ID.ToLower() == Channel.ToLower()).FirstOrDefault();
+                //var concurrentSessions_Channel = userSessions_Channels.Where(z => z.APIValue == channel.ID).OrderBy(z => z.CreationDate).ToList();
+                //-------------------------------------------
+
+                //-------------------New Table-------------------------
+                var userSessions = db.WSCSession.Include("WSCSessionData").Where(z => z.WSCSessionData.Any(c => c.APIValue == RegID) && z.WSCSessionData.Any(m=>m.APIKey == "RegId")).Select(si => si.WSCAPISessionID).ToList();
+                var userSessions_Channels = db.WSCSession.Include("WSCSessionData").Where(z => userSessions.Contains(z.WSCAPISessionID) && z.WSCSessionData.Any(x=>x.APIKey == "ChannelID")).ToList();
                 var channel = db.SCChannels.Where(z => z.ID.ToLower() == Channel.ToLower()).FirstOrDefault();
-                var concurrentSessions_Channel = userSessions_Channels.Where(z => z.APIValue == channel.ID).OrderBy(z => z.CreationDate).ToList();
+                var concurrentSessions_Channel = userSessions_Channels.Where(z => z.WSCSessionData.FirstOrDefault().APIValue == channel.ID).OrderBy(z => z.CreationDate).ToList();
+                //-------------------------------------------
+
+
 
                 if (concurrentSessions_Channel.Count >= channel.MaxAllowedConcurrentSessions)
                 {
@@ -36,11 +47,22 @@ namespace LP.WSC.Core.SessionsManagement
             using (WSCEntities db = new WSCEntities())
             {
                 string RegId = ClientContext.Instance["RegId"];
-                var UserSessions = db.WSCAPISession.Where(z => z.APIValue == RegId).ToList();
+
+                //-----------------Old Table--------------------
+                //var UserSessions = db.WSCAPISession.Where(z => z.APIValue == RegId).ToList();
+                //foreach (var see in UserSessions)
+                //{
+                //    LogOutSession(see.WSCAPISessionID);
+                //}
+                //----------------------------------------------
+
+                //--------------New Table---------------------------
+                var UserSessions = db.WSCSession.Include("WSCSessionData").Where(z => z.WSCSessionData.Where(x=>x.APIValue== RegId)!=null).ToList();
                 foreach (var see in UserSessions)
                 {
                     LogOutSession(see.WSCAPISessionID);
                 }
+                //-------------------------------------------------------
 
             }
             return true;
@@ -48,20 +70,27 @@ namespace LP.WSC.Core.SessionsManagement
 
         public static bool ClearSessionsDB(string SessionID)
         {
-            //using (WSCEntities db = new WSCEntities())
-            //{
-            //    var sessionOut = db.WSCAPISession.Where(z => z.WSCAPISessionID == SessionID).ToList();
-            //    foreach (var seOut in sessionOut)
-            //    {
-            //        db.WSCAPISession.Remove(seOut);
-            //    }
-            //    db.SaveChanges();
-            //}
+            //-------------------New Table-----------------------------------
             using (WSCEntities db = new WSCEntities())
             {
-                db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCAPISession]  where WSCAPISessionID='" + SessionID.ToString() + "'");
-                db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCAPISession]  where WSCAPISessionID='" + SessionID.ToString() + "'");
+                var sessionOut = db.WSCSession.Include("WSCSessionData").FirstOrDefault(z => z.WSCAPISessionID == SessionID);
+                //foreach (var seOut in sessionOut.WSCSessionData)
+                //{
+                //    db.WSCSessionData.Remove(seOut);
+                //}
+                //db.WSCSession.Remove(sessionOut);
+                //db.SaveChanges();
+                db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCSessionData]  where sessionID='" + sessionOut.ID + "'");
+                db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCSession]  where WSCAPISessionID='" + sessionOut.WSCAPISessionID + "'");
+
             }
+            //------------------------------------------------
+            //---------------Old Table
+            //using (WSCEntities db = new WSCEntities())
+            //{
+            //    db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCAPISession]  where WSCAPISessionID='" + SessionID.ToString() + "'");
+            //    db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCAPISession]  where WSCAPISessionID='" + SessionID.ToString() + "'");
+            //}
             return true;
         }
 
@@ -70,8 +99,12 @@ namespace LP.WSC.Core.SessionsManagement
 
             using (WSCEntities db = new WSCEntities())
             {
-                var list = db.WSCAPISession.Where(z => z.APIValue == Email && z.APIKey == "Email").Select(si => si.WSCAPISessionID).ToList();
-                // var sessionOut = db.WSCAPISession.Where(p => list.Contains(p.WSCAPISessionID)).ToList();
+                //------------------Old Table---------------------------------
+                // var list = db.WSCAPISession.Where(z => z.APIValue == Email && z.APIKey == "Email").Select(si => si.WSCAPISessionID).ToList();
+                //--------------------------------------------------
+                //-----------------New Table---------------------------------
+                var list = db.WSCSession.Include("WSCSessionData").Where(z => z.WSCSessionData.Where(c=>c.APIValue == Email)!=null && z.WSCSessionData.Where(y=>y.APIKey == "Email")!=null).Select(si => si.WSCAPISessionID).ToList();
+                //--------------------------------------------------
                 foreach (var seOut in list)
                 {
                     LogOutSession(seOut);
@@ -85,14 +118,24 @@ namespace LP.WSC.Core.SessionsManagement
 
             using (WSCEntities db = new WSCEntities())
             {
+                //-------------Old Table ----------------------
+                //var list = db.WSCAPISession.Where(z => z.APIValue == Email && z.WSCAPISessionID != SessionID).Select(si => si.WSCAPISessionID).ToList();
 
-                var list = db.WSCAPISession.Where(z => z.APIValue == Email && z.WSCAPISessionID != SessionID).Select(si => si.WSCAPISessionID).ToList();
+                //foreach (var seOut in list)
+                //{
+
+                //    LogOutSession(seOut);
+                //}
+
+                //-----------------New Table -----------
+                var list = db.WSCSession.Include("WSCSessionData").Where(z => z.WSCSessionData.Any(x=>x.APIValue == Email) && z.WSCAPISessionID != SessionID).Select(si => si.WSCAPISessionID).ToList();
 
                 foreach (var seOut in list)
                 {
 
                     LogOutSession(seOut);
                 }
+                //-------------------------------------------------------
 
             }
             return true;
@@ -134,12 +177,36 @@ namespace LP.WSC.Core.SessionsManagement
 
         public static bool ClearAllDbSessionsESB(WSCEntities db, string email)
         {
+            //--------------Old Table----------------------
+            //try
+            //{
+            //    var list = db.WSCAPISession.Where(z => z.APIValue == email && z.APIKey == "Email").Select(si => si.WSCAPISessionID).ToList();
+            //    foreach (var seOut in list)
+            //    {
+            //        db.Database.ExecuteSqlCommand("delete from [WSCAPISession]  where WSCAPISessionID='" + seOut + "'");
+
+
+            //    }
+            //    return true;
+            //}
+            //catch (Exception ex)
+            //{
+            //    LP.WSC.Core.Logs.Logs.ESBErrorLogs("TerminationAccount-CallBackService-ClearAllDbSessionsESB", "Email:" + email);
+            //    return true;
+            //}
+            //--------------------------------------
+
+            //--------------New Table------------------------
             try
             {
-                var list = db.WSCAPISession.Where(z => z.APIValue == email && z.APIKey == "Email").Select(si => si.WSCAPISessionID).ToList();
+                var list = db.WSCSession.Include("WSCSessionData").Where(z => z.WSCSessionData.Where(x=>x.APIValue == email)!=null&& z.WSCSessionData.Where(x=>x.APIKey== "Email") !=null)/*.Select(si => si.WSCAPISessionID)*/.ToList();
                 foreach (var seOut in list)
                 {
-                    db.Database.ExecuteSqlCommand("delete from [WSCAPISession]  where WSCAPISessionID='" + seOut + "'");
+
+                    db.Database.ExecuteSqlCommand("delete from [WSCSessionData]  where SessionID='" + seOut.ID + "'");
+                    db.Database.ExecuteSqlCommand("delete from [WSCSession]  where WSCAPISessionID='" + seOut.WSCAPISessionID + "'");
+
+
                 }
                 return true;
             }
@@ -148,6 +215,8 @@ namespace LP.WSC.Core.SessionsManagement
                 LP.WSC.Core.Logs.Logs.ESBErrorLogs("TerminationAccount-CallBackService-ClearAllDbSessionsESB", "Email:" + email);
                 return true;
             }
+
+            //---------------------------------------------
         }
     }
 }

@@ -2,50 +2,6 @@
 <wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
-      <s:element name="TransferDataFromCounterToCounter">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="srcMsisdn" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="srcCounterName" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="destMsisdn" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="desCounterName" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="amount" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="reason" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="comment" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="TransferDataFromCounterToCounterResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="TransferDataFromCounterToCounterResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetGETfiDealers">
-        <s:complexType />
-      </s:element>
-      <s:element name="GetGETfiDealersResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetGETfiDealersResult" type="tns:ArrayOfGETfiDealer" />
-            <s:element minOccurs="1" maxOccurs="1" name="responseCode" type="s:int" />
-            <s:element minOccurs="0" maxOccurs="1" name="responseMessage" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:complexType name="ArrayOfGETfiDealer">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="unbounded" name="GETfiDealer" nillable="true" type="tns:GETfiDealer" />
-        </s:sequence>
-      </s:complexType>
-      <s:complexType name="GETfiDealer">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="1" name="DealerCode" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="DealerName" type="s:string" />
-        </s:sequence>
-      </s:complexType>
       <s:element name="AddCustomerServiceWithExpiryDateAndInitialBalance">
         <s:complexType>
           <s:sequence>
@@ -422,43 +378,6 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="ListOfCustomerServices">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="ServiceName" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="ListOfCustomerServicesResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="ListOfCustomerServicesResult" type="s:boolean" />
-            <s:element minOccurs="1" maxOccurs="1" name="returnValue" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetCustomerServicesList">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetCustomerServicesListResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="GetCustomerServicesListResult" type="s:boolean" />
-            <s:element minOccurs="0" maxOccurs="1" name="customerServices" type="tns:ArrayOfString" />
-            <s:element minOccurs="1" maxOccurs="1" name="returnValue" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:complexType name="ArrayOfString">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
-        </s:sequence>
-      </s:complexType>
       <s:element name="GetAccountCustomerServicesListInternal">
         <s:complexType>
           <s:sequence>
@@ -475,6 +394,11 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
       <s:element name="modifyCustomerData">
         <s:complexType>
           <s:sequence>
@@ -2728,6 +2652,50 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="TransferDataFromCounterToCounter">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="srcMsisdn" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="srcCounterName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="destMsisdn" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="desCounterName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="amount" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="reason" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="comment" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="TransferDataFromCounterToCounterResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="TransferDataFromCounterToCounterResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetGETfiDealers">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetGETfiDealersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGETfiDealersResult" type="tns:ArrayOfGETfiDealer" />
+            <s:element minOccurs="1" maxOccurs="1" name="responseCode" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="responseMessage" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfGETfiDealer">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="GETfiDealer" nillable="true" type="tns:GETfiDealer" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="GETfiDealer">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="DealerCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DealerName" type="s:string" />
+        </s:sequence>
+      </s:complexType>
       <s:element name="SendSMPPSMS">
         <s:complexType>
           <s:sequence>
@@ -4477,20 +4445,40 @@
           <s:element minOccurs="0" maxOccurs="1" name="Student" type="s:string" />
         </s:sequence>
       </s:complexType>
+      <s:element name="ListOfCustomerServices">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ServiceName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ListOfCustomerServicesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ListOfCustomerServicesResult" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="returnValue" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerServicesList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerServicesListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetCustomerServicesListResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="customerServices" type="tns:ArrayOfString" />
+            <s:element minOccurs="1" maxOccurs="1" name="returnValue" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
     </s:schema>
   </wsdl:types>
-  <wsdl:message name="TransferDataFromCounterToCounterSoapIn">
-    <wsdl:part name="parameters" element="tns:TransferDataFromCounterToCounter" />
-  </wsdl:message>
-  <wsdl:message name="TransferDataFromCounterToCounterSoapOut">
-    <wsdl:part name="parameters" element="tns:TransferDataFromCounterToCounterResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetGETfiDealersSoapIn">
-    <wsdl:part name="parameters" element="tns:GetGETfiDealers" />
-  </wsdl:message>
-  <wsdl:message name="GetGETfiDealersSoapOut">
-    <wsdl:part name="parameters" element="tns:GetGETfiDealersResponse" />
-  </wsdl:message>
   <wsdl:message name="AddCustomerServiceWithExpiryDateAndInitialBalanceSoapIn">
     <wsdl:part name="parameters" element="tns:AddCustomerServiceWithExpiryDateAndInitialBalance" />
   </wsdl:message>
@@ -4580,18 +4568,6 @@
   </wsdl:message>
   <wsdl:message name="CreateSubscriptionPortInSoapOut">
     <wsdl:part name="parameters" element="tns:CreateSubscriptionPortInResponse" />
-  </wsdl:message>
-  <wsdl:message name="ListOfCustomerServicesSoapIn">
-    <wsdl:part name="parameters" element="tns:ListOfCustomerServices" />
-  </wsdl:message>
-  <wsdl:message name="ListOfCustomerServicesSoapOut">
-    <wsdl:part name="parameters" element="tns:ListOfCustomerServicesResponse" />
-  </wsdl:message>
-  <wsdl:message name="GetCustomerServicesListSoapIn">
-    <wsdl:part name="parameters" element="tns:GetCustomerServicesList" />
-  </wsdl:message>
-  <wsdl:message name="GetCustomerServicesListSoapOut">
-    <wsdl:part name="parameters" element="tns:GetCustomerServicesListResponse" />
   </wsdl:message>
   <wsdl:message name="GetAccountCustomerServicesListInternalSoapIn">
     <wsdl:part name="parameters" element="tns:GetAccountCustomerServicesListInternal" />
@@ -5289,6 +5265,18 @@
   <wsdl:message name="NotifyGETfiSIMReplacementSoapOut">
     <wsdl:part name="parameters" element="tns:NotifyGETfiSIMReplacementResponse" />
   </wsdl:message>
+  <wsdl:message name="TransferDataFromCounterToCounterSoapIn">
+    <wsdl:part name="parameters" element="tns:TransferDataFromCounterToCounter" />
+  </wsdl:message>
+  <wsdl:message name="TransferDataFromCounterToCounterSoapOut">
+    <wsdl:part name="parameters" element="tns:TransferDataFromCounterToCounterResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetGETfiDealersSoapIn">
+    <wsdl:part name="parameters" element="tns:GetGETfiDealers" />
+  </wsdl:message>
+  <wsdl:message name="GetGETfiDealersSoapOut">
+    <wsdl:part name="parameters" element="tns:GetGETfiDealersResponse" />
+  </wsdl:message>
   <wsdl:message name="SendSMPPSMSSoapIn">
     <wsdl:part name="parameters" element="tns:SendSMPPSMS" />
   </wsdl:message>
@@ -5871,15 +5859,19 @@
   <wsdl:message name="GetPropertiesValuesSoapOut">
     <wsdl:part name="parameters" element="tns:GetPropertiesValuesResponse" />
   </wsdl:message>
+  <wsdl:message name="ListOfCustomerServicesSoapIn">
+    <wsdl:part name="parameters" element="tns:ListOfCustomerServices" />
+  </wsdl:message>
+  <wsdl:message name="ListOfCustomerServicesSoapOut">
+    <wsdl:part name="parameters" element="tns:ListOfCustomerServicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerServicesListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomerServicesList" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerServicesListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomerServicesListResponse" />
+  </wsdl:message>
   <wsdl:portType name="NobillCallsSoap">
-    <wsdl:operation name="TransferDataFromCounterToCounter">
-      <wsdl:input message="tns:TransferDataFromCounterToCounterSoapIn" />
-      <wsdl:output message="tns:TransferDataFromCounterToCounterSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetGETfiDealers">
-      <wsdl:input message="tns:GetGETfiDealersSoapIn" />
-      <wsdl:output message="tns:GetGETfiDealersSoapOut" />
-    </wsdl:operation>
     <wsdl:operation name="AddCustomerServiceWithExpiryDateAndInitialBalance">
       <wsdl:input message="tns:AddCustomerServiceWithExpiryDateAndInitialBalanceSoapIn" />
       <wsdl:output message="tns:AddCustomerServiceWithExpiryDateAndInitialBalanceSoapOut" />
@@ -5939,14 +5931,6 @@
     <wsdl:operation name="CreateSubscriptionPortIn">
       <wsdl:input message="tns:CreateSubscriptionPortInSoapIn" />
       <wsdl:output message="tns:CreateSubscriptionPortInSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="ListOfCustomerServices">
-      <wsdl:input message="tns:ListOfCustomerServicesSoapIn" />
-      <wsdl:output message="tns:ListOfCustomerServicesSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="GetCustomerServicesList">
-      <wsdl:input message="tns:GetCustomerServicesListSoapIn" />
-      <wsdl:output message="tns:GetCustomerServicesListSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="GetAccountCustomerServicesListInternal">
       <wsdl:input message="tns:GetAccountCustomerServicesListInternalSoapIn" />
@@ -6412,6 +6396,14 @@
       <wsdl:input message="tns:NotifyGETfiSIMReplacementSoapIn" />
       <wsdl:output message="tns:NotifyGETfiSIMReplacementSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="TransferDataFromCounterToCounter">
+      <wsdl:input message="tns:TransferDataFromCounterToCounterSoapIn" />
+      <wsdl:output message="tns:TransferDataFromCounterToCounterSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGETfiDealers">
+      <wsdl:input message="tns:GetGETfiDealersSoapIn" />
+      <wsdl:output message="tns:GetGETfiDealersSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="SendSMPPSMS">
       <wsdl:input message="tns:SendSMPPSMSSoapIn" />
       <wsdl:output message="tns:SendSMPPSMSSoapOut" />
@@ -6800,27 +6792,17 @@
       <wsdl:input message="tns:GetPropertiesValuesSoapIn" />
       <wsdl:output message="tns:GetPropertiesValuesSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="ListOfCustomerServices">
+      <wsdl:input message="tns:ListOfCustomerServicesSoapIn" />
+      <wsdl:output message="tns:ListOfCustomerServicesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerServicesList">
+      <wsdl:input message="tns:GetCustomerServicesListSoapIn" />
+      <wsdl:output message="tns:GetCustomerServicesListSoapOut" />
+    </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="NobillCallsSoap" type="tns:NobillCallsSoap">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
-    <wsdl:operation name="TransferDataFromCounterToCounter">
-      <soap:operation soapAction="http://tempuri.org/TransferDataFromCounterToCounter" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetGETfiDealers">
-      <soap:operation soapAction="http://tempuri.org/GetGETfiDealers" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
     <wsdl:operation name="AddCustomerServiceWithExpiryDateAndInitialBalance">
       <soap:operation soapAction="http://tempuri.org/AddCustomerServiceWithExpiryDateAndInitialBalance" style="document" />
       <wsdl:input>
@@ -6949,24 +6931,6 @@
     </wsdl:operation>
     <wsdl:operation name="CreateSubscriptionPortIn">
       <soap:operation soapAction="http://tempuri.org/CreateSubscriptionPortIn" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="ListOfCustomerServices">
-      <soap:operation soapAction="http://tempuri.org/ListOfCustomerServices" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetCustomerServicesList">
-      <soap:operation soapAction="http://tempuri.org/GetCustomerServicesList" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -8018,6 +7982,24 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="TransferDataFromCounterToCounter">
+      <soap:operation soapAction="http://tempuri.org/TransferDataFromCounterToCounter" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGETfiDealers">
+      <soap:operation soapAction="http://tempuri.org/GetGETfiDealers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="SendSMPPSMS">
       <soap:operation soapAction="http://tempuri.org/SendSMPPSMS" style="document" />
       <wsdl:input>
@@ -8891,27 +8873,27 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="ListOfCustomerServices">
+      <soap:operation soapAction="http://tempuri.org/ListOfCustomerServices" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerServicesList">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerServicesList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
   </wsdl:binding>
   <wsdl:binding name="NobillCallsSoap12" type="tns:NobillCallsSoap">
     <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
-    <wsdl:operation name="TransferDataFromCounterToCounter">
-      <soap12:operation soapAction="http://tempuri.org/TransferDataFromCounterToCounter" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetGETfiDealers">
-      <soap12:operation soapAction="http://tempuri.org/GetGETfiDealers" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
     <wsdl:operation name="AddCustomerServiceWithExpiryDateAndInitialBalance">
       <soap12:operation soapAction="http://tempuri.org/AddCustomerServiceWithExpiryDateAndInitialBalance" style="document" />
       <wsdl:input>
@@ -9040,24 +9022,6 @@
     </wsdl:operation>
     <wsdl:operation name="CreateSubscriptionPortIn">
       <soap12:operation soapAction="http://tempuri.org/CreateSubscriptionPortIn" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="ListOfCustomerServices">
-      <soap12:operation soapAction="http://tempuri.org/ListOfCustomerServices" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetCustomerServicesList">
-      <soap12:operation soapAction="http://tempuri.org/GetCustomerServicesList" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -10109,6 +10073,24 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="TransferDataFromCounterToCounter">
+      <soap12:operation soapAction="http://tempuri.org/TransferDataFromCounterToCounter" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGETfiDealers">
+      <soap12:operation soapAction="http://tempuri.org/GetGETfiDealers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="SendSMPPSMS">
       <soap12:operation soapAction="http://tempuri.org/SendSMPPSMS" style="document" />
       <wsdl:input>
@@ -10982,13 +10964,31 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="ListOfCustomerServices">
+      <soap12:operation soapAction="http://tempuri.org/ListOfCustomerServices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerServicesList">
+      <soap12:operation soapAction="http://tempuri.org/GetCustomerServicesList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="NobillCalls">
     <wsdl:port name="NobillCallsSoap" binding="tns:NobillCallsSoap">
-      <soap:address location="http://10.4.1.38/NobillAPIs/NobillCalls.asmx" />
+      <soap:address location="http://10.4.1.48/nobillproxy.digital/NobillCalls.asmx" />
     </wsdl:port>
     <wsdl:port name="NobillCallsSoap12" binding="tns:NobillCallsSoap12">
-      <soap12:address location="http://10.4.1.38/NobillAPIs/NobillCalls.asmx" />
+      <soap12:address location="http://10.4.1.48/nobillproxy.digital/NobillCalls.asmx" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

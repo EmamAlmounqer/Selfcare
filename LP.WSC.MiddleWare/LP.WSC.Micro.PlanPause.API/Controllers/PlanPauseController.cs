@@ -191,7 +191,7 @@ namespace LP.WSC.Micro.PlanPause.API.Controllers
                     {
                         returnParam = opration.CancelSchedulePausePlan();
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "CancelSchedulePausePlan");
+                        audit.NotifyOutputParameters(outParam, "", "CancelSchedulePausePlanv2");
                         // return returnParam;
                     }
                 }

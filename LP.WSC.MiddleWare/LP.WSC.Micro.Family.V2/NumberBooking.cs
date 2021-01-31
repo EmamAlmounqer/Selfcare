@@ -51,8 +51,9 @@ namespace LP.WSC.Micro.Family.V2
                 foreach (string _bookingCode in bookingCode)
                 {
                     string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                    string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                    int FatherRegidInt = int.Parse(FatherRegid);
+                    //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                    //int FatherRegidInt = int.Parse(FatherRegid);
+                    int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
 
 
                     var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == _bookingCode && x.ReservationStatus == (int)ReservationType.initial);
@@ -399,8 +400,9 @@ namespace LP.WSC.Micro.Family.V2
             HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
            
             string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-            string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-            int FatherRegidInt = int.Parse(FatherRegid);
+            //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+            //int FatherRegidInt = int.Parse(FatherRegid);
+            int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
             var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
             var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == FatherRegidInt && x.ReservationStatus == (int)ReservationType.commit);
 

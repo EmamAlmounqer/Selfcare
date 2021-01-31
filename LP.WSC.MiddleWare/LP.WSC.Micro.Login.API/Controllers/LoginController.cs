@@ -644,7 +644,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
                     using (LoginOperation wscOperation = new LoginOperation())
                     {
                         string Email = wscOperation.GetEmailByMSISD(MSISDN);
-                        returnParam = wscOperation.LoginByOTP(MSISDN,Email, OTP, Lang);
+                        returnParam = wscOperation.LoginByOTP(MSISDN, Email, OTP, Lang);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "LoginByMsisdnUsingOTP");
                         //----------------------------------------------------------------------------
@@ -689,7 +689,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
                         //returnParam.ReleaseBlockedTime = null;
 
                         //returnParam.Response.Code = 8;
-                       //-------------------------------------------------------------------------------------------------
+                        //-------------------------------------------------------------------------------------------------
                     }
                 }
                 catch (FaultException ex)
@@ -751,6 +751,8 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 }
             }
         }
+
+       
     }
 }
 

@@ -179,4 +179,18 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
         Failed = 4,
         PaidNotCharged = 5,
     }
+
+    [Serializable]
+    [DataContract]
+    public enum eDelivery
+    {
+        [EnumMember]
+        DeliveryRequested = 1,
+        [EnumMember]
+        DeliveryInProgress = 2,
+        [EnumMember]
+        SIMDelivered = 3,
+        [EnumMember]
+        NoDelivery = 4,
+    }
 }

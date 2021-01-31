@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.ChangePlans.API
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
 
-        public ChangePlanResponse ChangePlan(string MSISDN, string newID)
+        public ChangePlanResponse ChangePlan(string MSISDN, string newID, string PromotionCodes)
         {
             ChangePlanResponse result = new ChangePlanResponse();
             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
@@ -59,7 +59,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                     }
                 }
 
-                result.PaymentMethod = changePlans.ChangePlan(MSISDN, newID.Trim(), regId, out resultCode, out code);
+                result.PaymentMethod = changePlans.ChangePlan(MSISDN, newID.Trim(), PromotionCodes, regId, out resultCode, out code);
                 if (code == 0)
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -362,7 +362,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             return result;
         }
 
-        public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds)
+        public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds, string PromotionCodes)
         {
 
             PlanUpgrade result = new PlanUpgrade();
@@ -439,7 +439,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                     if (_PlanUpgradeCost.WalletNeededBalance <= checkResponse.RemainingBalanceValue)
                     {
 
-                        result = changePlans.UpgradePlan(MSISDN, DistinationPlanIds.Trim(), regId, out resultCode, out code);
+                        result = changePlans.UpgradePlan(MSISDN, DistinationPlanIds.Trim(), PromotionCodes, regId, out resultCode, out code);
 
                         if (code == 0)
                         {
@@ -533,7 +533,7 @@ namespace LP.WSC.Micro.ChangePlans.API
             return result;
         }
 
-        public RenewNow ReNewNow(string MSISDN)
+        public RenewNow ReNewNow(string MSISDN, string PromotionCodes)
         {
             RenewNow result = new RenewNow();
             Core.POPlanServices.ResultCode resultCode;
@@ -553,11 +553,34 @@ namespace LP.WSC.Micro.ChangePlans.API
                     }
 
                 }
+                List<PromotionRequest> promotionRequest = new List<PromotionRequest>();
+                List<int> promotionIDs = new List<int>();
+                if (PromotionCodes != null)
+                {
+                    List<string> promolist = PromotionCodes.ToStringList();
+                    foreach (string promo in promolist)
+                    {
+                        string[] strList = promo.Split('_');
+
+                        List<string> PromoDetailsList = new List<string>();
+                        for (int i = 0; i < strList.Length; i++)
+                        {
+                            PromoDetailsList.Add(strList[i].Trim());
+                        }
+                        PromotionRequest promoRequest = new PromotionRequest();
+                        promoRequest.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                        if (PromoDetailsList.Count > 1)
+                            promoRequest.PluginCode = PromoDetailsList[1];
+                        promotionRequest.Add(promoRequest);
+                    }
+
+                }
+
                 using (POPlanServices Client = new POPlanServices())
                 {
-                    ObjEarlyRenew = Client.EarlyRenew(MSISDN, 0, 0, null, out resultCode);
-                    
-                    if (resultCode.ErrorCode == "000" )
+                    ObjEarlyRenew = Client.EarlyRenew(MSISDN, 0, 0, null, promotionRequest, out resultCode);
+
+                    if (resultCode.ErrorCode == "000")
                     {
                         result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return result;
@@ -568,7 +591,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                         result.Response.ErrorMessage = resultCode.MessageDetails;
                         result.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
                         result.Response.IsSuccess = false;
-                        LP.WSC.Core.Logs.Logs.IntegrationError("ReNewNow", "ErrorMessage=" +" "+ resultCode.MessageDetails + " " + "ResponseCode=" +" "+ resultCode.ErrorCode, null);
+                        LP.WSC.Core.Logs.Logs.IntegrationError("ReNewNow", "ErrorMessage=" + " " + resultCode.MessageDetails + " " + "ResponseCode=" + " " + resultCode.ErrorCode, null);
                         return result;
                     }
                 }

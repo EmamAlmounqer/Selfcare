@@ -50,19 +50,19 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             {
 
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //int FatherRegidInt = int.Parse(FatherRegid);
                 var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.initial);
                 // var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regId);
-                UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId);
+                //UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                 if (bookingNumber == null)
                 {
                     responseCode = 2;
                     return commitResult;
                 }
                 var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookingNumber.ID);
-                if (access != null || bookingNumber.RegId == FatherRegidInt)
+                if (access != null || bookingNumber.RegId == regId)
                 {
                     int regid = (Int32)bookingNumber.RegId;
                     var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.PromotionID != null);
@@ -154,44 +154,44 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                             }
                             #endregion
 
-                            #region ------------------ if reservation status is committed --------------
-                            else if (booked_numbers.ReservationStatus == commitResType)
-                            {
-                                if (booked_numbers.BookingStatus == 1)
-                                {
-                                    HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
-                                    if (registrationTbl.ChannelID.ToUpper() == "DST")
-                                        if (booked_numbers.PromotionID != null)
-                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
-                                        else
-                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
-                                    else
-                                    {
-                                        if (booked_numbers.PromotionID != null)
-                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
-                                        else
-                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
-                                    }
-                                    responseCode = 13;
-                                }
-                                else
-                                {
-                                    if (registrationTbl.ChannelID.ToUpper() == "DST")
-                                        if (booked_numbers.PromotionID != null)
-                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
-                                        else
-                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
-                                    else
-                                    {
-                                        if (booked_numbers.PromotionID != null)
-                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
-                                        else
-                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
-                                    }
-                                    responseCode = 13;
-                                }
-                            }
-                            #endregion
+                            //#region ------------------ if reservation status is committed --------------
+                            //else if (booked_numbers.ReservationStatus == commitResType)
+                            //{
+                            //    if (booked_numbers.BookingStatus == 1)
+                            //    {
+                            //        HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
+                            //        if (registrationTbl.ChannelID.ToUpper() == "DST")
+                            //            if (booked_numbers.PromotionID != null)
+                            //                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
+                            //            else
+                            //                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
+                            //        else
+                            //        {
+                            //            if (booked_numbers.PromotionID != null)
+                            //                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
+                            //            else
+                            //                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
+                            //        }
+                            //        responseCode = 13;
+                            //    }
+                            //    else
+                            //    {
+                            //        if (registrationTbl.ChannelID.ToUpper() == "DST")
+                            //            if (booked_numbers.PromotionID != null)
+                            //                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
+                            //            else
+                            //                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
+                            //        else
+                            //        {
+                            //            if (booked_numbers.PromotionID != null)
+                            //                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
+                            //            else
+                            //                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
+                            //        }
+                            //        responseCode = 13;
+                            //    }
+                            //}
+                            //#endregion
                             #region ---------- if reservation status is not committed or initial --------
                             else
                             {
@@ -427,7 +427,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             //we call the PlanServiceClient Api to get the plan by the MSISDN and the product code
 
 
-            //var plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL).ToList();
+            var plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL).ToList();
 
             if (!(notificationResponse == "Digital"))
             {
@@ -511,14 +511,14 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN_Price", Value = price });
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "NE_UserIdentifier_Email", Value = booked_numbers.Email });
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "lang", Value = Language });
-                    
+
 
 
                     HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
                     HttpClientContext.Add("plans", param);
                     HttpClientContext.Add("ResponseCode", "Family_Child");
                     HttpClientContext.Add("uniqueDeviceId", booked_numbers.BookedNumber);
-                    
+
                     //NotificationEngine notification = new NotificationEngine();
                     //notification.CallNotification("Number/commitReservation", booked_numbers.Email, new PostEventData() { EventParam = paramFamily }, "Family_Child").GetAwaiter().GetResult();
                 }
@@ -564,7 +564,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                     paramFamily.Add(new EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
                     paramFamily.Add(new EventParam { Name = "Premium_MSISDN_Price", Value = price });
                     paramFamily.Add(new EventParam { Name = "lang", Value = Language });
-                  
+
 
                     NotificationEngine notification = new NotificationEngine();
                     notification.CallNotification("Number/commitReservation", booked_numbers.Email, new PostEventData() { EventParam = paramFamily }, "Family_Child").GetAwaiter().GetResult();

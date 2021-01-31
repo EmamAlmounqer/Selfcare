@@ -27,6 +27,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
         private static List<int> DataSocialServiceIDs = System.Configuration.ConfigurationManager.AppSettings["DataSocialServiceIDs"].Split(',').Select(int.Parse).ToList();
         private static List<string> DataSocialCounterTypeNames = System.Configuration.ConfigurationManager.AppSettings["DataSocialCounterTypeNames"].Split(',').ToList();
 
+
         public UsageHistorySummaryResponse GetUsageHistorySummary(string planTypes, string MSISDN, int filterId)
         {
 
@@ -57,8 +58,9 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 ResultCode resultCode = new ResultCode();
                 List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //int FatherRegidInt = int.Parse(FatherRegid);
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
                 if (user.ID == FatherRegidInt || access != null)
                 {
@@ -672,8 +674,9 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 ResultCode resultCode = new ResultCode();
                 List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //int FatherRegidInt = int.Parse(FatherRegid);
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
                 if (user.ID == FatherRegidInt || access != null)
                 {
@@ -1269,8 +1272,9 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 ResultCode resultCode = new ResultCode();
                 List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //int FatherRegidInt = int.Parse(FatherRegid);
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
                 if (user.ID == FatherRegidInt || access != null)
                 {
@@ -1450,6 +1454,8 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
         internal UsageHistoryDetailsResponse GetAccountHistoryByType_Details(string fromDate, string toDate, string eventType, string msisdn, string planTypes, out int responseCode)
         {
+
+            int Id = 0;
             responseCode = 0;
             UsageHistoryDetailsResponse result = new UsageHistoryDetailsResponse();
             UserAccountHistoryRequest request = new UserAccountHistoryRequest();
@@ -1542,6 +1548,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     {
                         //Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
                         //Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+                        Id = Id + 1,
                         Unit = "milliseconds",
                         Duration = TimeSpan.FromMilliseconds(call.duration).TotalMilliseconds,
                         Timestamp = call.localtimestamp.ToWSCFormat(),
@@ -1551,6 +1558,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : ((AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle)),
 
                     });
+                    Id = Id + 1;
                 }
             }
 
@@ -1561,6 +1569,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             foreach (GetSMSHistory_Result call in GetDWHData.SMSHistory)
                 SMS_UsagePlan.Add(new SMS_Details()
                 {
+                    Id = Id + 1,
                     Timestamp = call.localtimestamp.ToWSCFormat(),
                     TrafficRecordType = call.calltype == 0 ? "InBound" : "OutBound",
                     Destination = call.ano,
@@ -1570,7 +1579,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
 
                 });
-
+            Id = Id + 1;
             #endregion ---------SMS----------
 
             #region ---------DataUsage & SocialDataUsage----------
@@ -1589,6 +1598,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 SizeType data = GetSizeType(Convert.ToDouble(record.usedquota));
                 Data_UsagePlan.Add(new Data_Details()
                 {
+                    Id = Id + 1,
                     Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
                     Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
                     Unit = data.Type,
@@ -1598,12 +1608,14 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Timestamp = record.localtimestamp.ToWSCFormat()
 
                 });
+                Id = Id + 1;
             }
             foreach (GetDataUsage_Result record in GetDWHData.Data.Where(p => DataSocialCounterTypeNames.Contains(p.countertypename ?? "")).ToList())
             {
                 SizeType SocialData = GetSizeType(Convert.ToDouble(record.usedquota));
                 Data_UsagePlan.Add(new Data_Details()
                 {
+                    Id = Id + 1,
                     Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
                     Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
                     Unit = SocialData.Type,
@@ -1612,6 +1624,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Source = Enum.GetName(typeof(eServiceChargingType), (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
                     Timestamp = record.localtimestamp.ToWSCFormat()
                 });
+                Id = Id + 1;
             }
 
             #endregion ---------DataUsage & SocialDataUsage----------
@@ -1629,6 +1642,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 SizeType RoamingData = GetSizeType(Convert.ToDouble(record.usedquota));
                 Data_UsagePlan.Add(new Data_Details()
                 {
+                    Id = Id + 1,
                     Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
                     Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
                     Unit = RoamingData.Type,
@@ -1749,7 +1763,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                                                             {
                                                                 arg1.Calls,
                                                                 ServiceType = c ?? (arg1.Calls.countertypename == "PAYG" ? new Service() { ChargingType = eServiceChargingType.PAYG } : new Service() { ChargingType = eServiceChargingType.RenewableBundle }) /*{ ChargingType = eServiceChargingType.NonRenewableBundle }*/
-        }).ToList()
+                                                            }).ToList()
                                                             .GroupBy(p => new { p.ServiceType.ChargingType, p.Calls.localtimestamp.Date }).Select(p => new
                                                             {
                                                                 timestamp = p.Key.Date,
@@ -1794,7 +1808,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
             }
 
-           
+
             #endregion ---------Calls History----------
 
             #region ---------SMS----------
@@ -1973,7 +1987,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     //});
                 }
             }
-          
+
             #endregion ---------DataUsage & SocialDataUsage----------
 
             #region ---------GetRoamingDataUsage----------
@@ -2102,14 +2116,15 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 //----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == number.RegId);
 
-                DateTime FromDate = /*UserActivationDateTime*/number.RedemptionTime??DateTime.Now;
+                DateTime FromDate = /*UserActivationDateTime*/number.RedemptionTime ?? DateTime.Now;
                 DateTime FromDateNew = DateTime.Now;
                 DateTime ToDate = DateTime.Now;
                 ResultCode resultCode = new ResultCode();
                 List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //int FatherRegidInt = int.Parse(FatherRegid);
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
                 if (user.ID == FatherRegidInt || access != null)
                 {

@@ -502,7 +502,7 @@ namespace LP.WSC.Micro.MNP.API.Controllers
 
                         returnParam = _mNPOperation.SubmitFormAndVerifyV2(Email ?? null, process, MNPNumber, ContactNumber, OperatorId, OTP);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "SubmitFormAndVerifyV2");
+                        audit.NotifyOutputParameters(outParam, "", "SubmitFormAndVerify");
 
                     }
 

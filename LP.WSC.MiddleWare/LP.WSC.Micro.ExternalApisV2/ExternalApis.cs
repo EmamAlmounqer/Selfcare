@@ -1837,6 +1837,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             string ChannelId = null;
             using (var db = new WSCEntities())
             {
+                //-------------------------Old table-------------
                 WSCAPISession session = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(p => p.APIKey == "Email" && p.APIValue == email);
                 if (session != null)
                 {
@@ -1846,6 +1847,21 @@ namespace LP.WSC.Micro.ExternalApisV2
                         ChannelId = channel.APIValue;
                     }
                 }
+                //--------------------------------------
+                //-----------------New Table---------------------
+                //WSCSession session = db.WSCSession.Include("WSCSessionData").FirstOrDefault(p => (p.WSCSessionData.Any(x => x.APIKey == "Email")) && (p.WSCSessionData.Any(x => x.APIValue == email)));
+
+                //if (session != null)
+                //{
+                //    //WSCSession channel = db.WSCSession.Include("WSCSessionData").OrderByDescending(p => p.ID).FirstOrDefault(p => p.WSCAPISessionID == session.WSCAPISessionID && p.WSCSessionData.FirstOrDefault(x=>x.APIKey== "ChannelID")!=null );
+                //    List<WSCSessionData> channel = session.WSCSessionData.ToList();
+                //    if (channel.Count > 0 && channel.FirstOrDefault(x => x.APIKey == "ChannelID") != null)
+                //    {
+                //        ChannelId = channel.FirstOrDefault(x => x.APIKey == "ChannelID").APIValue;
+                //    }
+                //}
+                //--------------------------------------
+
                 return ChannelId;
             }
         }
@@ -2146,12 +2162,20 @@ namespace LP.WSC.Micro.ExternalApisV2
                         }
                         string CurrentsessionID = ClientContext.APISessionId();
                         System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(OldEmail, CurrentsessionID));
-
+                        //----------old Table----------------------
                         var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == OldEmail) && z.WSCAPISessionID == CurrentsessionID);
                         if (currentSession != null)
                         {
                             currentSession.APIValue = NewEmail;
                         }
+                        //----------old Table----------------------
+                        //----------New Table----------------------
+                        //var currentSession = db.WSCSession.Include("WSCSessionData").OrderByDescending(p => p.ID).FirstOrDefault(z => z.WSCSessionData.FirstOrDefault(c=>c.APIKey == "Email")!=null && (z.WSCSessionData.FirstOrDefault(x=>x.APIValue == OldEmail)!=null ) && z.WSCAPISessionID == CurrentsessionID);
+                        //if (currentSession != null && currentSession.WSCSessionData.Count > 0)
+                        //{
+                        //    currentSession.WSCSessionData.FirstOrDefault().APIValue = NewEmail;
+                        //}
+                        //--------------------------------
                         db.SaveChanges();
 
                         #endregion ---------Update email in selfCare DB----------
@@ -2790,7 +2814,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     List<int> ListIDs = UserSelectedPlanDetails.SubscriptionTypeIDs.ToIntegerList();
                     POPlanServices clinet = new POPlanServices();
                     PlanPrice planPrice;
-                    planPrice = clinet.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = clinet.GetProductCode(UserRegistrationDetails.ID) } }, out resultCode);
+                    planPrice = clinet.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = clinet.GetProductCode(UserRegistrationDetails.ID) } },true, out resultCode);
                     var promotions = planPrice.Promotions.Select(x => x.PromotionDTO).ToList<PromotionDTO>();
                     if (promotions != null)
                     {

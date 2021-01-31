@@ -535,6 +535,7 @@ namespace LP.WSC.Micro.ChangePlans.API
 
         public RenewNow ReNewNow(string MSISDN)
         {
+            List<PromotionRequest> POPromotions = new List<PromotionRequest>();
             RenewNow result = new RenewNow();
             Core.POPlanServices.ResultCode resultCode;
             List<LP.WSC.Core.POPlanServices.PaymentHistory> ObjEarlyRenew = new List<PaymentHistory>();
@@ -555,7 +556,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                 }
                 using (POPlanServices Client = new POPlanServices())
                 {
-                    ObjEarlyRenew = Client.EarlyRenew(MSISDN, 0, 0, null, out resultCode);
+                    ObjEarlyRenew = Client.EarlyRenew(MSISDN, 0, 0, null, POPromotions, out resultCode);
                     
                     if (resultCode.ErrorCode == "000" )
                     {

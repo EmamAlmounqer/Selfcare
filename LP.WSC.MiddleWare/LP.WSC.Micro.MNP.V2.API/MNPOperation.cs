@@ -138,6 +138,7 @@ namespace LP.WSC.Micro.MNP.V2.API
         public SubmitFormAndVerifyResponse SubmitFormAndVerify(string Email, string process, string MNPNumber, string ContactNumber, int OperatorId, string OTP)
         {
             bool IfUserHasBookedNumber = false;
+            string contactNumber = null;
             Registration UserRegistration = new Registration();
             string bookingCode = BookingCodeGenerator.GetBookingCode(MNPNumber.Substring(MNPNumber.Length - 7, 7));
             DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
@@ -147,6 +148,12 @@ namespace LP.WSC.Micro.MNP.V2.API
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
+                if(ContactNumber!=null)
+                {
+                    contactNumber= ContactNumber.Replace(" ", string.Empty);
+                }
+              
+              
                 if ((MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12) || (MNPNumber.StartsWith("05") && MNPNumber.Length == 10))
                 {
                     if (!MNPNumber.StartsWith(COUNTRY_CODE))
@@ -218,6 +225,8 @@ namespace LP.WSC.Micro.MNP.V2.API
                                         {
                                             IsPrimary = false;
                                         }
+
+
                                         Booked_Numbers MNPBookedNumber = new Booked_Numbers
                                         {
                                             RegId = UserRegistration.ID,
@@ -230,7 +239,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             UserIP = (string)HttpClientContext.Get("UserIP"),
                                             ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
                                             VanityLevelId = 0,
-                                            MNPContactNumber = ContactNumber,
+                                            MNPContactNumber = contactNumber,
                                             ReservationTime = DateTime.Now,
                                             BookingStatus = 0,
                                             MNPStatusID = (int)eMNPStatus.Pending,

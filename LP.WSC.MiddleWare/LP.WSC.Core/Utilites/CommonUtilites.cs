@@ -67,6 +67,13 @@ namespace LP.WSC.Core.Utilites
         private static bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
         private static bool Dislable_3ds = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["dislable_3ds"]);
 
+        public string NotificationAuthorization = System.Configuration.ConfigurationManager.AppSettings["NotificationAuthorization"];
+        public static string NotificationUser = System.Configuration.ConfigurationManager.AppSettings["NotificationUser"];
+        public static string NotificationPassword = System.Configuration.ConfigurationManager.AppSettings["NotificationPassword"];
+        public static string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
+        public static string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"];
+
+
         #region =============== Members ================
 
         // private string htmlpathEn = ConfigurationManager.AppSettings.Get(@"htmlpathEn");
@@ -1503,6 +1510,12 @@ namespace LP.WSC.Core.Utilites
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
+                            case (int)FlowStatusFlags.HasPendingMNPApproval:
+                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.BookingExpiryDate >= DateTime.Now && x.IsMNP == true))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
 
                         }
                     }
@@ -1702,7 +1715,7 @@ namespace LP.WSC.Core.Utilites
                                 flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.SIMActivated:
-                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1))
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 1))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1909,6 +1922,261 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 //else
                                 //    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        flowStatusFlags.Add(item.FlagsName, false);
+                        LP.WSC.Core.Logs.Logs.IntegrationError("GetFlowStatusFlags", "regID:" + RegId, ex);
+                    }
+                }
+                return flowStatusFlags;
+            }
+        }
+        public static Dictionary<string, bool> GetFlowStatusFlagsForV4(int RegId, /*out ReadCustomerResponse Response,*/ bool isLogin = false)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                DeliveryRequest delivery = new DeliveryRequest();
+                Dictionary<string, bool> flowStatusFlags = new Dictionary<string, bool>();
+                List<DataAccess.FlowStatusFlags> flowStatusFlagsList = db.FlowStatusFlags.Where(x => x.IsVisible == true).ToList();
+                Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId && p.IsActive);
+                delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
+                POPlanServices.POPlanServices POPlanServices = new POPlanServices.POPlanServices();
+                #region CheckDeliveryInfo
+                bool IsTripEnded = false;
+                DeliveryCommunicator.TripInformationResponse tripInfo = new DeliveryCommunicator.TripInformationResponse();
+                bool isSocialLogin = false;
+                bool SimActivated = false;
+                if (ClientContext.Instance != null && !string.IsNullOrEmpty(ClientContext.Instance["IsSocialLogin"]) && Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]))
+                {
+                    isSocialLogin = true;
+                }
+                if (!string.IsNullOrEmpty(user.CustomerID))
+                {
+                    Parallel.Invoke(() =>
+                    {
+                        using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
+                        {
+                            if (delivery != null && delivery.RequestDateTime.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now)
+                                delivery = null;
+                            if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID))
+                            {
+                                try
+                                {
+                                    IsTripEnded = Client.IsTripEnded(delivery.CareemBookingID, RegId);
+                                    tripInfo = Client.GetTripInformation(delivery.CareemBookingID, RegId);
+                                }
+                                catch (Exception ex)
+                                {
+                                    delivery = null;
+                                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                                }
+                            }
+                        }
+                    }
+                    //, () => { readCustomerResponse = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID }); }
+                    //, () => { enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value); }
+                    );
+                }
+
+                #endregion
+                List<Booked_Numbers> number = user.Booked_Numbers.ToList();
+                List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID).ToList();
+                if (number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 1))
+                {
+                    SimActivated = true;
+                }
+                foreach (var item in flowStatusFlagsList)
+                {
+                    try
+                    {
+                        switch (item.ID)
+                        {
+                            case (int)FlowStatusFlags.SIMActivated:
+                                if (SimActivated == true)
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                }
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
+
+                            case (int)FlowStatusFlags.NumberSelected:
+                                if (SimActivated == true)
+                                    break;
+                                else if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial /*&& x.BookingExpiryDate >= DateTime.Now*/) || number.Any(x => x.ReservationStatus == (int)ReservationType.commit /*&& x.BookingExpiryDate >= DateTime.Now*/))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+                            case (int)FlowStatusFlags.PlanSelected:
+                                if (SimActivated == true)
+                                    break;
+                                else if (SimActivated == false && db.UserSelectedPlan.Any(p => p.RegId == RegId))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
+
+                            case (int)FlowStatusFlags.IsLoggedInViaEmail:
+                                if (RegId > 0 && !string.IsNullOrEmpty(user.Email))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+                            case (int)FlowStatusFlags.IsMnp:
+                                if (SimActivated == true)
+                                    break;
+                                else if (number.Any(x => (x.ReservationStatus == (int)ReservationType.initial /*&& x.BookingExpiryDate >= DateTime.Now*/ || x.ReservationStatus == (int)ReservationType.commit) && x.IsMNP == true))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
+
+                            case (int)FlowStatusFlags.HasPendingInitialReservation:
+
+                                if (SimActivated == false && number.Any(x => x.ReservationStatus == (int)ReservationType.initial/* && x.BookingExpiryDate >= DateTime.Now*/ && x.IsMNP == false))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+                            case (int)FlowStatusFlags.HasPendingMNPApproval:
+                                if (number.Any(x => (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) /*&& x.BookingExpiryDate >= DateTime.Now */&& x.IsMNP == true && x.MNPStatusID == 6))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+                            //case (int)FlowStatusFlags.is_eligible:
+                            //    if (user.CustomerEligibililtyID != null && user.CustomerEligibililty != null)
+                            //        flowStatusFlags.Add(item.FlagsName, true);
+                            //    else
+                            //        flowStatusFlags.Add(item.FlagsName, false);
+                            //    break;
+
+                            //case (int)FlowStatusFlags.choose_need_sim:
+                            //    //if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
+                            //    //    flowStatusFlags.Add(item.FlagsName, true);
+                            //    //else
+                            //    flowStatusFlags.Add(item.FlagsName, false);
+                            //    break;
+
+                            case (int)FlowStatusFlags.HasPromoCode:
+                                if (db.PromoForLater.Any(p => p.RegID == RegId))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+
+                            //New Flags To Be ImplemEnted 
+                            case (int)FlowStatusFlags.SimImsiScaned:
+                                if (SimActivated == true)
+                                    break;
+                                else if (db.ESimDetails.Any(p => p.RegID == RegId && p.IMSI != null && p.IsValid == true))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            //Ask Adham on servise payment or Number with initial reservation  
+                            case (int)FlowStatusFlags.PaymentPending:
+                                if (SimActivated == true)
+                                    break;
+                                else if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0))
+                                {
+                                    if ((db.UserSelectedPlan.Any(x => x.RegId == RegId && x.IsPlanPaid == true && db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.IsPrimary == true && p.BookingStatus == 0 && p.VanityLevelId == 0))))
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                    else flowStatusFlags.Add(item.FlagsName, true);
+                                    break;
+                                }
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+                            case (int)FlowStatusFlags.UserContactSubmitted:
+                                if (SimActivated == true)
+                                    break;
+                                if (db.CustomerContactInfo.Any(p => p.RegId == RegId))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+                            case (int)FlowStatusFlags.EsimSelected:
+                                if (SimActivated == true)
+                                    break;
+                                else if (db.ESimDetails.Any(p => p.RegID == RegId && p.IsESIM == true && p.IsValid == true))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+                            case (int)FlowStatusFlags.AbsherEligible:
+                                if (SimActivated == true)
+                                    break;
+                                else if (user.CustomerEligibililtyID != null && user.CustomerEligibililtyID != 0 && user.CustomerEligibililty.IsEligibleForAbsher == true)
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.AbsherTokenIsValid:
+                                if (SimActivated == true)
+                                    break;
+                                else if (db.AbsherDetails.Any(p => p.RegID == RegId && p.IsValid == true && p.Token != null && p.ExpiryTime > DateTime.Now))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.ActivationInProgress:
+                                if (SimActivated == true)
+                                    break;
+                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 1)))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+                            case (int)FlowStatusFlags.AbsherNeeded:
+
+                                if (!db.AbsherDetails.Any(p => p.RegID == RegId && p.IsValid == true && p.Token != null && p.ExpiryTime > DateTime.Now))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+                            case (int)FlowStatusFlags.SimAttached:
+                                if (SimActivated == true)
+                                    break;
+                                if (db.ESimDetails.Any(p => p.RegID == RegId && p.IsESIM == true && p.IsValid == true) || db.ESimDetails.Any(p => p.RegID == RegId && p.IMSI != null && p.IsValid == true))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+                            case (int)FlowStatusFlags.ActivationFailed:
+                                if (SimActivated == true)
+                                    break;
+                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && (p.ReservationStatus == 3 || p.ReservationStatus == 1) && p.IsPrimary == true && (p.ActivationState != null && p.ActivationState == 3)))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
+
+
+                            default:
+                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+
                                 break;
 
                         }
@@ -2605,11 +2873,13 @@ namespace LP.WSC.Core.Utilites
                     {
                         UpdateCustomerPreferencesRequestobj.MSISDN = new List<string>();
                     }
-                    return NotificationWrapperobj.UpdateCustomerPreferences(UpdateCustomerPreferencesRequestobj);
+                    Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(UpdateCustomerPreferencesRequestobj));
+                    return true;
                 }
                 else
                 {
-                    return NotificationWrapperobj.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest { Email = userreg.Email, OperationType = Operation });
+                    Task.Run(() => NotificationWrapperobj.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest { Email = userreg.Email, OperationType = Operation }));
+                    return true;
                 }
             }
 
@@ -2798,8 +3068,18 @@ namespace LP.WSC.Core.Utilites
                         client.BaseAddress = new Uri(NotificationURL);
                         client.DefaultRequestHeaders.Accept.Clear();
                         client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                        if (!string.IsNullOrWhiteSpace(NotificationUser) && !string.IsNullOrWhiteSpace(NotificationPassword))
+                        {
+                            var authenticationString = Convert.ToBase64String(Encoding.ASCII.GetBytes(string.Format("{0}:{1}", NotificationUser, NotificationPassword)));
+                            //var authenticationString = $"{NotificationUser}:{NotificationPassword}";
+                            var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(authenticationString));
+                            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
+                        }
                         client.DefaultRequestHeaders.Add("RequestDate", dateTime.ToString("dd/MM/yyyy HH:mm:ss.fff"));
-                        HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/SendNotificationByApiName?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
+                        neTrigger.PostEventData += new JavaScriptSerializer().Serialize(client.DefaultRequestHeaders);
+                        HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format(SendNotificationByApiNameUrl + "?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}&CorrelationId={4}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId, CorrelationId), postEventData);
+                        response.EnsureSuccessStatusCode();
+
 
                         neTrigger.Result = response.StatusCode.ToString();
                         if (response.IsSuccessStatusCode)
@@ -3327,6 +3607,45 @@ namespace LP.WSC.Core.Utilites
         hasSim = 45,
         [EnumMember]
         HasPromoCode = 46,
+        [EnumMember]
+        SimImsiScaned = 47,
+        [EnumMember]
+        PaymentPending = 48,
+        [EnumMember]
+        UserContactSubmitted = 49,
+        [EnumMember]
+        EsimSelected = 50,
+        [EnumMember]
+        AbsherEligible = 51,
+        [EnumMember]
+        AbsherTokenIsValid = 52,
+        [EnumMember]
+        ActivationInProgress = 53,
+        [EnumMember]
+        AbsherNeeded = 54,
+        [EnumMember]
+        SimAttached = 55,
+        [EnumMember]
+        is_eligible = 57,
+        [EnumMember]
+        choose_delivery = 58,
+        [EnumMember]
+        choose_pay_later = 59,
+        [EnumMember]
+        choose_store = 60,
+        [EnumMember]
+        choose_need_sim = 61,
+        [EnumMember]
+        choose_mnp = 63,
+        [EnumMember]
+        choose_esim = 64,
+        [EnumMember]
+        choose_random_number = 65,
+        [EnumMember]
+        choose_qsa = 66,
+        [EnumMember]
+        ActivationFailed = 67,
+
 
     }
     public enum ScannedDocumentPageID
@@ -3559,7 +3878,13 @@ namespace LP.WSC.Core.Utilites
 
         private static void LogoutUser(WSCEntities db, RegistrationLoginProvider regLoginProviderItem)
         {
-            var userSession = db.WSCAPISession.FirstOrDefault(z => z.APIValue == regLoginProviderItem.RegId.ToString() && z.APIKey == "RegId");
+            //---------------------Old Table--------------------
+            //var userSession = db.WSCAPISession.FirstOrDefault(z => z.APIValue == regLoginProviderItem.RegId.ToString() && z.APIKey == "RegId");
+            //--------------------------------------------------
+            //-------------------New Table----------------------
+            var userSession = db.WSCSession.Include("WSCSessionData").FirstOrDefault(z => z.WSCSessionData.FirstOrDefault(y=>y.APIValue == regLoginProviderItem.RegId.ToString())!=null && z.WSCSessionData.FirstOrDefault(x=>x.APIKey== "RegId")!=null);
+            //--------------------------------------------------
+
             if (userSession != null)
             {
                 SessionsManagement.CommonSession.ClearSessionsDB(userSession.WSCAPISessionID);
@@ -3636,7 +3961,7 @@ namespace LP.WSC.Core.Utilites
         FamilyPayment = 22,
         VerifyCCWithRecharge = 23,
         QuickRecharge = 24,
-        EsimPayment=25
+        EsimPayment = 25
 
     }
 
@@ -3789,7 +4114,8 @@ namespace LP.WSC.Core.Utilites
         VOICE_OUT_ROM_LOCAL = 15,
         VOICE_OUT_ROM_HOME = 16,
         VOICE_OUT_ROM_INT = 17,
-        ANGHAMI=18
+        ANGHAMI = 18,
+        STARZPLAY = 19
     }
 
     [Serializable]
@@ -4112,7 +4438,9 @@ namespace LP.WSC.Core.Utilites
         [Description("ChildSubscription")]
         ChildSubscription = 37,
         [Description("DevicePrice")]
-        DEVICE_PRICE = 38
+        DEVICE_PRICE = 38,
+        [Description("ESIM_PRICE")]
+        ESIM_PRICE = 39
 
     }
     public enum ePaymentMethod
@@ -4187,6 +4515,18 @@ namespace LP.WSC.Core.Utilites
             return intList;
         }
 
+        public static List<double> ToDoubleList(this String str)
+        {
+            string[] strList = str.Split(',');
+            List<double> intList = new List<double>();
+
+            for (int i = 0; i < strList.Length; i++)
+            {
+                intList.Add(double.Parse(strList[i].Trim()));
+            }
+
+            return intList;
+        }
 
         public static List<string> ToStringList(this String str)
         {
