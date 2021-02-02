@@ -723,7 +723,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             code = 0;
             return GetSearchHistoryResponseobj;
         }
-        
+
         public AvailableInternationalPack GetPreDefinedPlans(string process, string ProductCode, out string responseCode)
         {
             Core.ExternalProductAPIs.ExternalProductAPIsClient clientExternal = new Core.ExternalProductAPIs.ExternalProductAPIsClient();
@@ -735,7 +735,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             AvailableInternationalPack response = new AvailableInternationalPack();
             List<InternationalPack> RoamingPackList = new List<InternationalPack>();
             InternationalPack RoamingPack = new InternationalPack();
-            List<PredefinedPlan> PredefinedPlanList = new List<PredefinedPlan>();
+            List<Service> PredefinedPlanList = new List<Service>();
             Regions regionsObj = new Regions();
             List<InternationalPLan> RoamingPLans = new List<InternationalPLan>();
             InternationalPLan RoamingPLan = new InternationalPLan();
@@ -767,7 +767,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
 
                     foreach (var PredefinedPlan in PredefinedPlanList)
                     {
-                        foreach (var Service in PredefinedPlan.ServiceList)
+                        foreach (var Service in PredefinedPlanList)
                         {
                             RoamingPLan = new InternationalPLan
                             {
@@ -791,10 +791,10 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                         List<int> DZoneIds = ZoneIds.Distinct().ToList();
                         RoamingPack = new InternationalPack
                         {
-                            Code = PredefinedPlan.PredefinedPlanNameEn,
+                            Code = PredefinedPlan.Name,
                             Validity = string.Empty,
-                            ValidityInDays = Convert.ToDecimal(PredefinedPlan.ServiceList.FirstOrDefault().AccurateDurationInDays),
-                            Price = PredefinedPlan.PlanPrice.NetCost,
+                            ValidityInDays = Convert.ToDecimal(PredefinedPlanList.FirstOrDefault().AccurateDurationInDays),
+                            Price = PredefinedPlan.Cost,
                             ZonesIDs = DZoneIds,
                             Countries = zones.Where(x => DZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).Distinct().ToList(),
                             Services = RoamingPLans
@@ -833,7 +833,8 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             AvailableInternationalPack response = new AvailableInternationalPack();
             List<InternationalPack> RoamingPackList = new List<InternationalPack>();
             InternationalPack RoamingPack = new InternationalPack();
-            List<PredefinedPlan> availablePlans = new List<PredefinedPlan>();
+            List<Service> availablePlans = new List<Service>();
+            List<Service> AllAvailablePlans = new List<Service>();
             Regions regionsObj = new Regions();
             List<InternationalPLan> RoamingPLans = new List<InternationalPLan>();
             InternationalPLan RoamingPLan = new InternationalPLan();
@@ -855,7 +856,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             {
                 if (process.ToLower() == "roaming") _PackageTypeID = (int)PackageTypeID.Roming;
                 else _PackageTypeID = (int)PackageTypeID.International;
-                
+
 
 
             }
@@ -870,10 +871,15 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                 List<int> ListIDs = new List<int>();
                 ListIDs.Add(4);
 
-                availablePlans = AvailablePlansclient.GetServices(new ServiceRequest {  ProductCode = Convert.ToInt32(ProductCode) , ServiceTypes= ListIDs }, out resultCode);
+                AllAvailablePlans = AvailablePlansclient.GetServices(new ServiceRequest { ProductCode = Convert.ToInt32(ProductCode), ServiceTypes = ListIDs }, out resultCode);
                 zones = clientExternal.GetZones(null);
                 var zoneIDsOfCountry = zones.Where(z => z.Countries.Any(y => y.CountryCodeISO3 == CountryCode)).Select(z => z.Id).ToList();
-                availablePlans = availablePlans.Where(p => p.ServiceList.Any(m => zoneIDsOfCountry.Any(z => m.ZoneIds.Contains(z)))).ToList();
+                foreach (var _ZoneIDsOfCountry in zoneIDsOfCountry)
+                {
+                    var PlanBYZone = AllAvailablePlans.FirstOrDefault(x => x.ZoneIds.Contains(_ZoneIDsOfCountry));
+                    availablePlans.Add(PlanBYZone);
+                }
+
 
                 //var zoneIDsOfCountry = zones.SelectMany(z => new { (z.Countries.select(y => y.CountryCodeISO3 == CountryCode), z.Id});
                 // var zoneIDsOfCountry = zones.Where(z => z.Countries.SelectMany(x=>new {x.CountryCodeISO3.Contains(CountryCode) , x.Id}));
@@ -884,7 +890,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
 
                     foreach (var AvailablePlan in availablePlans)
                     {
-                        foreach (var Service in AvailablePlan.ServiceList)
+                        foreach (var Service in availablePlans)
                         {
                             RoamingPLan = new InternationalPLan
                             {
@@ -906,10 +912,10 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                         }
                         RoamingPack = new InternationalPack
                         {
-                            Code = AvailablePlan.PredefinedPlanNameEn,
-                            Validity = AvailablePlan.Validity.ToWSCFormat(),
-                            ValidityInDays = Convert.ToDecimal(AvailablePlan.ServiceList.FirstOrDefault().AccurateDurationInDays),
-                            Price = AvailablePlan.PlanPrice.NetCost,
+                            Code = AvailablePlan.Name,
+                            Validity = string.Empty,
+                            ValidityInDays = Convert.ToDecimal(availablePlans.FirstOrDefault().AccurateDurationInDays),
+                            Price = AvailablePlan.Cost,
                             ZonesIDs = ZoneIds.Distinct().ToList(),
                             Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).Distinct().ToList(),
                             Services = RoamingPLans
