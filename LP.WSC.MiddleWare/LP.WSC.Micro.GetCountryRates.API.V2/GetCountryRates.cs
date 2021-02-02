@@ -767,27 +767,30 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
 
                     foreach (var PredefinedPlan in PredefinedPlanList)
                     {
-                        foreach (var Service in PredefinedPlanList)
+                        //foreach (var Service in PredefinedPlanList)
+                        //{
+                        RoamingPLan = new InternationalPLan
                         {
-                            RoamingPLan = new InternationalPLan
-                            {
-                                ID = Service.Id,
-                                Name = Service.Name,
-                                ChargingType = Service.ChargingType.ToString(),
-                                Price = Service.Cost,
-                                Type = Service.ServiceType.ToString().Replace("_", "-"),
-                                Unit = Service.Unit.ToString(),
-                                Validity = Service.DurationInDays.ToString(),
-                                ZoneIDs = Service.ZoneIds.Distinct().ToList(),
-                                VATPercentage = Service.VATPercentage,
-                                PriceVATExc = Service.CostVATExc,
-                                Value = Service.InitialValue,
+                            ID = PredefinedPlan.Id,
+                            Name = PredefinedPlan.Name,
+                            ChargingType = PredefinedPlan.ChargingType.ToString(),
+                            Price = PredefinedPlan.Cost,
+                            Type = PredefinedPlan.ServiceType.ToString().Replace("_", "-"),
+                            Unit = PredefinedPlan.Unit.ToString(),
+                            Validity = PredefinedPlan.DurationInDays.ToString(),
+                            ZoneIDs = PredefinedPlan.ZoneIds.Distinct().ToList(),
+                            VATPercentage = PredefinedPlan.VATPercentage,
+                            PriceVATExc = PredefinedPlan.CostVATExc,
+                            Value = PredefinedPlan.InitialValue,
 
-                            };
-
-                            ZoneIds.AddRange(Service.ZoneIds);
-                            RoamingPLans.Add(RoamingPLan);
+                        };
+                        foreach (int _zoneId in PredefinedPlan.ZoneIds)
+                        {
+                            ZoneIds.Add(_zoneId);
                         }
+                        //ZoneIds.AddRange(Service.ZoneIds);
+                        RoamingPLans.Add(RoamingPLan);
+                        //}
                         List<int> DZoneIds = ZoneIds.Distinct().ToList();
                         RoamingPack = new InternationalPack
                         {
