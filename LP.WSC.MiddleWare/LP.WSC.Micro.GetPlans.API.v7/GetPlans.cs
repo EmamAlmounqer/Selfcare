@@ -2148,7 +2148,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             }
                             Services.CountryCode = Service.CountryCode;
-                            
+
                             Services.ExpiryDate = Service.ExpiresOn == new DateTime() ? null : Service.ExpiresOn.ToWSCFormat();
                             Services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ServiceChargingType);
                             Services.TimeSegment = Service.TimeSegment.ToString();
@@ -2215,7 +2215,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     packs.Code = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.PackCode).FirstOrDefault();
                     packs.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ServiceChargingType).FirstOrDefault());
                     packs.SubscriptionId = group.Select(x => x.SubscriptionId).FirstOrDefault();
-                    if( group.FirstOrDefault(x=>x.ServiceChargingType== eServiceChargingType.Promotion)!=null)
+                    if (group.FirstOrDefault(x => x.ServiceChargingType == eServiceChargingType.Promotion) != null)
                     {
                         packs.CanBuyAgain = false;
                     }
@@ -2223,7 +2223,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         packs.CanBuyAgain = true;
                     }
-                   
+
 
                     CurrentPacksResponseobj.Packs.Add(packs);
 
@@ -2343,33 +2343,19 @@ namespace LP.WSC.Micro.GetPlans.API
                                 LP.WSC.Micro.DataContract.GetPlans.Services services = new LP.WSC.Micro.DataContract.GetPlans.Services();
 
                                 services.ID = Service.Id;
-
-
-                                //services.IsChangeBase = ;
                                 services.Name = Service.Name;
-                                //services.PausedRenewal = Service.;
                                 services.Price = Service.Cost;
                                 services.Type = Service.ServiceType.ToString().Replace('_', '-');
-                                //services.Used = Service.;
-                                //services.Validity = Service.DurationInDays.Year == 9999 ? Validity : Service.ExpiresOn.ToWSCFormat();
-                                //services.ResetDate = Service..ToWSCFormat();
                                 services.PriceVATExc = Service.CostVATExc;
                                 services.VATPercentage = Service.VATPercentage;
                                 services.ValidityInDays = Service.DurationInDays;
                                 services.Value = Service.InitialValue;
                                 services.Unit = UnitMaping(Service.Unit);
-                                //services.SubscriptionID = Service.SubscriptionId;
-                                //services.RemainingUnit = Service.MeasurementUnit.ToString();
-                                //services.Remaining = Remaining;
-                                //services.Ordinal = Service.;
-                                //services.NextRenewalDate = nextrenewaldetails.NextRenewalDate.ToWSCFormat();
-
                                 services.CountryCode = Service.CountryCode;
                                 if (Service.ZoneIds != null)
                                 {
                                     services.Countries = CountriesWithOperators.Where(x => Service.ZoneIds.Contains(x.ZoneId)).Select(x => x.CountryCodeISO3).ToList();
                                 }
-                                //services.ExpiryDate = Service.ExpiresOn.ToWSCFormat();
                                 services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
                                 services.TimeSegment = Service.TimeSegment.ToString();
                                 pack.Services.Add(services);
@@ -2385,10 +2371,6 @@ namespace LP.WSC.Micro.GetPlans.API
                             pack.ExpiryDate = PredefinedPlan.Validity.ToWSCFormat();
                             pack.ChargingType = PredefinedPlan.ServiceList.Select(x => x.ChargingType).FirstOrDefault().ToString();
                             pack.packCode = "Mix" + "_" + PredefinedPlan.PredefinedPlanNameEn;
-
-
-
-
                             AvailablePacks.Add(pack);
 
 
@@ -2405,58 +2387,28 @@ namespace LP.WSC.Micro.GetPlans.API
                             pack.Services = new List<DataContract.GetPlans.Services>();
                             LP.WSC.Micro.DataContract.GetPlans.Services services = new LP.WSC.Micro.DataContract.GetPlans.Services();
                             services.ID = availableService.Id;
-                            //services.IsChangeBase = ;
                             services.Name = availableService.Name;
-                            //services.PausedRenewal = Service.;
                             services.Price = availableService.Cost;
                             services.Type = availableService.ServiceType.ToString().Replace('_', '-');
-                            //services.Used = Service.;
-                            //services.Validity = Service.DurationInDays.Year == 9999 ? Validity : Service.ExpiresOn.ToWSCFormat();
-                            //services.ResetDate = Service..ToWSCFormat();
                             services.PriceVATExc = availableService.CostVATExc;
                             services.VATPercentage = availableService.VATPercentage;
                             services.ValidityInDays = availableService.DurationInDays;
                             services.Value = availableService.InitialValue;
                             services.Unit = UnitMaping(availableService.Unit);
-                            //services.SubscriptionID = Service.SubscriptionId;
-                            //services.RemainingUnit = Service.MeasurementUnit.ToString();
-                            //services.Remaining = Remaining;
-                            //services.Ordinal = Service.;
-                            //services.NextRenewalDate = nextrenewaldetails.NextRenewalDate.ToWSCFormat();
-                            //Services.Countries=Service.ZoneID
                             services.CountryCode = availableService.CountryCode;
-                            //services.ExpiryDate = Service.ExpiresOn.ToWSCFormat();
                             services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), availableService.ChargingType);
                             services.TimeSegment = availableService.TimeSegment.ToString();
                             if (availableService.ZoneIds != null)
                             {
                                 services.Countries = new List<string>();
-
                                 string ISO3 = null;
-
                                 foreach (int ZoneId in availableService.ZoneIds)
                                 {
-                                    //if (availableService.Zones != null)
-                                    //{
-                                    //    ISO3 = availableService.Zones.Select(x => x.Name).FirstOrDefault();
-                                    //    services.Countries.Add(ISO3);
-                                    //}
-                                    //else
-                                    //{
-                                    if (ZoneId == 2)
-                                    {
-                                        ISO3 = "GCC";
-                                        services.Countries.Add(ISO3);
-                                    }
-                                    else
-                                    {
-                                        ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneId)).CountryCodeISO3;
-                                        services.Countries.Add(ISO3);
-                                    }
 
-                                    //}
+                                    ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneId)).CountryCodeISO3;
+                                    services.Countries.Add(ISO3);
+
                                 }
-
 
                             }
                             pack.Services.Add(services);
@@ -2464,7 +2416,6 @@ namespace LP.WSC.Micro.GetPlans.API
                             pack.PackageType = availableService.ServiceType.ToString().Replace("_", "-"); ;
                             pack.Price = availableService.CostVATExc;
                             pack.ValidityInDays = availableService.DurationInDays;
-                            //pack.ExpiryDate = availableService.va.ToWSCFormat();
                             pack.ChargingType = availableService.ChargingType.ToString();
                             pack.packCode = "Single" + "_" + availableService.Id;
 
