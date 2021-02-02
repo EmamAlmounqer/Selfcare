@@ -9,4 +9,14 @@ namespace LP.WSC.Micro.DataContract.NBO.CancelReservation
     public class booleanResult : ReturnResponse
     {
     }
+
+    public enum DeliveryRequestStatus
+    {
+        Initial = 1,
+        WaitingToAssignToDelivery = 2,
+        Confirmed = 3,
+        Canceled = 4,
+        AutoCanceled = 5,
+        OldData = 6
+    }
 }

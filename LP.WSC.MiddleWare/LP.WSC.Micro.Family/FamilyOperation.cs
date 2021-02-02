@@ -1464,6 +1464,15 @@ namespace LP.WSC.Micro.Family
                     {
                         foreach (Booked_Numbers MainAccountNumber in MainAccountNumbersDetails)
                         {
+                            if (MainAccountNumber.DeliveryRequestId != null)
+                            {
+                                var DeliveryInfo = db.DeliveryRequest.FirstOrDefault(x => x.ID == MainAccountNumber.DeliveryRequestId);
+                                if (DeliveryInfo != null && (DeliveryInfo.RequestStatus != 4 || DeliveryInfo.RequestStatus != 5))
+                                {
+                                    Results.Response = (new ValidationMsg())[ResponseCode.YouAlreadyRequestedDeliveryYourDeliveryInProgress].Result;
+                                    return Results;
+                                }
+                            }
                             if (!(MainAccountNumber.ReservationStatus == (int)ReservationType.autoCancel))
                             {
                                 if (!MainAccountNumber.IsMNP == true) responseCode = NumberBookingAPIs.UnReserveNumber(MainAccountNumber.BookedNumber);
@@ -1492,6 +1501,15 @@ namespace LP.WSC.Micro.Family
                     {
                         foreach (Booked_Numbers SubAccountNumber in SubAccountNumbersDetails)
                         {
+                            if (SubAccountNumber.DeliveryRequestId != null)
+                            {
+                                var DeliveryInfo = db.DeliveryRequest.FirstOrDefault(x => x.ID == SubAccountNumber.DeliveryRequestId);
+                                if (DeliveryInfo != null && (DeliveryInfo.RequestStatus != 4 || DeliveryInfo.RequestStatus != 5))
+                                {
+                                    Results.Response = (new ValidationMsg())[ResponseCode.YouAlreadyRequestedDeliveryYourDeliveryInProgress].Result;
+                                    return Results;
+                                }
+                            }
                             if (!(SubAccountNumber.ReservationStatus == (int)ReservationType.autoCancel))
                             {
                                 if (!SubAccountNumber.IsMNP == true) responseCode = NumberBookingAPIs.UnReserveNumber(SubAccountNumber.BookedNumber);

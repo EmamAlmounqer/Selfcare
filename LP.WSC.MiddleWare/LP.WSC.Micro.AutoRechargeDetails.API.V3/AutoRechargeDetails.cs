@@ -114,7 +114,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
                             GetAutoRechargeDetailsResponseObj.PaymentMethodId = objThreshold.CardId ?? 0;
                             GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
-                            GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
+                            GetAutoRechargeDetailsResponseObj.BonusPercentage = BonusPercentageAutoTopUp;// _evaluatePromotion.BonusPercentage;
                             GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
                             GetAutoRechargeDetailsResponseObj.isBonusSet = _evaluatePromotion.IsAllowed;
                             GetAutoRechargeDetailsResponseObj.ThresholdsAutoTopUp = ThresholdValue;
@@ -128,7 +128,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
                             GetAutoRechargeDetailsResponseObj.PaymentMethodId = objThreshold.CardId ?? 0;
                             GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
-                            GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
+                            GetAutoRechargeDetailsResponseObj.BonusPercentage =//BonusPercentageAutoTopUp; _evaluatePromotion.BonusPercentage;
                             GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
                             GetAutoRechargeDetailsResponseObj.isBonusSet = false;
                             GetAutoRechargeDetailsResponseObj.ThresholdsAutoTopUp = ThresholdValue;
@@ -140,7 +140,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
                         GetAutoRechargeDetailsResponseObj.RechargeAmount = 0;
                         GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = 0;
-                        GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
+                        GetAutoRechargeDetailsResponseObj.BonusPercentage = BonusPercentageAutoTopUp;//_evaluatePromotion.BonusPercentage;
                         GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
                         GetAutoRechargeDetailsResponseObj.isBonusSet = false;
                         GetAutoRechargeDetailsResponseObj.ThresholdsAutoTopUp = ThresholdValue;

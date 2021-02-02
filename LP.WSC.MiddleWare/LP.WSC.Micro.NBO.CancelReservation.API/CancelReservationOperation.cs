@@ -88,6 +88,15 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                     //Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
                     if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && (number.Registration.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase) || number.Registration.DeviceId == DeviceID || number.RegId == regId))
                     {
+                        if(number.DeliveryRequestId!=null)
+                        {
+                            var DeliveryInfo = db.DeliveryRequest.FirstOrDefault(x => x.ID == number.DeliveryRequestId);
+                            if(DeliveryInfo!=null &&(DeliveryInfo.RequestStatus!= (int)DataContract.NBO.CancelReservation.DeliveryRequestStatus.AutoCanceled || DeliveryInfo.RequestStatus != (int)DataContract.NBO.CancelReservation.DeliveryRequestStatus.Canceled))
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.YouAlreadyRequestedDeliveryYourDeliveryInProgress].Result;
+                                return Result;
+                            }
+                        }
                         if (!number.IsMNP)
                         {
                             responseCode = NumberBookingAPIs.UnReserveNumber(MSISDN);

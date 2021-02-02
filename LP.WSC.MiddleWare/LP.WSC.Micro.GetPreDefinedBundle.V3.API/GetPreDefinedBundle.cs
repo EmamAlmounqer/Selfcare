@@ -278,6 +278,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                         });
                     }
+
+
                     getPreDefinedBundlesResponse.ProductCode = productCode;
                 }
 

@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
                 {
                     using (GetPreDefinedBundleOperation getPreDefinedBundleOperation = new GetPreDefinedBundleOperation())
                     {
-                        // getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes, MSISDN);
+                         getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes, MSISDN);
 
                         getPreDefinedBundlesResponse.PreDefinedBundles = new List<GetPreDefinedBundlesByProductCodeV3>()
                         {
@@ -51,6 +51,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
                                         VATPercentage= 0.0m,
                                         DiscountedPriceVATExc= 70.0m,
                                         OriginalPriceVATExc= 140.0m,
+                                        PaymentFrequency="Monthly",
+                                        PlanCode="Hero",
                                         Plan=new List<PreDefinedPlan>()
                                         {
                                             new PreDefinedPlan
@@ -81,7 +83,13 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
                                                 PromotionCode="9_",
                                                 Type="FreePlan",
                                                 Value="{\"ID\":108,\"Type\":\"VOICE-ON-NET\",\"Unit\":\"MilliSeconds\",\"Value\":180000000,\"Duration\":0.0,\"Commitment\":0,\"PromotionDuration\":0,\"AlreadyUsed\":false,\"AlreadyStarted\":false,\"Worth\":0.0,\"IsOptional\":false,\"IsSelected\":false,\"GroupName\":null,\"WalletTopupTriggerValue\":null,\"IsDouble\":false}"
-                                            }
+                                            },
+                                              new PackagePromotion
+                                            {
+                                                PromotionCode="2_",
+                                                Type="FreePlan",
+                                                Value="{\"ID\":187,\"Type\":\"DATA\",\"Unit\":\"BYTES\",\"Value\":107374182400,\"Duration\":0.0,\"Commitment\":0,\"PromotionDuration\":0,\"AlreadyUsed\":false,\"AlreadyStarted\":false,\"Worth\":0.0,\"IsOptional\":false,\"IsSelected\":false,\"GroupName\":\"\",\"WalletTopupTriggerValue\":0.0,\"IsDouble\":true}"
+                                            },
                                         }
 
                                     },
@@ -97,6 +105,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
                                         VATPercentage= 0.0m,
                                         DiscountedPriceVATExc= 100.0m,
                                         OriginalPriceVATExc= 183.0m,
+                                        PaymentFrequency="Monthly",
+                                        PlanCode="Superstar100",
                                         Plan=new List<PreDefinedPlan>()
                                         {
                                             new PreDefinedPlan
@@ -136,6 +146,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
                                         VATPercentage= 0.0m,
                                         DiscountedPriceVATExc= 150.0m,
                                         OriginalPriceVATExc= 324.0m,
+                                        PaymentFrequency="Monthly",
+                                        PlanCode="Superstar150",
                                         Plan=new List<PreDefinedPlan>()
                                         {
                                             new PreDefinedPlan

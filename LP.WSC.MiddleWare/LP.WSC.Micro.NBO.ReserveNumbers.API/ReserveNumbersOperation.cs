@@ -290,8 +290,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             //{
             using (WSCEntities context = new WSCEntities())
             {
-                string Regid = context.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionId && x.APIKey == "RegId").APIValue;
-                int RegidInt = int.Parse(Regid);
+               // string Regid = context.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionId && x.APIKey == "RegId").APIValue;
+                int RegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var bookedNumber = context.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegId == RegidInt && x.ReservationStatus == 1);
                 if(bookedNumber == null) {
                     Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
