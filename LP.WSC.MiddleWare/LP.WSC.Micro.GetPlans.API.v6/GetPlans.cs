@@ -2148,7 +2148,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             }
                             Services.CountryCode = Service.CountryCode;
-                            
+
                             Services.ExpiryDate = Service.ExpiresOn == new DateTime() ? null : Service.ExpiresOn.ToWSCFormat();
                             Services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ServiceChargingType);
                             Services.TimeSegment = Service.TimeSegment.ToString();
@@ -2215,7 +2215,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     packs.Code = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.PackCode).FirstOrDefault();
                     packs.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ServiceChargingType).FirstOrDefault());
                     packs.SubscriptionId = group.Select(x => x.SubscriptionId).FirstOrDefault();
-                    if( group.FirstOrDefault(x=>x.ServiceChargingType== eServiceChargingType.Promotion)!=null)
+                    if (group.FirstOrDefault(x => x.ServiceChargingType == eServiceChargingType.Promotion) != null)
                     {
                         packs.CanBuyAgain = false;
                     }
@@ -2223,7 +2223,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         packs.CanBuyAgain = true;
                     }
-                   
+
 
                     CurrentPacksResponseobj.Packs.Add(packs);
 
@@ -2432,7 +2432,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             {
                                 services.Countries = new List<string>();
 
-                                string ISO3 = null;
+                                List<string> ISO3 = null;
 
                                 foreach (int ZoneId in availableService.ZoneIds)
                                 {
@@ -2443,16 +2443,12 @@ namespace LP.WSC.Micro.GetPlans.API
                                     //}
                                     //else
                                     //{
-                                    if (ZoneId == 2)
-                                    {
-                                        ISO3 = "GCC";
-                                        services.Countries.Add(ISO3);
-                                    }
-                                    else
-                                    {
-                                        ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneId)).CountryCodeISO3;
-                                        services.Countries.Add(ISO3);
-                                    }
+                                    var Countries = CountriesWithOperators.Where(x => x.ZoneIds.Contains(ZoneId));
+                                    ISO3 = Countries.Select(x => x.CountryCodeISO3).ToList();
+                                    services.Countries.AddRange(ISO3);
+
+
+
 
                                     //}
                                 }
