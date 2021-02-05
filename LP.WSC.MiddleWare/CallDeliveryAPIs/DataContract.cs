@@ -387,7 +387,7 @@ namespace CallDeliveryAPIs.CarryDataContracts
         Carry = 1,
         Careem = 2,
     }
-  public enum DeliveryRequestStatus
+    public enum DeliveryRequestStatus
     {
         Initial = 1,
         WaitingToAssignToDelivery = 2,
@@ -404,11 +404,11 @@ namespace CallDeliveryAPIs.CarryDataContracts
         NoDriverAvailable = 3,
         CanceledByDriver = 4,
         NotOperatingInThisArea = 5,
-        DeliveryInProgress=6,
-        OutsideDeliveryTime=7,
+        DeliveryInProgress = 6,
+        OutsideDeliveryTime = 7,
         DriverArrived = 8,
-        AssigningDriver= 9
-       
+        AssigningDriver = 9
+
     }
 
 
@@ -531,4 +531,41 @@ namespace CallDeliveryAPIs.CarryDataContracts
 
 
 
+}
+namespace CallDeliveryAPIs.STCDataContracts
+{
+    public class BaseResponse
+    {
+        public bool is_successful { get; set; }
+        public int error_code { get; set; }
+        public string error_msg { get; set; }
+        public List<response> response { get; set; }
+    }
+
+    public class response
+    {
+        public int shipment_id { get; set; }
+       
+    }
+
+    public class item
+    {
+        public string name { get; set; }
+
+        
+    }
+    [Serializable]
+    [DataContract]
+    public class activateOrderResult
+    {
+        [DataMember]
+        public string code { set; get; }
+        [DataMember]
+        public string message { set; get; }
+    }
+
+    public class activateOrderData
+    {
+        public string sim_serial { get; set; }
+    }
 }
