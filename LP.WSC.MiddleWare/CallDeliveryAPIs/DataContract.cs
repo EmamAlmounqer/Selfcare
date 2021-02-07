@@ -548,12 +548,7 @@ namespace CallDeliveryAPIs.STCDataContracts
        
     }
 
-    public class item
-    {
-        public string name { get; set; }
-
-        
-    }
+  
     [Serializable]
     [DataContract]
     public class activateOrderResult
@@ -568,4 +563,95 @@ namespace CallDeliveryAPIs.STCDataContracts
     {
         public string sim_serial { get; set; }
     }
+
+    public class activateOrderRequest
+    {
+        public int userid { get; set; }
+        public string action { get; set; }
+        public string externalid { get; set; }
+        public activateOrderData data { get; set; }
+    }
+
+    public class Request
+    {
+        public string organization_code { get; set; }
+        public string lmd_code { get; set; }
+        public string journey_code { get; set; }
+        public string sender_full_name { get; set; }
+        public string sender_long { get; set; }
+        public string sender_lat { get; set; }
+        public string sender_mobile { get; set; }
+        public string receiver_full_name { get; set; }
+        public string receiver_long { get; set; }
+        public string receiver_lat { get; set; }
+        public string receiver_mobile { get; set; }
+        public string bill_reference_no { get; set; }
+        public string bill_amount { get; set; }
+        public string collect_amount { get; set; }
+        public List<item> items { get; set; }
+        public string sender_address { get; set; }
+        public string receiver_address { get; set; }
+        public string external_otp { get; set; }
+        public string notes { get; set; }
+        public string sender_email { get; set; }
+        public string receiver_email { get; set; }
+        public string created_manually { get; set; }
+        public string agent_groups { get; set; }
+
+    }
+
+    public class item
+    {
+        public string name { get; set; }
+        public string serial { get; set; }
+        public string price { get; set; }
+        public string requires_scan_before_dispatch { get; set; }
+        public string requires_scan_upon_delivery { get; set; }
+        public string requires_activation { get; set; }
+        
+    }
+    [Serializable]
+    [DataContract]
+    public class TripInformationResponse : ResponseResult
+    {
+        [DataMember]
+        public string booking_id { get; set; }
+        [DataMember]
+        public string status { get; set; }
+        [DataMember]
+        public int product_id { get; set; }
+        [DataMember]
+        public string product_name { get; set; }
+        [DataMember]
+        public VehicleDetails vehicle_details { get; set; }
+        [DataMember]
+        public DriverDetails driver_details { get; set; }
+        [DataMember]
+        public PickupDetails pickup_details { get; set; }
+        [DataMember]
+        public DropoffDetails dropoff_details { get; set; }
+        //[DataMember]
+        //public long pickup_time { get; set; }
+        [DataMember]
+        public string promo_code { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class TrackInformationResponse : ResponseResult
+    {
+        [DataMember]
+        public int eta { get; set; }
+        [DataMember]
+        public string status { get; set; }
+        [DataMember]
+        public VehicleDetails vehicle_details { get; set; }
+        [DataMember]
+        public DriverDetails driver_details { get; set; }
+        [DataMember]
+        public DriverLocationDetails driver_location_details { get; set; }
+        [DataMember]
+        public string cancelation_reason { get; set; }
+    }
+
 }

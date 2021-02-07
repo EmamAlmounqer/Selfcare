@@ -733,7 +733,7 @@ namespace LP.WSC.Micro.Family.V2
                                             isNumberReserved = true;
                                             number.ReservationStatus = (int)ReservationType.cancel;
                                             number.CancelReservationTime = DateTime.Now;
-                                            ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
+                                            //ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
                                             if (MNPNumber != null)
                                             {
                                                 MNPNumber.ReservationStatus = (int)ReservationType.cancel;

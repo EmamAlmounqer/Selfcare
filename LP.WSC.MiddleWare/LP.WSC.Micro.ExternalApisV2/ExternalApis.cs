@@ -1954,7 +1954,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                                 isNumberReserved = true;
                                 number.ReservationStatus = (int)ReservationType.cancel;
                                 number.CancelReservationTime = DateTime.Now;
-                                ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
+                                //ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
                                 if (MNPNumber != null)
                                 {
                                     MNPNumber.ReservationStatus = (int)ReservationType.cancel;
@@ -2237,7 +2237,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                             {
                                 number.ReservationStatus = (int)ReservationType.cancel;
                                 number.CancelReservationTime = DateTime.Now;
-                                ValidateVanityNumberWithPlans.CancelUserSelectedPlan(user.ID);
+                               // ValidateVanityNumberWithPlans.CancelUserSelectedPlan(user.ID);
                                 if (MNPNumber != null)
                                 {
                                     MNPNumber.ReservationStatus = (int)ReservationType.cancel;

@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
                 {
                     using (GetPreDefinedBundleOperation getPreDefinedBundleOperation = new GetPreDefinedBundleOperation())
                     {
-                        // getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes, MSISDN);
+                        getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes, MSISDN);
 
                         getPreDefinedBundlesResponse.PreDefinedBundles = new List<GetPreDefinedBundlesByProductCodeV3>()
                         {

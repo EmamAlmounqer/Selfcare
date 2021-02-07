@@ -1055,7 +1055,7 @@ namespace LP.WSC.Micro.Family
                                     isNumberReserved = true;
                                     number.ReservationStatus = (int)ReservationType.cancel;
                                     number.CancelReservationTime = DateTime.Now;
-                                    ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
+                                   // ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
 
                                     UpdatePromoCode(number.PromotionID ?? 0);
 
