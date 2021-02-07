@@ -259,6 +259,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType)
 
                             });
+                            
 
                         }
 
@@ -299,7 +300,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             OriginalPriceVATExc = service.PlanPrice.TotalCostVATExc,
                             VATPercentage = service.PlanPrice.VATPercentage,
                             Plan = plans,
-                            Promotions= Promotion
+                            Promotions = Promotion,
+                            PaymentFrequency = "Monthly",
+                            PlanCode = service.PredefinedPlanNameEn
 
 
 

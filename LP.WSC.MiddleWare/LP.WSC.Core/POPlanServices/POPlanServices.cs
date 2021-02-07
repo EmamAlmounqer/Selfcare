@@ -1482,7 +1482,7 @@ namespace LP.WSC.Core.POPlanServices
                     using (new OperationContextScope(client.InnerChannel))
                     {
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        _addCustomerPromotion = client.AddCustomerPromotion(MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit);
+                       // _addCustomerPromotion = client.AddCustomerPromotion(MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit);
                         return _addCustomerPromotion;
                     }
                 }

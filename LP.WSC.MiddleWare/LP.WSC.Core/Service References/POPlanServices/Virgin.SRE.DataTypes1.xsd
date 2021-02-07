@@ -308,6 +308,93 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="ScheduledCustomerPromotionType" nillable="true" type="tns:ScheduledCustomerPromotionType" />
+  <xs:complexType name="AddCustomerPromotionRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AdjustmentReason" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CounterId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DaysAfterRenewal" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PluginId" type="xs:int" />
+      <xs:element minOccurs="0" name="ProcessHistoryId" type="xs:int" />
+      <xs:element minOccurs="0" name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
+      <xs:element minOccurs="0" name="PromotionStatus" type="tns:ePromotionStatus" />
+      <xs:element minOccurs="0" name="RedeemProcceses" nillable="true" type="tns:ArrayOfeProcessAction" />
+      <xs:element minOccurs="0" name="SkipPromotionValidation" type="xs:boolean" />
+      <xs:element minOccurs="0" name="SourceChannel" type="tns:eChannel" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AddCustomerPromotionRequest" nillable="true" type="tns:AddCustomerPromotionRequest" />
+  <xs:simpleType name="ePromotionStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Pending">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Redeemed">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Canceled">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ReferrerChurns">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="CustomerChurns">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Expired">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ServiceIsNotActive">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">7</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Failed">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ePromotionStatus" nillable="true" type="tns:ePromotionStatus" />
+  <xs:complexType name="ArrayOfeProcessAction">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="eProcessAction" type="tns:eProcessAction" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfeProcessAction" nillable="true" type="tns:ArrayOfeProcessAction" />
   <xs:simpleType name="eChannel">
     <xs:restriction base="xs:string">
       <xs:enumeration value="Unknown" />
@@ -616,6 +703,13 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">11</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="DoublePlanPromotion">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">12</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
@@ -988,6 +1082,7 @@
   <xs:element name="ArrayOfPredefinedPlan" nillable="true" type="tns:ArrayOfPredefinedPlan" />
   <xs:complexType name="PredefinedPlan">
     <xs:sequence>
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="IsHotOffer" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsPopular" type="xs:boolean" />
