@@ -18,6 +18,8 @@
         <EntityTypeShape EntityType="DeliveryServiceModel.DeliveryRequest" Width="1.5" PointX="0.75" PointY="7.5" />
         <AssociationConnector Association="DeliveryServiceModel.FK_DeliveryRequestTracking_DeliveryRequest" />
         <AssociationConnector Association="DeliveryServiceModel.FK_DeliveryTrackingStatus_DeliveryRequest" />
+        <EntityTypeShape EntityType="DeliveryServiceModel.DeliveryLookUPs" Width="1.5" PointX="3.375" PointY="0.75" />
+        <AssociationConnector Association="DeliveryServiceModel.FK_DeliveryRequest_DeliveryRequest" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

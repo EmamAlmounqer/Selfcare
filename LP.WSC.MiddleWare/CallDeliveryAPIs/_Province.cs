@@ -12,7 +12,7 @@ namespace CallDeliveryAPIs
     {
         private string key_Province = System.Configuration.ConfigurationManager.AppSettings["key_Province"];
         private string URL_Province = System.Configuration.ConfigurationManager.AppSettings["URL_Province"];
-
+        private bool Switch_Between_Courier = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["Switch_Between_Courier"]);
 
 
         public int GetProvinceID(string lat, string lng)
@@ -31,6 +31,7 @@ namespace CallDeliveryAPIs
                 {
                     string shortname = string.Empty;
                     string localityname = string.Empty;
+                    string Country = string.Empty;
                     foreach (var item in oProvinceObject.results)
                     {
 
@@ -39,10 +40,13 @@ namespace CallDeliveryAPIs
                         {
                             var address_components = item.address_components.FirstOrDefault(z => z.types.Contains("administrative_area_level_1"));
                             var locality_components = item.address_components.FirstOrDefault(z => z.types.Contains("locality"));
+                            var Country_components = item.address_components.FirstOrDefault(z => z.types.Contains("country"));
                             if (address_components != null)
                                 shortname = address_components.short_name;
                             if (locality_components != null)
                                 localityname = locality_components.short_name;
+                            if (Country_components != null)
+                                Country = Country_components.short_name;
                             break;
                         }
 
@@ -52,17 +56,65 @@ namespace CallDeliveryAPIs
                             break;
                         }
                     }
-                    var Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == shortname.ToLower());
-                    if (Province_id != null)
+                    if (Switch_Between_Courier == true)
                     {
-                        return Province_id.Id;
+                        string LaseDeliverydoneby = db.DeliveryLookUPs.FirstOrDefault(x => x.Key == "LastDeliveryDoneBy").Value;
+                        if (LaseDeliverydoneby == CourierType.STC.ToString())
+                        {
+                            var Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == shortname.ToLower());
+                            if (Province_id != null)
+                            {
+                                return Province_id.Id;
+                            }
+                            else
+                            {
+                                Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == localityname.ToLower());
+                                if (Province_id != null)
+                                {
+                                    return Province_id.Id;
+                                }
+                                else
+                                {
+                                    Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == Country.ToLower());
+                                    if (Province_id != null)
+                                    {
+                                        return Province_id.Id;
+                                    }
+                                }
+                            }
+                        }
+                        else
+                        {
+                           var Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == Country.ToLower());
+                            if (Province_id != null)
+                            {
+                                return Province_id.Id;
+                            }
+                        }
                     }
+
                     else
                     {
-                        Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == localityname.ToLower());
+                        var Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == shortname.ToLower());
                         if (Province_id != null)
                         {
                             return Province_id.Id;
+                        }
+                        else
+                        {
+                            Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == localityname.ToLower());
+                            if (Province_id != null)
+                            {
+                                return Province_id.Id;
+                            }
+                            else
+                            {
+                                Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == Country.ToLower());
+                                if (Province_id != null)
+                                {
+                                    return Province_id.Id;
+                                }
+                            }
                         }
                     }
                 }

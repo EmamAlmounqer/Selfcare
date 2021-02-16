@@ -294,6 +294,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string PromotionCode { get; set; }
         [DataMember]
         public NextPlansRenewalDetails NextPlansRenewalDetails { get; set; }
+        [DataMember]
+        public bool HasBasePlan { get; set; }
+
 
 
     }

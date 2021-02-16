@@ -95,7 +95,6 @@ namespace DeliveryService
                 {
                     if (!string.IsNullOrEmpty(TripInformation.status) && TripInformation.driver_details != null && !string.IsNullOrEmpty(TripInformation.driver_details.driver_name) && !IsDummyDrive)
                         break;
-
                     try
                     {
                         if (courier.NumberOfRetries > 0)

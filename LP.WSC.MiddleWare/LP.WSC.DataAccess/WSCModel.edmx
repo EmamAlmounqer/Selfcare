@@ -629,6 +629,14 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="ID" Type="int" Nullable="false" />
           <Property Name="Value" Type="nvarchar" MaxLength="100" />
         </EntityType>
+        <EntityType Name="DeliveryLookUPs">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Key" Type="nvarchar" MaxLength="50" />
+          <Property Name="Value" Type="nvarchar" MaxLength="50" />
+        </EntityType>
         <EntityType Name="DeliveryRequest">
           <Key>
             <PropertyRef Name="ID" />
@@ -3900,6 +3908,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="CVMPromo" EntityType="Self.CVMPromo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeepLinkingParams" EntityType="Self.DeepLinkingParams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryCancellationReason" EntityType="Self.DeliveryCancellationReason" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DeliveryLookUPs" EntityType="Self.DeliveryLookUPs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryRequest" EntityType="Self.DeliveryRequest" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryRequestStatus" EntityType="Self.DeliveryRequestStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryRequestTracking" EntityType="Self.DeliveryRequestTracking" Schema="dbo" store:Type="Tables" />
@@ -5343,6 +5352,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="WSCSession" EntitySet="WSCSession" />
             <End Role="WSCSessionData" EntitySet="WSCSessionData" />
           </AssociationSet>
+          <EntitySet Name="DeliveryLookUPs" EntityType="WSCModel.DeliveryLookUPs" />
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -9492,6 +9502,14 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="DeliveryLookUPs">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Key" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -12092,6 +12110,15 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="APIValue" ColumnName="APIValue" />
                 <ScalarProperty Name="APIKey" ColumnName="APIKey" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DeliveryLookUPs">
+            <EntityTypeMapping TypeName="WSCModel.DeliveryLookUPs">
+              <MappingFragment StoreEntitySet="DeliveryLookUPs">
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Key" ColumnName="Key" />
+                <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

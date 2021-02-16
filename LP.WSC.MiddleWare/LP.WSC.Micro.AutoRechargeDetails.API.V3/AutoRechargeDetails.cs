@@ -34,9 +34,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         private DateTime WalletPromotionStartDate = Convert.ToDateTime(System.Configuration.ConfigurationManager.AppSettings["WalletPromotionStartDate"]);
 
         private decimal AutoTopUpBonusPercentage = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["AutoTop-upBonusPercentage"]);
-        
 
-        
+        private string ThresholdsAutoTopUpValue = System.Configuration.ConfigurationManager.AppSettings["ThresholdsAutoTopUpValue"];
+
+
 
 
 
@@ -76,7 +77,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     {
                         _evaluatePromotion = client.EvaluatePromotion(GetProductCodeByMSISDN(regId, MSISDN), 3, PromotionPluginCode.auto_topup.ToString(), MSISDN, null);
                     };
-                    Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1);
+                    Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 1 && x.IsActive == 1);
                     if (objThreshold != null && objThreshold.Amount > 0) PromoDetails = db.PromotionDenominations.FirstOrDefault(x => x.Value == objThreshold.Amount);
                     else PromoDetails = db.PromotionDenominations.FirstOrDefault();
                     if (objThreshold != null)
@@ -105,7 +106,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         if (objThreshold.MinimumRechargeBalance > 0)
                         {
                             //string counterID = NobillCustomerDetailsObj.GetCounterValue(MSISDN, CounterID);
-                            GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = Convert.ToDecimal(Convert.ToDouble(10));
+                            GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = Convert.ToDecimal(Convert.ToDouble(objThreshold.MinimumRechargeBalance));
                             GetAutoRechargeDetailsResponseObj.RechargeAmount = objThreshold.Amount;
                             GetAutoRechargeDetailsResponseObj.AutoRechargeStatus = objThreshold.IsActive == 1 ? true : false;
                             GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
@@ -114,22 +115,18 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
                             GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
                             GetAutoRechargeDetailsResponseObj.isBonusSet = _evaluatePromotion.IsAllowed;
+                            GetAutoRechargeDetailsResponseObj.ThresholdsAutoTopUp = ThresholdValue;
 
-                            }
-                            else
-                            {
-                                GetAutoRechargeDetailsResponseObj.isBonusSet = false;
-                            }
                         }
                         else
                         {
-                            GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = 10;
+                            GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = Convert.ToDecimal(Convert.ToDouble(objThreshold.MinimumRechargeBalance));
                             GetAutoRechargeDetailsResponseObj.RechargeAmount = objThreshold.Amount;
                             GetAutoRechargeDetailsResponseObj.AutoRechargeStatus = objThreshold.IsActive == 1 ? true : false;
                             GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
                             GetAutoRechargeDetailsResponseObj.PaymentMethodId = objThreshold.CardId ?? 0;
                             GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
-                            GetAutoRechargeDetailsResponseObj.BonusPercentage =//BonusPercentageAutoTopUp; _evaluatePromotion.BonusPercentage;
+                            GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
                             GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
                             GetAutoRechargeDetailsResponseObj.isBonusSet = false;
                             GetAutoRechargeDetailsResponseObj.ThresholdsAutoTopUp = ThresholdValue;
@@ -141,7 +138,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
                         GetAutoRechargeDetailsResponseObj.RechargeAmount = 0;
                         GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = 0;
-                        GetAutoRechargeDetailsResponseObj.BonusPercentage = BonusPercentageAutoTopUp;//_evaluatePromotion.BonusPercentage;
+                        GetAutoRechargeDetailsResponseObj.BonusPercentage = _evaluatePromotion.BonusPercentage;
                         GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
                         GetAutoRechargeDetailsResponseObj.isBonusSet = false;
                         GetAutoRechargeDetailsResponseObj.ThresholdsAutoTopUp = ThresholdValue;
@@ -293,6 +290,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     CheckThreshold.MinimumRechargeBalance = 0;
                                     CheckThreshold.IsActive = 0;
                                     CheckThreshold.TopUpPlanAmount = TopUpPlanAmount;
+                                    db.UserCreditCard.FirstOrDefault(x => x.IsActive == true && x.RegID == RegId && x.CreditID == PaymentMethodId).IsDefultforRecurringPayment = false;
                                     HttpClientContext.Add("ResponseCode", "9");
                                     db.SaveChanges();
                                     response = 0;
@@ -340,8 +338,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
                 UserCreditCard CreditCardInformation = new UserCreditCard();
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //int FatherRegidInt = int.Parse(FatherRegid);
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => (x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1) || (x.BookedNumber == MSISDN && x.ReservationStatus == 1));
                 int RegId = (int)RegIdForMSISDN.RegId;
                 if (RegIdForMSISDN == null)
@@ -543,8 +542,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             {
 
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //int FatherRegidInt = int.Parse(FatherRegid);
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => (x.BookedNumber == MSISDN && x.ReservationStatus == 3) && x.BookingStatus == 1 || (x.BookedNumber == MSISDN && x.ReservationStatus == 1));
                 int RegId = (int)RegIdForMSISDN.RegId;
                 if (RegIdForMSISDN == null)
@@ -886,8 +886,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             {
 
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //int FatherRegidInt = int.Parse(FatherRegid);
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && ((x.ReservationStatus == 3 && x.BookingExpiryDate > DateTime.Now) || x.BookingStatus == 1));
 
                 if (RegIdForMSISDN == null)
@@ -1366,10 +1367,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 Denominations = db.PromotionDenominations.ToList();
                 foreach (var PromotionDenomination in Denominations)
                 {
-                    //if (PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value && PromotionDenomination.EnableMinimumThresholdBalance == true)
-                    //{
-                        //if (PromotionDenomination.Value > 50 || PromotionDenomination.Value == 10)
-                        //{
+                    if (PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value && PromotionDenomination.EnableMinimumThresholdBalance == true)
+                    {
+                        if (PromotionDenomination.Value > 50)
+                        {
 
                             AutoTopUpListDenomination =
 
@@ -1377,8 +1378,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 {
                                     Value = PromotionDenomination.Value ?? 0,
                                     BonusPercentage = _evaluatePromotionAutoTopup.BonusPercentage,
-                                   
-                                    WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ?Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance):0
+
+                                    WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
 
 
 
@@ -1387,7 +1388,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
 
                             Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
-                        //}
+                        }
 
 
                         OneOffDenomination =
@@ -1401,33 +1402,33 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         Results.DenominationsTopUp.Add(OneOffDenomination);
 
 
-                    //}
-                    //else
-                    //{
-                    //    //if (PromotionDenomination.Value > 50 || PromotionDenomination.Value==10)
-                    //    //{
-                    //        AutoTopUpListDenomination =
+                    }
+                    else
+                    {
+                        if (PromotionDenomination.Value > 50)
+                        {
+                            AutoTopUpListDenomination =
 
-                    //                new denomination
-                    //                {
-                    //                    Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
-                    //                    BonusPercentage = 0,
-                    //                    WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
-                    //                };
+                                    new denomination
+                                    {
+                                        Value = PromotionDenomination.Value ?? 0,
+                                        BonusPercentage = 0,
+                                        WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
+                                    };
 
-                    //        Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
-                    //    //}
+                            Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
+                        }
 
-                    //    OneOffDenomination =
-                    //        new denomination
-                    //        {
-                    //            Value = Convert.ToDouble(PromotionDenomination.Value ?? 0),
-                    //            BonusPercentage = 0,
-                    //            WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
-                    //        };
+                        OneOffDenomination =
+                            new denomination
+                            {
+                                Value = PromotionDenomination.Value ?? 0,
+                                BonusPercentage = 0,
+                                WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
+                            };
 
-                    //    Results.DenominationsTopUp.Add(OneOffDenomination);
-                    //}
+                        Results.DenominationsTopUp.Add(OneOffDenomination);
+                    }
                 }
 
                 //Results.Add(AutoTopUpList);

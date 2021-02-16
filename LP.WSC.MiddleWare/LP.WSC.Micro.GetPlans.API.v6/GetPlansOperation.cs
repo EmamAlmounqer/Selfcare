@@ -441,73 +441,73 @@ namespace LP.WSC.Micro.GetPlans.API
             }
         }
 
-        public CurrentPacksResponse CurrentPacks(string MSISDN, bool isIncludePromotion)
-        {
-            CurrentPacksResponse Results = new CurrentPacksResponse();
-            string Email = string.Empty;
-            int regId = -1;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            {
-                Email = ClientContext.Instance["Email"];
-                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            }
-            else
-            {
-                Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+        //public CurrentPacksResponse CurrentPacks(string MSISDN, bool isIncludePromotion)
+        //{
+        //    CurrentPacksResponse Results = new CurrentPacksResponse();
+        //    string Email = string.Empty;
+        //    int regId = -1;
+        //    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+        //    {
+        //        Email = ClientContext.Instance["Email"];
+        //        regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+        //    }
+        //    else
+        //    {
+        //        Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
 
-                return Results;
-            }
-            if (!string.IsNullOrEmpty(MSISDN))
-                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-            else
-            {
-                if (ClientContext.Instance != null && ClientContext.Instance["BookedNumber"] != null)
-                {
-                    MSISDN = ClientContext.Instance["BookedNumber"].Trim();
-                }
-            }
+        //        return Results;
+        //    }
+        //    if (!string.IsNullOrEmpty(MSISDN))
+        //        MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+        //    else
+        //    {
+        //        if (ClientContext.Instance != null && ClientContext.Instance["BookedNumber"] != null)
+        //        {
+        //            MSISDN = ClientContext.Instance["BookedNumber"].Trim();
+        //        }
+        //    }
 
-            GetPlans getPlansObj = new GetPlans();
-            string responseCode = "-1";
-            Results = getPlansObj.GetCurrentPacks(MSISDN, regId, isIncludePromotion, out responseCode);
-            if (Results != null && responseCode == "000")
-                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            if (responseCode == "-1")
-                Results.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
-            if (responseCode == "-2")
-                Results.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-            if (responseCode == "001")
-                Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            else if (responseCode == "-999")
-                Results.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-            return Results;
+        //    GetPlans getPlansObj = new GetPlans();
+        //    string responseCode = "-1";
+        //    Results = getPlansObj.GetCurrentPacks(MSISDN, regId, isIncludePromotion, out responseCode);
+        //    if (Results != null && responseCode == "000")
+        //        Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //    if (responseCode == "-1")
+        //        Results.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+        //    if (responseCode == "-2")
+        //        Results.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+        //    if (responseCode == "001")
+        //        Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //    else if (responseCode == "-999")
+        //        Results.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+        //    return Results;
 
-            return Results;
-        }
+        //    return Results;
+        //}
 
-        public availablePacksResponse AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort)
-        {
-            availablePacksResponse Response = new availablePacksResponse();
-            string Email = null;
-            int regId = -1;
-            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
-            {
-                Email = ClientContext.Instance["Email"];
-                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            }
-            GetPlans getPlansObj = new GetPlans();
-            string responseCode = "-1";
-            Response.Packs = getPlansObj.AvailablePacks(MSISDN, producCodes, ServiceTypes, packType, filter, sort,regId, out responseCode);
-            if (responseCode == "-1")
-            {
-                Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
-            }
-            if (Response != null && responseCode == "000")
-                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            else if (responseCode == "-999")
-                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-            return Response;
-        }
+        //public availablePacksResponse AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort)
+        //{
+        //    availablePacksResponse Response = new availablePacksResponse();
+        //    string Email = null;
+        //    int regId = -1;
+        //    if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+        //    {
+        //        Email = ClientContext.Instance["Email"];
+        //        regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+        //    }
+        //    GetPlans getPlansObj = new GetPlans();
+        //    string responseCode = "-1";
+        //    Response.Packs = getPlansObj.AvailablePacks(MSISDN, producCodes, ServiceTypes, packType, filter, sort,regId, out responseCode);
+        //    if (responseCode == "-1")
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
+        //    }
+        //    if (Response != null && responseCode == "000")
+        //        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //    else if (responseCode == "-999")
+        //        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+        //    return Response;
+        //}
 
     }
 }

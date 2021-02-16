@@ -230,5 +230,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CustomerContactInfo> CustomerContactInfo { get; set; }
         public virtual DbSet<WSCSession> WSCSession { get; set; }
         public virtual DbSet<WSCSessionData> WSCSessionData { get; set; }
+        public virtual DbSet<DeliveryLookUPs> DeliveryLookUPs { get; set; }
     }
 }

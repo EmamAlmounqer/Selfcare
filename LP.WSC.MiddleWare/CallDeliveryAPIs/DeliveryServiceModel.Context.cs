@@ -34,5 +34,6 @@ namespace CallDeliveryAPIs
         public DbSet<CourierWorkingTime> CourierWorkingTime { get; set; }
         public DbSet<Province> Province { get; set; }
         public DbSet<DeliveryRequest> DeliveryRequest { get; set; }
+        public DbSet<DeliveryLookUPs> DeliveryLookUPs { get; set; }
     }
 }

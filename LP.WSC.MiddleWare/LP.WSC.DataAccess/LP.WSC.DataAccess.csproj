@@ -270,6 +270,9 @@
     <Compile Include="DeliveryCancellationReason.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="DeliveryLookUPs.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="DeliveryRequest.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

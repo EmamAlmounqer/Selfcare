@@ -272,6 +272,7 @@
       <xs:element minOccurs="0" name="Duration" type="xs:double" />
       <xs:element minOccurs="0" name="GroupName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="IsDouble" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsOptional" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsSelected" type="xs:boolean" />
       <xs:element minOccurs="0" name="PromotionDuration" type="xs:int" />
@@ -972,6 +973,7 @@
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="NotificationName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PackCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PaymentFrequency" type="tns:ePaymentFrequency" />
       <xs:element minOccurs="0" name="Promotions" nillable="true" type="tns:ArrayOfPromotionBenefit" />
       <xs:element minOccurs="0" name="ProviderCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="RoamingRateType" nillable="true" type="xs:string" />
@@ -999,6 +1001,18 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceINStructure" nillable="true" type="tns:eServiceINStructure" />
+  <xs:simpleType name="ePaymentFrequency">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NA" />
+      <xs:enumeration value="Daily" />
+      <xs:enumeration value="Weekly" />
+      <xs:enumeration value="Monthly" />
+      <xs:enumeration value="Yearly" />
+      <xs:enumeration value="QuadAYear" />
+      <xs:enumeration value="TwiceAYear" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ePaymentFrequency" nillable="true" type="tns:ePaymentFrequency" />
   <xs:simpleType name="eServiceCategory">
     <xs:restriction base="xs:string">
       <xs:enumeration value="VoiceLocal">

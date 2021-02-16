@@ -30,13 +30,13 @@ namespace LP.WSC.Micro.WebAppleSession.API.V1
 {
     public class WebAppleSessionOperation : OperationBase
     {
- 
+
         private static string P12File = ConfigurationManager.AppSettings["P12File"];
-        private static string AppleUrl= ConfigurationManager.AppSettings["AppleUrl"];
+        private static string AppleUrl = ConfigurationManager.AppSettings["AppleUrl"];
         private static string merchantIdentifier = ConfigurationManager.AppSettings["merchantIdentifier"];
-        private static string displayName= ConfigurationManager.AppSettings["displayName"];
+        private static string displayName = ConfigurationManager.AppSettings["displayName"];
         private static string initiative = ConfigurationManager.AppSettings["initiative"];
-        private static string initiativeContext= ConfigurationManager.AppSettings["initiativeContext"];
+        private static string initiativeContext = ConfigurationManager.AppSettings["initiativeContext"];
 
         public StartAppleSessionForWebResponse StartAppleSessionForWeb()
         {
@@ -54,7 +54,7 @@ namespace LP.WSC.Micro.WebAppleSession.API.V1
                 req.Method = "POST";
                 req.ContentType = "application/json";
 
-                string postData = string.Format("{{\"merchantIdentifier\":\"{0}\",\"displayName\":\"{1}\",\"initiative\":\"{2}\",\"initiativeContext\":\"{3}\"}}", merchantIdentifier, displayName, initiative, initiativeContext );
+                string postData = string.Format("{{\"merchantIdentifier\":\"{0}\",\"displayName\":\"{1}\",\"initiative\":\"{2}\",\"initiativeContext\":\"{3}\"}}", merchantIdentifier, displayName, initiative, initiativeContext);
                 byte[] postBytes = Encoding.UTF8.GetBytes(postData);
 
                 req.ContentLength = postBytes.Length;
@@ -73,7 +73,7 @@ namespace LP.WSC.Micro.WebAppleSession.API.V1
                     dynamic result = ser.Deserialize<dynamic>(line);
 
                     results.merchantSessionIdentifier = result["merchantSessionIdentifier"];
-                    results.epochTimestamp= result["epochTimestamp"];
+                    results.epochTimestamp = result["epochTimestamp"];
                     results.expiresAt = result["expiresAt"];
                     results.nonce = result["nonce"];
                     results.merchantIdentifier = result["merchantIdentifier"];

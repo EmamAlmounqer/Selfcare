@@ -29,7 +29,7 @@ namespace LP.WSC.Core.SecurityManagement
                 //-----------New Table-------------------
                 if (db.WSCSession.Any(x => x.WSCAPISessionID == sessionId))
                 {
-                    return db.WSCSession.Include("WSCSessionData").Any(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(z=>z.APIValue == deviceId)!=null);
+                    return db.WSCSession.Include("WSCSessionData").Any(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(z => z.APIValue == deviceId) != null);
                 }
                 else
                 {
@@ -54,9 +54,9 @@ namespace LP.WSC.Core.SecurityManagement
                 //}
                 //--------------------------
                 //------------New Table------------
-                var userSessions = db.WSCSession.Include("WSCSessionData").Where(z => z.WSCSessionData.FirstOrDefault(c=>c.APIValue == RegId)!=null && z.WSCSessionData.FirstOrDefault(y=>y.APIKey == "RegId")!=null).Select(si => si.WSCAPISessionID).ToList();
+                var userSessions = db.WSCSession.Include("WSCSessionData").Where(z => z.WSCSessionData.FirstOrDefault(c => c.APIValue == RegId) != null && z.WSCSessionData.FirstOrDefault(y => y.APIKey == "RegId") != null).Select(si => si.WSCAPISessionID).ToList();
                 var AlluserSessions = db.WSCSession.Include("WSCSessionData").Where(z => userSessions.Contains(z.WSCAPISessionID)).ToList();
-                int count = AlluserSessions.Where(p => p.WSCSessionData.FirstOrDefault(x=>x.APIKey == "DeviceID")!=null).GroupBy(t => t.WSCSessionData.Select(c=>c.APIValue)).ToList().Count;
+                int count = AlluserSessions.Where(p => p.WSCSessionData.FirstOrDefault(x => x.APIKey == "DeviceID") != null).GroupBy(t => t.WSCSessionData.Select(c => c.APIValue)).ToList().Count;
                 if (count > 1)
                 {
                     HttpClientContext.Add("ResponseCode", "10");

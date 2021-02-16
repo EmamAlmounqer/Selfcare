@@ -386,6 +386,7 @@ namespace CallDeliveryAPIs.CarryDataContracts
     {
         Carry = 1,
         Careem = 2,
+        STC=3
     }
     public enum DeliveryRequestStatus
     {
@@ -539,7 +540,7 @@ namespace CallDeliveryAPIs.STCDataContracts
         public bool is_successful { get; set; }
         public int error_code { get; set; }
         public string error_msg { get; set; }
-        public List<response> response { get; set; }
+        public response response { get; set; }
     }
 
     public class response
@@ -548,7 +549,7 @@ namespace CallDeliveryAPIs.STCDataContracts
        
     }
 
-  
+
     [Serializable]
     [DataContract]
     public class activateOrderResult
@@ -588,7 +589,7 @@ namespace CallDeliveryAPIs.STCDataContracts
         public string bill_reference_no { get; set; }
         public string bill_amount { get; set; }
         public string collect_amount { get; set; }
-        public List<item> items { get; set; }
+        public string items { get; set; }
         public string sender_address { get; set; }
         public string receiver_address { get; set; }
         public string external_otp { get; set; }
@@ -605,9 +606,9 @@ namespace CallDeliveryAPIs.STCDataContracts
         public string name { get; set; }
         public string serial { get; set; }
         public string price { get; set; }
-        public string requires_scan_before_dispatch { get; set; }
-        public string requires_scan_upon_delivery { get; set; }
-        public string requires_activation { get; set; }
+        public bool requires_scan_before_dispatch { get; set; }
+        public bool requires_scan_upon_delivery { get; set; }
+        public bool requires_activation { get; set; }
         
     }
     [Serializable]
@@ -652,6 +653,13 @@ namespace CallDeliveryAPIs.STCDataContracts
         public DriverLocationDetails driver_location_details { get; set; }
         [DataMember]
         public string cancelation_reason { get; set; }
+    }
+
+    public enum CourierType
+    {
+        Carry = 1,
+        Careem = 2,
+        STC = 3
     }
 
 }

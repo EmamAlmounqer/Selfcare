@@ -57,8 +57,14 @@ namespace CallDeliveryAPIs
         public string Exception { get; set; }
         public string DummyDriverName { get; set; }
         public string DummyDriverOrderId { get; set; }
+        public Nullable<int> ServicePaymentId { get; set; }
+        public string PackageDescription { get; set; }
+        public string PackageName { get; set; }
+        public Nullable<decimal> AmountToCollect { get; set; }
     
         public virtual ICollection<DeliveryRequestTracking> DeliveryRequestTracking { get; set; }
         public virtual ICollection<DeliveryTrackingStatus> DeliveryTrackingStatus { get; set; }
+        public virtual DeliveryRequest DeliveryRequest1 { get; set; }
+        public virtual DeliveryRequest DeliveryRequest2 { get; set; }
     }
 }

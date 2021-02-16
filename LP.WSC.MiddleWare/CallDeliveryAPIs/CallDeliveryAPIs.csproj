@@ -99,6 +99,9 @@
     </Compile>
     <Compile Include="DataContract.cs" />
     <Compile Include="Careem.cs" />
+    <Compile Include="DeliveryLookUPs.cs">
+      <DependentUpon>DeliveryServiceModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="DeliveryRequest.cs">
       <DependentUpon>DeliveryServiceModel.tt</DependentUpon>
     </Compile>

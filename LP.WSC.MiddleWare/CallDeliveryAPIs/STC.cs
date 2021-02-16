@@ -5,6 +5,8 @@ using System.Text;
 using System.Threading.Tasks;
 using CallDeliveryAPIs.STCDataContracts;
 using LP.WSC.DataAccess;
+using Newtonsoft.Json;
+using System.Web.Script.Serialization;
 
 namespace CallDeliveryAPIs
 {
@@ -22,33 +24,31 @@ namespace CallDeliveryAPIs
 
         public override BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, string PackageDescription, string PackageName, decimal AmountToCollect)
         {
-
-
             Request request = new Request()
             {
                 organization_code = "virgin",
-                lmd_code = "",
+                lmd_code = "V01",
                 journey_code = "delivery",
                 sender_full_name = "virgin",
-                sender_long = "",
-                sender_lat = "",
-                sender_mobile = "",
+                sender_long = "46.737523",
+                sender_lat = "24.681961",
+                sender_mobile = "966500512368",
                 receiver_full_name = customerName,
                 receiver_long = longitude.ToString(),
                 receiver_lat = latitude.ToString(),
                 receiver_mobile = MobileNumber,
-                bill_reference_no = "",
+                bill_reference_no = "VIS200005434",
                 bill_amount = AmountToCollect.ToString(),
                 collect_amount = AmountToCollect.ToString(),
-                items = new List<item>() { },
+                items = "[{\"name\": \"iPhone XS MAX\",\"serial\": \"A123456789\",\"price\": \"1678.3\",\"requires_scan_before_dispatch\": \"1\",\"requires_scan_upon_delivery\": \"1\",\"requires_activation\": \"1\"},{\"name\": \"iPhone XS MAX\",\"serial\": \"B123456789\",\"price\": \"1678.3\",\"requires_scan_before_dispatch\": \"1\",\"requires_scan_upon_delivery\": \"1\",\"requires_activation\": \"1\"}]",
                 sender_address = "",
-                receiver_address = "",
+                receiver_address = NavigationInstruction,
                 external_otp = "",
-                notes = "",
+                notes = "N/A",
                 sender_email = "",
                 receiver_email = "",
-                created_manually = "",
-                agent_groups = "",
+                created_manually = "1",
+                agent_groups = "[\"virgin\"]",
 
             };
 
@@ -56,9 +56,14 @@ namespace CallDeliveryAPIs
             var response = CallDeliveryAPIs.STCIntegration.CallAPI(request);
             DeliveryServiceAddResponseLog(logId, (new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(response)).ToString());
             BookingsResponse objResponse = new BookingsResponse();
-            if (response != null && !string.IsNullOrEmpty(response.error_msg) && response.is_successful == true)
+            if (response != null /*&& !string.IsNullOrEmpty(response.error_msg)*/ && response.is_successful == true)
             {
-                objResponse = new BookingsResponse() { booking_id = response.response.Select(x => x.shipment_id).FirstOrDefault().ToString(), message = response.error_msg };
+
+
+                objResponse = new BookingsResponse() { booking_id = response.response.shipment_id.ToString(), message = response.error_msg };
+                DeliveryServiceEntities db = new DeliveryServiceEntities();
+                db.DeliveryLookUPs.FirstOrDefault(x => x.Key == "LastDeliveryDoneBy").Value = CourierType.STC.ToString();
+                db.SaveChanges();
             }
             else
             {

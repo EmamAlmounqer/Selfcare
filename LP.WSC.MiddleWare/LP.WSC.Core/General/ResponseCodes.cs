@@ -2623,7 +2623,16 @@ namespace LP.WSC.Core.General
         [Description("This Is A VM Number ")]
         [WSCEnumAttribute("-7205")]
         VMNumber,
-
+        //-----------------------------------------------
+        [Description("Data Transfer Is Not Allowed for This Number.")]
+        [WSCEnumAttribute("-7206")]
+        DataTransferIsNotAllowedforThisNumber,
+        [Description("MSISDN Already Received Data.")]
+        [WSCEnumAttribute("-7207")]
+        MSISDNAlreadyReceivedData,
+        [Description("No Agents Available. ")]
+        [WSCEnumAttribute("-7208")]
+        NoAgentsAvailable,
     }
 
     public class ValidationMsg

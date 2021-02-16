@@ -179,12 +179,13 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
         {
             int Channel = 1;
             responseCode1 = "000";
-            List<PredefinedPlan> PredefinedPlanService = null;
+            List<LP.WSC.Core.POPlanServices.PredefinedPlan> PredefinedPlanService = null;
             GetPreDefinedBundlesByProductCodeV3 getPreDefinedBundlesResponse = new GetPreDefinedBundlesByProductCodeV3();
             getPreDefinedBundlesResponse.PreDefinedBundle = new List<PreDefinedBundleV3>();
             List<PreDefinedPlan> plans = null;
             List<PackagePromotion> Promotion = null;
-            List<PredefinedPlan> PredefinedPlanService2 = new List<PredefinedPlan>();
+           
+            List<LP.WSC.Core.POPlanServices.PredefinedPlan> PredefinedPlanService2 = new List<PredefinedPlan>();
             using (WSCEntities db = new WSCEntities())
             {
                 //-----------------------Check If the MSISDN Active Or Not ------------------------------
@@ -301,7 +302,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             VATPercentage = service.PlanPrice.VATPercentage,
                             Plan = plans,
                             Promotions = Promotion,
-                            PaymentFrequency = "Monthly",
+                            PaymentFrequency = "",//service.ServiceList.Select(x=>x.p)
                             PlanCode = service.PredefinedPlanNameEn
 
 

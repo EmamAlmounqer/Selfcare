@@ -86,7 +86,7 @@ namespace LP.WSC.Micro.Login.API
             string ChannelID = HttpClientContext.Get("ChannelID");
             using (WSCEntities db = new WSCEntities())
             {
-                string userRegid = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(c=>c.APIKey == "RegId")!=null)? .WSCSessionData.FirstOrDefault().APIValue;
+                string userRegid = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(c=>c.APIKey == "RegId")!=null)?.WSCSessionData.FirstOrDefault(x=>x.APIKey == "RegId").APIValue;
                 if (userRegid != null)
                 {
 

@@ -57,6 +57,14 @@
           <Property Name="AIPName" Type="nvarchar" MaxLength="50" />
           <Property Name="datetime" Type="datetime" />
         </EntityType>
+        <EntityType Name="DeliveryLookUPs">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Key" Type="nvarchar" MaxLength="50" />
+          <Property Name="Value" Type="nvarchar" MaxLength="50" />
+        </EntityType>
         <EntityType Name="DeliveryRequest">
           <Key>
             <PropertyRef Name="ID" />
@@ -98,6 +106,10 @@
           <Property Name="Exception" Type="nvarchar(max)" />
           <Property Name="DummyDriverName" Type="nvarchar" MaxLength="50" />
           <Property Name="DummyDriverOrderId" Type="nvarchar" MaxLength="50" />
+          <Property Name="ServicePaymentId" Type="int" />
+          <Property Name="PackageDescription" Type="nvarchar" MaxLength="50" />
+          <Property Name="PackageName" Type="nvarchar" MaxLength="50" />
+          <Property Name="AmountToCollect" Type="decimal" Precision="18" Scale="2" />
         </EntityType>
         <EntityType Name="DeliveryRequestTracking">
           <Key>
@@ -182,6 +194,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_DeliveryRequest_DeliveryRequest">
+          <End Role="DeliveryRequest" Type="Self.DeliveryRequest" Multiplicity="1" />
+          <End Role="DeliveryRequest1" Type="Self.DeliveryRequest" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="DeliveryRequest">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DeliveryRequest1">
+              <PropertyRef Name="ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_DeliveryRequestTracking_DeliveryRequest">
           <End Role="DeliveryRequest" Type="Self.DeliveryRequest" Multiplicity="1" />
           <End Role="DeliveryRequestTracking" Type="Self.DeliveryRequestTracking" Multiplicity="*" />
@@ -212,6 +236,7 @@
           <EntitySet Name="CourierProvince" EntityType="Self.CourierProvince" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CourierWorkingTime" EntityType="Self.CourierWorkingTime" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerPreferencesLogs" EntityType="Self.CustomerPreferencesLogs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DeliveryLookUPs" EntityType="Self.DeliveryLookUPs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryRequest" EntityType="Self.DeliveryRequest" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryRequestTracking" EntityType="Self.DeliveryRequestTracking" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryServiceTransactionLog" EntityType="Self.DeliveryServiceTransactionLog" Schema="dbo" store:Type="Tables" />
@@ -228,6 +253,10 @@
           <AssociationSet Name="FK_CourierWorkingTime_Courier" Association="Self.FK_CourierWorkingTime_Courier">
             <End Role="Courier" EntitySet="Courier" />
             <End Role="CourierWorkingTime" EntitySet="CourierWorkingTime" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DeliveryRequest_DeliveryRequest" Association="Self.FK_DeliveryRequest_DeliveryRequest">
+            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
+            <End Role="DeliveryRequest1" EntitySet="DeliveryRequest" />
           </AssociationSet>
           <AssociationSet Name="FK_DeliveryRequestTracking_DeliveryRequest" Association="Self.FK_DeliveryRequestTracking_DeliveryRequest">
             <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
@@ -267,6 +296,11 @@
           <AssociationSet Name="FK_DeliveryTrackingStatus_DeliveryRequest" Association="DeliveryServiceModel.FK_DeliveryTrackingStatus_DeliveryRequest">
             <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
             <End Role="DeliveryTrackingStatus" EntitySet="DeliveryTrackingStatus" />
+          </AssociationSet>
+          <EntitySet Name="DeliveryLookUPs" EntityType="DeliveryServiceModel.DeliveryLookUPs" />
+          <AssociationSet Name="FK_DeliveryRequest_DeliveryRequest" Association="DeliveryServiceModel.FK_DeliveryRequest_DeliveryRequest">
+            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
+            <End Role="DeliveryRequest1" EntitySet="DeliveryRequest" />
           </AssociationSet>
           </EntityContainer>
         <EntityType Name="DeliveryServiceTransactionLog">
@@ -425,6 +459,12 @@
           <Property Name="DummyDriverOrderId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="DeliveryRequestTracking" Relationship="DeliveryServiceModel.FK_DeliveryRequestTracking_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryRequestTracking" />
           <NavigationProperty Name="DeliveryTrackingStatus" Relationship="DeliveryServiceModel.FK_DeliveryTrackingStatus_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryTrackingStatus" />
+          <Property Name="ServicePaymentId" Type="Int32" />
+          <Property Name="PackageDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PackageName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AmountToCollect" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="DeliveryRequest1" Relationship="DeliveryServiceModel.FK_DeliveryRequest_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryRequest1" />
+          <NavigationProperty Name="DeliveryRequest2" Relationship="DeliveryServiceModel.FK_DeliveryRequest_DeliveryRequest" FromRole="DeliveryRequest1" ToRole="DeliveryRequest" />
         </EntityType>
         <Association Name="FK_DeliveryRequestTracking_DeliveryRequest">
           <End Type="DeliveryServiceModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="1" />
@@ -447,6 +487,26 @@
             </Principal>
             <Dependent Role="DeliveryTrackingStatus">
               <PropertyRef Name="DeliveryRequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="DeliveryLookUPs">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Key" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_DeliveryRequest_DeliveryRequest">
+          <End Type="DeliveryServiceModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="1" />
+          <End Type="DeliveryServiceModel.DeliveryRequest" Role="DeliveryRequest1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="DeliveryRequest">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DeliveryRequest1">
+              <PropertyRef Name="ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -566,6 +626,10 @@
           <EntitySetMapping Name="DeliveryRequest">
             <EntityTypeMapping TypeName="DeliveryServiceModel.DeliveryRequest">
               <MappingFragment StoreEntitySet="DeliveryRequest">
+                <ScalarProperty Name="AmountToCollect" ColumnName="AmountToCollect" />
+                <ScalarProperty Name="PackageName" ColumnName="PackageName" />
+                <ScalarProperty Name="PackageDescription" ColumnName="PackageDescription" />
+                <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
                 <ScalarProperty Name="DummyDriverOrderId" ColumnName="DummyDriverOrderId" />
                 <ScalarProperty Name="DummyDriverName" ColumnName="DummyDriverName" />
                 <ScalarProperty Name="Exception" ColumnName="Exception" />
@@ -603,6 +667,15 @@
                 <ScalarProperty Name="NumberBookingID" ColumnName="NumberBookingID" />
                 <ScalarProperty Name="RegID" ColumnName="RegID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DeliveryLookUPs">
+            <EntityTypeMapping TypeName="DeliveryServiceModel.DeliveryLookUPs">
+              <MappingFragment StoreEntitySet="DeliveryLookUPs">
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Key" ColumnName="Key" />
+                <ScalarProperty Name="id" ColumnName="id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

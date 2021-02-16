@@ -118,6 +118,9 @@ namespace CallDeliveryAPIs
             if (response != null && !string.IsNullOrEmpty(response.status) && response.status == "success")
             {
                 objResponse = new BookingsResponse() { booking_id = BookingId, message = response.status };
+                DeliveryServiceEntities db = new DeliveryServiceEntities();
+                db.DeliveryLookUPs.FirstOrDefault(x => x.Key == "LastDeliveryDoneBy").Value = CourierType.Carry.ToString();
+                db.SaveChanges();
             }
             else
             {

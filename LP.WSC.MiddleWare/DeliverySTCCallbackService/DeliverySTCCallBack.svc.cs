@@ -45,7 +45,12 @@ namespace DeliverySTCService
 
         void IDeliverySTCCallback.UpdateSTCDeliveryRequest(string shipment_id, string status_code, string agent_first_name, string agent_last_name, string agent_mobile, string agent_national_id)
         {
-            //throw new NotImplementedException();
+            using (DeliverySTCCallBackService.SCDeliverySTCCallBackServicecsClient client = new DeliverySTCCallBackService.SCDeliverySTCCallBackServicecsClient())
+            {
+                int ETA = -1;
+                int.TryParse("0", out ETA);
+                client.UpdateDeliveryRequest(shipment_id, status_code, agent_first_name, agent_last_name, agent_mobile, agent_mobile);
+            }
         }
     }
 }

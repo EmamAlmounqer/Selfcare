@@ -1734,6 +1734,9 @@ namespace LP.WSC.Core.POPlanServices {
         private int IDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsDoubleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsOptionalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1841,6 +1844,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IDField.Equals(value) != true)) {
                     this.IDField = value;
                     this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsDouble {
+            get {
+                return this.IsDoubleField;
+            }
+            set {
+                if ((this.IsDoubleField.Equals(value) != true)) {
+                    this.IsDoubleField = value;
+                    this.RaisePropertyChanged("IsDouble");
                 }
             }
         }
@@ -4816,6 +4832,9 @@ namespace LP.WSC.Core.POPlanServices {
         private string PackCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.ePaymentFrequency PaymentFrequencyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionBenefit> PromotionsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5212,6 +5231,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.ePaymentFrequency PaymentFrequency {
+            get {
+                return this.PaymentFrequencyField;
+            }
+            set {
+                if ((this.PaymentFrequencyField.Equals(value) != true)) {
+                    this.PaymentFrequencyField = value;
+                    this.RaisePropertyChanged("PaymentFrequency");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionBenefit> Promotions {
             get {
                 return this.PromotionsField;
@@ -5441,6 +5473,32 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         SubscriptionLevel = 2,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ePaymentFrequency", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum ePaymentFrequency : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NA = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Daily = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Weekly = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Monthly = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Yearly = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        QuadAYear = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TwiceAYear = 6,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]

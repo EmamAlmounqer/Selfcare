@@ -345,6 +345,7 @@
         <EntityTypeShape EntityType="WSCModel.WSCSessionData" Width="1.5" PointX="31.625" PointY="14" />
         <AssociationConnector Association="WSCModel.FK_WSCSession_WSCSession" />
         <AssociationConnector Association="WSCModel.FK_WSCSessionData_WSCSessionData" />
+        <EntityTypeShape EntityType="WSCModel.DeliveryLookUPs" Width="1.5" PointX="29.375" PointY="17.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
