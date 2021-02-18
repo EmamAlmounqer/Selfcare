@@ -812,7 +812,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             {
                                 subscriptionPlan.CurrentPlans = CurrentPlansObj;
                                 SubscriptionPlansList.Add(subscriptionPlan);
-                                if(subscriptionPlan.CurrentPlans.Any(x=>x.ChargingType== eServiceChargingType.RenewableBundle.ToString()))
+                                if (subscriptionPlan.CurrentPlans.Any(x => x.ChargingType == eServiceChargingType.RenewableBundle.ToString()))
                                 {
                                     CurrentPlansResponseobj.Local.HasBasePlan = true;
                                 }
@@ -880,7 +880,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     CurrentPlansResponseobj.Local.SubscriptionPlans = SubscriptionPlansList;
 
-                   
+
 
                     //check if the next renew has a free plan , that match a current month promo plan
                     if (planPrice.Promotions != null && planPrice.Promotions.Any(p => p.FreeServiceId != 0))
@@ -1150,12 +1150,12 @@ namespace LP.WSC.Micro.GetPlans.API
                                 SubscriptionContentService.NextRenew.Add(purchasablePlan);
                                 // ListOfAvailableServiceThatLeft.Remove(AvailableService);
                             }
-
+                            SubscriptionContentService.ServiceType = AvailableService.ServiceType.ToString();
 
                         }
 
                         subscriptionPlan.IsNextRenewalPlanSameToCurrent = true;
-                        SubscriptionContentService.ServiceType = plantypesName.FirstOrDefault();
+
                         CurrentPlansResponseobj.ContentServices.Add(SubscriptionContentService);
                     }
 
@@ -1761,28 +1761,29 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     else
                     {
-                        LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatus = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
-                        contentSubscriptionStatus = client.GetContentSubscriptionStatus(MSISDN, LP.WSC.Core.POPlanServices.eServiceType.ANGHAMI, out resultCode);
+                        LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatusForANGHAMI = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
+                        LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatusForSTARZPLAY = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
+                        contentSubscriptionStatusForANGHAMI = client.GetContentSubscriptionStatus(MSISDN, LP.WSC.Core.POPlanServices.eServiceType.ANGHAMI, out resultCode);
+                        contentSubscriptionStatusForSTARZPLAY = client.GetContentSubscriptionStatus(MSISDN, LP.WSC.Core.POPlanServices.eServiceType.STARZPLAY, out resultCode);
                         AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle/*, eServiceChargingType.StandaloneRenewable */} }, out resultCode);
                         if (ListIDs.Contains((int)eServiceType.ANGHAMI))
                         {
-                            AvailableAngamiService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.ANGHAMI }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            if (contentSubscriptionStatusForANGHAMI.IsEligibleForTrialPeriod != false)
+                                AvailableAngamiService = AvailableAngamiService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.ANGHAMI },/* ProductCode = productCode,*/ ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            else AvailableAngamiService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.ANGHAMI }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+
                             foreach (Service AngamiService in AvailableAngamiService)
                             {
-                                if (contentSubscriptionStatus.IsEligibleForTrialPeriod != false)
-                                {
-                                    AvailableService.Add(AngamiService);
-                                }
-                                else
-                                {
-                                    if (AngamiService.Id != 181) AvailableService.Add(AngamiService);
 
-                                }
+                                AvailableService.Add(AngamiService);
+
                             }
                         }
                         if (ListIDs.Contains((int)eServiceType.STARZPLAY))
                         {
-                            AvailableSTARZPLAYService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.STARZPLAY }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            if (contentSubscriptionStatusForSTARZPLAY.IsEligibleForTrialPeriod != false)
+                                AvailableSTARZPLAYService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.STARZPLAY }, /*ProductCode = productCode,*/ ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
+                            else AvailableSTARZPLAYService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.STARZPLAY }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
                             foreach (var STARZPLAY in AvailableSTARZPLAYService)
                             {
                                 AvailableService.Add(STARZPLAY);
@@ -2188,7 +2189,7 @@ namespace LP.WSC.Micro.GetPlans.API
         //            {
         //                packs.CanBuyAgain = true;
         //            }
-                   
+
 
         //            CurrentPacksResponseobj.Packs.Add(packs);
 
