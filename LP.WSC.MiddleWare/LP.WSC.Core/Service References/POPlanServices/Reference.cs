@@ -4150,6 +4150,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         DoublePlanPromotion = 12,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DoublePlanCVMPromotion = 13,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -6753,6 +6756,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         UndeterminedSubscription = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Promotion = 7,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]

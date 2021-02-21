@@ -361,7 +361,7 @@ namespace LP.WSC.Micro.Activation.API
                         }
                         else
                         {
-                            if(usereSimDetails.BookedNumberID!= UserbookedNumber.ID)
+                            if(usereSimDetails.BookedNumberID!=null && usereSimDetails.BookedNumberID != 0 && usereSimDetails.BookedNumberID!= UserbookedNumber.ID)
                             {
                                 usereSimDetails.BookedNumberID = UserbookedNumber.ID;
                                 db.SaveChanges();

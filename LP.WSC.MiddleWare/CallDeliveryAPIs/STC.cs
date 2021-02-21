@@ -19,7 +19,7 @@ namespace CallDeliveryAPIs
 
         public override ResponseResult BookingCancellation(string bookingId, int regId, string cancellationReason = "1")
         {
-            throw new NotImplementedException();
+            return new ResponseResult();
         }
 
         public override BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, string PackageDescription, string PackageName, decimal AmountToCollect)
@@ -135,8 +135,9 @@ namespace CallDeliveryAPIs
             WSCEntities db = new WSCEntities();
             var DeliveryDetails = db.DeliveryRequest.FirstOrDefault(x => x.RegID == regId && x.CareemBookingID == bookingId);
             var DeliveryTrackingStatusDetails = db.DeliveryTrackingStatus.OrderByDescending(x => x.LastUpdateDate).FirstOrDefault(x => x.RegId == regId && x.CourierBookingID == bookingId);
-            if (DeliveryDetails != null && DeliveryTrackingStatusDetails != null)
+            if (DeliveryDetails != null /*&& DeliveryTrackingStatusDetails != null*/)
             {
+                TripInformationDetails.vehicle_details = new VehicleDetails();
                 TripInformationDetails.vehicle_details.color = DeliveryDetails.VehicleColor;
                 TripInformationDetails.vehicle_details.license_plate = DeliveryDetails.VehiclePlateNumber;
                 TripInformationDetails.vehicle_details.make = DeliveryDetails.VehicleMake;
@@ -148,16 +149,26 @@ namespace CallDeliveryAPIs
                 //objResponse.driver_location_details.longitude = Convert.ToDouble((response.order.track.driver_location.Split(','))[1]);
 
                 //driver_details
+                TripInformationDetails.driver_details = new DriverDetails();
                 TripInformationDetails.driver_details.driver_name = DeliveryDetails.DriverName;
                 TripInformationDetails.driver_details.driver_number = DeliveryDetails.DriverPhoneNumber;
                 TripInformationDetails.driver_details.driver_picture = DeliveryDetails.DriverImageURL;
 
+                TripInformationDetails.dropoff_details = new DropoffDetails();
                 TripInformationDetails.dropoff_details.latitude = Convert.ToDouble(DeliveryDetails.Latitude);
                 TripInformationDetails.dropoff_details.longitude = Convert.ToDouble(DeliveryDetails.Longitude);
                 TripInformationDetails.dropoff_details.nickname = "";
                 TripInformationDetails.product_name = "";
 
-                TripInformationDetails.status = DeliveryTrackingStatusDetails.Status;
+                if(DeliveryTrackingStatusDetails==null)
+                {
+                    TripInformationDetails.status = "DRIVER_COMING"; 
+                }
+                else
+                {
+                    TripInformationDetails.status = DeliveryTrackingStatusDetails.Status;
+                }
+               
                 return TripInformationDetails;
 
 

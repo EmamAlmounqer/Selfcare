@@ -7,6 +7,7 @@ using System.ServiceModel;
 using System.Text;
 using CallDeliveryAPIs;
 using CallDeliveryAPIs.CarryDataContracts;
+using LP.WSC.DataAccess;
 //using LP.WSC.DataAccess;
 
 namespace DeliveryService
@@ -102,7 +103,7 @@ namespace DeliveryService
                             int productID = product_id;
                             int responsecode = 0;
                             if (!IsDummyDrive)
-                                SaveDeliveryRequestId = SaveDeliveryRequest(bookingId, string.Empty, longitude, latitude, NavigationInstruction, MobileNumber, customerName, RegId, email, TripInformation, operation, 0, out responsecode, SaveDeliveryRequestId, "", null, (int)HomeDeliveryStatus.Requested, CustomerID);
+                                SaveDeliveryRequestId = SaveDeliveryRequest(bookingId, string.Empty, longitude, latitude, NavigationInstruction, MobileNumber, customerName, RegId, email, TripInformation, operation, 0, out responsecode, SaveDeliveryRequestId, "", null, (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Requested, CustomerID);
                             if (productID == 0)
                             {
                                 objGetAvaiableCarsResponse = courier.GetAvaiableCars(longitude, latitude, RegId);
@@ -142,7 +143,7 @@ namespace DeliveryService
 
                                             NotificationIntegration notification = new NotificationIntegration();
                                             notification.CallNotification("DriverAssigned", email);
-                                            SaveDeliveryRequestId = SaveDeliveryRequest(bookingId, objBookingsResponse.booking_id, longitude, latitude, NavigationInstruction, MobileNumber, customerName, RegId, email, TripInformation, operation, objBookingsResponse.Courier, out responsecode, SaveDeliveryRequestId, "", DateTime.Now, (int)HomeDeliveryStatus.DriverAssign);
+                                            SaveDeliveryRequestId = SaveDeliveryRequest(bookingId, objBookingsResponse.booking_id, longitude, latitude, NavigationInstruction, MobileNumber, customerName, RegId, email, TripInformation, operation, objBookingsResponse.Courier, out responsecode, SaveDeliveryRequestId, "", DateTime.Now, (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.DriverAssign);
 
                                             if (IsDummyDrive)
                                             {
@@ -156,7 +157,7 @@ namespace DeliveryService
                                                 IsDummyDrive = true;
                                                 using (DeliveryServiceEntities db = new DeliveryServiceEntities())
                                                 {
-                                                    DeliveryRequest Delivery = db.DeliveryRequest.FirstOrDefault(p => p.ID == SaveDeliveryRequestId);
+                                                    CallDeliveryAPIs.DeliveryRequest Delivery = db.DeliveryRequest.FirstOrDefault(p => p.ID == SaveDeliveryRequestId);
                                                     if (Delivery != null)
                                                     {
                                                         Delivery.DummyDriverOrderId = DummyDriveOrderId;
@@ -186,7 +187,7 @@ namespace DeliveryService
                                         ResponseResult result = BookingCancellation(objBookingsResponse.booking_id, RegId, cancellationReason);
                                         if (string.IsNullOrEmpty(result.code))
                                         {
-                                            UpdateDeliveryRequest(objBookingsResponse.booking_id, string.Empty, DeliveryRequestStatus.AutoCanceled/*Driver information is missing*/);
+                                            UpdateDeliveryRequest(objBookingsResponse.booking_id, string.Empty, CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.AutoCanceled/*Driver information is missing*/);
                                         }
                                     }
                                 }
@@ -342,7 +343,7 @@ namespace DeliveryService
         {
             using (DeliveryServiceEntities db = new DeliveryServiceEntities())
             {
-                DeliveryServiceTransactionLog log = new DeliveryServiceTransactionLog
+                CallDeliveryAPIs.DeliveryServiceTransactionLog log = new CallDeliveryAPIs.DeliveryServiceTransactionLog
                 {
                     MethodName = MethodName,
                     RegId = RegId,
@@ -389,10 +390,10 @@ namespace DeliveryService
             TrackInformationResponse TrackInformationResponseobj = null;
 
             TrackInformationResponseobj = GetTrackInformation(bookingId, regId);
-            DeliveryTrackingStatus DeliveryTracking = null;
+            CallDeliveryAPIs.DeliveryTrackingStatus DeliveryTracking = null;
             using (DeliveryServiceEntities db = new DeliveryServiceEntities())
             {
-                DeliveryRequest deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.CareemBookingID == bookingId && p.RegID == regId);
+                CallDeliveryAPIs.DeliveryRequest deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.CareemBookingID == bookingId && p.RegID == regId);
                 if (deliveryRequest != null)
                     DeliveryTracking = db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == bookingId);//&& (p.Status.ToLower() == TRIP_ENDED || p.Status.ToLower() == TRIP_STARTED || p.Status.ToLower() == TRIP_STARTED));
 
@@ -411,7 +412,7 @@ namespace DeliveryService
                     {
                         isTripEnded = true;
                     }
-                    DeliveryTracking = new DeliveryTrackingStatus() { CourierBookingID = bookingId, IsTripEnded = isTripEnded, LastUpdateDate = DateTime.Now, Status = TrackInformationResponseobj.status, ETA = TrackInformationResponseobj.eta.ToString(), Latitude = TrackInformationResponseobj.driver_location_details.latitude.ToString(), Longitude = TrackInformationResponseobj.driver_location_details.longitude.ToString(), RegId = regId, DeliveryRequestId = deliveryRequest.ID };
+                    DeliveryTracking = new CallDeliveryAPIs.DeliveryTrackingStatus() { CourierBookingID = bookingId, IsTripEnded = isTripEnded, LastUpdateDate = DateTime.Now, Status = TrackInformationResponseobj.status, ETA = TrackInformationResponseobj.eta.ToString(), Latitude = TrackInformationResponseobj.driver_location_details.latitude.ToString(), Longitude = TrackInformationResponseobj.driver_location_details.longitude.ToString(), RegId = regId, DeliveryRequestId = deliveryRequest.ID };
                     db.DeliveryTrackingStatus.Add(DeliveryTracking);
                     db.SaveChanges();
                 }
@@ -440,7 +441,7 @@ namespace DeliveryService
             TrackInformationResponse TrackInformationResponseobj = null;
 
             TrackInformationResponseobj = GetTrackInformation(bookingId, regId);
-            DeliveryRequestTracking DeliveryTracking = null;
+            CallDeliveryAPIs.DeliveryRequestTracking DeliveryTracking = null;
             //using (DeliveryServiceEntities db = new DeliveryServiceEntities())
             //{
             //    //DeliveryRequest deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.CareemBookingID == bookingId && p.RegID == regId);
@@ -470,7 +471,7 @@ namespace DeliveryService
                 {
                     TripInformationResponseobj = new TripInformationResponse();
                 }
-                DeliveryRequest SaveDeliveryRequest;
+                CallDeliveryAPIs.DeliveryRequest SaveDeliveryRequest;
                 if (id != 0)
                     SaveDeliveryRequest = db.DeliveryRequest.FirstOrDefault(p => p.ID == id);
                 else
@@ -478,10 +479,10 @@ namespace DeliveryService
                     SaveDeliveryRequest = db.DeliveryRequest.FirstOrDefault(p => p.RegID == regId && p.CareemBookingID == booking_id);
                 }
                 ResponseCode = 0;
-                DeliveryRequestStatus requestStatus = DeliveryRequestStatus.WaitingToAssignToDelivery;
+                CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus requestStatus = CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery;
                 if (string.IsNullOrEmpty(booking_id) && (canceltionReason == "NoAvaiableCars" || canceltionReason == "exception occurred"))
                 {
-                    requestStatus = DeliveryRequestStatus.Initial;
+                    requestStatus = CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial;
                     if (TripInformationResponseobj.driver_details == null || TripInformationResponseobj.vehicle_details == null)
                     {
                         TripInformationResponseobj.driver_details = new DriverDetails();
@@ -490,7 +491,7 @@ namespace DeliveryService
                 }
                 else if (string.IsNullOrEmpty(booking_id))
                 {
-                    requestStatus = DeliveryRequestStatus.WaitingToAssignToDelivery;
+                    requestStatus = CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery;
                     if (TripInformationResponseobj.driver_details == null || TripInformationResponseobj.vehicle_details == null)
                     {
 
@@ -502,17 +503,17 @@ namespace DeliveryService
                 {
                     TripInformationResponseobj.driver_details = new DriverDetails();
                     TripInformationResponseobj.vehicle_details = new VehicleDetails();
-                    requestStatus = DeliveryRequestStatus.WaitingToAssignToDelivery;
+                    requestStatus = CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery;
                 }
                 else
                 {
-                    requestStatus = DeliveryRequestStatus.Confirmed;
+                    requestStatus = CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed;
                 }
 
 
                 if (SaveDeliveryRequest == null)
                 {
-                    SaveDeliveryRequest = new DeliveryRequest()
+                    SaveDeliveryRequest = new CallDeliveryAPIs.DeliveryRequest()
                     {
                         Latitude = latitude.ToString(),
                         Longitude = longitude.ToString(),
@@ -563,7 +564,7 @@ namespace DeliveryService
                 {
                     SaveDeliveryRequest.CustomerCancelationReason = canceltionReason;
                     SaveDeliveryRequest.DeliveryClosingReason = (int)ClosingReason.TerminatedBySystem;
-                    SaveDeliveryRequest.DeliveryStatusId = (int)HomeDeliveryStatus.Closed;
+                    SaveDeliveryRequest.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Closed;
                     SaveDeliveryRequest.ClosedDateTime = DateTime.Now;
                 }
                 // if (requestStatus ==DeliveryRequestStatus.Confirmed)// to remove the error from courier have high priority

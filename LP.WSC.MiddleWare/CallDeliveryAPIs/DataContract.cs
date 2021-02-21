@@ -545,7 +545,7 @@ namespace CallDeliveryAPIs.STCDataContracts
 
     public class response
     {
-        public int shipment_id { get; set; }
+        public string shipment_id { get; set; }
        
     }
 
