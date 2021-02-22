@@ -30,45 +30,45 @@ namespace LP.WSC.Micro.DeliverySTCCallBackService
         private static string ConfirmationApiURL = ConfigurationManager.AppSettings["ConfirmationApiURL"];
         private static Boolean AllowedCOD = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowedCOD"]);
 
-        public Boolean ShipaCallBackService(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected)
-        {
-            //using (cs.DeliveryCallBack.DeliveryCallbackClient client = new cs.DeliveryCallBack.DeliveryCallbackClient())
-            //{
-            //    client.ClientCredentials.UserName.UserName = "Shipa";
-            //    client.ClientCredentials.UserName.Password = "$=9u,F#v";
-            //    client.UpdateDeliveryRequest(deliverybookingID, status, eta, Longitude, Latitude, CancellationReason, CODAmountCollected);
-            //}
-            //DeliveryRequest DeliveryDetails = new DeliveryRequest();
-            //WSCEntities db = new WSCEntities();
-            //if (deliverybookingID!=null && deliverybookingID!=string.Empty ) DeliveryDetails = db.DeliveryRequest.FirstOrDefault(x => x.CareemBookingID == deliverybookingID);
+        //public Boolean ShipaCallBackService(string deliverybookingID, string status, string eta, string Longitude, string Latitude, string CancellationReason, bool CODAmountCollected)
+        //{
+        //    //using (cs.DeliveryCallBack.DeliveryCallbackClient client = new cs.DeliveryCallBack.DeliveryCallbackClient())
+        //    //{
+        //    //    client.ClientCredentials.UserName.UserName = "Shipa";
+        //    //    client.ClientCredentials.UserName.Password = "$=9u,F#v";
+        //    //    client.UpdateDeliveryRequest(deliverybookingID, status, eta, Longitude, Latitude, CancellationReason, CODAmountCollected);
+        //    //}
+        //    //DeliveryRequest DeliveryDetails = new DeliveryRequest();
+        //    //WSCEntities db = new WSCEntities();
+        //    //if (deliverybookingID!=null && deliverybookingID!=string.Empty ) DeliveryDetails = db.DeliveryRequest.FirstOrDefault(x => x.CareemBookingID == deliverybookingID);
 
-            //if (status == "DRIVER_HERE")
-            //{
-            //    Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == DeliveryDetails.RegID);
-            //    NotificationEngine notification = new NotificationEngine();
-            //    notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryDriverArrived").GetAwaiter().GetResult();
-            //}
+        //    //if (status == "DRIVER_HERE")
+        //    //{
+        //    //    Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == DeliveryDetails.RegID);
+        //    //    NotificationEngine notification = new NotificationEngine();
+        //    //    notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryDriverArrived").GetAwaiter().GetResult();
+        //    //}
 
-            //if (status == "CANCELED" && DeliveryDetails.DriverCancellationID!=null)
-            //{
-            //    Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == DeliveryDetails.RegID);
-            //    NotificationEngine notification = new NotificationEngine();
-            //    notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryCancelledByDriver").GetAwaiter().GetResult();
-            //}
+        //    //if (status == "CANCELED" && DeliveryDetails.DriverCancellationID!=null)
+        //    //{
+        //    //    Registration UserDetails = db.Registration.FirstOrDefault(x => x.ID == DeliveryDetails.RegID);
+        //    //    NotificationEngine notification = new NotificationEngine();
+        //    //    notification.CallNotification("CheckStatus", UserDetails.Email, new PostEventData() { }, "DeliveryCancelledByDriver").GetAwaiter().GetResult();
+        //    //}
 
-            ////------------------------------------Add payment record in Delivery Arrived And it is COD ----------------------------------------------------
+        //    ////------------------------------------Add payment record in Delivery Arrived And it is COD ----------------------------------------------------
 
-            //if (status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
-            //{
-            //    //---------------------------------------------New COD part ------------------------------------------------------------------
-            //    bool UserServesPayment = db.ServicePayment.Any(x => x.ID == DeliveryDetails.ServicePaymentId && x.IsConfirmed == true && x.PaymentStatus == 4);
-            //    if (DeliveryDetails.AmountToCollect > 0 && !UserServesPayment) logPaymentRecord(DeliveryDetails);
-            //    //-----------------------------------------------------------------------------------------------------------------------------
-            //}
+        //    //if (status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
+        //    //{
+        //    //    //---------------------------------------------New COD part ------------------------------------------------------------------
+        //    //    bool UserServesPayment = db.ServicePayment.Any(x => x.ID == DeliveryDetails.ServicePaymentId && x.IsConfirmed == true && x.PaymentStatus == 4);
+        //    //    if (DeliveryDetails.AmountToCollect > 0 && !UserServesPayment) logPaymentRecord(DeliveryDetails);
+        //    //    //-----------------------------------------------------------------------------------------------------------------------------
+        //    //}
 
-            return true;
-        }
-
+        //    return true;
+        //}
+      
         public DataContact.DeliverySTCCallBackService.booleanResult UpdateDeliveryRequest(string shipment_id, string status_code, string agent_first_name, string agent_last_name, string agent_mobile, string agent_national_id)
         {
             DataContact.DeliverySTCCallBackService.booleanResult results = new DataContact.DeliverySTCCallBackService.booleanResult();
@@ -76,10 +76,10 @@ namespace LP.WSC.Micro.DeliverySTCCallBackService
             {
 
                 DeliverBookingStatus RequestStatus = DeliverBookingStatus.DRIVER_COMING;
-                if (status_code.ToLower() == "assigned")
+                if (status_code.ToLower() == "assigned" || status_code.ToLower() == "confirmed")
                     RequestStatus = DeliverBookingStatus.DRIVER_COMING;
-                if (status_code.ToLower() == "confirmed")
-                    RequestStatus = DeliverBookingStatus.DRIVER_HERE;
+                //if (status_code.ToLower() == "confirmed")
+                //    RequestStatus = DeliverBookingStatus.DRIVER_HERE;
                 if (status_code.ToLower() == "delivered" || status_code.ToLower() == "complete")
                     RequestStatus = DeliverBookingStatus.TRIP_ENDED;
                 if (status_code.ToLower() == "cancel" || status_code.ToLower() == "cancelled" || status_code.ToLower() == "rejected after dispatch" || status_code.ToLower() == "dropoff cancel")

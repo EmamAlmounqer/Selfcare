@@ -62,6 +62,7 @@ namespace CallDeliveryAPIs
 
                 objResponse = new BookingsResponse() { booking_id = response.response.shipment_id.ToString(), message = response.error_msg };
                 DeliveryServiceEntities db = new DeliveryServiceEntities();
+               
                 db.DeliveryLookUPs.FirstOrDefault(x => x.Key == "LastDeliveryDoneBy").Value = CourierType.STC.ToString();
                 db.SaveChanges();
             }

@@ -88,6 +88,15 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                     //Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
                     if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && (number.Registration.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase) || number.Registration.DeviceId == DeviceID || number.RegId == regId))
                     {
+                        if (number.DeliveryRequestId != null)
+                        {
+                            DataAccess.DeliveryRequest DeliveryDetails = db.DeliveryRequest.FirstOrDefault(x => x.ID == number.DeliveryRequestId);
+                            if (DeliveryDetails != null && (DeliveryDetails.RequestStatus != (int)DataContract.NBO.CancelReservation.DeliveryRequestStatus.Canceled || DeliveryDetails.RequestStatus != (int)DataContract.NBO.CancelReservation.DeliveryRequestStatus.AutoCanceled))
+                            {
+                                Result.Response = (new ValidationMsg())[ResponseCode.YouAlreadyRequestedDeliveryYourDeliveryInProgress].Result;
+                                return Result;
+                            }
+                        }
                         if (!number.IsMNP)
                         {
                             responseCode = NumberBookingAPIs.UnReserveNumber(MSISDN);
@@ -104,7 +113,7 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                                     number.ReservationStatus = (int)ReservationType.cancel;
                                     number.CancelReservationTime = DateTime.Now;
 
-                                   // ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
+                                    // ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
                                     //if (MNPNumber != null)
                                     //{
                                     //    MNPNumber.ReservationStatus = (int)ReservationType.cancel;
@@ -144,7 +153,7 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                     }
                 }
 
-                
+
 
                 //if (isNumberReserved)
                 //{
