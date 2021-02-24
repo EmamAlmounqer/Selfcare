@@ -2309,7 +2309,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         else
                         {
                             PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode);
-                            AvailableService = client.GetServices(new ServiceRequest { ProductCode = productCodes, Filters = Filter }, out resultCode);
+                            AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs,ProductCode = productCodes, Filters = Filter }, out resultCode);
                         }
 
                     }
@@ -2326,7 +2326,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         else
                         {
                             PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, PackageTypeID = 7 }, out resultCode);
-                            AvailableService = client.GetServices(new ServiceRequest { ProductCode = productCodes }, out resultCode);
+                            AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes }, out resultCode);
                         }
                     }
 

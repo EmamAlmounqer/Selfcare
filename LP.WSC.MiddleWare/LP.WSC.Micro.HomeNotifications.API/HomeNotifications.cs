@@ -50,7 +50,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
                             {
                                 if (item.ActionParamsMap.Count != 0)
                                 {
-                                     //DActionParamsMap = new Dictionary<string, string>() { { item.ActionParamsMap., ActionParamsMap.Value }, { ActionParamsMap.Key, ActionParamsMap.Value } };
+                                    //DActionParamsMap = new Dictionary<string, string>() { { item.ActionParamsMap., ActionParamsMap.Value }, { ActionParamsMap.Key, ActionParamsMap.Value } };
                                     foreach (var ActionParamsMap in item.ActionParamsMap)
                                     {
                                         if (ActionParamsMap.Key.ToLower() == "amount") ActionParamsMap.Key = "amount";
@@ -58,18 +58,19 @@ namespace LP.WSC.Micro.HomeNotifications.API
                                         DActionParamsMap.Add(ActionParamsMap.Key, ActionParamsMap.Value);
 
                                     }
-                                   
-                                }
-                                Buttons.Add(new GetHomeNotificationButtons()
-                                {
-                                    Action = item.Action,
-                                    Screen = item.Screen,
-                                    Text = item.Text,
-                                    ActionParams = item.ActionParams,
-                                    ActionParamsMap = DActionParamsMap
 
-                                });
-                                DActionParamsMap = new Dictionary<string, string>();
+
+                                    Buttons.Add(new GetHomeNotificationButtons()
+                                    {
+                                        Action = item.Action,
+                                        Screen = item.Screen,
+                                        Text = item.Text,
+                                        ActionParams = item.ActionParams,
+                                        ActionParamsMap = DActionParamsMap
+
+                                    });
+                                    DActionParamsMap = new Dictionary<string, string>();
+                                }
                             }
 
 
