@@ -1627,6 +1627,127 @@ namespace LP.WSC.Core.POPlanServices
             return results;
         }
 
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiation> GetPlanTransferDenominiations(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType,bool includeEnoughBalanceCheck, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiation> results = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiation>();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        results = client.GetPlanTransferDenominiations(MSISDN, serviceType, includeEnoughBalanceCheck);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("DataTransfer-TransferDenominiation", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "DataTransfer-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("DataTransfer-TransferDenominiation", "", ex);
+            }
+            return results;
+        }
+
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> GetPlanTransferDenominiationHistorys(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> results = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory>();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        results = client.GetPlanTransferDenominiationHistorys(MSISDN, serviceType, historyFrom, historyTo);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("DataTransfer-TransferDenominiationHistory", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "DataTransfer-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("DataTransfer-TransferDenominiationHistory", "", ex);
+            }
+            return results;
+        }
+
+        public bool CanTransferPlanBalance(string MSISDN, int transferDenominationId, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+           
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        return client.CanTransferPlanBalance(MSISDN, transferDenominationId);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("DataTransfer-CanTransferPlanBalance", "", ex);
+                return false;
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "DataTransfer-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("DataTransfer-CanTransferPlanBalance", "", ex);
+                return false;
+            }
+           
+        }
+
+        public bool TransferPlanBalance(string MSISDN, string transferToMSISDN, int transferDenominationId, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+           
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        return client.TransferPlanBalance(MSISDN, transferToMSISDN, transferDenominationId);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("DataTransfer-TransferPlanBalance", "", ex);
+                return false;
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "DataTransfer-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("DataTransfer-TransferPlanBalance", "", ex);
+                return false;
+            }
+
+        }
+       
+
         public LP.WSC.Core.POPlanServices.PlanPrice GetNextRenewablePlansPriceWithExpiredPromotions(string MSISDN, out ResultCode resultCode)
         {
             resultCode = _resultCode;

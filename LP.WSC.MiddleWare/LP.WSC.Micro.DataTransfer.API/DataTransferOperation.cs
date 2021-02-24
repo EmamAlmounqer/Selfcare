@@ -16,114 +16,246 @@ using System.Web.Script.Serialization;
 using Newtonsoft.Json;
 using LP.WSC.Core.POPlanServices;
 using System.Threading.Tasks;
+using LP.WSC.Micro.DataContact.DataTransfer;
 
 using static LP.WSC.Core.CRMIntegration.CRMEnums;
 
 
 namespace LP.WSC.Micro.DataTransfer.API
 {
-    public class DataTransferOperation
+    public class DataTransferOperation : OperationBase
     {
-        private ValidationMsg validationMsg = new ValidationMsg();
-        private string LimitedPassword = System.Configuration.ConfigurationManager.AppSettings["LimetPassword"];
-        //private string WhiteListedDomain = System.Configuration.ConfigurationManager.AppSettings["WhiteListedDomain"];
-        private List<string> WhiteListedDomain = ConfigurationManager.AppSettings["WhiteListedDomain"].Split(',').ToList();
 
-        //public UnRegisterCustomerResponse UnRegisterCustomer(string deviceID, string password)
-        //{
-        //    // List<WSCAPISession> RegidsByDeviceID = new List<WSCAPISession>();
-        //    List<WSCSession> RegidsByDeviceID = new List<WSCSession>();
-        //    int responseCode = -1;
-        //    UnRegisterCustomerResponse Results = new UnRegisterCustomerResponse();
-        //    using (WSCEntities db = new WSCEntities())
-        //    {
-        //        List<int> ListOfRegistrationIds = new List<int>();
-        //        //----------------OldTable---------------------------
-        //        //List<string> DeviceDetails = db.WSCAPISession.Where(x => x.APIValue == deviceID && x.APIKey == "DeviceID").Select(x => x.WSCAPISessionID).ToList();
-        //        //if (DeviceDetails != null) RegidsByDeviceID = db.WSCAPISession.Where(x => DeviceDetails.Contains(x.WSCAPISessionID) && x.APIKey == "RegId").DistinctBy(x => x.APIValue).ToList();
-        //        //----------------------------------------------------
-        //        //----------------New Table---------------------------
-        //        List<string> DeviceDetails = db.WSCSession.Include("WSCSessionData").Where(x => x.WSCSessionData.FirstOrDefault().APIValue == deviceID && x.WSCSessionData.FirstOrDefault().APIKey == "DeviceID").Select(x => x.WSCAPISessionID).ToList();
-        //        if (DeviceDetails != null) RegidsByDeviceID = db.WSCSession.Include("WSCSessionData").Where(x => DeviceDetails.Contains(x.WSCAPISessionID) && x.WSCSessionData.FirstOrDefault().APIKey == "RegId").DistinctBy(x => x.WSCSessionData.FirstOrDefault().APIValue).ToList();
-        //        //----------------------------------------------------
+        private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        public DenominationsResponse Denominations(string MSISDN)
+        {
+            DenominationsResponse Response = new DenominationsResponse();
+            ResultCode resultCode;
+            string Email = string.Empty;
+            int regId;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            if (!string.IsNullOrEmpty(MSISDN))
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            else
+            {
+                if (ClientContext.Instance != null && ClientContext.Instance["BookedNumber"] != null)
+                {
+                    MSISDN = ClientContext.Instance["BookedNumber"].Trim();
+                }
+            }
 
-        //        else
-        //        {
-        //            Results.Response = validationMsg[ResponseCode.NotRegisteredInWSC].Result;
-        //            return Results;
-        //        }
+            using (WSCEntities db = new WSCEntities())
+            {
+                var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                if (bookedNumber != null)
+                {
+                    POPlanServices client = new POPlanServices();
+                    List<LP.WSC.Core.POPlanServices.TransferDenominiation> ListOfDenominiation = client.GetPlanTransferDenominiations(MSISDN, eServiceType.DATA, true, out resultCode);
+                    if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                    {
+                        Response.Denominations = new List<DataContact.DataTransfer.Denomination>();
+                        foreach (var Denominiation in ListOfDenominiation)
+                        {
+                            DataContact.DataTransfer.Denomination denomination = new DataContact.DataTransfer.Denomination();
+                            denomination.Fee = Denominiation.TransferFees;
+                            denomination.Id = Denominiation.Id;
+                            denomination.IsCurrentDataEnough = Denominiation.IsCustomerHasEnoughBalanceToTransfer ?? false;
+                            denomination.ValidatyInDays = Denominiation.DestinationService.DurationInDays;
+                            denomination.Value = Denominiation.TransferAmount;
+                            denomination.Unit = Denominiation.DestinationService.Unit.ToString();
+                            Response.Denominations.Add(denomination);
 
-        //        foreach (var RegidByDeviceID in RegidsByDeviceID)
-        //        {
-        //            ListOfRegistrationIds.Add(Convert.ToInt32(RegidByDeviceID.WSCSessionData.FirstOrDefault().APIValue));
-        //        }
-        //        if ((ListOfRegistrationIds != null || ListOfRegistrationIds.Count != 0) && password == LimitedPassword)
-        //        {
-        //            List<Registration> RegistrationDetails = db.Registration.Where(x => ListOfRegistrationIds.Contains(x.ID)).ToList();
+                        }
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Response;
+                    }
+                    else
+                    {
+                        Response.Denominations = new List<DataContact.DataTransfer.Denomination>();
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Response;
+                    }
 
-        //            if (RegistrationDetails.Any(x => WhiteListedDomain.Contains((x.Email.Substring(x.Email.IndexOf("@") + 1)))) || RegistrationDetails.Any(x => x.Email == null || x.Email == ""))
-        //            {
-        //                DateTime now = DateTime.Now;
-        //                DateTime yesterday = now.AddDays(-1);
-        //                List<Registration> RegistrationThatCreatedInLessThan24Hours = RegistrationDetails.Where(x => x.DateTime > yesterday && x.DateTime <= now).ToList();
-        //                if (RegistrationThatCreatedInLessThan24Hours != null || RegistrationThatCreatedInLessThan24Hours.Count != 0)
-        //                {
-        //                    foreach (var registration in RegistrationThatCreatedInLessThan24Hours)
-        //                    {
-        //                        if (registration.CustomerID != null || registration.CustomerID != "") CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = registration.CustomerID, AccountNo = registration.AccountNumber, Action_Level = (int)Action_Level.Account });
-        //                        if (registration.Booked_Numbers != null || registration.Booked_Numbers.Count != 0)
-        //                        {
-        //                            foreach (Booked_Numbers UserBookedNumber in registration.Booked_Numbers)
-        //                            {
-        //                                responseCode = NumberBookingAPIs.UnReserveNumber(UserBookedNumber.BookedNumber);
-        //                                if (responseCode == 0)
-        //                                {
-        //                                    UserBookedNumber.Email = string.Empty;
-        //                                    UserBookedNumber.ReservationStatus = (int)ReservationType.cancel;
-        //                                    UserBookedNumber.CancelReservationTime = DateTime.Now;
-        //                                }
-        //                            }
-        //                        }
-        //                        registration.Email = string.Empty;
-        //                        registration.DeviceId = string.Empty;
-        //                    }
-        //                }
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return Response;
+                }
+            }
+        }
 
-        //                try
-        //                {
+        public HistoryResponse History(string MSISDN)
+        {
+            HistoryResponse Response = new HistoryResponse();
+            ResultCode resultCode;
+            //DateTime historyFrom = DateTime.Now.AddMonths(-3);
+            //DateTime historyTo = DateTime.Now;
+            string Email = string.Empty;
+            int regId;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            if (!string.IsNullOrEmpty(MSISDN))
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            else
+            {
+                if (ClientContext.Instance != null && ClientContext.Instance["BookedNumber"] != null)
+                {
+                    MSISDN = ClientContext.Instance["BookedNumber"].Trim();
+                }
+            }
 
-        //                    foreach (var seOut in DeviceDetails)
-        //                    {
-        //                        db.Database.ExecuteSqlCommand("delete from [WSCAPISession]  where WSCAPISessionID='" + seOut + "'");
-        //                    }
+            using (WSCEntities db = new WSCEntities())
+            {
+                var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                if (bookedNumber != null)
+                {
+                    POPlanServices client = new POPlanServices();
+                    List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> ListOfDenominiationHistorys = client.GetPlanTransferDenominiationHistorys(MSISDN, eServiceType.DATA, null, null, out resultCode);
+                    if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                    {
 
-        //                }
-        //                catch (Exception ex)
-        //                {
-        //                    LP.WSC.Core.Logs.Logs.ESBErrorLogs("TerminationAccount-CallBackService-ClearAllDbSessionsESB", "Email:" + DeviceDetails);
+                        Response.TransferHistory = new List<string>();
+                        foreach (var DenominiationHistorys in ListOfDenominiationHistorys)
+                        {
+                            string transferTomsisdn = DenominiationHistorys.TransferToMSISDN;
+                            Response.TransferHistory.Add(transferTomsisdn);
 
-        //                }
-        //                db.SaveChanges();
-        //                Results.Response = validationMsg[ResponseCode.Success].Result;
-        //                return Results;
+                        }
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Response;
+                    }
+                    else
+                    {
+                        Response.TransferHistory = new List<string>();
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Response;
+                    }
 
-        //            }
-        //            else
-        //            {
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return Response;
+                }
+            }
+        }
 
-        //                Results.Response = validationMsg[ResponseCode.NotRegisteredInWSC].Result;
-        //                return Results;
-        //            }
-        //        }
-        //        else
-        //        {
-        //            Results.Response = validationMsg[ResponseCode.NotRegisteredInWSC].Result;
-        //            return Results;
-        //        }
+        public ValidateDataTransferDestinationResponse ValidateDataTransferDestination(string MSISDN)
+        {
+            ValidateDataTransferDestinationResponse Response = new ValidateDataTransferDestinationResponse();
+            ResultCode resultCode;
 
-        //    }
+            string Email = string.Empty;
+            int regId;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                //var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
 
-        //}
+                NobillCommunicator.VMNobillAPIs.CustomerData customerDataDetails;
+
+                MSISDN = MSISDN.Replace(" ", string.Empty);
+                if (!MSISDN.StartsWith(COUNTRY_CODE))
+                {
+                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                }
+
+                int customerDetails = NobillCustomerDetails.GetCustomerData(MSISDN, out customerDataDetails);
+                if (customerDetails != 0)
+                {
+
+                    Response.IsValidForDataTransfer = false;
+
+                }
+                else
+                {
+                    Response.IsValidForDataTransfer = true;
+                }
+             
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
+        }
+
+        public SubmitDataTransferDestinationResponse SubmitDataTransferDestinationResponse(string MSISDN, string DestinationMSISDN, int transferDenominationId)
+        {
+            SubmitDataTransferDestinationResponse Response = new SubmitDataTransferDestinationResponse();
+            ResultCode resultCode;
+            string Email = string.Empty;
+            int regId;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            if (!string.IsNullOrEmpty(MSISDN))
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            else
+            {
+                if (ClientContext.Instance != null && ClientContext.Instance["BookedNumber"] != null)
+                {
+                    MSISDN = ClientContext.Instance["BookedNumber"].Trim();
+                }
+            }
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                if (bookedNumber != null)
+                {
+                    POPlanServices client = new POPlanServices();
+                    bool transferPlanBalance = client.TransferPlanBalance(MSISDN, DestinationMSISDN, transferDenominationId, out resultCode);
+                    if (transferPlanBalance)
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Response;
+                    }
+                    else
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                        return Response;
+                    }
+
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return Response;
+                }
+            }
+        }
     }
 }
 

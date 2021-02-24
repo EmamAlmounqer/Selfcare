@@ -1246,4 +1246,41 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eContentSubscriptionStatus" nillable="true" type="tns:eContentSubscriptionStatus" />
+  <xs:complexType name="ArrayOfTransferDenominiation">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TransferDenominiation" nillable="true" type="tns:TransferDenominiation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTransferDenominiation" nillable="true" type="tns:ArrayOfTransferDenominiation" />
+  <xs:complexType name="TransferDenominiation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DestinationService" nillable="true" type="tns:Service" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="IsCustomerHasEnoughBalanceToTransfer" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceTypeId" type="xs:int" />
+      <xs:element minOccurs="0" name="TransferAmount" type="xs:long" />
+      <xs:element minOccurs="0" name="TransferChargingTypePriorities" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TransferFees" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TransferRules" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TransferDenominiation" nillable="true" type="tns:TransferDenominiation" />
+  <xs:complexType name="ArrayOfTransferDenominiationHistory">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TransferDenominiationHistory" nillable="true" type="tns:TransferDenominiationHistory" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTransferDenominiationHistory" nillable="true" type="tns:ArrayOfTransferDenominiationHistory" />
+  <xs:complexType name="TransferDenominiationHistory">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsSuccess" type="xs:boolean" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TransferDenominiation" nillable="true" type="tns:TransferDenominiation" />
+      <xs:element minOccurs="0" name="TransferToMSISDN" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TransferDenominiationHistory" nillable="true" type="tns:TransferDenominiationHistory" />
 </xs:schema>

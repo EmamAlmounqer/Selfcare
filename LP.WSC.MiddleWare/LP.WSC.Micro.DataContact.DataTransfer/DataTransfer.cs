@@ -21,8 +21,11 @@ namespace LP.WSC.Micro.DataContact.DataTransfer
     [DataContract]
     public class Denomination
     {
+
         [DataMember]
-        public int Value { set; get; }
+        public int Id { set; get; }
+        [DataMember]
+        public long Value { set; get; }
         [DataMember]
         public decimal Fee { set; get; }
         [DataMember]
