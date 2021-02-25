@@ -272,6 +272,7 @@
       <xs:element minOccurs="0" name="Duration" type="xs:double" />
       <xs:element minOccurs="0" name="GroupName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="IsDouble" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsOptional" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsSelected" type="xs:boolean" />
       <xs:element minOccurs="0" name="PromotionDuration" type="xs:int" />
@@ -308,6 +309,93 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="ScheduledCustomerPromotionType" nillable="true" type="tns:ScheduledCustomerPromotionType" />
+  <xs:complexType name="AddCustomerPromotionRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AdjustmentReason" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CounterId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DaysAfterRenewal" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PluginId" type="xs:int" />
+      <xs:element minOccurs="0" name="ProcessHistoryId" type="xs:int" />
+      <xs:element minOccurs="0" name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
+      <xs:element minOccurs="0" name="PromotionStatus" type="tns:ePromotionStatus" />
+      <xs:element minOccurs="0" name="RedeemProcceses" nillable="true" type="tns:ArrayOfeProcessAction" />
+      <xs:element minOccurs="0" name="SkipPromotionValidation" type="xs:boolean" />
+      <xs:element minOccurs="0" name="SourceChannel" type="tns:eChannel" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="AddCustomerPromotionRequest" nillable="true" type="tns:AddCustomerPromotionRequest" />
+  <xs:simpleType name="ePromotionStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Pending">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Redeemed">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Canceled">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ReferrerChurns">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="CustomerChurns">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Expired">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ServiceIsNotActive">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">7</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Failed">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ePromotionStatus" nillable="true" type="tns:ePromotionStatus" />
+  <xs:complexType name="ArrayOfeProcessAction">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="eProcessAction" type="tns:eProcessAction" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfeProcessAction" nillable="true" type="tns:ArrayOfeProcessAction" />
   <xs:simpleType name="eChannel">
     <xs:restriction base="xs:string">
       <xs:enumeration value="Unknown" />
@@ -487,6 +575,7 @@
       <xs:element minOccurs="0" name="ServiceChargingType" type="tns:eServiceChargingType" />
       <xs:element minOccurs="0" name="ServiceCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="ServiceCostVATExc" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ServiceKey" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceNameAr" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceNameEn" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceStatus" type="tns:eSubscriptionStatus" />
@@ -616,6 +705,20 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">11</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="DoublePlanPromotion">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">12</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="DoublePlanCVMPromotion">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">13</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
@@ -878,6 +981,7 @@
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="NotificationName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PackCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PaymentFrequency" type="tns:ePaymentFrequency" />
       <xs:element minOccurs="0" name="Promotions" nillable="true" type="tns:ArrayOfPromotionBenefit" />
       <xs:element minOccurs="0" name="ProviderCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="RoamingRateType" nillable="true" type="xs:string" />
@@ -900,11 +1004,23 @@
   <xs:simpleType name="eServiceINStructure">
     <xs:restriction base="xs:string">
       <xs:enumeration value="None" />
-      <xs:enumeration value="AccountLevel" />
-      <xs:enumeration value="SubscriptionLevel" />
+      <xs:enumeration value="MultiCounter" />
+      <xs:enumeration value="SingleCounter" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceINStructure" nillable="true" type="tns:eServiceINStructure" />
+  <xs:simpleType name="ePaymentFrequency">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NA" />
+      <xs:enumeration value="Daily" />
+      <xs:enumeration value="Weekly" />
+      <xs:enumeration value="Monthly" />
+      <xs:enumeration value="Yearly" />
+      <xs:enumeration value="QuadAYear" />
+      <xs:enumeration value="TwiceAYear" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ePaymentFrequency" nillable="true" type="tns:ePaymentFrequency" />
   <xs:simpleType name="eServiceCategory">
     <xs:restriction base="xs:string">
       <xs:enumeration value="VoiceLocal">
@@ -988,6 +1104,7 @@
   <xs:element name="ArrayOfPredefinedPlan" nillable="true" type="tns:ArrayOfPredefinedPlan" />
   <xs:complexType name="PredefinedPlan">
     <xs:sequence>
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="IsHotOffer" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsPopular" type="xs:boolean" />
@@ -1126,7 +1243,45 @@
       <xs:enumeration value="PaidSubscription" />
       <xs:enumeration value="CurrentSubscription" />
       <xs:enumeration value="UndeterminedSubscription" />
+      <xs:enumeration value="Promotion" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eContentSubscriptionStatus" nillable="true" type="tns:eContentSubscriptionStatus" />
+  <xs:complexType name="ArrayOfTransferDenominiation">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TransferDenominiation" nillable="true" type="tns:TransferDenominiation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTransferDenominiation" nillable="true" type="tns:ArrayOfTransferDenominiation" />
+  <xs:complexType name="TransferDenominiation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DestinationService" nillable="true" type="tns:Service" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="IsCustomerHasEnoughBalanceToTransfer" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceTypeId" type="xs:int" />
+      <xs:element minOccurs="0" name="TransferAmount" type="xs:long" />
+      <xs:element minOccurs="0" name="TransferChargingTypePriorities" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TransferFees" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TransferRules" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TransferDenominiation" nillable="true" type="tns:TransferDenominiation" />
+  <xs:complexType name="ArrayOfTransferDenominiationHistory">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TransferDenominiationHistory" nillable="true" type="tns:TransferDenominiationHistory" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfTransferDenominiationHistory" nillable="true" type="tns:ArrayOfTransferDenominiationHistory" />
+  <xs:complexType name="TransferDenominiationHistory">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsSuccess" type="xs:boolean" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TransferDenominiation" nillable="true" type="tns:TransferDenominiation" />
+      <xs:element minOccurs="0" name="TransferToMSISDN" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TransferDenominiationHistory" nillable="true" type="tns:TransferDenominiationHistory" />
 </xs:schema>

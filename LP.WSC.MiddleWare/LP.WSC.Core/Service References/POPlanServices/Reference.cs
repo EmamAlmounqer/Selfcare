@@ -1734,6 +1734,9 @@ namespace LP.WSC.Core.POPlanServices {
         private int IDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsDoubleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsOptionalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1841,6 +1844,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IDField.Equals(value) != true)) {
                     this.IDField = value;
                     this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsDouble {
+            get {
+                return this.IsDoubleField;
+            }
+            set {
+                if ((this.IsDoubleField.Equals(value) != true)) {
+                    this.IsDoubleField = value;
+                    this.RaisePropertyChanged("IsDouble");
                 }
             }
         }
@@ -2115,6 +2131,304 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         InActive = 4,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="AddCustomerPromotionRequest", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class AddCustomerPromotionRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AccountNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AdjustmentReasonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> CounterIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> DaysAfterRenewalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PluginCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PluginIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ProcessHistoryIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.ePromotionStatus PromotionStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eProcessAction> RedeemProccesesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool SkipPromotionValidationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.eChannel SourceChannelField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AccountNumber {
+            get {
+                return this.AccountNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AccountNumberField, value) != true)) {
+                    this.AccountNumberField = value;
+                    this.RaisePropertyChanged("AccountNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AdjustmentReason {
+            get {
+                return this.AdjustmentReasonField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AdjustmentReasonField, value) != true)) {
+                    this.AdjustmentReasonField = value;
+                    this.RaisePropertyChanged("AdjustmentReason");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> CounterId {
+            get {
+                return this.CounterIdField;
+            }
+            set {
+                if ((this.CounterIdField.Equals(value) != true)) {
+                    this.CounterIdField = value;
+                    this.RaisePropertyChanged("CounterId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> DaysAfterRenewal {
+            get {
+                return this.DaysAfterRenewalField;
+            }
+            set {
+                if ((this.DaysAfterRenewalField.Equals(value) != true)) {
+                    this.DaysAfterRenewalField = value;
+                    this.RaisePropertyChanged("DaysAfterRenewal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> ExpiryDate {
+            get {
+                return this.ExpiryDateField;
+            }
+            set {
+                if ((this.ExpiryDateField.Equals(value) != true)) {
+                    this.ExpiryDateField = value;
+                    this.RaisePropertyChanged("ExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PluginCode {
+            get {
+                return this.PluginCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PluginCodeField, value) != true)) {
+                    this.PluginCodeField = value;
+                    this.RaisePropertyChanged("PluginCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PluginId {
+            get {
+                return this.PluginIdField;
+            }
+            set {
+                if ((this.PluginIdField.Equals(value) != true)) {
+                    this.PluginIdField = value;
+                    this.RaisePropertyChanged("PluginId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ProcessHistoryId {
+            get {
+                return this.ProcessHistoryIdField;
+            }
+            set {
+                if ((this.ProcessHistoryIdField.Equals(value) != true)) {
+                    this.ProcessHistoryIdField = value;
+                    this.RaisePropertyChanged("ProcessHistoryId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefit {
+            get {
+                return this.PromotionBenefitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionBenefitField, value) != true)) {
+                    this.PromotionBenefitField = value;
+                    this.RaisePropertyChanged("PromotionBenefit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.ePromotionStatus PromotionStatus {
+            get {
+                return this.PromotionStatusField;
+            }
+            set {
+                if ((this.PromotionStatusField.Equals(value) != true)) {
+                    this.PromotionStatusField = value;
+                    this.RaisePropertyChanged("PromotionStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eProcessAction> RedeemProcceses {
+            get {
+                return this.RedeemProccesesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RedeemProccesesField, value) != true)) {
+                    this.RedeemProccesesField = value;
+                    this.RaisePropertyChanged("RedeemProcceses");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool SkipPromotionValidation {
+            get {
+                return this.SkipPromotionValidationField;
+            }
+            set {
+                if ((this.SkipPromotionValidationField.Equals(value) != true)) {
+                    this.SkipPromotionValidationField = value;
+                    this.RaisePropertyChanged("SkipPromotionValidation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.eChannel SourceChannel {
+            get {
+                return this.SourceChannelField;
+            }
+            set {
+                if ((this.SourceChannelField.Equals(value) != true)) {
+                    this.SourceChannelField = value;
+                    this.RaisePropertyChanged("SourceChannel");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ePromotionStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum ePromotionStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Pending = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Redeemed = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Canceled = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ReferrerChurns = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CustomerChurns = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Expired = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ServiceIsNotActive = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Failed = 8,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -2880,6 +3194,9 @@ namespace LP.WSC.Core.POPlanServices {
         private decimal ServiceCostVATExcField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ServiceKeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ServiceNameArField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3350,6 +3667,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ServiceCostVATExcField.Equals(value) != true)) {
                     this.ServiceCostVATExcField = value;
                     this.RaisePropertyChanged("ServiceCostVATExc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ServiceKey {
+            get {
+                return this.ServiceKeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceKeyField, value) != true)) {
+                    this.ServiceKeyField = value;
+                    this.RaisePropertyChanged("ServiceKey");
                 }
             }
         }
@@ -3833,6 +4163,12 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ConsumptionBasedOnetime = 11,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DoublePlanPromotion = 12,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DoublePlanCVMPromotion = 13,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -4515,6 +4851,9 @@ namespace LP.WSC.Core.POPlanServices {
         private string PackCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.ePaymentFrequency PaymentFrequencyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionBenefit> PromotionsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4911,6 +5250,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.ePaymentFrequency PaymentFrequency {
+            get {
+                return this.PaymentFrequencyField;
+            }
+            set {
+                if ((this.PaymentFrequencyField.Equals(value) != true)) {
+                    this.PaymentFrequencyField = value;
+                    this.RaisePropertyChanged("PaymentFrequency");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionBenefit> Promotions {
             get {
                 return this.PromotionsField;
@@ -5136,10 +5488,36 @@ namespace LP.WSC.Core.POPlanServices {
         None = 0,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        AccountLevel = 1,
+        MultiCounter = 1,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        SubscriptionLevel = 2,
+        SingleCounter = 2,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ePaymentFrequency", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum ePaymentFrequency : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NA = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Daily = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Weekly = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Monthly = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Yearly = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        QuadAYear = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TwiceAYear = 6,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -5258,6 +5636,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5294,6 +5675,19 @@ namespace LP.WSC.Core.POPlanServices {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CodeField, value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
             }
         }
         
@@ -6378,6 +6772,307 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         UndeterminedSubscription = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Promotion = 7,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TransferDenominiation", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class TransferDenominiation : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.Service DestinationServiceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsCustomerHasEnoughBalanceToTransferField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ServiceTypeIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long TransferAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TransferChargingTypePrioritiesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal TransferFeesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TransferRulesField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CodeField, value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.Service DestinationService {
+            get {
+                return this.DestinationServiceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DestinationServiceField, value) != true)) {
+                    this.DestinationServiceField = value;
+                    this.RaisePropertyChanged("DestinationService");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> IsCustomerHasEnoughBalanceToTransfer {
+            get {
+                return this.IsCustomerHasEnoughBalanceToTransferField;
+            }
+            set {
+                if ((this.IsCustomerHasEnoughBalanceToTransferField.Equals(value) != true)) {
+                    this.IsCustomerHasEnoughBalanceToTransferField = value;
+                    this.RaisePropertyChanged("IsCustomerHasEnoughBalanceToTransfer");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ServiceTypeId {
+            get {
+                return this.ServiceTypeIdField;
+            }
+            set {
+                if ((this.ServiceTypeIdField.Equals(value) != true)) {
+                    this.ServiceTypeIdField = value;
+                    this.RaisePropertyChanged("ServiceTypeId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long TransferAmount {
+            get {
+                return this.TransferAmountField;
+            }
+            set {
+                if ((this.TransferAmountField.Equals(value) != true)) {
+                    this.TransferAmountField = value;
+                    this.RaisePropertyChanged("TransferAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TransferChargingTypePriorities {
+            get {
+                return this.TransferChargingTypePrioritiesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TransferChargingTypePrioritiesField, value) != true)) {
+                    this.TransferChargingTypePrioritiesField = value;
+                    this.RaisePropertyChanged("TransferChargingTypePriorities");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal TransferFees {
+            get {
+                return this.TransferFeesField;
+            }
+            set {
+                if ((this.TransferFeesField.Equals(value) != true)) {
+                    this.TransferFeesField = value;
+                    this.RaisePropertyChanged("TransferFees");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TransferRules {
+            get {
+                return this.TransferRulesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TransferRulesField, value) != true)) {
+                    this.TransferRulesField = value;
+                    this.RaisePropertyChanged("TransferRules");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TransferDenominiationHistory", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class TransferDenominiationHistory : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ErrorMessageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSuccessField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.TransferDenominiation TransferDenominiationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TransferToMSISDNField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ErrorMessage {
+            get {
+                return this.ErrorMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ErrorMessageField, value) != true)) {
+                    this.ErrorMessageField = value;
+                    this.RaisePropertyChanged("ErrorMessage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSuccess {
+            get {
+                return this.IsSuccessField;
+            }
+            set {
+                if ((this.IsSuccessField.Equals(value) != true)) {
+                    this.IsSuccessField = value;
+                    this.RaisePropertyChanged("IsSuccess");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.TransferDenominiation TransferDenominiation {
+            get {
+                return this.TransferDenominiationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TransferDenominiationField, value) != true)) {
+                    this.TransferDenominiationField = value;
+                    this.RaisePropertyChanged("TransferDenominiation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TransferToMSISDN {
+            get {
+                return this.TransferToMSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TransferToMSISDNField, value) != true)) {
+                    this.TransferToMSISDNField = value;
+                    this.RaisePropertyChanged("TransferToMSISDN");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -6428,10 +7123,10 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/AddCustomerPromotion", ReplyAction="http://tempuri.org/IPlanService/AddCustomerPromotionResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/AddCustomerPromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        int AddCustomerPromotion(string MSISDN, string AccountNumber, string Email, LP.WSC.Core.POPlanServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefit);
+        int AddCustomerPromotion(LP.WSC.Core.POPlanServices.AddCustomerPromotionRequest addCustomerPromotionRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/AddCustomerPromotion", ReplyAction="http://tempuri.org/IPlanService/AddCustomerPromotionResponse")]
-        System.Threading.Tasks.Task<int> AddCustomerPromotionAsync(string MSISDN, string AccountNumber, string Email, LP.WSC.Core.POPlanServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefit);
+        System.Threading.Tasks.Task<int> AddCustomerPromotionAsync(LP.WSC.Core.POPlanServices.AddCustomerPromotionRequest addCustomerPromotionRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangeNextPlans", ReplyAction="http://tempuri.org/IPlanService/ChangeNextPlansResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ChangeNextPlansResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -6790,6 +7485,35 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithOptions", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceWithOptionsResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetNextRenewablePlansPriceWithOptionsAsync(string MSISDN, bool includeExpiredPromotions, bool includeInActivePromotions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiations", ReplyAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiation> GetPlanTransferDenominiations(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, bool includeEnoughBalanceCheck);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiations", ReplyAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationsResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiation>> GetPlanTransferDenominiationsAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, bool includeEnoughBalanceCheck);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorys", ReplyAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorysResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorysResultCodeFau" +
+            "lt", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> GetPlanTransferDenominiationHistorys(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorys", ReplyAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorysResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory>> GetPlanTransferDenominiationHistorysAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanTransferPlanBalance", ReplyAction="http://tempuri.org/IPlanService/CanTransferPlanBalanceResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CanTransferPlanBalanceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CanTransferPlanBalance(string MSISDN, int transferDenominationId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanTransferPlanBalance", ReplyAction="http://tempuri.org/IPlanService/CanTransferPlanBalanceResponse")]
+        System.Threading.Tasks.Task<bool> CanTransferPlanBalanceAsync(string MSISDN, int transferDenominationId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/TransferPlanBalance", ReplyAction="http://tempuri.org/IPlanService/TransferPlanBalanceResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/TransferPlanBalanceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool TransferPlanBalance(string MSISDN, string transferToMSISDN, int transferDenominationId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/TransferPlanBalance", ReplyAction="http://tempuri.org/IPlanService/TransferPlanBalanceResponse")]
+        System.Threading.Tasks.Task<bool> TransferPlanBalanceAsync(string MSISDN, string transferToMSISDN, int transferDenominationId);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -6867,12 +7591,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.PayForEventAsync(CustomerInfo, EventID, PaymentComment, PaymentServiceType);
         }
         
-        public int AddCustomerPromotion(string MSISDN, string AccountNumber, string Email, LP.WSC.Core.POPlanServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefit) {
-            return base.Channel.AddCustomerPromotion(MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit);
+        public int AddCustomerPromotion(LP.WSC.Core.POPlanServices.AddCustomerPromotionRequest addCustomerPromotionRequest) {
+            return base.Channel.AddCustomerPromotion(addCustomerPromotionRequest);
         }
         
-        public System.Threading.Tasks.Task<int> AddCustomerPromotionAsync(string MSISDN, string AccountNumber, string Email, LP.WSC.Core.POPlanServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefit) {
-            return base.Channel.AddCustomerPromotionAsync(MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit);
+        public System.Threading.Tasks.Task<int> AddCustomerPromotionAsync(LP.WSC.Core.POPlanServices.AddCustomerPromotionRequest addCustomerPromotionRequest) {
+            return base.Channel.AddCustomerPromotionAsync(addCustomerPromotionRequest);
         }
         
         public void ChangeNextPlans(string MSISDN, System.Collections.Generic.List<int> ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId, System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionRequest> promotions) {
@@ -7273,6 +7997,38 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetNextRenewablePlansPriceWithOptionsAsync(string MSISDN, bool includeExpiredPromotions, bool includeInActivePromotions) {
             return base.Channel.GetNextRenewablePlansPriceWithOptionsAsync(MSISDN, includeExpiredPromotions, includeInActivePromotions);
+        }
+        
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiation> GetPlanTransferDenominiations(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, bool includeEnoughBalanceCheck) {
+            return base.Channel.GetPlanTransferDenominiations(MSISDN, serviceType, includeEnoughBalanceCheck);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiation>> GetPlanTransferDenominiationsAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, bool includeEnoughBalanceCheck) {
+            return base.Channel.GetPlanTransferDenominiationsAsync(MSISDN, serviceType, includeEnoughBalanceCheck);
+        }
+        
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> GetPlanTransferDenominiationHistorys(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo) {
+            return base.Channel.GetPlanTransferDenominiationHistorys(MSISDN, serviceType, historyFrom, historyTo);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory>> GetPlanTransferDenominiationHistorysAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo) {
+            return base.Channel.GetPlanTransferDenominiationHistorysAsync(MSISDN, serviceType, historyFrom, historyTo);
+        }
+        
+        public bool CanTransferPlanBalance(string MSISDN, int transferDenominationId) {
+            return base.Channel.CanTransferPlanBalance(MSISDN, transferDenominationId);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CanTransferPlanBalanceAsync(string MSISDN, int transferDenominationId) {
+            return base.Channel.CanTransferPlanBalanceAsync(MSISDN, transferDenominationId);
+        }
+        
+        public bool TransferPlanBalance(string MSISDN, string transferToMSISDN, int transferDenominationId) {
+            return base.Channel.TransferPlanBalance(MSISDN, transferToMSISDN, transferDenominationId);
+        }
+        
+        public System.Threading.Tasks.Task<bool> TransferPlanBalanceAsync(string MSISDN, string transferToMSISDN, int transferDenominationId) {
+            return base.Channel.TransferPlanBalanceAsync(MSISDN, transferToMSISDN, transferDenominationId);
         }
     }
 }

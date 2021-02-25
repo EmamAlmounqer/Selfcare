@@ -1280,31 +1280,31 @@ namespace LP.WSC.Core.POPlanServices
             }
             return _promotionDetails;
         }
-        public int AddCustomerPromotion(string MSISDN, string AccountNumber, string Email, LP.WSC.Core.POPlanServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefit, out ResultCode resultCode)
-        {
-            resultCode = _resultCode;
-            int _addCustomerPromotion = 0;
-            try
-            {
-                using (PlanServiceClient client = new PlanServiceClient())
-                {
-                    _addCustomerPromotion = client.AddCustomerPromotion(MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit);
-                    return _addCustomerPromotion;
-                }
-            }
-            catch (FaultException<ResultCode> ex)
-            {
-                resultCode = ex.Detail;
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-AddCustomerPromotion", "", ex);
-            }
-            catch (Exception ex)
-            {
-                resultCode.ErrorCode = "-999";
-                resultCode.MessageDetails = "Renewal-GeneralError";
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-AddCustomerPromotion", "", ex);
-            }
-            return _addCustomerPromotion;
-        }
+        //public int AddCustomerPromotion(string MSISDN, string AccountNumber, string Email, LP.WSC.Core.POPlanServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Core.POPlanServices.PromotionBenefit PromotionBenefit, out ResultCode resultCode)
+        //{
+        //    resultCode = _resultCode;
+        //    int _addCustomerPromotion = 0;
+        //    try
+        //    {
+        //        using (PlanServiceClient client = new PlanServiceClient())
+        //        {
+        //            _addCustomerPromotion = client.AddCustomerPromotion(MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit);
+        //            return _addCustomerPromotion;
+        //        }
+        //    }
+        //    catch (FaultException<ResultCode> ex)
+        //    {
+        //        resultCode = ex.Detail;
+        //        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-AddCustomerPromotion", "", ex);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        resultCode.ErrorCode = "-999";
+        //        resultCode.MessageDetails = "Renewal-GeneralError";
+        //        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-AddCustomerPromotion", "", ex);
+        //    }
+        //    return _addCustomerPromotion;
+        //}
 
         public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> EarlyRenew(string MSISDN, int TransactionId, int SubscriptionId, string PayID, List<PromotionRequest> POPromotions, out ResultCode resultCode)
         {
