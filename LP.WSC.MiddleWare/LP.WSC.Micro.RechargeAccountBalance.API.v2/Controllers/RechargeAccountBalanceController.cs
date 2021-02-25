@@ -427,12 +427,11 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
 
         [Route("RechargeUsingDebitCardWeb")]
         [HttpPost]
-        public PaymentOneTimeResults RechargeUsingDebitCardWeb(string MSISDN, float PaymentAmount)
+        public RechargeUsingDebitCardWebResponse RechargeUsingDebitCardWeb(string MSISDN, float PaymentAmount)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "PaymentAmount", PaymentAmount }};
-
-            PaymentOneTimeResults returnParam = new PaymentOneTimeResults();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "PaymentAmount", PaymentAmount } };
+            RechargeUsingDebitCardWebResponse returnParam = new RechargeUsingDebitCardWebResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -441,13 +440,9 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                     using (RechargeAccountBalanceOperation opration = new RechargeAccountBalanceOperation())
                     {
 
-                       // returnParam = opration.RechargeBalanceOnlinePayment(CVV, MSISDN, amount, skipPendingPaymentCheck, PaymentMethodId);
+                        returnParam = opration.RechargeUsingDebitCardWeb(MSISDN, PaymentAmount);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RechargeUsingDebitCardWeb");
-                        //returnParam.Status = "2";
-                        //returnParam.HTML_ANSWER= "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
-                        //returnParam.OrderID = "34332162247420203b61c632-ff1a-";
-                        //returnParam.Response.Code = 8;
                         //return returnParam;
                     }
                 }
@@ -492,13 +487,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.IsSuccess)
-                {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                if (returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
-                }
                 else
                 {
                     faildresponse = new WebAPIResponse();
@@ -512,12 +502,11 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
 
         [Route("ConfirmRechargeUsingDebitCardWeb")]
         [HttpPost]
-        public PaymentOneTimeResults ConfirmRechargeUsingDebitCardWeb(string MSISDN, string OrderID ,string Status)
+        public booleanResult ConfirmRechargeUsingDebitCardWeb(string MSISDN, string OrderID, string Status)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "OrderID", OrderID },{ "Status", Status } };
-
-            PaymentOneTimeResults returnParam = new PaymentOneTimeResults();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "OrderID", OrderID }, { "Status", Status } };
+            booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -526,13 +515,10 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                     using (RechargeAccountBalanceOperation opration = new RechargeAccountBalanceOperation())
                     {
 
-                        // returnParam = opration.RechargeBalanceOnlinePayment(CVV, MSISDN, amount, skipPendingPaymentCheck, PaymentMethodId);
+                        returnParam = opration.ConfirmRechargeUsingDebitCardWeb(MSISDN, OrderID, Status);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "RechargeUsingDebitCardWeb");
-                        //returnParam.Status = "2";
-                        //returnParam.HTML_ANSWER= "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
-                        //returnParam.OrderID = "34332162247420203b61c632-ff1a-";
-                        //returnParam.Response.Code = 8;
+                        audit.NotifyOutputParameters(outParam, "", "ConfirmRechargeUsingDebitCardWeb");
+                       
                         //return returnParam;
                     }
                 }
@@ -577,13 +563,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.IsSuccess)
-                {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                if (returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
-                }
                 else
                 {
                     faildresponse = new WebAPIResponse();
@@ -594,6 +575,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                 }
             }
         }
+
+
 
     }
 }

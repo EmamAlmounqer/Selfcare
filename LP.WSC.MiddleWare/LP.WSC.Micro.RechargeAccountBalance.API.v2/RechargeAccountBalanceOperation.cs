@@ -193,9 +193,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 else if (responseCode == 17)
                     result.Response = (new ValidationMsg())[ResponseCode.Invalidamount].Result;
                 else if (responseCode == 25)
-                {
                     result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
-                }
                 else if (responseCode == 26)
                     result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
                 else if (responseCode == 27)
@@ -473,16 +471,18 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         {
             booleanResult Result = new booleanResult();
 
-            Result.Response= (new ValidationMsg())[ResponseCode.Success].Result;
+            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return Result;
         }
 
-        public PaymentOneTimeResults RechargeUsingDebitCardWeb(string MSISDN, float PaymentAmount)
-        {
-            PaymentOneTimeResults result = new PaymentOneTimeResults();
-            int responseCode;
-            RechargeAccountBalance RechargeAccountBalanceobj = new RechargeAccountBalance();
 
+
+        public RechargeUsingDebitCardWebResponse RechargeUsingDebitCardWeb(string MSISDN, float PaymentAmount)
+        {
+            RechargeUsingDebitCardWebResponse result = new RechargeUsingDebitCardWebResponse();
+            int responseCode;
+
+            RechargeAccountBalance RechargeAccountBalanceobj = new RechargeAccountBalance();
             string TestPhoneNumber = System.Configuration.ConfigurationManager.AppSettings["TestPhoneNumber"];
 
             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
@@ -502,11 +502,11 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
 
-                result = RechargeAccountBalanceobj.OneTimeRechargeByCardOnline(CVV, MSISDN, amount, Convert.ToInt32(ClientContext.Instance["RegId"]), skipPendingPaymentCheck, PaymentMethodId, out responseCode);
+                result = RechargeAccountBalanceobj.RechargeUsingDebitCardWeb(MSISDN, PaymentAmount, Convert.ToInt32(ClientContext.Instance["RegId"]), out responseCode);
 
                 if (responseCode == 0)
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                if (responseCode == 1)
+                else if(responseCode == 1)
                     result.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
                 else if (responseCode == 5)
                     result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
@@ -549,6 +549,49 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 return result;
             }
             return result;
+        }
+
+        public booleanResult ConfirmRechargeUsingDebitCardWeb(string MSISDN, string OrderID, string Status)
+        {
+            string Email = string.Empty;
+            int responceCode = -1;
+            booleanResult Response = new booleanResult();
+            RechargeAccountBalance RechargeAccountBalanceobj = new RechargeAccountBalance();
+            bool result = RechargeAccountBalanceobj.ConfirmRechargeUsingDebitCardWeb(MSISDN, OrderID, Status, out responceCode);
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                if (result)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+                else if (responceCode == -1)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                    //return Response;
+                }
+                else if (responceCode == -4)
+                    Response.Response = (new ValidationMsg())[ResponseCode.WrongCardInfo].Result;
+                else if (responceCode == -5)
+                    Response.Response = (new ValidationMsg())[ResponseCode.CardExpired].Result;
+                else if (responceCode == -6)
+                    Response.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
+                else if (responceCode == -8)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                    //return Response;
+                }
+                else if (responceCode == -3)
+                    Response.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+                else
+                    Response.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
+
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
         }
 
     }

@@ -98,4 +98,18 @@ namespace LP.WSC.Micro.DataContact.RechargeAccountBalance
         public double Balance { get; set; }
     }
 
+    [Serializable]
+    [DataContract]
+    public class RechargeUsingDebitCardWebResponse : ReturnResponse
+    {
+        [DataMember]
+        public string HTML { set; get; }
+
+        [DataMember]
+        public string OrderID { get; set; }
+
+        [DataMember]
+        public string Status { get; set; }
+    }
+
 }

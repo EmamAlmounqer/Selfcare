@@ -1060,6 +1060,7 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.disco" />
     <None Include="Service References\POPlanServices\PlanService1.disco" />
     <None Include="Service References\POPlanServices\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
@@ -1069,18 +1070,17 @@
     <None Include="Service References\POPlanServices\configuration91.svcinfo" />
     <None Include="Service References\ActvationService\ActivationService.disco" />
     <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError1.disco" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.disco" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.wsdl" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs4.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.wsdl" />
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs41.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs42.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs43.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs3.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\wsPaymentGateWay\Reference.svcmap">
