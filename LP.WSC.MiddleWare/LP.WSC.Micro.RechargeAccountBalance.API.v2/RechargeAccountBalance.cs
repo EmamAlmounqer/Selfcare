@@ -1539,6 +1539,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         List<int> plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL).Select(x => x.ID).ToList();
                         foreach (var item in plantypes)
                         {
+
                             foreach (var subscription in currents.CustomerServices.Where(p => p.ServiceStatus == eSubscriptionStatus.Active && !(p.IsBooster || p.IsBonus) && (int)p.ServiceType == item))
                             {
                                 planList.Add(subscription.FutureServiceID);

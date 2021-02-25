@@ -3194,6 +3194,9 @@ namespace LP.WSC.Core.POPlanServices {
         private decimal ServiceCostVATExcField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ServiceKeyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ServiceNameArField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -3664,6 +3667,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ServiceCostVATExcField.Equals(value) != true)) {
                     this.ServiceCostVATExcField = value;
                     this.RaisePropertyChanged("ServiceCostVATExc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ServiceKey {
+            get {
+                return this.ServiceKeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceKeyField, value) != true)) {
+                    this.ServiceKeyField = value;
+                    this.RaisePropertyChanged("ServiceKey");
                 }
             }
         }
@@ -5472,10 +5488,10 @@ namespace LP.WSC.Core.POPlanServices {
         None = 0,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        AccountLevel = 1,
+        MultiCounter = 1,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        SubscriptionLevel = 2,
+        SingleCounter = 2,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]

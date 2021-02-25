@@ -575,6 +575,7 @@
       <xs:element minOccurs="0" name="ServiceChargingType" type="tns:eServiceChargingType" />
       <xs:element minOccurs="0" name="ServiceCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="ServiceCostVATExc" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ServiceKey" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceNameAr" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceNameEn" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceStatus" type="tns:eSubscriptionStatus" />
@@ -1003,8 +1004,8 @@
   <xs:simpleType name="eServiceINStructure">
     <xs:restriction base="xs:string">
       <xs:enumeration value="None" />
-      <xs:enumeration value="AccountLevel" />
-      <xs:enumeration value="SubscriptionLevel" />
+      <xs:enumeration value="MultiCounter" />
+      <xs:enumeration value="SingleCounter" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceINStructure" nillable="true" type="tns:eServiceINStructure" />

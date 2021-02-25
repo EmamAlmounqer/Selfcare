@@ -33,33 +33,33 @@ namespace LP.WSC.Micro.DataTransfer.API.Controllers
                 try
                 {
 
-                    //DataTransferOperation checkEligibilitOperation = new DataTransferOperation();
+                    DataTransferOperation dataTransferOperation = new DataTransferOperation();
 
-                    //returnParam = checkEligibilitOperation.GetType();
-                    returnParam.Denominations = new List<Denomination>()
-                    {
-                        new Denomination()
-                        {
-                            Id=1,
-                            Value=11221454,
-                            Fee=0.5m,
-                            ValidatyInDays=7.0,
-                            IsCurrentDataEnough=true,
-                            Unit="bytes"
-                        },
-                        new Denomination()
-                        {
-                            Id=2,
-                            Value=12121445,
-                            Fee=1,
-                            ValidatyInDays=7.0,
-                            IsCurrentDataEnough=false,
-                            Unit="bytes"
-                        }
-                    };
+                    returnParam = dataTransferOperation.Denominations(MSISDN);
+                    //returnParam.Denominations = new List<Denomination>()
+                    //{
+                    //    new Denomination()
+                    //    {
+                    //        Id=1,
+                    //        Value=11221454,
+                    //        Fee=0.5m,
+                    //        ValidatyInDays=7.0,
+                    //        IsCurrentDataEnough=true,
+                    //        Unit="bytes"
+                    //    },
+                    //    new Denomination()
+                    //    {
+                    //        Id=2,
+                    //        Value=12121445,
+                    //        Fee=1,
+                    //        ValidatyInDays=7.0,
+                    //        IsCurrentDataEnough=false,
+                    //        Unit="bytes"
+                    //    }
+                    //};
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "DataTransferDenominations");
-                    returnParam.Response.Code = 8;
+                    //returnParam.Response.Code = 8;
 
 
 
@@ -133,14 +133,14 @@ namespace LP.WSC.Micro.DataTransfer.API.Controllers
                 try
                 {
 
-                    //DataTransferOperation checkEligibilitOperation = new DataTransferOperation();
+                    DataTransferOperation dataTransferOperation = new DataTransferOperation();
 
-                    //returnParam = checkEligibilitOperation.GetType();
-                    returnParam.TransferHistory = new List<string>() { "966573994820", "966573993512", "966573995760" };
+                    returnParam = dataTransferOperation.History(MSISDN);
+                    //returnParam.TransferHistory = new List<string>() { "966573994820", "966573993512", "966573995760" };
 
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "DataTransferHistory");
-                    returnParam.Response.Code = 8;
+                    //returnParam.Response.Code = 8;
                 }
                 catch (FaultException ex)
                 {
@@ -210,14 +210,14 @@ namespace LP.WSC.Micro.DataTransfer.API.Controllers
                 try
                 {
 
-                    //DataTransferOperation checkEligibilitOperation = new DataTransferOperation();
+                    DataTransferOperation dataTransferOperation = new DataTransferOperation();
 
-                    //returnParam = checkEligibilitOperation.GetType();
-                    returnParam.IsValidForDataTransfer = true;
+                    returnParam = dataTransferOperation.ValidateDataTransferDestination(MSISDN);
+                    //returnParam.IsValidForDataTransfer = true;
 
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "ValidateDataTransferDestination");
-                    returnParam.Response.Code = 8;
+                    //returnParam.Response.Code = 8;
 
 
 
@@ -279,7 +279,7 @@ namespace LP.WSC.Micro.DataTransfer.API.Controllers
 
         [Route("SubmitDataTransferDestination")]
         [HttpPost]
-        public SubmitDataTransferDestinationResponse SubmitDataTransferDestinationResponse(string MSISDN, string DestinationMSISDN, int transferDenominationId)
+        public SubmitDataTransferDestinationResponse SubmitDataTransferDestination(string MSISDN, string DestinationMSISDN, int transferDenominationId)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "DestinationMSISDN", DestinationMSISDN }, { "transferDenominationId", transferDenominationId } };
@@ -291,14 +291,14 @@ namespace LP.WSC.Micro.DataTransfer.API.Controllers
                 try
                 {
 
-                    //DataTransferOperation checkEligibilitOperation = new DataTransferOperation();
+                    DataTransferOperation dataTransferOperation = new DataTransferOperation();
 
-                    //returnParam = checkEligibilitOperation.GetType();
+                    returnParam = dataTransferOperation.SubmitDataTransferDestination(MSISDN, DestinationMSISDN, transferDenominationId);
                     //returnParam.IsValidForDataTransfer = true;
 
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "SubmitDataTransferDestinationResponse");
-                    returnParam.Response.Code = 8;
+                    //returnParam.Response.Code = 8;
 
 
 

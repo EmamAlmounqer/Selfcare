@@ -204,7 +204,7 @@ namespace LP.WSC.Micro.DataTransfer.API
             }
         }
 
-        public SubmitDataTransferDestinationResponse SubmitDataTransferDestinationResponse(string MSISDN, string DestinationMSISDN, int transferDenominationId)
+        public SubmitDataTransferDestinationResponse SubmitDataTransferDestination(string MSISDN, string DestinationMSISDN, int transferDenominationId)
         {
             SubmitDataTransferDestinationResponse Response = new SubmitDataTransferDestinationResponse();
             ResultCode resultCode;
