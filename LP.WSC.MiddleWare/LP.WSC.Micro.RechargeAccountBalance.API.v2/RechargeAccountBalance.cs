@@ -2153,7 +2153,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
             AccountData accountDetails = null;
             PaymentClientResponse result = paymentGateWayAPIs.ProcessDebitCardPaymentResponse(OrderID, Status);
-            if (result != null && result.response.IsSuccess==true && Convert.ToInt32(result.Status) == (int)ePaymentResponse.Success)
+            if (result != null && result.response.IsSuccess==true /*&& Convert.ToInt32(result.Status) == (int)ePaymentResponse.Success*/)
             {
                 using (WSCEntities db = new WSCEntities())
                 {
