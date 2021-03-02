@@ -518,7 +518,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                         returnParam = opration.ConfirmRechargeUsingDebitCardWeb(MSISDN, OrderID, Status);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmRechargeUsingDebitCardWeb");
-                       
+
                         //return returnParam;
                     }
                 }
@@ -569,7 +569,10 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                 {
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    if (String.IsNullOrWhiteSpace(returnParam.Response.ErrorMessage))
+                        faildresponse.ErrorMessage = returnParam.Response.SuccessMessage;
+                    else faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }

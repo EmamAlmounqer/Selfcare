@@ -506,7 +506,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                 if (responseCode == 0)
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                else if(responseCode == 1)
+                else if (responseCode == 1)
                     result.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
                 else if (responseCode == 5)
                     result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
@@ -572,7 +572,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 else if (responceCode == -4)
                     Response.Response = (new ValidationMsg())[ResponseCode.WrongCardInfo].Result;
                 else if (responceCode == -5)
-                    Response.Response = (new ValidationMsg())[ResponseCode.CardExpired].Result;
+                    Response.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
                 else if (responceCode == -6)
                     Response.Response = (new ValidationMsg())[ResponseCode.BankDoesntAllowOnlineTransactions].Result;
                 else if (responceCode == -8)
@@ -582,6 +582,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 }
                 else if (responceCode == -3)
                     Response.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+                else if (responceCode == -10)
+                    Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
                 else
                     Response.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
 

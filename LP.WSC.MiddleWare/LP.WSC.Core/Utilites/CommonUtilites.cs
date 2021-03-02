@@ -3899,6 +3899,7 @@ namespace LP.WSC.Core.Utilites
 
     public class CheckIdStatus
     {
+
         [DataMember]
         public int IDStatus { get; set; }
         [DataMember]

@@ -108,7 +108,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         if (objThreshold.MinimumRechargeBalance > 0)
                         {
                             //string counterID = NobillCustomerDetailsObj.GetCounterValue(MSISDN, CounterID);
-                            GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = Convert.ToDecimal(Convert.ToDouble(10));
+                            GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = objThreshold.MinimumRechargeBalance;
                             GetAutoRechargeDetailsResponseObj.RechargeAmount = objThreshold.Amount;
                             GetAutoRechargeDetailsResponseObj.AutoRechargeStatus = objThreshold.IsActive == 1 ? true : false;
                             GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
@@ -128,7 +128,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             GetAutoRechargeDetailsResponseObj.TopUpPlanAmount = objThreshold.TopUpPlanAmount;
                             GetAutoRechargeDetailsResponseObj.PaymentMethodId = objThreshold.CardId ?? 0;
                             GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
-                            GetAutoRechargeDetailsResponseObj.BonusPercentage =//BonusPercentageAutoTopUp; _evaluatePromotion.BonusPercentage;
+                            GetAutoRechargeDetailsResponseObj.BonusPercentage = BonusPercentageAutoTopUp;
                             GetAutoRechargeDetailsResponseObj.BonusThresholdValue = PromoDetails.MinimumThresholdBalance ?? 0;
                             GetAutoRechargeDetailsResponseObj.isBonusSet = false;
                             GetAutoRechargeDetailsResponseObj.ThresholdsAutoTopUp = ThresholdValue;
@@ -289,7 +289,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 {
                                     CheckThreshold.LastUpdate = DateTime.Now;
                                     CheckThreshold.Amount = 0;
-                                    CheckThreshold.MinimumRechargeBalance = 0;
+                                    //CheckThreshold.MinimumRechargeBalance = 0;
                                     CheckThreshold.IsActive = 0;
                                     CheckThreshold.TopUpPlanAmount = TopUpPlanAmount;
                                     HttpClientContext.Add("ResponseCode", "9");

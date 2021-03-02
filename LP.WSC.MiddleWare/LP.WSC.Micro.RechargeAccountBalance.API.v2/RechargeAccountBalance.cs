@@ -2190,31 +2190,41 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             }
             else
             {
-                //if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
-                //{
-                //    //if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
-                //    //{
-                //    if (result?.Acquirer_Response_Code != "00")
-                //    {
-                //        responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(result.Acquirer_Response_Code);
-                //        return false;
-                //    }
-                //    else
-                //    {
-                //        responseCode = 0;
-                //        return true;
-                //    }
-                //}
-                //else
-                //{
-                if (Convert.ToInt32(Status) == (int)ePaymentResponse.InsufficientFunds)
+
+
+                if (result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.WaitingPINVerification)
+                {
+                    responseCode = -5;
+                    return false;
+                }
+                else if (result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.AuthorizeDeletionWaiting || result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.AuthorisedAndCancelled || result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.AuthorDeletionRefused)
+                {
+                    responseCode = -4;
+                    return false;
+                }
+                else if (result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentDeclined)
+                {
+                    responseCode = -3;
+                    return false;
+                }
+
+                else if (Convert.ToInt32(Status) == (int)ePaymentResponse.InsufficientFunds)
+                {
                     responseCode = -10;
+                    return false;
+                }
                 else if (Convert.ToInt32(Status) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                {
                     responseCode = -8;
+                    return false;
+                }
                 else
+                {
                     responseCode = -2;
-                return false;
-                //}
+                    return false;
+                }
+
+
 
             }
         }
