@@ -848,6 +848,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public int DaysOfTrailLeft { get; set; }
         [DataMember]
         public bool CanSubscribeToServiceViaVM { get; set; }
+        [DataMember]
+        public bool IsAvaiableAsPackPromotion { get; set; }
+        
 
 
     }

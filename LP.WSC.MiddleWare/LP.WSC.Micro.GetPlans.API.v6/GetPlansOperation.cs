@@ -407,6 +407,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         Response.Status = contentSubscriptionStatus.Status.ToString();
                         Response.ExpiryDate = contentSubscriptionStatus.ExpiryDate.ToWSCFormat();
                         Response.CanSubscribeToServiceViaVM = contentSubscriptionStatus.CanSubscribeToServiceViaVM;
+                        Response.IsAvaiableAsPackPromotion = true;
 
 
                         if (contentSubscriptionStatus.SubscriptionDate == null || contentSubscriptionStatus.ExpiryDate == null)
