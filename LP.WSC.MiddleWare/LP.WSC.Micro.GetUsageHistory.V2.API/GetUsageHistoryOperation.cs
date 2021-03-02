@@ -15,6 +15,8 @@ using System.Threading.Tasks;
 using LP.WSC.Core.POPlanServices;
 using static LP.WSC.Core.POPlanServices.POPlanServicesDataContract;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using System.Web.Mvc;
+using System.IO;
 
 namespace LP.WSC.Micro.GetUsageHistory.V2.API
 {
@@ -1556,6 +1558,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         Destination = call.ano,
                         Cost = call.amount,
                         Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : ((AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle)),
+                        SourceChannel= "OTHER"
 
                     });
                     Id = Id + 1;
@@ -1577,7 +1580,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Unit = "SMS",
                     Value = 1,
                     Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
-
+                   
                 });
             Id = Id + 1;
             #endregion ---------SMS----------
@@ -1605,7 +1608,8 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Value = data.Size,
                     Cost = record.amount,
                     Source = Enum.GetName(typeof(eServiceChargingType), record.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
-                    Timestamp = record.localtimestamp.ToWSCFormat()
+                    Timestamp = record.localtimestamp.ToWSCFormat(),
+                    SourceChannel = "OTHER"
 
                 });
                 Id = Id + 1;
@@ -1622,7 +1626,8 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Value = SocialData.Size,
                     Cost = record.amount,
                     Source = Enum.GetName(typeof(eServiceChargingType), (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
-                    Timestamp = record.localtimestamp.ToWSCFormat()
+                    Timestamp = record.localtimestamp.ToWSCFormat(),
+                     SourceChannel = "OTHER"
                 });
                 Id = Id + 1;
             }
@@ -1649,7 +1654,8 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Value = RoamingData.Size,
                     Cost = record.amount,
                     Source = Enum.GetName(typeof(eServiceChargingType), (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
-                    Timestamp = record.localtimestamp.ToWSCFormat()
+                    Timestamp = record.localtimestamp.ToWSCFormat(),
+                    SourceChannel = "OTHER"
 
                 });
             }
@@ -2211,6 +2217,24 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 return Response;
             }
         }
+
+        public DownloadUsageSummary DownloadUsageSummary(string MSISDN)
+        {
+            DownloadUsageSummary results = new DownloadUsageSummary();
+            results.DownloadPDFLink = "";
+
+           // byte[] fileContents = new BinaryReader(File.Open(@"C:/TestChangesEn.pdf", FileMode.Open));
+
+
+            string pdfFilePath = @"C:/TestChangesEn.pdf";
+            byte[] bytes = System.IO.File.ReadAllBytes(pdfFilePath);
+           // System.IO.File.WriteAllBytes(pdfFilePath, bytes);
+
+            return results;
+
+        }
+
+
     }
 
 }

@@ -1838,28 +1838,28 @@ namespace LP.WSC.Micro.ExternalApisV2
             using (var db = new WSCEntities())
             {
                 //-------------------------Old table-------------
-                WSCAPISession session = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(p => p.APIKey == "Email" && p.APIValue == email);
-                if (session != null)
-                {
-                    WSCAPISession channel = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(p => p.WSCAPISessionID == session.WSCAPISessionID && p.APIKey == "ChannelID");
-                    if (channel != null && channel.APIValue != null)
-                    {
-                        ChannelId = channel.APIValue;
-                    }
-                }
-                //--------------------------------------
-                //-----------------New Table---------------------
-                //WSCSession session = db.WSCSession.Include("WSCSessionData").FirstOrDefault(p => (p.WSCSessionData.Any(x => x.APIKey == "Email")) && (p.WSCSessionData.Any(x => x.APIValue == email)));
-
+                //WSCAPISession session = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(p => p.APIKey == "Email" && p.APIValue == email);
                 //if (session != null)
                 //{
-                //    //WSCSession channel = db.WSCSession.Include("WSCSessionData").OrderByDescending(p => p.ID).FirstOrDefault(p => p.WSCAPISessionID == session.WSCAPISessionID && p.WSCSessionData.FirstOrDefault(x=>x.APIKey== "ChannelID")!=null );
-                //    List<WSCSessionData> channel = session.WSCSessionData.ToList();
-                //    if (channel.Count > 0 && channel.FirstOrDefault(x => x.APIKey == "ChannelID") != null)
+                //    WSCAPISession channel = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(p => p.WSCAPISessionID == session.WSCAPISessionID && p.APIKey == "ChannelID");
+                //    if (channel != null && channel.APIValue != null)
                 //    {
-                //        ChannelId = channel.FirstOrDefault(x => x.APIKey == "ChannelID").APIValue;
+                //        ChannelId = channel.APIValue;
                 //    }
                 //}
+                //--------------------------------------
+                //-----------------New Table---------------------
+                WSCSession session = db.WSCSession.Include("WSCSessionData").FirstOrDefault(p => (p.WSCSessionData.Any(x => x.APIKey == "Email")) && (p.WSCSessionData.Any(x => x.APIValue == email)));
+
+                if (session != null)
+                {
+                    //WSCSession channel = db.WSCSession.Include("WSCSessionData").OrderByDescending(p => p.ID).FirstOrDefault(p => p.WSCAPISessionID == session.WSCAPISessionID && p.WSCSessionData.FirstOrDefault(x=>x.APIKey== "ChannelID")!=null );
+                    List<WSCSessionData> channel = session.WSCSessionData.ToList();
+                    if (channel.Count > 0 && channel.FirstOrDefault(x => x.APIKey == "ChannelID") != null)
+                    {
+                        ChannelId = channel.FirstOrDefault(x => x.APIKey == "ChannelID").APIValue;
+                    }
+                }
                 //--------------------------------------
 
                 return ChannelId;

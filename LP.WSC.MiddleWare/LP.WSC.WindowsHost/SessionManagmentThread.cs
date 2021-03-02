@@ -103,7 +103,7 @@ namespace LP.WSC.WindowsHost
                     var channelsObj = db.SCChannels;
                     foreach (var se in session)
                     {
-                        if (db.WSCAPISession != null)
+                        if (db.WSCSession != null)
                         {
                             string DeviceId = string.Empty;
                             string RegId = string.Empty;

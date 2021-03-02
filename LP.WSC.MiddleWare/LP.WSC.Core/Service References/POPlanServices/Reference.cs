@@ -5488,10 +5488,10 @@ namespace LP.WSC.Core.POPlanServices {
         None = 0,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        MultiCounter = 1,
+        AccountLevel = 1,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        SingleCounter = 2,
+        SubscriptionLevel = 2,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]

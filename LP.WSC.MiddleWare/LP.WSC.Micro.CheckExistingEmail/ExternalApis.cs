@@ -4054,31 +4054,31 @@ namespace LP.WSC.Micro.ExternalApis
             using (var db = new WSCEntities())
             {
                 //---------------Old Table----------------------
-                WSCAPISession session = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(p => p.APIKey == "Email" && p.APIValue == email);
-               // ----------------------------------------------
-
-                if (session != null)
-                {
-                    WSCAPISession channel = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(p => p.WSCAPISessionID == session.WSCAPISessionID && p.APIKey == "ChannelID");
-                    if (channel != null && channel.APIValue != null)
-                    {
-                        ChannelId = channel.APIValue;
-                    }
-                }
-                //----------------------------------------------
-                //---------------New Table----------------------
-                // WSCSession session = db.WSCSession.Include("WSCSessionData")./*OrderByDescending(p => p.ID).*/FirstOrDefault(p => (p.WSCSessionData.FirstOrDefault(c=>c.APIKey == "Email")!=null) && (p.WSCSessionData.FirstOrDefault(x=>x.APIValue==email)!=null));
-                //WSCSession session = db.WSCSession.Include("WSCSessionData").FirstOrDefault(p => (p.WSCSessionData.Any(x => x.APIKey == "Email")) && (p.WSCSessionData.Any(x => x.APIValue == email)));
+                // WSCAPISession session = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(p => p.APIKey == "Email" && p.APIValue == email);
+                // ----------------------------------------------
 
                 //if (session != null)
                 //{
-                //    //WSCSession channel = db.WSCSession.Include("WSCSessionData").OrderByDescending(p => p.ID).FirstOrDefault(p => p.WSCAPISessionID == session.WSCAPISessionID && p.WSCSessionData.FirstOrDefault(x=>x.APIKey== "ChannelID")!=null );
-                //    List<WSCSessionData> channel = session.WSCSessionData.ToList();
-                //    if (channel.Count > 0 && channel.FirstOrDefault(x => x.APIKey == "ChannelID") != null)
+                //    WSCAPISession channel = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(p => p.WSCAPISessionID == session.WSCAPISessionID && p.APIKey == "ChannelID");
+                //    if (channel != null && channel.APIValue != null)
                 //    {
-                //        ChannelId = channel.FirstOrDefault(x => x.APIKey == "ChannelID").APIValue;
+                //        ChannelId = channel.APIValue;
                 //    }
                 //}
+                //----------------------------------------------
+                //---------------New Table----------------------
+                //WSCSession session = db.WSCSession.Include("WSCSessionData")./*OrderByDescending(p => p.ID).*/FirstOrDefault(p => (p.WSCSessionData.FirstOrDefault(c => c.APIKey == "Email") != null) && (p.WSCSessionData.FirstOrDefault(x => x.APIValue == email) != null));
+                WSCSession session = db.WSCSession.Include("WSCSessionData").FirstOrDefault(p => (p.WSCSessionData.Any(x => x.APIKey == "Email")) && (p.WSCSessionData.Any(x => x.APIValue == email)));
+
+                if (session != null)
+                {
+                    //WSCSession channel = db.WSCSession.Include("WSCSessionData").OrderByDescending(p => p.ID).FirstOrDefault(p => p.WSCAPISessionID == session.WSCAPISessionID && p.WSCSessionData.FirstOrDefault(x=>x.APIKey== "ChannelID")!=null );
+                    List<WSCSessionData> channel = session.WSCSessionData.ToList();
+                    if (channel.Count > 0 && channel.FirstOrDefault(x => x.APIKey == "ChannelID") != null)
+                    {
+                        ChannelId = channel.FirstOrDefault(x => x.APIKey == "ChannelID").APIValue;
+                    }
+                }
                 //------------------------------------------
                 return ChannelId;
             }
@@ -4591,10 +4591,10 @@ namespace LP.WSC.Micro.ExternalApis
 
                     string SRegId = UserReg.ID.ToString();
                     //-----------------Old Table-------------------
-                    var FatherSessionid = db.WSCAPISession.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.APIValue == UserReg.Email);
+                    //var FatherSessionid = db.WSCAPISession.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.APIValue == UserReg.Email);
                     //--------------------------------------------
                     //----------------New Table-------------------
-                    //var FatherSessionid = db.WSCSession.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.WSCSessionData.FirstOrDefault(m => m.APIValue == UserReg.Email) != null);
+                    var FatherSessionid = db.WSCSession.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.WSCSessionData.FirstOrDefault(m => m.APIValue == UserReg.Email) != null);
                     //--------------------------------------------
                     if (request.AccountType.ToLower() == "family")
                     {
@@ -5091,19 +5091,19 @@ namespace LP.WSC.Micro.ExternalApis
                         string CurrentsessionID = ClientContext.APISessionId();
                         CommonSession.ClearSessionsDBExceptSessionID(OldEmail, CurrentsessionID);
                         //--------------------Old Table--------------
-                        var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == OldEmail) && z.WSCAPISessionID == CurrentsessionID);
-                        if (currentSession != null)
-                        {
-                            currentSession.APIValue = NewEmail;
-                        }
-                        db.SaveChanges();
-                        //--------------------New Table--------------
-                        //var currentSession = db.WSCSession.Include("WSCSessionData").OrderByDescending(p => p.ID).FirstOrDefault(z => /*z.APIKey == "Email" && (z.APIValue == currentEmail) &&*/ z.WSCAPISessionID == CurrentsessionID);
-                        //if (currentSession != null && currentSession.WSCSessionData.Count > 0)
+                        //var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == OldEmail) && z.WSCAPISessionID == CurrentsessionID);
+                        //if (currentSession != null)
                         //{
-                        //    currentSession.WSCSessionData.FirstOrDefault(x => x.APIKey == "Email").APIValue = NewEmail;
+                        //    currentSession.APIValue = NewEmail;
                         //}
                         //db.SaveChanges();
+                        //--------------------New Table--------------
+                        var currentSession = db.WSCSession.Include("WSCSessionData").OrderByDescending(p => p.ID).FirstOrDefault(z => /*z.APIKey == "Email" && (z.APIValue == currentEmail) &&*/ z.WSCAPISessionID == CurrentsessionID);
+                        if (currentSession != null && currentSession.WSCSessionData.Count > 0)
+                        {
+                            currentSession.WSCSessionData.FirstOrDefault(x => x.APIKey == "Email").APIValue = NewEmail;
+                        }
+                        db.SaveChanges();
                         #endregion ---------Update email in TaxInvoiceSystem DB----------
                     }
                     else

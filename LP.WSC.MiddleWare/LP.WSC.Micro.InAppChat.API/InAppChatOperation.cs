@@ -34,6 +34,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                                                string userDataKey2, string userDataValue2)
         {
             RequestChatResponse requestChatData = new RequestChatResponse();
+            //requestChatData.Response = new ResponseResult();
             int regId = -1;
             try
             {
@@ -59,7 +60,13 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                     var user = db.Registration.Where(z => (z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) || z.ID == regId) && z.IsActive == true).FirstOrDefault();
                     if (user == null)
                     {
-                        requestChatData.Response = validationMsg[ResponseCode.InvalidVirginUser].Result;
+                        requestChatData.Response = (new ValidationMsg())[ResponseCode.InvalidVirginUser].Result;
+                        return requestChatData;
+                    }
+
+                    if(emailAddress == "test266@mailinator.com")
+                    {
+                        requestChatData.Response = (new ValidationMsg())[ResponseCode.NoAgentsAvailable].Result;
                         return requestChatData;
                     }
 
