@@ -875,6 +875,30 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
         }
 
 
+        public LP.WSC.Core.wsPaymentGateWay.PaymentTransaction GetPaymentTransactionByOrderID(string OrderID)
+        {
+            LP.WSC.Core.wsPaymentGateWay.PaymentTransaction paymenttransactions = new LP.WSC.Core.wsPaymentGateWay.PaymentTransaction();
+            try
+            {
+
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    paymenttransactions = client.GetPaymentTransactionByOrderID(OrderID);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ProcessPaymentResponseFromExternalPartySync, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionByOrderID", "OrderID=" + OrderID);
+            }
+            return paymenttransactions;
+        }
+
 
 
 

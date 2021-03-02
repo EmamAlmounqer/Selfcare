@@ -1205,9 +1205,9 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         {
                             decimal AmountWithoutVAT = servicepayment.Amount / (1 + VATAmount) ?? 0;
 
-                            if (!servicepayment.IsServiceDelivered )
+                            if (!servicepayment.IsServiceDelivered)
                             {
-                               
+
                                 responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                 if (responseCode == 0)
                                 {
@@ -1221,12 +1221,12 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
 
                                     onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
-                                 
+
                                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicepayment.RegId && x.BookedNumber == servicepayment.MSISDN);
-                                 
+
                                     db.SaveChanges();
 
-                                  
+
 
                                     return true;
                                 }
@@ -2073,7 +2073,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             db.SaveChanges();
                             return paymentonetimeresults;
                         }
-                        else if (paymentresponse.NCERROR!=""&& Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                        else if (paymentresponse.NCERROR != "" && Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
                         {
                             responseCode = -8;
 
@@ -2147,13 +2147,16 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             return paymentonetimeresults;
         }
 
-        public bool ConfirmRechargeUsingDebitCardWeb(string MSISDN, string OrderID, string Status,out int responseCode)
+        public bool ConfirmRechargeUsingDebitCardWeb(string MSISDN, string OrderID, string Status, out int responseCode)
         {
+            bool Results = false;
             int responceCode = -1;
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
             AccountData accountDetails = null;
-            PaymentClientResponse result = paymentGateWayAPIs.ProcessDebitCardPaymentResponse(OrderID, Status);
-            if (result != null && result.response.IsSuccess==true /*&& Convert.ToInt32(result.Status) == (int)ePaymentResponse.Success*/)
+            //PaymentClientResponse result = paymentGateWayAPIs.ProcessDebitCardPaymentResponse(OrderID, Status);
+
+            LP.WSC.Core.wsPaymentGateWay.PaymentTransaction result = paymentGateWayAPIs.GetPaymentTransactionByOrderID(OrderID);
+            if (result != null && result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed)
             {
                 using (WSCEntities db = new WSCEntities())
                 {
@@ -2164,38 +2167,54 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
 
-                        // RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
                         if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge)
-                            ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, OrderID, ePaymentStatus.COMPLETED, out responseCode);
+                            Results = ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, OrderID, ePaymentStatus.COMPLETED, out responseCode);
 
-                        //if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment)
-                        //{
-                        servicepayment.IsConfirmed = true;
-                        servicepayment.IsServiceDelivered = true;
-                        List<OneTimeRechargeByCardLog> recharges = db.OneTimeRechargeByCardLog.Where(r => r.ServicePaymentId == servicepayment.ID).ToList();
+                        if (Results)
+                        {
+                            servicepayment.IsConfirmed = true;
+                            servicepayment.IsServiceDelivered = true;
+                            List<OneTimeRechargeByCardLog> recharges = db.OneTimeRechargeByCardLog.Where(r => r.ServicePaymentId == servicepayment.ID).ToList();
+                            db.SaveChanges();
+                        }
 
-                        //}
                     }
-                    int Code = CreditManagementAPIs.GetAccountData(servicepayment.MSISDN, out accountDetails);
+
 
 
                 }
 
                 responseCode = 0;
-                
+
                 return true;
             }
             else
             {
-               
-                    if (Convert.ToInt32(result.Status) == (int)ePaymentResponse.InsufficientFunds)
-                        responseCode = -10;
-                    else if (Convert.ToInt32(result.Status) == (int)ePaymentResponse.TransactionBlockedByFraud)
-                        responseCode = -8;
-                    else
-                        responseCode = -2;
-                    return false;
-              
+                //if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
+                //{
+                //    //if (!string.IsNullOrWhiteSpace(result?.Acquirer_Response_Code))
+                //    //{
+                //    if (result?.Acquirer_Response_Code != "00")
+                //    {
+                //        responseCode = paymentGateWayAPIs.AcurierPaymnetResponseCode(result.Acquirer_Response_Code);
+                //        return false;
+                //    }
+                //    else
+                //    {
+                //        responseCode = 0;
+                //        return true;
+                //    }
+                //}
+                //else
+                //{
+                if (Convert.ToInt32(Status) == (int)ePaymentResponse.InsufficientFunds)
+                    responseCode = -10;
+                else if (Convert.ToInt32(Status) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                    responseCode = -8;
+                else
+                    responseCode = -2;
+                return false;
+                //}
 
             }
         }
