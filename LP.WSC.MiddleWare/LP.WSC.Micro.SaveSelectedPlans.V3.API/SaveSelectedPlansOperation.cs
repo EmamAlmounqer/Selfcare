@@ -530,10 +530,10 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                     if (PromoDetailsList[0] == "Mix" || PromoDetailsList[0] == "Pack") Code = PromoDetailsList[1];
                     else planId = Convert.ToInt16(PromoDetailsList[1]);
-                    
+
                     //------------------------------
                     var registration = db.Registration.FirstOrDefault(x => x.ID == RegID && x.IsActive);
-                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && (x.ReservationStatus==3|| x.ReservationStatus==1));
+                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
                     if (bookednumber == null)
                     {
                         return new DataContract.SaveSelectedPlansV3.booleanResult
@@ -661,6 +661,119 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 return new DataContract.SaveSelectedPlansV3.booleanResult { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
             }
         }
+
+        public DataContract.SaveSelectedPlansV3.booleanResult RetrySubscriptionRenewal(string MSISDN, int SubscriptionId)
+        {
+            DataContract.SaveSelectedPlansV3.booleanResult Response = new DataContract.SaveSelectedPlansV3.booleanResult();
+            ResultCode result = new ResultCode();
+            int RegID = 0;
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+            {
+                RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                if (bookednumber == null)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Response;
+                }
+            }
+
+            using (POPlanServices Client = new POPlanServices())
+            {
+                Client.ManageSubscription(new ManageSubscriptionRequest { MSISDN = MSISDN, SubscriptionID = SubscriptionId, SubscriptionAction = eSubscriptionAction.EarlyRenew }, out result);
+            }
+
+            if (result.ErrorCode == "000")
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return Response;
+            }
+
+        }
+
+
+       
+
+        public DataContract.SaveSelectedPlansV3.booleanResult ActivatePromotionNow(string MSISDN, string PromotionId)
+        {
+            Booked_Numbers bookednumber;
+            DataContract.SaveSelectedPlansV3.booleanResult Response = new DataContract.SaveSelectedPlansV3.booleanResult();
+            ResultCode result = new ResultCode();
+            int RegID = 0;
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+            {
+                RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                if (bookednumber == null)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Response;
+                }
+            }
+
+
+            using (POPlanServices Client = new POPlanServices())
+            {
+                List<PromotionRequest> promotionRequest = new List<PromotionRequest>();
+               
+                List<int> promotionIDs = new List<int>();
+                if (PromotionId != null)
+                {
+                    PromotionId.Trim();
+                    List<string> promolist = PromotionId.ToStringList();
+                    foreach (string promo in promolist)
+                    {
+                        string[] strList = promo.Split('_');
+
+                        List<string> PromoDetailsList = new List<string>();
+                        for (int i = 0; i < strList.Length; i++)
+                        {
+                            PromoDetailsList.Add(strList[i].Trim());
+                        }
+                        PromotionRequest promoRequest = new PromotionRequest();
+                        promoRequest.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                        if (PromoDetailsList.Count > 1)
+                            promoRequest.PluginCode = PromoDetailsList[1];
+                        promotionRequest.Add(promoRequest);
+                    }
+
+                }
+                Client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo() { MSISDN = MSISDN, ProductCode = Convert.ToInt16(bookednumber.ProductCode) }, Promotions = promotionRequest }, out result);
+            }
+            if (result.ErrorCode == "000")
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return Response;
+            }
+
+        }
+
 
     }
 }

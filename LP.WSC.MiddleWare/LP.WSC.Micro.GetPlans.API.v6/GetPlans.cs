@@ -1148,9 +1148,10 @@ namespace LP.WSC.Micro.GetPlans.API
                                 purchasablePlan.ID = AvailableService.Id;
 
                                 SubscriptionContentService.NextRenew.Add(purchasablePlan);
+                                SubscriptionContentService.ServiceType = (int)AvailableService.ServiceType == planTypes.FirstOrDefault(p => p.ID == (int)AvailableService.ServiceType).ID ? planTypes.FirstOrDefault(p => p.ID == (int)AvailableService.ServiceType).Name.ToString() : AvailableService.ServiceType.ToString();
                                 // ListOfAvailableServiceThatLeft.Remove(AvailableService);
                             }
-                            SubscriptionContentService.ServiceType = AvailableService.ServiceType.ToString();
+                           
 
                         }
 
