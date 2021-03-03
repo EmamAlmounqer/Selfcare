@@ -9,9 +9,9 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://10.4.1.49/CreditTransfer.Digital/CreditTransferService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://10.4.1.49/CreditTransfer.Digital/CreditTransferService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://10.4.1.49/CreditTransfer.Digital/CreditTransferService.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://10.1.132.98/FRiENDi.CreditTransfer.WcfServices/CreditTransferService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.1.132.98/FRiENDi.CreditTransfer.WcfServices/CreditTransferService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.1.132.98/FRiENDi.CreditTransfer.WcfServices/CreditTransferService.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="ICreditTransferService_TransferCredit_InputMessage">
@@ -20,29 +20,11 @@
   <wsdl:message name="ICreditTransferService_TransferCredit_OutputMessage">
     <wsdl:part name="parameters" element="tns:TransferCreditResponse" />
   </wsdl:message>
-  <wsdl:message name="ICreditTransferService_VirginTransferCredit_InputMessage">
-    <wsdl:part name="parameters" element="tns:VirginTransferCredit" />
-  </wsdl:message>
-  <wsdl:message name="ICreditTransferService_VirginTransferCredit_OutputMessage">
-    <wsdl:part name="parameters" element="tns:VirginTransferCreditResponse" />
-  </wsdl:message>
-  <wsdl:message name="ICreditTransferService_GetVirginPendingTransaction_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetVirginPendingTransaction" />
-  </wsdl:message>
-  <wsdl:message name="ICreditTransferService_GetVirginPendingTransaction_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetVirginPendingTransactionResponse" />
-  </wsdl:message>
   <wsdl:message name="ICreditTransferService_GetDenomination_InputMessage">
     <wsdl:part name="parameters" element="tns:GetDenomination" />
   </wsdl:message>
   <wsdl:message name="ICreditTransferService_GetDenomination_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetDenominationResponse" />
-  </wsdl:message>
-  <wsdl:message name="ICreditTransferService_UpdateVirginTransactionStatus_InputMessage">
-    <wsdl:part name="parameters" element="tns:UpdateVirginTransactionStatus" />
-  </wsdl:message>
-  <wsdl:message name="ICreditTransferService_UpdateVirginTransactionStatus_OutputMessage">
-    <wsdl:part name="parameters" element="tns:UpdateVirginTransactionStatusResponse" />
   </wsdl:message>
   <wsdl:message name="ICreditTransferService_TransferCreditWithoutPinforSC_InputMessage">
     <wsdl:part name="parameters" element="tns:TransferCreditWithoutPinforSC" />
@@ -56,32 +38,14 @@
   <wsdl:message name="ICreditTransferService_ValidateTransferInputs_OutputMessage">
     <wsdl:part name="parameters" element="tns:ValidateTransferInputsResponse" />
   </wsdl:message>
-  <wsdl:message name="ICreditTransferService_CreditTransferForSpecialPurpose_InputMessage">
-    <wsdl:part name="parameters" element="tns:CreditTransferForSpecialPurpose" />
-  </wsdl:message>
-  <wsdl:message name="ICreditTransferService_CreditTransferForSpecialPurpose_OutputMessage">
-    <wsdl:part name="parameters" element="tns:CreditTransferForSpecialPurposeResponse" />
-  </wsdl:message>
   <wsdl:portType name="ICreditTransferService">
     <wsdl:operation name="TransferCredit">
       <wsdl:input wsaw:Action="http://tempuri.org/ICreditTransferService/TransferCredit" message="tns:ICreditTransferService_TransferCredit_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/ICreditTransferService/TransferCreditResponse" message="tns:ICreditTransferService_TransferCredit_OutputMessage" />
     </wsdl:operation>
-    <wsdl:operation name="VirginTransferCredit">
-      <wsdl:input wsaw:Action="http://tempuri.org/ICreditTransferService/VirginTransferCredit" message="tns:ICreditTransferService_VirginTransferCredit_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/ICreditTransferService/VirginTransferCreditResponse" message="tns:ICreditTransferService_VirginTransferCredit_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="GetVirginPendingTransaction">
-      <wsdl:input wsaw:Action="http://tempuri.org/ICreditTransferService/GetVirginPendingTransaction" message="tns:ICreditTransferService_GetVirginPendingTransaction_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/ICreditTransferService/GetVirginPendingTransactionResponse" message="tns:ICreditTransferService_GetVirginPendingTransaction_OutputMessage" />
-    </wsdl:operation>
     <wsdl:operation name="GetDenomination">
       <wsdl:input wsaw:Action="http://tempuri.org/ICreditTransferService/GetDenomination" message="tns:ICreditTransferService_GetDenomination_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/ICreditTransferService/GetDenominationResponse" message="tns:ICreditTransferService_GetDenomination_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="UpdateVirginTransactionStatus">
-      <wsdl:input wsaw:Action="http://tempuri.org/ICreditTransferService/UpdateVirginTransactionStatus" message="tns:ICreditTransferService_UpdateVirginTransactionStatus_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/ICreditTransferService/UpdateVirginTransactionStatusResponse" message="tns:ICreditTransferService_UpdateVirginTransactionStatus_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="TransferCreditWithoutPinforSC">
       <wsdl:input wsaw:Action="http://tempuri.org/ICreditTransferService/TransferCreditWithoutPinforSC" message="tns:ICreditTransferService_TransferCreditWithoutPinforSC_InputMessage" />
@@ -90,10 +54,6 @@
     <wsdl:operation name="ValidateTransferInputs">
       <wsdl:input wsaw:Action="http://tempuri.org/ICreditTransferService/ValidateTransferInputs" message="tns:ICreditTransferService_ValidateTransferInputs_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/ICreditTransferService/ValidateTransferInputsResponse" message="tns:ICreditTransferService_ValidateTransferInputs_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="CreditTransferForSpecialPurpose">
-      <wsdl:input wsaw:Action="http://tempuri.org/ICreditTransferService/CreditTransferForSpecialPurpose" message="tns:ICreditTransferService_CreditTransferForSpecialPurpose_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/ICreditTransferService/CreditTransferForSpecialPurposeResponse" message="tns:ICreditTransferService_CreditTransferForSpecialPurpose_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_ICreditTransferService" type="tns:ICreditTransferService">
@@ -108,35 +68,8 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="VirginTransferCredit">
-      <soap:operation soapAction="http://tempuri.org/ICreditTransferService/VirginTransferCredit" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetVirginPendingTransaction">
-      <soap:operation soapAction="http://tempuri.org/ICreditTransferService/GetVirginPendingTransaction" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
     <wsdl:operation name="GetDenomination">
       <soap:operation soapAction="http://tempuri.org/ICreditTransferService/GetDenomination" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="UpdateVirginTransactionStatus">
-      <soap:operation soapAction="http://tempuri.org/ICreditTransferService/UpdateVirginTransactionStatus" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -162,19 +95,10 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="CreditTransferForSpecialPurpose">
-      <soap:operation soapAction="http://tempuri.org/ICreditTransferService/CreditTransferForSpecialPurpose" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="CreditTransferService">
     <wsdl:port name="BasicHttpBinding_ICreditTransferService" binding="tns:BasicHttpBinding_ICreditTransferService">
-      <soap:address location="http://10.4.1.49/CreditTransfer.Digital/CreditTransferService.svc" />
+      <soap:address location="http://10.1.132.98/FRiENDi.CreditTransfer.WcfServices/CreditTransferService.svc" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

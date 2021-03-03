@@ -73,7 +73,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     }
                 }
                 request.TransferTo = request.TransferTo.Replace(" ", string.Empty);
-                int AmountRiyal = Convert.ToInt32(request.Amount);
+                decimal AmountRiyal = request.Amount;
                 //format the number of the transfer to
                 if (!request.TransferTo.StartsWith(COUNTRY_CODE))
                 {
@@ -346,7 +346,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                 }
             }
 
-            int AmountRiyal = Convert.ToInt32(request.Amount);
+            decimal AmountRiyal = request.Amount;
 
             //format the number of the transfer to
             if (!request.TransferTo.StartsWith(COUNTRY_CODE))
@@ -595,7 +595,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                     string denomination = destinationAmount.ToString();
                     string localvalue = localTransferValue.ToString();
-                    int result = client.Transfer(senderMSISDN, destinationMSISDN, denomination, localvalue,"");
+                    int result = client.Transfer(senderMSISDN, destinationMSISDN, denomination, localvalue,"SAR");
 
 
                     if (result != 0)
