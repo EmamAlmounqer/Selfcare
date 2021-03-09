@@ -64,8 +64,33 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                         return requestChatData;
                     }
 
-                    if(emailAddress == "test266@mailinator.com")
+
+
+
+                    if (emailAddress == "test266@mailinator.com")
                     {
+                        //dynamic test=null;
+                        //ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
+                        //var requestChatResult1 = new RequestChatResponse();
+                        //var requsetChatClient1 = new RestClient(_ChatBasePath);
+                        //var requsetChatRequest1 = new RestRequest(Method.POST);
+                        //requsetChatRequest1.AddHeader("Content-Type", "application/x-www-form-urlencoded");
+                        //requsetChatRequest1.AddParameter("firstname", firstname);
+                        //requsetChatRequest1.AddParameter("lastname", lastname);
+                        //requsetChatRequest1.AddParameter("nickname", string.IsNullOrWhiteSpace(nickname) ? firstname + " " + lastname : nickname);
+                        //requsetChatRequest1.AddParameter("subject", subject);
+                        //requsetChatRequest1.AddParameter("emailAddress", emailAddress);
+                        //requsetChatRequest1.AddParameter("userDataKey1", userDataKey1);
+                        //requsetChatRequest1.AddParameter("userDataValue1", userDataValue1);
+                        //requsetChatRequest1.AddParameter("userDataKey2", userDataKey2);
+                        //requsetChatRequest1.AddParameter("userDataValue2", userDataValue2);
+                        //IRestResponse requsetChatResponse1 = requsetChatClient1.Execute(requsetChatRequest1);
+                        //if (requsetChatResponse1.IsSuccessful)
+                        //{
+                        //    requestChatResult1 = Newtonsoft.Json.JsonConvert.DeserializeObject<dynamic>(test);
+                        //}
+
+
                         requestChatData.Response = (new ValidationMsg())[ResponseCode.NoAgentsAvailable].Result;
                         return requestChatData;
                     }
@@ -119,7 +144,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
 
         internal RefreshChatResponse RefreshChat(string userId, string secureKey, string alias, string chatId, int? transcriptPosition, string message)
         {
-           
+
             RefreshChatResponse refreshChatData = new RefreshChatResponse();
             var user = new Registration();
             int regId = -1;
