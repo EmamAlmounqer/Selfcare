@@ -9,6 +9,10 @@ using LP.WSC.DataAccess;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Micro.DataContract.Extras;
 using System.Configuration;
+using LP.WSC.Core.PlanServices;
+using LP.WSC.Core.POPlanServices;
+using Service = LP.WSC.Core.POPlanServices.Service;
+using ResultCode = LP.WSC.Core.POPlanServices.ResultCode;
 
 namespace LP.WSC.Micro.Extras
 {
@@ -42,7 +46,7 @@ namespace LP.WSC.Micro.Extras
         }
         internal static ListResult List()
         {
-
+            List<Service> AvailableService = null;
             ListResult List = new ListResult();
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
@@ -50,13 +54,35 @@ namespace LP.WSC.Micro.Extras
             }
 
             RefreshAddOns();
-
+        
             List.Extras = new List<Extra>();
-            //Add the root types
-            _addOns.Where(p => p.IsRootItem).ToList().ForEach(p => List.Extras.Add(new Extra() { Price = p.Price, Type = p.AddOnType.Name }));
-            //Add the detailed types
-            _addOns.Where(p => !p.IsRootItem).ToList().ForEach(p => p.AddOnDetails.ToList().ForEach(d => List.Extras.Add(new Extra() { Price = d.Price, Type = p.AddOnType.Name, Value = d.Value })));
 
+          
+            List<int> _serviceIds = new List<int>() { };
+            using (WSCEntities db = new WSCEntities())
+            {
+                int PlanId = Convert.ToInt32(db.AddOn.FirstOrDefault(p => p.Value != null && p.Name == "Plan").Value);
+                _serviceIds.Add(PlanId);
+            }
+
+            ResultCode resultCode;
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+
+            using (POPlanServices client = new POPlanServices())
+            {
+                AvailableService = client.GetServices(new ServiceRequest { ServiceIds = _serviceIds }, out resultCode);
+
+                decimal Cost = 0;
+                foreach (Service item in AvailableService)
+                {
+                    Cost = item.Cost;
+                }
+                //Add the root types
+                _addOns.Where(p => p.IsRootItem).ToList().ForEach(p => List.Extras.Add(new Extra() { Price = (p.Value != null ? Cost : p.Price), Type = p.AddOnType.Name, Value = p.Value }));
+                //Add the detailed types
+                _addOns.Where(p => !p.IsRootItem).ToList().ForEach(p => p.AddOnDetails.ToList().ForEach(d => List.Extras.Add(new Extra() { Price = (p.Value != null ? Cost : p.Price), Type = p.Name, Value = d.Value })));
+
+            }
             List.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
             return List;
@@ -173,9 +199,10 @@ namespace LP.WSC.Micro.Extras
             {
                 HttpClientContext.Add("ResponseCode", "9");
             }
-            try {
+            try
+            {
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                }
+            }
             catch
             {
                 summary.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
@@ -183,7 +210,7 @@ namespace LP.WSC.Micro.Extras
             }
 
             if (regId != 0)
-            { 
+            {
                 summary.Extras = new List<Extra>();
                 using (WSCEntities db = new WSCEntities())
                 {
@@ -313,7 +340,7 @@ namespace LP.WSC.Micro.Extras
             {
                 if (ServesPaymentId != 0)
                 {
-                    var _serverpayment = db.ServicePayment.FirstOrDefault(x => x.ID == ServesPaymentId && (x.PaymentStatus == 4||x.IsConfirmed==true ));
+                    var _serverpayment = db.ServicePayment.FirstOrDefault(x => x.ID == ServesPaymentId && (x.PaymentStatus == 4 || x.IsConfirmed == true));
                     if (_serverpayment != null)
                     {
                         return true;

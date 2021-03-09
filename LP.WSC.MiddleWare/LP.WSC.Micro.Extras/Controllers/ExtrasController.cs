@@ -18,7 +18,7 @@ namespace LP.WSC.Micro.Extras.Controllers
     [RoutePrefix("")]
     public class ExtrasController : ApiControllerMaster
     {
-        private bool ReturnEmptyRespons = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("ReturnEmptyRespons"));
+        //private bool ReturnEmptyRespons = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("ReturnEmptyRespons"));
         /// <summary>
         /// Get list of available extra lookup.
         /// </summary>
@@ -40,24 +40,11 @@ namespace LP.WSC.Micro.Extras.Controllers
                 {
                     using (ExtrasOperation List = new ExtrasOperation())
                     {
-                        //listResult.Extras = new List<ExtraLookup>() { new ExtraLookup() { Type = "Recharge", Price = 0.0m, Value = null } };
-                        if (ReturnEmptyRespons)
-                        {
-                            listResult = new ListResult();
-                            outParam.Add("listResult", listResult);
-                            audit.NotifyOutputParameters(outParam, "", "List");
-                            listResult.Response.IsSuccess = true;
-                            listResult.Response.Code = 8;
-                        }
-                        else
-                        {
 
-
-                            listResult = ExtrasOperation.List();
-                            outParam.Add("listResult", listResult);
-                            audit.NotifyOutputParameters(outParam, "", "List");
-                            listResult.Response.Code = 8;
-                        }
+                        listResult = ExtrasOperation.List();
+                        outParam.Add("listResult", listResult);
+                        audit.NotifyOutputParameters(outParam, "", "List");
+                        listResult.Response.Code = 8;
                     }
 
                 }
@@ -144,19 +131,13 @@ namespace LP.WSC.Micro.Extras.Controllers
                 {
                     using (ExtrasOperation Selection = new ExtrasOperation())
                     {
-                        if (ReturnEmptyRespons)
-                        {
-                            boolResult.Response.IsSuccess = true;
-                            boolResult.Response.Code = 8;
-                            
-                        }
-                        else
+
                         {
                             boolResult = ExtrasOperation.SetSelection(request);
                             outParam.Add("boolResult", boolResult);
                             audit.NotifyOutputParameters(outParam, "", "Selection");
                         }
-                       
+
 
                     }
 
@@ -241,22 +222,15 @@ namespace LP.WSC.Micro.Extras.Controllers
                 {
                     using (ExtrasOperation Selection = new ExtrasOperation())
                     {
-                        if(ReturnEmptyRespons)
-                        {
-                            boolResult = new SelectionResult();
-                            outParam.Add("boolResult", boolResult);
-                            audit.NotifyOutputParameters(outParam, "", "Selection");
-                            boolResult.Response.IsSuccess = true;
-                            boolResult.Response.Code = 8;
-                        }
-                        else
+
+
                         {
                             boolResult = ExtrasOperation.GetSelection();
                             outParam.Add("boolResult", boolResult);
                             audit.NotifyOutputParameters(outParam, "", "Selection");
                             boolResult.Response.Code = 8;
                         }
-                      
+
                     }
 
                 }
@@ -343,22 +317,15 @@ namespace LP.WSC.Micro.Extras.Controllers
                 {
                     using (ExtrasOperation Summary = new ExtrasOperation())
                     {
-                       if(ReturnEmptyRespons)
-                        {
-                            boolResult = new SummaryResult();
-                            outParam.Add("boolResult", boolResult);
-                            audit.NotifyOutputParameters(outParam, "", "Summary");
-                            boolResult.Response.IsSuccess = true;
-                            boolResult.Response.Code = 8;
-                        }
-                       else
+
+
                         {
                             boolResult = ExtrasOperation.Summary();
                             outParam.Add("boolResult", boolResult);
                             audit.NotifyOutputParameters(outParam, "", "Summary");
                         }
 
-                       
+
 
                     }
 
@@ -446,21 +413,13 @@ namespace LP.WSC.Micro.Extras.Controllers
                 {
                     using (ExtrasOperation List = new ExtrasOperation())
                     {
-                        if(ReturnEmptyRespons)
-                        {
-                            boolResult = new PaymentResult();
-                            outParam.Add("boolResult", boolResult);
-                            audit.NotifyOutputParameters(outParam, "", "Payment");
-                            boolResult.Response.Code = 8;
-                            boolResult.Response.IsSuccess = true;
-                        }
-                        else
+
                         {
                             boolResult = ExtrasOperation.Payment(cvv);
                             outParam.Add("boolResult", boolResult);
                             audit.NotifyOutputParameters(outParam, "", "Payment");
                         }
-                      
+
                     }
 
                 }

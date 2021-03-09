@@ -32,7 +32,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AccountStatementHistory> AccountStatementHistory { get; set; }
         public virtual DbSet<AccountStatementPDFValue> AccountStatementPDFValue { get; set; }
         public virtual DbSet<ActivationModules> ActivationModules { get; set; }
-        public virtual DbSet<AddOn> AddOn { get; set; }
         public virtual DbSet<AddOnDetails> AddOnDetails { get; set; }
         public virtual DbSet<AddOnType> AddOnType { get; set; }
         public virtual DbSet<AuditLog> AuditLog { get; set; }
@@ -231,5 +230,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<WSCSession> WSCSession { get; set; }
         public virtual DbSet<WSCSessionData> WSCSessionData { get; set; }
         public virtual DbSet<DeliveryLookUPs> DeliveryLookUPs { get; set; }
+        public virtual DbSet<AddOn> AddOn { get; set; }
     }
 }

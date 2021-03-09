@@ -241,6 +241,7 @@ namespace LP.WSC.Micro.Extras
             decimal amount = 0.0m;
 
             var summaryResponse = Summary();
+            
             if (!summaryResponse.Response.IsSuccess)
             {
                 result.Response = summaryResponse.Response;
