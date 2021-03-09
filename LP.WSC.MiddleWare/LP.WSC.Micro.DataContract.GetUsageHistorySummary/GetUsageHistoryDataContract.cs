@@ -63,6 +63,9 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public decimal Cost { get; set; }
         [DataMember]
         public string Source { get; set; }
+        [DataMember]
+        public string SourceChannel { get; set; }
+
     }
 
     [Serializable]
@@ -83,6 +86,11 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public decimal? Cost { get; set; }
         [DataMember]
         public string Timestamp { get; set; }
+        [DataMember]
+        public string SourceChannel { get; set; }
+        [DataMember]
+        public double Duration { get; set; }
+
     }
 
     [Serializable]
@@ -107,6 +115,11 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public string Source { get; set; }
         [DataMember]
         public string TrafficRecordType { get; set; }
+        [DataMember]
+        public string SourceChannel { get; set; }
+        [DataMember]
+        public double Duration { get; set; }
+
 
     }
     [Serializable]
@@ -216,4 +229,28 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         [DataMember]
         public string Unit { get; set; }
     }
+
+    [DataContract]
+    public class UsageSummaryResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<ServiceSummary> ServicesSummary { get; set; }
+
+    }
+
+    [DataContract]
+    public class ServiceSummary
+    {
+        [DataMember]
+        public string ServiceType { get; set; }
+        [DataMember]
+        public long Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public int PeriodInDays { get; set; }
+
+
+    }
+
 }

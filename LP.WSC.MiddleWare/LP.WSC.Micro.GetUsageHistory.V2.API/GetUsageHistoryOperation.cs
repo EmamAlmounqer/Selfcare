@@ -1284,11 +1284,14 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     renewalHistoryList = renewalHistoryList.Where(p => planRenewalActionsList.Contains(p.Action)).OrderByDescending(p => p.ActionDateTime).ToList();
                     if (filterId == (int)FilterIdType.CurrentMonth /*&& renewalHistoryList.Count >= 1*/)
                     {
-                        var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
+                        //var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
 
-                        FromDate = firstDayOfMonth;
+                        //FromDate = firstDayOfMonth;
 
+                        //ToDate = DateTime.Now;
+                        FromDate = DateTime.Now.AddDays(-30);
                         ToDate = DateTime.Now;
+
                     }
                     else if (filterId == (int)FilterIdType.LastMonth /*&& renewalHistoryList.Count >= 2*/)
                     {
@@ -1549,6 +1552,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         Destination = call.ano,
                         Cost = call.amount,
                         Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : ((AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle)),
+                        SourceChannel = "OTHER"
 
                     });
                 }
@@ -1568,6 +1572,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Unit = "SMS",
                     Value = 1,
                     Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
+                    SourceChannel = "OTHER"
 
                 });
 
@@ -1595,7 +1600,8 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Value = data.Size,
                     Cost = record.amount,
                     Source = Enum.GetName(typeof(eServiceChargingType), record.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
-                    Timestamp = record.localtimestamp.ToWSCFormat()
+                    Timestamp = record.localtimestamp.ToWSCFormat(),
+                    SourceChannel = "OTHER"
 
                 });
             }
@@ -1749,7 +1755,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                                                             {
                                                                 arg1.Calls,
                                                                 ServiceType = c ?? (arg1.Calls.countertypename == "PAYG" ? new Service() { ChargingType = eServiceChargingType.PAYG } : new Service() { ChargingType = eServiceChargingType.RenewableBundle }) /*{ ChargingType = eServiceChargingType.NonRenewableBundle }*/
-        }).ToList()
+                                                            }).ToList()
                                                             .GroupBy(p => new { p.ServiceType.ChargingType, p.Calls.localtimestamp.Date }).Select(p => new
                                                             {
                                                                 timestamp = p.Key.Date,
@@ -1794,7 +1800,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
             }
 
-           
+
             #endregion ---------Calls History----------
 
             #region ---------SMS----------
@@ -1973,7 +1979,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     //});
                 }
             }
-          
+
             #endregion ---------DataUsage & SocialDataUsage----------
 
             #region ---------GetRoamingDataUsage----------
@@ -2102,7 +2108,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 //----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == number.RegId);
 
-                DateTime FromDate = /*UserActivationDateTime*/number.RedemptionTime??DateTime.Now;
+                DateTime FromDate = /*UserActivationDateTime*/number.RedemptionTime ?? DateTime.Now;
                 DateTime FromDateNew = DateTime.Now;
                 DateTime ToDate = DateTime.Now;
                 ResultCode resultCode = new ResultCode();
@@ -2196,6 +2202,74 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 return Response;
             }
         }
-    }
 
+        public UsageSummaryResponse UsageSummary(string MSISDN)
+        {
+
+            DateTime UserActivationDateTime = DateTime.Now;
+            UsageSummaryResponse Response = new UsageSummaryResponse();
+            string Email = string.Empty;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                if (number == null)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Response;
+                }
+                //---------------------------------------------------------Get the Activation data from the Activation instead of reservation time in SC-------------------------------------------
+                SubscribtionData subscribtionDetails = null;
+                int result = NobillCustomerDetails.GetSubscribtionData(number.BookedNumber, out subscribtionDetails);
+
+                if (result == 0)
+                {
+                    string accountNumber = subscribtionDetails.account_number;
+                    Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient Client = new Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient();
+                    try
+                    {
+                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                    }
+                    catch
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
+                        Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                        return Response;
+                    }
+                }
+                else
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + number.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
+                    Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return Response;
+                }
+
+                //----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                Registration user = db.Registration.FirstOrDefault(p => p.ID == number.RegId);
+                DateTime ToDate = DateTime.Now;
+                DateTime FromDateNew = DateTime.Now.AddMonths(-3);
+                string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                int FatherRegidInt = int.Parse(FatherRegid);
+                var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
+                if (user.ID == FatherRegidInt || access != null)
+                {
+                }
+            }
+
+            return Response;
+        }
+
+    }
 }
