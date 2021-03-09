@@ -394,13 +394,13 @@ namespace LP.WSC.Micro.Promotion.API.v2
             RewardsHistoryRespons Response = new RewardsHistoryRespons();
             if (ClientContext.Instance != null)
             {
-                MSISDN = "966570001122";
+                //MSISDN = "966570001122";
                 //------------------------DWH Call---------------------------------------------------------------------------------------
 
                 DateTime fromDateWH = DateTime.Now.AddMonths(-3);
                 DateTime ToDateWH = DateTime.Now;
 
-                System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities Ddb = new DWHStagingDataEntities()) { PromoHistory = Ddb.Database.SqlQuery<GetAdjustmentDetails_Result>("exec GetAdjustmentDetails @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", MSISDN), new SqlParameter("fromDate", fromDateWH), new SqlParameter("toDate", ToDateWH)).ToList(); } });
+                /*System.Threading.Tasks.Task.Factory.StartNew(() => {*/ using (DWHStagingDataEntities Ddb = new DWHStagingDataEntities()) { PromoHistory = Ddb.Database.SqlQuery<GetAdjustmentDetails_Result>("exec GetAdjustmentDetails @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", MSISDN), new SqlParameter("fromDate", fromDateWH), new SqlParameter("toDate", ToDateWH)).ToList(); } /*}*//*);*/
                // ------------------------DWH Call-------------------------------------------------------------------------------------- -
 
                // -------------------------------------------Nobill call------------------------------------------------------------ -
@@ -429,16 +429,17 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                     Reward reward = new Reward();
 
-                    if (promo.adjustmenttype == adjustmenttypeForAutoTopUp)
+                    if (promo.adjustment_reason == adjustmenttypeForAutoTopUp)
                     {
                         reward.Amount = Convert.ToDouble(promo.amount);
                         reward.Datetime = promo.timestamp.ToWSCFormat();
                         reward.Percentage = 0.15;
                         reward.Type = "AutoTopUp";
+                       
                         totalAmount += Convert.ToDouble(promo.amount);
                         Response.Rewards.Add(reward);
                     }
-                    else if (promo.adjustmenttype == adjustmenttypeForTopUp)
+                    else if (promo.adjustment_reason == adjustmenttypeForTopUp)
                     {
                         reward.Amount = Convert.ToDouble(promo.amount);
                         reward.Datetime = promo.timestamp.ToWSCFormat();
@@ -447,15 +448,15 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         totalAmount += Convert.ToDouble(promo.amount);
                         Response.Rewards.Add(reward);
                     }
-                    else if (promo.adjustmenttype == "voucher")
-                    {
-                        reward.Amount = Convert.ToDouble(promo.amount);
-                        reward.Datetime = promo.timestamp.ToWSCFormat();
-                        reward.Percentage = 0.05;
-                        reward.Type = "TopUp";
-                        totalAmount += Convert.ToDouble(promo.amount);
-                        Response.Rewards.Add(reward);
-                    }
+                    //else if (promo.adjustmenttype == "voucher")
+                    //{
+                    //    reward.Amount = Convert.ToDouble(promo.amount);
+                    //    reward.Datetime = promo.timestamp.ToWSCFormat();
+                    //    reward.Percentage = 0.05;
+                    //    reward.Type = "TopUp";
+                    //    totalAmount += Convert.ToDouble(promo.amount);
+                    //    Response.Rewards.Add(reward);
+                    //}
 
 
                 }
