@@ -688,7 +688,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
             using (POPlanServices Client = new POPlanServices())
             {
-                Client.ManageSubscription(new ManageSubscriptionRequest { MSISDN = MSISDN, SubscriptionID = SubscriptionId, SubscriptionAction = eSubscriptionAction.EarlyRenew }, out result);
+                Client.ManageSubscription(new ManageSubscriptionRequest { MSISDN = MSISDN, SubscriptionID = SubscriptionId, SubscriptionAction = eSubscriptionAction.RetrySubscription }, out result);
             }
 
             if (result.ErrorCode == "000")
@@ -703,10 +703,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             }
 
         }
-
-
-       
-
+        
         public DataContract.SaveSelectedPlansV3.booleanResult ActivatePromotionNow(string MSISDN, string PromotionId)
         {
             Booked_Numbers bookednumber;
@@ -736,7 +733,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             using (POPlanServices Client = new POPlanServices())
             {
                 List<PromotionRequest> promotionRequest = new List<PromotionRequest>();
-               
+                PromotionRequest promoRequest = new PromotionRequest();
                 List<int> promotionIDs = new List<int>();
                 if (PromotionId != null)
                 {
@@ -751,7 +748,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         {
                             PromoDetailsList.Add(strList[i].Trim());
                         }
-                        PromotionRequest promoRequest = new PromotionRequest();
+                       
                         promoRequest.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
                         if (PromoDetailsList.Count > 1)
                             promoRequest.PluginCode = PromoDetailsList[1];
@@ -759,7 +756,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     }
 
                 }
-                Client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo() { MSISDN = MSISDN, ProductCode = Convert.ToInt16(bookednumber.ProductCode) }, Promotions = promotionRequest }, out result);
+                Client.RedeemPromotion( Convert.ToInt16(bookednumber.ProductCode), promoRequest.PromotionId, promoRequest.PluginCode,MSISDN,null, out result);
             }
             if (result.ErrorCode == "000")
             {

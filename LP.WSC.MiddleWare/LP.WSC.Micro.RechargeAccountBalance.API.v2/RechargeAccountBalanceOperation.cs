@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
             string TestPhoneNumber = System.Configuration.ConfigurationManager.AppSettings["TestPhoneNumber"];
 
-            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            //MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
             List<string> strList = WhiteListNumber.Split(',').ToList();
             if (strList != null)
             {

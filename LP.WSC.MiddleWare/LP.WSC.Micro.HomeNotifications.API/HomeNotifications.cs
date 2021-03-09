@@ -59,21 +59,21 @@ namespace LP.WSC.Micro.HomeNotifications.API
 
                                     }
 
-
-                                    Buttons.Add(new GetHomeNotificationButtons()
-                                    {
-                                        Action = item.Action,
-                                        Screen = item.Screen,
-                                        Text = item.Text,
-                                        ActionParams = item.ActionParams,
-                                        ActionParamsMap = DActionParamsMap
-
-                                    });
-                                    DActionParamsMap = new Dictionary<string, string>();
                                 }
+                                Buttons.Add(new GetHomeNotificationButtons()
+                                {
+                                    Action = item.Action,
+                                    Screen = item.Screen,
+                                    Text = item.Text,
+                                    ActionParams = item.ActionParams,
+                                    ActionParamsMap = DActionParamsMap
+
+                                });
+                                DActionParamsMap = new Dictionary<string, string>();
+
+
+
                             }
-
-
 
                         }
 

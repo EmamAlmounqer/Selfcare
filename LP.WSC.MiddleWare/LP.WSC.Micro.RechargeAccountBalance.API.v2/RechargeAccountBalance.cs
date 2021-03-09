@@ -50,7 +50,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
             {
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
             }
-            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            //MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             string emailAddresss = ClientContext.Instance["Email"];
             string userIp = "10.10.10.10";
             if (HttpContext.Current != null)

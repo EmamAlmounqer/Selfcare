@@ -1685,36 +1685,36 @@ namespace LP.WSC.Core.POPlanServices
             return results;
         }
 
-        public bool CanTransferPlanBalance(string MSISDN, int transferDenominationId, out ResultCode resultCode)
-        {
-            resultCode = _resultCode;
+        //public bool CanTransferPlanBalance(string MSISDN, int transferDenominationId, out ResultCode resultCode)
+        //{
+        //    resultCode = _resultCode;
            
-            try
-            {
-                using (PlanServiceClient client = new PlanServiceClient())
-                {
-                    using (new OperationContextScope(client.InnerChannel))
-                    {
-                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        return client.CanTransferPlanBalance(MSISDN, transferDenominationId);
-                    }
-                }
-            }
-            catch (FaultException<ResultCode> ex)
-            {
-                resultCode = ex.Detail;
-                LP.WSC.Core.Logs.Logs.IntegrationError("DataTransfer-CanTransferPlanBalance", "", ex);
-                return false;
-            }
-            catch (Exception ex)
-            {
-                resultCode.ErrorCode = "-999";
-                resultCode.MessageDetails = "DataTransfer-GeneralError";
-                LP.WSC.Core.Logs.Logs.IntegrationError("DataTransfer-CanTransferPlanBalance", "", ex);
-                return false;
-            }
+        //    try
+        //    {
+        //        using (PlanServiceClient client = new PlanServiceClient())
+        //        {
+        //            using (new OperationContextScope(client.InnerChannel))
+        //            {
+        //                OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+        //                return client.CanTransferPlanBalance(MSISDN, transferDenominationId);
+        //            }
+        //        }
+        //    }
+        //    catch (FaultException<ResultCode> ex)
+        //    {
+        //        resultCode = ex.Detail;
+        //        LP.WSC.Core.Logs.Logs.IntegrationError("DataTransfer-CanTransferPlanBalance", "", ex);
+        //        return false;
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        resultCode.ErrorCode = "-999";
+        //        resultCode.MessageDetails = "DataTransfer-GeneralError";
+        //        LP.WSC.Core.Logs.Logs.IntegrationError("DataTransfer-CanTransferPlanBalance", "", ex);
+        //        return false;
+        //    }
            
-        }
+        //}
 
         public bool TransferPlanBalance(string MSISDN, string transferToMSISDN, int transferDenominationId, out ResultCode resultCode)
         {
