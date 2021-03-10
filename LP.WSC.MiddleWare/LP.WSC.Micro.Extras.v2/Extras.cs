@@ -41,8 +41,8 @@ namespace LP.WSC.Micro.Extras
                         var registration = db.Registration.Where(p => p.Email == emailAddresss).FirstOrDefault();
                         var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
 
-                       if(PaymentMethodId!=0) userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.CreditID == PaymentMethodId);
-                       else userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive );
+                        if (PaymentMethodId != 0) userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.CreditID == PaymentMethodId);
+                        else userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive);
                         if (userCreditCard == null)
                         {
                             responseCode = 25;
@@ -157,8 +157,24 @@ namespace LP.WSC.Micro.Extras
                     }
                     else
                     {
-                        responseCode = 17;
-                        return paymentonetimeresults;
+
+                        var registration = db.Registration.Where(p => p.Email == emailAddresss).FirstOrDefault();
+                        var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                        if (objSingupAddOns != null)
+                        {
+                            var objSingupAddOns1 = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                            List<UserSelectedAddOnsDetails> objSingupAddOnsDetails = db.UserSelectedAddOnsDetails.Where(x => x.UserSelectedAddOnID == objSingupAddOns1.ID).ToList();
+                            foreach (UserSelectedAddOnsDetails _objSingupAddOnsDetails in objSingupAddOnsDetails)
+                            {
+                                if (_objSingupAddOnsDetails.ServesPaymentId == null)
+                                {
+                                    _objSingupAddOnsDetails.ServesPaymentId = -1;
+                                    objSingupAddOns.ServicePaymentId = -1;
+                                    db.SaveChanges();
+                                }
+                            }
+                        }
+                      
                     }
                 }
             }
@@ -196,7 +212,7 @@ namespace LP.WSC.Micro.Extras
 
                     if (amount > 0)
                     {
-                        var registration = db.Registration.Where(p => p.Email == emailAddresss && p.ID== Regid).FirstOrDefault();
+                        var registration = db.Registration.Where(p => p.Email == emailAddresss && p.ID == Regid).FirstOrDefault();
                         var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
                         MSISDN = registration.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus != 1).BookedNumber;
                         //UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.CreditID == PaymentMethodId);
@@ -299,7 +315,24 @@ namespace LP.WSC.Micro.Extras
                     else
                     {
 
-                        responseCode = 17;
+                        var registration = db.Registration.Where(p => p.Email == emailAddresss).FirstOrDefault();
+                        var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                        if (objSingupAddOns != null)
+                        {
+                            var objSingupAddOns1 = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                            List<UserSelectedAddOnsDetails> objSingupAddOnsDetails = db.UserSelectedAddOnsDetails.Where(x => x.UserSelectedAddOnID == objSingupAddOns1.ID).ToList();
+                            foreach (UserSelectedAddOnsDetails _objSingupAddOnsDetails in objSingupAddOnsDetails)
+                            {
+                                if (_objSingupAddOnsDetails.ServesPaymentId == null)
+                                {
+                                    _objSingupAddOnsDetails.ServesPaymentId = -1;
+                                    objSingupAddOns.ServicePaymentId = -1;
+                                    db.SaveChanges();
+                                }
+                            }
+                        }
+
+                        responseCode = 0;
                         return false;
                     }
 

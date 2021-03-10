@@ -72,7 +72,9 @@ namespace LP.WSC.Micro.DataContract.Extras
         public decimal Price { get; set; }
         [DataMember]
         public bool Ispaid { get; set; }
-
+        [DataMember]
+        public double DaysOfTrailLeft { get; set; }
+        
     }
 
     [Serializable]

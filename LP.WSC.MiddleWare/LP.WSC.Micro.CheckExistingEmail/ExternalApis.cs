@@ -328,13 +328,13 @@ namespace LP.WSC.Micro.ExternalApis
                                 PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.ID == UserPromation.PromoCodeID && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                                 if (promocode != null/* && promocode.PluginCode != null*/)
                                 {
-                                    if (SavedPlanResponseObj.PromotionIDs != null && saveplan.PromotionIDs!=null)
+                                    if (SavedPlanResponseObj.PromotionIDs != null && saveplan.PromotionIDs != null)
                                     {
                                         PromotionIDs Promotion = new PromotionIDs();
                                         Promotion.PluginCode = promocode.PluginCode;
                                         Promotion.PromotionId = promocode.PromoID;
                                         SavedPlanResponseObj.PromotionIDs.Add(Promotion);
-   
+
                                     }
                                     else
                                     {
@@ -1583,28 +1583,28 @@ namespace LP.WSC.Micro.ExternalApis
                                     //if (resultCode.ErrorCode == "000")
                                     //{
 
-                                        RedeemedPromotion UserPromoData = new RedeemedPromotion()
-                                        {
-                                            BookedNumberID = number.ID,
-                                            RedumptionTime = DateTime.Now,
-                                            RegID = number?.RegId ?? 0,
-                                            PromoCodeID = promocode.ID
-                                        };
-                                        db.RedeemedPromotion.Add(UserPromoData);
-                                        db.SaveChanges();
-                                        if (PromoDetails != null)
-                                        {
-                                            int PromoCurrentId = PromoDetails.PromotionBenefit.FreeServiceId;
-                                            CustomerSubscriptionInfo CustomerSubscriptionDetails = client.GetCustomerSubscriptionInfo(number.BookedNumber, out resultCode);
-                                            promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
-                                        }
-                                        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode });
-                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString() ?? null });
-                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
-                                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
-                                        HttpClientContext.Add("Redeem", param);
-                                        HttpClientContext.Add("ResponseCode", "Success");
+                                    RedeemedPromotion UserPromoData = new RedeemedPromotion()
+                                    {
+                                        BookedNumberID = number.ID,
+                                        RedumptionTime = DateTime.Now,
+                                        RegID = number?.RegId ?? 0,
+                                        PromoCodeID = promocode.ID
+                                    };
+                                    db.RedeemedPromotion.Add(UserPromoData);
+                                    db.SaveChanges();
+                                    if (PromoDetails != null)
+                                    {
+                                        int PromoCurrentId = PromoDetails.PromotionBenefit.FreeServiceId;
+                                        CustomerSubscriptionInfo CustomerSubscriptionDetails = client.GetCustomerSubscriptionInfo(number.BookedNumber, out resultCode);
+                                        promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
+                                    }
+                                    List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = promocode.PluginCode });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString() ?? null });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
+                                    HttpClientContext.Add("Redeem", param);
+                                    HttpClientContext.Add("ResponseCode", "Success");
 
                                     //}
                                     //else
@@ -1623,6 +1623,29 @@ namespace LP.WSC.Micro.ExternalApis
                         }
 
                     }
+
+                    //------------------------Redeem Extras---------------------------------------------------------------------------------
+
+                    var lstCustomerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == number.RegId && p.ProcessID == 1 && p.StatusId == 1);
+                    if (lstCustomerAddOns != null)
+                    {
+                        if (lstCustomerAddOns.UserSelectedAddOnsDetails.FirstOrDefault(x => (x.AddOn.TypeID == 4 || x.AddOn.TypeID == 3) && (x.ServesPaymentId != 0 || (x.ServesPaymentId != -1 && x.AddOn.Price == 0))) != null)
+                        {
+                            try
+                            {
+                                List<int> serviceIds = new List<int>();
+                                int serviceId = Convert.ToInt16(lstCustomerAddOns.UserSelectedAddOnsDetails.Select(x => x.AddOn.Value).FirstOrDefault());
+                                serviceIds.Add(serviceId);
+                                POPlanServices client = new POPlanServices();
+                                List<Core.POPlanServices.PaymentHistory> paymentHistory = client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { Email = number.Email, CardId = 0, MSISDN = MSISDN, ProductCode = client.GetProductCodeByMSISDN(number.RegId ?? 0, MSISDN) }, ServiceIds = serviceIds, ProcessAction = eProcessAction.DirectSubscribe }, out resultCode);
+                            }
+                            catch
+                            {
+                                return true;
+                            };
+                        }
+                    }
+
                     return true;
                 }
 
