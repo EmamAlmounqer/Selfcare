@@ -206,7 +206,15 @@ namespace LP.WSC.Micro.Extras
                             int ServesPaymentID = _objSingupAddOns.UserSelectedAddOnsDetails.FirstOrDefault(p => p.UserSelectedAddOnID == _objSingupAddOns.ID).ServesPaymentId ?? 0;
                             if (!checkPaymentStatus(ServesPaymentID))
                             {
-                                valueBaseAddOnsPrice = +_objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
+                                if (_objSingupAddOns.UserSelectedAddOnsDetails.Any(x => x.AddOn.TypeID == 3))
+                                {
+                                    valueBaseAddOnsPrice = +_objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => p.AddOn.Price);
+                                }
+                                else
+                                {
+                                    valueBaseAddOnsPrice = +_objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
+                                }
+                               
                             }
                             summary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
                             summary.VATAmount = summary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);

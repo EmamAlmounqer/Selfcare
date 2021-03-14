@@ -96,8 +96,13 @@ namespace LP.WSC.Micro.Extras
 
         internal static SelectionResult SetSelection(SelectionRequest request)
         {
+
+            Core.POPlanServices.ResultCode resultCode;
+            LP.WSC.Core.POPlanServices.eServiceType eserviceType = new Core.POPlanServices.eServiceType();
+            LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatus = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
             List<Service> AvailableService = null;
-            ResultCode resultCode;
+            double durationInDays = 0;
+
             SelectionResult Selection = new SelectionResult();
             if (ClientContext.Instance == null && ClientContext.Instance["Email"] == null)
             {
@@ -116,65 +121,157 @@ namespace LP.WSC.Micro.Extras
                 {
                     bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 }
-
-                // List the selected types
-                var lstSelectedTypes = request.Extras.Select(e => e.Type).ToList();
-                //validate the passed types
-                if (lstSelectedTypes.Any(p => !_addOns.Any(a => p == a.AddOnType.Name)))
+                if (!request.Extras.Select(x => x.Type == "ContentServiceType").FirstOrDefault())
                 {
-                    // Error, invalid add on type 
-                    HttpClientContext.Add("ResponseCode", "900");
-                }
-                //Get the selected add ons 
-                var selectedAddOns = _addOns.Join(request.Extras, a => a.AddOnType.Name, e => e.Type, (a, e) => new { AddOn = a, Value = e.Value, price = e.Price }).ToList();
-
-                //Get the customer already selected add ons
-                var customerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
-
-                //Check for the service Price 
-                if ((request.Extras.FirstOrDefault(x => x.Value == "181") != null || request.Extras.FirstOrDefault(x => x.Value == "191") != null) && request.Extras.Any(x => x.Type != ""))
-                    using (POPlanServices client = new POPlanServices())
+                    // List the selected types
+                    var lstSelectedTypes = request.Extras.Select(e => e.Type).ToList();
+                    //validate the passed types
+                    if (lstSelectedTypes.Any(p => !_addOns.Any(a => p == a.AddOnType.Name)))
                     {
-                        List<int> Serviceid = new List<int>();
-                        int INTServiceid = Convert.ToInt16(request.Extras.Select(x => x.Value).FirstOrDefault());
-                        Serviceid.Add(INTServiceid);
-                        AvailableService = client.GetServices(new ServiceRequest { ServiceIds = Serviceid }, out resultCode);
+                        // Error, invalid add on type 
+                        HttpClientContext.Add("ResponseCode", "900");
+                    }
+                    //Get the selected add ons 
+                    var selectedAddOns = _addOns.Join(request.Extras, a => a.AddOnType.Name, e => e.Type, (a, e) => new { AddOn = a, Value = e.Value, price = e.Price }).ToList();
 
-                        decimal Cost = 0;
-                        foreach (Service item in AvailableService)
+                    //Get the customer already selected add ons
+                    var customerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+
+
+                    //Remove the un selected Add ons in case it is not paid
+
+                    if (customerAddOns != null)
+                    {
+                        if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
                         {
-                            Cost = item.Cost;
+                            db.UserSelectedAddOnsDetails.RemoveRange(customerAddOns.UserSelectedAddOnsDetails);
+                            db.UserSelectedAddOns.Remove(customerAddOns);
+                        }
+                        else
+                        {
+                            Selection.Response = (new ValidationMsg())[ResponseCode.ThisTypeOfExtrasAlreadyPaid].Result;
+
+                            return Selection;
                         }
                     }
-                //Remove the un selected Add ons in case it is not paid
 
-                if (customerAddOns != null)
-                {
-                    if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
-                    {
-                        db.UserSelectedAddOnsDetails.RemoveRange(customerAddOns.UserSelectedAddOnsDetails);
-                        db.UserSelectedAddOns.Remove(customerAddOns);
-                    }
-                    else
-                    {
-                        Selection.Response = (new ValidationMsg())[ResponseCode.ThisTypeOfExtrasAlreadyPaid].Result;
 
-                        return Selection;
+                    //Check for the service Price 
+
+                    // Add signup add on selection
+
+                    // TODO: get the details ID when we have ones.
+                    if (request.Extras.Any(x => x.Value != "" || !string.IsNullOrEmpty(x.Value)))
+                    {
+                        var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1, BookedNumberId = bookedNumber.ID };
+                        userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
+                        selectedAddOns.ForEach(p => userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
+                        {
+                            AddOnID = p.AddOn.ID,
+                            Value = p.AddOn.ID == 4 || p.AddOn.ID == 3 ? p.price.ToString() : p.Value
+                        }));
+                        db.UserSelectedAddOns.Add(userAddOn);
+                        db.SaveChanges();
                     }
                 }
-
-                // Add signup add on selection
-
-                // TODO: get the details ID when we have ones.
-                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1, BookedNumberId = bookedNumber.ID };
-                userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
-                selectedAddOns.ForEach(p => userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
+                else
                 {
-                    AddOnID = p.AddOn.ID,
-                    Value = p.AddOn.ID == 4 || p.AddOn.ID == 3 ? p.price.ToString() : p.Value
-                }));
-                db.UserSelectedAddOns.Add(userAddOn);
-                db.SaveChanges();
+                    List <AddOn> AddonDetails = db.AddOn.ToList();
+                    if (request.Extras.Select(x => x.Value == "ANGHAMI").FirstOrDefault())
+                    {
+                        eserviceType = LP.WSC.Core.POPlanServices.eServiceType.ANGHAMI;
+
+                        POPlanServices client = new POPlanServices();
+                        contentSubscriptionStatus = client.GetContentSubscriptionStatus(bookedNumber.BookedNumber, eserviceType, out resultCode);
+                        if (contentSubscriptionStatus.SubscriptionDate == null || contentSubscriptionStatus.ExpiryDate == null)
+                        {
+                            if (contentSubscriptionStatus.IsEligibleForTrialPeriod) durationInDays = 30;
+                            else durationInDays = -1;
+
+                        }
+
+                        if(contentSubscriptionStatus.IsEligibleForTrialPeriod)
+                        {
+                            var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1, BookedNumberId = bookedNumber.ID };
+                            userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
+                            userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
+                            {
+                                AddOnID = AddonDetails.FirstOrDefault(x=>x.ServiceTypeName== "AnghamiTrial").ID,
+                                Value = AddonDetails.FirstOrDefault(x => x.ServiceTypeName == "AnghamiTrial").Value
+                            });
+                            db.UserSelectedAddOns.Add(userAddOn);
+                            db.SaveChanges();
+                        }
+                        else{
+                            var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1, BookedNumberId = bookedNumber.ID };
+                            userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
+                            userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
+                            {
+                                AddOnID = AddonDetails.FirstOrDefault(x => x.ServiceTypeName == "AnghamiPluse").ID,
+                                Value = AddonDetails.FirstOrDefault(x => x.ServiceTypeName == "AnghamiPluse").Value
+                            });
+                            db.UserSelectedAddOns.Add(userAddOn);
+                            db.SaveChanges();
+                        }
+                    }
+                    else if (request.Extras.Select(x => x.Value == "STARZPLAY").FirstOrDefault())
+                    {
+                        eserviceType = LP.WSC.Core.POPlanServices.eServiceType.STARZPLAY;
+
+                        POPlanServices client = new POPlanServices();
+                        contentSubscriptionStatus = client.GetContentSubscriptionStatus(bookedNumber.BookedNumber, eserviceType, out resultCode);
+                        if (contentSubscriptionStatus.SubscriptionDate == null || contentSubscriptionStatus.ExpiryDate == null)
+                        {
+                            if (contentSubscriptionStatus.IsEligibleForTrialPeriod) durationInDays = 30;
+                            else durationInDays = -1;
+
+                            if (contentSubscriptionStatus.IsEligibleForTrialPeriod)
+                            {
+                                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1, BookedNumberId = bookedNumber.ID };
+                                userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
+                                 userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
+                                {
+                                    AddOnID = AddonDetails.FirstOrDefault(x => x.ServiceTypeName == "StarzPlayTrial").ID,
+                                    Value = AddonDetails.FirstOrDefault(x => x.ServiceTypeName == "StarzPlayTrial").Value
+                                 });
+                                db.UserSelectedAddOns.Add(userAddOn);
+                                db.SaveChanges();
+                            }
+                            else
+                            {
+                                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1, BookedNumberId = bookedNumber.ID };
+                                userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
+                                userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
+                                {
+                                    AddOnID = AddonDetails.FirstOrDefault(x => x.ServiceTypeName == "StarzPlayPaid").ID,
+                                    Value = AddonDetails.FirstOrDefault(x => x.ServiceTypeName == "StarzPlayPaid").Value
+                                });
+                                db.UserSelectedAddOns.Add(userAddOn);
+                                db.SaveChanges();
+                            }
+
+                        }
+                    }
+                    else if(request.Extras.Select(x => x.Type == "ContentServiceType" &&  string.IsNullOrEmpty(x.Value)).FirstOrDefault())
+                    {
+                        var customerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                        if (customerAddOns != null)
+                        {
+                            if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
+                            {
+                                db.UserSelectedAddOnsDetails.RemoveRange(customerAddOns.UserSelectedAddOnsDetails);
+                                db.UserSelectedAddOns.Remove(customerAddOns);
+                                db.SaveChanges();
+                            }
+                            else
+                            {
+                                Selection.Response = (new ValidationMsg())[ResponseCode.ThisTypeOfExtrasAlreadyPaid].Result;
+
+                                return Selection;
+                            }
+                        }
+                    }
+                }
             }
 
             Selection.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -206,13 +303,13 @@ namespace LP.WSC.Micro.Extras
 
                 if (lstCustomerAddOns.Count > 0)
                 {
-                    if (lstCustomerAddOns.Any(x => x.UserSelectedAddOnsDetails.Any(y => y.AddOn.TypeID == 3 || y.AddOn.TypeID == 4)))
+                    if (lstCustomerAddOns.Any(x => x.UserSelectedAddOnsDetails.Any(y => y.AddOn.TypeID == 3 )))
                     {
-                        if (lstCustomerAddOns.Any(x => x.UserSelectedAddOnsDetails.Any(y => y.AddOn.TypeID == 3)))
+                        if (lstCustomerAddOns.Any(x => x.UserSelectedAddOnsDetails.Any(y => y.AddOn.TypeID == 3 && (y.AddOn.ServiceTypeName== "AnghamiPluse" || y.AddOn.ServiceTypeName== "AnghamiTrial"))))
                         {
                             eserviceType = LP.WSC.Core.POPlanServices.eServiceType.ANGHAMI;
                         }
-                        else if (lstCustomerAddOns.Any(x => x.UserSelectedAddOnsDetails.Any(y => y.AddOn.TypeID == 4)))
+                        else if (lstCustomerAddOns.Any(x => x.UserSelectedAddOnsDetails.Any(y => y.AddOn.TypeID ==3 && (y.AddOn.ServiceTypeName == "StarzPlayPaid" || y.AddOn.ServiceTypeName == "StarzPlayTrial"))))
                         {
                             eserviceType = LP.WSC.Core.POPlanServices.eServiceType.STARZPLAY;
                         }
@@ -227,7 +324,7 @@ namespace LP.WSC.Micro.Extras
                         }
                     }
                     decimal rechargeValue = 0m;
-                    lstCustomerAddOns.ForEach(p => p.UserSelectedAddOnsDetails.ToList().ForEach(d => selection.Extras.Add(new Extra() { Type = d.AddOn.AddOnType.Name, Value = (d.AddOn.TypeID == 4 || d.AddOn.TypeID == 3) ? d.AddOn.Value : d.Value, Price = (d.AddOn.Price == 0 && decimal.TryParse(d.Value, out rechargeValue) ? rechargeValue : d.AddOn.Price), DaysOfTrailLeft = durationInDays, Ispaid = (d.ServesPaymentId == 0 && d.AddOn.Price != 0) ? false : (d.AddOn.Price == 0) ? true : checkPaymentStatus(d.ServesPaymentId ?? 0) })));
+                    lstCustomerAddOns.ForEach(p => p.UserSelectedAddOnsDetails.ToList().ForEach(d => selection.Extras.Add(new Extra() { Type = d.AddOn.AddOnType.Name, Value = ( d.AddOn.TypeID == 3) ? (d.AddOn.ServiceTypeName== "StarzPlayTrial"|| d.AddOn.ServiceTypeName == "StarzPlayPaid") ? "StarzPlay": "Anghami" : d.Value, Price = (d.AddOn.Price == 0 && decimal.TryParse(d.Value, out rechargeValue) ? rechargeValue : d.AddOn.Price), DaysOfTrailLeft = durationInDays, Ispaid = (d.ServesPaymentId == 0 && d.AddOn.Price != 0) ? false : (d.AddOn.Price == 0) ? true : checkPaymentStatus(d.ServesPaymentId ?? 0) })));
                 }
             }
 
@@ -239,9 +336,13 @@ namespace LP.WSC.Micro.Extras
 
         internal static SummaryResult Summary()
         {
+            Core.POPlanServices.ResultCode resultCode;
+            LP.WSC.Core.POPlanServices.eServiceType eserviceType = new Core.POPlanServices.eServiceType();
+            LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatus = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
             int regId = 0;
-            int bookedNumberID = 0;
+            Booked_Numbers bookedNumberID = new Booked_Numbers();
             SummaryResult summary = new SummaryResult();
+            double durationInDays = 0;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 HttpClientContext.Add("ResponseCode", "9");
@@ -263,16 +364,36 @@ namespace LP.WSC.Micro.Extras
                 {
                     decimal valueBaseAddOnsPrice = 0;
                     if (db.Booked_Numbers.Any(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus == 0))
-                        bookedNumberID = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus == 0).ID;
-                    List<UserSelectedAddOns> objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && (p.BookedNumberId == null || p.BookedNumberId == bookedNumberID)).OrderByDescending(p => p.CreationDate).ToList();
+                        bookedNumberID = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 1 || x.ReservationStatus == 3) && x.BookingStatus == 0);
+                    List<UserSelectedAddOns> objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1 && (p.BookedNumberId == null || p.BookedNumberId == bookedNumberID.ID)).OrderByDescending(p => p.CreationDate).ToList();
 
                     if (objSingupAddOns != null && objSingupAddOns.Count > 0)
                     {
                         foreach (UserSelectedAddOns _objSingupAddOns in objSingupAddOns)
                         {
+                            if (objSingupAddOns.Any(x => x.UserSelectedAddOnsDetails.Any(y => y.AddOn.TypeID == 3)))
+                            {
+                                if (objSingupAddOns.Any(x => x.UserSelectedAddOnsDetails.Any(y => y.AddOn.TypeID == 3 && (y.AddOn.ServiceTypeName == "AnghamiPluse" || y.AddOn.ServiceTypeName == "AnghamiTrial"))))
+                                {
+                                    eserviceType = LP.WSC.Core.POPlanServices.eServiceType.ANGHAMI;
+                                }
+                                else if (objSingupAddOns.Any(x => x.UserSelectedAddOnsDetails.Any(y => y.AddOn.TypeID == 3 && (y.AddOn.ServiceTypeName == "StarzPlayPaid" || y.AddOn.ServiceTypeName == "StarzPlayTrial"))))
+                                {
+                                    eserviceType = LP.WSC.Core.POPlanServices.eServiceType.STARZPLAY;
+                                }
+
+                                POPlanServices client = new POPlanServices();
+                                contentSubscriptionStatus = client.GetContentSubscriptionStatus(bookedNumberID.BookedNumber, eserviceType, out resultCode);
+                                if (contentSubscriptionStatus.SubscriptionDate == null || contentSubscriptionStatus.ExpiryDate == null)
+                                {
+                                    if (contentSubscriptionStatus.IsEligibleForTrialPeriod) durationInDays = 30;
+                                    else durationInDays = -1;
+
+                                }
+                            }
 
                             decimal rechargeValue = 0m;
-                            _objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = (p.AddOn.TypeID == 4 || p.AddOn.TypeID == 3) ? p.AddOn.Value : p.Value, Price = (p.AddOn.Price == 0 && decimal.TryParse(p.Value, out rechargeValue) ? rechargeValue : p.AddOn.Price), Ispaid = (p.ServesPaymentId == 0 && p.AddOn.Price != 0) ? false : (p.AddOn.Price == 0) ? true : checkPaymentStatus(p.ServesPaymentId ?? 0) }));
+                            _objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = (p.AddOn.TypeID == 3) ? (p.AddOn.ServiceTypeName == "StarzPlayTrial" || p.AddOn.ServiceTypeName == "StarzPlayPaid") ? "StarzPlay" : "Anghami" : p.Value, Price = (p.AddOn.Price == 0 && decimal.TryParse(p.Value, out rechargeValue) ? rechargeValue : p.AddOn.Price), Ispaid = (p.ServesPaymentId == 0 && p.AddOn.Price != 0) ? false : (p.AddOn.Price == 0) ? true : checkPaymentStatus(p.ServesPaymentId ?? 0),DaysOfTrailLeft= durationInDays }));
 
 
                             var priceBaseAddOnsPrice = 0; //objSingupAddOns.UserSelec0edAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);
@@ -283,7 +404,15 @@ namespace LP.WSC.Micro.Extras
                                 int ServesPaymentID = _objSingupAddOns.UserSelectedAddOnsDetails.FirstOrDefault(p => p.UserSelectedAddOnID == _objSingupAddOns.ID).ServesPaymentId ?? 0;
                                 if (!checkPaymentStatus(ServesPaymentID))
                                 {
-                                    valueBaseAddOnsPrice = +_objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
+                                    if(_objSingupAddOns.UserSelectedAddOnsDetails.Any(x=>x.AddOn.TypeID==3))
+                                    {
+                                        valueBaseAddOnsPrice = +_objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => p.AddOn.Price);
+                                    }
+                                    else
+                                    {
+                                        valueBaseAddOnsPrice = +_objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
+                                    }
+                                  
                                 }
                                 summary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
                                 summary.VATAmount = summary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);

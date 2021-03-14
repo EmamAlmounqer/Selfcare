@@ -342,7 +342,7 @@
         <AssociationConnector Association="WSCModel.FK_WSCSession_WSCSession" />
         <AssociationConnector Association="WSCModel.FK_WSCSessionData_WSCSessionData" />
         <EntityTypeShape EntityType="WSCModel.DeliveryLookUPs" Width="1.5" PointX="29.375" PointY="17.75" />
-        <EntityTypeShape EntityType="WSCModel.AddOn" Width="1.5" PointX="5.25" PointY="113.625" />
+        <EntityTypeShape EntityType="WSCModel.AddOn" Width="1.5" PointX="5.25" PointY="125.625" />
         <AssociationConnector Association="WSCModel.FK_AddOn_AddOn" />
         <AssociationConnector Association="WSCModel.FK_AddOnDetails_AddOn" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_AddOn" />

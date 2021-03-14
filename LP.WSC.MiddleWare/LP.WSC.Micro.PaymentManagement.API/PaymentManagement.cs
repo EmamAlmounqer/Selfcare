@@ -329,6 +329,12 @@ namespace LP.WSC.Micro.PaymentManagement.API
                                 recharge.Status = 3;
                             }
                         }
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.ExtrasPayment)
+                        {
+                            servicepayment.IsConfirmed = true;
+                            servicepayment.IsServiceDelivered = true;
+                            
+                        }
                         //---ask Adham
                         if (servicepayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge)
                         {
@@ -409,7 +415,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
             PlanPrice planPrice;
             POPlanServices planservices = new POPlanServices();
             ResultCode resultCode = null;
-            planPrice = planservices.GetPackagePrice(new SubscribeRequest { ServiceIds = planIds, CustomerInfo = new SRECustomerInfo { ProductCode = planservices.GetProductCode(regId) } }, out resultCode);
+            planPrice = planservices.GetPackagePrice(new SubscribeRequest { ServiceIds = planIds, CustomerInfo = new SRECustomerInfo { ProductCode = planservices.GetProductCode(regId) } },true, out resultCode);
             if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
             {
                 return planPrice.NetCost;

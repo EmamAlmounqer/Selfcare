@@ -129,6 +129,7 @@ warning 6002: The table/view 'VMWSC.dbo.ActivationNumbers_BK' does not have a pr
           <Property Name="Price" Type="decimal" Precision="18" Scale="3" Nullable="false" />
           <Property Name="IsRootItem" Type="bit" Nullable="false" />
           <Property Name="Value" Type="varchar" MaxLength="50" />
+          <Property Name="ServiceTypeName" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="AddOnDetails">
           <Key>
@@ -9472,6 +9473,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Price" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
           <Property Name="IsRootItem" Type="Boolean" Nullable="false" />
           <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ServiceTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="AddOnType" Relationship="WSCModel.FK_AddOn_AddOn" FromRole="AddOn" ToRole="AddOnType" />
           <NavigationProperty Name="AddOnDetails" Relationship="WSCModel.FK_AddOnDetails_AddOn" FromRole="AddOn" ToRole="AddOnDetails" />
           <NavigationProperty Name="UserSelectedAddOnsDetails" Relationship="WSCModel.FK_UserSelectedAddOnsDetails_AddOn" FromRole="AddOn" ToRole="UserSelectedAddOnsDetails" />
@@ -12116,6 +12118,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="AddOn">
             <EntityTypeMapping TypeName="WSCModel.AddOn">
               <MappingFragment StoreEntitySet="AddOn">
+                <ScalarProperty Name="ServiceTypeName" ColumnName="ServiceTypeName" />
                 <ScalarProperty Name="Value" ColumnName="Value" />
                 <ScalarProperty Name="IsRootItem" ColumnName="IsRootItem" />
                 <ScalarProperty Name="Price" ColumnName="Price" />

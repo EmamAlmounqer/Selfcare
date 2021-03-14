@@ -2603,7 +2603,7 @@ namespace LP.WSC.Core.General
         [Description("SIM Replacement Request Is Already In Progress.")]
         [WSCEnumAttribute("-7202")]
         SIMReplacementRequestIsAlreadyInProgress,
-        
+
         [Description("Use Device Cache.")]
         [WSCEnumAttribute("7200")]
         UseDeviceCache,
@@ -2635,7 +2635,17 @@ namespace LP.WSC.Core.General
         NoAgentsAvailable,
 
 
+
+
         //---------------Dont use -7209 Adham request---------------// 
+        [Description("Exceeded the limit of daily duplicated tickets at the same source. ")]
+        [WSCEnumAttribute("-7210")]
+        Exceededthelimitofdailyduplicatedticketsatthesamesource,
+        [Description("Same Ticket has been reported. Duplicated Tickets are not allowed.. ")]
+        [WSCEnumAttribute("-7211")]
+        SameTickethasbeenreportedDuplicatedTicketsarenotallowed,
+
+
     }
 
     public class ValidationMsg

@@ -1629,7 +1629,7 @@ namespace LP.WSC.Micro.ExternalApis
                     var lstCustomerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == number.RegId && p.ProcessID == 1 && p.StatusId == 1);
                     if (lstCustomerAddOns != null)
                     {
-                        if (lstCustomerAddOns.UserSelectedAddOnsDetails.FirstOrDefault(x => (x.AddOn.TypeID == 4 || x.AddOn.TypeID == 3) && (x.ServesPaymentId != 0 || (x.ServesPaymentId != -1 && x.AddOn.Price == 0))) != null)
+                        if (lstCustomerAddOns.UserSelectedAddOnsDetails.FirstOrDefault(x =>  x.AddOn.TypeID == 3 && (x.ServesPaymentId != 0 ||  x.AddOn.Price == 0)) != null)
                         {
                             try
                             {

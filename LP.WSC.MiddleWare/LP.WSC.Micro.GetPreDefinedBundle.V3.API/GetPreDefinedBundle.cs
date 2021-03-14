@@ -210,12 +210,12 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                     string free_balance_flag = db.BusinessSettings.FirstOrDefault(x => x.Key == "free_balance_flag").Value;
                     if (free_balance_flag == "True")
                     {
-                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, ChannelID = Channel }, out resultCode);
+                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode,MSISDN= ( !string.IsNullOrEmpty(MSISDN) && !string.IsNullOrWhiteSpace(MSISDN))? MSISDN:null, ChannelID = Channel }, out resultCode);
                         responseCode1 = resultCode.ErrorCode;
                     }
                     else
                     {
-                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, ChannelID = Channel }, out resultCode);
+                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, MSISDN = (!string.IsNullOrEmpty(MSISDN) && !string.IsNullOrWhiteSpace(MSISDN)) ? MSISDN : null, ChannelID = Channel }, out resultCode);
                         responseCode1 = resultCode.ErrorCode;
                     }
                 }

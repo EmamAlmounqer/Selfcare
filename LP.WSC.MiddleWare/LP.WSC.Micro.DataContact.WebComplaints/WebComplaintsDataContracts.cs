@@ -1,0 +1,44 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Text;
+using System.Threading.Tasks;
+using LP.WSC.Core.General;
+
+
+namespace LP.WSC.Micro.DataContact.WebComplaints
+{
+    [Serializable]
+    [DataContract]
+    public class booleanResult : ReturnResponse
+    {
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class CategoiresResponse : ReturnResponse
+    {
+        [DataMember]
+        public string Id { set; get; }
+        [DataMember]
+        public string Category { set; get; }
+
+        [DataMember]
+        public List<SubCategory> SubCategory { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SubCategory 
+    {
+        [DataMember]
+        public string Id { set; get; }
+        [DataMember]
+        public string Category { set; get; }
+
+       
+    }
+
+}
