@@ -2620,6 +2620,11 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7204")]
         youcantpaywhilethedeliveryrequestinprogress,
 
+
+        [Description("Transferring credit for the selected country is not supported at the moment!")]
+        [WSCEnumAttribute("-7215")]
+        Transferringcreditfortheselectedcountryisnotsupportedatthemoment,
+
     }
 
     public class ValidationMsg

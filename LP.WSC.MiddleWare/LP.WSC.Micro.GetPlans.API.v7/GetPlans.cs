@@ -2431,7 +2431,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         Freeservices.ID = _freePlanService.ID;
                                         Freeservices.Name = _freePlanService.GroupName;
                                         Freeservices.Price = 0;
-                                        Freeservices.Type = _freePlanService.Type;
+                                        Freeservices.Type = _freePlanService.Type.ToString().Replace('_', '-'); ;
                                         Freeservices.PriceVATExc = 0;
                                         Freeservices.VATPercentage = 0;
                                         Freeservices.ValidityInDays = _freePlanService.Duration;

@@ -2056,8 +2056,8 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         List<int> serviceid;
                         serviceid = group.Select(x => x.CurrentServiceID).ToList();
-                        if (group.Select(x => x.ServiceChargingType).FirstOrDefault() == eServiceChargingType.Promotion)
-                            AvailableService = client1.GetServices(new ServiceRequest { /*ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN),*/ ServiceIds = serviceid, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.Promotion }/*,MSISDN= MSISDN*/ }, out resultCode);
+                        if (group.Any(x => x.ServiceChargingType == eServiceChargingType.Promotion))
+                            AvailableService = client1.GetServices(new ServiceRequest { /*ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN),*/ ServiceIds = serviceid/*, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.Promotion }*//*,MSISDN= MSISDN*/ }, out resultCode);
                         else AvailableService = client1.GetServices(new ServiceRequest { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), ServiceIds = serviceid }, out resultCode);
                     }
                     try
