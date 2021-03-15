@@ -97,9 +97,9 @@ namespace LP.WSC.Micro.WebComplaints.API
 
         }
 
-        public booleanResult SubmitTicket(string PhoneNo, string Summary, string Description, string TicketCategory, string TicketSubCategory, string ContactPhone, string OTP)
+        public SubmitTicketResponse SubmitTicket(string PhoneNo, string Summary, string Description, string TicketCategory, string TicketSubCategory, string ContactPhone, string OTP)
         {
-            booleanResult Results = new booleanResult();
+            SubmitTicketResponse Results = new SubmitTicketResponse();
             WSCEntities db = new WSCEntities();
             if (!PhoneNo.StartsWith(COUNTRY_CODE)) PhoneNo = CommonUtilites.AddCountryCodeToMSISDN(PhoneNo);
             VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == PhoneNo && p.Code == OTP && p.Status == 1);
@@ -120,7 +120,7 @@ namespace LP.WSC.Micro.WebComplaints.API
                         TicketCategory = TicketCategory,
                         SubTicketCategory = TicketSubCategory,
                         Attachment = "",
-                        ContactPhone = ContactPhone,
+                        ContactPhone = ContactPhone==null?string.Empty:ContactPhone,
                         PendingFor = "",
                         Source = "",
                         numberLimit = "",
@@ -131,7 +131,7 @@ namespace LP.WSC.Micro.WebComplaints.API
                     {
                         ExistVerification.Status = 0;
                         db.SaveChanges();
-
+                        Results.TicketId = AddTicket.ResultValue;
                         Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return Results;
                     }

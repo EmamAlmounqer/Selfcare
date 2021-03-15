@@ -302,7 +302,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                             VATPercentage = service.PlanPrice.VATPercentage,
                             Plan = plans,
                             Promotions = Promotion,
-                            PaymentFrequency = "",//service.ServiceList.Select(x=>x.p)
+                            PaymentFrequency = "Monthly",//service.ServiceList.Select(x=>x.p)
                             PlanCode = service.PredefinedPlanNameEn
 
 

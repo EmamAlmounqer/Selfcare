@@ -178,14 +178,14 @@ namespace LP.WSC.Micro.WebComplaints.API.Controllers
 
         [Route("SubmitTicket")]
         [HttpPost]
-        public booleanResult SubmitTicket(string PhoneNo, string Summary, string Description, string TicketCategory, string TicketSubCategory,string Email,string ContactPhone, string OTP)
+        public SubmitTicketResponse SubmitTicket(string PhoneNo, string Summary, string Description, string TicketCategory, string TicketSubCategory,string Email,string ContactPhone, string OTP)
         {
 
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "PhoneNo", PhoneNo }, { "Summary", Summary }, { "Description", Description }, { "TicketCategory", TicketCategory }, { "TicketSubCategory", TicketSubCategory }, { "ContactPhone", ContactPhone } , { "OTP", OTP } };
 
 
-            booleanResult returnParam = new booleanResult();
+            SubmitTicketResponse returnParam = new SubmitTicketResponse();
             WebAPIResponse faildresponse;
 
             using (Audit audit = new Audit(param, () => returnParam))

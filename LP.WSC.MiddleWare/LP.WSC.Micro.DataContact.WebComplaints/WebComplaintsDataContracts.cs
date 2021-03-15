@@ -13,6 +13,7 @@ namespace LP.WSC.Micro.DataContact.WebComplaints
     [DataContract]
     public class booleanResult : ReturnResponse
     {
+
     }
 
 
@@ -31,14 +32,23 @@ namespace LP.WSC.Micro.DataContact.WebComplaints
 
     [Serializable]
     [DataContract]
-    public class SubCategory 
+    public class SubCategory
     {
         [DataMember]
         public string Id { set; get; }
         [DataMember]
         public string Category { set; get; }
 
-       
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class SubmitTicketResponse : ReturnResponse
+    {
+        [DataMember]
+        public string TicketId { set; get; }
     }
 
 }
