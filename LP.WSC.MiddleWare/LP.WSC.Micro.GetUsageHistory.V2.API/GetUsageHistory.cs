@@ -158,7 +158,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
         {
 
             //TODO: Aham to remove the following line on the time of provisioning integration
-             request.MSISDN = "966570001122";
+           // request.MSISDN = "96879570784";
             History DataHistory = new History();
             DataHistory.Data = new List<GetDataUsage_Result>();
             DataHistory.InitCalls = new List<GetInternationalCalls_Result>();
@@ -187,7 +187,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
         public History_Details GetDWHData_Details(UserAccountHistoryRequest request, string type)
         {
             //TODO: Aham to remove the following line on the time of provisioning integration
-            request.MSISDN = "966570001122";
+           // request.MSISDN = "96879570784";
             History_Details DataHistory = new History_Details();
             DataHistory.Data = new List<GetDataUsage_Result>();
             DataHistory.RoamData = new List<GetRoamingDataUsage_Result>();
