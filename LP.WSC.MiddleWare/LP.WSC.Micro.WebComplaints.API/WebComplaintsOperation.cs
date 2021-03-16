@@ -18,6 +18,8 @@ namespace LP.WSC.Micro.WebComplaints.API
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
+        private static string DummyPhoneNumberForFrindiNumbers = ConfigurationManager.AppSettings["DummyPhoneNumberForFrindiNumbers"].ToString();
+        private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
         public booleanResult CheckCustomerWithOTP(string MSISDN)
         {
             booleanResult Results = new booleanResult();
@@ -99,6 +101,7 @@ namespace LP.WSC.Micro.WebComplaints.API
 
         public SubmitTicketResponse SubmitTicket(string PhoneNo, string Summary, string Description, string TicketCategory, string TicketSubCategory, string ContactPhone, string OTP)
         {
+            string subscriptionType;
             SubmitTicketResponse Results = new SubmitTicketResponse();
             WSCEntities db = new WSCEntities();
             if (!PhoneNo.StartsWith(COUNTRY_CODE)) PhoneNo = CommonUtilites.AddCountryCodeToMSISDN(PhoneNo);
@@ -107,6 +110,32 @@ namespace LP.WSC.Micro.WebComplaints.API
             {
                 if (ExistVerification.ExpiryDate > DateTime.Now)
                 {
+                    //--------------Check If the number is Virgin Or FRINDI-------------------------------------------------------------------------------/
+                    subscriptionType=string.Empty;
+                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(PhoneNo, out subscriptionType);
+                    if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                    {
+                        //Validate the subscription type before proceed with registrtion
+                        if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                        {
+
+                            
+                            ContactPhone = PhoneNo;
+                            PhoneNo = DummyPhoneNumberForFrindiNumbers;
+                            Summary = "Summary" + " " + ":" + " "+ Summary + ","+" " + "Description" +" "+ ":" +" " + Description + "," +" "+ "ContactPhone" +" " +":" +" " + ContactPhone;
+
+                        }
+                        else
+                        {
+
+                            Summary = "Summary" +" "+ ":"+" " + Summary + "," +" "+ "Description" +" "+ ":"+" " + Description;
+                        }
+                    }
+                    else
+                    {
+                        Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        return Results;
+                    }
                     //----------------------------------------------------CRM Call------------------------------------------------------------------------/
                     AddTicketResponse AddTicket = CRMWrapper.AddTicket(new AddTicketRequest()
                     {
@@ -120,7 +149,7 @@ namespace LP.WSC.Micro.WebComplaints.API
                         TicketCategory = TicketCategory,
                         SubTicketCategory = TicketSubCategory,
                         Attachment = "",
-                        ContactPhone = ContactPhone==null?string.Empty:ContactPhone,
+                        ContactPhone = ContactPhone == null ? string.Empty : ContactPhone,
                         PendingFor = "",
                         Source = "",
                         numberLimit = "",
@@ -188,7 +217,7 @@ namespace LP.WSC.Micro.WebComplaints.API
 
             List<TicketCategories> GetTicketLookups = CRMWrapper.GetTicketLookups();
 
-            if (GetTicketLookups.Count>0 )
+            if (GetTicketLookups.Count > 0)
             {
                 foreach (var Ticket in GetTicketLookups)
                 {
