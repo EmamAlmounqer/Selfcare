@@ -989,10 +989,12 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
 
             using (POPlanServices subscriptionclient = new POPlanServices())
             {
-                PredefinedPlanList = subscriptionclient.GetPredefinedPlans(new ServiceRequest { PackageTypeIDs = PakegIds, ProductCode = subscriptionclient.GetProductCodeByMSISDN(regId, MSISDN) }, out resultCode);
-                PredefinedPlan _predefinedPlan = PredefinedPlanList.FirstOrDefault(x => x.PredefinedPlanNameEn == packCode);
-                PlanID = _predefinedPlan.ServiceList.Select(x => x.Id).ToList();
-
+                //PredefinedPlanList = subscriptionclient.GetPredefinedPlans(new ServiceRequest { PackageTypeIDs = PakegIds, ProductCode = subscriptionclient.GetProductCodeByMSISDN(regId, MSISDN) }, out resultCode);
+                //PredefinedPlan _predefinedPlan = PredefinedPlanList.FirstOrDefault(x => x.PredefinedPlanNameEn == packCode);
+                //PlanID = _predefinedPlan.ServiceList.Select(x => x.Id).ToList();
+                List<Service> AvailableServices = subscriptionclient.GetServices(new ServiceRequest { PackageTypeIDs = PakegIds, ProductCode = subscriptionclient.GetProductCodeByMSISDN(regId, MSISDN) }, out resultCode);
+                Service Services = AvailableServices.FirstOrDefault(x => x.Name == packCode);
+                PlanID.Add(Services.Id);
                 List<PaymentHistory> subscription = subscriptionclient.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { ProductCode = subscriptionclient.GetProductCodeByMSISDN(regId, MSISDN), MSISDN = MSISDN }, ProcessAction = eProcessAction.DirectSubscribe, ServiceIds = PlanID, SkipSpendLimit = false, paymentMethod = Core.POPlanServices.ePaymentMethod.Wallet, CountryCode = CountryCode ?? null }, out resultCode);
                 if (resultCode.ErrorCode == "000")
                 {

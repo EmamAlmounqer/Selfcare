@@ -340,6 +340,22 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService.disco" />
+    <None Include="Connected Services\DocumentsGeneratorService\configuration91.svcinfo" />
+    <None Include="Connected Services\DocumentsGeneratorService\configuration.svcinfo" />
+    <Content Include="Connected Services\DocumentsGeneratorService\LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.AccountStatementResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DocumentsGeneratorService\LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.TaxInvoiceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\DocumentsGeneratorService\LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.UsageSummaryPDFResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\DocumentsGeneratorService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Global.asax" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
@@ -348,6 +364,11 @@
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Connected Services\ActivationServices\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\DocumentsGeneratorService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -366,6 +387,25 @@
     <Content Include="ApplicationInsights.config">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService.wsdl" />
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -413,6 +453,7 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Connected Services\ActivationServices\" />
+    <WCFMetadataStorage Include="Connected Services\DocumentsGeneratorService\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

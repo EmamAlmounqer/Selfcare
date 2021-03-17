@@ -728,6 +728,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.DataContract.Activations", "LP.WSC.Micro.DataContract.Activations\LP.WSC.Micro.DataContract.Activations.csproj", "{454E8603-5F56-4295-88E4-A2F6C06FE593}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.GetUsageHistory.V2.API", "LP.WSC.Micro.GetUsageHistory.V2.API\LP.WSC.Micro.GetUsageHistory.V2.API.csproj", "{6E3CF961-F0E3-4EA5-8F9A-62EC95AC3358}"
+	ProjectSection(ProjectDependencies) = postProject
+		{74A9520F-B00C-4D04-8EE3-CE09AF51410E} = {74A9520F-B00C-4D04-8EE3-CE09AF51410E}
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "PAYGManagement", "PAYGManagement", "{6FD856B7-B489-480F-9C1A-BFAD7A05BB54}"
 EndProject
@@ -4923,8 +4926,8 @@ Global
 		{70822C5C-018C-4A60-8A38-425E8DB2533C} = {A79ED57F-9C51-44C2-97E5-75A443F11006}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
 	EndGlobalSection
 EndGlobal

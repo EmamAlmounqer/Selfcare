@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="DocumentsGeneratorService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/DocumentsGenerator" />
+      <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentHistoryV2" />
+      <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/System.IO" />
+      <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/System" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IDocumentsGeneratorService_AccountStatementPDF_InputMessage">
+    <wsdl:part name="parameters" element="tns:AccountStatementPDF" />
+  </wsdl:message>
+  <wsdl:message name="IDocumentsGeneratorService_AccountStatementPDF_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AccountStatementPDFResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDocumentsGeneratorService_SalesTaxInvoicePDF_InputMessage">
+    <wsdl:part name="parameters" element="tns:SalesTaxInvoicePDF" />
+  </wsdl:message>
+  <wsdl:message name="IDocumentsGeneratorService_SalesTaxInvoicePDF_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SalesTaxInvoicePDFResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDocumentsGeneratorService_AccountStatementPDF_AR_InputMessage">
+    <wsdl:part name="parameters" element="tns:AccountStatementPDF_AR" />
+  </wsdl:message>
+  <wsdl:message name="IDocumentsGeneratorService_AccountStatementPDF_AR_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AccountStatementPDF_ARResponse" />
+  </wsdl:message>
+  <wsdl:message name="IDocumentsGeneratorService_UsageSummarypdf_InputMessage">
+    <wsdl:part name="parameters" element="tns:UsageSummarypdf" />
+  </wsdl:message>
+  <wsdl:message name="IDocumentsGeneratorService_UsageSummarypdf_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UsageSummarypdfResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IDocumentsGeneratorService">
+    <wsdl:operation name="AccountStatementPDF">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDocumentsGeneratorService/AccountStatementPDF" message="tns:IDocumentsGeneratorService_AccountStatementPDF_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDocumentsGeneratorService/AccountStatementPDFResponse" message="tns:IDocumentsGeneratorService_AccountStatementPDF_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SalesTaxInvoicePDF">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDocumentsGeneratorService/SalesTaxInvoicePDF" message="tns:IDocumentsGeneratorService_SalesTaxInvoicePDF_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDocumentsGeneratorService/SalesTaxInvoicePDFResponse" message="tns:IDocumentsGeneratorService_SalesTaxInvoicePDF_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AccountStatementPDF_AR">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDocumentsGeneratorService/AccountStatementPDF_AR" message="tns:IDocumentsGeneratorService_AccountStatementPDF_AR_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDocumentsGeneratorService/AccountStatementPDF_ARResponse" message="tns:IDocumentsGeneratorService_AccountStatementPDF_AR_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UsageSummarypdf">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDocumentsGeneratorService/UsageSummarypdf" message="tns:IDocumentsGeneratorService_UsageSummarypdf_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDocumentsGeneratorService/UsageSummarypdfResponse" message="tns:IDocumentsGeneratorService_UsageSummarypdf_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IDocumentsGeneratorService" type="tns:IDocumentsGeneratorService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="AccountStatementPDF">
+      <soap:operation soapAction="http://tempuri.org/IDocumentsGeneratorService/AccountStatementPDF" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SalesTaxInvoicePDF">
+      <soap:operation soapAction="http://tempuri.org/IDocumentsGeneratorService/SalesTaxInvoicePDF" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AccountStatementPDF_AR">
+      <soap:operation soapAction="http://tempuri.org/IDocumentsGeneratorService/AccountStatementPDF_AR" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UsageSummarypdf">
+      <soap:operation soapAction="http://tempuri.org/IDocumentsGeneratorService/UsageSummarypdf" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="DocumentsGeneratorService">
+    <wsdl:port name="BasicHttpBinding_IDocumentsGeneratorService" binding="tns:BasicHttpBinding_IDocumentsGeneratorService">
+      <soap:address location="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

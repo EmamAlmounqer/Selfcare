@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.GetPlans;
+using System.IO;
 
 namespace LP.WSC.Micro.DataContract.GetUsageHistory
 {
@@ -45,10 +46,7 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
     [DataContract]
     public class Calls_Details
     {
-        //[DataMember]
-        //public string Name { get; set; }
-        //[DataMember]
-        //public string Type { get; set; }
+      
         [DataMember]
         public double Duration { get; set; }
         [DataMember]
@@ -253,4 +251,12 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
 
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class UsageSummaryPDFResponse
+    {
+        [DataMember]
+        public MemoryStream dataBytes { get; set; }
+    }
 }

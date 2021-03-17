@@ -112,7 +112,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
                 {
                     using (GetUsageHistoryOperation opration = new GetUsageHistoryOperation())
                     {
-                        if(IsOMAN)
+                        if (IsOMAN)
                         {
                             returnParam = opration.GetUsageHistoryDetailsForOman(planTypes, MSISDN, filterId);
                         }
@@ -120,7 +120,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
                         {
                             returnParam = opration.GetUsageHistoryDetails(planTypes, MSISDN, filterId);
                         }
-                       
+
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetUsageHistoryDetails");
                         //return returnParam;
@@ -283,16 +283,19 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
         [Route("DownloadUsageSummary")]
         public IHttpActionResult DownloadUsageSummary(string MSISDN)
         {
-            // string UsageSummaryPath_Pdf = @"C:/TestChangesEn.pdf";
+            UsageSummaryPDFResponse PDFRespose = new UsageSummaryPDFResponse();
             string reqBook = @UsageSummaryPath_Pdf;
             string format = "pdf";
             string UsageSummaryName = "UsageSummaryFor_" + MSISDN + "." + format.ToLower();
-
-            //converting Pdf file into bytes array  
             var dataBytes = File.ReadAllBytes(reqBook);
-            //adding bytes to memory stream   
             var dataStream = new MemoryStream(dataBytes);
+
+            GetUsageHistoryOperation opration = new GetUsageHistoryOperation();
+            PDFRespose = opration.DownloadUsageSummary(MSISDN);
+
+            dataStream = PDFRespose.dataBytes;
             return new eUsageSummary(dataStream, Request, UsageSummaryName);
+
         }
 
         public class eUsageSummary : IHttpActionResult
