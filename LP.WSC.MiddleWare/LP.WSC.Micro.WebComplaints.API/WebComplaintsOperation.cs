@@ -54,7 +54,7 @@ namespace LP.WSC.Micro.WebComplaints.API
                 List<EventParam> parameterList = new List<EventParam>();
 
                 parameterList = new List<EventParam>();
-                parameterList.Add(new EventParam() { Name = "OTP", Value = verficationCode });
+                parameterList.Add(new EventParam() { Name = "VerficationCode", Value = verficationCode });
                 //parameterList.Add(new EventParam() { Name = "MSISDN", Value = MSISDN });
 
                 notification.CallNotification("Check/SendOTP", MSISDN, new PostEventData() { EventParam = parameterList }, "OTP").GetAwaiter().GetResult();
