@@ -297,7 +297,7 @@ namespace LP.WSC.Micro.DataTransfer.API.Controllers
                     //returnParam.IsValidForDataTransfer = true;
 
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "SubmitDataTransferDestinationResponse");
+                    audit.NotifyOutputParameters(outParam, "", "SubmitDataTransferDestination"); //SubmitDataTransferDestinationResponse//
                     //returnParam.Response.Code = 8;
 
 
