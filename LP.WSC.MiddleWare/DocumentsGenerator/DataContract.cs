@@ -1,4 +1,5 @@
-﻿using LP.WSC.Micro.DataContract.PaymentHistoryV2;
+﻿using LP.WSC.Micro.DataContract.GetUsageHistory;
+using LP.WSC.Micro.DataContract.PaymentHistoryV2;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -201,83 +202,7 @@ namespace DocumentsGenerator
 
     }
 
-    [Serializable]
-    [DataContract]
-    public class Calls_Details
-    {
-        [DataMember]
-        public double Duration { get; set; }
-        [DataMember]
-        public string Unit { get; set; }
-        [DataMember]
-        public string Timestamp { get; set; }
-        [DataMember]
-        public string TrafficRecordType { get; set; }
-        [DataMember]
-        public string Destination { get; set; }
-        [DataMember]
-        public decimal Cost { get; set; }
-        [DataMember]
-        public string Source { get; set; }
-        [DataMember]
-        public string SourceChannel { get; set; }
-
-    }
-
-    [Serializable]
-    [DataContract]
-    public class Data_Details
-    {
-        [DataMember]
-        public string Name { get; set; }
-        [DataMember]
-        public string Type { get; set; }
-        [DataMember]
-        public double Value { get; set; }
-        [DataMember]
-        public string Unit { get; set; }
-        [DataMember]
-        public string Source { get; set; }
-        [DataMember]
-        public decimal? Cost { get; set; }
-        [DataMember]
-        public string Timestamp { get; set; }
-        [DataMember]
-        public string SourceChannel { get; set; }
-        [DataMember]
-        public double Duration { get; set; }
-
-    }
-
-    [Serializable]
-    [DataContract]
-    public class SMS_Details
-    {
-        //[DataMember]
-        //public string Name { get; set; }
-        //[DataMember]
-        //public string Type { get; set; }
-        [DataMember]
-        public double Value { get; set; }
-        [DataMember]
-        public string Unit { get; set; }
-        [DataMember]
-        public string Timestamp { get; set; }
-        [DataMember]
-        public string Destination { get; set; }
-        [DataMember]
-        public decimal Cost { get; set; }
-        [DataMember]
-        public string Source { get; set; }
-        [DataMember]
-        public string TrafficRecordType { get; set; }
-        [DataMember]
-        public string SourceChannel { get; set; }
-        [DataMember]
-        public double Duration { get; set; }
-
-
-    }
+    
     [Serializable]
     [DataContract]
     public class UsageSummaryPDFResponse

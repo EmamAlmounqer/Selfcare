@@ -16,6 +16,7 @@ using System.Web.Hosting;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using System.Text.RegularExpressions;
+using LP.WSC.Micro.DataContract.GetUsageHistory;
 
 namespace DocumentsGenerator
 {
@@ -961,10 +962,172 @@ namespace DocumentsGenerator
 
         public UsageSummaryPDFResponse UsageSummarypdf(UsageSummaryPDFDetails UsageSummaryPDFData)
         {
+            System.IO.Stream returnData = null;
+            string CustomerName = "";
+            UsageSummaryPDFResponse accountStatementResponse = new UsageSummaryPDFResponse();
+            MemoryStream memory = null;
+            Document document = new Document(new iTextSharp.text.Rectangle(288f, 144f), 0, 0, 0, 0);
+            memory = new MemoryStream();
+            PdfWriter writer = PdfWriter.GetInstance(document, memory);
+            PageEventHelper pageEventHelper = new PageEventHelper();
+            writer.PageEvent = pageEventHelper;
+
+            document.SetMargins(0, 0, 0, 20);
+            document.SetPageSize(iTextSharp.text.PageSize.A4);
+            document.Open();
+
+
+
+            if (UsageSummaryPDFData != null)
+            {
+
+
+
+
+                #region ---------Fonts----------
+
+                BaseFont fntExtraBold = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_extraBoldFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+                BaseFont fntLight = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_lightFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+                BaseFont fntMedium = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, _mediumFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+                BaseFont fntBold = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, _boldFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+                BaseFont fntBoldAR = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, _boldFontPathAR), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+                iTextSharp.text.Font dateFont = new iTextSharp.text.Font(fntLight, _regularFontSize);
+
+                SetFontColor(dateFont);
+                iTextSharp.text.Font labelFont = new iTextSharp.text.Font(fntBold, _regularFontSize);
+                labelFont.IsBold();
+                SetFontColor(labelFont);
+
+                iTextSharp.text.Font customerNameFont = new iTextSharp.text.Font(fntBold, _customerNameFontSize);
+                SetFontColor(customerNameFont);
+
+                iTextSharp.text.Font customerNameFontAR = new iTextSharp.text.Font(fntBoldAR, _customerNameFontSize);
+                SetFontColor(customerNameFont);
+
+                iTextSharp.text.Font lastNameFont = new iTextSharp.text.Font(fntExtraBold, 50);
+                SetFontColor(lastNameFont);
+
+                iTextSharp.text.Font infoFont = new iTextSharp.text.Font(fntLight, 12);
+                SetFontColor(infoFont);
+
+                iTextSharp.text.Font tableHeaderAndFooterFont = new iTextSharp.text.Font(fntMedium, 18);
+                SetFontColor(tableHeaderAndFooterFont);
+
+                iTextSharp.text.Font serviceNameFont = new iTextSharp.text.Font(fntMedium, 18);
+                SetFontColor(serviceNameFont);
+
+                iTextSharp.text.Font serviceDetailsNameFont = new iTextSharp.text.Font(fntLight, 12);
+                serviceDetailsNameFont.SetColor(139, 139, 139);
+
+                iTextSharp.text.Font serviceDetailsValueFont = new iTextSharp.text.Font(fntMedium, 12);
+                serviceDetailsValueFont.SetColor(135, 73, 158);
+
+                iTextSharp.text.Font vatCurrencyLightFont = new iTextSharp.text.Font(fntLight, 15);
+                SetFontColor(vatCurrencyLightFont);
+
+                iTextSharp.text.Font vatAmountLightFont = new iTextSharp.text.Font(fntLight, 18);
+                SetFontColor(vatAmountLightFont);
+
+                iTextSharp.text.Font totalAmountCurrencyMediumFont = new iTextSharp.text.Font(fntMedium, 15);
+                SetFontColor(totalAmountCurrencyMediumFont);
+
+                iTextSharp.text.Font totalAmountMediumFont = new iTextSharp.text.Font(fntMedium, 18);
+                SetFontColor(totalAmountMediumFont);
+
+                iTextSharp.text.Font totalAmount_footer_MediumFont = new iTextSharp.text.Font(fntMedium, 18);
+                SetFontColor(totalAmount_footer_MediumFont);
+
+                iTextSharp.text.Font currency_footer_LightFont = new iTextSharp.text.Font(fntMedium, 12);
+                SetFontColor(currency_footer_LightFont);
+
+                iTextSharp.text.Font greyHead = new iTextSharp.text.Font(fntBold, _h2FontSize);
+                greyHead.IsBold();
+                SetGreyFontColor(greyHead);
+
+                iTextSharp.text.Font Head = new iTextSharp.text.Font(fntBold, _h2FontSize);
+                Head.IsBold();
+                SetFontColor(Head);
+
+                #endregion ---------Fonts----------
+                #region ---------Header----------
+
+                iTextSharp.text.Image headerImg = iTextSharp.text.Image.GetInstance(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_headerImg));
+                headerImg.ScalePercent(50f);
+                headerImg.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                headerImg.BorderWidth = 0f;
+                headerImg.SetAbsolutePosition(0, 700);
+                //headerImg.SpacingAfter = 150f;
+                //headerImg.SpacingBefore= 20f;
+                document.Add(headerImg);
+
+                #endregion ---------Header----------
+
+
+
+                PdfPTable DataTBL = new PdfPTable(5);
+                PdfPCell PaymentsVatCell = new PdfPCell(new Phrase("DATA ", Head));
+                PaymentsVatCell.Colspan = 5;
+                PaymentsVatCell.PaddingLeft = 40f;
+                PaymentsVatCell.VerticalAlignment = Element.ALIGN_TOP;
+                PaymentsVatCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                PaymentsVatCell.HorizontalAlignment = Element.ALIGN_LEFT;
+                PaymentsVatCell.PaddingBottom = 10f;
+                DataTBL.AddCell(PaymentsVatCell);
+
+
+
+
+                foreach (var record in UsageSummaryPDFData.Data)
+                {
+                    // DateTime cstTime = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(Convert.ToDateTime(record.Value), TimeZoneInfo.Local.Id, "Arabian Standard Time");
+                    PdfPCell DataUsage = new PdfPCell(new Phrase(record.Value.ToString(), infoFont));
+                    DataUsage.Colspan = 1;
+                    DataUsage.PaddingLeft = 60f;
+                    DataUsage.VerticalAlignment = Element.ALIGN_TOP;
+                    DataUsage.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                    DataUsage.HorizontalAlignment = Element.ALIGN_LEFT;
+                    DataTBL.AddCell(DataUsage);
+
+
+
+
+
+
+                    PdfPCell Time = new PdfPCell(new Phrase(Convert.ToDateTime(record.Timestamp).ToString(), infoFont));
+                    Time.Colspan = 3;
+                    Time.PaddingLeft = 5f;
+                    Time.VerticalAlignment = Element.ALIGN_TOP;
+                    Time.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                    Time.HorizontalAlignment = Element.ALIGN_LEFT;
+                    DataTBL.AddCell(Time);
+
+                    PdfPCell Duration = new PdfPCell(new Phrase(record.Duration.ToString(), infoFont));
+                    Duration.Colspan = 1;
+                    Duration.PaddingRight = 5f;
+                    Duration.VerticalAlignment = Element.ALIGN_TOP;
+                    Duration.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                    Duration.HorizontalAlignment = Element.ALIGN_RIGHT;
+                    DataTBL.AddCell(Duration);
+
+                    PdfPCell Price = new PdfPCell(new Phrase(record.Cost.ToString(), infoFont));
+                    Price.Colspan = 1;
+                    Price.PaddingRight = 5f;
+                    Price.VerticalAlignment = Element.ALIGN_TOP;
+                    Price.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                    Price.HorizontalAlignment = Element.ALIGN_RIGHT;
+                    DataTBL.AddCell(Price);
+
+                }
+
+
+
+            }
+
             UsageSummaryPDFResponse Response = new UsageSummaryPDFResponse();
             Response.dataBytes = new MemoryStream();
             return Response;
         }
+
         private void SetFontColor(iTextSharp.text.Font font)
         {
             font.SetColor(64, 64, 64);
@@ -1020,6 +1183,7 @@ namespace DocumentsGenerator
 
             return true;
         }
+
     }
 
     public class SummaryPdfPageEventHelper : PdfPageEventHelper

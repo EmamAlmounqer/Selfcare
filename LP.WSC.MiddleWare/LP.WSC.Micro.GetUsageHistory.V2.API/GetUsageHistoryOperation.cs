@@ -2403,7 +2403,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
         public UsageSummaryPDFResponse DownloadUsageSummary(string MSISDN)
         {
             List<UsageHistoryDetailsResponse> UsageDailyDetailsRespons = new List<UsageHistoryDetailsResponse>();
-            Micro.GetUsageHistory.API.DocumentsGeneratorService.UsageSummaryPDFDetails Details = new Micro.GetUsageHistory.API.DocumentsGeneratorService.UsageSummaryPDFDetails();
+            var Details = new Micro.GetUsageHistory.API.DocumentsGeneratorService.UsageSummaryPDFDetails();
             UsageSummaryPDFResponse response = new UsageSummaryPDFResponse();
 
             Parallel.Invoke(() =>
@@ -2413,70 +2413,51 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             },
             () =>
             {
-               UsageDailyDetailsRespons.Add(GetUsageHistoryDetails("2", MSISDN, 2));
+                UsageDailyDetailsRespons.Add(GetUsageHistoryDetails("2", MSISDN, 2));
             },
             () =>
             {
                 UsageDailyDetailsRespons.Add(GetUsageHistoryDetails("3", MSISDN, 2));
             }
             );
-            Details.Calls = new LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.Calls_Details[0].ToList();
-            Details.SMS = new LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.SMS_Details[0];
-            Details.Data = new LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService.Data_Details[0];
+
             foreach (UsageHistoryDetailsResponse UsageDailyDetailsRespon in UsageDailyDetailsRespons)
             {
                 if (UsageDailyDetailsRespon.Calls.Count != 0)
                 {
-                    foreach (var Calls in UsageDailyDetailsRespon.Calls)
-                    {
-                        Calls_Details calldetails = new Calls_Details();
-                        calldetails.Cost = Calls.Cost;
-                        calldetails.Destination = Calls.Destination;
-                        calldetails.Duration = Calls.Duration;
-                        calldetails.Source = Calls.Source;
-                        calldetails.SourceChannel = Calls.SourceChannel;
-                        calldetails.Timestamp = Calls.Timestamp;
-                        calldetails.TrafficRecordType = Calls.TrafficRecordType;
-                        calldetails.Unit = Calls.Unit;
-                        Details.Calls.
+                    Details.Calls = UsageDailyDetailsRespon.Calls.ToArray();
 
-                    }
-
+                }
+                else
+                {
+                    Details.Calls = new Calls_Details[0];
                 }
                 if (UsageDailyDetailsRespon.SMS.Count != 0)
                 {
-                    foreach (var SMS in UsageDailyDetailsRespon.SMS)
-                    {
-                        SMS_Details smsdetails = new SMS_Details();
-                        smsdetails.Cost = SMS.Cost;
-                        smsdetails.Destination = SMS.Destination;
-                        smsdetails.Duration = SMS.Duration;
-                        smsdetails.Source = SMS.Source;
-                        smsdetails.SourceChannel = SMS.SourceChannel;
-                        smsdetails.Timestamp = SMS.Timestamp;
-                        smsdetails.TrafficRecordType = SMS.TrafficRecordType;
-                        smsdetails.Unit = SMS.Unit;
-                        Response.SMS.Add(smsdetails);
-                    }
+                    Details.SMS = UsageDailyDetailsRespon.SMS.ToArray();
+                }
+                else
+                {
+                    Details.SMS = new SMS_Details[0];
                 }
                 if (UsageDailyDetailsRespon.Data.Count != 0)
                 {
-                    foreach (var Data in UsageDailyDetailsRespon.Data)
-                    {
-                        Data_Details datadetails = new Data_Details();
-                        datadetails.Cost = Data.Cost;
-                        datadetails.Duration = Data.Duration;
-                        datadetails.Source = Data.Source;
-                        datadetails.SourceChannel = Data.SourceChannel;
-                        datadetails.Timestamp = Data.Timestamp;
-                        datadetails.Unit = Data.Unit;
-                        Response.Data.Add(datadetails);
-                    }
+                    Details.Data = UsageDailyDetailsRespon.Data.ToArray();
 
+                }
+                else
+                {
+                    Details.Data = new Data_Details[0];
                 }
 
             }
-            response.dataBytes = null;
+
+            using (Micro.GetUsageHistory.API.DocumentsGeneratorService.DocumentsGeneratorServiceClient client = new Micro.GetUsageHistory.API.DocumentsGeneratorService.DocumentsGeneratorServiceClient())
+            {
+                var Results = client.UsageSummarypdf(Details);
+                response.dataBytes = Results.dataBytes;
+            }
+
             return response;
         }
 
