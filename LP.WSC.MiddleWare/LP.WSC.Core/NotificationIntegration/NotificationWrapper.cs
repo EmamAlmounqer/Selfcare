@@ -187,6 +187,7 @@ namespace LP.WSC.Core.NotificationIntegration
                 CustomerPreferencesLogs log = new CustomerPreferencesLogs();
                 log.Request = new JavaScriptSerializer().Serialize(objChangeNumberRequest);
                 log.datetime = DateTime.Now;
+                log.AIPName = "ChangeNumber";
 
                 try
                 {
@@ -262,6 +263,7 @@ namespace LP.WSC.Core.NotificationIntegration
                 CustomerPreferencesLogs log = new CustomerPreferencesLogs();
                 log.Request = new JavaScriptSerializer().Serialize(objChangEmailRequest);
                 log.datetime = DateTime.Now;
+                log.AIPName = "ChangeEmail";
 
                 try
                 {
@@ -337,7 +339,7 @@ namespace LP.WSC.Core.NotificationIntegration
         public bool MergeAccount(string currentEmail, string ParentEmail, string msisdn, bool IsParent, bool WaitResponse = false)
         {
 
-            return true;
+        
 
             using (WSCEntities db = new WSCEntities())
             {
@@ -352,6 +354,7 @@ namespace LP.WSC.Core.NotificationIntegration
                 CustomerPreferencesLogs log = new CustomerPreferencesLogs();
                 log.Request = new JavaScriptSerializer().Serialize(objMergeAccountRequest);
                 log.datetime = DateTime.Now;
+                log.AIPName = "MergeAccount";
 
                 try
                 {
@@ -429,7 +432,7 @@ namespace LP.WSC.Core.NotificationIntegration
         public bool SplitAccount(string currentEmail, string newEmail, string msisdn, bool IsParent, bool WaitResponse = false)
         {
 
-            return true;
+          
 
             using (WSCEntities db = new WSCEntities())
             {
@@ -444,6 +447,7 @@ namespace LP.WSC.Core.NotificationIntegration
                 CustomerPreferencesLogs log = new CustomerPreferencesLogs();
                 log.Request = new JavaScriptSerializer().Serialize(objSplitAccountRequest);
                 log.datetime = DateTime.Now;
+                log.AIPName = "SplitAccount";
 
                 try
                 {
@@ -521,7 +525,7 @@ namespace LP.WSC.Core.NotificationIntegration
         public bool ToParent(string email, string msisdn, bool WaitResponse = false)
         {
 
-            return true;
+           
 
             using (WSCEntities db = new WSCEntities())
             {
@@ -534,6 +538,7 @@ namespace LP.WSC.Core.NotificationIntegration
                 CustomerPreferencesLogs log = new CustomerPreferencesLogs();
                 log.Request = new JavaScriptSerializer().Serialize(objToParentRequestRequest);
                 log.datetime = DateTime.Now;
+                log.AIPName = "ToParent";
 
                 try
                 {

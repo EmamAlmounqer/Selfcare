@@ -1429,6 +1429,7 @@ namespace LP.WSC.Micro.ExternalApis
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
             using (WSCEntities db = new WSCEntities())
             {
+
                 var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.MNPInitial));
                 if (number != null)
                 {
@@ -1480,7 +1481,32 @@ namespace LP.WSC.Micro.ExternalApis
                     try
                     {
                         NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                        bool callNotification = UpdateCustomerPreferences.ToParent(number.Email, number.BookedNumber, false);
+                        bool callNotification;
+                        if (number.ProductCode == "2")
+                        {
+                            Access AccesDetails = db.Access.First(x => x.BookedNumberID == number.ID);
+                            if (AccesDetails != null)
+                            {
+                                var FatherDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == AccesDetails.RegID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary);
+                                if (FatherDetails != null)
+                                {
+                                    callNotification = UpdateCustomerPreferences.ToParent(FatherDetails.Email, number.BookedNumber, false);
+                                }
+                            }
+                            else
+                            {
+                                callNotification = UpdateCustomerPreferences.ToParent(number.Email, number.BookedNumber, false);
+                            }
+
+
+
+                        }
+                        else
+                        {
+                            callNotification = UpdateCustomerPreferences.ToParent(number.Email, number.BookedNumber, false);
+                        }
+
+
                     }
                     catch (Exception ex)
                     {
@@ -1629,7 +1655,7 @@ namespace LP.WSC.Micro.ExternalApis
                     var lstCustomerAddOns = db.UserSelectedAddOns.FirstOrDefault(p => p.RegID == number.RegId && p.ProcessID == 1 && p.StatusId == 1);
                     if (lstCustomerAddOns != null)
                     {
-                        if (lstCustomerAddOns.UserSelectedAddOnsDetails.FirstOrDefault(x =>  x.AddOn.TypeID == 3 && (x.ServesPaymentId != 0 ||  x.AddOn.Price == 0)) != null)
+                        if (lstCustomerAddOns.UserSelectedAddOnsDetails.FirstOrDefault(x => x.AddOn.TypeID == 3 && (x.ServesPaymentId != 0 || x.AddOn.Price == 0)) != null)
                         {
                             try
                             {
