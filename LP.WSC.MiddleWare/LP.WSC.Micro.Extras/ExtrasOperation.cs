@@ -177,7 +177,7 @@ namespace LP.WSC.Micro.Extras
                 else
                 {
                     List <AddOn> AddonDetails = db.AddOn.ToList();
-                    if (request.Extras.Select(x => x.Value == "ANGHAMI").FirstOrDefault())
+                    if (request.Extras.Select(x => x.Value == "ANGHAMI" || x.Value == "Anghami").FirstOrDefault())
                     {
                         eserviceType = LP.WSC.Core.POPlanServices.eServiceType.ANGHAMI;
 
@@ -214,7 +214,7 @@ namespace LP.WSC.Micro.Extras
                             db.SaveChanges();
                         }
                     }
-                    else if (request.Extras.Select(x => x.Value == "STARZPLAY").FirstOrDefault())
+                    else if (request.Extras.Select(x => x.Value == "STARZPLAY" || x.Value == "StarzPlay").FirstOrDefault())
                     {
                         eserviceType = LP.WSC.Core.POPlanServices.eServiceType.STARZPLAY;
 
