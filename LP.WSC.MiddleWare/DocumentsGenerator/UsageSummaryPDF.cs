@@ -1257,7 +1257,7 @@ namespace DocumentsGenerator
             SaveData("TestOMAN", returnDataBytes);
 
             UsageSummaryPDFResponse Response = new UsageSummaryPDFResponse();
-            Response.dataBytes = "test";
+            Response.dataBytes = returnDataBytes;
             return Response;
         }
 

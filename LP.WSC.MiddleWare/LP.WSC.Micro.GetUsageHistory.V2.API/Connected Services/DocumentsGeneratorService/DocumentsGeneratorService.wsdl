@@ -7,8 +7,6 @@
       <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/DocumentsGenerator" />
       <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentHistoryV2" />
       <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUsageHistory" />
-      <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/System.IO" />
-      <xsd:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/System" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IDocumentsGeneratorService_AccountStatementPDF_InputMessage">

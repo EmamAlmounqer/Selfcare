@@ -208,7 +208,7 @@ namespace DocumentsGenerator
     public class UsageSummaryPDFResponse
     {
         [DataMember]
-        public string dataBytes { get; set; }
+        public byte[]  dataBytes { get; set; }
     }
 
     

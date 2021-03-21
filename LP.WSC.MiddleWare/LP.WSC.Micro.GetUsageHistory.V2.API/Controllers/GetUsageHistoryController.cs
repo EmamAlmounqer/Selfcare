@@ -290,10 +290,11 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
             var dataBytes = File.ReadAllBytes(reqBook);
             var dataStream = new MemoryStream(dataBytes);
 
-            //GetUsageHistoryOperation opration = new GetUsageHistoryOperation();
-            //PDFRespose = opration.DownloadUsageSummary(MSISDN);
+            GetUsageHistoryOperation opration = new GetUsageHistoryOperation();
+            PDFRespose = opration.DownloadUsageSummary(MSISDN);
 
-            //dataStream = PDFRespose.dataBytes;
+            //var dataStream = new MemoryStream(PDFRespose.dataBytes);
+            
             return new eUsageSummary(dataStream, Request, UsageSummaryName);
 
         }

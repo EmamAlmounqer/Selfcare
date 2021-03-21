@@ -2,7 +2,6 @@
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/DocumentsGenerator" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/DocumentsGenerator" xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <xs:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentHistoryV2" />
   <xs:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUsageHistory" />
-  <xs:import schemaLocation="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/System.IO" />
   <xs:complexType name="AccountStatementData">
     <xs:sequence>
       <xs:element minOccurs="0" name="AccountNo" nillable="true" type="xs:string" />
@@ -99,7 +98,7 @@
   <xs:element name="UsageSummaryPDFDetails" nillable="true" type="tns:UsageSummaryPDFDetails" />
   <xs:complexType name="UsageSummaryPDFResponse">
     <xs:sequence>
-      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/System.IO" minOccurs="0" name="dataBytes" nillable="true" type="q5:MemoryStream" />
+      <xs:element minOccurs="0" name="dataBytes" nillable="true" type="xs:base64Binary" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="UsageSummaryPDFResponse" nillable="true" type="tns:UsageSummaryPDFResponse" />

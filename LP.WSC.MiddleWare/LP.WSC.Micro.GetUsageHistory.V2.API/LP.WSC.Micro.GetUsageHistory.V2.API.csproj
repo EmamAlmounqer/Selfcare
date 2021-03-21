@@ -388,12 +388,6 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService.wsdl" />
-    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Connected Services\DocumentsGeneratorService\DocumentsGeneratorService2.xsd">
       <SubType>Designer</SubType>
     </None>

@@ -1089,7 +1089,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.IO.MemoryStream dataBytesField;
+        private byte[] dataBytesField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -1102,7 +1102,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API.DocumentsGeneratorService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.IO.MemoryStream dataBytes {
+        public byte[] dataBytes {
             get {
                 return this.dataBytesField;
             }

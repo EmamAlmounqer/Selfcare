@@ -22,8 +22,6 @@
     <MetadataSource Address="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="DocumentsGeneratorService.xsd" MetadataType="Schema" ID="471de5a4-00ca-40a6-abcd-df5a4b44b4b2" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd6" />
-    <MetadataFile FileName="DocumentsGeneratorService1.xsd" MetadataType="Schema" ID="e938250e-1e7b-4896-a204-4b1a524174b5" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd5" />
     <MetadataFile FileName="DocumentsGeneratorService2.xsd" MetadataType="Schema" ID="a676359e-7d46-4da4-a73e-7e879d290f35" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd4" />
     <MetadataFile FileName="DocumentsGeneratorService3.xsd" MetadataType="Schema" ID="8e1bc69b-3da7-454b-a208-9a0406030697" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?xsd=xsd3" />
     <MetadataFile FileName="DocumentsGeneratorService.wsdl" MetadataType="Wsdl" ID="027818e5-fc41-428d-b1e1-b012f5c41ff0" SourceId="1" SourceUrl="http://localhost/DocumentsGeneratorService/DocumentsGeneratorService.svc?wsdl" />

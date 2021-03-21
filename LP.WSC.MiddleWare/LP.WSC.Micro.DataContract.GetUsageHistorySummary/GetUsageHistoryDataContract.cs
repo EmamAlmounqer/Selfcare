@@ -257,6 +257,6 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
     public class UsageSummaryPDFResponse
     {
         [DataMember]
-        public MemoryStream dataBytes { get; set; }
+        public byte[] dataBytes { get; set; }
     }
 }
