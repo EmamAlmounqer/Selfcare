@@ -879,8 +879,12 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                 var zoneIDsOfCountry = zones.Where(z => z.Countries.Any(y => y.CountryCodeISO3 == CountryCode)).Select(z => z.Id).ToList();
                 foreach (var _ZoneIDsOfCountry in zoneIDsOfCountry)
                 {
-                    var PlanBYZone = AllAvailablePlans.FirstOrDefault(x => x.ZoneIds.Contains(_ZoneIDsOfCountry));
-                    availablePlans.Add(PlanBYZone);
+                    List<Service> PlanBYZone = AllAvailablePlans.Where(x => x.ZoneIds.Contains(_ZoneIDsOfCountry)).ToList();
+                    foreach(var plan in PlanBYZone)
+                    {
+                        availablePlans.Add(plan);
+                    }
+                   
                 }
 
 

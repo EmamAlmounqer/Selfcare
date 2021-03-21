@@ -20,7 +20,7 @@ using LP.WSC.Micro.DataContract.GetUsageHistory;
 
 namespace DocumentsGenerator
 {
-    public class UsageSummaryPDF : SummaryPdfPageEventHelper
+    public class UsageSummaryPDF : PageEventHelper
     {
         private static List<string> _PAYG = ConfigurationManager.AppSettings["PAYGValue"]?.Split(',').ToList();
 
@@ -975,14 +975,11 @@ namespace DocumentsGenerator
             document.SetMargins(0, 0, 0, 20);
             document.SetPageSize(iTextSharp.text.PageSize.A4);
             document.Open();
-
+            OnOpenDocument(writer, document);
 
 
             if (UsageSummaryPDFData != null)
             {
-
-
-
 
                 #region ---------Fonts----------
 
@@ -1044,7 +1041,7 @@ namespace DocumentsGenerator
                 greyHead.IsBold();
                 SetGreyFontColor(greyHead);
 
-                iTextSharp.text.Font Head = new iTextSharp.text.Font(fntBold, _h2FontSize);
+                iTextSharp.text.Font Head = new iTextSharp.text.Font(fntExtraBold, _h1FontSize);
                 Head.IsBold();
                 SetFontColor(Head);
 
@@ -1054,77 +1051,213 @@ namespace DocumentsGenerator
                 iTextSharp.text.Image headerImg = iTextSharp.text.Image.GetInstance(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_headerImg));
                 headerImg.ScalePercent(50f);
                 headerImg.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                headerImg.BorderWidth = 0f;
+                headerImg.BorderWidth = 10f;
                 headerImg.SetAbsolutePosition(0, 700);
-                //headerImg.SpacingAfter = 150f;
+                headerImg.SpacingAfter = 150f;
                 //headerImg.SpacingBefore= 20f;
                 document.Add(headerImg);
 
                 #endregion ---------Header----------
 
+                PdfPTable EmptyTable = new PdfPTable(1);
+                PdfPCell EmptyLabel = new PdfPCell(new Phrase(""));
+                EmptyLabel.Colspan = 3;
+                EmptyLabel.PaddingRight = 0f;
+                EmptyLabel.VerticalAlignment = Element.ALIGN_TOP;
+                EmptyLabel.HorizontalAlignment = Element.ALIGN_RIGHT;
+                EmptyLabel.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                EmptyLabel.PaddingLeft = 40f;
+                EmptyLabel.MinimumHeight = 150f;
+                EmptyTable.AddCell(EmptyLabel);
+                EmptyTable.SpacingAfter = 0;
+                document.Add(EmptyTable);
+                #region ---------Data----------
 
+                PdfPTable DataHeadtable = new PdfPTable(2);
+                DataHeadtable.RunDirection = PdfWriter.RUN_DIRECTION_NO_BIDI;
+                DataHeadtable.SpacingBefore = 0f;
+                DataHeadtable.PaddingTop = 0f;
 
-                PdfPTable DataTBL = new PdfPTable(5);
-                PdfPCell PaymentsVatCell = new PdfPCell(new Phrase("DATA ", Head));
-                PaymentsVatCell.Colspan = 5;
-                PaymentsVatCell.PaddingLeft = 40f;
-                PaymentsVatCell.VerticalAlignment = Element.ALIGN_TOP;
-                PaymentsVatCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                PaymentsVatCell.HorizontalAlignment = Element.ALIGN_LEFT;
-                PaymentsVatCell.PaddingBottom = 10f;
-                DataTBL.AddCell(PaymentsVatCell);
+                DataHeadtable.HorizontalAlignment = 50;
+                DataHeadtable.TotalWidth = 535f;
+                DataHeadtable.LockedWidth = true;
+                float[] width = new float[] { 60f, 475f };
+                DataHeadtable.SetWidths(width);
+                AddEmptyHeaderCell(DataHeadtable, "", false, false, PdfPCell.ALIGN_CENTER);
+                AddHeaderCell(DataHeadtable, "DATA", true, false, PdfPCell.ALIGN_CENTER);
+                document.Add(DataHeadtable);
+
+                PdfPTable Datatable = new PdfPTable(5);
+                Datatable.SpacingBefore = 0f;
+                Datatable.HorizontalAlignment = 50;
+                Datatable.TotalWidth = 535f;
+                Datatable.LockedWidth = true;
+                float[] widths = new float[] { 25.4f, 50f, 50f, 50f, 50f };
+                Datatable.SetWidths(widths);
+                AddEmptyHeaderCell(Datatable, "", false, false, PdfPCell.ALIGN_CENTER);
+                AddHeaderCell(Datatable, "DataUsage", true, false, PdfPCell.ALIGN_CENTER);
+                AddHeaderCell(Datatable, "Time", true, false, PdfPCell.ALIGN_CENTER); // empty
+                AddHeaderCell(Datatable, "Duration", true, false, PdfPCell.ALIGN_CENTER);
+                AddHeaderCell(Datatable, "Price", true, false, PdfPCell.ALIGN_CENTER); //Piece
+
 
 
 
 
                 foreach (var record in UsageSummaryPDFData.Data)
                 {
-                    // DateTime cstTime = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(Convert.ToDateTime(record.Value), TimeZoneInfo.Local.Id, "Arabian Standard Time");
-                    PdfPCell DataUsage = new PdfPCell(new Phrase(record.Value.ToString(), infoFont));
-                    DataUsage.Colspan = 1;
-                    DataUsage.PaddingLeft = 60f;
-                    DataUsage.VerticalAlignment = Element.ALIGN_TOP;
-                    DataUsage.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                    DataUsage.HorizontalAlignment = Element.ALIGN_LEFT;
-                    DataTBL.AddCell(DataUsage);
 
+                    AddEmtyDetailsCell(Datatable, "", false, false, PdfPCell.ALIGN_CENTER);
+                    AddDetailsCell(Datatable, record.Value.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                    AddDetailsCell(Datatable, record.Timestamp == null ? string.Empty : record.Timestamp, true, true, PdfPCell.ALIGN_CENTER);
+                    AddDetailsCell(Datatable, record.Duration.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                    AddDetailsCell(Datatable, record.Cost.ToString(), true, true, PdfPCell.ALIGN_CENTER);
 
+                    document.Add(Datatable);
 
-
-
-
-                    PdfPCell Time = new PdfPCell(new Phrase(Convert.ToDateTime(record.Timestamp).ToString(), infoFont));
-                    Time.Colspan = 3;
-                    Time.PaddingLeft = 5f;
-                    Time.VerticalAlignment = Element.ALIGN_TOP;
-                    Time.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                    Time.HorizontalAlignment = Element.ALIGN_LEFT;
-                    DataTBL.AddCell(Time);
-
-                    PdfPCell Duration = new PdfPCell(new Phrase(record.Duration.ToString(), infoFont));
-                    Duration.Colspan = 1;
-                    Duration.PaddingRight = 5f;
-                    Duration.VerticalAlignment = Element.ALIGN_TOP;
-                    Duration.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                    Duration.HorizontalAlignment = Element.ALIGN_RIGHT;
-                    DataTBL.AddCell(Duration);
-
-                    PdfPCell Price = new PdfPCell(new Phrase(record.Cost.ToString(), infoFont));
-                    Price.Colspan = 1;
-                    Price.PaddingRight = 5f;
-                    Price.VerticalAlignment = Element.ALIGN_TOP;
-                    Price.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                    Price.HorizontalAlignment = Element.ALIGN_RIGHT;
-                    DataTBL.AddCell(Price);
 
                 }
 
 
 
+
+                #endregion ---------Data----------
+
+                PdfPTable EmptyTable1 = new PdfPTable(1);
+                PdfPCell EmptyLabel1 = new PdfPCell(new Phrase(""));
+                EmptyLabel1.Colspan = 1;
+                EmptyLabel1.PaddingRight = 0f;
+                EmptyLabel1.VerticalAlignment = Element.ALIGN_TOP;
+                EmptyLabel1.HorizontalAlignment = Element.ALIGN_RIGHT;
+                EmptyLabel1.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                EmptyLabel1.PaddingLeft = 0f;
+                EmptyLabel1.MinimumHeight = -1200f;
+                EmptyTable1.AddCell(EmptyLabel);
+                EmptyTable1.SpacingAfter = -120;
+                document.Add(EmptyTable1);
+
+
+                #region ---------CALLS (LOCAL & INTERNATIONAL)----------
+
+                PdfPTable CALLSHeadtable = new PdfPTable(2);
+                CALLSHeadtable.RunDirection = PdfWriter.RUN_DIRECTION_NO_BIDI;
+                CALLSHeadtable.SpacingBefore = 0f;
+                CALLSHeadtable.PaddingTop = 0f;
+
+                CALLSHeadtable.HorizontalAlignment = 50;
+                CALLSHeadtable.TotalWidth = 535f;
+                CALLSHeadtable.LockedWidth = true;
+                float[] CALLSwidth = new float[] { 60f, 475f };
+                CALLSHeadtable.SetWidths(CALLSwidth);
+                AddEmptyHeaderCell(CALLSHeadtable, "", false, false, PdfPCell.ALIGN_CENTER);
+                AddHeaderCell(CALLSHeadtable, "CALLS (LOCAL & INTERNATIONAL)", true, false, PdfPCell.ALIGN_CENTER);
+                document.Add(CALLSHeadtable);
+
+                PdfPTable Callstable = new PdfPTable(5);
+                Callstable.SpacingBefore = 0f;
+                Callstable.HorizontalAlignment = 50;
+                Callstable.TotalWidth = 535f;
+                Callstable.LockedWidth = true;
+                float[] CALLSwidths = new float[] { 25.4f, 50f, 50f, 50f, 50f };
+                Callstable.SetWidths(CALLSwidths);
+                AddEmptyHeaderCell(Callstable, "", false, false, PdfPCell.ALIGN_CENTER);
+                AddHeaderCell(Callstable, "Phone Number", true, false, PdfPCell.ALIGN_CENTER);
+                AddHeaderCell(Callstable, "Time", true, false, PdfPCell.ALIGN_CENTER); // empty
+                AddHeaderCell(Callstable, "Duration", true, false, PdfPCell.ALIGN_CENTER);
+                AddHeaderCell(Callstable, "Price", true, false, PdfPCell.ALIGN_CENTER); //Piece
+
+
+
+
+
+
+
+
+                foreach (var record in UsageSummaryPDFData.Calls)
+                {
+                    AddEmtyDetailsCell(Callstable, "", false, false, PdfPCell.ALIGN_CENTER);
+                    AddDetailsCell(Callstable, record.Source.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                    AddDetailsCell(Callstable, record.Timestamp == null ? string.Empty : record.Timestamp, true, true, PdfPCell.ALIGN_CENTER);
+                    AddDetailsCell(Callstable, record.Duration.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                    AddDetailsCell(Callstable, record.Cost.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+
+                }
+
+                document.Add(Callstable);
+                #endregion ---------CALLS (LOCAL & INTERNATIONAL)----------
+
+
+                PdfPTable EmptyTable2 = new PdfPTable(1);
+                PdfPCell EmptyLabel2 = new PdfPCell(new Phrase(""));
+                EmptyLabel2.Colspan = 1;
+                EmptyLabel2.PaddingRight = 0f;
+                EmptyLabel2.VerticalAlignment = Element.ALIGN_TOP;
+                EmptyLabel2.HorizontalAlignment = Element.ALIGN_RIGHT;
+                EmptyLabel2.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                EmptyLabel2.PaddingLeft = 40f;
+                EmptyLabel2.MinimumHeight = -1200f;
+                EmptyTable2.AddCell(EmptyLabel);
+                EmptyTable2.SpacingAfter = -120;
+                document.Add(EmptyTable2);
+
+
+
+                #region ---------SMS----------
+
+
+                PdfPTable SMSSHeadtable = new PdfPTable(2);
+                SMSSHeadtable.RunDirection = PdfWriter.RUN_DIRECTION_NO_BIDI;
+                SMSSHeadtable.SpacingBefore = 0f;
+                SMSSHeadtable.PaddingTop = 0f;
+
+                SMSSHeadtable.HorizontalAlignment = 50;
+                SMSSHeadtable.TotalWidth = 535f;
+                SMSSHeadtable.LockedWidth = true;
+                float[] SMSSwidth = new float[] { 60f, 475f };
+                SMSSHeadtable.SetWidths(CALLSwidth);
+                AddEmptyHeaderCell(SMSSHeadtable, "", false, false, PdfPCell.ALIGN_CENTER);
+                AddHeaderCell(SMSSHeadtable, "SMS", true, false, PdfPCell.ALIGN_CENTER);
+                document.Add(SMSSHeadtable);
+
+                PdfPTable SMSstable = new PdfPTable(4);
+                SMSstable.SpacingBefore = 0f;
+                SMSstable.HorizontalAlignment = 50;
+                SMSstable.TotalWidth = 535f;
+                SMSstable.LockedWidth = true;
+                float[] SMSwidths = new float[] { 22.6f, 60f, 60f, 60f};
+                SMSstable.SetWidths(SMSwidths);
+                AddEmptyHeaderCell(SMSstable, "", false, false, PdfPCell.ALIGN_CENTER);
+                AddHeaderCell(SMSstable, "Phone Number", true, false, PdfPCell.ALIGN_CENTER);
+                AddHeaderCell(SMSstable, "Time", true, false, PdfPCell.ALIGN_CENTER); // empty
+                AddHeaderCell(SMSstable, "Price", true, false, PdfPCell.ALIGN_CENTER); //Piece
+
+
+
+
+
+                foreach (var record in UsageSummaryPDFData.SMS)
+                {
+
+                    AddEmtyDetailsCell(SMSstable, "", false, false, PdfPCell.ALIGN_CENTER);
+                    AddDetailsCell(SMSstable, record.Source.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+                    AddDetailsCell(SMSstable, record.Timestamp == null ? string.Empty : record.Timestamp, true, true, PdfPCell.ALIGN_CENTER);
+                    AddDetailsCell(SMSstable, record.Cost.ToString(), true, true, PdfPCell.ALIGN_CENTER);
+
+
+
+                }
+                document.Add(SMSstable);
+                #endregion ---------CALLS (LOCAL & INTERNATIONAL)----------
+                OnEndPage(writer, document);
             }
+            document.Close();
+            byte[] returnDataBytes = memory.ToArray();
+            returnData = new MemoryStream(returnDataBytes);
+
+            SaveData("TestOMAN", returnDataBytes);
 
             UsageSummaryPDFResponse Response = new UsageSummaryPDFResponse();
-            Response.dataBytes = new MemoryStream();
+            Response.dataBytes = "test";
             return Response;
         }
 
@@ -1184,6 +1317,93 @@ namespace DocumentsGenerator
             return true;
         }
 
+        public static void AddHeaderCell(PdfPTable table, string text, bool topBorder, bool bottomBorder, int horizontalAlignment)
+        {
+            BaseFont fntBold = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, _boldFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+            iTextSharp.text.Font greyHead = new iTextSharp.text.Font(fntBold, _h2FontSize);
+            PdfPCell cell = new PdfPCell(new Phrase(text, greyHead));
+
+            cell.VerticalAlignment = PdfPCell.ALIGN_CENTER;
+            cell.Border = iTextSharp.text.Rectangle.RECTANGLE;
+            if (topBorder)
+            {
+                cell.BorderWidthTop = 0.5f;
+            }
+            if (bottomBorder)
+            {
+                cell.BorderWidthBottom = 0.5f;
+            }
+
+            cell.HorizontalAlignment = horizontalAlignment;
+
+            table.AddCell(cell);
+        }
+
+        public static void AddEmptyHeaderCell(PdfPTable table, string text, bool topBorder, bool bottomBorder, int horizontalAlignment)
+        {
+            BaseFont fntBold = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, _boldFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+            iTextSharp.text.Font greyHead = new iTextSharp.text.Font(fntBold, _h2FontSize);
+            PdfPCell cell = new PdfPCell(new Phrase(text, greyHead));
+
+            cell.VerticalAlignment = PdfPCell.ALIGN_CENTER;
+            cell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+            if (topBorder)
+            {
+                cell.BorderWidthTop = 0.5f;
+            }
+            if (bottomBorder)
+            {
+                cell.BorderWidthBottom = 0.5f;
+            }
+
+            cell.HorizontalAlignment = horizontalAlignment;
+
+            table.AddCell(cell);
+        }
+
+        private static void AddDetailsCell(PdfPTable table, string text, bool topBorder, bool bottomBorder, int horizontalAlignment)
+        {
+            BaseFont fntLight = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_lightFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+            iTextSharp.text.Font infoFont = new iTextSharp.text.Font(fntLight, 12);
+            PdfPCell cell = new PdfPCell(new Phrase(text, infoFont));
+            cell.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+            cell.VerticalAlignment = PdfPCell.ALIGN_MIDDLE;
+            cell.Border = iTextSharp.text.Rectangle.RECTANGLE;
+            if (topBorder)
+            {
+                cell.BorderWidthTop = 0.5f;
+            }
+            if (bottomBorder)
+            {
+                cell.BorderWidthBottom = 0.5f;
+            }
+            cell.HorizontalAlignment = horizontalAlignment;
+
+            table.AddCell(cell);
+
+        }
+
+        private static void AddEmtyDetailsCell(PdfPTable table, string text, bool topBorder, bool bottomBorder, int horizontalAlignment)
+        {
+            BaseFont fntLight = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_lightFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+            iTextSharp.text.Font infoFont = new iTextSharp.text.Font(fntLight, 12);
+            PdfPCell cell = new PdfPCell(new Phrase(text, infoFont));
+            cell.HorizontalAlignment = PdfPCell.ALIGN_CENTER;
+            cell.VerticalAlignment = PdfPCell.ALIGN_MIDDLE;
+            cell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+            if (topBorder)
+            {
+                cell.BorderWidthTop = 0.5f;
+            }
+            if (bottomBorder)
+            {
+                cell.BorderWidthBottom = 0.5f;
+            }
+            cell.HorizontalAlignment = horizontalAlignment;
+
+            table.AddCell(cell);
+
+        }
     }
 
     public class SummaryPdfPageEventHelper : PdfPageEventHelper
