@@ -587,6 +587,7 @@ namespace LP.WSC.Core.General
                 {
                     WSCSessionData WSCseD = new WSCSessionData();
 
+
                     WSCseD.APIKey = dic.Id;
 
                     WSCseD.APIValue = dic.value;
