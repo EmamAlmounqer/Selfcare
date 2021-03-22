@@ -324,7 +324,7 @@ namespace LP.WSC.Micro.Extras
                         }
                     }
                     decimal rechargeValue = 0m;
-                    lstCustomerAddOns.ForEach(p => p.UserSelectedAddOnsDetails.ToList().ForEach(d => selection.Extras.Add(new Extra() { Type = d.AddOn.AddOnType.Name, Value = ( d.AddOn.TypeID == 3) ? (d.AddOn.ServiceTypeName== "StarzPlayTrial"|| d.AddOn.ServiceTypeName == "StarzPlayPaid") ? "StarzPlay": "Anghami" : d.Value, Price = (d.AddOn.Price == 0 && decimal.TryParse(d.Value, out rechargeValue) ? rechargeValue : d.AddOn.Price), DaysOfTrailLeft = durationInDays, Ispaid = (d.ServesPaymentId == 0 && d.AddOn.Price != 0) ? false : (d.AddOn.Price == 0) ? true : checkPaymentStatus(d.ServesPaymentId ?? 0) })));
+                    lstCustomerAddOns.ForEach(p => p.UserSelectedAddOnsDetails.ToList().ForEach(d => selection.Extras.Add(new Extra() { Type = d.AddOn.AddOnType.Name, Value = ( d.AddOn.TypeID == 3) ? (d.AddOn.ServiceTypeName== "StarzPlayTrial"|| d.AddOn.ServiceTypeName == "StarzPlayPaid") ? "STARZPLAY" : "ANGHAMI" : d.Value, Price = (d.AddOn.Price == 0 && decimal.TryParse(d.Value, out rechargeValue) ? rechargeValue : d.AddOn.Price), DaysOfTrailLeft = durationInDays, Ispaid = (d.ServesPaymentId == 0 && d.AddOn.Price != 0) ? false : (d.AddOn.Price == 0) ? true : checkPaymentStatus(d.ServesPaymentId ?? 0) })));
                 }
             }
 
@@ -393,7 +393,7 @@ namespace LP.WSC.Micro.Extras
                             }
 
                             decimal rechargeValue = 0m;
-                            _objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = (p.AddOn.TypeID == 3) ? (p.AddOn.ServiceTypeName == "StarzPlayTrial" || p.AddOn.ServiceTypeName == "StarzPlayPaid") ? "StarzPlay" : "Anghami" : p.Value, Price = (p.AddOn.Price == 0 && decimal.TryParse(p.Value, out rechargeValue ) && p.AddOn.ServiceTypeName == null ? rechargeValue : p.AddOn.Price), Ispaid = (p.ServesPaymentId == 0 && p.AddOn.Price != 0) ? false : (p.AddOn.Price == 0) ? true : checkPaymentStatus(p.ServesPaymentId ?? 0),DaysOfTrailLeft= durationInDays }));
+                            _objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = (p.AddOn.TypeID == 3) ? (p.AddOn.ServiceTypeName == "StarzPlayTrial" || p.AddOn.ServiceTypeName == "StarzPlayPaid") ? "STARZPLAY" : "ANGHAMI" : p.Value, Price = (p.AddOn.Price == 0 && decimal.TryParse(p.Value, out rechargeValue ) && p.AddOn.ServiceTypeName == null ? rechargeValue : p.AddOn.Price), Ispaid = (p.ServesPaymentId == 0 && p.AddOn.Price != 0) ? false : (p.AddOn.Price == 0) ? true : checkPaymentStatus(p.ServesPaymentId ?? 0),DaysOfTrailLeft= durationInDays }));
 
 
                             var priceBaseAddOnsPrice = 0; //objSingupAddOns.UserSelec0edAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);

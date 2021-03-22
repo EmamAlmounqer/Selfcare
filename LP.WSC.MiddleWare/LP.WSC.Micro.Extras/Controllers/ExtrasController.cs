@@ -294,6 +294,7 @@ namespace LP.WSC.Micro.Extras.Controllers
 
         }
 
+
         /// <summary>
         /// Get the summary of the customer selected extras, including payment details
         /// </summary>
