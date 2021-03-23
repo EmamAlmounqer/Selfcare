@@ -103,12 +103,13 @@ namespace LP.WSC.Core.SessionsManagement
                 //if (filterContext.Request.Headers.Contains("Content-Type"))
                 //    if (filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Content-Type").Value.ToString().ToUpper().Contains("XML"))
                 //    {
-                //        ClientContext.ContantType(ContantType.Xml);
+                //        ClientContext.ContantType(ContantType.);
                 //    }
                 //    else
                 //    {
-                ClientContext.ContantType(ContantType.Json);
-                //}
+                
+                        ClientContext.ContantType(ContantType.Json);
+                    //}
 
                 //WebOperationContext context = WebOperationContext.Current;
                 //if (context != null)
@@ -142,6 +143,7 @@ namespace LP.WSC.Core.SessionsManagement
 
         public override void OnActionExecuted(HttpActionExecutedContext filterContext)
         {
+
             var MethodName = filterContext.Request.RequestUri.Segments[filterContext.Request.RequestUri.Segments.Length - 1];
             var ControllerName = string.Empty;
             try
@@ -152,6 +154,10 @@ namespace LP.WSC.Core.SessionsManagement
             { }
 
             AfterCall(MethodName, ControllerName);
+
+
+
+
             //ClientContext.ClearSession(HttpClientContext.Get("APISessionId")?.ToString());
             //CallContext.FreeNamedDataSlot("apisessionid");
             //CallContext.FreeNamedDataSlot("IsSuccess");
@@ -187,8 +193,11 @@ namespace LP.WSC.Core.SessionsManagement
 
             if (!filterContext.Request.Headers.Contains("Sectokn"))
             {
+
                 HttpClientContext.Add("APISessionId", "Unauthorized");
                 return new object();
+
+
             }
             else
             {
@@ -240,6 +249,7 @@ namespace LP.WSC.Core.SessionsManagement
             }
 
             if (((MethodName.ToLower() == "addhomenotification" || MethodName.ToLower() == "checkemailverification") && HttpClientContext.Get("Virgin-Device-Id") != "NotificationEngine"))
+
             {
                 HttpClientContext.Add("APISessionId", "Unauthorized");
             }
@@ -256,9 +266,11 @@ namespace LP.WSC.Core.SessionsManagement
             }
             if (!filterContext.Request.Headers.Contains("Userip"))
             {
+
                 HttpClientContext.Add("UserIP", "Unauthorized");
                 ClientContext.InvokedMethodName(operationName);
                 return new object();
+
             }
             else
             {

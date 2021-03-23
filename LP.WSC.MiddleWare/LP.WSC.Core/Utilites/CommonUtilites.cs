@@ -2140,7 +2140,7 @@ namespace LP.WSC.Core.Utilites
 
                             case (int)FlowStatusFlags.AbsherNeeded:
 
-                                if (!db.AbsherDetails.Any(p => p.RegID == RegId && p.IsValid == true && p.Token != null && p.ExpiryTime > DateTime.Now))
+                                if (!db.AbsherDetails.Any(p => p.RegID == RegId && p.IsValid == true && p.Token != null && p.ExpiryTime > DateTime.Now) && user.CustomerEligibililty.IsEligibleForAbsher == true)
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);

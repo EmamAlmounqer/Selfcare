@@ -458,7 +458,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                 using (IntCreditTransferService.ICTClient client = new IntCreditTransferService.ICTClient())
                 {
-                  int  clientResult = client.GetDenominations(senderMSISDN, out products);
+                    int clientResult = client.GetDenominations(senderMSISDN, out products);
                     if (clientResult == 0 && products != null)
                     {
                         HttpClientContext.Add("ResponseCode", "Failed");
@@ -553,6 +553,8 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
         public submitInternatiolDenomination submitInternatiolDenomination(string senderMSISDN, string destinationMSISDN, int destinationAmount, double localTransferValue, string OTP)
         {
+            string destCurrency = "";
+            LP.WSC.Micro.CreditTransfer.V2.API.IntCreditTransferService.product[] products;
             submitInternatiolDenomination results = new DataContract.CreditTransfer.V2.submitInternatiolDenomination();
             int regId = 0;
             AccountData accountData = null;
@@ -592,10 +594,15 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                 using (IntCreditTransferService.ICTClient client = new IntCreditTransferService.ICTClient())
                 {
+                    int clientResult = client.GetDenominations(destinationMSISDN, out products);
+                    if (clientResult == 0 && products != null)
+                    {
+                        destCurrency = products.FirstOrDefault().destCurrency;
+                    }
 
                     string denomination = destinationAmount.ToString();
                     string localvalue = localTransferValue.ToString();
-                    int result = client.Transfer(senderMSISDN, destinationMSISDN, denomination, localvalue,"SAR");
+                    int result = client.Transfer(senderMSISDN, destinationMSISDN, denomination, localvalue, destCurrency);
 
 
                     if (result != 0)
