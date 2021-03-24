@@ -52,6 +52,18 @@
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.0.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
+    <Reference Include="Genesys.Extensions.Full, Version=4.18.11.0, Culture=neutral, PublicKeyToken=d7d438e664f27f82, processorArchitecture=MSIL">
+      <HintPath>..\packages\Genesys.Extensions.Full.4.18.19186.1\lib\net46\Genesys.Extensions.Full.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesys.Extensions.Portable, Version=4.18.5.0, Culture=neutral, PublicKeyToken=d7d438e664f27f82, processorArchitecture=MSIL">
+      <HintPath>..\packages\Genesys.Extensions.Portable.4.18.5.200141\lib\net46\Genesys.Extensions.Portable.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesys.Extras.Full, Version=4.18.11.0, Culture=neutral, PublicKeyToken=d7d438e664f27f82, processorArchitecture=MSIL">
+      <HintPath>..\packages\Genesys.Extensions.Full.4.18.19186.1\lib\net46\Genesys.Extras.Full.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesys.Extras.Portable, Version=4.18.5.0, Culture=neutral, PublicKeyToken=d7d438e664f27f82, processorArchitecture=MSIL">
+      <HintPath>..\packages\Genesys.Extensions.Portable.4.18.5.200141\lib\net46\Genesys.Extras.Portable.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.AI.Web, Version=2.7.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\External\Microsoft.AI.Web.dll</HintPath>
@@ -218,6 +230,9 @@
       <Project>{A0104B74-C03A-458B-85B3-D5C7F20CDB53}</Project>
       <Name>LP.WSC.Micro.DataContract.InAppChat</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

@@ -8,6 +8,8 @@ using System.ServiceModel;
 using System.Web.Http;
 using LP.WSC.Micro.DataContract.InAppChat;
 using VMSA.Common.AuditLog;
+using Genesyslab.Configuration;
+
 
 namespace LP.WSC.Micro.InAppChat.API.Controllers
 {
