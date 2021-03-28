@@ -64,6 +64,78 @@
     <Reference Include="Genesys.Extras.Portable, Version=4.18.5.0, Culture=neutral, PublicKeyToken=d7d438e664f27f82, processorArchitecture=MSIL">
       <HintPath>..\packages\Genesys.Extensions.Portable.4.18.5.200141\lib\net46\Genesys.Extras.Portable.dll</HintPath>
     </Reference>
+    <Reference Include="Genesyslab.Core">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.ApplicationBlocks.Commons">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.ApplicationBlocks.Commons.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.ApplicationBlocks.Commons.Broker">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.ApplicationBlocks.Commons.Broker.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.ApplicationBlocks.Commons.Protocols">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.ApplicationBlocks.Commons.Protocols.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.ApplicationBlocks.ConfigurationObjectModel">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.ApplicationBlocks.ConfigurationObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.ApplicationBlocks.WarmStandby">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.ApplicationBlocks.WarmStandby.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.AppTemplate">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.AppTemplate.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.Commons">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.Commons.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.Commons.Collections">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.Commons.Collections.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.Commons.Collections.Binding">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.Commons.Collections.Binding.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.Commons.Connection">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.Commons.Connection.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.Commons.Protocols">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.Commons.Protocols.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.Configuration.Protocols">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.Configuration.Protocols.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.Contacts.Protocols">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.Contacts.Protocols.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.Json">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.Logging">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.Logging.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.Management.Protocols">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.Management.Protocols.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.OpenMedia.Protocols">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.OpenMedia.Protocols.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.Outbound.Protocols">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.Outbound.Protocols.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.Reporting.Protocols">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.Reporting.Protocols.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.Routing.Protocols">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.Routing.Protocols.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.Voice.Protocols">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.Voice.Protocols.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.WebMedia.Protocols">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.WebMedia.Protocols.dll</HintPath>
+    </Reference>
+    <Reference Include="Genesyslab.Platform.WebMedia.Protocols.EspEmail">
+      <HintPath>C:\Program Files\GCTI\Platform SDK for .NET 8.5\Bin\Genesyslab.Platform.WebMedia.Protocols.EspEmail.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.AI.Web, Version=2.7.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\External\Microsoft.AI.Web.dll</HintPath>

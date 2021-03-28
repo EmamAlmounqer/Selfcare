@@ -27,7 +27,7 @@ namespace LP.WSC.Micro.DataContract.InAppChat
         [DataMember]
         public string secureKey { get; set; }
         [DataMember]
-        public string alias { get; set; } 
+        public string alias { get; set; }
 
     }
 
@@ -120,10 +120,10 @@ namespace LP.WSC.Micro.DataContract.InAppChat
     }
     [Serializable]
     [DataContract]
-    public class DisconnectResponse: ReturnResponse
+    public class DisconnectResponse : ReturnResponse
     {
         [DataMember]
-        public List<Message> messages{ get; set; }
+        public List<Message> messages { get; set; }
         [DataMember]
         public bool? chatEnded { get; set; }
         [DataMember]
@@ -136,11 +136,27 @@ namespace LP.WSC.Micro.DataContract.InAppChat
         public string userId { get; set; }
     }
 
+    [Serializable]
+    [DataContract]
+    public class State
+    {
+        [DataMember]
+        public string Objects { get; set; }
+        [DataMember]
+        public string Category { get; set; }
+
+        [DataMember]
+        public string MainMask { get; set; }
+        [DataMember]
+        public string Subject { get; set; }
+
+    }
+
     public enum TranscriptPosition
     {
         noMessages = 0,
-        allMessage=1,
-        allMessagesStartingFrom2ndMessage=2
+        allMessage = 1,
+        allMessagesStartingFrom2ndMessage = 2
     }
 
 }
