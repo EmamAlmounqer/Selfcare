@@ -3979,198 +3979,56 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        //public PaymentbooleanResult PaymentTool(string PaymentId)
-        //{
-        //    var outParam = new Dictionary<string, object>();
-        //    var param = new Dictionary<string, object>
-        //    {
-        //    };
+        public booleanResult DeleteActiveNumber(string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {
+            { "MSISDN", MSISDN } };
+            booleanResult returnParam = new booleanResult();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    ExternalApisOperation opration = new ExternalApisOperation();
+                    returnParam = opration.DeleteActiveNumber(MSISDN);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "DeleteActiveNumber");
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
 
-        //    PaymentbooleanResult returnParam = new PaymentbooleanResult();
-        //    using (Audit audit = new Audit(param, () => returnParam))
-        //    {
-        //        try
-        //        {
-        //            ExternalApisOperation opration = new ExternalApisOperation();
-        //            returnParam = opration.PaymentTool(PaymentId);
-        //            outParam.Add("returnParam", returnParam);
-        //            audit.NotifyOutputParameters(outParam, "", "PaymentTool");
-        //            return returnParam;
-        //        }
-        //        catch (FaultException ex)
-        //        {
-        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-        //            return returnParam;
-        //        }
-        //        catch (SessionTimeOutException stoe)
-        //        {
-        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-        //            return returnParam;
-        //        }
-        //        catch (UnAuthorizedException e)
-        //        {
-        //            LP.WSC.Core.Logs.Logs.Error(e, null);
-        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-        //            return returnParam;
-        //        }
-        //        catch (LoginIdExpireException)
-        //        {
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-        //            return returnParam;
-        //        }
-        //        catch (Exception ex)
-        //        {
-        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
 
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-        //            return returnParam;
-        //        }
-        //    }
-        //}
-        //public AddpaymentResult AddPaymentTool(string  PaymentTransactionids)
-        //{
-        //    var outParam = new Dictionary<string, object>();
-        //    var param = new Dictionary<string, object>
-        //    {
-        //    };
-
-        //    AddpaymentResult returnParam = new AddpaymentResult();
-        //    using (Audit audit = new Audit(param, () => returnParam))
-        //    {
-        //        try
-        //        {
-        //            ExternalApisOperation opration = new ExternalApisOperation();
-        //            returnParam = opration.AddPaymentTool(PaymentTransactionids);
-        //            outParam.Add("returnParam", returnParam);
-        //            audit.NotifyOutputParameters(outParam, "", "PaymentTool");
-        //            return returnParam;
-        //        }
-        //        catch (FaultException ex)
-        //        {
-        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-        //            return returnParam;
-        //        }
-        //        catch (SessionTimeOutException stoe)
-        //        {
-        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-        //            return returnParam;
-        //        }
-        //        catch (UnAuthorizedException e)
-        //        {
-        //            LP.WSC.Core.Logs.Logs.Error(e, null);
-        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-        //            return returnParam;
-        //        }
-        //        catch (LoginIdExpireException)
-        //        {
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-        //            return returnParam;
-        //        }
-        //        catch (Exception ex)
-        //        {
-        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
-
-        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-        //            return returnParam;
-        //        }
-        //    }
-        //}
-
-
-        //    public  bool ConfirmOneTimeRecharge(int paymentTransactionId, string orderID, ePaymentStatus status, out int responseCode)
-        //    {
-        //        var outParam = new Dictionary<string, object>();
-        //        var param = new Dictionary<string, object> {
-        //        { "email", paymentTransactionId }};
-
-        //        bool returnParam = false;
-        //        int responseCode1;
-        //        using (Audit audit = new Audit(param, () => returnParam))
-        //        {
-        //            try
-        //            {
-
-        //                returnParam = ExternalApisOperation.ConfirmOneTimeRecharge(paymentTransactionId, orderID, status, out responseCode1);
-        //                outParam.Add("returnParam", returnParam);
-        //                audit.NotifyOutputParameters(outParam, "", "GetDevicePropertyByEmail");
-        //                responseCode = responseCode1;
-        //                return returnParam;
-        //            }
-        //            catch
-        //            {
-        //                responseCode = 1;
-        //                return returnParam;
-        //            }
-
-        //        }
-        //    }
-
-
-        //    public bool _ConfirmPayfortPayment(int paymentTransactionID, string cardid, string orderId, ePaymentStatus status, string callBackData, int DeliveryCount, out int responseCode)
-        //    {
-        //        bool result = false;
-        //        responseCode = 1;
-        //        //NumberBooking numberBookingObj = new NumberBooking();
-        //        //RegisterCCWVerify registerCCWVerify = new RegisterCCWVerify();
-        //        //RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance();
-        //        //ChangeNumber changenumber = new ChangeNumber();
-        //        //ConfirmDelivery confirmdelivery = new ConfirmDelivery();
-
-        //        var paymentTransaction = GetPaymentById(paymentTransactionID);
-        //        switch (paymentTransaction.ServiceId)
-        //        {
-        //            case (int)LP.WSC.Core.Utilites.Services.BookingNumber:
-        //            //   result = numberBookingObj.ConfirmCommitReservationPaymentCallBack(paymentTransactionID, orderId, status, out responseCode);
-        //                  break;
-        //            case (int)LP.WSC.Core.Utilites.Services.VerifyCC:
-        //                //result = registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(paymentTransactionID, orderId, status, out responseCode);
-        //                break;
-        //            case (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment:
-        //                //result = registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(paymentTransactionID, orderId, status, out responseCode);
-        //                break;
-        //            case (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge:
-        //            case (int)LP.WSC.Core.Utilites.Services.TopUp:
-        //            case (int)LP.WSC.Core.Utilites.Services.QuickRecharge:
-        //                if (bool.Parse(System.Configuration.ConfigurationManager.AppSettings["IgnorefirstRechargeCall"]) && DeliveryCount <= 1)
-        //                {
-        //                    result = false;
-        //                }
-        //                else
-        //                {
-
-        //                    result = ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode);
-        //                }
-        //                break;
-        //            //case (int)LP.WSC.Core.Utilites.Services.CancellationDeliveryFees:
-        //            //    result = confirmdelivery.ConfirmCancelDeliveryOnlinePaymentCallBack(paymentTransactionID, orderId, status, callBackData, out responseCode);
-        //            //    break;
-        //            //case (int)LP.WSC.Core.Utilites.Services.NumbeChangeFee:
-        //            //    result = changenumber.ConfirmChangeNumberOnlinePaymentCallBack(paymentTransactionID, orderId, status, out responseCode);
-        //            //    break;
-        //            //case (int)LP.WSC.Core.Utilites.Services.VerifyCCWithRecharge:
-        //            //    result = registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(paymentTransactionID, orderId, status, out responseCode);
-        //            //    result = rechargeaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode);
-        //            //    break;
-
-
-
-        //        }
-        //        return result;
-        //    }
-
-        //    public ServicePayment GetPaymentById(int PaymentTransactionId)
-        //    {
-        //        using (WSCEntities db = new WSCEntities())
-        //        {
-        //            var ServicePayment = db.ServicePayment.FirstOrDefault(pt => pt.PaymentTransactionId == PaymentTransactionId);
-
-        //            return ServicePayment;
-        //        }
-        //    }
-        //}
+      
     }
 }

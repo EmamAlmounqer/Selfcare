@@ -397,6 +397,9 @@ namespace LP.WSC.Micro.PasswordManagement.API
 
         internal ResponseResult ValidateVerificationCode(string code, string MSISDNOrEmail)
         {
+            VerificationOTP verficationTblOTP = null;
+            bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
+            string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
             bool IsEmail = false;
             ResponseResult responseResult = new ResponseResult();
             string email = null;
@@ -421,18 +424,26 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         {
 
                             VerificationOTP ValidateOTP = db.VerificationOTP.FirstOrDefault(x => x.MSISDN == MSISDNOrEmail && x.Code == code);
-                            if (ValidateOTP != null)
+                            if (ValidateOTP != null )
                             {
-                                if (ValidateOTP.ExpiryDate > DateTime.Now && ValidateOTP.Status == 1)
+                               
+                                if (  ValidateOTP.ExpiryDate > DateTime.Now && ValidateOTP.Status == 1)
                                 {
                                     HttpClientContext.Add("ResponseCode", "8");
                                     return (new ValidationMsg())[ResponseCode.Success].Result;
                                 }
+                                
                                 else
                                 {
                                     return (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
                                 }
 
+                            }
+                            else if( allowTestOTP && TestOTP == code)
+                            {
+
+                                HttpClientContext.Add("ResponseCode", "8");
+                                return (new ValidationMsg())[ResponseCode.Success].Result;
                             }
                             else { return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result; }
 
@@ -452,9 +463,9 @@ namespace LP.WSC.Micro.PasswordManagement.API
 
             using (var db = new WSCEntities())
             {
-                VerificationOTP verficationTblOTP = null;
-                bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
-                string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
+                //VerificationOTP verficationTblOTP = null;
+                //bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
+                //string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
 
                 var verficationTbl = db.Verification.OrderByDescending(z => z.CodeDateTime).FirstOrDefault(x => x.Registration.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && x.Code == code);
                 if (verficationTbl == null)
@@ -522,8 +533,12 @@ namespace LP.WSC.Micro.PasswordManagement.API
                 else if (allowTestOTP && TestOTP == code)
                 {
                     Registration reg = db.Registration.FirstOrDefault(p => p.Email == email);
-                    reg.IsEmailVerified = true;
-                    db.SaveChanges();
+                    if(reg!=null)
+                    {
+                        reg.IsEmailVerified = true;
+                        db.SaveChanges();
+                    }
+                    
                     HttpClientContext.Add("ResponseCode", "8");
                     return (new ValidationMsg())[ResponseCode.Success].Result;
 

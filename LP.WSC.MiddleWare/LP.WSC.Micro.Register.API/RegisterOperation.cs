@@ -396,21 +396,12 @@ namespace LP.WSC.Micro.Register.API
                 {
 
                     regUsingDeviceID = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
-                    //AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
-                    //if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
-                    //{
-                    //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
-                    //    result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
-                    //    return result;
-                    //}
-                    //reg = db.Registration.FirstOrDefault(p => p.DeviceId ==                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              && p.Email.Trim() == "");
-                    //if (reg == null)
-                    //{
+                  
                     if (!MSISDN.StartsWith(COUNTRY_CODE))
                     {
                         MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                     }
-                    //check verificatioon otp
+                  
                     bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
                     string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
                     VerificationOTP verficationOTPTbl = db.VerificationOTP.Where(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now).FirstOrDefault();
@@ -550,17 +541,7 @@ namespace LP.WSC.Micro.Register.API
                         return result;
                     }
 
-                    //if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
-                    //{
-                    //    reg.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
-                    //    reg.CustomerID = AddCusomer.Data.ContactId = AddCusomer.Data.ContactId;
-                    //}
-                    //else
-                    //{
-                    //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
-                    //    result.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
-                    //    return result;
-                    //}
+                   
 
                 }
                 catch (Exception ex)
@@ -611,6 +592,8 @@ namespace LP.WSC.Micro.Register.API
             result = validationMsg[ResponseCode.Success].Result;
             return result;
         }
+
+        
 
 
         //public ResponseResult SendOTPCodeToMSISDN(string MSISDN)

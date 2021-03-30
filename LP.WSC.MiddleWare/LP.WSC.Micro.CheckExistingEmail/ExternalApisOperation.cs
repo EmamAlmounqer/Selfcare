@@ -1414,7 +1414,7 @@ namespace LP.WSC.Micro.ExternalApis
                 var paT = paymentT.FirstOrDefault(x => x.ID == payid);
                 if (paS != null)
                 {
-                    if (paS.IsConfirmed == false || paS.IsConfirmed==null)
+                    if (paS.IsConfirmed == false || paS.IsConfirmed == null)
                     {
                         count += 1;
                         paS.IsConfirmed = true;
@@ -1422,7 +1422,7 @@ namespace LP.WSC.Micro.ExternalApis
                         paS.PaymentStatus = 4;
                         paS.OrderID = paT.OrderID;
                         paS.PAYID = paT.PaymentID;
-                       
+
                     }
                     if (paT.StatusID != 4)
                     {
@@ -1477,9 +1477,37 @@ namespace LP.WSC.Micro.ExternalApis
             //var responseCode = new ResponseCode();
             int responseCode1 = 1;
             var externalApi = new ExternalApis();
-            response = externalApi.ConfirmOneTimeRecharge(paymentTransactionId, orderID, status,out responseCode1);
+            response = externalApi.ConfirmOneTimeRecharge(paymentTransactionId, orderID, status, out responseCode1);
             responseCode = responseCode1;
-           // if(responseCode1 == 0)
+            // if(responseCode1 == 0)
+            return response;
+        }
+
+
+        public booleanResult DeleteActiveNumber(string MSISDN)
+        {
+            var externalApi = new ExternalApis();
+            booleanResult response = new booleanResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+                var BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+               
+                if(BookedNumberDetails!=null)
+                {
+                    var registrationdetails = BookedNumberDetails.Registration;
+                    var UserDetails = db.UserDevices.Where(x => x.RegID == BookedNumberDetails.RegId);
+
+                    db.Booked_Numbers.Remove(BookedNumberDetails);
+                    db.UserDevices.RemoveRange(UserDetails);
+                    db.Registration.Remove(registrationdetails);
+                    db.SaveChanges();
+                    response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+                else
+                {
+                    response.Response= (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
+                }
+            }
             return response;
         }
 

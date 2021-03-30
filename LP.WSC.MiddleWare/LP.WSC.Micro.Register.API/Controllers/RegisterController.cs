@@ -477,7 +477,7 @@ namespace LP.WSC.Micro.Register.API.Controllers
                     audit.NotifyOutputParameters(outParam, "", "GenerateEmailByMSISDN");
                     returnParam = wscOperation.GenerateEmailByMSISDN(MSISDN);
                     //returnParam.Email = "966573891419@mailinator.com";
-                   // returnParam.Response.Code = 8;
+                    // returnParam.Response.Code = 8;
                     // return returnParam;
 
                 }
@@ -534,5 +534,7 @@ namespace LP.WSC.Micro.Register.API.Controllers
                 }
             }
         }
+
+       
     }
 }
