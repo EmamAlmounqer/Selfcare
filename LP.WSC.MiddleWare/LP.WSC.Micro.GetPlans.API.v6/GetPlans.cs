@@ -1040,6 +1040,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 #endregion
                 responseCode = resultCode.ErrorCode;
                 CurrentPlansResponseobj.Local.IsPlanPaused = IsPlanPaused;
+                
                 #region Content Services
 
                 //----------------------------------------------------------------------Content Services Changes -----------------------------------

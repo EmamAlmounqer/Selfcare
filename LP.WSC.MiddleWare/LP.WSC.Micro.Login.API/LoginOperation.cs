@@ -1837,13 +1837,13 @@ namespace LP.WSC.Micro.Login.API
         }
 
 
-        internal LoginData RegisterAndLogin(string MSISDN, string Email, string OTP, string lang)
+        internal bool RegisterAndLogin(string MSISDN, string Email, string OTP, string lang)
         {
             bool SkipPassword = true;
             bool isSocial = false;
             string parentNumber = null;
             UserProfileData userdata = new UserProfileData();
-            LoginData logindata = new LoginData();
+            bool logindata = false;
             RegexUtilities regUtil = new RegexUtilities();
             using (var db = new WSCEntities())
             {
@@ -1880,19 +1880,20 @@ namespace LP.WSC.Micro.Login.API
 
                     if (response.StatusCode == System.Net.HttpStatusCode.OK)
                     {
-                        logindata = LoginByOTP(MSISDN, Email, OTP, lang, SkipPassword = true, isSocial = false);
+
+                        logindata = true;
 
                         return logindata;
                     }
                     else
                     {
-                        logindata.Response = validationMsg[ResponseCode.FAILED].Result;
+                        logindata = false;
                         return logindata;
                     }
                 }
                 else
                 {
-                    logindata = LoginByOTP(MSISDN, Email, OTP, lang, SkipPassword = true, isSocial = false);
+                    logindata = true;
                     return logindata;
                 }
             }

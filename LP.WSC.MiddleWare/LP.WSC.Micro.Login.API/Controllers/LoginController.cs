@@ -732,7 +732,16 @@ namespace LP.WSC.Micro.Login.API.Controllers
 
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "RegisterAndLogin");
-                    returnParam = wscOperation.RegisterAndLogin(MSISDN, Email, OTP, lang);
+                    bool registrationResults= wscOperation.RegisterAndLogin(MSISDN, Email, OTP, lang);
+                    if(registrationResults)
+                    {
+                        returnParam = LoginByMsisdnUsingOTP(MSISDN,  OTP, lang);
+                    }
+                    else
+                    {
+                        returnParam.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    }
+                    
                    
 
                 }
