@@ -391,7 +391,8 @@ namespace LP.WSC.Micro.GetPlans.API
             int intServiceType = Convert.ToInt16(ServiceType);
 
             eserviceType = (LP.WSC.Core.POPlanServices.eServiceType)intServiceType;
-
+            List<int> serviceType = new List<int>();
+            serviceType.Add(intServiceType);
 
             LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatus = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
             using (WSCEntities db = new WSCEntities())
@@ -412,7 +413,15 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         if (contentSubscriptionStatus.SubscriptionDate == null || contentSubscriptionStatus.ExpiryDate == null)
                         {
-                            if (contentSubscriptionStatus.IsEligibleForTrialPeriod) Response.DaysOfTrailLeft = 30;
+                            if (contentSubscriptionStatus.IsEligibleForTrialPeriod)
+                            {
+                                var availablePlans = client.GetServices(new ServiceRequest { ServiceTypes = serviceType, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.StandaloneRenewable },MSISDN= MSISDN }, out resultCode);
+                                if (availablePlans.Count > 0)
+                                    Response.DaysOfTrailLeft = availablePlans.FirstOrDefault(x => x.IsTrialService).DurationInDays;
+                                else Response.DaysOfTrailLeft = 30;
+
+                            }
+
                             else Response.DaysOfTrailLeft = -1;
 
                         }
