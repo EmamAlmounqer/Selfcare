@@ -667,6 +667,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
         public InternatiolDenominationsResponse GetInternatiolDenominations(string MSISDN)
         {
+           
             InternatiolDenominationsResponse Results = new InternatiolDenominationsResponse();
             Results.Denominations = new List<InternatiolDenomination>();
             List<InternatiolDenomination> ListofDenominations = new List<InternatiolDenomination>();
@@ -726,6 +727,10 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
         }
     }
 }
+
+
+
+
 
 
 
