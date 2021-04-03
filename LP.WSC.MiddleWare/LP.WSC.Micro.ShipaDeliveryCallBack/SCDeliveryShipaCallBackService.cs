@@ -202,8 +202,8 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
                 //string RequestDevice = db.WSCAPISession.FirstOrDefault(s => s.WSCAPISessionID == RequestSessionid && s.APIKey == "DeviceID").APIValue;
                 //-----------------------------------------
                 //-----------------New Table---------------
-                string RequestSessionid = "7a5900d1-eaca-46ea-9090-b438f4849218"; //db.WSCSession.Include("WSCSessionData").OrderByDescending(s => s.ID).FirstOrDefault(s => s.WSCSessionData.FirstOrDefault(x => x.APIValue == UserInformation.ID.ToString()) != null && s.WSCSessionData.FirstOrDefault(c => c.APIKey == "RegId") != null).WSCAPISessionID;
-                string RequestDevice = "7c455676-1903-36a5-9451-f7607b8e5f37";//db.WSCSession.Include("WSCSessionData").FirstOrDefault(s => s.WSCAPISessionID == RequestSessionid && s.WSCSessionData.FirstOrDefault(x => x.APIKey == "DeviceID") != null).WSCSessionData.FirstOrDefault().APIValue;
+                string RequestSessionid =  db.WSCSession.Include("WSCSessionData").OrderByDescending(s => s.ID).FirstOrDefault(s => s.WSCSessionData.FirstOrDefault(x => x.APIValue == UserInformation.ID.ToString()) != null && s.WSCSessionData.FirstOrDefault(c => c.APIKey == "RegId") != null).WSCAPISessionID;
+                string RequestDevice = db.WSCSession.Include("WSCSessionData").FirstOrDefault(s => s.WSCAPISessionID == RequestSessionid && s.WSCSessionData.FirstOrDefault(x => x.APIKey == "DeviceID") != null).WSCSessionData.FirstOrDefault().APIValue;
                 //-----------------------------------------
 
                 if (!ActiveNumber)//------- Main Account to Activate ------------------------
