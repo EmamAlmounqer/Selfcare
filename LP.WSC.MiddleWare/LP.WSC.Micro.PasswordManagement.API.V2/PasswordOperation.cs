@@ -659,7 +659,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                 string _MSISDNOrEmail;
                 using (WSCEntities db = new WSCEntities())
                 {
-                    if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05"))
+                    if ((MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05")) && !MSISDNOrEmail.Contains('@'))
                     {
 
                         if (!MSISDNOrEmail.StartsWith(COUNTRY_CODE))
