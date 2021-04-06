@@ -121,7 +121,7 @@ namespace LP.WSC.Micro.Extras
                 {
                     bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 }
-                if (!request.Extras.Select(x => x.Type == "ContentServiceType").FirstOrDefault())
+                if (!request.Extras.Select(x => x.Type == "ContentServiceType" || request.Extras==null).FirstOrDefault())
                 {
                     // List the selected types
                     var lstSelectedTypes = request.Extras.Select(e => e.Type).ToList();
@@ -146,6 +146,7 @@ namespace LP.WSC.Micro.Extras
                         {
                             db.UserSelectedAddOnsDetails.RemoveRange(customerAddOns.UserSelectedAddOnsDetails);
                             db.UserSelectedAddOns.Remove(customerAddOns);
+                            db.SaveChanges();
                         }
                         else
                         {

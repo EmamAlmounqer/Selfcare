@@ -1086,91 +1086,128 @@ namespace LP.WSC.Micro.GetPlans.API
 
                         foreach (CustomerService ContentService in ListOfContentServices)
                         {
+                            if (CurrentPlansResponseobj.ContentServices.Any(x => x.CurrentPlans.Any(y => y.Type == ContentService.ServiceType.ToString())))
+                            {
+                                var CurrentPlan = CurrentPlansResponseobj.ContentServices.FirstOrDefault(x => x.CurrentPlans.Any(y => y.ChargingType == ContentService.ServiceChargingType.ToString())).CurrentPlans;
 
-                            //if (ContentService.ServiceChargingType != eServiceChargingType.Promotion)
-                            //{
+                                SubscriptionContentService = new SubscriptionPlanV2();
+                                SubscriptionContentService.CurrentPlans = new List<SubscribedPlan>();
+                                SubscriptionContentService.NextRenew = new List<PurchasablePlan>();
+                               
 
+                                SubscribedPlan subscribedPlan = new SubscribedPlan();
 
+                                subscribedPlan.Price = (float)ContentService.ServiceCost;
+                                subscribedPlan.Name = ContentService.ServiceNameEn;
+                                subscribedPlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), ContentService.ServiceChargingType);
+                                subscribedPlan.CountryCode = ContentService.CountryCode;
+                                subscribedPlan.ID = ContentService.CurrentServiceID;
+                                subscribedPlan.isBooster = ContentService.IsBooster;
+                                subscribedPlan.ExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
+                                subscribedPlan.PausedRenewal = ContentService.PausedRenewal;
+                                subscribedPlan.PriceVATExc = ContentService.ServiceCostVATExc;
+                                subscribedPlan.ZoneID = ContentService.ZoneID ?? 0;
+                                subscribedPlan.Remaining = ContentService.RemainingBalance;
+                                subscribedPlan.RemainingUnit = string.IsNullOrEmpty(RemainingUnit) ? ContentService.MeasurementUnit.ToString() : RemainingUnit;
+                                subscribedPlan.ResetDate = ContentService.RenewalDate.ToWSCFormat();
+                                subscribedPlan.SubscriptionID = ContentService.SubscriptionId;
+                                subscribedPlan.Type = ContentService.ServiceType.ToString();
+                                subscribedPlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(ContentService.MeasurementUnit) : orignalUnit;
+                                subscribedPlan.Used = ContentService.UsedBalance;
+                                subscribedPlan.Validity = ContentService.ExpiresOn.Year == 9999 ? Validity : ContentService.ExpiresOn.ToWSCFormat();
+                                subscribedPlan.VATPercentage = ContentService.VATPercentage;
+                                subscribedPlan.Value = string.IsNullOrEmpty(ContentService.InitialBalance.ToString()) ? ContentService.InitialBalance : ContentService.InitialBalance;
+                                subscribedPlan.IsChangeBase = IsChangeBase;
+                                subscribedPlan.ServiceStatus = ContentService.ServiceStatus.ToString();
+                                subscribedPlan.Commitment = 1;
+                                if (ContentService.FreePlan != null) subscribedPlan.PromotionDuration = ContentService.FreePlan.PromotionDuration;
+                                subscribedPlan.PromotionExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
+                                CurrentPlan.Add(subscribedPlan);
 
-
-                            SubscriptionContentService = new SubscriptionPlanV2();
-                            SubscriptionContentService.CurrentPlans = new List<SubscribedPlan>();
-                            SubscriptionContentService.NextRenew = new List<PurchasablePlan>();
-                            //SubscriptionContentService.CurrentPlans = new List<SubscribedPlan>();
-
-                            SubscribedPlan subscribedPlan = new SubscribedPlan();
-
-                            subscribedPlan.Price = (float)ContentService.ServiceCost;
-                            subscribedPlan.Name = ContentService.ServiceNameEn;
-                            subscribedPlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), ContentService.ServiceChargingType);
-                            subscribedPlan.CountryCode = ContentService.CountryCode;
-                            subscribedPlan.ID = ContentService.CurrentServiceID;
-                            subscribedPlan.isBooster = ContentService.IsBooster;
-                            subscribedPlan.ExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
-                            subscribedPlan.PausedRenewal = ContentService.PausedRenewal;
-                            subscribedPlan.PriceVATExc = ContentService.ServiceCostVATExc;
-                            subscribedPlan.ZoneID = ContentService.ZoneID ?? 0;
-                            subscribedPlan.Remaining = ContentService.RemainingBalance;
-                            subscribedPlan.RemainingUnit = string.IsNullOrEmpty(RemainingUnit) ? ContentService.MeasurementUnit.ToString() : RemainingUnit;
-                            subscribedPlan.ResetDate = ContentService.RenewalDate.ToWSCFormat();
-                            subscribedPlan.SubscriptionID = ContentService.SubscriptionId;
-                            subscribedPlan.Type = ContentService.ServiceType.ToString();
-                            subscribedPlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(ContentService.MeasurementUnit) : orignalUnit;
-                            subscribedPlan.Used = ContentService.UsedBalance;
-                            subscribedPlan.Validity = ContentService.ExpiresOn.Year == 9999 ? Validity : ContentService.ExpiresOn.ToWSCFormat();
-                            subscribedPlan.VATPercentage = ContentService.VATPercentage;
-                            subscribedPlan.Value = string.IsNullOrEmpty(ContentService.InitialBalance.ToString()) ? ContentService.InitialBalance : ContentService.InitialBalance;
-                            subscribedPlan.IsChangeBase = IsChangeBase;
-                            subscribedPlan.ServiceStatus = ContentService.ServiceStatus.ToString();
-                            subscribedPlan.Commitment = 1;
-                            if (ContentService.FreePlan != null) subscribedPlan.PromotionDuration = ContentService.FreePlan.PromotionDuration;
-                            subscribedPlan.PromotionExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
-                            SubscriptionContentService.CurrentPlans.Add(subscribedPlan);
-
-
-
-
-
-                            ListOfAvailableServiceThatLeft = ListOfAvailableService;
-                            foreach (Service AvailableService in ListOfAvailableService)
+                            }
+                            else
                             {
 
-                                //if (SubscriptionContentService.CurrentPlans != null && SubscriptionContentService.CurrentPlans.Count == 1 && SubscriptionContentService.CurrentPlans.FirstOrDefault(x => x.ChargingType == "Promotion") != null)
-                                //{
-                                //    //ListOfAvailableServiceThatLeft.Remove(AvailableService);
-                                //}
-                                /*else*/
-                                if (AvailableService.ServiceType.ToString() == SubscriptionContentService.CurrentPlans.Select(x => x.Type).FirstOrDefault())
+
+                                SubscriptionContentService = new SubscriptionPlanV2();
+                                SubscriptionContentService.CurrentPlans = new List<SubscribedPlan>();
+                                SubscriptionContentService.NextRenew = new List<PurchasablePlan>();
+                                //SubscriptionContentService.CurrentPlans = new List<SubscribedPlan>();
+
+                                SubscribedPlan subscribedPlan = new SubscribedPlan();
+
+                                subscribedPlan.Price = (float)ContentService.ServiceCost;
+                                subscribedPlan.Name = ContentService.ServiceNameEn;
+                                subscribedPlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), ContentService.ServiceChargingType);
+                                subscribedPlan.CountryCode = ContentService.CountryCode;
+                                subscribedPlan.ID = ContentService.CurrentServiceID;
+                                subscribedPlan.isBooster = ContentService.IsBooster;
+                                subscribedPlan.ExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
+                                subscribedPlan.PausedRenewal = ContentService.PausedRenewal;
+                                subscribedPlan.PriceVATExc = ContentService.ServiceCostVATExc;
+                                subscribedPlan.ZoneID = ContentService.ZoneID ?? 0;
+                                subscribedPlan.Remaining = ContentService.RemainingBalance;
+                                subscribedPlan.RemainingUnit = string.IsNullOrEmpty(RemainingUnit) ? ContentService.MeasurementUnit.ToString() : RemainingUnit;
+                                subscribedPlan.ResetDate = ContentService.RenewalDate.ToWSCFormat();
+                                subscribedPlan.SubscriptionID = ContentService.SubscriptionId;
+                                subscribedPlan.Type = ContentService.ServiceType.ToString();
+                                subscribedPlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(ContentService.MeasurementUnit) : orignalUnit;
+                                subscribedPlan.Used = ContentService.UsedBalance;
+                                subscribedPlan.Validity = ContentService.ExpiresOn.Year == 9999 ? Validity : ContentService.ExpiresOn.ToWSCFormat();
+                                subscribedPlan.VATPercentage = ContentService.VATPercentage;
+                                subscribedPlan.Value = string.IsNullOrEmpty(ContentService.InitialBalance.ToString()) ? ContentService.InitialBalance : ContentService.InitialBalance;
+                                subscribedPlan.IsChangeBase = IsChangeBase;
+                                subscribedPlan.ServiceStatus = ContentService.ServiceStatus.ToString();
+                                subscribedPlan.Commitment = 1;
+                                if (ContentService.FreePlan != null) subscribedPlan.PromotionDuration = ContentService.FreePlan.PromotionDuration;
+                                subscribedPlan.PromotionExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
+                                SubscriptionContentService.CurrentPlans.Add(subscribedPlan);
+
+
+
+
+
+                                ListOfAvailableServiceThatLeft = ListOfAvailableService;
+                                foreach (Service AvailableService in ListOfAvailableService)
                                 {
-                                    PurchasablePlan purchasablePlan = new PurchasablePlan();
-                                    //SubscriptionContentService.NextRenew = new List<PurchasablePlan>();
 
-                                    purchasablePlan.Name = AvailableService.Name;
-                                    purchasablePlan.Price = (float)AvailableService.Cost;
-                                    purchasablePlan.CountryCode = AvailableService.CountryCode;
-                                    purchasablePlan.Type = (int)AvailableService.ServiceType == planTypes.FirstOrDefault(p => p.ID == (int)AvailableService.ServiceType).ID ? planTypes.FirstOrDefault(p => p.ID == (int)AvailableService.ServiceType).Name.ToString() : AvailableService.ServiceType.ToString();
-                                    purchasablePlan.Validity = ListOfContentServices.FirstOrDefault().ExpiresOn.Year == 9999 ? Validity : ListOfContentServices.FirstOrDefault().ExpiresOn.ToWSCFormat();
-                                    purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? AvailableService.InitialValue : ListOfContentServices.FirstOrDefault().InitialBalance;
-                                    purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(ListOfContentServices.FirstOrDefault().MeasurementUnit) : orignalUnit;
-                                    purchasablePlan.IsChangeBase = false;
-                                    purchasablePlan.VATPercentage = AvailableService.VATPercentage;
-                                    purchasablePlan.PriceVATExc = AvailableService.CostVATExc;
-                                    purchasablePlan.ZoneID = AvailableService.ZoneId ?? 0;
-                                    purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), AvailableService.ChargingType);
-                                    purchasablePlan.ID = AvailableService.Id;
+                                    //if (SubscriptionContentService.CurrentPlans != null && SubscriptionContentService.CurrentPlans.Count == 1 && SubscriptionContentService.CurrentPlans.FirstOrDefault(x => x.ChargingType == "Promotion") != null)
+                                    //{
+                                    //    //ListOfAvailableServiceThatLeft.Remove(AvailableService);
+                                    //}
+                                    /*else*/
+                                    if (AvailableService.ServiceType.ToString() == SubscriptionContentService.CurrentPlans.Select(x => x.Type).FirstOrDefault())
+                                    {
+                                        PurchasablePlan purchasablePlan = new PurchasablePlan();
+                                        //SubscriptionContentService.NextRenew = new List<PurchasablePlan>();
 
-                                    SubscriptionContentService.NextRenew.Add(purchasablePlan);
-                                    SubscriptionContentService.ServiceType = purchasablePlan.Type;//(int)AvailableService.ServiceType == planTypes.FirstOrDefault(p => p.ID == (int)AvailableService.ServiceType).ID ? planTypes.FirstOrDefault(p => p.ID == (int)AvailableService.ServiceType).Name.ToString() : AvailableService.ServiceType.ToString();
-                                                                                                  // ListOfAvailableServiceThatLeft.Remove(AvailableService);
+                                        purchasablePlan.Name = AvailableService.Name;
+                                        purchasablePlan.Price = (float)AvailableService.Cost;
+                                        purchasablePlan.CountryCode = AvailableService.CountryCode;
+                                        purchasablePlan.Type = (int)AvailableService.ServiceType == planTypes.FirstOrDefault(p => p.ID == (int)AvailableService.ServiceType).ID ? planTypes.FirstOrDefault(p => p.ID == (int)AvailableService.ServiceType).Name.ToString() : AvailableService.ServiceType.ToString();
+                                        purchasablePlan.Validity = ListOfContentServices.FirstOrDefault().ExpiresOn.Year == 9999 ? Validity : ListOfContentServices.FirstOrDefault().ExpiresOn.ToWSCFormat();
+                                        purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? AvailableService.InitialValue : ListOfContentServices.FirstOrDefault().InitialBalance;
+                                        purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(ListOfContentServices.FirstOrDefault().MeasurementUnit) : orignalUnit;
+                                        purchasablePlan.IsChangeBase = false;
+                                        purchasablePlan.VATPercentage = AvailableService.VATPercentage;
+                                        purchasablePlan.PriceVATExc = AvailableService.CostVATExc;
+                                        purchasablePlan.ZoneID = AvailableService.ZoneId ?? 0;
+                                        purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), AvailableService.ChargingType);
+                                        purchasablePlan.ID = AvailableService.Id;
+
+                                        SubscriptionContentService.NextRenew.Add(purchasablePlan);
+                                        SubscriptionContentService.ServiceType = purchasablePlan.Type;//(int)AvailableService.ServiceType == planTypes.FirstOrDefault(p => p.ID == (int)AvailableService.ServiceType).ID ? planTypes.FirstOrDefault(p => p.ID == (int)AvailableService.ServiceType).Name.ToString() : AvailableService.ServiceType.ToString();
+                                                                                                      // ListOfAvailableServiceThatLeft.Remove(AvailableService);
+                                    }
                                 }
-                            }
-                            if (SubscriptionContentService.ServiceType == null)
-                            {
-                                SubscriptionContentService.ServiceType = subscribedPlan.Type;
-                            }
-                            subscriptionPlan.IsNextRenewalPlanSameToCurrent = true;
+                                if (SubscriptionContentService.ServiceType == null)
+                                {
+                                    SubscriptionContentService.ServiceType = subscribedPlan.Type;
+                                }
+                                subscriptionPlan.IsNextRenewalPlanSameToCurrent = true;
 
-                            CurrentPlansResponseobj.ContentServices.Add(SubscriptionContentService);
+                                CurrentPlansResponseobj.ContentServices.Add(SubscriptionContentService);
+                            }
                         }
                         //}
                     }
@@ -1213,32 +1250,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                 if (SubscriptionContentService.NextRenew == null) SubscriptionContentService.NextRenew = new List<PurchasablePlan>();
                                                 DateTime? promotionExpiryDate = null;
 
-                                                if (freePlansService.SchedulingType == ScheduledCustomerPromotionType.NextRenew)
-                                                {
-                                                    SubscriptionContentService.NextRenew.Add(new PurchasablePlan()
-                                                    {
-                                                        Name = PlansService.Name,
-                                                        Price = (float)PlansService.Cost,
-                                                        Type = freePlansService.FreePlan.Type,
-                                                        Validity = PlansService.DurationInDays == -1 ? Validity : purchasablePlan = PlansService.DurationInDays.ToString(),
-                                                        Value = PlansService.InitialValue,
-                                                        Unit = UnitMaping(PlansService.Unit),
-                                                        IsChangeBase = false,
-                                                        VATPercentage = PlansService.VATPercentage,
-                                                        PriceVATExc = PlansService.CostVATExc,
-                                                        ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), PlansService.ChargingType),
-                                                        ID = freePlansService.FreeServiceId,
-                                                        ServiceStatus = freePlansService.SchedulingType.ToString(),
-                                                        Commitment = freePlansService.FreePlan.Commitment,
-                                                        PromotionDuration = freePlansService.FreePlan.PromotionDuration,
-                                                        ZoneID = PlansService.ZoneId ?? 0,
-                                                        PromotionExpiryDate = freePlansService.ExpiryDate.ToWSCFormat(),
-                                                        PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode
-
-
-                                                    });
-                                                }
-                                                else
+                                                if (freePlansService.SchedulingType == ScheduledCustomerPromotionType.InActive && freePlansService.IsAllowed)
                                                 {
                                                     SubscriptionContentService.CurrentPlans.Add(new SubscribedPlan()
                                                     {
@@ -1263,7 +1275,32 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                                     });
                                                 }
+                                                else
+                                                {
+                                                    SubscriptionContentService.NextRenew.Add(new PurchasablePlan()
+                                                    {
+                                                        Name = PlansService.Name,
+                                                        Price = (float)PlansService.Cost,
+                                                        Type = freePlansService.FreePlan.Type,
+                                                        Validity = PlansService.DurationInDays == -1 ? Validity : purchasablePlan = PlansService.DurationInDays.ToString(),
+                                                        Value = PlansService.InitialValue,
+                                                        Unit = UnitMaping(PlansService.Unit),
+                                                        IsChangeBase = false,
+                                                        VATPercentage = PlansService.VATPercentage,
+                                                        PriceVATExc = PlansService.CostVATExc,
+                                                        ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), PlansService.ChargingType),
+                                                        ID = freePlansService.FreeServiceId,
+                                                        ServiceStatus = freePlansService.SchedulingType.ToString(),
+                                                        Commitment = freePlansService.FreePlan.Commitment,
+                                                        PromotionDuration = freePlansService.FreePlan.PromotionDuration,
+                                                        ZoneID = PlansService.ZoneId ?? 0,
+                                                        PromotionExpiryDate = freePlansService.ExpiryDate.ToWSCFormat(),
+                                                        PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode
 
+
+                                                    });
+                                                }
+                                               
 
                                             }
                                             if (SubscriptionContentService.CurrentPlans.Count == 0)
@@ -1291,32 +1328,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                 var purchasablePlan = ContentService.CurrentPlans.Select(x => x.Validity).FirstOrDefault();
                                                 if (ContentService.NextRenew == null) SubscriptionContentService.NextRenew = new List<PurchasablePlan>();
                                                 DateTime? promotionExpiryDate = null;
-                                                if (freePlansService.SchedulingType == ScheduledCustomerPromotionType.NextRenew)
-                                                {
-                                                    ContentService.NextRenew.Add(new PurchasablePlan()
-                                                    {
-                                                        Name = PlansService.Name,
-                                                        Price = (float)PlansService.Cost,
-                                                        Type = freePlansService.FreePlan.Type,
-                                                        Validity = PlansService.DurationInDays == -1 ? Validity : purchasablePlan = PlansService.DurationInDays.ToString(),
-                                                        Value = PlansService.InitialValue,
-                                                        Unit = UnitMaping(PlansService.Unit),
-                                                        IsChangeBase = false,
-                                                        VATPercentage = PlansService.VATPercentage,
-                                                        PriceVATExc = PlansService.CostVATExc,
-                                                        ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), PlansService.ChargingType),
-                                                        ID = freePlansService.FreeServiceId,
-                                                        ServiceStatus = freePlansService.SchedulingType.ToString(),
-                                                        Commitment = freePlansService.FreePlan.Commitment,
-                                                        PromotionDuration = freePlansService.FreePlan.PromotionDuration,
-                                                        ZoneID = PlansService.ZoneId ?? 0,
-                                                        PromotionExpiryDate = freePlansService.ExpiryDate.ToWSCFormat(),
-                                                        PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode
-
-
-                                                    });
-                                                }
-                                                else
+                                                if (freePlansService.SchedulingType == ScheduledCustomerPromotionType.InActive && freePlansService.IsAllowed)
                                                 {
                                                     ContentService.CurrentPlans.Add(new SubscribedPlan()
                                                     {
@@ -1341,6 +1353,33 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                                     });
                                                 }
+                                                else
+                                                {
+                                                    ContentService.NextRenew.Add(new PurchasablePlan()
+                                                    {
+                                                        Name = PlansService.Name,
+                                                        Price = (float)PlansService.Cost,
+                                                        Type = freePlansService.FreePlan.Type,
+                                                        Validity = PlansService.DurationInDays == -1 ? Validity : purchasablePlan = PlansService.DurationInDays.ToString(),
+                                                        Value = PlansService.InitialValue,
+                                                        Unit = UnitMaping(PlansService.Unit),
+                                                        IsChangeBase = false,
+                                                        VATPercentage = PlansService.VATPercentage,
+                                                        PriceVATExc = PlansService.CostVATExc,
+                                                        ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), PlansService.ChargingType),
+                                                        ID = freePlansService.FreeServiceId,
+                                                        ServiceStatus = freePlansService.SchedulingType.ToString(),
+                                                        Commitment = freePlansService.FreePlan.Commitment,
+                                                        PromotionDuration = freePlansService.FreePlan.PromotionDuration,
+                                                        ZoneID = PlansService.ZoneId ?? 0,
+                                                        PromotionExpiryDate = freePlansService.ExpiryDate.ToWSCFormat(),
+                                                        PromotionCode = freePlansService.PromotionId.ToString() + '_' + freePlansService.PluginCode
+
+
+                                                    });
+
+                                                }
+
 
 
                                             }
@@ -1392,9 +1431,9 @@ namespace LP.WSC.Micro.GetPlans.API
                                             var purchasablePlan = SubscriptionContentService.CurrentPlans.Select(x => x.Validity).FirstOrDefault();
                                             if (SubscriptionContentService.NextRenew == null) SubscriptionContentService.NextRenew = new List<PurchasablePlan>();
                                             DateTime? promotionExpiryDate = null;
-                                            if (freePlansService.SchedulingType == ScheduledCustomerPromotionType.NextRenew)
+                                            if (freePlansService.SchedulingType == ScheduledCustomerPromotionType.InActive && freePlansService.IsAllowed)
                                             {
-                                                SubscriptionContentService.NextRenew.Add(new PurchasablePlan()
+                                                SubscriptionContentService.CurrentPlans.Add(new SubscribedPlan()
                                                 {
                                                     Name = PlansService.Name,
                                                     Price = (float)PlansService.Cost,
@@ -1416,10 +1455,12 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
                                                 });
+
                                             }
                                             else
                                             {
-                                                SubscriptionContentService.CurrentPlans.Add(new SubscribedPlan()
+                                               
+                                                SubscriptionContentService.NextRenew.Add(new PurchasablePlan()
                                                 {
                                                     Name = PlansService.Name,
                                                     Price = (float)PlansService.Cost,
@@ -1445,9 +1486,9 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
                                         }
-                                       
 
-                                            CurrentPlansResponseobj.ContentServices.Add(SubscriptionContentService);
+
+                                        CurrentPlansResponseobj.ContentServices.Add(SubscriptionContentService);
 
                                         if (SubscriptionContentService.CurrentPlans.FirstOrDefault(x => x.ID == freePlansService.FreeServiceId) != null)
                                         {
@@ -1474,9 +1515,9 @@ namespace LP.WSC.Micro.GetPlans.API
                                             var purchasablePlan = SubscriptionContentService.CurrentPlans.Select(x => x.Validity).FirstOrDefault();
                                             if (SubscriptionContentService.NextRenew == null) SubscriptionContentService.NextRenew = new List<PurchasablePlan>();
                                             DateTime? promotionExpiryDate = null;
-                                            if (freePlansService.SchedulingType == ScheduledCustomerPromotionType.NextRenew)
+                                            if (freePlansService.SchedulingType == ScheduledCustomerPromotionType.InActive && freePlansService.IsAllowed)
                                             {
-                                                SubscriptionContentService.NextRenew.Add(new PurchasablePlan()
+                                                SubscriptionContentService.CurrentPlans.Add(new SubscribedPlan()
                                                 {
                                                     Name = PlansService.Name,
                                                     Price = (float)PlansService.Cost,
@@ -1501,7 +1542,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                             }
                                             else
                                             {
-                                                SubscriptionContentService.CurrentPlans.Add(new SubscribedPlan()
+                                               
+                                                SubscriptionContentService.NextRenew.Add(new PurchasablePlan()
                                                 {
                                                     Name = PlansService.Name,
                                                     Price = (float)PlansService.Cost,
@@ -1527,8 +1569,8 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
                                         }
-                                      
-                                            CurrentPlansResponseobj.ContentServices.Add(SubscriptionContentService);
+
+                                        CurrentPlansResponseobj.ContentServices.Add(SubscriptionContentService);
 
                                         if (SubscriptionContentService.CurrentPlans.FirstOrDefault(x => x.ID == freePlansService.FreeServiceId) != null)
                                         {

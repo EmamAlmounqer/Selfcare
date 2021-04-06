@@ -35,7 +35,8 @@ namespace LP.WSC.Micro.DataTransfer.API.Controllers
 
                     DataTransferOperation dataTransferOperation = new DataTransferOperation();
 
-                    returnParam = dataTransferOperation.Denominations(MSISDN);
+                    returnParam = dataTransferOperation.Denominations
+                        (MSISDN);
                     //returnParam.Denominations = new List<Denomination>()
                     //{
                     //    new Denomination()
