@@ -2620,10 +2620,19 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7204")]
         youcantpaywhilethedeliveryrequestinprogress,
 
+        [Description("Data Transfer Is Not Allowed for This Number.")]
+        [WSCEnumAttribute("-7206")]
+        DataTransferIsNotAllowedforThisNumber,
+
+        [Description("MSISDN Already Received Data.")]
+        [WSCEnumAttribute("-7207")]
+        MSISDNAlreadyReceivedData,
 
         [Description("Transferring credit for the selected country is not supported at the moment!")]
         [WSCEnumAttribute("-7215")]
         Transferringcreditfortheselectedcountryisnotsupportedatthemoment,
+
+       
 
     }
 

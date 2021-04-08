@@ -78,6 +78,12 @@ namespace LP.WSC.Micro.DataTransfer.API
                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return Response;
                     }
+                    else if (resultCode.ErrorCode == "132")
+                    {
+
+                        Response.Response = (new ValidationMsg())[ResponseCode.MSISDNAlreadyReceivedData].Result;
+                        return Response;
+                    }
                     else
                     {
                         Response.Denominations = new List<DataContact.DataTransfer.Denomination>();
@@ -124,6 +130,7 @@ namespace LP.WSC.Micro.DataTransfer.API
 
             using (WSCEntities db = new WSCEntities())
             {
+                List<string> test = new List<string>();
                 var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 if (bookedNumber != null)
                 {
@@ -139,6 +146,7 @@ namespace LP.WSC.Micro.DataTransfer.API
                             Response.TransferHistory.Add(transferTomsisdn);
 
                         }
+                        Response.TransferHistory = Response.TransferHistory.Distinct().Reverse().Take(5).ToList();
                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return Response;
                     }
@@ -198,7 +206,7 @@ namespace LP.WSC.Micro.DataTransfer.API
                 {
                     Response.IsValidForDataTransfer = true;
                 }
-             
+
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
             }
