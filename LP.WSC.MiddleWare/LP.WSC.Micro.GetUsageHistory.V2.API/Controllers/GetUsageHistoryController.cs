@@ -9,6 +9,11 @@ using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.GetUsageHistory;
 using VMSA.Common.AuditLog;
 using System.IO;
+using Newtonsoft.Json;
+using System.Text;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+
 
 namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
 {
@@ -281,20 +286,17 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
 
         [HttpGet]
         [Route("DownloadUsageSummary")]
-       
+
         public IHttpActionResult DownloadUsageSummary(string MSISDN)
         {
             UsageSummaryPDFResponse PDFRespose = new UsageSummaryPDFResponse();
-            string reqBook = @"C:/TestOMAN.pdf";
             string format = "pdf";
             string UsageSummaryName = "UsageSummaryFor_" + MSISDN + "." + format.ToLower();
-            var dataBytes = File.ReadAllBytes(reqBook);
-            var dataStream = new MemoryStream(dataBytes);
-            
-            //GetUsageHistoryOperation opration = new GetUsageHistoryOperation();
-            //PDFRespose = opration.DownloadUsageSummary(MSISDN);
 
-            //var dataStream = new MemoryStream(PDFRespose.dataBytes);
+            GetUsageHistoryOperation opration = new GetUsageHistoryOperation();
+            PDFRespose = opration.DownloadUsageSummary(MSISDN);
+
+            var dataStream = new MemoryStream(PDFRespose.dataBytes);
             return new eUsageSummary(dataStream, Request, UsageSummaryName);
 
         }
@@ -313,126 +315,19 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
             }
             public System.Threading.Tasks.Task<HttpResponseMessage> ExecuteAsync(System.Threading.CancellationToken cancellationToken)
             {
-                
+
                 httpResponseMessage = httpRequestMessage.CreateResponse(HttpStatusCode.OK);
                 httpResponseMessage.Content = new StreamContent(bookStuff);
                 //httpResponseMessage.Content = new ByteArrayContent(bookStuff.ToArray());
                 httpResponseMessage.Content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment");
                 httpResponseMessage.Content.Headers.ContentDisposition.FileName = PdfFileName;
                 httpResponseMessage.Content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/octet-stream");
-
                 return System.Threading.Tasks.Task.FromResult(httpResponseMessage);
             }
         }
 
 
-
-
-        //public class EbookController : ApiController
-        //{
-        string bookPath_Pdf = @"C:/TestOMAN.pdf";
-        string bookPath_xls = @"C:/TestOMAN.pdf";
-        string bookPath_doc = @"C:/TestOMAN.pdf";
-        string bookPath_zip = @"C:/TestOMAN.pdf";
-
-        [HttpGet]
-        [Route("Ebook")]
-        public IHttpActionResult GetbookFor(string format)
-        {
-            string reqBook = format.ToLower() == "pdf" ? bookPath_Pdf : (format.ToLower() == "xls" ? bookPath_xls : (format.ToLower() == "doc" ? bookPath_doc : bookPath_zip));
-            string bookName = "sample." + format.ToLower();
-
-            //converting Pdf file into bytes array  
-            var dataBytes = File.ReadAllBytes(reqBook);
-            //adding bytes to memory stream   
-            var dataStream = new MemoryStream(dataBytes);
-            return new eBookResult(dataStream, Request, bookName);
-        }
-        [HttpGet]
-        [Route("GetbookForc")]
-        public IHttpActionResult GetbookForc(string format)
-        {
-            string reqBook = format.ToLower() == "pdf" ? bookPath_Pdf : (format.ToLower() == "xls" ? bookPath_xls : (format.ToLower() == "doc" ? bookPath_doc : bookPath_zip));
-            string bookName = "sample." + format.ToLower();
-
-            //converting Pdf file into bytes array  
-            var dataBytes = File.ReadAllBytes(reqBook);
-            //adding bytes to memory stream   
-            var dataStream = new MemoryStream(dataBytes);
-            return new eBookResult(dataStream, Request, bookName);
-        }
-
-        [HttpGet]
-        [Route("Ebook/GetBookForHRM/{format}")]
-        public HttpResponseMessage GetBookForHRM(string format)
-        {
-            string reqBook = format.ToLower() == "pdf" ? bookPath_Pdf : (format.ToLower() == "xls" ? bookPath_xls : (format.ToLower() == "doc" ? bookPath_doc : bookPath_zip));
-            string bookName = "sample." + format.ToLower();
-            //converting Pdf file into bytes array  
-            var dataBytes = File.ReadAllBytes(reqBook);
-            //adding bytes to memory stream   
-            var dataStream = new MemoryStream(dataBytes);
-
-            HttpResponseMessage httpResponseMessage = Request.CreateResponse(HttpStatusCode.OK);
-            //var httpResponseMessage = new HttpResponseMessage(HttpStatusCode.OK)
-            //{
-            //    Content = new ByteArrayContent(dataStream.GetBuffer())
-            //};
-            httpResponseMessage.Content = new StreamContent(dataStream);
-            // httpResponseMessage.Content = new ByteArrayContent(dataStream.GetBuffer());
-            httpResponseMessage.Content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment");
-            httpResponseMessage.Content.Headers.ContentDisposition.FileName = bookName;
-            httpResponseMessage.Content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/octet-stream");
-
-            return httpResponseMessage;
-        }
-
-
-        //}
-
-        public class eBookResult : IHttpActionResult
-        {
-            MemoryStream bookStuff;
-            string PdfFileName;
-            HttpRequestMessage httpRequestMessage;
-            HttpResponseMessage httpResponseMessage;
-            public eBookResult(MemoryStream data, HttpRequestMessage request, string filename)
-            {
-                bookStuff = data;
-                httpRequestMessage = request;
-                PdfFileName = filename;
-            }
-            public System.Threading.Tasks.Task<HttpResponseMessage> ExecuteAsync(System.Threading.CancellationToken cancellationToken)
-            {
-                httpResponseMessage = httpRequestMessage.CreateResponse(HttpStatusCode.OK);
-                //httpResponseMessage.Content = new StreamContent(bookStuff);
-                httpResponseMessage.Content = new ByteArrayContent(bookStuff.ToArray());
-                httpResponseMessage.Content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment");
-                httpResponseMessage.Content.Headers.ContentDisposition.FileName = PdfFileName;
-                httpResponseMessage.Content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/octet-stream");
-
-                return System.Threading.Tasks.Task.FromResult(httpResponseMessage);
-            }
-        }
-
-        //[HttpGet]
-        //public IHttpActionResult Test()
-        //{
-        //    var stream = new MemoryStream();
-
-        //    var result = new HttpResponseMessage(HttpStatusCode.OK)
-        //    {
-        //        Content = new ByteArrayContent(stream.GetBuffer())
-        //    };
-        //    result.Content.Headers.ContentDisposition = new System.Net.Http.Headers.ContentDispositionHeaderValue("attachment")
-        //    {
-        //        FileName = "test.pdf"
-        //    };
-        //    result.Content.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/octet-stream");
-
-        //    var response = ResponseMessage(result);
-
-        //    return response;
-        //}
     }
+
+
 }

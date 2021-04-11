@@ -84,21 +84,17 @@ namespace LP.WSC.Core.General
                 required = false
             });
 
-            operation.parameters.Add(new Parameter
+            if(operation.operationId== "GetUsageHistory_DownloadUsageSummary")
             {
-                name = "ContentType",
-                @in = "header",
-                type = "string",
-                required = false
-            });
-            operation.parameters.Add(new Parameter
-            {
-                name = "ContentDisposition",
-                @in = "header",
-                type = "string",
-                required = false
-            });
+               
+               
+                operation.produces.Clear();
+                operation.produces.Add("application/octet-stream");
+            }
+
+          
             
+
         }
     }
     public class BaseSwaggerConfig : AddRequiredHeaderParameter
