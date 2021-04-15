@@ -142,7 +142,7 @@ namespace LP.WSC.Micro.Customer.API
                         {
                             numberwithfamilyDetails.Name = accessForAll.TagName;
                         }
-                        if (number.SimReplacement != null) numberwithfamilyDetails.RunningReplacementOperation = number.SimReplacement.ReplacementOperation;
+                        if (number.SimReplacement != null && number.SimReplacement.IsActivated == false) numberwithfamilyDetails.RunningReplacementOperation = number.SimReplacement.ReplacementOperation;
                         else numberwithfamilyDetails.RunningReplacementOperation = null;
                         numberwithfamilyDetails.Email = registrationForAll.Email;
 
