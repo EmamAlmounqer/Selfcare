@@ -31,22 +31,16 @@ namespace LP.WSC.Micro.RechargeByVoucher.api.v2.Controllers
             {
                 try
                 {
-                    //using (RechargeByVoucherOperation rechargeByVoucherOperation = new RechargeByVoucherOperation())
-                    //{
-                    //RechargeByVoucherResponseResponse = rechargeByVoucherOperation.RechargeByVoucher(voucherCode, MSISDN);
-                    outParam.Add("RechargeByVoucherResponseResponse", RechargeByVoucherResponseResponse);
-                    audit.NotifyOutputParameters(outParam, "", "RechargeByVoucherV2");
-                    RechargeByVoucherResponseResponse.Wallet = null;
-                    RechargeByVoucherResponseResponse.Plan = new PlanObj()
+                    using (RechargeByVoucherOperation rechargeByVoucherOperation = new RechargeByVoucherOperation())
                     {
-                        Value = 12000000,
-                        Type = "DATA",
-                        Validity = -1
-                    };
-                    RechargeByVoucherResponseResponse.Response.Code = 8;
 
-                    //}
+                        RechargeByVoucherResponseResponse = rechargeByVoucherOperation.RechargeByVoucher(voucherCode, MSISDN);
+                        outParam.Add("RechargeByVoucherResponseResponse", RechargeByVoucherResponseResponse);
+                        audit.NotifyOutputParameters(outParam, "", "RechargeByVoucherV2");
+                        RechargeByVoucherResponseResponse.Wallet = null;
 
+
+                    }
                 }
                 catch (FaultException ex)
                 {

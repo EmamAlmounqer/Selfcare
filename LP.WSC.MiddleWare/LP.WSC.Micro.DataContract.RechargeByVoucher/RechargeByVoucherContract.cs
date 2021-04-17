@@ -23,7 +23,6 @@ namespace LP.WSC.Micro.DataContract.RechargeByVoucher
     }
 
 
-    [Serializable]
     [DataContract]
     public class RechargeByVoucherV2Response : ReturnResponse
     {
@@ -31,12 +30,12 @@ namespace LP.WSC.Micro.DataContract.RechargeByVoucher
         public WalletObj Wallet { set; get; }
         [DataMember]
         public PlanObj Plan { set; get; }
-        
+
     }
 
     [Serializable]
     [DataContract]
-    public class WalletObj 
+    public class WalletObj
     {
         [DataMember]
         public float RefillAmount { set; get; }
@@ -58,9 +57,15 @@ namespace LP.WSC.Micro.DataContract.RechargeByVoucher
         [DataMember]
         public string Type { set; get; }
         [DataMember]
-        public int Validity { set; get; }
-      
+        public int ValidityInDays { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public string Unit { set; get; }
+
+
 
     }
+
 
 }

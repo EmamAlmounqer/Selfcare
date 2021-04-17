@@ -880,11 +880,11 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                 foreach (var _ZoneIDsOfCountry in zoneIDsOfCountry)
                 {
                     List<Service> PlanBYZone = AllAvailablePlans.Where(x => x.ZoneIds.Contains(_ZoneIDsOfCountry)).ToList();
-                    foreach(var plan in PlanBYZone)
+                    foreach (var plan in PlanBYZone)
                     {
                         availablePlans.Add(plan);
                     }
-                   
+
                 }
 
 
@@ -899,23 +899,26 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                     {
                         foreach (var Service in availablePlans)
                         {
-                            RoamingPLan = new InternationalPLan
+                            if (AvailablePlan.AdjustmentReason == Service.AdjustmentReason)
                             {
-                                ID = Service.Id,
-                                Name = Service.Name,
-                                ChargingType = Service.ChargingType.ToString(),
-                                Price = Service.Cost,
-                                Type = Service.ServiceType.ToString().Replace("_", "-"),
-                                Unit = Service.Unit.ToString(),
-                                Validity = Service.DurationInDays.ToString(),
-                                ZoneIDs = Service.ZoneIds.Distinct().ToList(),
-                                VATPercentage = Service.VATPercentage,
-                                PriceVATExc = Service.CostVATExc,
-                                Value = Service.InitialValue,
+                                RoamingPLan = new InternationalPLan
+                                {
+                                    ID = Service.Id,
+                                    Name = Service.Name,
+                                    ChargingType = Service.ChargingType.ToString(),
+                                    Price = Service.Cost,
+                                    Type = Service.ServiceType.ToString().Replace("_", "-"),
+                                    Unit = Service.Unit.ToString(),
+                                    Validity = Service.DurationInDays.ToString(),
+                                    ZoneIDs = Service.ZoneIds.Distinct().ToList(),
+                                    VATPercentage = Service.VATPercentage,
+                                    PriceVATExc = Service.CostVATExc,
+                                    Value = Service.InitialValue,
 
-                            };
-                            ZoneIds.AddRange(Service.ZoneIds);
-                            RoamingPLans.Add(RoamingPLan);
+                                };
+                                ZoneIds.AddRange(Service.ZoneIds);
+                                RoamingPLans.Add(RoamingPLan);
+                            }
                         }
                         RoamingPack = new InternationalPack
                         {

@@ -112,6 +112,8 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RechargeByVoucher.cs" />
+    <Compile Include="RechargeByVoucherOperation.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config" />
@@ -141,9 +143,17 @@
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.RechargeByVoucher\LP.WSC.Micro.DataContract.RechargeByVoucher.csproj">
       <Project>{346748b6-bbd8-44d0-afa1-6f1b79807377}</Project>
       <Name>LP.WSC.Micro.DataContract.RechargeByVoucher</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
+      <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
+      <Name>LP.WSC.NobillCommunicator</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
