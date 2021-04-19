@@ -2019,7 +2019,7 @@ namespace LP.WSC.Core.Utilites
                                     break;
                                 else if (SimActivated == false && db.UserSelectedPlan.Any(p => p.RegId == RegId))
                                 {
-                                    if (db.UserSelectedPlan.Any(x => x.SubscriptionTypeIDs == "2,1" || x.SubscriptionTypeIDs == "1,2" /*&& x.IsPlanPaid && x.PromotionId == -1*/))
+                                    if (db.UserSelectedPlan.Any(x => (x.SubscriptionTypeIDs == "2,1" || x.SubscriptionTypeIDs == "1,2") && x.RegId == RegId))
                                     {
                                         flowStatusFlags.Add(item.FlagsName, false);
                                     }

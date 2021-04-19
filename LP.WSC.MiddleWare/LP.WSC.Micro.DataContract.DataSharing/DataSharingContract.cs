@@ -92,7 +92,7 @@ namespace LP.WSC.Micro.DataContract.DataSharing
 
     [Serializable]
     [DataContract]
-    public class PlanShareUpdateResponse : ReturnResponse
+    public class PlanShareUpdateRequest 
     {
         [DataMember]
         public string MSISDN { set; get; }
@@ -106,6 +106,13 @@ namespace LP.WSC.Micro.DataContract.DataSharing
     [Serializable]
     [DataContract]
     public class RequestMoreDataResponse : ReturnResponse
+    {
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PlanShareUpdateResponse : ReturnResponse
     {
 
     }

@@ -33,20 +33,16 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
             {
                 try
                 {
-                    //using (ChangePlansOperation subscribePlansOperation = new ChangePlansOperation())
-                    //{
-
-                    //    boolResult = subscribePlansOperation.ChangePlan(MSISDN, newID, PromotionCodes);
 
                     returnParam.TotalPlan = 26843545600;
-                    returnParam.Unit = "Data";
+                    returnParam.Unit = "bytes";
                     returnParam.Used = 2469606195;
                     returnParam.MaxAllowedLimit = 10737418240;
                     returnParam.ActiveSharings = new List<ActiveSharingObj>()
                     {
                         new ActiveSharingObj()
                         {
-                          Type= "DATA",
+                          Type= "Data",
                           Limit=2147483648,
                           Used= 536870912,
                           MSISDN= "966receiver",
@@ -54,7 +50,7 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
                         },
                         new ActiveSharingObj()
                         {
-                          Type= "DATA",
+                          Type= "Data",
                           Limit=5368709120,
                           Used= 1342177280,
                           MSISDN= "966receiver",
@@ -67,7 +63,7 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
                         new InactiveSharingsObj()
                         {
                             MSISDN= "966child1",
-                            Type= "DATA",
+                            Type= "Data",
                             Eligilbity= new EligilbityObj()
                             {
                                 IsEligible=false,
@@ -90,8 +86,8 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
                         },
                         new InactiveSharingsObj()
                         {
-                             MSISDN= "966child1",
-                            Type= "DATA",
+                            MSISDN= "966child1",
+                            Type= "Data",
                             Eligilbity= new EligilbityObj()
                             {
                                 IsEligible=true,
@@ -170,16 +166,16 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
 
         [Route("Update")]
         [HttpPost]
-        public List<PlanShareUpdateResponse> Update(string MSISDN)
+        public PlanShareUpdateResponse Update(string MSISDN, List<PlanShareUpdateRequest> planShareDetails )
         {
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
             var outParam = new Dictionary<string, object>();
-            List<PlanShareUpdateResponse> returnParam = new List<PlanShareUpdateResponse>();
+            PlanShareUpdateResponse returnParam = new PlanShareUpdateResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
-                ResponseResult ListResult = new ResponseResult();
+               // ResponseResult ListResult = new ResponseResult();
                 try
                 {
                     //using (ChangePlansOperation subscribePlansOperation = new ChangePlansOperation())
@@ -187,21 +183,11 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
 
                     //    boolResult = subscribePlansOperation.ChangePlan(MSISDN, newID, PromotionCodes);
 
-                    returnParam.Add(new PlanShareUpdateResponse()
-                    {
-                        MSISDN = "966child1",
-                        Type = "DATA",
-                        Limit = 3221225472
-                    });
-                    returnParam.Add(new PlanShareUpdateResponse()
-                    {
-                        MSISDN = "966dad",
-                        Type = "DATA",
-                        Limit = 5368709120
-                    });
+                   
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "PlanShareUpdate");
-                    return returnParam;
+                    returnParam.Response.Code = 8;
+                  
                     // return boolResult;
                     //}
 
@@ -210,50 +196,50 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
 
-                    ListResult = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = ListResult.Code;
+                    faildresponse.ErrorCode = returnParam.Response.Code;
                     faildresponse.ErrorMessage = ex.Message;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                 }
                 catch (SessionTimeOutException stoe)
                 {
                     LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                    ListResult = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = ListResult.Code;
-                    faildresponse.ErrorMessage = ListResult.ErrorMessage;
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (UnAuthorizedException e)
                 {
-                    ListResult = (new ValidationMsg())[e._ResponseCode].Result;
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = ListResult.Code;
-                    faildresponse.ErrorMessage = ListResult.ErrorMessage;
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (LoginIdExpireException)
                 {
-                    ListResult = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = ListResult.Code;
-                    faildresponse.ErrorMessage = ListResult.ErrorMessage;
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (Exception ex)
                 {
-                    ListResult = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (ListResult.Code == 8)
+                if (returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = ListResult.Code;
-                    faildresponse.ErrorMessage = ListResult.ErrorMessage;
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }

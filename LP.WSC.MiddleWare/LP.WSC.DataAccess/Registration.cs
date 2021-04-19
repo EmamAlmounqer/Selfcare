@@ -11,7 +11,7 @@ namespace LP.WSC.DataAccess
 {
     using System;
     using System.Collections.Generic;
-    
+
     public partial class Registration
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
@@ -45,7 +45,7 @@ namespace LP.WSC.DataAccess
             this.CustomerAdsConsumption = new HashSet<CustomerAdsConsumption>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
         }
-    
+
         public int ID { get; set; }
         public string Email { get; set; }
         public string Password { get; set; }
@@ -75,7 +75,7 @@ namespace LP.WSC.DataAccess
         public bool IsDealerReg { get; set; }
         public Nullable<int> CustomerEligibililtyID { get; set; }
         public bool IsEmailValidated { get; set; }
-    
+
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

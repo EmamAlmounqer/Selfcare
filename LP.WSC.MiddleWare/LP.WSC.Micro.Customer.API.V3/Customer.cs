@@ -70,7 +70,7 @@ namespace LP.WSC.Micro.Customer.API
                 List<int> access = db.Access.Where(z => z.RegID == registration.ID).Select(b => b.BookedNumberID).ToList();
                 if (access != null)
                 {
-                    var numbersWitheAcces1 = db.Booked_Numbers.Include("Registration").Include("VanityLevels").Where(y => (access.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1));
+                    var numbersWitheAcces1 = db.Booked_Numbers./*Include("Registration").*/Include("VanityLevels").Where(y => (access.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1));
                     if (numbersWitheAcces1 != null)
                     {
                         numbersWitheAcces.AddRange(numbersWitheAcces1);
@@ -124,6 +124,7 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.MSISDN = number.BookedNumber;
                         numberwithfamilyDetails.PUKCode = ViewPUKcode(number.BookedNumber);
                         numberwithfamilyDetails.eSIMUrl = _eSIMUrl;
+                        numberwithfamilyDetails.AvatarName = number.Avatar;
                         numberwithfamilyDetails.VanityLevelId = number.VanityLevels.VanityID /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId*/;
                         if (registration.ID == number.RegId)
                         {

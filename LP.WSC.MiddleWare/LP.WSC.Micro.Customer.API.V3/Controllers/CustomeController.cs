@@ -142,7 +142,7 @@ namespace LP.WSC.Micro.Customer.API.Controllers
         public SetNumberAvatarResponse SetNumberAvatar(string MSISDN,string AvatarName)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { { "AvatarName", AvatarName }, { "MSISDN", MSISDN } };
             SetNumberAvatarResponse returnParam = new SetNumberAvatarResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -152,12 +152,10 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                     using (CustomerOperation opration = new CustomerOperation())
                     {
 
-                        //returnParam = opration.GetCustomerNumbers();
+                        returnParam = opration.SetNumberAvatar(MSISDN, AvatarName);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SetNumberAvatar");
-                        returnParam.Response.Code = 8;
-
-
+                        
                     }
                 }
 
