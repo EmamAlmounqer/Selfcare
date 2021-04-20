@@ -2093,27 +2093,27 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 SubscribtionData subscribtionDetails = null;
                 int result = NobillCustomerDetails.GetSubscribtionData(number.BookedNumber, out subscribtionDetails);
 
-                if (result == 0)
-                {
-                    string accountNumber = subscribtionDetails.account_number;
-                    Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient Client = new Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient();
-                    try
-                    {
-                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
-                    }
-                    catch
-                    {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
-                        Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                        return Response;
-                    }
-                }
-                else
-                {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + number.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
-                    Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    return Response;
-                }
+                //if (result == 0)
+                //{
+                //    string accountNumber = subscribtionDetails.account_number;
+                //    Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient Client = new Micro.GetUsageHistory.API.ActivationServices.ActivationServiceClient();
+                //    try
+                //    {
+                //        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                //    }
+                //    catch
+                //    {
+                //        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
+                //        Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                //        return Response;
+                //    }
+                //}
+                //else
+                //{
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + number.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
+                //    Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                //    return Response;
+                //}
                 //----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == number.RegId);
 
