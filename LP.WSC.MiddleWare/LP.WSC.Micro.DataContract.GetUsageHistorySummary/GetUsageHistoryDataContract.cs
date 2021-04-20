@@ -246,7 +246,7 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         [DataMember]
         public string Unit { get; set; }
         [DataMember]
-        public int PeriodInDays { get; set; }
+        public Double PeriodInDays { get; set; }
 
 
     }

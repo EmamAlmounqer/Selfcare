@@ -2247,7 +2247,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     return Response;
                 }
 
-                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]); ;
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
 
                 if (number.RegId == FatherRegidInt || access != null)
@@ -2279,7 +2279,8 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                                 Summary.ServiceType = details.Source;
 
                             }
-                            Summary.PeriodInDays = Convert.ToDateTime(item.Timestamp).Day;
+                            var Day_Sum_Duration = TimeSpan.FromMilliseconds(Convert.ToDouble(item.Timestamp));
+                            Summary.PeriodInDays = Day_Sum_Duration.TotalDays;
                             Response.ServicesSummary.Add(Summary);
                         }
 
@@ -2406,99 +2407,99 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             var Details = new Micro.GetUsageHistory.API.DocumentsGeneratorService.UsageSummaryPDFDetails();
             UsageSummaryPDFResponse response = new UsageSummaryPDFResponse();
 
-            //Parallel.Invoke(() =>
-            //{
-
-            //    UsageDailyDetailsRespons.Add(GetUsageHistoryDetails("1", MSISDN, 2));
-
-            //},
-            //() =>
-            //{
-            //    UsageDailyDetailsRespons.Add(GetUsageHistoryDetails("2", MSISDN, 2));
-            //},
-            //() =>
-            //{
-            //    UsageDailyDetailsRespons.Add(GetUsageHistoryDetails("3", MSISDN, 2));
-            //}
-            //);
-            UsageDailyDetailsRespons = new List<UsageHistoryDetailsResponse>()
+            Parallel.Invoke(() =>
             {
-                new UsageHistoryDetailsResponse()
-                {
-                    Calls= new List<Calls_Details>()
-                    {
-                        new Calls_Details()
-                        {
-                            Cost=10,
-                            SourceChannel="tes",
-                            Destination="966571234567",
-                            Duration=10,
-                            Source="calls",
-                            Timestamp="10000",
-                            TrafficRecordType="",
-                            Unit="test",
 
-                        },
-                          new Calls_Details()
-                        {
-                            Cost=20,
-                            SourceChannel="tes",
-                            Destination="966571234567",
-                            Duration=10,
-                            Source="calls",
-                            Timestamp="10000",
-                            TrafficRecordType="",
-                            Unit="test",
+                UsageDailyDetailsRespons.Add(GetUsageHistoryDetails("1", MSISDN, 2));
 
-                        }
-                    },
-                    SMS = new List<SMS_Details>()
-                    {
-                        new SMS_Details()
-                        {
-                            Cost=100,
-                            SourceChannel="tes",
-                            Destination="966571234567",
-                            Duration=10,
-                            Source="calls",
-                            Timestamp="10000",
-                            TrafficRecordType="",
-                            Unit="SMS",
-                            Value=100,
-                        },
+            },
+            () =>
+            {
+                UsageDailyDetailsRespons.Add(GetUsageHistoryDetails("2", MSISDN, 2));
+            },
+            () =>
+            {
+                UsageDailyDetailsRespons.Add(GetUsageHistoryDetails("3", MSISDN, 2));
+            }
+            );
+            //UsageDailyDetailsRespons = new List<UsageHistoryDetailsResponse>()
+            //{
+            //    new UsageHistoryDetailsResponse()
+            //    {
+            //        Calls= new List<Calls_Details>()
+            //        {
+            //            new Calls_Details()
+            //            {
+            //                Cost=10,
+            //                SourceChannel="tes",
+            //                Destination="966571234567",
+            //                Duration=10,
+            //                Source="calls",
+            //                Timestamp="10000",
+            //                TrafficRecordType="",
+            //                Unit="test",
 
-                        new SMS_Details()
-                        {
-                            Cost=1545,
-                            SourceChannel="tes",
-                            Destination="966571234567",
-                            Duration=10,
-                            Source="calls",
-                            Timestamp="10000",
-                            TrafficRecordType="",
-                            Unit="SMSwwwww",
-                            Value=100,
-                        },
+            //            },
+            //              new Calls_Details()
+            //            {
+            //                Cost=20,
+            //                SourceChannel="tes",
+            //                Destination="966571234567",
+            //                Duration=10,
+            //                Source="calls",
+            //                Timestamp="10000",
+            //                TrafficRecordType="",
+            //                Unit="test",
 
-                    },
-                    Data= new List<Data_Details>()
-                    {
-                        new Data_Details()
-                        {
-                            Cost=1545,
-                            SourceChannel="tes",
-                            Name="test",
-                            Duration=10,
-                            Source="calls",
-                            Timestamp="10000",
-                            Type="whatsup",
-                            Unit="SMSwwwww",
-                            Value=100,
-                        }
-                    }
+            //            }
+            //        },
+            //        SMS = new List<SMS_Details>()
+            //        {
+            //            new SMS_Details()
+            //            {
+            //                Cost=100,
+            //                SourceChannel="tes",
+            //                Destination="966571234567",
+            //                Duration=10,
+            //                Source="calls",
+            //                Timestamp="10000",
+            //                TrafficRecordType="",
+            //                Unit="SMS",
+            //                Value=100,
+            //            },
 
-                }
-            };
+            //            new SMS_Details()
+            //            {
+            //                Cost=1545,
+            //                SourceChannel="tes",
+            //                Destination="966571234567",
+            //                Duration=10,
+            //                Source="calls",
+            //                Timestamp="10000",
+            //                TrafficRecordType="",
+            //                Unit="SMSwwwww",
+            //                Value=100,
+            //            },
+
+            //        },
+            //        Data= new List<Data_Details>()
+            //        {
+            //            new Data_Details()
+            //            {
+            //                Cost=1545,
+            //                SourceChannel="tes",
+            //                Name="test",
+            //                Duration=10,
+            //                Source="calls",
+            //                Timestamp="10000",
+            //                Type="whatsup",
+            //                Unit="SMSwwwww",
+            //                Value=100,
+            //            }
+            //        }
+
+            //    }
+            //};
             foreach (UsageHistoryDetailsResponse UsageDailyDetailsRespon in UsageDailyDetailsRespons)
             {
                 if (UsageDailyDetailsRespon.Calls.Count != 0)

@@ -202,28 +202,28 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
                 {
                     using (GetUsageHistoryOperation opration = new GetUsageHistoryOperation())
                     {
-                        returnParam.ServicesSummary = new List<ServiceSummary>()
-                        {
-                            new ServiceSummary()
-                            {
-                                ServiceType="DATA",
-                                Value=150,
-                                Unit= "minutes",
-                                PeriodInDays=30
-                            },
-                            new ServiceSummary()
-                            {
-                                 ServiceType="VOICE-LCL",
-                                Value=11221454,
-                                Unit= "bytes",
-                                PeriodInDays=30
-                            }
-                        };
-                        //returnParam = opration.UsageSummary(MSISDN);
+                        //returnParam.ServicesSummary = new List<ServiceSummary>()
+                        //{
+                        //    new ServiceSummary()
+                        //    {
+                        //        ServiceType="DATA",
+                        //        Value=150,
+                        //        Unit= "minutes",
+                        //        PeriodInDays=30
+                        //    },
+                        //    new ServiceSummary()
+                        //    {
+                        //         ServiceType="VOICE-LCL",
+                        //        Value=11221454,
+                        //        Unit= "bytes",
+                        //        PeriodInDays=30
+                        //    }
+                        //};
+                        returnParam = opration.UsageSummary(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "UsageSummary");
-                        returnParam.Response.Code = 8;
-                        return returnParam;
+                        //returnParam.Response.Code = 8;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)
