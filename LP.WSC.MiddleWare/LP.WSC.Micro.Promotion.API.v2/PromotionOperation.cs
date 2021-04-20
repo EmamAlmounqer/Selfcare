@@ -14,6 +14,8 @@ using LP.WSC.Core.POPlanServices;
 //using LP.WSC.NobillCommunicator;
 using System.Data.SqlClient;
 using LP.WSC.NobillCommunicator;
+using System.Text.RegularExpressions;
+using System.Globalization;
 
 namespace LP.WSC.Micro.Promotion.API.v2
 {
@@ -360,7 +362,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     {
                         LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), promoId, plugincode, MSISDN, null);
 
-                        if (promo != null && promo.PromotionDTO!=null)
+                        if (promo != null && promo.PromotionDTO != null)
                         {
                             AvailableEventsPromotionResponse AvEvents = new AvailableEventsPromotionResponse()
                             {
@@ -400,10 +402,11 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 DateTime fromDateWH = DateTime.Now.AddMonths(-3);
                 DateTime ToDateWH = DateTime.Now;
 
-                /*System.Threading.Tasks.Task.Factory.StartNew(() => {*/ using (DWHStagingDataEntities Ddb = new DWHStagingDataEntities()) { PromoHistory = Ddb.Database.SqlQuery<GetAdjustmentDetails_Result>("exec GetAdjustmentDetails @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", MSISDN), new SqlParameter("fromDate", fromDateWH), new SqlParameter("toDate", ToDateWH)).ToList(); } /*}*//*);*/
-               // ------------------------DWH Call-------------------------------------------------------------------------------------- -
+                /*System.Threading.Tasks.Task.Factory.StartNew(() => {*/
+                using (DWHStagingDataEntities Ddb = new DWHStagingDataEntities()) { PromoHistory = Ddb.Database.SqlQuery<GetAdjustmentDetails_Result>("exec GetAdjustmentDetails @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", MSISDN), new SqlParameter("fromDate", fromDateWH), new SqlParameter("toDate", ToDateWH)).ToList(); } /*}*//*);*/
+                                                                                                                                                                                                                                                                                                                                                                  // ------------------------DWH Call-------------------------------------------------------------------------------------- -
 
-               // -------------------------------------------Nobill call------------------------------------------------------------ -
+                // -------------------------------------------Nobill call------------------------------------------------------------ -
                 DateTime toDateNobill = DateTime.Now;
                 NobillCommunicator.UserAccountHistoryRequest request = new UserAccountHistoryRequest();
                 request.MSISDN = MSISDN;
@@ -417,10 +420,10 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         PromoHistory.Add(new GetAdjustmentDetails_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, /*duration = Convert.ToInt32(item.durationField),*/ timestamp = Convert.ToDateTime(item.dateTimeOrdering), msisdn = item.phoneNumberField, internalreferenceid = item.InternalReferenceId/*, countertypename = item.CounterTypeName*/, adjustmenttype = item.adjustmentTypeField, adjustment_reason = item.adjustmentReasonField });
                     }
                 }
-               // --------------------------------------------------------------------------------------------------------------------------------------------------------
-               // ------------------------------Reomve Dublicated
+                // --------------------------------------------------------------------------------------------------------------------------------------------------------
+                // ------------------------------Reomve Dublicated
                 PromoHistory = PromoHistory.DistinctBy(p => p.internalreferenceid).ToList();
-               // ------------------------DWH Call-------------------------------------------------------------------------------------- -
+                // ------------------------DWH Call-------------------------------------------------------------------------------------- -
 
                 double totalAmount = 0;
                 Response.Rewards = new List<Reward>();
@@ -435,17 +438,31 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         reward.Datetime = promo.timestamp.ToWSCFormat();
                         reward.Percentage = 0.15;
                         reward.Type = "AutoTopUp";
-                       
+
                         totalAmount += Convert.ToDouble(promo.amount);
                         Response.Rewards.Add(reward);
                     }
                     else if (promo.adjustment_reason == adjustmenttypeForTopUp)
                     {
-                        reward.Amount = Convert.ToDouble(promo.amount);
+                        double IntAmount = 0;
+                        string Amount = promo.additional_info;
+                        String StrAmount = Regex.Match(Amount, @"\d+").Value;
+                        if (StrAmount == "0")
+                        {
+                            Match Amountest = Regex.Match(Amount, "^.*([0-9]+\\.[0-9]+).*$");//Regex.Match(Amount, @"\d+").Value;
+                            IntAmount = Convert.ToDouble(Amountest.Groups[1].Value, CultureInfo.InvariantCulture);
+                        }
+                        else
+                        {
+                            IntAmount = Convert.ToDouble(StrAmount);
+                        }
+
+                        reward.Amount = Convert.ToDouble(IntAmount * 0.05);
+                        reward.Amount=Math.Round(reward.Amount, 2);
                         reward.Datetime = promo.timestamp.ToWSCFormat();
                         reward.Percentage = 0.05;
                         reward.Type = "TopUp";
-                        totalAmount += Convert.ToDouble(promo.amount);
+                        totalAmount += reward.Amount;
                         Response.Rewards.Add(reward);
                     }
                     //else if (promo.adjustmenttype == "voucher")
@@ -460,7 +477,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
 
                 }
-
+                totalAmount = Math.Round(totalAmount, 2);
                 Response.TotalRewards = totalAmount;
                 Response.Currency = Currency;
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

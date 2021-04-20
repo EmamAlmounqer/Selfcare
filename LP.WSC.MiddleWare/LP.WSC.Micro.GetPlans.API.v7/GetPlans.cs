@@ -2243,7 +2243,7 @@ namespace LP.WSC.Micro.GetPlans.API
             LP.WSC.Micro.DataContract.GetPlans.Services Services = new LP.WSC.Micro.DataContract.GetPlans.Services();
             List<availablePacks> AvailablePacks = new List<availablePacks>();
             List<PlanPrice> packagePriceTables = new List<PlanPrice>();
-          
+
             responseCode = "0";
 
             List<PredefinedPlan> PredefinedPlanService = null;
@@ -2312,7 +2312,9 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             packagePriceTables = client.GetPackagePriceList(productCodes, true, out resultCode);
                             PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode);
-                            AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs,ProductCode = productCodes, Filters = Filter }, out resultCode);
+                            if (MSISDN != null)
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, Filters = Filter, MSISDN = MSISDN }, out resultCode);
+                            else AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, Filters = Filter }, out resultCode);
                         }
 
                     }
@@ -2331,7 +2333,9 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             packagePriceTables = client.GetPackagePriceList(productCodes, true, out resultCode);
                             PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, PackageTypeID = 7 }, out resultCode);
-                            AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes }, out resultCode);
+                            if (MSISDN != null)
+                                AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, MSISDN = MSISDN }, out resultCode);
+                            else AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes }, out resultCode);
                         }
                     }
 
@@ -2423,7 +2427,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             {
                                 List<PlanDTO> freePlanService = freePlan.Promotions.Select(x => x.FreePlan).ToList();
 
-                                if(freePlanService!=null)
+                                if (freePlanService != null)
                                 {
                                     foreach (var _freePlanService in freePlanService)
                                     {
@@ -2442,12 +2446,12 @@ namespace LP.WSC.Micro.GetPlans.API
                                         Freeservices.TimeSegment = null; //_freePlanService.TimeSegment.ToString();
                                         pack.Services.Add(Freeservices);
                                     }
-                                   
+
 
                                 }
                             }
                             //---------------------------------------------------------------------------------------------------------------------------------
-                           // pack.Services.Add(services);
+                            // pack.Services.Add(services);
                             pack.ID = availableService.Id.ToString();
                             pack.PackageType = availableService.ServiceType.ToString().Replace("_", "-"); ;
                             pack.Price = availableService.CostVATExc;

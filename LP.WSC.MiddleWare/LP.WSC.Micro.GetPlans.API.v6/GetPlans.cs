@@ -1040,7 +1040,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 #endregion
                 responseCode = resultCode.ErrorCode;
                 CurrentPlansResponseobj.Local.IsPlanPaused = IsPlanPaused;
-                
+
                 #region Content Services
 
                 //----------------------------------------------------------------------Content Services Changes -----------------------------------
@@ -2218,7 +2218,9 @@ namespace LP.WSC.Micro.GetPlans.API
                     packs.SubscriptionId = group.Select(x => x.SubscriptionId).FirstOrDefault();
                     if (group.FirstOrDefault(x => x.ServiceChargingType == eServiceChargingType.Promotion) != null)
                     {
-                        packs.CanBuyAgain = false;
+                        if (group.Any(x => x.ServiceChargingType != eServiceChargingType.Promotion))
+                            packs.CanBuyAgain = true;
+                        else packs.CanBuyAgain = false;
                     }
                     else
                     {
@@ -2310,7 +2312,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         else
                         {
                             PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCodes, ChannelID = Channel, Filters = Filter, PackageTypeID = 7 }, out resultCode);
-                            AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs,ProductCode = productCodes, Filters = Filter }, out resultCode);
+                            AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCodes, Filters = Filter }, out resultCode);
                         }
 
                     }

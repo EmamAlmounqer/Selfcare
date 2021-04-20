@@ -920,11 +920,12 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                                 RoamingPLans.Add(RoamingPLan);
                             }
                         }
+
                         RoamingPack = new InternationalPack
                         {
                             Code = AvailablePlan.Name,
                             Validity = string.Empty,
-                            ValidityInDays = Convert.ToDecimal(availablePlans.FirstOrDefault().AccurateDurationInDays),
+                            ValidityInDays =/* availablePlans.Any(x => x.AccurateDurationInDays != -1) ? Convert.ToDecimal(availablePlans.FirstOrDefault(x => x.AccurateDurationInDays != -1).AccurateDurationInDays) :*/ Convert.ToDecimal(availablePlans.FirstOrDefault(x=>x.Name == AvailablePlan.Name).AccurateDurationInDays),
                             Price = AvailablePlan.Cost,
                             ZonesIDs = ZoneIds.Distinct().ToList(),
                             Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).Distinct().ToList(),
