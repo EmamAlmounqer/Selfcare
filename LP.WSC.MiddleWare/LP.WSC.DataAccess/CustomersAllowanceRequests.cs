@@ -12,12 +12,15 @@ namespace LP.WSC.DataAccess
     using System;
     using System.Collections.Generic;
     
-    public partial class WSCAPISession_19April
+    public partial class CustomersAllowanceRequests
     {
-        public int ID { get; set; }
-        public Nullable<System.DateTime> CreationDate { get; set; }
-        public string WSCAPISessionID { get; set; }
-        public string APIKey { get; set; }
-        public string APIValue { get; set; }
+        public int Id { get; set; }
+        public Nullable<int> Regid { get; set; }
+        public Nullable<int> BookedNumberId { get; set; }
+        public int TypeId { get; set; }
+        public Nullable<bool> IsValied { get; set; }
+        public Nullable<System.DateTime> RequestTime { get; set; }
+    
+        public virtual AllowanceRequestTypes AllowanceRequestTypes { get; set; }
     }
 }

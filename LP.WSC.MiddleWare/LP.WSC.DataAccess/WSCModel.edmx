@@ -148,6 +148,13 @@ warning 6002: The table/view 'VMWSC.dbo.ActivationNumbers_BK' does not have a pr
           <Property Name="ID" Type="int" Nullable="false" />
           <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
+        <EntityType Name="AllowanceRequestTypes">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" />
+        </EntityType>
         <EntityType Name="AuditLog">
           <Key>
             <PropertyRef Name="Id" />
@@ -576,6 +583,17 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="MSISDN" Type="nvarchar" MaxLength="15" Nullable="false" />
           <Property Name="PromoCodeID" Type="int" Nullable="false" />
           <Property Name="IsUsed" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CustomersAllowanceRequests">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Regid" Type="int" />
+          <Property Name="BookedNumberId" Type="int" />
+          <Property Name="TypeId" Type="int" Nullable="false" />
+          <Property Name="IsValied" Type="bit" />
+          <Property Name="RequestTime" Type="datetime" />
         </EntityType>
         <EntityType Name="CustomerSearchedCountries">
           <Key>
@@ -2417,18 +2435,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="APIKey" Type="nvarchar" MaxLength="100" />
           <Property Name="APIValue" Type="nvarchar" MaxLength="500" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
-        <EntityType Name="WSCAPISession_19April">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="CreationDate" Type="datetime" />
-          <Property Name="WSCAPISessionID" Type="nvarchar" MaxLength="50" />
-          <Property Name="APIKey" Type="nvarchar" MaxLength="100" />
-          <Property Name="APIValue" Type="nvarchar" MaxLength="500" />
-        </EntityType>
         <EntityType Name="WSCAPIUsers">
           <Key>
             <PropertyRef Name="UserName" />
@@ -2800,6 +2806,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Principal>
             <Dependent Role="CustomerPromoCodes">
               <PropertyRef Name="PromoCodeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomersAllowanceRequests_AllowanceRequestTypes">
+          <End Role="AllowanceRequestTypes" Type="Self.AllowanceRequestTypes" Multiplicity="1" />
+          <End Role="CustomersAllowanceRequests" Type="Self.CustomersAllowanceRequests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AllowanceRequestTypes">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CustomersAllowanceRequests">
+              <PropertyRef Name="TypeId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3873,6 +3891,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="AddOn" EntityType="Self.AddOn" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AddOnDetails" EntityType="Self.AddOnDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AddOnType" EntityType="Self.AddOnType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AllowanceRequestTypes" EntityType="Self.AllowanceRequestTypes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AuditLog" EntityType="Self.AuditLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="BlockingInfo" EntityType="Self.BlockingInfo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Booked_Numbers" EntityType="Self.Booked_Numbers" Schema="dbo" store:Type="Tables" />
@@ -3905,6 +3924,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="CustomerIdUpdate" EntityType="Self.CustomerIdUpdate" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerPreferencesLogs" EntityType="Self.CustomerPreferencesLogs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerPromoCodes" EntityType="Self.CustomerPromoCodes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomersAllowanceRequests" EntityType="Self.CustomersAllowanceRequests" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSearchedCountries" EntityType="Self.CustomerSearchedCountries" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSurvey" EntityType="Self.CustomerSurvey" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerVATDetails" EntityType="Self.CustomerVATDetails" Schema="dbo" store:Type="Tables" />
@@ -4163,15 +4183,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
     [Temp_ActiveSIMCAS_BL].[Email] AS [Email]
     FROM [dbo].[Temp_ActiveSIMCAS_BL] AS [Temp_ActiveSIMCAS_BL]</DefiningQuery>
           </EntitySet>
-          <EntitySet Name="WSCAPISession_19April" EntityType="Self.WSCAPISession_19April" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [WSCAPISession_19April].[ID] AS [ID], 
-    [WSCAPISession_19April].[CreationDate] AS [CreationDate], 
-    [WSCAPISession_19April].[WSCAPISessionID] AS [WSCAPISessionID], 
-    [WSCAPISession_19April].[APIKey] AS [APIKey], 
-    [WSCAPISession_19April].[APIValue] AS [APIValue]
-    FROM [dbo].[WSCAPISession_19April] AS [WSCAPISession_19April]</DefiningQuery>
-          </EntitySet>
           <AssociationSet Name="FK_Access_AccessType" Association="Self.FK_Access_AccessType">
             <End Role="AccessType" EntitySet="AccessType" />
             <End Role="Access" EntitySet="Access" />
@@ -4287,6 +4298,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_CustomerPromoCodes_PromoCode" Association="Self.FK_CustomerPromoCodes_PromoCode">
             <End Role="PromoCode" EntitySet="PromoCode" />
             <End Role="CustomerPromoCodes" EntitySet="CustomerPromoCodes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomersAllowanceRequests_AllowanceRequestTypes" Association="Self.FK_CustomersAllowanceRequests_AllowanceRequestTypes">
+            <End Role="AllowanceRequestTypes" EntitySet="AllowanceRequestTypes" />
+            <End Role="CustomersAllowanceRequests" EntitySet="CustomersAllowanceRequests" />
           </AssociationSet>
           <AssociationSet Name="FK_DeliveryRequest_Booked_Numbers" Association="Self.FK_DeliveryRequest_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
@@ -4815,7 +4830,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="Province_BackUp" EntityType="WSCModel.Province_BackUp" />
           <EntitySet Name="RegLogDetails" EntityType="WSCModel.RegLogDetails" />
           <EntitySet Name="Temp_ActiveSIMCAS_BL" EntityType="WSCModel.Temp_ActiveSIMCAS_BL" />
-          <EntitySet Name="WSCAPISession_19April" EntityType="WSCModel.WSCAPISession_19April" />
           <AssociationSet Name="FK_Access_AccessType" Association="WSCModel.FK_Access_AccessType">
             <End Role="AccessType" EntitySet="AccessType" />
             <End Role="Access" EntitySet="Access" />
@@ -5319,6 +5333,12 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_Threshold_Booked_Numbers" Association="WSCModel.FK_Threshold_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="Threshold" EntitySet="Threshold" />
+          </AssociationSet>
+          <EntitySet Name="AllowanceRequestTypes" EntityType="WSCModel.AllowanceRequestTypes" />
+          <EntitySet Name="CustomersAllowanceRequests" EntityType="WSCModel.CustomersAllowanceRequests" />
+          <AssociationSet Name="FK_CustomersAllowanceRequests_AllowanceRequestTypes" Association="WSCModel.FK_CustomersAllowanceRequests_AllowanceRequestTypes">
+            <End Role="AllowanceRequestTypes" EntitySet="AllowanceRequestTypes" />
+            <End Role="CustomersAllowanceRequests" EntitySet="CustomersAllowanceRequests" />
           </AssociationSet>
           </EntityContainer>
         <EntityType Name="AbsherDetails">
@@ -7419,16 +7439,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="CustomerID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
-        <EntityType Name="WSCAPISession_19April">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="CreationDate" Type="DateTime" Precision="3" />
-          <Property Name="WSCAPISessionID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="APIKey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="APIValue" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-        </EntityType>
         <Association Name="FK_Access_AccessType">
           <End Type="WSCModel.AccessType" Role="AccessType" Multiplicity="1" />
           <End Type="WSCModel.Access" Role="Access" Multiplicity="*" />
@@ -9351,6 +9361,38 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Principal>
             <Dependent Role="Threshold">
               <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AllowanceRequestTypes">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomersAllowanceRequests" Relationship="WSCModel.FK_CustomersAllowanceRequests_AllowanceRequestTypes" FromRole="AllowanceRequestTypes" ToRole="CustomersAllowanceRequests" />
+        </EntityType>
+        <EntityType Name="CustomersAllowanceRequests">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Regid" Type="Int32" />
+          <Property Name="BookedNumberId" Type="Int32" />
+          <Property Name="TypeId" Type="Int32" Nullable="false" />
+          <Property Name="IsValied" Type="Boolean" />
+          <Property Name="RequestTime" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="AllowanceRequestTypes" Relationship="WSCModel.FK_CustomersAllowanceRequests_AllowanceRequestTypes" FromRole="CustomersAllowanceRequests" ToRole="AllowanceRequestTypes" />
+        </EntityType>
+        <Association Name="FK_CustomersAllowanceRequests_AllowanceRequestTypes">
+          <End Type="WSCModel.AllowanceRequestTypes" Role="AllowanceRequestTypes" Multiplicity="1" />
+          <End Type="WSCModel.CustomersAllowanceRequests" Role="CustomersAllowanceRequests" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AllowanceRequestTypes">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CustomersAllowanceRequests">
+              <PropertyRef Name="TypeId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -11424,17 +11466,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="WSCAPISession_19April">
-            <EntityTypeMapping TypeName="WSCModel.WSCAPISession_19April">
-              <MappingFragment StoreEntitySet="WSCAPISession_19April">
-                <ScalarProperty Name="APIValue" ColumnName="APIValue" />
-                <ScalarProperty Name="APIKey" ColumnName="APIKey" />
-                <ScalarProperty Name="WSCAPISessionID" ColumnName="WSCAPISessionID" />
-                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <AssociationSetMapping Name="CourierProvince" TypeName="WSCModel.CourierProvince" StoreEntitySet="CourierProvince">
             <EndProperty Name="Province">
               <ScalarProperty Name="Id" ColumnName="ProvinceID" />
@@ -11966,6 +11997,26 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="BookedNumber" ColumnName="BookedNumber" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AllowanceRequestTypes">
+            <EntityTypeMapping TypeName="WSCModel.AllowanceRequestTypes">
+              <MappingFragment StoreEntitySet="AllowanceRequestTypes">
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomersAllowanceRequests">
+            <EntityTypeMapping TypeName="WSCModel.CustomersAllowanceRequests">
+              <MappingFragment StoreEntitySet="CustomersAllowanceRequests">
+                <ScalarProperty Name="RequestTime" ColumnName="RequestTime" />
+                <ScalarProperty Name="IsValied" ColumnName="IsValied" />
+                <ScalarProperty Name="TypeId" ColumnName="TypeId" />
+                <ScalarProperty Name="BookedNumberId" ColumnName="BookedNumberId" />
+                <ScalarProperty Name="Regid" ColumnName="Regid" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

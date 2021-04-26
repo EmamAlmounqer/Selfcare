@@ -218,7 +218,6 @@
         <EntityTypeShape EntityType="WSCModel.Province_BackUp" Width="1.5" PointX="27.75" PointY="26.75" />
         <EntityTypeShape EntityType="WSCModel.RegLogDetails" Width="1.5" PointX="28.75" PointY="0.75" />
         <EntityTypeShape EntityType="WSCModel.Temp_ActiveSIMCAS_BL" Width="1.5" PointX="28.75" PointY="4.75" />
-        <EntityTypeShape EntityType="WSCModel.WSCAPISession_19April" Width="1.5" PointX="28.75" PointY="7.75" />
         <AssociationConnector Association="WSCModel.FK_Access_AccessType" />
         <AssociationConnector Association="WSCModel.FK_Access_Registration" />
         <AssociationConnector Association="WSCModel.FK_AccountStatementHistory_Registration" />
@@ -337,6 +336,9 @@
         <AssociationConnector Association="WSCModel.FK_MNPStaging_Booked_Numbers1" />
         <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
+        <EntityTypeShape EntityType="WSCModel.AllowanceRequestTypes" Width="1.5" PointX="25.375" PointY="30.25" />
+        <EntityTypeShape EntityType="WSCModel.CustomersAllowanceRequests" Width="1.5" PointX="27.625" PointY="29.875" />
+        <AssociationConnector Association="WSCModel.FK_CustomersAllowanceRequests_AllowanceRequestTypes" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

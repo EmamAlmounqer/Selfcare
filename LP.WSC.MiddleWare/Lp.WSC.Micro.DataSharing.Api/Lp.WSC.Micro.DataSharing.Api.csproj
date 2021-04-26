@@ -103,6 +103,7 @@
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\DataSharingController.cs" />
+    <Compile Include="DataShareOperation.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -143,6 +144,14 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.DataSharing\LP.WSC.Micro.DataContract.DataSharing.csproj">
       <Project>{271bca26-7fcf-45e6-9a41-f10ea2df3cee}</Project>
       <Name>LP.WSC.Micro.DataContract.DataSharing</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.Notification\LP.WSC.Micro.Notification.csproj">
+      <Project>{95B8E98F-7A9E-4B4C-A8C8-4C4BAA7F46A6}</Project>
+      <Name>LP.WSC.Micro.Notification</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
+      <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
+      <Name>LP.WSC.NobillCommunicator</Name>
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>

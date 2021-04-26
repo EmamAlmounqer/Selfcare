@@ -78,6 +78,7 @@ namespace LP.WSC.DataAccess
         public Nullable<int> SimReplacementId { get; set; }
         public Nullable<int> ActivationState { get; set; }
         public string Avatar { get; set; }
+
         public virtual BookingStatus BookingStatus1 { get; set; }
         public virtual City City1 { get; set; }
         public virtual IDType IDType1 { get; set; }

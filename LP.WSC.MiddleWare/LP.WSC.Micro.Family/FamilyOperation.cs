@@ -869,7 +869,7 @@ namespace LP.WSC.Micro.Family
                 {
                     var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                     var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberId.ID);
-                    var FatherMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.RegId == access.RegID && x.is);
+                    var FatherMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.RegId == access.RegID && x.IsPrimary);
                     if (bookedNumberId != null && access != null)
                     {
                         List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();

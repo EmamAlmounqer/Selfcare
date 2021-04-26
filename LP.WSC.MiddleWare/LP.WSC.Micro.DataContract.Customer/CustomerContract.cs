@@ -259,7 +259,9 @@ namespace LP.WSC.Micro.DataContract.Customer
         public string RunningReplacementOperation { set; get; }
         [DataMember]
         public string AvatarName { set; get; }
-
+        [DataMember]
+        public bool IsMainPlanShare { get; set; }
+        
 
 
 

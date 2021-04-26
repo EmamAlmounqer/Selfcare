@@ -21,6 +21,8 @@ namespace LP.WSC.Micro.DataContract.DataSharing
         [DataMember]
         public string Unit { set; get; }
         [DataMember]
+        public int MaxAllowedConsumers { set; get; }
+        [DataMember]
         public List<ActiveSharingObj> ActiveSharings { set; get; }
         [DataMember]
         public List<InactiveSharingsObj> InactiveSharings { set; get; }
@@ -35,13 +37,26 @@ namespace LP.WSC.Micro.DataContract.DataSharing
         public string Type { set; get; }
 
         [DataMember]
-        public double Limit { set; get; }
+        public decimal Limit { set; get; }
 
         [DataMember]
-        public double Used { set; get; }
+        public decimal Used { set; get; }
 
         [DataMember]
         public string MSISDN { set; get; }
+
+        [DataMember]
+        public int PlanShareId { set; get; }
+
+        [DataMember]
+        public string Relation { set; get; }
+
+        [DataMember]
+        public string AvatarName { set; get; }
+
+        [DataMember]
+        public string Name { set; get; }
+        
 
         [DataMember]
         public List<string> Requests { set; get; }
@@ -55,6 +70,15 @@ namespace LP.WSC.Micro.DataContract.DataSharing
 
         [DataMember]
         public string Type { set; get; }
+
+        [DataMember]
+        public string Relation { set; get; }
+
+        [DataMember]
+        public string AvatarName { set; get; }
+
+        [DataMember]
+        public string Name { set; get; }
 
         [DataMember]
         public EligilbityObj Eligilbity { set; get; }
@@ -72,6 +96,9 @@ namespace LP.WSC.Micro.DataContract.DataSharing
         [DataMember]
         public List<IneligibilityReasonsObj> IneligibilityReasons { set; get; }
 
+        [DataMember]
+        public List<WarningsObj> Warnings { set; get; }
+
 
     }
 
@@ -88,11 +115,24 @@ namespace LP.WSC.Micro.DataContract.DataSharing
 
     }
 
+    [Serializable]
+    [DataContract]
+    public class WarningsObj
+    {
+        [DataMember]
+        public string Key { set; get; }
+
+        [DataMember]
+        public string Action { set; get; }
+
+
+    }
+
 
 
     [Serializable]
     [DataContract]
-    public class PlanShareUpdateRequest 
+    public class PlanShareUpdateRequest
     {
         [DataMember]
         public string MSISDN { set; get; }
@@ -121,9 +161,56 @@ namespace LP.WSC.Micro.DataContract.DataSharing
     [DataContract]
     public class NotifyUserToAddPlanResponse : ReturnResponse
     {
-      
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class DeletePlanShareResponse : ReturnResponse
+    {
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class MainNumberResponse : ReturnResponse
+    {
+        [DataMember]
+        public EligilbityObj Eligilbity { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PlanShareConsumerResponse : ReturnResponse
+    {
+        [DataMember]
+        public SharedPlanDetailsObj SharedPlanDetails { set; get; }
     }
 
 
-   
+    [Serializable]
+    [DataContract]
+    public class SharedPlanDetailsObj
+    {
+        [DataMember]
+        public int PlanShareId { set; get; }
+
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public string SharedFrom { set; get; }
+        [DataMember]
+        public string Unit { set; get; }
+
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public double Limit { set; get; }
+        [DataMember]
+        public double Used { set; get; }
+        [DataMember]
+        public double Available { set; get; }
+        [DataMember]
+        public double MaxAllowedLimit { set; get; }
+    }
 }
