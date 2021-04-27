@@ -19,11 +19,11 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
     {
         [Route("Summary")]
         [HttpGet]
-        public PlanShareSummaryResponse Summary(string MSISDN, string Type)
+        public PlanShareSummaryResponse Summary(string MSISDN, string ServiceType)
         {
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
-            param.Add("Type", Type);
+            param.Add("Type", ServiceType);
 
 
             var outParam = new Dictionary<string, object>();
@@ -139,10 +139,10 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
                     using (DataShareOperation dataShareOperation = new DataShareOperation())
                     {
 
-                        returnParam = dataShareOperation.Summary(MSISDN, Type);
+                        returnParam = dataShareOperation.Summary(MSISDN, ServiceType);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PlanShareSummary");
-                        returnParam.Response.Code = 8;
+                        // returnParam.Response.Code = 8;
                         // return boolResult;
                         //}
                     }
@@ -224,16 +224,16 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
                 // ResponseResult ListResult = new ResponseResult();
                 try
                 {
-                    //using (DataShareOperation dataShareOperation = new DataShareOperation())
-                    //{
+                    using (DataShareOperation dataShareOperation = new DataShareOperation())
+                    {
 
-                    //returnParam = dataShareOperation.Update(MSISDN, planShareDetails);
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "PlanShareUpdate");
-                    returnParam.Response.Code = 8;
+                        returnParam = dataShareOperation.Update(MSISDN, planShareDetails);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "PlanShareUpdate");
+                        // returnParam.Response.Code = 8;
 
-                    // return boolResult;
-                    //}
+                        // return boolResult;
+                    }
 
                 }
                 catch (FaultException ex)
@@ -474,7 +474,7 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
 
         [Route("Delete")]
         [HttpDelete]
-        public DeletePlanShareResponse Delete(string MSISDN, int PlanShareId)
+        public DeletePlanShareResponse Delete(string MSISDN, int? PlanShareId = 0)
         {
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
@@ -681,7 +681,10 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
             {
                 try
                 {
+                    //using (DataShareOperation dataShareOperation = new DataShareOperation())
+                    //{
 
+                    //    returnParam = dataShareOperation.Consumer(MSISDN, ServiceType);
                     returnParam.SharedPlanDetails = new SharedPlanDetailsObj();
                     returnParam.SharedPlanDetails.Available = 1073741824;
                     returnParam.SharedPlanDetails.Limit = 3221225472;
@@ -763,3 +766,6 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
         }
     }
 }
+
+
+

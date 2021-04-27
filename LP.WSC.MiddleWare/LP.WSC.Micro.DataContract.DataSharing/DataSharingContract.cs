@@ -205,12 +205,12 @@ namespace LP.WSC.Micro.DataContract.DataSharing
         [DataMember]
         public string Type { set; get; }
         [DataMember]
-        public double Limit { set; get; }
+        public decimal Limit { set; get; }
         [DataMember]
-        public double Used { set; get; }
+        public decimal Used { set; get; }
         [DataMember]
-        public double Available { set; get; }
+        public decimal Available { set; get; }
         [DataMember]
-        public double MaxAllowedLimit { set; get; }
+        public decimal MaxAllowedLimit { set; get; }
     }
 }

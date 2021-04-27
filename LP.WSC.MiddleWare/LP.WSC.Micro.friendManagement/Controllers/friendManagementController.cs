@@ -207,11 +207,11 @@ namespace LP.WSC.Micro.friendManagement.Controllers
 
         [Route("Delete")]
         [HttpDelete]
-        public booleanResult Delete(string MSISDN, string FriendName)
+        public booleanResult Delete(string MSISDN, string FreindMSISDN)
         {
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
-            param.Add("FriendName", FriendName);
+            param.Add("FreindMSISDN", FreindMSISDN);
            
 
             var outParam = new Dictionary<string, object>();

@@ -635,6 +635,15 @@
   <wsdl:message name="IPlanService_GetPlanSharingSummaryForConsumers_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q68="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q68:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_GetConsumerDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetConsumerDetails" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetConsumerDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetConsumerDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetConsumerDetails_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q69="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q69:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -981,6 +990,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumers" message="tns:IPlanService_GetPlanSharingSummaryForConsumers_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumersResponse" message="tns:IPlanService_GetPlanSharingSummaryForConsumers_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumersResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPlanSharingSummaryForConsumers_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetConsumerDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetConsumerDetails" message="tns:IPlanService_GetConsumerDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetConsumerDetailsResponse" message="tns:IPlanService_GetConsumerDetails_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetConsumerDetailsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetConsumerDetails_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -1804,6 +1818,18 @@
     </wsdl:operation>
     <wsdl:operation name="GetPlanSharingSummaryForConsumers">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetConsumerDetails">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetConsumerDetails" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

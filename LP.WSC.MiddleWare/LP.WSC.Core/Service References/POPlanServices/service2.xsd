@@ -944,7 +944,7 @@
   <xs:element name="GetPlanSharingSummaryResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q80="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPlanSharingSummaryResult" nillable="true" type="q80:ArrayOfPlanSharingDetails" />
+        <xs:element xmlns:q80="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPlanSharingSummaryResult" nillable="true" type="q80:ArrayOfPlanSharingSummary" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -960,7 +960,7 @@
   <xs:element name="GetPlanSharingSummaryWithEligiblityResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q83="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPlanSharingSummaryWithEligiblityResult" nillable="true" type="q83:ArrayOfPlanSharingSummaryDetailsWithEligibility" />
+        <xs:element xmlns:q83="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPlanSharingSummaryWithEligiblityResult" nillable="true" type="q83:PlanSharingSummaryDetailsWithEligibility" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -1035,7 +1035,23 @@
   <xs:element name="GetPlanSharingSummaryForConsumersResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q90="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPlanSharingSummaryForConsumersResult" nillable="true" type="q90:ArrayOfPlanSharingDetails" />
+        <xs:element xmlns:q90="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPlanSharingSummaryForConsumersResult" nillable="true" type="q90:ArrayOfPlanSharingSummary" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetConsumerDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element xmlns:q91="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="serviceType" type="q91:eServiceType" />
+        <xs:element minOccurs="0" name="includeAvailable" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetConsumerDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q92="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetConsumerDetailsResult" nillable="true" type="q92:SharedPlanDetails" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

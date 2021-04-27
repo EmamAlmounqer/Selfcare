@@ -1334,34 +1334,46 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PlanSharingEligibilityDetails" nillable="true" type="tns:PlanSharingEligibilityDetails" />
-  <xs:complexType name="ArrayOfPlanSharingDetails">
+  <xs:complexType name="ArrayOfPlanSharingSummary">
     <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlanSharingDetails" nillable="true" type="tns:PlanSharingDetails" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlanSharingSummary" nillable="true" type="tns:PlanSharingSummary" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="ArrayOfPlanSharingDetails" nillable="true" type="tns:ArrayOfPlanSharingDetails" />
-  <xs:complexType name="PlanSharingDetails">
+  <xs:element name="ArrayOfPlanSharingSummary" nillable="true" type="tns:ArrayOfPlanSharingSummary" />
+  <xs:complexType name="PlanSharingSummary">
     <xs:sequence>
       <xs:element minOccurs="0" name="Consumer" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Limit" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PlanSharingId" type="xs:int" />
       <xs:element minOccurs="0" name="Used" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="PlanSharingDetails" nillable="true" type="tns:PlanSharingDetails" />
-  <xs:complexType name="ArrayOfPlanSharingSummaryDetailsWithEligibility">
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlanSharingSummaryDetailsWithEligibility" nillable="true" type="tns:PlanSharingSummaryDetailsWithEligibility" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ArrayOfPlanSharingSummaryDetailsWithEligibility" nillable="true" type="tns:ArrayOfPlanSharingSummaryDetailsWithEligibility" />
+  <xs:element name="PlanSharingSummary" nillable="true" type="tns:PlanSharingSummary" />
   <xs:complexType name="PlanSharingSummaryDetailsWithEligibility">
     <xs:sequence>
-      <xs:element minOccurs="0" name="Consumer" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="PlanSharingDetails" nillable="true" type="tns:PlanSharingDetails" />
-      <xs:element minOccurs="0" name="PlanSharingEligibilityDetails" nillable="true" type="tns:PlanSharingEligibilityDetails" />
+      <xs:element minOccurs="0" name="MaxAllowedConsumers" type="xs:int" />
+      <xs:element minOccurs="0" name="MaxAllowedLimit" type="xs:double" />
+      <xs:element minOccurs="0" name="PlanSharingDetailsAndEligibilities" nillable="true" type="tns:ArrayOfPlanSharingDetailsAndEligibility" />
+      <xs:element minOccurs="0" name="TotalPlan" type="xs:double" />
+      <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Used" type="xs:double" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PlanSharingSummaryDetailsWithEligibility" nillable="true" type="tns:PlanSharingSummaryDetailsWithEligibility" />
+  <xs:complexType name="ArrayOfPlanSharingDetailsAndEligibility">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlanSharingDetailsAndEligibility" nillable="true" type="tns:PlanSharingDetailsAndEligibility" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPlanSharingDetailsAndEligibility" nillable="true" type="tns:ArrayOfPlanSharingDetailsAndEligibility" />
+  <xs:complexType name="PlanSharingDetailsAndEligibility">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Consumer" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PlanSharingDetails" nillable="true" type="tns:PlanSharingSummary" />
+      <xs:element minOccurs="0" name="PlanSharingEligibilityDetails" nillable="true" type="tns:PlanSharingEligibilityDetails" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlanSharingDetailsAndEligibility" nillable="true" type="tns:PlanSharingDetailsAndEligibility" />
   <xs:complexType name="ArrayOfPlanSharingRequest">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="PlanSharingRequest" nillable="true" type="tns:PlanSharingRequest" />
@@ -1376,4 +1388,18 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PlanSharingRequest" nillable="true" type="tns:PlanSharingRequest" />
+  <xs:complexType name="SharedPlanDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Available" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Limit" type="xs:decimal" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MaxAllowedLimit" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PlanShareId" type="xs:int" />
+      <xs:element minOccurs="0" name="SharedFrom" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Type" type="tns:eServiceType" />
+      <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Used" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SharedPlanDetails" nillable="true" type="tns:SharedPlanDetails" />
 </xs:schema>

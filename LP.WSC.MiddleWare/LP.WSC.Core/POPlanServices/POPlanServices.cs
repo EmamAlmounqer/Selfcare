@@ -1837,10 +1837,10 @@ namespace LP.WSC.Core.POPlanServices
 
 
 
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingDetails> GetPlanSharingSummaryForConsumers(string MSISDN, List<string> Consumer, eServiceType ServiceType, out ResultCode resultCode)
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> GetPlanSharingSummaryForConsumers(string MSISDN, List<string> Consumer, eServiceType ServiceType, out ResultCode resultCode)
         {
             resultCode = _resultCode;
-            System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingDetails> results = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingDetails>();
+            System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> results = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary>();
             ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
             try
             {
@@ -1957,10 +1957,10 @@ namespace LP.WSC.Core.POPlanServices
             return results;
         }
 
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummaryDetailsWithEligibility> GetPlanSharingSummaryWithEligiblity(string MSISDN, List<string> Consumer, eServiceType ServiceType, out ResultCode resultCode)
+        public LP.WSC.Core.POPlanServices.PlanSharingSummaryDetailsWithEligibility GetPlanSharingSummaryWithEligiblity(string MSISDN, List<string> Consumer, eServiceType ServiceType, out ResultCode resultCode)
         {
             resultCode = _resultCode;
-            System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummaryDetailsWithEligibility> results = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummaryDetailsWithEligibility>();
+            LP.WSC.Core.POPlanServices.PlanSharingSummaryDetailsWithEligibility results = new LP.WSC.Core.POPlanServices.PlanSharingSummaryDetailsWithEligibility();
 
             try
             {
@@ -1987,10 +1987,10 @@ namespace LP.WSC.Core.POPlanServices
             return results;
         }
 
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingDetails> GetPlanSharingSummary(string MSISDN, eServiceType ServiceType, out ResultCode resultCode)
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> GetPlanSharingSummary(string MSISDN, eServiceType ServiceType, out ResultCode resultCode)
         {
             resultCode = _resultCode;
-            System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingDetails> results = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingDetails>();
+            System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> results = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary>();
 
             try
             {
@@ -2076,7 +2076,35 @@ namespace LP.WSC.Core.POPlanServices
         }
 
 
-
+        public LP.WSC.Core.POPlanServices.SharedPlanDetails GetConsumerDetails(string MSISDN, eServiceType ServiceType, bool includeAvailable, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            LP.WSC.Core.POPlanServices.SharedPlanDetails results = new LP.WSC.Core.POPlanServices.SharedPlanDetails();
+            ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        results = client.GetConsumerDetails(MSISDN,  ServiceType, includeAvailable);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetConsumerDetails", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetConsumerDetails", "", ex);
+            }
+            return results;
+        }
     }
 
 }
