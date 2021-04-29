@@ -461,7 +461,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         reward.Amount=Math.Round(reward.Amount, 2);
                         reward.Datetime = promo.timestamp.ToWSCFormat();
                         reward.Percentage = 0.05;
-                        reward.Type = "TopUp";
+                        reward.Type = "Topup";
                         totalAmount += reward.Amount;
                         Response.Rewards.Add(reward);
                     }

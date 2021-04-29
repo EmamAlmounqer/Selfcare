@@ -872,8 +872,16 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             using (POPlanServices AvailablePlansclient = new POPlanServices())
             {
                 List<int> ListIDs = new List<int>();
-                ListIDs.Add(4);
-
+                if(process.ToLower() == "roaming")
+                {
+                    ListIDs.Add(5);
+                }
+                else
+                {
+                    ListIDs.Add(4);
+                }
+                
+                
                 AllAvailablePlans = AvailablePlansclient.GetServices(new ServiceRequest { ProductCode = Convert.ToInt32(ProductCode), ServiceTypes = ListIDs }, out resultCode);
                 zones = clientExternal.GetZones(null);
                 var zoneIDsOfCountry = zones.Where(z => z.Countries.Any(y => y.CountryCodeISO3 == CountryCode)).Select(z => z.Id).ToList();
