@@ -79,7 +79,7 @@
       <HintPath>..\External\itextsharp.dll</HintPath>
     </Reference>
     <Reference Include="LP.Core.Utilities">
-      <HintPath>..\External\LP.Core.Utilities.dll</HintPath>
+      <HintPath>..\2.CoreModules\Utilities\bin\Debug\LP.Core.Utilities.dll</HintPath>
     </Reference>
     <Reference Include="LP.WSC.Core">
       <HintPath>..\LP.WSC.Micro.RegisterDevice.API\bin\LP.WSC.Core.dll</HintPath>
