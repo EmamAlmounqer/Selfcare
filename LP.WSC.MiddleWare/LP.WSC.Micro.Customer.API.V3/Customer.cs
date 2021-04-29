@@ -125,6 +125,7 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.PUKCode = ViewPUKcode(number.BookedNumber);
                         numberwithfamilyDetails.eSIMUrl = _eSIMUrl;
                         numberwithfamilyDetails.AvatarName = number.Avatar;
+                        numberwithfamilyDetails.IsMainPlanShare = number.IsMainPlanShare;
                         numberwithfamilyDetails.VanityLevelId = number.VanityLevels.VanityID /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId*/;
                         if (registration.ID == number.RegId)
                         {

@@ -105,7 +105,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         {
                             if (Convert.ToDecimal(accountDetails.Balance) + amount > MaximumAllowedWalletAmount)
                             {
-                                responseCode = 31;
+                                responseCode = 33;
                                 result = false;
                                 return result;
                             }

@@ -398,16 +398,13 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
             {
                 try
                 {
-                    //using (ChangePlansOperation subscribePlansOperation = new ChangePlansOperation())
-                    //{
+                    using (DataShareOperation dataShareOperation = new DataShareOperation())
+                    {
+                        returnParam = dataShareOperation.NotifyUserToAddPlan(MSISDN, UserMSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "NotifyUserToAddPlan");
 
-                    //    boolResult = subscribePlansOperation.ChangePlan(MSISDN, newID, PromotionCodes);
-
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "NotifyUserToAddPlan");
-                    returnParam.Response.Code = 8;
-                    // return boolResult;
-                    //}
+                    }
 
                 }
                 catch (FaultException ex)
@@ -488,16 +485,15 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
             {
                 try
                 {
-                    //using (DataShareOperation dataShareOperation = new DataShareOperation())
-                    //{
+                    using (DataShareOperation dataShareOperation = new DataShareOperation())
+                    {
 
-                    //    returnParam = dataShareOperation.Delete(MSISDN, PlanShareId);
-
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "DeletePlanShare");
-                    returnParam.Response.Code = 8;
-                    // return boolResult;
-                    //}
+                        returnParam = dataShareOperation.Delete(MSISDN, PlanShareId ?? 0);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "DeletePlanShare");
+                        returnParam.Response.Code = 8;
+                        // return boolResult;
+                    }
 
                 }
                 catch (FaultException ex)
@@ -579,26 +575,26 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
                     using (DataShareOperation dataShareOperation = new DataShareOperation())
                     {
 
-                        // returnParam = dataShareOperation.RequestMoreData(MSISDN, CustomerMSISDN);
+                        returnParam = dataShareOperation.MainNumber(MSISDN);
 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PlanShareMainNumber");
-                        returnParam.Eligilbity = new EligilbityObj()
-                        {
-                            IsEligible = true,
-                            IneligibilityReasons = null,
-                            Warnings = new List<WarningsObj>()
-                            {
-                                new WarningsObj()
-                                {
-                                      Key = "MaxLimitReached",
-                                      Action = ""
-                                }
+                        //returnParam.Eligilbity = new EligilbityObj()
+                        //{
+                        //    IsEligible = true,
+                        //    IneligibilityReasons = null,
+                        //    Warnings = new List<WarningsObj>()
+                        //    {
+                        //        new WarningsObj()
+                        //        {
+                        //              Key = "MaxLimitReached",
+                        //              Action = ""
+                        //        }
 
-                            }
+                        //    }
 
-                        };
-                        returnParam.Response.Code = 8;
+                        //};
+                        //returnParam.Response.Code = 8;
                     }
                     //}
 
@@ -681,27 +677,27 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
             {
                 try
                 {
-                    //using (DataShareOperation dataShareOperation = new DataShareOperation())
-                    //{
+                    using (DataShareOperation dataShareOperation = new DataShareOperation())
+                    {
 
-                    //    returnParam = dataShareOperation.Consumer(MSISDN, ServiceType);
-                    returnParam.SharedPlanDetails = new SharedPlanDetailsObj();
-                    returnParam.SharedPlanDetails.Available = 1073741824;
-                    returnParam.SharedPlanDetails.Limit = 3221225472;
-                    returnParam.SharedPlanDetails.MaxAllowedLimit = 10737418240;
-                    returnParam.SharedPlanDetails.MSISDN = "966receiver";
-                    returnParam.SharedPlanDetails.PlanShareId = 10011;
-                    returnParam.SharedPlanDetails.SharedFrom = "966sharer";
-                    returnParam.SharedPlanDetails.Unit = "Byte";
-                    returnParam.SharedPlanDetails.Type = "DATA";
-                    returnParam.SharedPlanDetails.Used = 1073741824;
+                        returnParam = dataShareOperation.Consumer(MSISDN, ServiceType);
+                        //returnParam.SharedPlanDetails = new SharedPlanDetailsObj();
+                        //returnParam.SharedPlanDetails.Available = 1073741824;
+                        //returnParam.SharedPlanDetails.Limit = 3221225472;
+                        //returnParam.SharedPlanDetails.MaxAllowedLimit = 10737418240;
+                        //returnParam.SharedPlanDetails.MSISDN = "966receiver";
+                        //returnParam.SharedPlanDetails.PlanShareId = 10011;
+                        //returnParam.SharedPlanDetails.SharedFrom = "966sharer";
+                        //returnParam.SharedPlanDetails.Unit = "Byte";
+                        //returnParam.SharedPlanDetails.Type = "DATA";
+                        //returnParam.SharedPlanDetails.Used = 1073741824;
 
 
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "PlanShareConsumer");
-                    returnParam.Response.Code = 8;
-                    // return boolResult;
-                    //}
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "PlanShareConsumer");
+                        //returnParam.Response.Code = 8;
+                        // return boolResult;
+                    }
 
                 }
                 catch (FaultException ex)

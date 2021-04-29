@@ -51,10 +51,10 @@ namespace Lp.WSC.Micro.DataSharing.Api
                 List<int> accessId = access.Select(x => x.BookedNumberID).ToList();
                 if (access != null)
                 {
-                    var numbersWitheAcces1 = db.Booked_Numbers./*Include("Registration").*/Include("VanityLevels").Where(y => (accessId.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1));
-                    if (numbersWitheAcces1 != null)
+                    var CustomerSubNumbers = db.Booked_Numbers./*Include("Registration").*/Include("VanityLevels").Where(y => (accessId.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1));
+                    if (CustomerSubNumbers != null)
                     {
-                        numbersWitheAcces.AddRange(numbersWitheAcces1);
+                        numbersWitheAcces.AddRange(CustomerSubNumbers);
                     }
                 }
 
@@ -102,7 +102,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
                     results.Unit = POSummary.Unit;
                     results.Used = POSummary.Used;
 
-                   
+
                     foreach (var plan in POSummary.PlanSharingDetailsAndEligibilities)
                     {
                         PlanSharingEligibilityDetails _planSharingEligibilityDetails = new PlanSharingEligibilityDetails();
@@ -621,6 +621,154 @@ namespace Lp.WSC.Micro.DataSharing.Api
                 return "AlreadyWithSharedData";
             else
                 return EligibilityReasone;
+        }
+
+        public MainNumberResponse MainNumber(string MSISDN)
+        {
+            MainNumberResponse Response = new MainNumberResponse();
+            ResultCode resultCode;
+            LP.WSC.Core.POPlanServices.SharedPlanDetails POResponse = new SharedPlanDetails();
+            string Email = string.Empty;
+            int regId;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            if (!string.IsNullOrEmpty(MSISDN))
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                return Response;
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<string> numbers = new List<string>();
+                List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
+                List<Booked_Numbers> NumbersDetails = db.Booked_Numbers.Include("VanityLevels").Where(y => y.RegId == regId && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1 && y.ProductCode != "3").ToList<Booked_Numbers>();
+                if (NumbersDetails.Count > 0 && NumbersDetails.Any(x => x.BookedNumber == MSISDN))
+                {
+                    LP.WSC.Core.POPlanServices.PlanSharingEligibilityDetails PoCheckAbilityREsponse = new PlanSharingEligibilityDetails();
+                    POPlanServices client = new POPlanServices();
+                    PoCheckAbilityREsponse = client.CheckAbilityToSharePlan(MSISDN, eServiceType.DATA, out resultCode);
+                    if (resultCode.ErrorCode == "000")
+                    {
+                        if (PoCheckAbilityREsponse.IsEligible)
+                        {
+
+                            Response.Eligilbity = new EligilbityObj();
+                            Response.Eligilbity.IsEligible = PoCheckAbilityREsponse.IsEligible;
+                            Response.Eligilbity.Warnings = new List<WarningsObj>();
+                            Response.Eligilbity.IneligibilityReasons = null;
+                            if (PoCheckAbilityREsponse.Warning.Count > 0)
+                            {
+                                foreach (var Warning in PoCheckAbilityREsponse.Warning)
+                                {
+                                    WarningsObj warning = new WarningsObj();
+                                    if (Warning == "Remaining balance is less than the threshold")
+                                    {
+                                        warning.Key = "LowBalance";
+                                        warning.Action = "ChangePlan";
+                                    }
+                                    else
+                                    {
+                                        warning.Key = Warning;
+                                        warning.Action = "";
+                                    }
+
+                                    Response.Eligilbity.Warnings.Add(warning);
+
+
+
+                                }
+                            }
+                            else
+                            {
+                                Response.Eligilbity.Warnings = null;
+                            }
+
+
+                            //---------------------Check All Customer Numbers if the MSISD IS Eligible For Data Sahring --------------//
+
+                            List<Access> access = db.Access.Where(z => z.RegID == regId).ToList();
+                            List<int> accessId = access.Select(x => x.BookedNumberID).ToList();
+                            if (access != null)
+                            {
+                                var CustomerSubNumbers = db.Booked_Numbers.Include("VanityLevels").Where(y => (accessId.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1));
+                                if (CustomerSubNumbers != null)
+                                {
+                                    numbersWitheAcces.AddRange(CustomerSubNumbers);
+                                }
+                            }
+
+                            numbersWitheAcces.AddRange(NumbersDetails);
+                            numbersWitheAcces.ForEach(x => x.IsMainPlanShare = false);
+
+                            NumbersDetails.FirstOrDefault(x => x.BookedNumber == MSISDN).IsMainPlanShare = true;
+                            db.SaveChanges();
+                            //--------------------------------------------------------------------------------------------------------
+                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Response;
+                        }
+                        else
+                        {
+                            Response.Eligilbity = new EligilbityObj();
+                            Response.Eligilbity.IsEligible = PoCheckAbilityREsponse.IsEligible;
+                            Response.Eligilbity.Warnings = null;
+                            Response.Eligilbity.IneligibilityReasons = new List<IneligibilityReasonsObj>();
+
+                            if (PoCheckAbilityREsponse.InEligibilityReasons.Count > 0)
+                            {
+                                foreach (string InEligibilityReason in PoCheckAbilityREsponse.InEligibilityReasons)
+                                {
+                                    IneligibilityReasonsObj Ineligibility = new IneligibilityReasonsObj();
+
+                                    Ineligibility.Key = EligibilityMap(InEligibilityReason);
+                                    if (InEligibilityReason == "NoActivePlan")
+                                    {
+                                        Ineligibility.Action = "ManagePlan";
+                                    }
+                                    else if (InEligibilityReason == "AlreadyWithSharedData")
+                                    {
+                                        Ineligibility.Action = "Notificaiton";
+                                    }
+                                    else
+                                    {
+                                        Ineligibility.Action = "";
+                                    }
+                                    Response.Eligilbity.IneligibilityReasons.Add(Ineligibility);
+                                }
+                            }
+                            else
+                            {
+                                Response.Eligilbity.IneligibilityReasons = null;
+                            }
+                            Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                            return Response;
+                        }
+
+                    }
+                    else
+                    {
+                        Response.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
+                        Response.Response.IsSuccess = false;
+                        Response.Response.ErrorMessage = resultCode.Message;
+                        Response.Response.SuccessMessage = null;
+                        return Response;
+                    }
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Response;
+                }
+            }
         }
 
 

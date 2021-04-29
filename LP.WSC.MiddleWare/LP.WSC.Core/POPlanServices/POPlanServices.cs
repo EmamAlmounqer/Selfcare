@@ -1867,7 +1867,7 @@ namespace LP.WSC.Core.POPlanServices
             return results;
         }
 
-        public LP.WSC.Core.POPlanServices.PlanSharingEligibilityDetails CheckAbilityToSharePlan(string MSISDN, List<string> Consumer, eServiceType ServiceType, out ResultCode resultCode)
+        public LP.WSC.Core.POPlanServices.PlanSharingEligibilityDetails CheckAbilityToSharePlan(string MSISDN,eServiceType ServiceType, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             LP.WSC.Core.POPlanServices.PlanSharingEligibilityDetails results = new LP.WSC.Core.POPlanServices.PlanSharingEligibilityDetails();
@@ -2105,6 +2105,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             return results;
         }
+
+        
     }
 
 }
