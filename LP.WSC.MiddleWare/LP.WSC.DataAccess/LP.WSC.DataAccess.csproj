@@ -117,6 +117,9 @@
     <Compile Include="AddOnType.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="AllowanceRequestTypes.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="AuditLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -250,6 +253,9 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="CustomerPromoCodes.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CustomersAllowanceRequests.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="CustomerSearchedCountries.cs">
@@ -791,9 +797,6 @@
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="WSCAPISession.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="WSCAPISession_19April.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
     <Compile Include="WSCAPIUsers.cs">

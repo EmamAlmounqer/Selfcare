@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="86">
+      <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1" ZoomLevel="49">
         <EntityTypeShape EntityType="WSCModel.InstantCommissionRequest" Width="1.5" PointX="7.75" PointY="26.75" />
         <EntityTypeShape EntityType="WSCModel.Product" Width="1.5" PointX="14.75" PointY="4.5" />
         <EntityTypeShape EntityType="WSCModel.ProductSelling" Width="1.5" PointX="17" PointY="4" />
@@ -40,7 +40,6 @@
         <EntityTypeShape EntityType="WSCModel.AddOnType" Width="1.5" PointX="3" PointY="114.25" />
         <EntityTypeShape EntityType="WSCModel.AuditLog" Width="1.5" PointX="6.75" PointY="11.75" />
         <EntityTypeShape EntityType="WSCModel.BlockingInfo" Width="1.5" PointX="8.75" PointY="11.75" />
-        <EntityTypeShape EntityType="WSCModel.Booked_Numbers" Width="1.5" PointX="5.25" PointY="55.375" />
         <EntityTypeShape EntityType="WSCModel.BookingStatus" Width="1.5" PointX="3" PointY="53" />
         <EntityTypeShape EntityType="WSCModel.BoostersHistory" Width="1.5" PointX="5.25" PointY="35.625" />
         <EntityTypeShape EntityType="WSCModel.BQDetails" Width="1.5" PointX="10.75" PointY="11.75" />
@@ -219,29 +218,9 @@
         <EntityTypeShape EntityType="WSCModel.Province_BackUp" Width="1.5" PointX="27.75" PointY="26.75" />
         <EntityTypeShape EntityType="WSCModel.RegLogDetails" Width="1.5" PointX="28.75" PointY="0.75" />
         <EntityTypeShape EntityType="WSCModel.Temp_ActiveSIMCAS_BL" Width="1.5" PointX="28.75" PointY="4.75" />
-        <EntityTypeShape EntityType="WSCModel.WSCAPISession_19April" Width="1.5" PointX="28.75" PointY="7.75" />
         <AssociationConnector Association="WSCModel.FK_Access_AccessType" />
-        <AssociationConnector Association="WSCModel.FK_Access_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_Access_Registration" />
         <AssociationConnector Association="WSCModel.FK_AccountStatementHistory_Registration" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_BookingStatus" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_City" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_IDType" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Nationality" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PaymentTransactions" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PromoCode" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Registration" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ReservationStatus" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Salutation" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_VanityLevels" />
-        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_LostSIMsLogs_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_MNPStaging_Booked_Numbers1" />
-        <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_BoostersHistory_Registration" />
         <AssociationConnector Association="WSCModel.FK_MonitoredProcess_BusinessProcess" />
         <AssociationConnector Association="WSCModel.FK_ChangeNumberLog_Registration" />
@@ -346,6 +325,20 @@
         <AssociationConnector Association="WSCModel.FK_AddOn_AddOn" />
         <AssociationConnector Association="WSCModel.FK_AddOnDetails_AddOn" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_AddOn" />
+        <EntityTypeShape EntityType="WSCModel.Booked_Numbers" Width="1.5" PointX="5.25" PointY="56.5" />
+        <AssociationConnector Association="WSCModel.FK_Access_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PromoCode" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_VanityLevels" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_LostSIMsLogs_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_MNPStaging_Booked_Numbers1" />
+        <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
+        <EntityTypeShape EntityType="WSCModel.AllowanceRequestTypes" Width="1.5" PointX="25.375" PointY="30.25" />
+        <EntityTypeShape EntityType="WSCModel.CustomersAllowanceRequests" Width="1.5" PointX="27.625" PointY="29.875" />
+        <AssociationConnector Association="WSCModel.FK_CustomersAllowanceRequests_AllowanceRequestTypes" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

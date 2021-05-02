@@ -8,6 +8,7 @@ using LP.WSC.Micro.DataContract.Customer;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
 
 namespace LP.WSC.Micro.Customer.API
 {
@@ -143,21 +144,55 @@ namespace LP.WSC.Micro.Customer.API
             {
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             }
-           
+
             int customerDetails = NobillCustomerDetails.GetCustomerData(MSISDN, out customerDataDetails);
-                        if (customerDetails != 0)
-                           {
-               
+            if (customerDetails != 0)
+            {
+
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                                return Response;
-                
-                            }
-           Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                       return Response;
-           
-           
-           
-           
-                   }
+                return Response;
+
+            }
+            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Response;
+
+
+
+
+        }
+
+        public SetNumberAvatarResponse SetNumberAvatar(string MSISDN, string AvatarName)
+        {
+            int regId = 0;
+            SetNumberAvatarResponse Response = new SetNumberAvatarResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                if (regId != 0)
+                {
+                    var numberDetail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                    if (numberDetail != null)
+                    {
+                        numberDetail.Avatar = AvatarName;
+                        db.SaveChanges();
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Response;
+                    }
+                    else
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        return Response;
+                    }
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                    return Response;
+
+                }
+            }
+         
+
+        }
     }
 }

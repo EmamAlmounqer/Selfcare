@@ -21,6 +21,7 @@ namespace LP.WSC.NobillCommunicator
             }
             return result;
         }
+      
         public static int GetVoucherDetails(string voucherCode, out Voucher voucher)
         {
             int result = -1;

@@ -1482,7 +1482,7 @@ namespace LP.WSC.Core.POPlanServices
                     using (new OperationContextScope(client.InnerChannel))
                     {
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                       _addCustomerPromotion = client.AddCustomerPromotion(new AddCustomerPromotionRequest() {MSISDN= MSISDN,AccountNumber= AccountNumber,Email= Email,SourceChannel= SourceChannel,PluginId= PluginInstanceId,PromotionBenefit= PromotionBenefit });
+                        _addCustomerPromotion = client.AddCustomerPromotion(new AddCustomerPromotionRequest() { MSISDN = MSISDN, AccountNumber = AccountNumber, Email = Email, SourceChannel = SourceChannel, PluginId = PluginInstanceId, PromotionBenefit = PromotionBenefit });
 
                         //MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit
                         return _addCustomerPromotion;
@@ -1627,7 +1627,7 @@ namespace LP.WSC.Core.POPlanServices
             return results;
         }
 
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiation> GetPlanTransferDenominiations(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType,bool includeEnoughBalanceCheck, out ResultCode resultCode)
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiation> GetPlanTransferDenominiations(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, bool includeEnoughBalanceCheck, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiation> results = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiation>();
@@ -1688,7 +1688,7 @@ namespace LP.WSC.Core.POPlanServices
         //public bool CanTransferPlanBalance(string MSISDN, int transferDenominationId, out ResultCode resultCode)
         //{
         //    resultCode = _resultCode;
-           
+
         //    try
         //    {
         //        using (PlanServiceClient client = new PlanServiceClient())
@@ -1713,13 +1713,13 @@ namespace LP.WSC.Core.POPlanServices
         //        LP.WSC.Core.Logs.Logs.IntegrationError("DataTransfer-CanTransferPlanBalance", "", ex);
         //        return false;
         //    }
-           
+
         //}
 
         public bool TransferPlanBalance(string MSISDN, string transferToMSISDN, int transferDenominationId, out ResultCode resultCode)
         {
             resultCode = _resultCode;
-           
+
             try
             {
                 using (PlanServiceClient client = new PlanServiceClient())
@@ -1746,7 +1746,7 @@ namespace LP.WSC.Core.POPlanServices
             }
 
         }
-       
+
 
         public LP.WSC.Core.POPlanServices.PlanPrice GetNextRenewablePlansPriceWithExpiredPromotions(string MSISDN, out ResultCode resultCode)
         {
@@ -1834,6 +1834,220 @@ namespace LP.WSC.Core.POPlanServices
             return ProductFeaturesTree;
         }
 
+
+
+
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> GetPlanSharingSummaryForConsumers(string MSISDN, List<string> Consumer, eServiceType ServiceType, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> results = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary>();
+            ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        results = client.GetPlanSharingSummaryForConsumers(MSISDN, Consumer, ServiceType);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPlanSharingSummaryForConsumers", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPlanSharingSummaryForConsumers", "", ex);
+            }
+            return results;
+        }
+
+        public LP.WSC.Core.POPlanServices.PlanSharingEligibilityDetails CheckAbilityToSharePlan(string MSISDN,eServiceType ServiceType, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            LP.WSC.Core.POPlanServices.PlanSharingEligibilityDetails results = new LP.WSC.Core.POPlanServices.PlanSharingEligibilityDetails();
+            ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        results = client.CheckAbilityToSharePlan(MSISDN, ServiceType);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CheckAbilityToSharePlan", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CheckAbilityToSharePlan", "", ex);
+            }
+            return results;
+        }
+
+        public bool RemoveAllPlanSharings(string MSISDN, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            bool results = false;
+            ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        results = client.RemoveAllPlanSharings(MSISDN);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-RemoveAllPlanSharings", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-RemoveAllPlanSharings", "", ex);
+            }
+            return results;
+        }
+
+        public bool RemovePlanSharings(string MSISDN, System.Collections.Generic.List<int> planSharingsIDs, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            bool results = false;
+            ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        results = client.RemovePlanSharings(MSISDN, planSharingsIDs);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-RemovePlanSharings", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-RemovePlanSharings", "", ex);
+            }
+            return results;
+        }
+
+        public LP.WSC.Core.POPlanServices.PlanSharingSummaryDetailsWithEligibility GetPlanSharingSummaryWithEligiblity(string MSISDN, List<string> Consumer, eServiceType ServiceType, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            LP.WSC.Core.POPlanServices.PlanSharingSummaryDetailsWithEligibility results = new LP.WSC.Core.POPlanServices.PlanSharingSummaryDetailsWithEligibility();
+
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        results = client.GetPlanSharingSummaryWithEligiblity(MSISDN, Consumer, ServiceType);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-RemovePlanSharings", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-RemovePlanSharings", "", ex);
+            }
+            return results;
+        }
+
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> GetPlanSharingSummary(string MSISDN, eServiceType ServiceType, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> results = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary>();
+
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        results = client.GetPlanSharingSummary(MSISDN, ServiceType);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPlanSharingSummary", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPlanSharingSummary", "", ex);
+            }
+            return results;
+        }
+
+        public bool AssignPlanSharings(string MSISDN, System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingRequest> requests, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            bool results = false;
+            ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        results = client.AssignPlanSharings(MSISDN, requests);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-AssignPlanSharings", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-AssignPlanSharings", "", ex);
+            }
+            return results;
+        }
+
+
         public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Feature> GetProductFeaturesList(int ProductCode)
         {
 
@@ -1861,6 +2075,38 @@ namespace LP.WSC.Core.POPlanServices
             return ProductFeaturesTree;
         }
 
+
+        public LP.WSC.Core.POPlanServices.SharedPlanDetails GetConsumerDetails(string MSISDN, eServiceType ServiceType, bool includeAvailable, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            LP.WSC.Core.POPlanServices.SharedPlanDetails results = new LP.WSC.Core.POPlanServices.SharedPlanDetails();
+            ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        results = client.GetConsumerDetails(MSISDN,  ServiceType, includeAvailable);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetConsumerDetails", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetConsumerDetails", "", ex);
+            }
+            return results;
+        }
+
+        
     }
 
 }

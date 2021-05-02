@@ -17,7 +17,6 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public ServicePayment()
         {
-            this.Booked_Numbers = new HashSet<Booked_Numbers>();
             this.OneTimeRechargeByCardLog = new HashSet<OneTimeRechargeByCardLog>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
             this.UserSelectedPlan = new HashSet<UserSelectedPlan>();
@@ -42,8 +41,6 @@ namespace LP.WSC.DataAccess
         public Nullable<System.DateTime> UpdateStatusDate { get; set; }
         public Nullable<int> PaymentStatus { get; set; }
     
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<OneTimeRechargeByCardLog> OneTimeRechargeByCardLog { get; set; }
         public virtual PaymentStatus PaymentStatus1 { get; set; }

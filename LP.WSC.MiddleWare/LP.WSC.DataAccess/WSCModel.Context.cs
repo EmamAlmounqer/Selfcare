@@ -36,7 +36,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AddOnType> AddOnType { get; set; }
         public virtual DbSet<AuditLog> AuditLog { get; set; }
         public virtual DbSet<BlockingInfo> BlockingInfo { get; set; }
-        public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
         public virtual DbSet<BookingStatus> BookingStatus { get; set; }
         public virtual DbSet<BoostersHistory> BoostersHistory { get; set; }
         public virtual DbSet<BQDetails> BQDetails { get; set; }
@@ -195,7 +194,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Province_BackUp> Province_BackUp { get; set; }
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
-        public virtual DbSet<WSCAPISession_19April> WSCAPISession_19April { get; set; }
         public virtual DbSet<RedeemedPromotion> RedeemedPromotion { get; set; }
         public virtual DbSet<PromoForLater> PromoForLater { get; set; }
         public virtual DbSet<HippoVerifiedEmails> HippoVerifiedEmails { get; set; }
@@ -231,5 +229,8 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<WSCSessionData> WSCSessionData { get; set; }
         public virtual DbSet<DeliveryLookUPs> DeliveryLookUPs { get; set; }
         public virtual DbSet<AddOn> AddOn { get; set; }
+        public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
+        public virtual DbSet<AllowanceRequestTypes> AllowanceRequestTypes { get; set; }
+        public virtual DbSet<CustomersAllowanceRequests> CustomersAllowanceRequests { get; set; }
     }
 }
