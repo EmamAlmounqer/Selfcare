@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.FamilyCheckEligibility.API
             {
                 WSCEntities db = new WSCEntities();
                 Booked_Numbers MainAccountMSISD = db.Booked_Numbers.FirstOrDefault(x => x.RegId == MainAccountRegid && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 );
-                Access SubAccount = db.Access.FirstOrDefault(x => x.RegID == MainAccountRegid && x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && x.Booked_Numbers.BookingStatus == 1);
+                Access SubAccount = db.Access.FirstOrDefault(x => x.RegID == MainAccountRegid && x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && x.Booked_Numbers.BookingStatus == 1 && x.AccessTypeID == 1);
 
                 if (MainAccountMSISD != null)
                 {

@@ -326,7 +326,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
 
                 numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
-                accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now)).ToList();
+                accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now) && x.AccessTypeID == 1).ToList();
                 IsUserHasActiveNumber = context.Booked_Numbers.Any(x => x.RegId == UserReg.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 List<ESimDetails> _esimDetails = context.ESimDetails.Where(x => x.RegID == UserReg.ID).ToList<ESimDetails>();
 
@@ -551,7 +551,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
 
                 numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
-                accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now)).ToList();
+                accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now) && x.AccessTypeID == 1).ToList();
 
                 POPlanServices clientPoplan = new POPlanServices();
                 Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
@@ -779,7 +779,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         }
                     }
                     List<Access> Parents = new List<Access>();
-                    Parents = UserReg.Booked_Numbers.Where(b => (b.ReservationStatus == (int)ReservationType.initial || b.ReservationStatus == (int)ReservationType.commit) && (b.BookingExpiryDate > DateTime.Now || b.BookingStatus == 1)).Select(b => b.Access.ToList()).FirstOrDefault();
+                    Parents = UserReg.Booked_Numbers.Where(b => (b.ReservationStatus == (int)ReservationType.initial || b.ReservationStatus == (int)ReservationType.commit) && (b.BookingExpiryDate > DateTime.Now || b.BookingStatus == 1)).Select(b => b.Access.Where(x => x.AccessTypeID == 1).ToList()).FirstOrDefault();
                     if (Parents != null)
                     {
                         foreach (Access parent in Parents)
@@ -2340,7 +2340,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
 
                 numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3 || x.ReservationStatus == 4 || x.ReservationStatus == 5)).ToList<Booked_Numbers>();
-                accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial || x.Booked_Numbers.ReservationStatus == 4 || x.Booked_Numbers.ReservationStatus == 5)/* && x.Booked_Numbers.BookingExpiryDate > DateTime.Now*/)).ToList();
+                accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial || x.Booked_Numbers.ReservationStatus == 4 || x.Booked_Numbers.ReservationStatus == 5)/* && x.Booked_Numbers.BookingExpiryDate > DateTime.Now*/) && x.AccessTypeID == 1).ToList();
                 IsUserHasActiveNumber = context.Booked_Numbers.Any(x => x.RegId == UserReg.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 List<ESimDetails> _esimDetails = context.ESimDetails.Where(x => x.RegID == UserReg.ID).ToList<ESimDetails>();
                 POPlanServices clientPoplan = new POPlanServices();
@@ -3248,7 +3248,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         }
                     }
                     List<Access> Parents = new List<Access>();
-                    Parents = UserReg.Booked_Numbers.Where(b => (b.ReservationStatus == (int)ReservationType.initial || b.ReservationStatus == (int)ReservationType.commit) && (b.BookingExpiryDate > DateTime.Now || b.BookingStatus == 1)).Select(b => b.Access.ToList()).FirstOrDefault();
+                    Parents = UserReg.Booked_Numbers.Where(b => (b.ReservationStatus == (int)ReservationType.initial || b.ReservationStatus == (int)ReservationType.commit) && (b.BookingExpiryDate > DateTime.Now || b.BookingStatus == 1)).Select(b => b.Access.Where(x => x.AccessTypeID == 1).ToList()).FirstOrDefault();
                     if (Parents != null)
                     {
                         foreach (Access parent in Parents)

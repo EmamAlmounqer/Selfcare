@@ -68,7 +68,7 @@ namespace LP.WSC.Micro.Family.V2
                     var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == _bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                     Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regid);
                     UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == FatherRegidInt);
-                    var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookingNumber.ID);
+                    var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookingNumber.ID && x.AccessTypeID == 1);
                     if (access != null || bookingNumber.RegId == FatherRegidInt)
                     {
                         var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.PromotionID != null);

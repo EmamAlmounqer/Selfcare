@@ -89,7 +89,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                     number = user.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN);
                     if (number == null)
                     {
-                        Access accessrecord = db.Access.FirstOrDefault(a => a.Booked_Numbers.BookedNumber == MSISDN);
+                        Access accessrecord = db.Access.FirstOrDefault(a => a.Booked_Numbers.BookedNumber == MSISDN && a.AccessTypeID == 1);
 
                         if (accessrecord != null)
                         {
@@ -108,7 +108,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                     Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                     return Response;
                 }
-                parentNumber = number.Access.FirstOrDefault()?.Registration.Booked_Numbers.FirstOrDefault(p => p.IsPrimary);
+                parentNumber = number.Access.FirstOrDefault(x => x.AccessTypeID == 1)?.Registration.Booked_Numbers.FirstOrDefault(p => p.IsPrimary);
             }
             //using (WSCEntities db = new WSCEntities())
             //{

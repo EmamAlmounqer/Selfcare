@@ -65,7 +65,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     Registration UserRegistration = db.Registration.FirstOrDefault(x => x.ID == regId);
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                     var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                    var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId);
+                    var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId && x.AccessTypeID == 1);
 
                     if (bookednumber == null && IfHaveAccess == null)
                     {
@@ -151,7 +151,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         }
 
                         var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                        var RegIdHaveAcsses = db.Access.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == RegIdForMSISDN.ID);
+                        var RegIdHaveAcsses = db.Access.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == RegIdForMSISDN.ID && x.AccessTypeID == 1);
 
 
                         if (regId == RegIdForMSISDN.RegId)
@@ -473,7 +473,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 var bookednumber = CreditCardHolderRegistratioDetails.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == RegIdForCreditCardHolder && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 //var BookedNumberForChild = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
 
-                var IfHaveAccess = CreditCardHolderRegistratioDetails.Access.FirstOrDefault(x => x.RegID == RegIdForCreditCardHolder && x.BookedNumberID == BookedNumberForChild.ID);
+                var IfHaveAccess = CreditCardHolderRegistratioDetails.Access.FirstOrDefault(x => x.RegID == RegIdForCreditCardHolder && x.BookedNumberID == BookedNumberForChild.ID && x.AccessTypeID == 1);
                 if (bookednumber == null && IfHaveAccess == null)
                 {
                     responseCode = 30;
@@ -806,7 +806,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         responseCode = 33;
                         return paymentonetimeresults;
                     }
-                    var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId);
+                    var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId && x.AccessTypeID == 1);
 
                     if (bookednumber == null && IfHaveAccess == null)
                     {
@@ -883,7 +883,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
                         int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
                         var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                        var RegIdHaveAcsses = db.Access.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == RegIdForMSISDN.ID);
+                        var RegIdHaveAcsses = db.Access.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == RegIdForMSISDN.ID && x.AccessTypeID == 1);
 
                         if (regId == RegIdForMSISDN.RegId)
                         {

@@ -229,7 +229,7 @@ namespace LP.WSC.Micro.Login.API.V2
                         //owner Email 
 
                         var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && (x.ReservationStatus == 3 || x.ReservationStatus == 1) && x.IsPrimary == true);
-                        if (bookedNumberId != null) Access = db.Access.FirstOrDefault(z => /*z.RegID == user.ID && */z.BookedNumberID == bookedNumberId.ID);
+                        if (bookedNumberId != null) Access = db.Access.FirstOrDefault(z => /*z.RegID == user.ID && */z.BookedNumberID == bookedNumberId.ID && z.AccessTypeID == 1);
 
                         if (Access == null)
                         {

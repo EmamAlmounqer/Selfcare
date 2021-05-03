@@ -1170,7 +1170,7 @@ namespace LP.WSC.Core.Utilites
                 //Response = readCustomerResponse;
                 #endregion
                 List<Booked_Numbers> number = user.Booked_Numbers.ToList();
-                List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID).ToList();
+                List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID && p.AccessTypeID == 1).ToList();
                 foreach (var item in flowStatusFlagsList)
                 {
                     try
@@ -1583,7 +1583,7 @@ namespace LP.WSC.Core.Utilites
                 //Response = readCustomerResponse;
                 #endregion
                 List<Booked_Numbers> number = user.Booked_Numbers.ToList();
-                List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID).ToList();
+                List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID && p.AccessTypeID == 1).ToList();
                 foreach (var item in flowStatusFlagsList)
                 {
                     try
@@ -1715,7 +1715,7 @@ namespace LP.WSC.Core.Utilites
                                 flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.SIMActivated:
-                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 1))
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 1 && p.AccessTypeID == 1))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1984,8 +1984,8 @@ namespace LP.WSC.Core.Utilites
 
                 #endregion
                 List<Booked_Numbers> number = user.Booked_Numbers.ToList();
-                List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID).ToList();
-                if (number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 1))
+                List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID && p.AccessTypeID == 1).ToList();
+                if (number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1) || db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 1 && p.AccessTypeID == 1))
                 {
                     SimActivated = true;
                 }
@@ -2245,7 +2245,7 @@ namespace LP.WSC.Core.Utilites
                 //Response = readCustomerResponse;
                 #endregion
                 List<Booked_Numbers> number = user.Booked_Numbers.ToList();
-                List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID).ToList();
+                List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID && p.AccessTypeID == 1).ToList();
                 foreach (var item in flowStatusFlagsList)
                 {
                     try

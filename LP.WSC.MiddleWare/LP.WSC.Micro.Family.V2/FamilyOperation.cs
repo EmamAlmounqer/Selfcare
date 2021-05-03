@@ -164,7 +164,7 @@ namespace LP.WSC.Micro.Family.V2
                             //db.SaveChanges();
 
                             if ((!db.Booked_Numbers.Any(p => p.RegId == checkEmail.ID && p.ReservationStatus == (int)ReservationType.commit && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1) && p.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct))
-                            || !db.Access.Any(p => p.RegID == checkEmail.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.Booked_Numbers.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct))
+                            || !db.Access.Any(p => p.RegID == checkEmail.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.Booked_Numbers.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct && p.AccessTypeID == 1))
                             {
                                 checkEmail.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                                 checkEmail.Email = Email;
@@ -527,7 +527,7 @@ namespace LP.WSC.Micro.Family.V2
                     }
                     else
                     {
-                        access = db.Access.Where(x => x.RegID == FatherRegidInt).ToList<Access>();
+                        access = db.Access.Where(x => x.RegID == FatherRegidInt && x.AccessTypeID == 1).ToList<Access>();
                         foreach (Access number in access)
                         {
                             if (number.BookedNumberID == bookedNumberId.ID)
@@ -614,7 +614,7 @@ namespace LP.WSC.Micro.Family.V2
                                     client.UpdateDeviceAsync(new Core.TraccarProxy.Device { uniqueId = bookedNumberId.DeviceIdentifier, name = TagName });
                                 }
                             }
-                            var assesRecord = db.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberId.ID && x.RegID == FatherRegidInt);//if for the child the tage name save in the Accessmo on the booked number table
+                            var assesRecord = db.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberId.ID && x.RegID == FatherRegidInt && x.AccessTypeID == 1);//if for the child the tage name save in the Accessmo on the booked number table
                             if (assesRecord != null)
                             {
                                 assesRecord.TagName = TagName;
@@ -679,7 +679,7 @@ namespace LP.WSC.Micro.Family.V2
                     if (userEmail != null)
                     {
                         user = db.Registration.FirstOrDefault(x => x.Email == userEmail.Email);
-                        var access = db.Access.FirstOrDefault(x => x.BookedNumberID == userEmail.ID);
+                        var access = db.Access.FirstOrDefault(x => x.BookedNumberID == userEmail.ID && x.AccessTypeID == 1);
                         if ((access != null && access.RegID == FatherRegidInt) || (access != null && user.ID == FatherRegidInt))
                         {
                             if (user != null)
@@ -815,7 +815,7 @@ namespace LP.WSC.Micro.Family.V2
                 try
                 {
                     var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                    var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberId.ID);
+                    var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberId.ID && x.AccessTypeID == 1);
                     var FatherMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.RegId == access.RegID);
                     if (bookedNumberId != null && access != null)
                     {

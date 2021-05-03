@@ -34,26 +34,13 @@ namespace LP.WSC.Micro.friendManagement.Controllers
             {
                 try
                 {
-                    //using (DataShareOperation dataShareOperation = new DataShareOperation())
-                    //{
-
-                    // returnParam = dataShareOperation.RequestMoreData(MSISDN, CustomerMSISDN);
-
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "confirmtionWithDataShare");
-                    returnParam.IsPlanSharedSuccessfully = false;
-                    returnParam.IneligibilityReasons = new List<IneligibilityObj>()
+                    using (FriendManagementOperation friendManagementOperation = new FriendManagementOperation())
                     {
-                        new IneligibilityObj()
-                        {
-                            Key="NoActivePlan",
-                            Action="ManagePlan"
-                        }
-                    };
-                    returnParam.Response.Code = 8;
-                    //}
-                    //}
 
+                        returnParam = friendManagementOperation.ConfirmationDataShare(MSISDN, FriendName, FriendMSISDN, otp);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "confirmtionWithDataShare");
+                    }
                 }
                 catch (FaultException ex)
                 {
@@ -110,9 +97,6 @@ namespace LP.WSC.Micro.friendManagement.Controllers
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }
-
-
-
             }
         }
 
@@ -212,7 +196,7 @@ namespace LP.WSC.Micro.friendManagement.Controllers
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
             param.Add("FreindMSISDN", FreindMSISDN);
-           
+
 
             var outParam = new Dictionary<string, object>();
             booleanResult returnParam = new booleanResult();

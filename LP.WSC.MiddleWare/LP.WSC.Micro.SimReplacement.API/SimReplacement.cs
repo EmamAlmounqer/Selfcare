@@ -225,7 +225,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                         }
                         else
                         {
-                            Access AccessDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.RegID == regid);
+                            Access AccessDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.RegID == regid && x.AccessTypeID == 1);
                             if (AccessDetails != null && BookedNumberDetails.SimReplacementId == null || BookedNumberDetails.SimReplacement.IsBlocked == false)
                             {
                                 int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
@@ -356,7 +356,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                         }
                         else
                         {
-                            Access AccessDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.RegID == regid);
+                            Access AccessDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == BookedNumberDetails.ID && x.RegID == regid && x.AccessTypeID == 1);
                             if (AccessDetails != null && BookedNumberDetails.SimReplacementId == null || BookedNumberDetails.SimReplacement.IsBlocked == true)
                             {
                                 int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.unblock);
@@ -457,7 +457,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                     {
                         if (numberDetails.RegId != Regid)
                         {
-                            Access AccessDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == numberDetails.ID && x.RegID == Regid);
+                            Access AccessDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == numberDetails.ID && x.RegID == Regid && x.AccessTypeID == 1);
                             if (AccessDetails == null)
                             {
                                 responseCode = ResponseCode.PhoneNumberNotFound;
@@ -653,7 +653,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                 {
                     if (numberDetails.RegId != Regid)
                     {
-                        Access AccessDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == numberDetails.ID && x.RegID == Regid);
+                        Access AccessDetails = db.Access.FirstOrDefault(x => x.BookedNumberID == numberDetails.ID && x.RegID == Regid && x.AccessTypeID == 1);
                         if (AccessDetails == null)
                         {
                             responseCode = -1;
@@ -1032,7 +1032,7 @@ namespace LP.WSC.Micro.SimReplacement.API
 
 
                     }
-                    else if (NumberDetails.RegId != Regid && db.Access.Any(x => x.BookedNumberID == NumberDetails.ID && x.RegID == Regid) && NumberDetails.SimReplacement.IsBlocked == true)
+                    else if (NumberDetails.RegId != Regid && db.Access.Any(x => x.BookedNumberID == NumberDetails.ID && x.RegID == Regid && x.AccessTypeID == 1) && NumberDetails.SimReplacement.IsBlocked == true)
                     {
                         using (ActivationService.ActivationServiceClient client = new ActivationService.ActivationServiceClient())
                         {

@@ -98,7 +98,7 @@ namespace LP.WSC.Micro.Family
                     if ((CheckingNumbers != null && CheckingNumbers.Count >= 1) && FatherRegidInt != regId)
                     {
                         List<int> CheckingNumbersId = CheckingNumbers.Select(x => x.ID).ToList<int>();
-                        List<Access> IfAccessFromAnotherFather = db.Access.Where(x => (CheckingNumbersId.Contains(x.BookedNumberID)) && x.RegID != FatherRegidInt).ToList<Access>();
+                        List<Access> IfAccessFromAnotherFather = db.Access.Where(x => (CheckingNumbersId.Contains(x.BookedNumberID)) && x.RegID != FatherRegidInt && x.AccessTypeID == 1).ToList<Access>();
                         if (IfAccessFromAnotherFather == null || IfAccessFromAnotherFather.Count == 0)
                         {
 
@@ -140,7 +140,7 @@ namespace LP.WSC.Micro.Family
                 }
 
                 List<Booked_Numbers> CheckIfDelaerReg = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0 && x.IsDealerReg == true).ToList();
-                List<int> CheckIfDelaerRegHaveAccessPinding = db.Access.Where(z => z.RegID == regId).Select(b => b.BookedNumberID).ToList();
+                List<int> CheckIfDelaerRegHaveAccessPinding = db.Access.Where(z => z.RegID == regId && z.AccessTypeID == 1).Select(b => b.BookedNumberID).ToList();
                 List<Booked_Numbers> numbersWitheAcces1 = db.Booked_Numbers.Where(y => (CheckIfDelaerRegHaveAccessPinding.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 0 && y.IsDealerReg == true)).ToList();
                 if (numbersWitheAcces1 != null && numbersWitheAcces1.Count > 0)
                 {
@@ -746,7 +746,7 @@ namespace LP.WSC.Micro.Family
                     if ((CheckingNumbers != null && CheckingNumbers.Count >= 1) && FatherRegidInt != regId)
                     {
                         List<int> CheckingNumbersId = CheckingNumbers.Select(x => x.ID).ToList<int>();
-                        List<Access> IfAccessFromAnotherFather = db.Access.Where(x => (CheckingNumbersId.Contains(x.BookedNumberID)) && x.RegID != FatherRegidInt).ToList<Access>();
+                        List<Access> IfAccessFromAnotherFather = db.Access.Where(x => (CheckingNumbersId.Contains(x.BookedNumberID)) && x.RegID != FatherRegidInt && x.AccessTypeID == 1).ToList<Access>();
                         if (IfAccessFromAnotherFather == null || IfAccessFromAnotherFather.Count == 0)
                         {
 
@@ -787,7 +787,7 @@ namespace LP.WSC.Micro.Family
                 }
 
                 List<Booked_Numbers> CheckIfDelaerReg = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0 && x.IsDealerReg == true).ToList();
-                List<int> CheckIfDelaerRegHaveAccessPinding = db.Access.Where(z => z.RegID == regId).Select(b => b.BookedNumberID).ToList();
+                List<int> CheckIfDelaerRegHaveAccessPinding = db.Access.Where(z => z.RegID == regId && z.AccessTypeID == 1).Select(b => b.BookedNumberID).ToList();
                 List<Booked_Numbers> numbersWitheAcces1 = db.Booked_Numbers.Where(y => (CheckIfDelaerRegHaveAccessPinding.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 0 && y.IsDealerReg == true)).ToList();
                 if (numbersWitheAcces1 != null && numbersWitheAcces1.Count > 0)
                 {

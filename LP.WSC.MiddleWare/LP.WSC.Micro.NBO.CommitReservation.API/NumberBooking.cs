@@ -61,7 +61,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                     responseCode = 2;
                     return commitResult;
                 }
-                var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookingNumber.ID);
+                var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookingNumber.ID && x.AccessTypeID == 1);
                 if (access != null || bookingNumber.RegId == regId)
                 {
                     int regid = (Int32)bookingNumber.RegId;

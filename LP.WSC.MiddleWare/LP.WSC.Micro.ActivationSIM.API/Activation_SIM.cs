@@ -127,7 +127,7 @@ namespace LP.WSC.Micro.ActivationSIM.API
                 if (booked_numbers == null)
                 {
                     var bookedChildNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                    var accessFather = db.Access.FirstOrDefault(x => x.BookedNumberID == bookedChildNumber.ID && x.RegID == regId);
+                    var accessFather = db.Access.FirstOrDefault(x => x.BookedNumberID == bookedChildNumber.ID && x.RegID == regId && x.AccessTypeID == 1);
 
                     if (accessFather != null)
                     {
@@ -225,7 +225,7 @@ namespace LP.WSC.Micro.ActivationSIM.API
                     else
                     {
 
-                        var access = db.Access.FirstOrDefault(x => x.BookedNumberID == booked_numbers.ID);
+                        var access = db.Access.FirstOrDefault(x => x.BookedNumberID == booked_numbers.ID && x.AccessTypeID == 1);
                         var FatherRegistration = db.Registration.FirstOrDefault(p => p.ID == access.RegID);
                         List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Email", Value = FatherRegistration.Email });

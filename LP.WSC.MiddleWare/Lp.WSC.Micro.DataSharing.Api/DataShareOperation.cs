@@ -47,7 +47,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
             {
 
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
-                List<Access> access = db.Access.Where(z => z.RegID == registration.ID).ToList();
+                List<Access> access = db.Access.Where(z => z.RegID == registration.ID && z.AccessTypeID == 1).ToList();
                 List<int> accessId = access.Select(x => x.BookedNumberID).ToList();
                 if (access != null)
                 {
@@ -696,7 +696,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
 
                             //---------------------Check All Customer Numbers if the MSISD IS Eligible For Data Sahring --------------//
 
-                            List<Access> access = db.Access.Where(z => z.RegID == regId).ToList();
+                            List<Access> access = db.Access.Where(z => z.RegID == regId && z.AccessTypeID == 1).ToList();
                             List<int> accessId = access.Select(x => x.BookedNumberID).ToList();
                             if (access != null)
                             {
