@@ -2074,7 +2074,7 @@ namespace LP.WSC.Core.POPlanServices
             }
             return ProductFeaturesTree;
         }
-
+        
 
         public LP.WSC.Core.POPlanServices.SharedPlanDetails GetConsumerDetails(string MSISDN, eServiceType ServiceType, bool includeAvailable, out ResultCode resultCode)
         {
