@@ -132,16 +132,14 @@ namespace LP.WSC.Micro.friendManagement.Controllers
             {
                 try
                 {
-                    using (DataShareOperation dataShareOperation = new DataShareOperation())
+                    using (FriendManagementOperation oFriendManagementOperation = new FriendManagementOperation())
                     {
-                        returnParam = dataShareOperation.RequestMoreData(MSISDN, FriendMSISDN);
+                        returnParam = oFriendManagementOperation.RequestMoreData(MSISDN, FriendMSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "Request");
                         returnParam.Response.Code = 8;
                     }
                 }
-
-
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);

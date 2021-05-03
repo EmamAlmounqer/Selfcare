@@ -115,6 +115,7 @@
     <Compile Include="Controllers\friendManagementController.cs" />
     <Compile Include="DataShare.cs" />
     <Compile Include="DataShareOperation.cs" />
+    <Compile Include="FriendManagementOperation.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
