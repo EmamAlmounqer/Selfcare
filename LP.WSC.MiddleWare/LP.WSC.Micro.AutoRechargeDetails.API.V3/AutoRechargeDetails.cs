@@ -351,7 +351,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => (x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1) || (x.BookedNumber == MSISDN && x.ReservationStatus == 1) && x.RegId == RegId);
 
                 var checkMSISDNIfActive = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                var access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.RegID == FatherRegidInt);
+                var access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.RegID == FatherRegidInt && x.AccessTypeID == 1);
                 if ((Booked_Numbers != null && access != null) || (Booked_Numbers != null && RegId == FatherRegidInt))
                 {
                     response = -1;
@@ -554,7 +554,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 }
                 // var checkMSISDNIfActive = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => (x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1) || (x.BookedNumber == MSISDN && x.ReservationStatus == 1) && x.RegId == RegId);
-                var access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.RegID == FatherRegidInt);
+                var access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.RegID == FatherRegidInt && x.AccessTypeID == 1);
                 if ((Booked_Numbers != null && access != null) || (Booked_Numbers != null && RegId == FatherRegidInt))
                 {
                     response = -1;
@@ -900,7 +900,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.RegId == RegId);
 
                 // var checkMSISDNIfActive = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                var access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.RegID == FatherRegidInt);
+                var access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.RegID == FatherRegidInt && x.AccessTypeID == 1);
                 if ((Booked_Numbers != null && access != null) || (Booked_Numbers != null && RegId == FatherRegidInt))
                 {
                     var _threshold = db.Threshold.FirstOrDefault(x => x.RegId == RegId && x.IsActive == 1 && x.TypeID == 3);
@@ -960,7 +960,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.OneTime_Refill);
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
                     var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                    var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId);
+                    var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId && x.AccessTypeID == 1);
 
                     if (bookednumber == null && IfHaveAccess == null)
                     {
@@ -1015,7 +1015,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge, ExtraDetails = MSISDN } };
                         int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
                         var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                        var RegIdHaveAcsses = db.Access.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == RegIdForMSISDN.ID);
+                        var RegIdHaveAcsses = db.Access.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == RegIdForMSISDN.ID && x.AccessTypeID == 1);
 
                         if (regId == RegIdForMSISDN.RegId)
                         {

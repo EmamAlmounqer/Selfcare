@@ -503,7 +503,7 @@ namespace LP.WSC.Micro.MNP.API
                     if (!CheckNumberReservation)
                     {
                         //-------------------------------------------------------------------------------------------------------------------------------------------------------
-                        List<int> SubAccountsConnectedWithMainAccount = db.Access.Where(x => x.RegID == MainAccountRegId).Select(x => x.BookedNumberID).ToList();//-----Check if the number is Reserved for Sub Account With Different Email Account  
+                        List<int> SubAccountsConnectedWithMainAccount = db.Access.Where(x => x.RegID == MainAccountRegId && x.AccessTypeID == 1).Select(x => x.BookedNumberID).ToList();//-----Check if the number is Reserved for Sub Account With Different Email Account  
                         if (SubAccountsConnectedWithMainAccount != null || process == "family_same_email_onboarding")
                         {
                             if (process == "family_same_email_onboarding")
@@ -596,7 +596,7 @@ namespace LP.WSC.Micro.MNP.API
                         }
                     }
                     //--------------------------------------Sub Account Numbers -----------------------------------------------------------------------------------
-                    List<int> AccessBookedNumberId = db.Access.Where(x => x.RegID == MainRegId).Select(x => x.BookedNumberID).ToList();
+                    List<int> AccessBookedNumberId = db.Access.Where(x => x.RegID == MainRegId && x.AccessTypeID == 1).Select(x => x.BookedNumberID).ToList();
                     List<Booked_Numbers> SubAccountNumbersDetails = NumberDetails.Where(x => AccessBookedNumberId.Contains(x.ID)).ToList();
                     if (SubAccountNumbersDetails != null && SubAccountNumbersDetails.Count != 0)
                     {
@@ -644,7 +644,7 @@ namespace LP.WSC.Micro.MNP.API
                 return Results;
             }
             Booked_Numbers UserBookedNumber = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.IsMNP == true);
-            Access userSubAccount = db.Access.FirstOrDefault(x => x.BookedNumberID == UserBookedNumber.ID && x.RegID == regId);
+            Access userSubAccount = db.Access.FirstOrDefault(x => x.BookedNumberID == UserBookedNumber.ID && x.RegID == regId && x.AccessTypeID == 1);
             if (UserBookedNumber.RegId == regId || userSubAccount != null)
             {
                 if (UserBookedNumber.MNPStatusID != (int)eMNPStatus.Cancel)

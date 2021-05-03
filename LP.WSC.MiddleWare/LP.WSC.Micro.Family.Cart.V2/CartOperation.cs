@@ -94,7 +94,7 @@ namespace LP.WSC.Micro.Family.Cart.V2
                 using (WSCEntities db = new WSCEntities())
                 {
                     Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
-                    List<int> UserSubAccount = UserRegistrationDetails.Access.Select(x => x.BookedNumberID).ToList();
+                    List<int> UserSubAccount = UserRegistrationDetails.Access.Where(x => x.AccessTypeID == 1).Select(x => x.BookedNumberID).ToList();
                     List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.Include("VanityLevels").Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) && (x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0))).ToList();
 
                     List<string> productcodes = new List<string>();
@@ -131,7 +131,7 @@ namespace LP.WSC.Micro.Family.Cart.V2
                             DeliveryRequest deliveryDetail = deliveryDetails.FirstOrDefault(x => x.ID == number.DeliveryRequestId);
                             FamilyBookedNumber BookedNumber = new FamilyBookedNumber();
                             BookedNumber.MSISDN = number.BookedNumber;
-                            if (number.RegId != regId) BookedNumber.Name = number.Access.FirstOrDefault(x => x.BookedNumberID == number.ID).TagName;
+                            if (number.RegId != regId) BookedNumber.Name = number.Access.FirstOrDefault(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1).TagName;
                             else BookedNumber.Name = number.TagName;
                             BookedNumber.VanityLevelId = number.VanityLevels.VanityID;
                             BookedNumber.Email = number.Email;

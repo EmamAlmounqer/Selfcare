@@ -1939,7 +1939,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         numberDetails = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
                         if (numberDetails.RegId != regId)
                         {
-                            bool AccessDetails = db.Access.Any(x => x.BookedNumberID == numberDetails.ID && x.RegID == regId);
+                            bool AccessDetails = db.Access.Any(x => x.BookedNumberID == numberDetails.ID && x.RegID == regId && x.AccessTypeID == 1);
 
                             if (!AccessDetails)
                             {
@@ -2106,7 +2106,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         bookednumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit) && p.BookingStatus == 0);
                         if (bookednumber.RegId != RegId)
                         {
-                            IfSubAccount = db.Access.Any(x => x.BookedNumberID == bookednumber.ID && x.RegID == RegId);
+                            IfSubAccount = db.Access.Any(x => x.BookedNumberID == bookednumber.ID && x.RegID == RegId && x.AccessTypeID == 1);
 
                             if (!IfSubAccount)
                             {

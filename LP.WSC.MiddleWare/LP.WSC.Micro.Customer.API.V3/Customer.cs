@@ -67,7 +67,7 @@ namespace LP.WSC.Micro.Customer.API
                 // CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
                 string bookedNumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber;
-                List<int> access = db.Access.Where(z => z.RegID == registration.ID).Select(b => b.BookedNumberID).ToList();
+                List<int> access = db.Access.Where(z => z.RegID == registration.ID && z.AccessTypeID == 1).Select(b => b.BookedNumberID).ToList();
                 if (access != null)
                 {
                     var numbersWitheAcces1 = db.Booked_Numbers./*Include("Registration").*/Include("VanityLevels").Where(y => (access.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1));
@@ -117,7 +117,7 @@ namespace LP.WSC.Micro.Customer.API
                         Core.ExternalProductAPIs.Product product = products.FirstOrDefault(x => x.ProductCode == productId);
 
                         Registration registrationForAll = db.Registration.FirstOrDefault(x => x.ID == number.RegId && x.IsActive);
-                        Access accessForAll = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID && regID == x.RegID);
+                        Access accessForAll = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID && regID == x.RegID && x.AccessTypeID == 1);
 
                         NumberwithFamilyDetails numberwithfamilyDetails = new NumberwithFamilyDetails();
                         //numberwithfamilyDetails.RelatedNumber = numbers;
@@ -132,10 +132,10 @@ namespace LP.WSC.Micro.Customer.API
                             numberwithfamilyDetails.Name = number.TagName;
                             if (number.TagName == null)
                             {
-                                bool IFTgeNameForChild = db.Access.Any(x => x.BookedNumberID == number.ID && x.TagName != null);
+                                bool IFTgeNameForChild = db.Access.Any(x => x.BookedNumberID == number.ID && x.TagName != null && x.AccessTypeID == 1);
                                 if (IFTgeNameForChild)
                                 {
-                                    var TgeNameForChild = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID).TagName;
+                                    var TgeNameForChild = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1).TagName;
                                     numberwithfamilyDetails.Name = TgeNameForChild;
                                 }
                             }

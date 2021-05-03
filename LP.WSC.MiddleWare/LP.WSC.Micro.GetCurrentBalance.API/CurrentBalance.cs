@@ -42,7 +42,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                     {
                         // var bookednumberinfo = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
 
-                        var ChildCheck = db.Access.FirstOrDefault(x => x.RegID == RegID && x.BookedNumberID == BookedNumbersDetails.ID);
+                        var ChildCheck = db.Access.FirstOrDefault(x => x.RegID == RegID && x.BookedNumberID == BookedNumbersDetails.ID && x.AccessTypeID == 1);
                         if (ChildCheck != null)
                         {
                             RegID = BookedNumbersDetails.RegId ?? 0;

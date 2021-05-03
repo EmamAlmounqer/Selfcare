@@ -77,7 +77,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 {
                     numbers.AddRange(numbersForOwner);
                 }
-                List<int> numbersforAccess = context.Access.Where(z => z.RegID == RegId).Select(b => b.BookedNumberID).ToList();
+                List<int> numbersforAccess = context.Access.Where(z => z.RegID == RegId && z.AccessTypeID == 1).Select(b => b.BookedNumberID).ToList();
                 if (numbersforAccess.Count > 0)
                 {
                     numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && ((y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber) && productcodes.Contains(y.ProductCode)) && y.BookingExpiryDate > DateTime.Now).ToList<Booked_Numbers>();
@@ -88,7 +88,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 }
                 foreach (Booked_Numbers number in numbers)
                 {
-                    var Access = context.Access.FirstOrDefault(x => x.BookedNumberID == number.ID);
+                    var Access = context.Access.FirstOrDefault(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1);
                     threshold = context.Threshold.FirstOrDefault(x => x.BookedNumberID == number.ID && x.IsActive==1);
                     vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
                     UserSelectedAddOns userAddon = new UserSelectedAddOns();

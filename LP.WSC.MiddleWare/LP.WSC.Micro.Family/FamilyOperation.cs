@@ -555,7 +555,7 @@ namespace LP.WSC.Micro.Family
                     }
                     else
                     {
-                        List<int> numbersforAccess = db.Access.Where(z => z.RegID == FatherRegidInt).Select(b => b.BookedNumberID).ToList();
+                        List<int> numbersforAccess = db.Access.Where(z => z.RegID == FatherRegidInt && z.AccessTypeID == 1).Select(b => b.BookedNumberID).ToList();
                         // List<Booked_Numbers> numbersWitheAcces = db.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)ReservationType.commit || y.ReservationStatus == (int)ReservationType.initial)).ToList<Booked_Numbers>();
                         List<Booked_Numbers> Numbers = db.Booked_Numbers.Where(x => x.RegId == bookedNumberId.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList<Booked_Numbers>();
                         //if (numbersWitheAcces.Count > 0)
@@ -624,8 +624,16 @@ namespace LP.WSC.Micro.Family
                     //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                     //int FatherRegidInt = int.Parse(FatherRegid);
                     int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                    var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.Email == Email);
 
+                    Booked_Numbers bookedNumberId = new Booked_Numbers();
+                    if (string.IsNullOrEmpty(Email))
+                    {
+                        bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                    }
+                    else
+                    {
+                        bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.Email == Email);
+                    }
                     if (bookedNumberId != null)
                     {
                         if (bookedNumberId.RegId == FatherRegidInt)//if for the father the tage name save in the booked number on the booked number table
@@ -868,7 +876,7 @@ namespace LP.WSC.Micro.Family
                 try
                 {
                     var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                    var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberId.ID);
+                    var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberId.ID && x.AccessTypeID == 1);
                     var FatherMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.RegId == access.RegID && x.IsPrimary);
                     if (bookedNumberId != null && access != null)
                     {
@@ -946,7 +954,7 @@ namespace LP.WSC.Micro.Family
                 //List<string> numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(y.ProductCode)) && y.BookingExpiryDate > DateTime.Now).Select(x => x.BookedNumber).ToList<string>();
 
 
-                List<Booked_Numbers> numbersWitheAccess = context.Access.Include("Booked_Numbers").Where(z => z.RegID == OwnerRegidInt && z.Booked_Numbers.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(z.Booked_Numbers.ProductCode) && z.Booked_Numbers.BookingExpiryDate > DateTime.Now).Select(x => x.Booked_Numbers).ToList<Booked_Numbers>();
+                List<Booked_Numbers> numbersWitheAccess = context.Access.Include("Booked_Numbers").Where(z => z.RegID == OwnerRegidInt && z.Booked_Numbers.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(z.Booked_Numbers.ProductCode) && z.Booked_Numbers.BookingExpiryDate > DateTime.Now && z.AccessTypeID == 1).Select(x => x.Booked_Numbers).ToList<Booked_Numbers>();
                 //if(numbersWitheAcces == null && Numbers == null.Booked_Numbers
                 //{
                 //    Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
@@ -1123,7 +1131,7 @@ namespace LP.WSC.Micro.Family
                     Booked_Numbers OldNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == OldMSISDN && /*(x.ReservationStatus == (int)ReservationType.commit ||*/ x.ReservationStatus == (int)ReservationType.initial/*)*/ && x.BookingStatus == 0);
                     if (OldNumberDetails != null)
                     {
-                        Access AccessDetails = OldNumberDetails.Access.FirstOrDefault(x => x.RegID == regId);
+                        Access AccessDetails = OldNumberDetails.Access.FirstOrDefault(x => x.RegID == regId && x.AccessTypeID == 1);
                         List<string> NumbersforCanceled = new List<string>();
                         if (AccessDetails != null)
                         {
@@ -1240,7 +1248,7 @@ namespace LP.WSC.Micro.Family
                     {
                         if (bookedNumberDetails.RegId != MainAccountRegId)
                         {
-                            Access AccessDetails = bookedNumberDetails.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberDetails.ID && x.RegID == MainAccountRegId);
+                            Access AccessDetails = bookedNumberDetails.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberDetails.ID && x.RegID == MainAccountRegId && x.AccessTypeID == 1);
                             if (AccessDetails != null) SubAccountRegid = bookedNumberDetails.RegId ?? 0;
                         }
                         if (!IsMainAccount)
@@ -1388,7 +1396,7 @@ namespace LP.WSC.Micro.Family
 
                             //-----------------------------------------------------------------------
                             //-------------------------Delete Access Record -------------------------
-                            Access AccessSubAccountDetails = db.Access.FirstOrDefault(x => x.RegID == MainAccountDetails.ID && x.BookedNumberID == bookedNumberDetails.ID);
+                            Access AccessSubAccountDetails = db.Access.FirstOrDefault(x => x.RegID == MainAccountDetails.ID && x.BookedNumberID == bookedNumberDetails.ID && x.AccessTypeID == 1);
                             if (AccessSubAccountDetails != null)
                             {
                                 bookedNumberDetails.TagName = AccessSubAccountDetails.TagName ?? "";
@@ -1489,7 +1497,7 @@ namespace LP.WSC.Micro.Family
                     }
 
                     //--------------------------------------Sub Account Numbers -----------------------------------------------------------------------------------
-                    List<int> AccessBookedNumberId = db.Access.Where(x => x.RegID == MainRegId).Select(x => x.BookedNumberID).ToList();
+                    List<int> AccessBookedNumberId = db.Access.Where(x => x.RegID == MainRegId && x.AccessTypeID == 1).Select(x => x.BookedNumberID).ToList();
                     List<Booked_Numbers> SubAccountNumbersDetails = NumberDetails.Where(x => AccessBookedNumberId.Contains(x.ID)).ToList();
                     if (SubAccountNumbersDetails != null && SubAccountNumbersDetails.Count != 0)
                     {

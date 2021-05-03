@@ -73,7 +73,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                         if (bookedNumber != null)
                         {
 
-                            Acces = db.Access.FirstOrDefault(z =>/* z.RegID == user.ID &&*/ z.BookedNumberID == bookedNumber.ID);
+                            Acces = db.Access.FirstOrDefault(z =>/* z.RegID == user.ID &&*/ z.BookedNumberID == bookedNumber.ID && z.AccessTypeID == 1);
                             if (Acces == null)
                             {
                                 OwnerN = bookedNumber.TagName;

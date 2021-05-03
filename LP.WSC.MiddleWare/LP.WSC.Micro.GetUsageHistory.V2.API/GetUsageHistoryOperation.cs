@@ -63,7 +63,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 //int FatherRegidInt = int.Parse(FatherRegid);
                 int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
+                var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID && x.AccessTypeID == 1);
                 if (user.ID == FatherRegidInt || access != null)
                 {
                     using (POPlanServices client = new POPlanServices())
@@ -679,7 +679,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 //int FatherRegidInt = int.Parse(FatherRegid);
                 int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
+                var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID && x.AccessTypeID == 1);
                 if (user.ID == FatherRegidInt || access != null)
                 {
                     using (POPlanServices client = new POPlanServices())
@@ -1277,7 +1277,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 //int FatherRegidInt = int.Parse(FatherRegid);
                 int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
+                var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID && x.AccessTypeID == 1);
                 if (user.ID == FatherRegidInt || access != null)
                 {
                     //using (POPlanServices client = new POPlanServices())
@@ -2131,7 +2131,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 //int FatherRegidInt = int.Parse(FatherRegid);
                 int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
+                var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID && x.AccessTypeID == 1);
                 if (user.ID == FatherRegidInt || access != null)
                 {
                     //using (POPlanServices client = new POPlanServices())

@@ -68,7 +68,7 @@
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="Swashbuckle.Core">
-      <HintPath>..\LP.WSC.Micro.DataContract.IsCustomerVerified\bin\Debug\Swashbuckle.Core.dll</HintPath>
+      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\Swashbuckle.Core.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Net.Http" />

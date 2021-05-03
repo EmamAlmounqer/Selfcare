@@ -49,13 +49,13 @@
       <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
     </Reference>
     <Reference Include="ASPSnippets.FaceBookAPI">
-      <HintPath>..\External\ASPSnippets.FaceBookAPI.dll</HintPath>
+      <HintPath>D:\DLL's\aspsnippets.facebookapi.dll</HintPath>
     </Reference>
     <Reference Include="ASPSnippets.GoogleAPI">
-      <HintPath>..\External\ASPSnippets.GoogleAPI.dll</HintPath>
+      <HintPath>D:\DLL's\ASPSnippets.GoogleAPI.dll</HintPath>
     </Reference>
     <Reference Include="BasicAuthenticationUsingWCF">
-      <HintPath>..\External\BasicAuthenticationUsingWCF.dll</HintPath>
+      <HintPath>D:\DLL's\BasicAuthenticationUsingWCF.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.0.0\lib\net45\EntityFramework.dll</HintPath>
@@ -100,7 +100,7 @@
       <HintPath>..\External\Mandrill.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.AI.Web">
-      <HintPath>..\External\Microsoft.AI.Web.dll</HintPath>
+      <HintPath>D:\DLL's\New folder (3)\New folder (2)\Microsoft.AI.Web.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.ApplicationInsights">
       <HintPath>..\External\Microsoft.ApplicationInsights.dll</HintPath>
@@ -110,13 +110,13 @@
       <HintPath>..\External\Microsoft.Practices.EnterpriseLibrary.Caching.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common">
-      <HintPath>..\External\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+      <HintPath>D:\DLL's\New folder\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Configuration.Design">
       <HintPath>..\LP.WSC.Micro.AutoRechargeDetails.API.V3\bin\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging">
-      <HintPath>..\External\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
+      <HintPath>D:\DLL's\New folder\Microsoft.Practices.EnterpriseLibrary.Logging.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging.Database">
       <HintPath>..\External\Microsoft.Practices.EnterpriseLibrary.Logging.Database.dll</HintPath>

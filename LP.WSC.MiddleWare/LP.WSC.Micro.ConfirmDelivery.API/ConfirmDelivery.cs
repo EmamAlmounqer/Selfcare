@@ -588,7 +588,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                             {
                                 List<Booked_Numbers> UserActiveNumber = new List<Booked_Numbers>();
                                 List<int> UserSubAccoutActive = new List<int>();
-                                UserSubAccoutActive = db.Access.Where(p => p.RegID == regId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)).Select(x => x.BookedNumberID).ToList();
+                                UserSubAccoutActive = db.Access.Where(p => p.RegID == regId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.AccessTypeID == 1).Select(x => x.BookedNumberID).ToList();
                                 UserActiveNumber = db.Booked_Numbers.Where(x => (x.RegId == regId || UserSubAccoutActive.Contains(x.ID)) && x.BookingStatus == 1 && x.ReservationStatus == (int)ReservationType.commit && x.SimReplacement != null).ToList();
 
                                 foreach (Booked_Numbers number in UserActiveNumber)
