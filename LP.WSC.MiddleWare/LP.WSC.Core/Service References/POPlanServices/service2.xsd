@@ -902,4 +902,157 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="GetPlanSharingLimits">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element xmlns:q74="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="serviceType" type="q74:eServiceType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPlanSharingLimitsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q75="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPlanSharingLimitsResult" nillable="true" type="q75:ArrayOfPlanShareSetting" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckAbilityToSharePlanWithConsumers">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element xmlns:q76="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="consumers" nillable="true" type="q76:ArrayOfstring" />
+        <xs:element xmlns:q77="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="serviceType" type="q77:eServiceType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckAbilityToSharePlanWithConsumersResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q78="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="CheckAbilityToSharePlanWithConsumersResult" nillable="true" type="q78:ArrayOfPlanSharingEligibilityDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPlanSharingSummary">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element xmlns:q79="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="serviceType" type="q79:eServiceType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPlanSharingSummaryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q80="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPlanSharingSummaryResult" nillable="true" type="q80:ArrayOfPlanSharingSummary" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPlanSharingSummaryWithEligiblity">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element xmlns:q81="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="consumers" nillable="true" type="q81:ArrayOfstring" />
+        <xs:element xmlns:q82="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="serviceType" type="q82:eServiceType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPlanSharingSummaryWithEligiblityResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q83="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPlanSharingSummaryWithEligiblityResult" nillable="true" type="q83:PlanSharingSummaryDetailsWithEligibility" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AssignPlanSharings">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element xmlns:q84="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="requests" nillable="true" type="q84:ArrayOfPlanSharingRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AssignPlanSharingsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="AssignPlanSharingsResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RemovePlanSharings">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element xmlns:q85="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="planSharingsIDs" nillable="true" type="q85:ArrayOfint" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RemovePlanSharingsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="RemovePlanSharingsResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RemoveAllPlanSharings">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RemoveAllPlanSharingsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="RemoveAllPlanSharingsResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckAbilityToSharePlan">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element xmlns:q86="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="serviceType" type="q86:eServiceType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckAbilityToSharePlanResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q87="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="CheckAbilityToSharePlanResult" nillable="true" type="q87:PlanSharingEligibilityDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPlanSharingSummaryForConsumers">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element xmlns:q88="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="consumers" nillable="true" type="q88:ArrayOfstring" />
+        <xs:element xmlns:q89="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="serviceType" type="q89:eServiceType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPlanSharingSummaryForConsumersResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q90="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPlanSharingSummaryForConsumersResult" nillable="true" type="q90:ArrayOfPlanSharingSummary" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetConsumerDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element xmlns:q91="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="serviceType" type="q91:eServiceType" />
+        <xs:element minOccurs="0" name="includeAvailable" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetConsumerDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q92="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetConsumerDetailsResult" nillable="true" type="q92:SharedPlanDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
 </xs:schema>

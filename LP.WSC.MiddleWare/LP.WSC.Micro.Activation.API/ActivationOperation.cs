@@ -208,6 +208,13 @@ namespace LP.WSC.Micro.Activation.API
                                             eSimDetails.IsQSA = true;
                                             SIMResult.IsQSA = true;
 
+                                            if (UserPlan.SubscriptionTypeIDs == "1,2")
+                                            {
+                                                eSimDetails.IsQSA = false;
+                                                SIMResult.IsQSA = false;
+                                                UserPlan.IsPlanPaid = false;
+                                            }
+
                                         }
                                         else
                                         {
@@ -227,6 +234,13 @@ namespace LP.WSC.Micro.Activation.API
                                         UserPlan.IsPlanPaid = true;
                                         eSimDetails.IsQSA = true;
                                         SIMResult.IsQSA = true;
+
+                                        if(strListOfPlanIds=="1,2" || strListOfPlanIds=="2,1")
+                                        {
+                                            UserPlan.IsPlanPaid = false;
+                                            eSimDetails.IsQSA = false;
+                                            SIMResult.IsQSA = false;
+                                        }
                                         db.UserSelectedPlan.Add(UserPlan);
                                     }
                                 }
@@ -310,7 +324,9 @@ namespace LP.WSC.Micro.Activation.API
                         GetSIMResult.IMSI = usereSimDetails.IMSI;
                         GetSIMResult.IsESIM = usereSimDetails.IsESIM ?? false;
                         GetSIMResult.SimPrice = GetSIMResult.IsESIM ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : 0;
-                        GetSIMResult.IsQSA = usereSimDetails.IsQSA;
+                        if (userplanIds.SubscriptionTypeIDs == "2,1" || userplanIds.SubscriptionTypeIDs == "1,2")
+                            GetSIMResult.IsQSA = false;
+                        else GetSIMResult.IsQSA = usereSimDetails.IsQSA;
 
                         if (usereSimDetails.IsESIM == true)
                         {
@@ -361,7 +377,7 @@ namespace LP.WSC.Micro.Activation.API
                         }
                         else
                         {
-                            if(usereSimDetails.BookedNumberID!=null && usereSimDetails.BookedNumberID != 0 && usereSimDetails.BookedNumberID!= UserbookedNumber.ID)
+                            if (usereSimDetails.BookedNumberID != null && usereSimDetails.BookedNumberID != 0 && usereSimDetails.BookedNumberID != UserbookedNumber.ID)
                             {
                                 usereSimDetails.BookedNumberID = UserbookedNumber.ID;
                                 db.SaveChanges();
@@ -1596,7 +1612,7 @@ namespace LP.WSC.Micro.Activation.API
                             db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
                             db.SaveChanges();
                         }
-                      
+
 
                     }
 

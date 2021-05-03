@@ -71,6 +71,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                 else if (responseCode == 32)
                     result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                else if (responseCode == 33)
+                    result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
                 else
                     result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
             }

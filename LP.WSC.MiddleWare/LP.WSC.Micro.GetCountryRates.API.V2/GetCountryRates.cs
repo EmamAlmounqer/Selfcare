@@ -1043,7 +1043,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                     }
                     else if (resultCode.ErrorCode == "020")
                     {
-                        Results.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                        Results.Response = (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
 
                     }
                     else if (resultCode.ErrorCode == "061" || resultCode.ErrorCode == "067" || resultCode.ErrorCode == "072" || resultCode.ErrorCode == "101")

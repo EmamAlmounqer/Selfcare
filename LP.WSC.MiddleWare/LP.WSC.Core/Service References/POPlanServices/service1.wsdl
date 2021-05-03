@@ -554,6 +554,96 @@
   <wsdl:message name="IPlanService_TransferPlanBalance_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q59="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q59:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanSharingLimits_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanSharingLimits" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanSharingLimits_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanSharingLimitsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanSharingLimits_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q60="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q60:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityToSharePlanWithConsumers_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAbilityToSharePlanWithConsumers" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityToSharePlanWithConsumers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAbilityToSharePlanWithConsumersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityToSharePlanWithConsumers_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q61="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q61:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanSharingSummary_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanSharingSummary" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanSharingSummary_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanSharingSummaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanSharingSummary_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q62="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q62:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanSharingSummaryWithEligiblity_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanSharingSummaryWithEligiblity" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanSharingSummaryWithEligiblity_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanSharingSummaryWithEligiblityResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanSharingSummaryWithEligiblity_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q63="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q63:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_AssignPlanSharings_InputMessage">
+    <wsdl:part name="parameters" element="tns:AssignPlanSharings" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_AssignPlanSharings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AssignPlanSharingsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_AssignPlanSharings_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q64="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q64:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_RemovePlanSharings_InputMessage">
+    <wsdl:part name="parameters" element="tns:RemovePlanSharings" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_RemovePlanSharings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RemovePlanSharingsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_RemovePlanSharings_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q65="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q65:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_RemoveAllPlanSharings_InputMessage">
+    <wsdl:part name="parameters" element="tns:RemoveAllPlanSharings" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_RemoveAllPlanSharings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RemoveAllPlanSharingsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_RemoveAllPlanSharings_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q66="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q66:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityToSharePlan_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAbilityToSharePlan" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityToSharePlan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAbilityToSharePlanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityToSharePlan_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q67="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q67:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanSharingSummaryForConsumers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanSharingSummaryForConsumers" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanSharingSummaryForConsumers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanSharingSummaryForConsumersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanSharingSummaryForConsumers_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q68="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q68:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetConsumerDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetConsumerDetails" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetConsumerDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetConsumerDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetConsumerDetails_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q69="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q69:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -855,6 +945,56 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/TransferPlanBalance" message="tns:IPlanService_TransferPlanBalance_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/TransferPlanBalanceResponse" message="tns:IPlanService_TransferPlanBalance_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/TransferPlanBalanceResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_TransferPlanBalance_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlanSharingLimits">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingLimits" message="tns:IPlanService_GetPlanSharingLimits_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingLimitsResponse" message="tns:IPlanService_GetPlanSharingLimits_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingLimitsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPlanSharingLimits_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAbilityToSharePlanWithConsumers">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityToSharePlanWithConsumers" message="tns:IPlanService_CheckAbilityToSharePlanWithConsumers_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityToSharePlanWithConsumersResponse" message="tns:IPlanService_CheckAbilityToSharePlanWithConsumers_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityToSharePlanWithConsumersResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CheckAbilityToSharePlanWithConsumers_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlanSharingSummary">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingSummary" message="tns:IPlanService_GetPlanSharingSummary_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryResponse" message="tns:IPlanService_GetPlanSharingSummary_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPlanSharingSummary_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlanSharingSummaryWithEligiblity">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryWithEligiblity" message="tns:IPlanService_GetPlanSharingSummaryWithEligiblity_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryWithEligiblityResponse" message="tns:IPlanService_GetPlanSharingSummaryWithEligiblity_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryWithEligiblityResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPlanSharingSummaryWithEligiblity_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AssignPlanSharings">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/AssignPlanSharings" message="tns:IPlanService_AssignPlanSharings_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/AssignPlanSharingsResponse" message="tns:IPlanService_AssignPlanSharings_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/AssignPlanSharingsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_AssignPlanSharings_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RemovePlanSharings">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/RemovePlanSharings" message="tns:IPlanService_RemovePlanSharings_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/RemovePlanSharingsResponse" message="tns:IPlanService_RemovePlanSharings_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/RemovePlanSharingsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_RemovePlanSharings_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RemoveAllPlanSharings">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/RemoveAllPlanSharings" message="tns:IPlanService_RemoveAllPlanSharings_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/RemoveAllPlanSharingsResponse" message="tns:IPlanService_RemoveAllPlanSharings_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/RemoveAllPlanSharingsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_RemoveAllPlanSharings_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAbilityToSharePlan">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityToSharePlan" message="tns:IPlanService_CheckAbilityToSharePlan_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityToSharePlanResponse" message="tns:IPlanService_CheckAbilityToSharePlan_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityToSharePlanResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CheckAbilityToSharePlan_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlanSharingSummaryForConsumers">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumers" message="tns:IPlanService_GetPlanSharingSummaryForConsumers_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumersResponse" message="tns:IPlanService_GetPlanSharingSummaryForConsumers_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumersResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPlanSharingSummaryForConsumers_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetConsumerDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetConsumerDetails" message="tns:IPlanService_GetConsumerDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetConsumerDetailsResponse" message="tns:IPlanService_GetConsumerDetails_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetConsumerDetailsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetConsumerDetails_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -1570,6 +1710,126 @@
     </wsdl:operation>
     <wsdl:operation name="TransferPlanBalance">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/TransferPlanBalance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlanSharingLimits">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPlanSharingLimits" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAbilityToSharePlanWithConsumers">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CheckAbilityToSharePlanWithConsumers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlanSharingSummary">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPlanSharingSummary" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlanSharingSummaryWithEligiblity">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPlanSharingSummaryWithEligiblity" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="AssignPlanSharings">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/AssignPlanSharings" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="RemovePlanSharings">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/RemovePlanSharings" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveAllPlanSharings">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/RemoveAllPlanSharings" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAbilityToSharePlan">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CheckAbilityToSharePlan" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlanSharingSummaryForConsumers">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetConsumerDetails">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetConsumerDetails" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

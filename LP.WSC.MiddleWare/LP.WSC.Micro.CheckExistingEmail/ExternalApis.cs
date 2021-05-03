@@ -604,7 +604,10 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsAdditionalSIMFree") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsAdditionalSIMFree").Value) : false) && vanitydetails.Price == 0 && price.NetCost == 0)
                         {
+
                             _simPrice = vanitydetails.PriceWithoutPlan;
+
+
                         }
                         else
                         {
@@ -616,7 +619,15 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanitydetails.Price == 0 && price.NetCost == 0)
                         {
-                            _simPrice = vanitydetails.PriceWithoutPlan;
+                            bool savedPlan = context.UserSelectedPlan.Any(x => x.RegId == UserReg.ID && x.IsPlanPaid && x.PromotionId == -1);
+                            if (savedPlan)
+                            {
+                                _simPrice = 0;
+                            }
+                            else
+                            {
+                                _simPrice = vanitydetails.PriceWithoutPlan;
+                            }
                         }
                         else
                         {

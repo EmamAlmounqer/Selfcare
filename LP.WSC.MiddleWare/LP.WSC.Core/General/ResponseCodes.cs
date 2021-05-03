@@ -2635,6 +2635,7 @@ namespace LP.WSC.Core.General
         NoAgentsAvailable,
 
 
+       
 
 
         //---------------Dont use -7209 Adham request---------------// 
@@ -2645,6 +2646,9 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7211")]
         SameTickethasbeenreportedDuplicatedTicketsarenotallowed,
 
+        [Description("you have pending Request.")]
+        [WSCEnumAttribute("-7212")]
+        youhavependingRequest,
 
     }
 

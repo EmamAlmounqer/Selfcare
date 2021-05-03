@@ -257,6 +257,11 @@ namespace LP.WSC.Micro.DataContract.Customer
         public int VanityLevelId { set; get; }
         [DataMember]
         public string RunningReplacementOperation { set; get; }
+        [DataMember]
+        public string AvatarName { set; get; }
+        [DataMember]
+        public bool IsMainPlanShare { get; set; }
+        
 
 
 
@@ -307,5 +312,13 @@ namespace LP.WSC.Micro.DataContract.Customer
         {
             Numbers = new List<NumberwithFamilyDetails>();
         }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SetNumberAvatarResponse : ReturnResponse
+    {
+
+
     }
 }
