@@ -115,7 +115,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
                             Access AccessDetails = access.FirstOrDefault(x => x.BookedNumberID == NumberDetails.ID);
                             if (AccessDetails == null)
                             {
-                                relation = "Family";
+                                relation = "Customer";
                             }
                             else
                             {
@@ -206,7 +206,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
                             Access AccessDetails = access.FirstOrDefault(x => x.BookedNumberID == NumberDetails.ID);
                             if (AccessDetails == null)
                             {
-                                relation = "Family";
+                                relation = "Customer";
                             }
                             else
                             {
