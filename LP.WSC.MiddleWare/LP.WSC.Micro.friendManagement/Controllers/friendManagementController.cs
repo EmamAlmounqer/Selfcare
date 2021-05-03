@@ -34,25 +34,14 @@ namespace LP.WSC.Micro.friendManagement.Controllers
             {
                 try
                 {
-                    //using (DataShareOperation dataShareOperation = new DataShareOperation())
-                    //{
-
-                    // returnParam = dataShareOperation.RequestMoreData(MSISDN, CustomerMSISDN);
-
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "confirmtionWithDataShare");
-                    returnParam.IsPlanSharedSuccessfully = false;
-                    returnParam.IneligibilityReasons = new List<IneligibilityObj>()
+                    using (friendManagementOperation _friendManagementOperation = new friendManagementOperation())
                     {
-                        new IneligibilityObj()
-                        {
-                            Key="NoActivePlan",
-                            Action="ManagePlan"
-                        }
-                    };
-                    returnParam.Response.Code = 8;
-                    //}
-                    //}
+                        returnParam = _friendManagementOperation.confirmtionWithDataShare(MSISDN, FriendName, FriendMSISDN,otp);
+
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "confirmtionWithDataShare");
+                    }
+                   
 
                 }
                 catch (FaultException ex)
@@ -132,15 +121,13 @@ namespace LP.WSC.Micro.friendManagement.Controllers
             {
                 try
                 {
-                    //using (DataShareOperation dataShareOperation = new DataShareOperation())
-                    //{
-
-                    // returnParam = dataShareOperation.RequestMoreData(MSISDN, CustomerMSISDN);
-
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "Request");
-                    returnParam.Response.Code = 8;
-                    //}
+                    using (friendManagementOperation _friendManagementOperation = new friendManagementOperation())
+                    {
+                        returnParam = _friendManagementOperation.Request(MSISDN, FriendName, FriendMSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "Request");
+                       
+                    }
                     //}
 
                 }
@@ -212,7 +199,7 @@ namespace LP.WSC.Micro.friendManagement.Controllers
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
             param.Add("FreindMSISDN", FreindMSISDN);
-           
+
 
             var outParam = new Dictionary<string, object>();
             booleanResult returnParam = new booleanResult();
@@ -221,18 +208,18 @@ namespace LP.WSC.Micro.friendManagement.Controllers
             {
                 try
                 {
-                    //using (DataShareOperation dataShareOperation = new DataShareOperation())
-                    //{
+                    using (friendManagementOperation _friendManagementOperation = new friendManagementOperation())
+                    {
 
-                    // returnParam = dataShareOperation.RequestMoreData(MSISDN, CustomerMSISDN);
+                        returnParam = _friendManagementOperation.Delete(MSISDN, FreindMSISDN);
 
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "Request");
-                    returnParam.Response.Code = 8;
-                    //}
-                    //}
-
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "Request");
+                       
+                    }
                 }
+
+
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
