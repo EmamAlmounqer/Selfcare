@@ -836,10 +836,13 @@
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanSharingEligibilityDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanSharingSummary.datasource">
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanSharingStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanSharingSummaryDetailsWithEligibility.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PredefinedPlan.datasource">

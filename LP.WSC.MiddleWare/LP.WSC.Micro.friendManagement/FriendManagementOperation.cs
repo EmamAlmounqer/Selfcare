@@ -59,7 +59,7 @@ namespace LP.WSC.Micro.friendManagement
 
 
                         POPlanServices client = new POPlanServices();
-                        POResponse = client.GetConsumerDetails(MSISDN, eServiceType.DATA, true, out resultCode);
+                        POResponse = client.GetConsumerDetails(MSISDN, eServiceType.DATA,  out resultCode);
                         if (resultCode.ErrorCode == "000")
                         {
                             if (POResponse != null)
