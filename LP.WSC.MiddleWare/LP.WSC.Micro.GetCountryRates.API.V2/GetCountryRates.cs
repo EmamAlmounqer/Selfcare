@@ -81,6 +81,18 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                         Unit = GetUnit(eMeasurementUnit.SMSs)
                     };
                 }
+                OutgoingCallRates.CallsPriceOffPeak = new Price
+                {
+                    Amount = 0.109f,
+                    Currency = "",
+                    Unit = "min"
+                };
+                OutgoingCallRates.SMSPriceOffPeak = new Price
+                {
+                    Amount = 0.053f,
+                    Currency = CURRENCY,
+                    Unit = "sms"
+                };
             }
             if (OutgoingintlCountry == null || OutgoingintlCountry.Operators == null)
             {
@@ -142,7 +154,9 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             }
             GetCountryRatesResponseobj = new GetCountryRatesResponse
             {
+              
                 OutgoingCallRates = OutgoingCallRates,
+               
                 RoamingCallsRates = new Roamingcallsrates
                 {
                     OtherCarriers = OtherCarriers,
