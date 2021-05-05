@@ -772,8 +772,8 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
                         //returnParam = opration.CurrentPacks(MSISDN, isIncludePromotion ?? false);
-                        outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "CurrentPacks");
+                        //outParam.Add("returnParam", returnParam);
+                        //audit.NotifyOutputParameters(outParam, "", "CurrentPacks");
                         returnParam.Packs = new List<Pack>
                         {
                             new Pack{
@@ -1000,7 +1000,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                     {
                         //returnParam = opration.AvailablePacks(MSISDN, producCodes, ServiceTypes, packType, filter, sort);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "AvailablePacks");
+                       // audit.NotifyOutputParameters(outParam, "", "AvailablePacks");
                         returnParam.Packs = new List<availablePacks>
                         {
                             new availablePacks{
@@ -1156,7 +1156,8 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                                IsChangeBase= false,
                                NextRenewalDate= null,
                                Ordinal= 5,
-                               Countries= null,
+                               Countries= new List<string>(){ "KWT", "BHR", "ARE"},
+                               Zones= new List<string>(){ "GCC" }
                                 }
 
 
@@ -1168,7 +1169,9 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                             PausedRenewal= false,
                             ChargingType="NonRenewableBundle",
                             PackageType= "Mix",
-                            ValidityInDays=30
+                            ValidityInDays=30,
+                             Countries= new List<string>(){ "KWT", "BHR", "ARE"},
+                               Zones= new List<string>(){ "GCC" }
 
                             }
 
