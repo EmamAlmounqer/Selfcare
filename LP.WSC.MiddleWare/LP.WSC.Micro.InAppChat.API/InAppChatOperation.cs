@@ -155,8 +155,9 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                         ////////////////////////////////////////////////////////////////////////////////////////////////////
 
                       //Endpoint tserverEndpoint = new Endpoint("0.4.1.204" 8443);
-                        Endpoint tserverEndpoint = new Endpoint("T-Server","10.4.1.204", 8443);
-                      
+                        Endpoint tserverEndpoint = new Endpoint("T-Server", "10.4.1.204", 7070);
+
+
                         TServerProtocol tserverProtocol = new TServerProtocol(tserverEndpoint);
                        
                         tserverProtocol.Open();
