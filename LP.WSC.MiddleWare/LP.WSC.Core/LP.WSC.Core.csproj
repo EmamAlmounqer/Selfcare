@@ -683,20 +683,20 @@
     <None Include="Service References\ExtendedService\LP.WSC.Core.ExtendedService.CustomerRequest.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.wsdl" />
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.xsd">
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs1.wsdl" />
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs5.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs1.xsd">
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs51.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs2.xsd">
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs52.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs3.xsd">
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs53.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs4.xsd">
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs54.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.ConfigurationItem.datasource">
@@ -723,7 +723,13 @@
     <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.Service.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.ServiceChargingType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.ServiceType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.TransferDenominiation.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.Zone.datasource">
@@ -1066,6 +1072,7 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.disco" />
     <None Include="Service References\wsPaymentGateWay\PaymentAPIs.disco" />
     <None Include="Service References\POPlanServices\PlanService1.disco" />
     <None Include="Service References\POPlanServices\Reference.svcmap">
@@ -1102,7 +1109,6 @@
     <None Include="Service References\TraccarProxy\configuration.svcinfo" />
     <None Include="Service References\TraccarProxy\configuration91.svcinfo" />
     <None Include="Service References\TraccarProxy\Service.disco" />
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs1.disco" />
     <None Include="Service References\ActvationService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>

@@ -875,6 +875,7 @@
       <xs:sequence>
         <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="transferDenominationId" type="xs:int" />
+        <xs:element xmlns:q73="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="serviceType" type="q73:eServiceType" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

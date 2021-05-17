@@ -238,6 +238,9 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                     AvailableService = outgoingintlCountry.PAYGRates;
                     var OutgoingintlCallPricing = AvailableService.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.ExternalProductAPIs.eServiceType.VOICE_INT) ?? null;
                     var OutgoingintlSmsPricing = AvailableService.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.ExternalProductAPIs.eServiceType.SMS_INT) ?? null;
+                    var OutgoingintlSMSPriceOffPeak = AvailableService.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.ExternalProductAPIs.eServiceType.SMS_INT_OFF_PEAK) ?? null;
+                    var OutgoingintlCallsPriceOffPeak = AvailableService.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.ExternalProductAPIs.eServiceType.VOICE_INT_OFF_PEAK) ?? null;
+
 
                     if (OutgoingintlCallPricing != null)
                     {
@@ -276,6 +279,47 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                     else
                     {
                         OutgoingCallRates.SMSPrice = new Price();
+                    }
+
+
+                    if (OutgoingintlSMSPriceOffPeak != null)
+                    {
+
+                        OutgoingCallRates.SMSPriceOffPeak = new Price
+                        {
+                            Amount = (float)OutgoingintlSMSPriceOffPeak?.Rate,
+                            Currency = CURRENCY,
+                            Unit = GetUnit(eMeasurementUnit.SMSs)
+                        };
+
+                    }
+                    else
+                    {
+
+                        OutgoingCallRates.SMSPriceOffPeak = new Price
+                        {
+                        };
+                       
+                    }
+
+                    if (OutgoingintlCallsPriceOffPeak != null)
+                    {
+
+                        OutgoingCallRates.CallsPriceOffPeak = new Price
+                        {
+                            Amount = (float)OutgoingintlCallsPriceOffPeak?.Rate,
+                            Currency = CURRENCY,
+                            Unit = GetUnit(OutgoingintlCallsPriceOffPeak?.Unit)
+                        };
+                       
+                    }
+                    else
+                    {
+
+                        OutgoingCallRates.CallsPriceOffPeak = new Price
+                        {
+                        };
+                        
                     }
 
                     //if (outgoingintlCountries == null || outgoingintlCountries.Operators == null)
@@ -872,7 +916,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
             using (POPlanServices AvailablePlansclient = new POPlanServices())
             {
                 List<int> ListIDs = new List<int>();
-                if(process.ToLower() == "roaming")
+                if (process.ToLower() == "roaming")
                 {
                     ListIDs.Add(5);
                 }
@@ -880,8 +924,8 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                 {
                     ListIDs.Add(4);
                 }
-                
-                
+
+
                 AllAvailablePlans = AvailablePlansclient.GetServices(new ServiceRequest { ProductCode = Convert.ToInt32(ProductCode), ServiceTypes = ListIDs }, out resultCode);
                 zones = clientExternal.GetZones(null);
                 var zoneIDsOfCountry = zones.Where(z => z.Countries.Any(y => y.CountryCodeISO3 == CountryCode)).Select(z => z.Id).ToList();
@@ -933,7 +977,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.V2
                         {
                             Code = AvailablePlan.Name,
                             Validity = string.Empty,
-                            ValidityInDays =/* availablePlans.Any(x => x.AccurateDurationInDays != -1) ? Convert.ToDecimal(availablePlans.FirstOrDefault(x => x.AccurateDurationInDays != -1).AccurateDurationInDays) :*/ Convert.ToDecimal(availablePlans.FirstOrDefault(x=>x.Name == AvailablePlan.Name).AccurateDurationInDays),
+                            ValidityInDays =/* availablePlans.Any(x => x.AccurateDurationInDays != -1) ? Convert.ToDecimal(availablePlans.FirstOrDefault(x => x.AccurateDurationInDays != -1).AccurateDurationInDays) :*/ Convert.ToDecimal(availablePlans.FirstOrDefault(x => x.Name == AvailablePlan.Name).AccurateDurationInDays),
                             Price = AvailablePlan.Cost,
                             ZonesIDs = ZoneIds.Distinct().ToList(),
                             Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).Distinct().ToList(),

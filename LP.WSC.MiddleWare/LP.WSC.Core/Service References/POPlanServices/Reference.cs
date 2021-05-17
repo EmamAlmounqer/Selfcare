@@ -614,6 +614,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         EarlyRenew = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RetrySubscription = 6,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -751,6 +754,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         AddShadowSubscriptionForExistingContentService = 43,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlanTransfer = 44,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -4231,6 +4237,15 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         STARZPLAY = 19,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        INSURANCE = 20,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_INT_OFF_PEAK = 21,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SMS_INT_OFF_PEAK = 22,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -4890,6 +4905,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Nullable<int> VisibilityRoleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string VoucherTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> ZoneIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5414,6 +5432,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.VisibilityRoleField.Equals(value) != true)) {
                     this.VisibilityRoleField = value;
                     this.RaisePropertyChanged("VisibilityRole");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string VoucherType {
+            get {
+                return this.VoucherTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.VoucherTypeField, value) != true)) {
+                    this.VoucherTypeField = value;
+                    this.RaisePropertyChanged("VoucherType");
                 }
             }
         }
@@ -6594,6 +6625,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Nullable<System.DateTime> ExpiryDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsAvaiableAsPackPromotionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsCurrentServiceTrialField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -6656,6 +6690,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ExpiryDateField.Equals(value) != true)) {
                     this.ExpiryDateField = value;
                     this.RaisePropertyChanged("ExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsAvaiableAsPackPromotion {
+            get {
+                return this.IsAvaiableAsPackPromotionField;
+            }
+            set {
+                if ((this.IsAvaiableAsPackPromotionField.Equals(value) != true)) {
+                    this.IsAvaiableAsPackPromotionField = value;
+                    this.RaisePropertyChanged("IsAvaiableAsPackPromotion");
                 }
             }
         }
@@ -7503,10 +7550,10 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanTransferPlanBalance", ReplyAction="http://tempuri.org/IPlanService/CanTransferPlanBalanceResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CanTransferPlanBalanceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        bool CanTransferPlanBalance(string MSISDN, int transferDenominationId);
+        bool CanTransferPlanBalance(string MSISDN, int transferDenominationId, LP.WSC.Core.POPlanServices.eServiceType serviceType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanTransferPlanBalance", ReplyAction="http://tempuri.org/IPlanService/CanTransferPlanBalanceResponse")]
-        System.Threading.Tasks.Task<bool> CanTransferPlanBalanceAsync(string MSISDN, int transferDenominationId);
+        System.Threading.Tasks.Task<bool> CanTransferPlanBalanceAsync(string MSISDN, int transferDenominationId, LP.WSC.Core.POPlanServices.eServiceType serviceType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/TransferPlanBalance", ReplyAction="http://tempuri.org/IPlanService/TransferPlanBalanceResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/TransferPlanBalanceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -8015,12 +8062,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.GetPlanTransferDenominiationHistorysAsync(MSISDN, serviceType, historyFrom, historyTo);
         }
         
-        public bool CanTransferPlanBalance(string MSISDN, int transferDenominationId) {
-            return base.Channel.CanTransferPlanBalance(MSISDN, transferDenominationId);
+        public bool CanTransferPlanBalance(string MSISDN, int transferDenominationId, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+            return base.Channel.CanTransferPlanBalance(MSISDN, transferDenominationId, serviceType);
         }
         
-        public System.Threading.Tasks.Task<bool> CanTransferPlanBalanceAsync(string MSISDN, int transferDenominationId) {
-            return base.Channel.CanTransferPlanBalanceAsync(MSISDN, transferDenominationId);
+        public System.Threading.Tasks.Task<bool> CanTransferPlanBalanceAsync(string MSISDN, int transferDenominationId, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+            return base.Channel.CanTransferPlanBalanceAsync(MSISDN, transferDenominationId, serviceType);
         }
         
         public bool TransferPlanBalance(string MSISDN, string transferToMSISDN, int transferDenominationId) {

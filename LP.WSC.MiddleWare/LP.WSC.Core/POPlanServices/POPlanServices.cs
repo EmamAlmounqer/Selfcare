@@ -1757,7 +1757,7 @@ namespace LP.WSC.Core.POPlanServices
             return results;
         }
 
-        public bool CanTransferPlanBalance(string MSISDN, int transferDenominationId, out ResultCode resultCode)
+        public bool CanTransferPlanBalance(string MSISDN, int transferDenominationId, LP.WSC.Core.POPlanServices.eServiceType serviceType, out ResultCode resultCode)
         {
             resultCode = _resultCode;
 
@@ -1768,7 +1768,7 @@ namespace LP.WSC.Core.POPlanServices
                     using (new OperationContextScope(client.InnerChannel))
                     {
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        return client.CanTransferPlanBalance(MSISDN, transferDenominationId);
+                        return client.CanTransferPlanBalance(MSISDN, transferDenominationId, serviceType);
                     }
                 }
             }

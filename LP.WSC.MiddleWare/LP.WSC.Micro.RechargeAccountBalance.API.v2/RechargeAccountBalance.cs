@@ -1015,7 +1015,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                     oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Failed;
                                     servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentError;
                                     db.SaveChanges();
-                                    responseCode = 6;
+                                    responseCode = 33;
                                     return paymentonetimeresults;
                                 }
                             }
@@ -2076,7 +2076,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         else if (paymentresponse.NCERROR != "" && Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
                         {
                             responseCode = -8;
-
+                            HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
                             return paymentonetimeresults;
                         }
                         var servicepayment = new ServicePayment
@@ -2118,6 +2118,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             {
                                 oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Failed;
                                 servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentError;
+                                HttpClientContext.Add("ResponseCode", "PaymentError");
                                 db.SaveChanges();
                                 responseCode = 6;
                                 return paymentonetimeresults;
@@ -2200,27 +2201,32 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 else if (result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.AuthorizeDeletionWaiting || result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.AuthorisedAndCancelled || result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.AuthorDeletionRefused)
                 {
                     responseCode = -4;
+                  
                     return false;
                 }
                 else if (result.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentDeclined)
                 {
                     responseCode = -3;
+                    HttpClientContext.Add("ResponseCode", "PaymentDeclined");
                     return false;
                 }
 
                 else if (Convert.ToInt32(Status) == (int)ePaymentResponse.InsufficientFunds)
                 {
                     responseCode = -10;
+                    HttpClientContext.Add("ResponseCode", "InsufficientFunds");
                     return false;
                 }
                 else if (Convert.ToInt32(Status) == (int)ePaymentResponse.TransactionBlockedByFraud)
                 {
                     responseCode = -8;
+                    HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
                     return false;
                 }
                 else
                 {
                     responseCode = -2;
+                    HttpClientContext.Add("ResponseCode", "PaymentError");
                     return false;
                 }
 

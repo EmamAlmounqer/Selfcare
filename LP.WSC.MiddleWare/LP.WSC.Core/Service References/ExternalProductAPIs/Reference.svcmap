@@ -21,16 +21,16 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.4.1.38/Virgin.ProductOffering.Services/ExternalProductAPIs.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.1.132.98/Virgin.ProductOffering.Services/ExternalProductAPIs.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="ExternalProductAPIs.xsd" MetadataType="Schema" ID="ff044bd3-b6eb-4229-90fd-75a539737125" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd1" />
-    <MetadataFile FileName="ExternalProductAPIs1.xsd" MetadataType="Schema" ID="b25fb153-1c50-420b-8e1f-0ef85185ee88" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd2" />
-    <MetadataFile FileName="ExternalProductAPIs2.xsd" MetadataType="Schema" ID="c309d6d7-7abf-4704-bc60-96def7ace283" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd3" />
-    <MetadataFile FileName="ExternalProductAPIs1.disco" MetadataType="Disco" ID="a70a299f-bac2-4deb-9ca9-5c5f5e13d5fb" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?disco" />
-    <MetadataFile FileName="ExternalProductAPIs3.xsd" MetadataType="Schema" ID="5a75b6d2-cb16-4dca-9cc7-eeaeb1022d48" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd4" />
-    <MetadataFile FileName="ExternalProductAPIs.wsdl" MetadataType="Wsdl" ID="b419338f-872c-4136-9a8e-e68e73ecbadd" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?wsdl" />
-    <MetadataFile FileName="ExternalProductAPIs4.xsd" MetadataType="Schema" ID="a661b8af-acdc-4063-aca1-a75169118bde" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd0" />
+    <MetadataFile FileName="ExternalProductAPIs.disco" MetadataType="Disco" ID="3612fa96-3b7d-4dbe-a2f2-d33f2b231b9e" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?disco" />
+    <MetadataFile FileName="ExternalProductAPIs5.xsd" MetadataType="Schema" ID="2f67a71d-8c31-49d6-b9eb-f20b5f921690" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd2" />
+    <MetadataFile FileName="ExternalProductAPIs51.xsd" MetadataType="Schema" ID="f91dea50-8f09-4d0a-bd90-11c56c442186" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd1" />
+    <MetadataFile FileName="ExternalProductAPIs1.wsdl" MetadataType="Wsdl" ID="a2f1c79f-f58d-47b8-8037-654954937fd6" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?wsdl" />
+    <MetadataFile FileName="ExternalProductAPIs52.xsd" MetadataType="Schema" ID="106f886d-67f5-4b4c-ae0a-43547b9574f6" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd3" />
+    <MetadataFile FileName="ExternalProductAPIs53.xsd" MetadataType="Schema" ID="4fc2777c-0108-44bb-992b-c7ea6ebd0d2a" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd0" />
+    <MetadataFile FileName="ExternalProductAPIs54.xsd" MetadataType="Schema" ID="96276fc4-2227-49ef-8488-be4973e38a9d" SourceId="1" SourceUrl="http://10.1.132.98/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd4" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

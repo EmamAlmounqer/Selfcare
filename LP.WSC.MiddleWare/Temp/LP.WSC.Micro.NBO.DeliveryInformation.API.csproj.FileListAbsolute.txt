@@ -195,3 +195,6 @@ D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInforma
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.pdb
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.Family.DataContract.Cart.pdb
 D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Documentation.xml
+D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\jose-jwt.dll
+D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\SocialMediaProxy.pdb
+D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\SocialMediaProxy.dll.config

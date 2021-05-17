@@ -2041,7 +2041,8 @@ namespace LP.WSC.Micro.GetPlans.API
                 foreach (var group in GroubServeses)
                 {
                     Pack packs = new Pack();
-
+                    List<string> PackCountries = new List<string>();
+                    List<string> PackZones = new List<string>();
                     POPlanServices client1 = new POPlanServices();
                     packs.Services = new List<DataContract.GetPlans.Services>();
                     List<PredefinedPlan> PredefinedPlanService = new List<PredefinedPlan>();
@@ -2065,6 +2066,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         foreach (var Service in group)
                         {
+                            
                             LP.WSC.Micro.DataContract.GetPlans.Services Services = new LP.WSC.Micro.DataContract.GetPlans.Services();
                             double Remaining = Service.RemainingBalance;
                             string RemainingUnit = string.Empty;
@@ -2129,11 +2131,17 @@ namespace LP.WSC.Micro.GetPlans.API
                             if (Service.ZoneID != null && Service.ZoneID != 0 || (AvailableService.Select(x => x.ZoneIds).FirstOrDefault() != null))
                             {
                                 string ISO3 = null;
+                                string Zone = null;
                                 Services.Countries = new List<string>();
+                                Services.Zones = new List<string>();
                                 if (Service.ZoneID != null && Service.ZoneID != 0)
                                 {
                                     ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Service.ZoneID ?? 0)).CountryCodeISO3;
+                                    Zone = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(Service.ZoneID??0)).Zones.Select(x => x.Name).FirstOrDefault();
                                     Services.Countries.Add(ISO3);
+                                    Services.Zones.Add(Zone);
+                                    PackCountries.Add(ISO3);
+                                    PackZones.Add(Zone);
                                 }
                                 else
                                 {
@@ -2141,7 +2149,12 @@ namespace LP.WSC.Micro.GetPlans.API
                                     foreach (int ZoneID in zoneIds)
                                     {
                                         ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneID)).CountryCodeISO3;
+                                        Zone = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneID)).Zones.Select(x=>x.Name).FirstOrDefault();
+
                                         Services.Countries.Add(ISO3);
+                                        PackCountries.Add(ISO3);
+                                        Services.Zones.Add(Zone);
+                                        PackZones.Add(Zone);
                                     }
                                 }
 
@@ -2227,8 +2240,15 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         packs.CanBuyAgain = true;
                     }
+                    if(PackCountries.Count>0)
+                    {
+                        packs.Countries = PackCountries.Distinct().ToList();
+                    }
 
-
+                    if(PackZones.Count>0)
+                    {
+                        packs.Zones = PackZones.Distinct().ToList();
+                    }
                     CurrentPacksResponseobj.Packs.Add(packs);
 
                 }

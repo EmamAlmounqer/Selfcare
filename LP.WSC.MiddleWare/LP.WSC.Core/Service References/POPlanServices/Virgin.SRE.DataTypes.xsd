@@ -90,6 +90,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="RetrySubscription">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eSubscriptionAction" nillable="true" type="tns:eSubscriptionAction" />
@@ -139,6 +146,7 @@
       <xs:enumeration value="DealerRenew" />
       <xs:enumeration value="NotifyPromoExpiry" />
       <xs:enumeration value="AddShadowSubscriptionForExistingContentService" />
+      <xs:enumeration value="PlanTransfer" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eProcessAction" nillable="true" type="tns:eProcessAction" />
@@ -860,6 +868,27 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="INSURANCE">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">20</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="VOICE_INT_OFF_PEAK">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">21</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SMS_INT_OFF_PEAK">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">22</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
@@ -994,6 +1023,7 @@
       <xs:element minOccurs="0" name="UnlimitedPresentation" type="xs:boolean" />
       <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
       <xs:element minOccurs="0" name="VisibilityRole" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="VoucherType" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ZoneId" nillable="true" type="xs:int" />
       <xs:element xmlns:q11="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ZoneIds" nillable="true" type="q11:ArrayOfint" />
       <xs:element minOccurs="0" name="ZoneName" nillable="true" type="xs:string" />
@@ -1225,6 +1255,7 @@
       <xs:element minOccurs="0" name="CanSubscribeToServiceViaVM" type="xs:boolean" />
       <xs:element minOccurs="0" name="CurrentSubscriptionId" type="xs:int" />
       <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IsAvaiableAsPackPromotion" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsCurrentServiceTrial" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsEligibleForTrialPeriod" type="xs:boolean" />
       <xs:element minOccurs="0" name="Service" nillable="true" type="tns:Service" />
