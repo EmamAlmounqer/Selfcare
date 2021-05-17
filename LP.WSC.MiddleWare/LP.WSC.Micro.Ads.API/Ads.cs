@@ -18,7 +18,6 @@ namespace LP.WSC.Micro.Ads.API
 {
     public class Ads
     {
-
     }
 
 }
