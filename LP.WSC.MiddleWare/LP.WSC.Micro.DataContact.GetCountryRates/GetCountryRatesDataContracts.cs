@@ -105,6 +105,13 @@ namespace LP.WSC.Micro.DataContract.GetCountryRates
 
         [DataMember]
         public Price SMSPrice { set; get; }
+
+        [DataMember]
+        public Price CallsPriceOffPeak { set; get; }
+
+        [DataMember]
+        public Price SMSPriceOffPeak { set; get; }
+        
     }
 
 	[Serializable]
