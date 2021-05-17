@@ -16,10 +16,7 @@ steps:
 
 - task: NuGetCommand@2
   inputs:
-    command: 'restore'
-    restoreSolution: '**/*.sln'
-    feedsToUse: 'select'
-    vstsFeed: '0378451c-1df1-4a99-9d63-8df18b692344'
+    restoreSolution: '$(solution)'
 
 - task: VSBuild@1
   inputs:
