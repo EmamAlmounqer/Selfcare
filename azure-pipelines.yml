@@ -20,6 +20,7 @@ steps:
 - task: NuGetCommand@2
   inputs:
     restoreSolution: '$(solution)'
+    packagesdirectory: 'LP.WSC.MiddleWare\packages'
 
 - task: VSBuild@1
   inputs:
