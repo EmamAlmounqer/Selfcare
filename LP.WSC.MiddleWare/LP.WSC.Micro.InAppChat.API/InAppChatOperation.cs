@@ -23,6 +23,7 @@ using Genesyslab.Platform.Commons.Protocols;
 
 using Genesyslab.Platform.ApplicationBlocks.Commons.Protocols;
 using Genesyslab.Platform.ApplicationBlocks.WarmStandby;
+using Genesyslab.Platform.Reporting.Protocols;
 
 namespace LP.WSC.Micro.InAppChat.API.Controllers
 {
@@ -75,96 +76,29 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                     }
 
 
-                    if (emailAddress == "test266@mailinator.com")
+                    if (emailAddress == "test266@mailinator.com" || emailAddress == "04test@mailinator.com")
                     {
                         AsyncCallback CallBack = null;
-                        //try
-                        //{
-                        //var Protocol = new Genesyslab.Platform.Voice.Protocols.TServerProtocol(
-                        //   new Endpoint("T-Server", TServerHost, TServerPort));
-                        //Protocol.ClientName = "";
-
-                        //Protocol.Open();
-
-                        //    var ucs = new Genesyslab.Platform.Contacts.Protocols.UniversalContactServerProtocol(new Endpoint("10.4.1.204", 8443))
-                        //    {
-                        //        Timeout = TimeSpan.FromSeconds(20)
-                        //    };
-                        //    var openedEvent = new System.Threading.ManualResetEvent(false);
-                        //    ucs.Opened += (sender, args) => openedEvent.Set();
-                        //    var closedEvent = new System.Threading.ManualResetEvent(false);
-                        //    ucs.Closed += (sender, args) => closedEvent.Set();
-
-                        //    var state = new State()
-                        //    {
-                        //        Objects= "Agent",
-                        //        Category= "CurrentState",
-                        //        MainMask="*",
-                        //        Subject= "DNAction"
-                        //    };
-
-                        //     ucs.Open();
 
 
-                        //    if (!openedEvent.WaitOne(TimeSpan.FromSeconds(30)))
-                        //    {
-                        //        // channel has not been opened yet
-                        //    }
-                        //    //Genesyslab.Platform.Reporting.Protocols.StatServerProtocol statServerProtocol = new Genesyslab.Platform.Reporting.Protocols.StatServerProtocol(new Endpoint("10.4.1.204", 8443));
-                        //    //statServerProtocol.ClientId = 0;
-                        //    //statServerProtocol.ClientName = "";
-
-                        //    //statServerProtocol.Open();
-                        //    System.Runtime.Serialization.SerializationInfo test2;
-                        //    var requestOpenStatistic = Genesyslab.Platform.Reporting.Protocols.StatServer.Requests.RequestOpenStatistic.Create();
-
-
-                        //    requestOpenStatistic.StatisticObject = Genesyslab.Platform.Reporting.Protocols.StatServer.StatisticObject.Create();
-                        //    requestOpenStatistic.StatisticObject.ObjectId = "Analyst001";
-                        //    requestOpenStatistic.StatisticObject.ObjectType = Genesyslab.Platform.Reporting.Protocols.StatServer.StatisticObjectType.Agent;
-
-                        //    requestOpenStatistic.StatisticObject.TenantName = "Environment";
-                        //    requestOpenStatistic.StatisticObject.TenantPassword = "";
-
-
-
-                        //   var requestCloseStatistic = Genesyslab.Platform.Reporting.Protocols.StatServer.Requests.RequestCloseStatistic.Create();
-                        //    requestCloseStatistic.StatisticId = 3;
-
-                        //    Console.WriteLine("Sending:\n{0}", requestCloseStatistic);
-                        //    ucs.Send(requestCloseStatistic);
-                        //    ucs.BeginClose();
-
-
-                        //    // ... in some other place
-                        //    if (!closedEvent.WaitOne(TimeSpan.FromSeconds(30))) // here might be any timeout value
-                        //    {
-                        //        // channel has not been closed yet
-                        //    }
-
-
-
-                        //    requestChatData.Response = (new ValidationMsg())[ResponseCode.NoAgentsAvailable].Result;
-                        //    return requestChatData;
-                        //}
-                        //catch (Exception x)
-                        //{
-
-                        //}
-
-                        ////////////////////////////////////////////////////////////////////////////////////////////////////
-
-                      //Endpoint tserverEndpoint = new Endpoint("0.4.1.204" 8443);
-                        Endpoint tserverEndpoint = new Endpoint("T-Server", "10.4.1.204", 7070);
-
-
-                        TServerProtocol tserverProtocol = new TServerProtocol(tserverEndpoint);
                        
-                        tserverProtocol.Open();
+                        //System.Net.ServicePointManager.Expect100Continue = false;
+                        //System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
 
-                        Genesyslab.Platform.Reporting.Protocols.StatServerProtocol statServerProtocol = new Genesyslab.Platform.Reporting.Protocols.StatServerProtocol(new Endpoint("10.4.1.204", 8443));
-                        statServerProtocol.ClientId = 8443;
-                        statServerProtocol.ClientName = "10.4.1.204";
+                        //Endpoint tserverEndpoint = new Endpoint("T-Server", "10.4.1.204", 7001);
+
+                        //TServerProtocol tserverProtocol = new TServerProtocol(tserverEndpoint);
+
+
+
+                        //tserverProtocol.Open();
+
+
+                        Genesyslab.Platform.Reporting.Protocols.StatServerProtocol statServerProtocol = new Genesyslab.Platform.Reporting.Protocols.StatServerProtocol(new Endpoint("10.4.1.204", 7001));
+                        statServerProtocol.Open();
+                        //statServerProtocol.ClientId = 7001;
+                        //statServerProtocol.ClientName = "10.4.1.204";
+
                         var requestOpenStatistic = Genesyslab.Platform.Reporting.Protocols.StatServer.Requests.RequestOpenStatistic.Create();
 
 
@@ -184,7 +118,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
 
                         requestOpenStatistic.Notification.Frequency = 5;
                         requestOpenStatistic.ReferenceId = 3;
-
+                        statServerProtocol.Open();
                         Console.WriteLine("Sending:\n{0}", requestOpenStatistic);
                         var response =
                             statServerProtocol.Request(requestOpenStatistic);
@@ -202,8 +136,12 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                         requestCloseStatistic.StatisticId = 3;
 
                         Console.WriteLine("Sending:\n{0}", requestCloseStatistic);
-                        tserverProtocol.Send(requestCloseStatistic);
-                        tserverProtocol.Close();
+                        //tserverProtocol.Send(requestCloseStatistic);
+                        //tserverProtocol.Close();
+
+
+
+
                         /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
                         //ProtocolManagementService protocolManagementService;
                         //protocolManagementService = new ProtocolManagementService();
