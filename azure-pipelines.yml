@@ -17,7 +17,7 @@ steps:
 - task: NuGetCommand@2
   inputs:
     restoreSolution: '$(solution)'
-    packagesdirectory: 'packagesFinal'
+    packagesdirectory: '..\packages'
 
 - task: VSBuild@1
   inputs:
