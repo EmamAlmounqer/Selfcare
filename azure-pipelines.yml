@@ -1,5 +1,6 @@
 # ASP.NET
 
+
 trigger:
 - Sprint47
 
@@ -16,8 +17,10 @@ steps:
 
 - task: NuGetCommand@2
   inputs:
-    restoreSolution: '$(solution)'
-    packagesdirectory: '..\packages'
+    command: 'restore'
+    restoreSolution: '**/*.sln'
+    feedsToUse: 'select'
+    vstsFeed: '0378451c-1df1-4a99-9d63-8df18b692344'
 
 - task: VSBuild@1
   inputs:
