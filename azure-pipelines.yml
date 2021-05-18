@@ -23,7 +23,7 @@ steps:
     arguments: 'restore LP.WSC.MiddleWare\packages.config -PackagesDirectory $(Build.SourcesDirectory)\packages'
 - task: NuGetToolInstaller@1
   inputs:
-    versionSpec: '4.x'
+    versionSpec: '5.x'
    
 - task: VSBuild@1
   inputs:
