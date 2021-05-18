@@ -405,6 +405,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public double ValidityInDays { set; get; }
         [DataMember]
         public string packCode { get; set; }
+        [DataMember]
+        public List<string> Countries { set; get; }
+        [DataMember]
+        public List<string> Zones { set; get; }
 
 
 

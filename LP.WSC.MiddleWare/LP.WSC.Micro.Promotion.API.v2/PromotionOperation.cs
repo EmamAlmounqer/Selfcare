@@ -421,7 +421,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
                 }
                 // --------------------------------------------------------------------------------------------------------------------------------------------------------
-                // ------------------------------Reomve Dublicated
+                // ------------------------------Reomve Dublicated------------------------------------------------------------------------
                 PromoHistory = PromoHistory.DistinctBy(p => p.internalreferenceid).ToList();
                 // ------------------------DWH Call-------------------------------------------------------------------------------------- -
 
@@ -436,7 +436,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     {
                         reward.Amount = Convert.ToDouble(promo.amount);
                         reward.Datetime = promo.timestamp.ToWSCFormat();
-                        reward.Percentage = 0.15;
+                        reward.Percentage = 15;
                         reward.Type = "AutoTopUp";
 
                         totalAmount += Convert.ToDouble(promo.amount);
@@ -460,7 +460,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         reward.Amount = Convert.ToDouble(IntAmount * 0.05);
                         reward.Amount=Math.Round(reward.Amount, 2);
                         reward.Datetime = promo.timestamp.ToWSCFormat();
-                        reward.Percentage = 0.05;
+                        reward.Percentage = 5;
                         reward.Type = "Topup";
                         totalAmount += reward.Amount;
                         Response.Rewards.Add(reward);

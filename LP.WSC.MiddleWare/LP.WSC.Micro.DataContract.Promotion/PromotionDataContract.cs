@@ -214,7 +214,7 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [DataMember]
         public string Datetime { set; get; }
         [DataMember]
-        public double Percentage { set; get; }
+        public int Percentage { set; get; }
     }
 
 

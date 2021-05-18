@@ -2345,6 +2345,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         foreach (var PredefinedPlan in PredefinedPlanService)
                         {
+                            List<string> PacksCountries = new List<string>();
                             availablePacks pack = new availablePacks();
                             pack.Services = new List<DataContract.GetPlans.Services>();
                             foreach (var Service in PredefinedPlan.ServiceList)
@@ -2364,6 +2365,12 @@ namespace LP.WSC.Micro.GetPlans.API
                                 if (Service.ZoneIds != null)
                                 {
                                     services.Countries = CountriesWithOperators.Where(x => Service.ZoneIds.Contains(x.ZoneId)).Select(x => x.CountryCodeISO3).ToList();
+                                    foreach(string Countrie in services.Countries)
+                                    {
+                                        PacksCountries.Add(Countrie);
+                                    }
+
+
                                 }
                                 services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
                                 services.TimeSegment = Service.TimeSegment.ToString();
@@ -2373,7 +2380,9 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
                             }
+                            
                             pack.ID = PredefinedPlan.Id.ToString();
+                            pack.Countries = PacksCountries.Distinct().ToList();
                             pack.PackageType = PredefinedPlan.PackageType;
                             pack.Price = PredefinedPlan.PlanPrice.NetCostVATExc;
                             pack.ValidityInDays = PredefinedPlan.ServiceList.Select(x => x.DurationInDays).FirstOrDefault();
@@ -2392,6 +2401,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         foreach (var availableService in AvailableService)
                         {
+                            List<string> PacksCountries = new List<string>();
                             availablePacks pack = new availablePacks();
                             pack.Services = new List<DataContract.GetPlans.Services>();
                             LP.WSC.Micro.DataContract.GetPlans.Services services = new LP.WSC.Micro.DataContract.GetPlans.Services();
@@ -2416,6 +2426,8 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                     ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneId)).CountryCodeISO3;
                                     services.Countries.Add(ISO3);
+                                    PacksCountries.Add(ISO3);
+
 
                                 }
 
@@ -2453,6 +2465,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             //---------------------------------------------------------------------------------------------------------------------------------
                             // pack.Services.Add(services);
                             pack.ID = availableService.Id.ToString();
+                            pack.Countries = PacksCountries.Distinct().ToList();
                             pack.PackageType = availableService.ServiceType.ToString().Replace("_", "-"); ;
                             pack.Price = availableService.CostVATExc;
                             pack.ValidityInDays = availableService.DurationInDays;
