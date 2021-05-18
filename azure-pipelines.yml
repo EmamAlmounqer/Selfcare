@@ -21,6 +21,7 @@ steps:
     feedsToUse: 'select'
     vstsFeed: '0378451c-1df1-4a99-9d63-8df18b692344'
     restoreDirectory: 'packages'
+    arguments: 'restore LP.WSC.MiddleWare\packages.config -PackagesDirectory $(Build.SourcesDirectory)\packages'
 
 - task: VSBuild@1
   inputs:
@@ -28,6 +29,7 @@ steps:
     msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)"'
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
+    
 
 - task: VSTest@2
   inputs:
