@@ -93,6 +93,8 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
                     var OutgoingintlCallPricing = AvailableService.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.ExternalProductAPIs.eServiceType.VOICE_INT) ?? null;
                     var OutgoingintlSmsPricing = AvailableService.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.ExternalProductAPIs.eServiceType.SMS_INT) ?? null;
 
+                    var OutgoingintlCallsPriceOffPeak = AvailableService.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.ExternalProductAPIs.eServiceType.VOICE_INT_OFF_PEAK) ?? null;
+                    var OutgoingintlSMSPriceOffPeak = AvailableService.FirstOrDefault(x => x.ServiceType == LP.WSC.Core.ExternalProductAPIs.eServiceType.SMS_INT_OFF_PEAK) ?? null;
                     if (OutgoingintlCallPricing != null)
                     {
                         OutgoingCallRates = new Outgoingcallrates
@@ -132,18 +134,37 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
                         OutgoingCallRates.SMSPrice = new Price();
 
                     }
-                    OutgoingCallRates.CallsPriceOffPeak = new Price
+
+                    if (OutgoingintlSMSPriceOffPeak != null)
                     {
-                        Amount = 0.109f,
-                        Currency = "",
-                        Unit = "min"
-                    };
-                    OutgoingCallRates.SMSPriceOffPeak = new Price
+                        OutgoingCallRates.SMSPriceOffPeak = new Price
+                        {
+                            Amount = (float)OutgoingintlSMSPriceOffPeak?.Rate,
+                            Currency = CURRENCY,
+                            Unit = GetUnit(eMeasurementUnit.SMSs)
+                        };
+                    }
+                    else
                     {
-                        Amount = 0.053f,
-                        Currency = CURRENCY,
-                        Unit = "sms"
-                    };
+                        OutgoingCallRates.SMSPriceOffPeak = new Price();
+
+                    }
+                    if (OutgoingintlCallsPriceOffPeak != null)
+                    {
+                        OutgoingCallRates.CallsPriceOffPeak = new Price
+                        {
+                            Amount = (float)OutgoingintlCallsPriceOffPeak?.Rate,
+                            Currency = CURRENCY,
+                            Unit = GetUnit(OutgoingintlCallsPriceOffPeak?.Unit)
+                        };
+                    }
+                    else
+                    {
+                        OutgoingCallRates.CallsPriceOffPeak = new Price();
+
+                    }
+                    
+                   
 
                     //if (outgoingintlCountries == null || outgoingintlCountries.Operators == null)
                     //{
