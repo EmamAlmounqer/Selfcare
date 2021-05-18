@@ -2,17 +2,17 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
-using ASPSnippets.GoogleAPI;
+//using System.Threading.Tasks;
+//using ASPSnippets.GoogleAPI;
 using System.Web.Script.Serialization;
 using System.Configuration;
 using System.IdentityModel.Tokens;
-using System.Security.Cryptography.X509Certificates;
-using System.IdentityModel.Selectors;
-using System.Security.Claims;
+//using System.Security.Cryptography.X509Certificates;
+//using System.IdentityModel.Selectors;
+//using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Collections.Specialized;
-using Jose;
+//using Jose;
 //using Microsoft.IdentityModel.Claims;
 
 namespace SocialMediaProxy
