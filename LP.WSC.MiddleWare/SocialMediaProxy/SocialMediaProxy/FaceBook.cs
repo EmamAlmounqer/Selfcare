@@ -1,13 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using ASPSnippets.FaceBookAPI;
-using System.Web.Script.Serialization;
-using Microsoft.AspNet.Identity;
-using System.Configuration;
-using System.Net.Http;
-using System.Net.Http.Headers;
+//using System.Collections.Generic;
+//using System.Linq;
+//using System.Web;
+//using ASPSnippets.FaceBookAPI;
+//using System.Web.Script.Serialization;
+//using Microsoft.AspNet.Identity;
+//using System.Configuration;
+//using System.Net.Http;
+//using System.Net.Http.Headers;
 using Facebook;
 
 namespace SocialMediaProxy
