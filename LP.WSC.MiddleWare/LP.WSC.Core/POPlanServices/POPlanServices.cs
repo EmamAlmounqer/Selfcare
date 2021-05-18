@@ -1837,10 +1837,10 @@ namespace LP.WSC.Core.POPlanServices
 
 
 
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> GetPlanSharingSummaryForConsumers(string MSISDN, List<string> Consumer, eServiceType ServiceType, out ResultCode resultCode)
+        public LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse GetPlanSharingSummaryForConsumers(string MSISDN, List<string> Consumer, eServiceType ServiceType, out ResultCode resultCode)
         {
             resultCode = _resultCode;
-            System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> results = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary>();
+            LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse results = new LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse();
             ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
             try
             {
@@ -1987,12 +1987,13 @@ namespace LP.WSC.Core.POPlanServices
             return results;
         }
 
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> GetPlanSharingSummary(string MSISDN, eServiceType ServiceType, out ResultCode resultCode)
+        public LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse GetPlanSharingSummary(string MSISDN, eServiceType ServiceType, out ResultCode resultCode)
         {
             resultCode = _resultCode;
-            System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> results = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary>();
+            LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse results = new LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse();
 
             try
+
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
@@ -2076,7 +2077,7 @@ namespace LP.WSC.Core.POPlanServices
         }
         
 
-        public LP.WSC.Core.POPlanServices.SharedPlanDetails GetConsumerDetails(string MSISDN, eServiceType ServiceType, bool includeAvailable, out ResultCode resultCode)
+        public LP.WSC.Core.POPlanServices.SharedPlanDetails GetConsumerDetails(string MSISDN, eServiceType ServiceType,  out ResultCode resultCode)
         {
             resultCode = _resultCode;
             LP.WSC.Core.POPlanServices.SharedPlanDetails results = new LP.WSC.Core.POPlanServices.SharedPlanDetails();
@@ -2088,7 +2089,7 @@ namespace LP.WSC.Core.POPlanServices
                     using (new OperationContextScope(client.InnerChannel))
                     {
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        results = client.GetConsumerDetails(MSISDN,  ServiceType, includeAvailable);
+                        results = client.GetConsumerDetails(MSISDN,  ServiceType);
                     }
                 }
             }

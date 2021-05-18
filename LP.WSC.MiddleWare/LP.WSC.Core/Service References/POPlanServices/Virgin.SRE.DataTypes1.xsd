@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
@@ -976,6 +976,7 @@
       <xs:element minOccurs="0" name="AdjustmentReason" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="AllowMultiple" type="xs:boolean" />
       <xs:element minOccurs="0" name="ChargingType" type="tns:eServiceChargingType" />
+      <xs:element minOccurs="0" name="ConsiderNobillInitialBalanceField" type="xs:boolean" />
       <xs:element minOccurs="0" name="Cost" type="xs:decimal" />
       <xs:element minOccurs="0" name="CostVATExc" type="xs:decimal" />
       <xs:element minOccurs="0" name="CounterId" type="xs:int" />
@@ -1334,6 +1335,13 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PlanSharingEligibilityDetails" nillable="true" type="tns:PlanSharingEligibilityDetails" />
+  <xs:complexType name="PlanSharingSummaryResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Available" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PlanSharingSummaries" nillable="true" type="tns:ArrayOfPlanSharingSummary" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlanSharingSummaryResponse" nillable="true" type="tns:PlanSharingSummaryResponse" />
   <xs:complexType name="ArrayOfPlanSharingSummary">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="PlanSharingSummary" nillable="true" type="tns:PlanSharingSummary" />
@@ -1351,6 +1359,7 @@
   <xs:element name="PlanSharingSummary" nillable="true" type="tns:PlanSharingSummary" />
   <xs:complexType name="PlanSharingSummaryDetailsWithEligibility">
     <xs:sequence>
+      <xs:element minOccurs="0" name="Available" type="xs:decimal" />
       <xs:element minOccurs="0" name="MaxAllowedConsumers" type="xs:int" />
       <xs:element minOccurs="0" name="MaxAllowedLimit" type="xs:double" />
       <xs:element minOccurs="0" name="PlanSharingDetailsAndEligibilities" nillable="true" type="tns:ArrayOfPlanSharingDetailsAndEligibility" />
@@ -1402,4 +1411,67 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="SharedPlanDetails" nillable="true" type="tns:SharedPlanDetails" />
+  <xs:complexType name="PlanSharingStatus">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PlanShareId" type="xs:int" />
+      <xs:element minOccurs="0" name="PlanShareStatus" type="tns:ePlanShareStatus" />
+      <xs:element minOccurs="0" name="PlanSharingType" type="tns:PlanSharingType" />
+      <xs:element minOccurs="0" name="ServiceType" type="tns:eServiceType" />
+      <xs:element minOccurs="0" name="SharedLimit" type="xs:long" />
+      <xs:element minOccurs="0" name="StartedDate" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlanSharingStatus" nillable="true" type="tns:PlanSharingStatus" />
+  <xs:simpleType name="ePlanShareStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="New">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Active">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Terminated">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Failed">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ePlanShareStatus" nillable="true" type="tns:ePlanShareStatus" />
+  <xs:simpleType name="PlanSharingType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Sharer">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Consumer">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="PlanSharingType" nillable="true" type="tns:PlanSharingType" />
 </xs:schema>

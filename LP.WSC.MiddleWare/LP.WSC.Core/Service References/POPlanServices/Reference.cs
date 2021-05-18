@@ -4800,6 +4800,9 @@ namespace LP.WSC.Core.POPlanServices {
         private LP.WSC.Core.POPlanServices.eServiceChargingType ChargingTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool ConsiderNobillInitialBalanceFieldField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal CostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4987,6 +4990,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ChargingTypeField.Equals(value) != true)) {
                     this.ChargingTypeField = value;
                     this.RaisePropertyChanged("ChargingType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool ConsiderNobillInitialBalanceField {
+            get {
+                return this.ConsiderNobillInitialBalanceFieldField;
+            }
+            set {
+                if ((this.ConsiderNobillInitialBalanceFieldField.Equals(value) != true)) {
+                    this.ConsiderNobillInitialBalanceFieldField = value;
+                    this.RaisePropertyChanged("ConsiderNobillInitialBalanceField");
                 }
             }
         }
@@ -7339,6 +7355,67 @@ namespace LP.WSC.Core.POPlanServices {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanSharingSummaryResponse", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanSharingSummaryResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AvailableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> PlanSharingSummariesField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Available {
+            get {
+                return this.AvailableField;
+            }
+            set {
+                if ((this.AvailableField.Equals(value) != true)) {
+                    this.AvailableField = value;
+                    this.RaisePropertyChanged("Available");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> PlanSharingSummaries {
+            get {
+                return this.PlanSharingSummariesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlanSharingSummariesField, value) != true)) {
+                    this.PlanSharingSummariesField = value;
+                    this.RaisePropertyChanged("PlanSharingSummaries");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlanSharingSummary", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     [System.SerializableAttribute()]
     public partial class PlanSharingSummary : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -7440,6 +7517,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AvailableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int MaxAllowedConsumersField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7464,6 +7544,19 @@ namespace LP.WSC.Core.POPlanServices {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Available {
+            get {
+                return this.AvailableField;
+            }
+            set {
+                if ((this.AvailableField.Equals(value) != true)) {
+                    this.AvailableField = value;
+                    this.RaisePropertyChanged("Available");
+                }
             }
         }
         
@@ -7880,6 +7973,159 @@ namespace LP.WSC.Core.POPlanServices {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanSharingStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanSharingStatus : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PlanShareIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.ePlanShareStatus PlanShareStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.PlanSharingType PlanSharingTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.eServiceType ServiceTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private long SharedLimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime StartedDateField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PlanShareId {
+            get {
+                return this.PlanShareIdField;
+            }
+            set {
+                if ((this.PlanShareIdField.Equals(value) != true)) {
+                    this.PlanShareIdField = value;
+                    this.RaisePropertyChanged("PlanShareId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.ePlanShareStatus PlanShareStatus {
+            get {
+                return this.PlanShareStatusField;
+            }
+            set {
+                if ((this.PlanShareStatusField.Equals(value) != true)) {
+                    this.PlanShareStatusField = value;
+                    this.RaisePropertyChanged("PlanShareStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.PlanSharingType PlanSharingType {
+            get {
+                return this.PlanSharingTypeField;
+            }
+            set {
+                if ((this.PlanSharingTypeField.Equals(value) != true)) {
+                    this.PlanSharingTypeField = value;
+                    this.RaisePropertyChanged("PlanSharingType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.eServiceType ServiceType {
+            get {
+                return this.ServiceTypeField;
+            }
+            set {
+                if ((this.ServiceTypeField.Equals(value) != true)) {
+                    this.ServiceTypeField = value;
+                    this.RaisePropertyChanged("ServiceType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public long SharedLimit {
+            get {
+                return this.SharedLimitField;
+            }
+            set {
+                if ((this.SharedLimitField.Equals(value) != true)) {
+                    this.SharedLimitField = value;
+                    this.RaisePropertyChanged("SharedLimit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime StartedDate {
+            get {
+                return this.StartedDateField;
+            }
+            set {
+                if ((this.StartedDateField.Equals(value) != true)) {
+                    this.StartedDateField = value;
+                    this.RaisePropertyChanged("StartedDate");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ePlanShareStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum ePlanShareStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        New = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Active = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Terminated = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Failed = 4,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanSharingType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum PlanSharingType : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Sharer = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Consumer = 2,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -8339,10 +8585,10 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingSummary", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingSummaryResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> GetPlanSharingSummary(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType);
+        LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse GetPlanSharingSummary(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingSummary", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingSummaryResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary>> GetPlanSharingSummaryAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType);
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse> GetPlanSharingSummaryAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryWithEligiblity", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingSummaryWithEligiblityResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryWithEligiblityResultCodeFaul" +
@@ -8382,17 +8628,24 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumers", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumersResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumersResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> GetPlanSharingSummaryForConsumers(string MSISDN, System.Collections.Generic.List<string> consumers, LP.WSC.Core.POPlanServices.eServiceType serviceType);
+        LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse GetPlanSharingSummaryForConsumers(string MSISDN, System.Collections.Generic.List<string> consumers, LP.WSC.Core.POPlanServices.eServiceType serviceType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumers", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingSummaryForConsumersResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary>> GetPlanSharingSummaryForConsumersAsync(string MSISDN, System.Collections.Generic.List<string> consumers, LP.WSC.Core.POPlanServices.eServiceType serviceType);
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse> GetPlanSharingSummaryForConsumersAsync(string MSISDN, System.Collections.Generic.List<string> consumers, LP.WSC.Core.POPlanServices.eServiceType serviceType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetConsumerDetails", ReplyAction="http://tempuri.org/IPlanService/GetConsumerDetailsResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetConsumerDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Core.POPlanServices.SharedPlanDetails GetConsumerDetails(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, bool includeAvailable);
+        LP.WSC.Core.POPlanServices.SharedPlanDetails GetConsumerDetails(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetConsumerDetails", ReplyAction="http://tempuri.org/IPlanService/GetConsumerDetailsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SharedPlanDetails> GetConsumerDetailsAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, bool includeAvailable);
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SharedPlanDetails> GetConsumerDetailsAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingStatus", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingStatusResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanSharingStatusResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.PlanSharingStatus GetPlanSharingStatus(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingStatus", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingStatusResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanSharingStatus> GetPlanSharingStatusAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -8926,11 +9179,11 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.CheckAbilityToSharePlanWithConsumersAsync(MSISDN, consumers, serviceType);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> GetPlanSharingSummary(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+        public LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse GetPlanSharingSummary(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
             return base.Channel.GetPlanSharingSummary(MSISDN, serviceType);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary>> GetPlanSharingSummaryAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse> GetPlanSharingSummaryAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
             return base.Channel.GetPlanSharingSummaryAsync(MSISDN, serviceType);
         }
         
@@ -8974,20 +9227,28 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.CheckAbilityToSharePlanAsync(MSISDN, serviceType);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary> GetPlanSharingSummaryForConsumers(string MSISDN, System.Collections.Generic.List<string> consumers, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+        public LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse GetPlanSharingSummaryForConsumers(string MSISDN, System.Collections.Generic.List<string> consumers, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
             return base.Channel.GetPlanSharingSummaryForConsumers(MSISDN, consumers, serviceType);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingSummary>> GetPlanSharingSummaryForConsumersAsync(string MSISDN, System.Collections.Generic.List<string> consumers, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanSharingSummaryResponse> GetPlanSharingSummaryForConsumersAsync(string MSISDN, System.Collections.Generic.List<string> consumers, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
             return base.Channel.GetPlanSharingSummaryForConsumersAsync(MSISDN, consumers, serviceType);
         }
         
-        public LP.WSC.Core.POPlanServices.SharedPlanDetails GetConsumerDetails(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, bool includeAvailable) {
-            return base.Channel.GetConsumerDetails(MSISDN, serviceType, includeAvailable);
+        public LP.WSC.Core.POPlanServices.SharedPlanDetails GetConsumerDetails(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+            return base.Channel.GetConsumerDetails(MSISDN, serviceType);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SharedPlanDetails> GetConsumerDetailsAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, bool includeAvailable) {
-            return base.Channel.GetConsumerDetailsAsync(MSISDN, serviceType, includeAvailable);
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SharedPlanDetails> GetConsumerDetailsAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+            return base.Channel.GetConsumerDetailsAsync(MSISDN, serviceType);
+        }
+        
+        public LP.WSC.Core.POPlanServices.PlanSharingStatus GetPlanSharingStatus(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+            return base.Channel.GetPlanSharingStatus(MSISDN, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanSharingStatus> GetPlanSharingStatusAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+            return base.Channel.GetPlanSharingStatusAsync(MSISDN, serviceType);
         }
     }
 }

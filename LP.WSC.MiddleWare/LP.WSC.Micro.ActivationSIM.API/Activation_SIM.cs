@@ -134,7 +134,7 @@ namespace LP.WSC.Micro.ActivationSIM.API
                         int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
                         //if (result == 0)
                         //{
-                        UpdateSubscriptionResponse result = Core.CRMIntegration.CRMWrapper.DeactivateSIM(MSISDN);
+                        UpdateSubscriptionResponse result1 = Core.CRMIntegration.CRMWrapper.DeactivateSIM(MSISDN);
                         LostSIMsLogs log = new LostSIMsLogs() { BookedNumberId = bookedChildNumber.ID, CreationDate = DateTime.Now };
                         db.LostSIMsLogs.Add(log);
                         db.SaveChanges();

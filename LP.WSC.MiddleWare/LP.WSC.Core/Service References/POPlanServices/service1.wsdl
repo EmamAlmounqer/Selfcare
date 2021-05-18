@@ -9,12 +9,12 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
-      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
-      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
+      <xsd:import namespace="http://tempuri.org/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPlanService_Subscribe_InputMessage">
@@ -644,6 +644,15 @@
   <wsdl:message name="IPlanService_GetConsumerDetails_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q69="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q69:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanSharingStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanSharingStatus" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanSharingStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanSharingStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanSharingStatus_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q70="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q70:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -995,6 +1004,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetConsumerDetails" message="tns:IPlanService_GetConsumerDetails_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetConsumerDetailsResponse" message="tns:IPlanService_GetConsumerDetails_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetConsumerDetailsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetConsumerDetails_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlanSharingStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingStatus" message="tns:IPlanService_GetPlanSharingStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingStatusResponse" message="tns:IPlanService_GetPlanSharingStatus_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingStatusResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPlanSharingStatus_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -1830,6 +1844,18 @@
     </wsdl:operation>
     <wsdl:operation name="GetConsumerDetails">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/GetConsumerDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlanSharingStatus">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPlanSharingStatus" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

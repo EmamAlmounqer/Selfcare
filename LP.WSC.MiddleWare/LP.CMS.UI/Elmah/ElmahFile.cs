@@ -51,15 +51,15 @@ namespace LP.CMS.UI
 
         private static void WriteToElmah(string userName, string Message, string Detail, HttpStatusCode StatusCode, string source, Exception ex)
         {
-            Elmah.Error e = new Elmah.Error(ex);
+            //Elmah.Error e = new Elmah.Error(ex);
 
-            e.Message = Message;
-            e.User = userName;
-            e.Detail = Detail.Length == 0 ? e.Message : Detail;
-            e.StatusCode = (int)StatusCode;
-            e.Source = source;
+            //e.Message = Message;
+            //e.User = userName;
+            //e.Detail = Detail.Length == 0 ? e.Message : Detail;
+            //e.StatusCode = (int)StatusCode;
+            //e.Source = source;
             // if (isApliLog) e.HostName = e.HostName + ".WEBAPILOG";
-            Elmah.ErrorLog.GetDefault(HttpContext.Current).Log(e);
+            //Elmah.ErrorLog.GetDefault(HttpContext.Current).Log(e);
         }
 
         public static DateTime CovertToDateTime(long UTCDateTime)

@@ -1194,6 +1194,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         purchasablePlan.ZoneID = AvailableService.ZoneId ?? 0;
                                         purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), AvailableService.ChargingType);
                                         purchasablePlan.ID = AvailableService.Id;
+                                        purchasablePlan.ServiceStatus = "NextRenew";
 
                                         SubscriptionContentService.NextRenew.Add(purchasablePlan);
                                         SubscriptionContentService.ServiceType = purchasablePlan.Type;//(int)AvailableService.ServiceType == planTypes.FirstOrDefault(p => p.ID == (int)AvailableService.ServiceType).ID ? planTypes.FirstOrDefault(p => p.ID == (int)AvailableService.ServiceType).Name.ToString() : AvailableService.ServiceType.ToString();

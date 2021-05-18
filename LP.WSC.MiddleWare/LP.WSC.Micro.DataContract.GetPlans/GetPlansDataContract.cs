@@ -362,6 +362,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string packCode { get; set; }
         [DataMember]
         public bool CanBuyAgain { get; set; }
+        [DataMember]
+        public List<string> Countries { set; get; }
+        [DataMember]
+        public List<string> Zones { set; get; }
         //[DataMember]
         //public SocialChannels SocialChannels { get; set; }
 
@@ -408,6 +412,11 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public double ValidityInDays { set; get; }
         [DataMember]
         public string packCode { get; set; }
+        [DataMember]
+        public List<string> Countries { set; get; }
+        [DataMember]
+        public List<string> Zones { set; get; }
+
 
 
 
@@ -467,6 +476,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public double ValidityInDays { set; get; }
         [DataMember]
         public List<string> Countries { set; get; }
+        [DataMember]
+        public List<string> Zones { set; get; }
         [DataMember]
         public string TimeSegment { get; set; }
         [DataMember]
@@ -850,7 +861,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool CanSubscribeToServiceViaVM { get; set; }
         [DataMember]
         public bool IsAvaiableAsPackPromotion { get; set; }
-        
+
 
 
     }

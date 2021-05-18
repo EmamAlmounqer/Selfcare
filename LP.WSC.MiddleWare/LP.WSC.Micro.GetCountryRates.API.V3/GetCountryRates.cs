@@ -130,7 +130,20 @@ namespace LP.WSC.Micro.GetCountryRates.API.V3
                     else
                     {
                         OutgoingCallRates.SMSPrice = new Price();
+
                     }
+                    OutgoingCallRates.CallsPriceOffPeak = new Price
+                    {
+                        Amount = 0.109f,
+                        Currency = "",
+                        Unit = "min"
+                    };
+                    OutgoingCallRates.SMSPriceOffPeak = new Price
+                    {
+                        Amount = 0.053f,
+                        Currency = CURRENCY,
+                        Unit = "sms"
+                    };
 
                     //if (outgoingintlCountries == null || outgoingintlCountries.Operators == null)
                     //{

@@ -18,6 +18,7 @@ namespace LP.WSC.Micro.Ads.API
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
         public DismissAdSResponse Dismiss(string MSISDN, int UID)
         {
+
             DismissAdSResponse Results = new DismissAdSResponse();
             int RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (MSISDN != null)
