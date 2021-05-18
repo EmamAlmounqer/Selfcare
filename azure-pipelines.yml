@@ -13,18 +13,6 @@ variables:
   buildConfiguration: 'Release'
 
 steps:
-- task: NuGetToolInstaller@1
-  inputs:
-    versionSpec: '5.x'
-- task: NuGetCommand@2
-  inputs:
-    command: 'restore'
-    restoreSolution: '**/*.sln'
-    feedsToUse: 'select'
-    vstsFeed: '0378451c-1df1-4a99-9d63-8df18b692344'
-    restoreDirectory: 'packages'
-    arguments: 'restore LP.WSC.MiddleWare\packages.config -PackagesDirectory $(Build.SourcesDirectory)\packages'
-
    
 - task: VSBuild@1
   inputs:
