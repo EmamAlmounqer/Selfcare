@@ -1027,6 +1027,13 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "v2", "v2", "{1BD42867-C5E7-
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.RechargeByVoucher.api.v2", "LP.WSC.Micro.RechargeByVoucher.api.v2\LP.WSC.Micro.RechargeByVoucher.api.v2.csproj", "{2B83ADBF-C1DA-4DA7-A2F5-E1A33E4AF79D}"
 EndProject
+<<<<<<< HEAD
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "friendManagement", "friendManagement", "{306F04B4-922E-4D75-A9AD-C6B4DAFDA402}"
+EndProject
+=======
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "friendManagement", "friendManagement", "{97C3C58C-B3FC-4F94-A622-B8FF5C4A8F37}"
+>>>>>>> effb298788ec5345750363cc3a8e648e75c7515a
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.friendManagement", "LP.WSC.Micro.friendManagement\LP.WSC.Micro.friendManagement.csproj", "{A885C8D5-DF33-4980-96FD-1A1D5A8855E6}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.friendManagement.DataContract", "LP.WSC.Micro.friendManagement.DataContract\LP.WSC.Micro.friendManagement.DataContract.csproj", "{E5530133-347B-402D-A4D9-8D3264EA80C4}"
