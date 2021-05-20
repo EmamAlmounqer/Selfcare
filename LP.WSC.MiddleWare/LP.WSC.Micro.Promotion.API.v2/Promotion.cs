@@ -84,7 +84,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                     if (promocode != null && promocode.PluginCode != null)
                     { 
-                        if(db.RedeemedPromotion.Count(x=>x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
+                        if((promocode.MaxNumberOfUses != 0 && promocode.MaxNumberOfUses != -1) && db.RedeemedPromotion.Count(x=>x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
                         {
                             Results.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
                             return Results;
@@ -225,13 +225,13 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     return promotion;
                 }
 
-                if (promocode.MaxNumberOfUses != 0 && db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
+                if ((promocode.MaxNumberOfUses != 0 && promocode.MaxNumberOfUses != -1) && db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
                 {
                     responseCode = ResponseCode.PromoNotValidAnyMore;
 
                     return promotion;
                 }
-                if (db.RedeemedPromotion.Count(x => x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
+                if ((promocode.MaxNumberOfUses != 0 && promocode.MaxNumberOfUses != -1) && db.RedeemedPromotion.Count(x => x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
                 {
 
                     responseCode = ResponseCode.PromoNotValidAnyMore;
