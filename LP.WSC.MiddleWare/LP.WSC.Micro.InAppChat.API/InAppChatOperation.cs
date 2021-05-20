@@ -118,7 +118,7 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
 
                         requestOpenStatistic.Notification.Frequency = 5;
                         requestOpenStatistic.ReferenceId = 3;
-                        statServerProtocol.Open();
+                        //statServerProtocol.Open();
                         Console.WriteLine("Sending:\n{0}", requestOpenStatistic);
                         var response =
                             statServerProtocol.Request(requestOpenStatistic);
