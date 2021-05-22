@@ -59,7 +59,7 @@ namespace LP.WSC.Micro.GetPlans.API
             {
                 using (POPlanServices client = new POPlanServices())
                 {
-                    planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out resultCode);
+                    planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, true, out resultCode);
                 }
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
@@ -822,7 +822,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     ResultCode priceResultCode;
                     if (IsChangeBaseList.Count() == 0)
                         IsChangeBaseList = terminatedlist;
-                    planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) , MSISDN = MSISDN } }, out priceResultCode);
+                    planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId), MSISDN = MSISDN } }, true, out priceResultCode);
                     if (priceResultCode.ErrorCode == "000")
                     {
                         CurrentPlansResponseobj.PackagePrice = planPrice.NetCost;
@@ -831,7 +831,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (IsChangeBaseList.Count > 0)
                     {
                         ResultCode renewPriceResultCode;
-                        planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = NextPlansList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) ,MSISDN = MSISDN} }, out renewPriceResultCode);
+                        planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = NextPlansList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId), MSISDN = MSISDN } }, true, out renewPriceResultCode);
                         if (priceResultCode.ErrorCode == "000")
                         {
                             CurrentPlansResponseobj.NextRenewalPackagePrice = planPrice.NetCost;
@@ -1077,7 +1077,7 @@ namespace LP.WSC.Micro.GetPlans.API
             List<int> RecommendedPlans = new List<int>();
             DateTime PlanRecommendationDate = DateTime.MinValue;
             ResultCode resultCode;
-            List<PlanPrice> packagePriceTables=new List<PlanPrice>();
+            List<PlanPrice> packagePriceTables = new List<PlanPrice>();
             List<Service> AvailableService = null;
             if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
@@ -1156,7 +1156,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     else
                     {
-                        packagePriceTables = client.GetPackagePriceList(productCode, out resultCode);
+                        packagePriceTables = client.GetPackagePriceList(productCode, true, out resultCode);
                     }
                     if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                     {

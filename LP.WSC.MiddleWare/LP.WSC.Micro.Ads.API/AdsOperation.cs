@@ -114,7 +114,7 @@ namespace LP.WSC.Micro.Ads.API
                     //{
                     Results.UID = ad.ID;
                     Results.Action = ad.Action;
-                    Results.ActionParams = Params;
+                    Results.Extras = Params;
                 }
                 //else
                 //{

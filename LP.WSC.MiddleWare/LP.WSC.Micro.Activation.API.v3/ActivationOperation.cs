@@ -18,6 +18,7 @@ using System.Configuration;
 using LP.WSC.Core.POPlanServices;
 using Newtonsoft.Json;
 using LP.WSC.Core.Utilites;
+using LP.WSC.Micro.DataContact.RegisterCCWVerify;
 
 namespace LP.WSC.Micro.Activation.API.v3
 {
@@ -115,9 +116,9 @@ namespace LP.WSC.Micro.Activation.API.v3
                         user = db.Registration.Include("CustomerEligibililty").FirstOrDefault(p => p.ID == regId && p.IsActive);
 
                         List<Booked_Numbers> userbookedNumber = user.Booked_Numbers.Where(x => x.RegId == user.ID).ToList<Booked_Numbers>();
-                        if (IsTripEnded && tripInfo != null && tripInfo.status == "TRIP_ENDED") DeliveryOperation = (int)eDelivery.SIMDelivered;
-                        else if (!IsTripEnded && delivery != null && tripInfo != null && tripInfo.status != "CANCELED") DeliveryOperation = (int)eDelivery.DeliveryInProgress;
-                        else DeliveryOperation = (int)eDelivery.NoDelivery;
+                        if (IsTripEnded && tripInfo != null && tripInfo.status == "TRIP_ENDED") DeliveryOperation = (int)DataContract.Activations.eDelivery.SIMDelivered;
+                        else if (!IsTripEnded && delivery != null && tripInfo != null && tripInfo.status != "CANCELED") DeliveryOperation = (int)DataContract.Activations.eDelivery.DeliveryInProgress;
+                        else DeliveryOperation = (int)DataContract.Activations.eDelivery.NoDelivery;
                         EsimDetail = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
                         AbsherDetail = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now && x.IsValid);
                     }
@@ -551,7 +552,7 @@ namespace LP.WSC.Micro.Activation.API.v3
                                         case (int)eFulfilment.SIMDelivery:
                                             if (_fulfuilments.Mandatory) mandatoryCounter = +1;
 
-                                            if (DeliveryOperation == (int)eDelivery.SIMDelivered) _modules.IsFulfilled = true;
+                                            if (DeliveryOperation == (int)DataContract.Activations.eDelivery.SIMDelivered) _modules.IsFulfilled = true;
                                             else _modules.IsFulfilled = false;
                                             _fulfuilments.Data = new data
                                             {
@@ -688,13 +689,13 @@ namespace LP.WSC.Micro.Activation.API.v3
                 bool IsAnyNumberChanged = user.Booked_Numbers.Where(bookedNo => bookedNo.RegId == user.ID).Any(bookedNo => bookedNo.BookingStatus == (int)eBookingStatus.NumberChanged);
 
                 if (tripInfo != null && tripInfo.status != null)
-                    DeliveryOperation = (int)eDelivery.SIMDelivered;
+                    DeliveryOperation = (int)DataContract.Activations.eDelivery.SIMDelivered;
                 else if (tripInfo.status != null && (tripInfo.status.ToUpper() == "UPCOMING") && !IsAnyNumberChanged)
-                    DeliveryOperation = (int)eDelivery.DeliveryRequested;
+                    DeliveryOperation = (int)DataContract.Activations.eDelivery.DeliveryRequested;
                 else if (!IsTripEnded && delivery != null && !IsAnyNumberChanged)
-                    DeliveryOperation = (int)eDelivery.DeliveryInProgress;
+                    DeliveryOperation = (int)DataContract.Activations.eDelivery.DeliveryInProgress;
                 else
-                    DeliveryOperation = (int)eDelivery.NoDelivery;
+                    DeliveryOperation = (int)DataContract.Activations.eDelivery.NoDelivery;
             }
         }
 

@@ -7,6 +7,7 @@ using System.ServiceModel.Web;
 using System.Text;
 using System.Threading.Tasks;
 using LP.WSC.Micro.DataContact.SimReplacement;
+using LP.WSC.Micro.DataContact.RegisterCCWVerify;
 
 namespace LP.WSC.ServiceAPIHost.RestWrapper.RegisterCCWVerify
 {

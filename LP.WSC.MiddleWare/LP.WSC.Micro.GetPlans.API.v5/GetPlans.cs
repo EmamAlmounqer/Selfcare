@@ -61,7 +61,7 @@ namespace LP.WSC.Micro.GetPlans.API
             {
                 using (POPlanServices client = new POPlanServices())
                 {
-                    planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out resultCode);
+                    planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, true, out resultCode);
                 }
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
@@ -836,7 +836,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     // end of IOT Handling Code 
 
-                    planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId), MSISDN = MSISDN } }, out priceResultCode);
+                    planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId), MSISDN = MSISDN } }, true, out priceResultCode);
                     if (priceResultCode.ErrorCode == "000")
                     {
                         CurrentPlansResponseobj.Local.PackagePrice = planPrice.NetCost;
@@ -1671,7 +1671,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 {
                     productCode = productCode <= 0 ? client.GetProductCode(regId) : productCode;
 
-                    if (!ListIDs.Contains((int)eServiceType.ANGHAMI)&& !ListIDs.Contains((int)eServiceType.STARZPLAY))
+                    if (!ListIDs.Contains((int)eServiceType.ANGHAMI) && !ListIDs.Contains((int)eServiceType.STARZPLAY))
                     {
                         AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                     }

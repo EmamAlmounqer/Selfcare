@@ -355,7 +355,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
             PlanPrice planPrice;
             POPlanServices planservices = new POPlanServices();
             ResultCode resultCode = null;
-            planPrice = planservices.GetPackagePrice(new SubscribeRequest { ServiceIds = planIds, CustomerInfo = new SRECustomerInfo { ProductCode = planservices.GetProductCode(regId) } }, out resultCode);
+            planPrice = planservices.GetPackagePrice(new SubscribeRequest { ServiceIds = planIds, CustomerInfo = new SRECustomerInfo { ProductCode = planservices.GetProductCode(regId) } },true, out resultCode);
             if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
             {
                 return planPrice.NetCost;

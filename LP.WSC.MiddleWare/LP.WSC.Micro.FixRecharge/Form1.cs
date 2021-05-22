@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Office.Interop.Excel;
 using LP.WSC.Core.Utilites;
+using LP.WSC.Micro.RechargeAccountBalance;
 
 namespace LP.WSC.Micro.FixRecharge
 {

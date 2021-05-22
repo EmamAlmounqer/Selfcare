@@ -20,7 +20,7 @@ namespace DataContract.WebSiteAPIs
         public string IsOfferActive { get; set; }
 
         [DataMember]
-        public List<PackagesPricingTable> PackagesPricingTable { set; get; }
+        public List<LP.WSC.Micro.DataContract.GetPlans.PackagesPricingTable> PackagesPricingTable { set; get; }
     }
 
     [Serializable]
