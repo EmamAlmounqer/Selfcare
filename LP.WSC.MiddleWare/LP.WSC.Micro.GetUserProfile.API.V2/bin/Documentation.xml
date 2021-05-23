@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.GetUserProfile.API.V2</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.GetUserProfile.API.V2.Controllers.GetUserProfileController.FlowStatus">
+            <summary>
+            to get user flow status
+            </summary>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

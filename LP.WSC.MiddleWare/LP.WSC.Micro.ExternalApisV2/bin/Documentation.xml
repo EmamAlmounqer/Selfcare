@@ -1,0 +1,167 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.ExternalApisV2</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.ExternalApis.GetRegistrationInfo(System.String,LP.WSC.Core.General.ResponseCode@)">
+            <summary>
+            Get registration info
+            If registration is not exist - register
+            </summary>
+            <param name="email">Email</param>
+            <param name="responseCode">Response code</param>
+            <returns>Registered customer info</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.ExternalApis.GetNumberInfo(System.String,LP.WSC.Core.General.ResponseCode@)">
+            <summary>
+            Get number info
+            </summary>
+            <param name="msisdn">Phone number</param>
+            <param name="responseCode">Response code</param>
+            <returns>Phone number info</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.ExternalApis.ReserveNumber(System.String,System.String,System.Int32,LP.WSC.Core.General.ResponseCode@)">
+            <summary>
+            Reserve special number for customer
+            </summary>
+            <param name="email">Email</param>
+            <param name="msisdn">Phone number</param>
+            <param name="vanityLevel">Vanity level</param>
+            <param name="responseCode">Response code</param>
+            <returns>Reservation response</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.ExternalApis.PrepareCustomerForSettingBookedNumber(System.String,LP.WSC.Core.General.ResponseCode@)">
+            <summary>
+            Checking if customer available for setting a booked number
+            </summary>
+            <param name="email">Customer email</param>
+            <param name="responseCode">Response code</param>
+            <returns>Registration id</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.ExternalApis.GetCustomerChannel(System.String)">
+            <summary>
+            to retrieve the customer platform (Android, iOS)
+            </summary>
+            <param name="email">email address</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.ExternalApis.GetCreditCardIDsByEmails(System.Collections.Generic.List{System.String})">
+            <summary>
+            Getting a credit cards ids by emails
+            </summary>
+            <param name="emails">Emails for searching</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.ExternalApisOperation.GetRegistrationInfo(System.String)">
+            <summary>
+            Get registration info
+            If registration is not exist - register
+            </summary>
+            <param name="email">Email</param>
+            <returns>Registered customer info</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.ExternalApisOperation.GetNumberInfo(System.String)">
+            <summary>
+            Get number info
+            </summary>
+            <param name="msisdn">Phone number</param>
+            <returns>Phone number info</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.ExternalApisOperation.ReserveNumber(System.String,System.String,System.Int32)">
+            <summary>
+            Reserve special number for customer
+            </summary>
+            <param name="email">Email</param>
+            <param name="msisdn">Phone number</param>
+            <param name="vanityLevel">Vanity level</param>
+            <returns>Reservation response</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.ExternalApisOperation.GetCreditCardIDsByEmails(System.Collections.Generic.List{System.String})">
+            <summary>
+            Getting a credit cards ids by emails
+            </summary>
+            <param name="emails">Emails for searching</param>
+            <returns></returns>
+        </member>
+        <member name="T:LP.WSC.Micro.ExternalApisV2.Helpers">
+            <summary>
+            Helpers
+            </summary>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.Helpers.IsValidEmailAddress(System.String)">
+            <summary>
+            Check if input string is email address
+            </summary>
+            <param name="email">Input string with email address</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.SCExternalApis.TerminationAccount(System.String,System.String)">
+            <summary>
+            to terminate account using email address
+            </summary>
+            <param name="email">email address</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.SCExternalApis.GetCustomerDetails(System.String)">
+            <summary>
+            to get information about customer
+            </summary>
+            <param name="Email">email address</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.SCExternalApis.GetRegistrationInfo(System.String)">
+            <summary>
+            Get registration info
+            If registration is not exist - register
+            </summary>
+            <param name="email">Email</param>
+            <returns>Registered customer info</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.SCExternalApis.GetNumberInfo(System.String)">
+            <summary>
+            Get number info
+            </summary>
+            <param name="msisdn">Phone number</param>
+            <returns>Phone number info</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.SCExternalApis.ReserveNumber(System.String,System.String,System.Int32)">
+            <summary>
+            Reserve special number for customer
+            </summary>
+            <param name="email">Email</param>
+            <param name="msisdn">Phone number</param>
+            <param name="vanityLevel">Vanity level</param>
+            <returns>Reservation response</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.SCExternalApis.GetEmailByMsisdin(System.String)">
+            <summary>
+            to get email address using phone number
+            </summary>
+            <param name="MSISDN">phone number</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.SCExternalApis.CancelCommitedNumber(System.String)">
+            <summary>
+            to cancel committed number
+            </summary>
+            <param name="MSISDN">phone number</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.SCExternalApis.GetCreditCardIDsByEmails(System.Collections.Generic.List{System.String})">
+            <summary>
+            Getting a credit cards ids by emails
+            </summary>
+            <param name="emails">Emails for searching</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApisV2.SCExternalApis.CancelScheduledActions(System.String,LP.WSC.Core.Utilites.eScheduledAction)">
+            <summary>
+            to cancel scheduled actions
+            </summary>
+            <param name="email">email address</param>
+            <param name="ScheduledAction">ScheduledAction type</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.PaymentManagement.API</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.PaymentManagement.API.PaymentManagement.SubmitFamilyTransactionOnlinePayment(System.String,System.Int32,System.Int32@)">
+            <summary>
+            Submit Plan Transaction Online Payment
+            </summary>
+            <param name="planIds">ex:101,99,104</param>
+            <param name="MSISDN"></param>
+            <param name="CVV"> ex: 123</param>
+            <param name="transactionType"> Booster = 1,Roaming = 2,ResumePlan = 3,RetryRenewal = 4</param>
+            <param name="regId"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.PaymentManagement.API.PaymentManagement.ConfirmOnlinePaymentTransaction(System.String,System.String,System.Int32@)">
+            <summary>
+            Process Payment Response From External Party (check Payment Status)
+            </summary>
+            <param name="orderId"></param>
+            <param name="status"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.PaymentManagement.API.PaymentManagement.GetPlanPrice(System.Collections.Generic.List{System.Int32},System.Int32)">
+            <summary>
+            Get Plan Price in case Booster = 1,Roaming = 2,ResumePlan = 3
+            </summary>
+            <param name="planIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.PaymentManagement.API.PaymentManagement.GetNextRenewablePlansPrice(System.String,System.Collections.Generic.List{System.Int32}@)">
+            <summary>
+            Get Next Renewable Plans Price in case  RetryRenewal = 4
+            </summary>
+            <param name="msisdn"></param>
+            <param name="planIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.PaymentManagement.API.PaymentManagement.GetPendingPayments(System.Int32,System.Int32)">
+            <summary>
+            Get Pending Payments
+            </summary>
+            <param name="serviceType"></param>
+            <param name="regId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.PaymentManagement.API.PaymentManagement.GetPaymentTransactionByOrderID(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="orderID"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

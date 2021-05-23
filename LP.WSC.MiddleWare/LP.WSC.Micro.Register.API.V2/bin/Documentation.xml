@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.Register.API.V2</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.Register.API.V2.Controllers.RegisterController.ConfirmRegistrationEmail(System.String,System.String)">
+            <summary>
+            to verified the email address
+            </summary>
+            <param name="Email">email address</param>
+            <param name="Key">code</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.Register.API.V2.Controllers.RegisterController.Register(System.String,System.String,System.String,System.String,System.String,System.Boolean)">
+            <summary>
+            to register new user
+            </summary>
+            <param name="Email">eamil address</param>
+            <param name="password">password</param>
+            <param name="lang">language</param>
+            <param name="ChannelID">ChannelID</param>
+            <param name="DeviceID">DeviceID</param>
+            <param name="isSocial">isSocial</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.Register.API.V2.Controllers.RegisterController.SendVerifyCodeToEmail(System.String,System.Nullable{System.Int32})">
+            <summary>
+            to send verification code
+            </summary>
+            <param name="Email">email address</param>
+            <param name="RegistarionId">registration Id</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.VideoVerification</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.VideoVerification.VideoVerification.GetVideoVerificationQueueID(System.Int32,System.Int32@)">
+            <summary>
+            Get Video Verification QueueID
+            </summary>
+            <param name="regId"></param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,300 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Genesyslab.Platform.ApplicationBlocks.Commons</name>
+    </assembly>
+    <members>
+        <member name="T:Genesyslab.Platform.ApplicationBlocks.Commons.AndPredicate`1">
+            <summary>
+            <c>AndPredicate&lt;T&gt;</c> class realizes 'AND' logical operation.
+            </summary>
+            <typeparam name="T">Type of the object to be used for checking the predicate condition.</typeparam>
+        </member>
+        <member name="T:Genesyslab.Platform.ApplicationBlocks.Commons.CompositePredicateBase`1">
+            <summary>
+            <c>CompositePredicateBase&lt;T&gt;</c> class is an abstract base class that can consist of a set 
+            of atomic predicates.
+            </summary>
+            <typeparam name="T">Type of the object to be used for checking the predicate condition.</typeparam>
+        </member>
+        <member name="T:Genesyslab.Platform.ApplicationBlocks.Commons.PredicateBase`1">
+            <summary>
+            <c>PredicateBase&lt;T&gt;</c>, class is an abstract base class that implements <c>IPredicate&lt;T&gt;</c> interface.
+            </summary>
+            <typeparam name="T">Type of the object to be used for checking the predicate condition.</typeparam>
+        </member>
+        <member name="T:Genesyslab.Platform.ApplicationBlocks.Commons.IPredicate`1">
+            <summary>
+            <c>IPredicate&lt;T&gt;</c> interface defines contract for a predicate.
+            </summary>
+            <typeparam name="T">Type of the object to be used for checking the predicate condition.</typeparam>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.IPredicate`1.Invoke(`0)">
+            <summary>
+            Evaluates predicate's condition of being true or false.
+            </summary>
+            <param name="obj">Object to be used for checking the predicate condition.</param>
+            <returns>Represents the truth or false of the predicate's condition.</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.PredicateBase`1.#ctor">
+            <summary>
+            Creates an instance of <c>PredicateBase</c> class.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.PredicateBase`1.#ctor(System.Boolean)">
+            <summary>
+            Creates an instance of <c>PredicateBase</c> class.
+            </summary>
+            <param name="isNegated">If <c>true</c> the predicate is considered as negated: an analog of the logical 'NOT' operation.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.PredicateBase`1.Invoke(`0)">
+            <summary>
+            Evaluates predicate's condition of being true or false. Makes the result inversion 
+            in case the predicate is negated.
+            </summary>
+            <param name="obj">Object to be used for checking the predicate condition.</param>
+            <returns>represents the truth or false of the predicate's condition.</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.PredicateBase`1.Evaluate(`0)">
+            <summary>
+            Evaluates predicate's condition on truth or false
+            </summary>
+            <param name="obj">Object to be used for checking the predicate condition.</param>
+            <returns>Represents the truth or false of the predicate's condition.</returns>
+        </member>
+        <member name="P:Genesyslab.Platform.ApplicationBlocks.Commons.PredicateBase`1.IsNegated">
+            <summary>
+            Gets/Sets negated state of the predicate.
+            If an object is in negated state a logical 'NOT' is applied to all the object's logical operations.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.CompositePredicateBase`1.#ctor(System.Boolean)">
+            <summary>
+            Creates an instance of <c>CompositePredicateBase</c> class.
+            </summary>
+            <param name="isNegated">If true the predicate is considered as negated: 
+            an analog of the logical '!' operation.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.CompositePredicateBase`1.#ctor(Genesyslab.Platform.ApplicationBlocks.Commons.IPredicate{`0},Genesyslab.Platform.ApplicationBlocks.Commons.IPredicate{`0})">
+            <summary>
+            Creates an instance of <c>CompositePredicateBase</c> class.
+            Composite predicate created with this constructor is an analog of a binary logical operation.
+            </summary>
+            <param name="p0">The first predicate.</param>
+            <param name="p1">The second predicate.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.CompositePredicateBase`1.#ctor">
+            <summary>
+            Creates an instance of <c>CompositePredicateBase</c> class.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.CompositePredicateBase`1.AddPredicate(Genesyslab.Platform.ApplicationBlocks.Commons.IPredicate{`0})">
+            <summary>
+            Adds a predicate to the predicates' set.
+            </summary>
+            <param name="predicate">Predicate to be added to the predicates' set.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.CompositePredicateBase`1.RemovePredicate(Genesyslab.Platform.ApplicationBlocks.Commons.IPredicate{`0})">
+            <summary>
+            Removes a predicate from the predicates' set.
+            </summary>
+            <param name="predicate">Predicate to be removed from the predicates' set.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.AndPredicate`1.#ctor(Genesyslab.Platform.ApplicationBlocks.Commons.IPredicate{`0},Genesyslab.Platform.ApplicationBlocks.Commons.IPredicate{`0})">
+            <summary>
+            Creates an instance of <c>AndPredicate</c> class.
+            AndPredicate predicate created with this constructor is an analog of a 'AND' binary logical operation.
+            </summary>
+            <param name="p0">The first predicate.</param>
+            <param name="p1">The second predicate.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.AndPredicate`1.#ctor">
+            <summary>
+             Creates an instance of <c>AndPredicate</c> class.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.AndPredicate`1.#ctor(System.Boolean)">
+            <summary>
+            Creates an instance of <c>AndPredicate</c> class.
+            </summary>
+            <param name="isNegated">If true the predicate is considered as negated: an analog of the logical '!' operation.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.AndPredicate`1.Evaluate(`0)">
+            <summary>
+            Evaluates predicate's condition of being true or false.
+            </summary>
+            <param name="obj">Object to be used for checking the predicate condition.</param>
+            <returns>Represents the truth or falseness of the predicate's condition.</returns>
+        </member>
+        <member name="T:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.IPublishingService`1">
+            <summary>
+            <c>IPublishingService&lt;T&gt;</c> interface defines publisher contract for Publish/Subscribe pattern.
+            </summary>
+            <typeparam name="T">Type of event to be processed by subscribers.</typeparam>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.IPublishingService`1.Publish(`0)">
+            <summary>
+            Publishes event obj
+            </summary>
+            <param name="obj">Event to be processed by subscribers</param>
+        </member>
+        <member name="T:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriber`1">
+            <summary>
+            <c>ISubscriber&lt;T&gt;</c> interface defines subscriber contract for Publish/Subscribe pattern.
+            </summary>
+            <typeparam name="T">Type of event to be processed by subscribers.</typeparam>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriber`1.Handle(`0)">
+            <summary>
+            Processes a publishing event.
+            </summary>
+            <param name="obj">Event to be processed by subscribers.</param>
+        </member>
+        <member name="P:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriber`1.Filter">
+            <summary>
+            Gets filter predicate that allows checking whether publishing event should be processed
+            or ignored.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriptionService`1">
+            <summary>
+            <c>IPublishingService&lt;T&gt;</c> interface defines subscriber contract for Publish/Subscribe pattern.
+            </summary>
+            <typeparam name="T">Type of event to be processed by subscribers.</typeparam>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriptionService`1.Register(Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriber{`0})">
+            <summary>
+            Registers a subscriber for notifications about publishing event.
+            </summary>
+            <param name="subscriber">Interface of subscriber object being registered.</param> 
+            <typeparam name="T">Type of event to be processed by subscribers.</typeparam>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriptionService`1.Register(System.Action{`0})">
+            <summary>
+            Registers an action to be performed when a publishing event occurs.
+            </summary>
+            <param name="handler">Represents the method that performs an action on the specified object
+            when a publishing event occurs.</param>
+            <typeparam name="T">Type of event to be processed by subscribers.</typeparam>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriptionService`1.Register(System.Action{`0},Genesyslab.Platform.ApplicationBlocks.Commons.IPredicate{`0})">
+            <summary>
+            Registers an action to be performed when a publishing event occurs.
+            </summary>
+            <param name="handler">Represents the method that performs an action on the specified object
+            when a publishing event occurs.</param>
+            <param name="filter">Filter predicate that allows checking whether publishing event should 
+            be processed or ignored.</param>
+            <typeparam name="T">Type of event to be processed by subscribers.</typeparam>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriptionService`1.Unregister(Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriber{`0})">
+            <summary>
+            Unregisters a subscriber from notifications about publishing activities.
+            </summary>
+            <param name="subscriber">Interface of subscriber object being unregistered.</param>
+            <typeparam name="T">Type of event to be processed by subscribers.</typeparam>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriptionService`1.Unregister(System.Action{`0})">
+            <summary>
+            Unregisters a subscriber from notifications about publishing activities.
+            </summary>
+            <param name="handler">Represents the method that performs an action on the specified object
+            when a publishing event occurs.</param>
+            <typeparam name="T">Type of event to be processed by subscribers.</typeparam>
+        </member>
+        <member name="T:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriptionService">
+            <summary>
+            <c>ISubscriptionService</c> interface defines subscriber contract for Publish/Subscribe pattern.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriptionService.Register``1(Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriber{``0})">
+            <summary>
+            Registers a subscriber for notifications about publishing activities.
+            </summary>
+            <param name="subscriber">Interface of subscriber object being registered. 
+            To be used for publishing activities processing</param>
+            <typeparam name="T">Type of event to be processed by subscribers.</typeparam>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriptionService.Register``1(System.Action{``0})">
+            <summary>
+            Registers an action to be performed when a publishing event occurs.
+            </summary>
+            <param name="handler">Represents the method that performs an action on the specified object
+            when a publishing event occurs.</param>
+            <typeparam name="T">Type of event to be processed by subscribers.</typeparam>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriptionService.Register``1(System.Action{``0},Genesyslab.Platform.ApplicationBlocks.Commons.IPredicate{``0})">
+            <summary>
+            Registers an action to be performed when a publishing event occurs.
+            </summary>
+            <param name="handler">Represents the method that performs an action on the specified object T
+            when a publishing event occurs.</param>
+            <param name="filter">filter predicate that allows checking whether publishing event should 
+            be processed or ignored.</param>
+            <typeparam name="T">Type of event to be processed by subscribers.</typeparam>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriptionService.Unregister``1(Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriber{``0})">
+            <summary>
+            Unregisters a subscriber from notifications about publishing activities.
+            </summary>
+            <param name="subscriber">Interface of subscriber object being unregistered.</param>
+            <typeparam name="T">Type of event to be processed by subscribers.</typeparam>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.ISubscriptionService.Unregister``1(System.Action{``0})">
+            <summary>
+            Unregisters a subscriber from notifications about publishing activities.
+            </summary>
+            <param name="handler">Represents the method that performs an action on the specified object
+            when a publishing event occurs.</param>
+            <typeparam name="T">Type of event to be processed by subscribers.</typeparam>
+        </member>
+        <member name="T:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.SubscriptionAttribute">
+            <summary>
+            <c>SubscriptionAttribute</c> is a base Custom Attribute class
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.SubscriptionFilterAttribute">
+            <summary>
+            <c>SubscriptionFilterAttribute</c> is an abstract Custom Attribute class. 
+            It is a base class for Filter Custom Attribute classes.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.Broker.SubscriptionFilterAttribute.#ctor">
+            <summary>
+            Creates an instance of <c>SubscriptionFilterAttribute</c> class
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.ApplicationBlocks.Commons.OrPredicate`1">
+            <summary>
+            <c>OrPredicate&lt;T&gt;</c> class realizes 'OR' logical operation.
+            </summary>
+            <typeparam name="T">Type of the object to be used for checking the predicate condition.</typeparam>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.OrPredicate`1.#ctor(Genesyslab.Platform.ApplicationBlocks.Commons.IPredicate{`0},Genesyslab.Platform.ApplicationBlocks.Commons.IPredicate{`0})">
+            <summary>
+             Creates an instance of <c>OrPredicate</c> class.
+            <c>OrPredicate</c> predicate created with this constructor is an analog of an 'OR' binary logical operation.
+            </summary>
+            <param name="p0">The first predicate.</param>
+            <param name="p1">The second predicate.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.OrPredicate`1.#ctor">
+            <summary>
+             Creates an instance of <c>OrPredicate</c> class
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.OrPredicate`1.#ctor(System.Boolean)">
+            <summary>
+            Creates an instance of <c>OrPredicate</c> class.
+            </summary>
+            <param name="isNegated">If true the predicate is considered as negated: an analog of the logical 'NOT' operation.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.ApplicationBlocks.Commons.OrPredicate`1.Evaluate(`0)">
+            <summary>
+            Evaluates predicate's condition of being true or false.
+            </summary>
+            <param name="obj">Object to be used for checking the predicate condition.</param>
+            <returns>Represents the truth or false of the predicate's condition.</returns>
+        </member>
+    </members>
+</doc>

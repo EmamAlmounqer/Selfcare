@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.NBO.ReserveNumbers.API</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.NBO.ReserveNumbers.API.BookingCodeGenerator.GetBookingCode(System.String)">
+            <summary>
+            Generates unique 8-digit alphanumeric booking code for any phone number of length 7 digits.
+            </summary>
+            <param name="phoneNumber">Last 7 digits of the FRiENDi mobile number to be booked.</param>
+            <returns>8-digit alphanumeric booking code.</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.NBO.ReserveNumbers.API.BookingCodeGenerator.GetReversedNumber(System.String)">
+            <summary>
+            Returns the reverse digit-ed form of the given number.
+            </summary>
+            <param name="phoneNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.NBO.ReserveNumbers.API.BookingCodeGenerator.GetModuliForBase31Number(System.String)">
+            <summary>
+            Returns the moduli values after converting the base-10 number to a base-36 number.
+            </summary>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.NBO.ReserveNumbers.API.BookingCodeGenerator.GetCheckDigits(System.Int32[])">
+            <summary>
+            Returns the 3 check-digits for the booking code to be generated.
+            </summary>
+            <param name="moduli"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers.ReserveNumbersController.Reservation(System.String)">
+            <summary>
+            initial reservation for phone number
+            </summary>
+            <param name="MSISDN">phone number</param>
+            <param name="lang">language</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers.ReserveNumbersController.ReserveRandomForMNP(System.String,System.Int32,System.String)">
+            <summary>
+            initial reservation for random number for MNp
+            </summary>
+            <param name="externalNumber">number to Port In</param>
+            <param name="operatorId">the operator for external number</param>
+            <param name="lang">language</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers.ReserveNumbersController.ExtendReservations(System.String,System.Int32)">
+            <summary>
+            to extend the reservation period
+            </summary>
+            <param name="MSISDN">phone number</param>
+            <param name="ExtendDays">number of days to extend</param>
+            <returns></returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers.ReserveNumbersController.ReserveRandom" -->
+    </members>
+</doc>

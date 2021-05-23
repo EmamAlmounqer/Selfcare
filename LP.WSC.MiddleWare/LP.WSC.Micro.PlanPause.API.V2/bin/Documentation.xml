@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.PlanPause.API.v2</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.PlanPause.API.V2.Controllers.PlanPauseController.Schedule(System.String)">
+            <summary>
+            Schedule customer plan pause
+            </summary>
+            <returns>HTTP Response, OK means the pause plans is scheduled.</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.PlanPause.API.V2.PlanPause._SchedulePausePlan(System.Int32,System.String,System.String,System.Int32@)">
+            <summary>
+            Schedule Pause Plan
+            </summary>
+            <param name="regId"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.PlanPause.API.V2.PlanPause.ResumePausedPlan(System.String,System.String,System.Int32,System.String,System.Int32@,LP.WSC.Core.POPlanServices.ResultCode@)">
+            <summary>
+            Resume Paused Plan
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="planIDs">101,99,104</param>
+            <param name="regId"></param>
+            <param name="code"></param>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.PlanPause.API.V2.PlanPause.CancelSchedulePausePlan(System.Int32,System.String,System.Int32,System.Int32@)">
+            <summary>
+            Cancel Schedule Pause Plan
+            </summary>
+            <param name="regId"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.PlanPause.API.V2.PlanPause.GetNextPlanRenewal(System.String)">
+            <summary>
+            Get Next Plan Renewal Date
+            </summary>
+            <param name="MSISDN"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.PlanPause.API.V2.PlanPause.ApplyCustomerPlansScheduleStatusWithAutoCancel(System.String,System.DateTime)">
+            <summary>
+            Suspend Customer Subscriptions
+            </summary>
+            <param name="MSISDN"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.PlanPause.API.V2.PlanPause.ApplyCustomerPlansScheduleStatus(System.String)">
+            <summary>
+            Suspend Customer Subscriptions
+            </summary>
+            <param name="MSISDN"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.PlanPause.API.V2.PlanPause.CancleCustomerPlansScheduleStatus(System.String,System.Int32)">
+            <summary>
+            Cancel Customer Plans Suspension
+            </summary>
+            <param name="MSISDN"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

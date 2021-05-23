@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.GetStarterPlan</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.GetStarterPlan.GetPlan.GetPlanData(System.Boolean@)">
+            <summary>
+            Get Plan Data 
+            </summary>
+            <param name="response"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

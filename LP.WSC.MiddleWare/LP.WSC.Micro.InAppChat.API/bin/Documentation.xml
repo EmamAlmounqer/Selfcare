@@ -1,0 +1,93 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.InAppChat.API</name>
+    </assembly>
+    <members>
+        <member name="T:LP.WSC.Micro.InAppChat.API.Controllers.InChatAppController">
+            <summary>
+            InChatAppController
+            </summary>
+        </member>
+        <member name="M:LP.WSC.Micro.InAppChat.API.Controllers.InChatAppController.RequestChat(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            RequestChat
+            </summary>
+            <param name="firstname"></param>
+            <param name="lastname"></param>
+            <param name="subject"></param>
+            <param name="nickname"></param>
+            <param name="emailAddress"></param>
+        </member>
+        <member name="M:LP.WSC.Micro.InAppChat.API.Controllers.InChatAppController.RefreshChat(System.String,System.String,System.String,System.String,System.Nullable{System.Int32},System.String)">
+            <summary>
+            Track
+            </summary>
+            <param name="userId"></param>
+            <param name="secureKey"></param>
+            <param name="alias"></param>
+        </member>
+        <member name="M:LP.WSC.Micro.InAppChat.API.Controllers.InChatAppController.Disconnect(System.String,System.String,System.String,System.String)">
+            <summary>
+            Disconnect
+            </summary>
+            <param name="userId"></param>
+            <param name="SecureKey"></param>
+            <param name="alias"></param>
+        </member>
+        <member name="T:LP.WSC.Micro.InAppChat.API.Utilities">
+            <summary>
+            Utilities
+            </summary>
+        </member>
+        <member name="M:LP.WSC.Micro.InAppChat.API.Utilities.SetCache(System.Object)">
+            <summary>
+            Utilities
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:LP.WSC.Micro.InAppChat.API.Utilities.GetCache(System.String)">
+            <summary>
+            GetCache
+            </summary>
+            <param name="Key"></param>
+        </member>
+        <member name="M:LP.WSC.Micro.InAppChat.API.Utilities.LogToEvent(System.String,System.Boolean)">
+            <summary>
+            LogToEvent
+            </summary>
+            <param name="message"></param>
+        </member>
+        <member name="M:LP.WSC.Micro.InAppChat.API.Utilities.SetCacheUsingRedis(System.String,System.String,LP.WSC.Micro.DataContract.InAppChat.InAppChatData)">
+            <summary>
+            SetUsingRedis
+            </summary>
+            <param name="host"></param>
+            <param name="key"></param>
+            <param name="data"></param>
+        </member>
+        <member name="M:LP.WSC.Micro.InAppChat.API.Utilities.GetCacheUsingRedis(System.String,System.String)">
+            <summary>
+            GetUsingRedis
+            </summary>
+            <param name="host"></param>
+            <param name="key"></param>
+        </member>
+        <member name="M:LP.WSC.Micro.InAppChat.API.Utilities.UpdateCacheUsingRedis(System.String,System.String,LP.WSC.Micro.DataContract.InAppChat.InAppChatData)">
+            <summary>
+            UpdateUsingRedis
+            </summary>
+            <param name="host"></param>
+            <param name="key"></param>
+            <param name="newData"></param>
+        </member>
+        <member name="M:LP.WSC.Micro.InAppChat.API.Utilities.RemoveCacheUsingRedis(System.String,System.String,LP.WSC.Micro.DataContract.InAppChat.InAppChatData)">
+            <summary>
+            RemoveUsingRedis
+            </summary>
+            <param name="host"></param>
+            <param name="key"></param>
+            <param name="data"></param>
+        </member>
+    </members>
+</doc>

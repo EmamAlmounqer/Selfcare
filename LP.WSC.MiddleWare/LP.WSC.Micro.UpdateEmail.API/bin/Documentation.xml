@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.UpdateEmail.API</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.UpdateEmail.API.Controllers.UpdateEmailController.Request(System.String)">
+            <summary>
+            to request update email
+            </summary>
+            <param name="newEmail">new enail address</param>
+            <returns></returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:LP.WSC.Micro.UpdateEmail.API.Controllers.UpdateEmailController.Confirm(System.String)" -->
+    </members>
+</doc>

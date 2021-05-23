@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.VerifyMNPNumbers</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.VerifyMNPNumbers.SCVerifyMNPNumbers.VerifyMNPNumber(System.String,System.Int32)">
+            <summary>
+            to check the number before Port In
+            </summary>
+            <param name="externalNumber">phone number to Port In</param>
+            <param name="operator">the operator for external number</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

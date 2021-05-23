@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.GetCurrentBalance.V2.API</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.GetCurrentBalance.V2.API.Controllers.CurrentBalanceController.Current(System.String,System.String)">
+            <summary>
+            
+            </summary>
+            <param name="request"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.GetCurrentBalance.V2.API.CurrentBalance.GetCurrentBalance(System.String,System.String,System.Int32,System.Int32@)">
+            <summary>
+            Get Current Balance
+            </summary>
+            <param name="MSISDN"> 971585003220</param>
+            <param name="RegID"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

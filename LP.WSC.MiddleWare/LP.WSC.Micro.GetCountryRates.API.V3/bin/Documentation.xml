@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.GetCountryRates.API.v3</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.GetCountryRates.API.V3.Controllers.GetCountryRatesController.CountriesRates(System.String)">
+            <summary>
+            Get list of Countries Rates With ISO3 Comma Separated.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="F:LP.WSC.Micro.GetCountryRates.API.V3.GetCountryRates.DefaultProduct">
+            <summary>
+            Get Country Rates
+            </summary>
+            <param name="iso3">ex: JOR</param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.GetCountryRates.API.V3.GetCountryRates.SetCache(System.Object,System.Int32@)">
+            <summary>
+            Utilities
+            </summary>
+            <param name="data"></param>
+        </member>
+        <member name="M:LP.WSC.Micro.GetCountryRates.API.V3.GetCountryRates.GetCache(System.String,System.Int32@,System.String)">
+            <summary>
+            GetCache
+            </summary>
+            <param name="Key"></param>
+        </member>
+    </members>
+</doc>

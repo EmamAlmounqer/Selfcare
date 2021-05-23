@@ -1,0 +1,1569 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Genesyslab.Platform.Json</name>
+    </assembly>
+    <members>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonPropertySerializerBase">
+            <summary>
+            Abstract base class of property serializer and factory to produce serializer.
+            By default serializer factory returns itself as a serializer.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.IJsonPropertySerializer">
+            <summary>
+            Delegates signatures of custon serializer.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.IJsonPropertySerializer.ToJson(Genesyslab.Platform.Json.Rules.IJsonSerializationContext)">
+            <summary>
+            Serializes property value into JSON
+            </summary>
+            <param name="context">Serialization context. See <see cref="T:Genesyslab.Platform.Json.Rules.IJsonSerializationContext"/>.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.IJsonPropertySerializer.FromJson(Genesyslab.Platform.Json.Rules.IJsonDeserializationContext)">
+            <summary>
+            Deserializes property from JSON
+            </summary>
+            <param name="context">Deserialization context</param>
+            <returns>Deserialized value</returns>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.IJsonPropertySerializer.CreateInstance">
+            <summary>
+            Delegate to custom create instance. Default value is null that means default behavior.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.IJsonPropertySerializer.Initialize">
+            <summary>
+            Gets/sets initialization callback. See <see cref="T:Genesyslab.Platform.Json.Rules.InitializeCallback"/>.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.IJsonPropertySerializerFactory">
+            <summary>
+            Factory to produce instances of custom serializer.
+            Stateless serializers may implement pattern Singleton.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.IJsonPropertySerializerFactory.Serializer">
+            <summary>
+            Returns instance of <see cref="T:Genesyslab.Platform.Json.JsonSerializer"/>
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonPropertySerializerBase.ToJson(Genesyslab.Platform.Json.Rules.IJsonSerializationContext)">
+            <summary>
+            Serializes property value into JSON
+            </summary>
+            <param name="context">Serialization context. See <see cref="T:Genesyslab.Platform.Json.Rules.IJsonSerializationContext"/>.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonPropertySerializerBase.FromJson(Genesyslab.Platform.Json.Rules.IJsonDeserializationContext)">
+            <summary>
+            Deserializes property from JSON
+            </summary>
+            <param name="context">Deserialization context</param>
+            <returns>Deserialized value</returns>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonPropertySerializerBase.Initialize">
+            <summary>
+            Gets/sets initialization callback. See <see cref="T:Genesyslab.Platform.Json.Rules.InitializeCallback"/>.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonPropertySerializerBase.Serializer">
+            <summary>
+            Returns <see cref="T:Genesyslab.Platform.Json.Rules.IJsonPropertySerializer"/> instance.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonPropertySerializerBase.CreateInstance">
+            <summary>
+            Gets/sets <see cref="T:Genesyslab.Platform.Json.Rules.CreateInstanceCallback"/> callback.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonPropertySerializerBase.Item(System.String)">
+            <summary>
+            Custom hashtable to read/write properies by string key.
+            </summary>
+            <param name="index">string key</param>
+            <returns></returns>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Helpers.ExtractPropertyHelper">
+            <exclude/>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Helpers.ExtractPropertyHelper.GetPropertyValue(Genesyslab.Platform.Json.Utility.JsonParser,Genesyslab.Platform.Json.Utility.JsonParser@,System.String,System.StringComparer,System.Boolean,System.Boolean@)">
+            <exclude/>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.JsonSerializerException">
+            <summary>
+            This exception may be thrown in case of some errors of reading the object structure or 
+            when rules of serialization don't match to object structure.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonSerializerException.#ctor(System.String)">
+            <exclude/>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonSerializerException.#ctor(System.String,System.Exception)">
+            <exclude/>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.JsonDeserializerException">
+            <summary>
+            This exception may be thrown in case of some problems during deserialization.
+            Read the exception's message to clarify reason.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonDeserializerException.#ctor(System.String)">
+            <summary>
+            Constructor of exception.
+            </summary>
+            <param name="message">Reason</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonDeserializerException.#ctor(System.String,System.Exception)">
+            <summary>
+            Constructor of exception.
+            </summary>
+            <param name="message">Reason</param>
+            <param name="inner">Exception which led to this exception.</param>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.JsonParserException">
+            <summary>
+            This exception may be thrown when source JSON has wrong structure,
+            contains unexpected characters, or escape sequences.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonParserException.#ctor(System.String)">
+            <summary>
+            Create instance of JsonParserException class
+            </summary>
+            <param name="message">Description of exception</param>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.JsonStructureException">
+            <summary>
+            This exception may be thrown when source JSON string has wrong format or contains unparsable symbols.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonStructureException.#ctor(System.String)">
+            <summary>
+            Constructor of exception.
+            </summary>
+            <param name="message">Reason</param>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.IGetPropertiesListSupport">
+            <summary>
+            Provides set of properties as IDictionary of KeyValuePairs. 
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.IGetPropertiesListSupport.GetPropertiesList(System.Object)">
+            <summary>
+            Returns set of properties as IDictionary of KeyValuePairs.
+            </summary>
+            <param name="instance">Instance that has to be represented as IDictionay of properties</param>
+            <returns>IDictionay of properties, or null</returns>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.IJsonPropertyAlternativeProcessing">
+            <summary>
+            Describes alternative processing of unknown pairs Key-Value for types 
+            for which the implementation of interface <see cref="T:Genesyslab.Platform.Json.Rules.IGetPropertiesListSupport"/> is known.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.IJsonPropertyAlternativeProcessing.ToJson(System.String,System.Object,Genesyslab.Platform.Json.Rules.JsonSerializableAttribute,Genesyslab.Platform.Json.Rules.IJsonSerializationContext)">
+            <summary>
+            Processing Key-Value pair which is out of serialization plan.
+            </summary>
+            <param name="key">Key value</param>
+            <param name="value">property value</param>
+            <param name="jsonSerializableAttribute">Class serialization rules. See <see cref="T:Genesyslab.Platform.Json.Rules.JsonSerializableAttribute"/>.</param>
+            <param name="context">Serialization context. <see cref="T:Genesyslab.Platform.Json.Rules.IJsonSerializationContext"/>.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.IJsonPropertyAlternativeProcessing.FromJson(System.String,System.Object,Genesyslab.Platform.Json.Rules.JsonSerializableAttribute,Genesyslab.Platform.Json.Rules.IJsonDeserializationContext)">
+            <summary>
+            Processing Key-Value pair which is out of deserialization plan.
+            </summary>
+            <param name="key">Key value</param>
+            <param name="value">instance where the property has to be deserialized to</param>
+            <param name="jsonSerializableAttribute">Class serialization rules. See <see cref="T:Genesyslab.Platform.Json.Rules.JsonSerializableAttribute"/>.</param>
+            <param name="context">Deserialization context. <see cref="T:Genesyslab.Platform.Json.Rules.IJsonDeserializationContext"/>.</param>
+            <returns></returns>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.IJsonObjectPreprocessing">
+            <summary>
+            Instances of this interface may be registered to be used as a first step  of serialization/deserialization process.
+            It can not be used when <see cref="P:Genesyslab.Platform.Json.Rules.JsonSerializableAttribute.DirectSerialize"/> flag is set to true.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.IJsonObjectPreprocessing.ToJson(System.Object,Genesyslab.Platform.Json.Rules.JsonSerializableAttribute,Genesyslab.Platform.Json.Rules.IJsonSerializationContext)">
+            <summary>
+            Used as first step of searization process.
+            It can not be used when <see cref="P:Genesyslab.Platform.Json.Rules.JsonSerializableAttribute.DirectSerialize"/> flag is set to true.
+            </summary>
+            <param name="value">Object which is being serialized</param>
+            <param name="jsonSerializableAttribute">Class serialization rules. See <see cref="T:Genesyslab.Platform.Json.Rules.JsonSerializableAttribute"/>.</param>
+            <param name="context">Serialization context. <see cref="T:Genesyslab.Platform.Json.Rules.IJsonSerializationContext"/>.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.IJsonObjectPreprocessing.FromJson(System.Object,Genesyslab.Platform.Json.Rules.JsonSerializableAttribute,Genesyslab.Platform.Json.Rules.IJsonDeserializationContext,Genesyslab.Platform.Json.Utility.JsonParser@)">
+            <summary>
+            Used as first step of desearization process.
+            It can not be used when <see cref="P:Genesyslab.Platform.Json.Rules.JsonSerializableAttribute.DirectSerialize"/> flag is set to true.
+            </summary>
+            <param name="value">Object which is being deserialized</param>
+            <param name="jsonSerializableAttribute">Class serialization rules. See <see cref="T:Genesyslab.Platform.Json.Rules.JsonSerializableAttribute"/>.</param>
+            <param name="context">Deserialization context. <see cref="T:Genesyslab.Platform.Json.Rules.IJsonDeserializationContext"/>.</param>
+            <returns>Object which is being deserialized</returns>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.PsdkJsonSerializer">
+            <summary>
+            Static facade of PSDK Json Serializer.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.PsdkJsonSerializer.Serialize(System.Object)">
+            <summary>
+            Serializes Platform SDK message to JSON string
+            </summary>
+            <param name="value">Platform SDK message</param>
+            <returns>JSON representation of PSDK message</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.PsdkJsonSerializer.Deserialize``1(System.String)">
+            <summary>
+            Deserializes JSON string into Platform SDK message
+            </summary>
+            <param name="value">JSON representation of PSDK message</param>
+            <returns>Instance of deserialized object or null if it 
+            can not be deserialized</returns>
+            <typeparam name="T">result type</typeparam>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.PsdkJsonSerializer.Deserialize(System.Type,System.String)">
+            <summary>
+            Deserializes JSON string into Platform SDK message
+            </summary>
+            <param name="type">result type</param>
+            <param name="value">JSON representation of PSDK message</param>
+            <returns>Instance of deserialized object or null if it 
+            can not be deserialized</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.PsdkJsonSerializer.Reset">
+            <summary>
+            Resets the configuration of serializer, forces to reload dependencies and clears the cached rules.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonModuleBase`1">
+            <summary>
+            Base class for JsonModule. Implements pattern singleton.
+            </summary>
+            <typeparam name="T"></typeparam>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonModuleBase">
+            <summary>
+            Base Json module class. Provides functionality to 
+            create local copy of <see cref="T:Genesyslab.Platform.Json.Rules.JsonSerializerConfiguration"/> which 
+            may be mixed with the main serializer's configuration.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.Register">
+            <summary>
+            This method has to contain registration of all custom properties, serializers,
+            resolvers, etc.
+            Do ot use constructor for this goal.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.RegisterPropertyFilter(Genesyslab.Platform.Json.Rules.IJsonPropertyFilter)">
+            <summary>
+            Registers property filter. See <see cref="T:Genesyslab.Platform.Json.Rules.IJsonPropertyFilter"/>.
+            </summary>
+            <param name="filter">instance of <see cref="T:Genesyslab.Platform.Json.Rules.IJsonPropertyFilter"/>.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.RegisterPropertyFilter(System.Type,Genesyslab.Platform.Json.Rules.IJsonPropertyFilter)">
+            <summary>
+            Registers property filter. See <see cref="T:Genesyslab.Platform.Json.Rules.IJsonPropertyFilter"/>.
+            </summary>
+            <param name="destination">Destination type</param>
+            <param name="filter">instance of <see cref="T:Genesyslab.Platform.Json.Rules.IJsonPropertyFilter"/>.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.RegisterInitializer(System.Type,Genesyslab.Platform.Json.Rules.InitializeCallback)">
+            <summary>
+            REgisters initializer callback for given type.
+            </summary>
+            <param name="destination">Type which the initializer is regeisterd for</param>
+            <param name="callback">Initializer callback</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.RegisterMixInClass(System.Type)">
+            <summary>
+            Registers mix-in class. Class must be marked <see cref="T:Genesyslab.Platform.Json.Rules.JsonMixInClassAttribute"/> attribute.
+            </summary>
+            <param name="mixInClass">Class to be registered as Mix-In</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.RegisterMixInClass(System.Type,System.Type)">
+            <summary>
+            Registers mix-in class. Class must be marked <see cref="T:Genesyslab.Platform.Json.Rules.JsonMixInClassAttribute"/> attribute.
+            </summary>
+            <param name="destination">Destination of mix class</param>
+            <param name="mixInClass">Class to be registered as Mix-In</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.RegisterSerializerFactory(Genesyslab.Platform.Json.Rules.IJsonPropertySerializerFactory)">
+            <summary>
+            Registers data type serialization factory.
+            See <see cref="T:Genesyslab.Platform.Json.Rules.IJsonPropertySerializerFactory"/>.
+            </summary>
+            <param name="factory">Data type serialization factory</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.RegisterSerializerFactory(System.Type,Genesyslab.Platform.Json.Rules.IJsonPropertySerializerFactory)">
+            <summary>
+            Registers data type serialization factory.
+            See <see cref="T:Genesyslab.Platform.Json.Rules.IJsonPropertySerializerFactory"/>.
+            </summary>
+            <param name="destination">destination class</param>
+            <param name="factory">Data type serialization factory</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.SetNamingStrategy(Genesyslab.Platform.Json.Rules.JsonNamingStrategies)">
+            <summary>
+            Sets predefined naming strategy. See <see cref="T:Genesyslab.Platform.Json.Rules.JsonNamingStrategies"/>.
+            </summary>
+            <param name="predefinedStrategy">Known strategy.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.SetNamingStrategy(Genesyslab.Platform.Json.Rules.IJsonNamingStrategy)">
+            <summary>
+            Sets custom naming strategy. See <see cref="T:Genesyslab.Platform.Json.Rules.IJsonNamingStrategy"/>.
+            </summary>
+            <param name="strategy">Custom naming strategy</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.RegisterInlineType(System.Type)">
+            <summary>
+            Declares that content of type must be put into JSON inline.
+            </summary>
+            <param name="value">Type which is declared as inline.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.AllowUseNonPublicSignatures(System.Type)">
+            <summary>
+            Allows using non public properties and fields marked with <see cref="T:Genesyslab.Platform.Json.Rules.JsonFieldAttribute"/>.
+            </summary>
+            <param name="value">A type which this logic will be apply for</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.AllowDirectSerialize(System.Type)">
+            <summary>
+            Notifies serializer that this type is serialized through custom serializer.
+            </summary>
+            <param name="value">Type that the common logic isn't applied to.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.SetDisplayClassNameType(Genesyslab.Platform.Json.Rules.DisplayClassName)">
+            <summary>
+            Sets a kind of the class name
+            </summary>
+            <param name="type"><see cref="T:Genesyslab.Platform.Json.Rules.DisplayClassName"/></param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.RegisterTypeRedirection(System.Type,System.String,System.Type)">
+            <summary>
+            Replaces property type.
+            </summary>
+            <param name="baseType">Type of class that this redirection relates to</param>
+            <param name="name">THe name of property which type will be replaced</param>
+            <param name="type">New type of property</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.RegisterSerializerResolver(Genesyslab.Platform.Json.Rules.ResolveSerializerDelegate)">
+            <summary>
+            Registers delegate which has to return serializer factory for the type, or null for unkown type
+            </summary>
+            <param name="delegate">Delegate function</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.RegisterClassFactory(Genesyslab.Platform.Commons.Protocols.IClassFactory)">
+            <summary>
+            Registers class factory, which can resolve class by its name.
+            See <see cref="T:Genesyslab.Platform.Commons.Protocols.IClassFactory"/>
+            </summary>
+            <param name="classFactory">Instance of <see cref="T:Genesyslab.Platform.Commons.Protocols.IClassFactory"/></param>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonModuleBase`1.Instance">
+            <summary>
+            Returns instance of json module.
+            Keeps the sole instance and always returns it.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.PsdkModules.PsdkCommonModule">
+            <summary>
+            Base Platform SDK common module.
+            Adds rules to serialization common types, which don't relate to 
+            any special protocol
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonPropertyFilterBase">
+            <summary>
+            Base property filter implementation.
+            Returns <see cref="F:Genesyslab.Platform.Json.Rules.JsonPropertyFilterResult.Default"/> for any filter function.
+            It may be used if you have to override the behavior only for one function.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.IJsonPropertyFilter">
+            <summary>
+            Describes API of property filter
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.IJsonPropertyFilter.OnSerializeProperty(System.Object,Genesyslab.Platform.Json.Rules.JsonPropertyAttribute,Genesyslab.Platform.Json.Rules.IJsonSerializationContext)">
+            <summary>
+            Filter function wich is executed before the property has to be serialized.
+            </summary>
+            <param name="propertyValue">Property's value</param>
+            <param name="propertyAttribute">Attributes of proerty. See <see cref="T:Genesyslab.Platform.Json.Rules.JsonPropertyAttribute"/>.</param>
+            <param name="context">Serialization context. See <see cref="T:Genesyslab.Platform.Json.Rules.IJsonSerializationContext"/>.</param>
+            <returns><see cref="T:Genesyslab.Platform.Json.Rules.JsonPropertyFilterResult"/></returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.IJsonPropertyFilter.OnDeserializeProperty(Genesyslab.Platform.Json.Rules.JsonPropertyAttribute,Genesyslab.Platform.Json.Rules.IJsonDeserializationContext)">
+            <summary>
+            Filter function wich is executed before the property has to be deserialized.
+            </summary>
+            <param name="propertyAttribute">Attributes of proerty. See <see cref="T:Genesyslab.Platform.Json.Rules.JsonPropertyAttribute"/>.</param>
+            <param name="context">Deserialization context. See <see cref="T:Genesyslab.Platform.Json.Rules.IJsonDeserializationContext"/>.</param>
+            <returns><see cref="T:Genesyslab.Platform.Json.Rules.JsonPropertyFilterResult"/></returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonPropertyFilterBase.OnSerializeProperty(System.Object,Genesyslab.Platform.Json.Rules.JsonPropertyAttribute,Genesyslab.Platform.Json.Rules.IJsonSerializationContext)">
+            <summary>
+            Filter function wich is executed before the property has to be serialized.
+            </summary>
+            <param name="propertyValue">Property's value</param>
+            <param name="propertyAttribute">Attributes of proerty. See <see cref="T:Genesyslab.Platform.Json.Rules.JsonPropertyAttribute"/>.</param>
+            <param name="context">Serialization context. See <see cref="T:Genesyslab.Platform.Json.Rules.IJsonSerializationContext"/>.</param>
+            <returns><see cref="F:Genesyslab.Platform.Json.Rules.JsonPropertyFilterResult.Default"/></returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonPropertyFilterBase.OnDeserializeProperty(Genesyslab.Platform.Json.Rules.JsonPropertyAttribute,Genesyslab.Platform.Json.Rules.IJsonDeserializationContext)">
+            <summary>
+            Filter function wich is executed before the property has to be deserialized.
+            </summary>
+            <param name="propertyAttribute">Attributes of proerty. See <see cref="T:Genesyslab.Platform.Json.Rules.JsonPropertyAttribute"/>.</param>
+            <param name="context">Deserialization context. See <see cref="T:Genesyslab.Platform.Json.Rules.IJsonDeserializationContext"/>.</param>
+            <returns><see cref="F:Genesyslab.Platform.Json.Rules.JsonPropertyFilterResult.Default"/></returns>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.JsonSerializer">
+            <summary>
+            Json serializer class. Every instance has own configuration. 
+            Instances are totally independent. The set of rules and cached data
+            depend on registered modules and processed types.
+            Instance of this class may be created only through <see cref="T:Genesyslab.Platform.Json.JsonSerializationFactory"/>.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonSerializer.RegisterModule(Genesyslab.Platform.Json.Rules.JsonModuleBase)">
+            <summary>
+            Registers set of rules. Applies the configuration and mixes it with existing.
+            Calls protected method <see cref="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.Register"/>.
+            </summary>
+            <param name="module">Json module that has to be registered.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonSerializer.Reset">
+            <summary>
+            Resets the configuration of serializer, forces to reload dependencies and clears the cached rules.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonSerializer.Serialize(System.Object)">
+            <summary>
+            Serializes object into Json string. 
+            </summary>
+            <param name="value">Object that has to be serialized.</param>
+            <returns>String representation of object in JSON format.</returns>
+            <exception cref="T:Genesyslab.Platform.Json.JsonSerializerException">When structure of object can not be readed or serialization rules are wrong.</exception>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonSerializer.Deserialize``1(System.String)">
+            <summary>
+            Restores object of given type from JSON string.
+            </summary>
+            <typeparam name="T">Expected type of deserialized object. Instance of the object may be instance of derived type.</typeparam>
+            <param name="value">Source JSON string.</param>
+            <returns>Instance of deserialized object</returns>
+            <exception cref="T:Genesyslab.Platform.Json.JsonSerializerException">When structure of object can not be readed or serialization rules are wrong.</exception>
+            <exception cref="T:Genesyslab.Platform.Json.JsonParserException">When the source string does not match JSON format</exception>
+            <exception cref="T:Genesyslab.Platform.Json.JsonDeserializerException">If attribute's value can not be parsed or has unexpected type. See exception message to determine source of error.</exception>
+            <exception cref="T:Genesyslab.Platform.Json.JsonStructureException">If JSON string has incorrect structure</exception>
+            <exception cref="T:System.Exception">May be thrown in user's code of custom serializer.</exception>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonSerializer.Deserialize(System.Type,System.String)">
+            <summary>
+            Restores object of given type from JSON string.
+            </summary>
+            <param name="resultType">Expected type of deserialized object. Instance of the object may be instance of derived type.</param>
+            <param name="value">Source JSON string.</param>
+            <returns>Instance of deserialized object</returns>
+            <exception cref="T:Genesyslab.Platform.Json.JsonSerializerException">When structure of object can not be readed or serialization rules are wrong.</exception>
+            <exception cref="T:Genesyslab.Platform.Json.JsonParserException">When the source string does not match JSON format</exception>
+            <exception cref="T:Genesyslab.Platform.Json.JsonDeserializerException">If attribute's value can not be parsed or has unexpected type. See exception message to determine source of error.</exception>
+            <exception cref="T:Genesyslab.Platform.Json.JsonStructureException">If JSON string has incorrect structure</exception>
+            <exception cref="T:System.Exception">May be thrown in user's code of custom serializer.</exception>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonSerializer.Deserialize(System.String)">
+            <summary>
+            Restores <see cref="T:Genesyslab.Platform.Commons.Protocols.IMessage"/> from JSON string.
+            </summary>
+            <param name="value">Source JSON string.</param>
+            <returns>Instance of deserialized object</returns>
+            <exception cref="T:Genesyslab.Platform.Json.JsonSerializerException">When structure of object can not be readed or serialization rules are wrong.</exception>
+            <exception cref="T:Genesyslab.Platform.Json.JsonParserException">When the source string does not match JSON format</exception>
+            <exception cref="T:Genesyslab.Platform.Json.JsonDeserializerException">If attribute's value can not be parsed or has unexpected type. See exception message to determine source of error.</exception>
+            <exception cref="T:Genesyslab.Platform.Json.JsonStructureException">If JSON string has incorrect structure</exception>
+            <exception cref="T:System.Exception">May be thrown in user's code of custom serializer.</exception>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.JsonSerializationFactory">
+            <summary>
+            Factory to create JSON serializers.
+            </summary>
+            <example>Example 1. Using Platform SDK JSON serializer:
+            <code>
+              var request = RequestGetVersion.Create();
+              request.ReferenceId = 1;
+              Console.WriteLine(request);
+              var serializer = JsonSerializationFactory.GetPsdkSerializer();
+              var json = serializer.Serialize(request);
+              Console.WriteLine(json);
+              var deserializedMessage = serializer.Deserialize&lt;RequestGetVersion&gt;(json);
+              Console.WriteLine(deserializedMessage);
+              Assert.IsTrue(request.Equals(deserializedMessage));
+            </code>
+            </example>
+            <example>Example 2. Using Platform SDK JSON serializer (for UniversalContactServerProtocol):
+            <code>
+              var request = RequestGetVersion.Create();
+              request.ReferenceId = 1;
+              Console.WriteLine(request);
+              var serializer = JsonSerializationFactory.GetSerializer&lt;UniversalContactServerProtocol&gt;();
+              var json = serializer.Serialize(request);
+              Console.WriteLine(json);
+              var deserializedMessage = serializer.Deserialize(json);
+              Console.WriteLine(deserializedMessage);
+              Assert.IsTrue(request.Equals(deserializedMessage));
+            </code>
+            </example>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonSerializationFactory.GetSerializer">
+            <summary>
+            Returns serializer with minimal set of rules.
+            </summary>
+            <returns>Instance of <see cref="T:Genesyslab.Platform.Json.JsonSerializer"/></returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonSerializationFactory.GetSerializer(System.Boolean)">
+            <summary>
+            Returns serializer with minimal set of rules.
+            </summary>
+            <param name="reset">True value forces to register modules again</param>
+            <returns>Instance of <see cref="T:Genesyslab.Platform.Json.JsonSerializer"/></returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonSerializationFactory.GetSerializer``1">
+            <summary>
+            Returns serializer with predefined rules for serialization messages of given protocol.
+            </summary>
+            <typeparam name="T">Type of protocol</typeparam>
+            <returns>Instance of <see cref="T:Genesyslab.Platform.Json.JsonSerializer"/></returns>
+            <example>Example. Using Platform SDK JSON serializer (for UniversalContactServerProtocol):
+            /// <code>
+              var request = RequestGetVersion.Create();
+              request.ReferenceId = 1;
+              Console.WriteLine(request);
+              var serializer = JsonSerializationFactory.GetSerializer&lt;UniversalContactServerProtocol&gt;();
+              var json = serializer.Serialize(request);
+              Console.WriteLine(json);
+              var deserializedMessage = serializer.Deserialize(json);
+              Console.WriteLine(deserializedMessage);
+              Assert.IsTrue(request.Equals(deserializedMessage));
+            </code>
+            </example>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonSerializationFactory.GetSerializer(Genesyslab.Platform.Commons.Protocols.ClientChannel)">
+            <summary>
+            Returns serializer with predefined rules for serialization messages of given protocol.
+            </summary>
+            <typeparam name="T">Type of protocol</typeparam>
+            <returns>Instance of <see cref="T:Genesyslab.Platform.Json.JsonSerializer"/></returns>
+            <example>Example. Using Platform SDK JSON serializer (for UniversalContactServerProtocol):
+            /// <code>
+              var request = RequestGetVersion.Create();
+              request.ReferenceId = 1;
+              Console.WriteLine(request);
+              var serializer = JsonSerializationFactory.GetSerializer&lt;UniversalContactServerProtocol&gt;();
+              var json = serializer.Serialize(request);
+              Console.WriteLine(json);
+              var deserializedMessage = serializer.Deserialize(json);
+              Console.WriteLine(deserializedMessage);
+              Assert.IsTrue(request.Equals(deserializedMessage));
+            </code>
+            </example>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonSerializationFactory.GetSerializer``1(System.Boolean)">
+            <summary>
+            Returns serializer with predefined rules for serialization messages of given protocol.
+            </summary>
+            <typeparam name="T">Type of protocol</typeparam>
+            <param name="reset">True value forces to register modules again</param>
+            <returns>Instance of <see cref="T:Genesyslab.Platform.Json.JsonSerializer"/></returns>
+            <example>Example. Using Platform SDK JSON serializer (for UniversalContactServerProtocol):
+            /// <code>
+              var request = RequestGetVersion.Create();
+              request.ReferenceId = 1;
+              Console.WriteLine(request);
+              var serializer = JsonSerializationFactory.GetSerializer&lt;UniversalContactServerProtocol&gt;();
+              var json = serializer.Serialize(request);
+              Console.WriteLine(json);
+              var deserializedMessage = serializer.Deserialize(json);
+              Console.WriteLine(deserializedMessage);
+              Assert.IsTrue(request.Equals(deserializedMessage));
+            </code>
+            </example>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonSerializationFactory.GetPsdkSerializer">
+            <summary>
+            Returns serializer with predefined rules for serialization messages of all protocols.
+            Implements pattern singleton. 
+            It is the same as using the facade <see cref="T:Genesyslab.Platform.Json.PsdkJsonSerializer"/>.
+            Function <see cref="M:Genesyslab.Platform.Json.JsonSerializer.Deserialize(System.String)"/> may produce unexpected result for messages that have concurrent names.
+            Use <see cref="M:Genesyslab.Platform.Json.JsonSerializer.Deserialize(System.String)"/> with this instance on own risk.
+            </summary>
+            <returns>Instance of <see cref="T:Genesyslab.Platform.Json.JsonSerializer"/></returns>
+            <example>Example. Using Plstform SDK JSON serializer:
+            /// <code>
+              var request = RequestGetVersion.Create();
+              request.ReferenceId = 1;
+              Console.WriteLine(request);
+              var serializer = JsonSerializationFactory.GetPsdkSerializer();
+              var json = serializer.Serialize(request);
+              Console.WriteLine(json);
+              var deserializedMessage = serializer.Deserialize&lt;RequestGetVersion&gt;(json);
+              Console.WriteLine(deserializedMessage);
+              Assert.IsTrue(request.Equals(deserializedMessage));
+            </code>
+            </example>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonSerializationFactory.GetPsdkSerializer(System.Boolean)">
+            <summary>
+            Returns serializer with predefined rules for serialization messages of all protocols.
+            Implements pattern singleton. 
+            It is the same as using the facade <see cref="T:Genesyslab.Platform.Json.PsdkJsonSerializer"/>.
+            Function <see cref="M:Genesyslab.Platform.Json.JsonSerializer.Deserialize(System.String)"/> may produce unexpected result for messages that have concurrent names.
+            Use <see cref="M:Genesyslab.Platform.Json.JsonSerializer.Deserialize(System.String)"/> with this instance on own risk.
+            </summary>
+            <param name="reset">If true, cached instance will be recreated.</param>
+            <returns>Instance of <see cref="T:Genesyslab.Platform.Json.JsonSerializer"/></returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.JsonSerializationFactory.CreatePsdkSerializer(System.Boolean)">
+            <summary>
+            Creates new instance and returns serializer with predefined rules for serialization messages of all protocols, if it required.
+            Function <see cref="M:Genesyslab.Platform.Json.JsonSerializer.Deserialize(System.String)"/> may produce unexpected result for messages that have concurrent names.
+            Use <see cref="M:Genesyslab.Platform.Json.JsonSerializer.Deserialize(System.String)"/> with this instance on own risk.
+            </summary>
+            <param name="registerAllProtocolModules">Flag, indicates if it is necessary to register all protocol modules</param>
+            <returns>Instance of <see cref="T:Genesyslab.Platform.Json.JsonSerializer"/></returns>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.DisplayClassName">
+            <summary>
+            Enumeration to select type of output class name.
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Rules.DisplayClassName.None">
+            <summary>
+            Class name shoudn't presenet in JSON 
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Rules.DisplayClassName.Auto">
+            <summary>
+            Automatic choice between short and full class name depend on namespaces of expected and actual classes. 
+            Default value.
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Rules.DisplayClassName.Short">
+            <summary>
+            Short name of classwill be written in JSON.
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Rules.DisplayClassName.Full">
+            <summary>
+            Full name of classwill be written in JSON.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonSerializableAttribute">
+            <summary>
+            Attribute class which contains rules of serialization/deserialization
+            instances of this class and derived classes.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonSerializableAttribute.UseOnlyPublicSignatures">
+            <summary>
+            Set this flag to false, to enable serialization of non-public
+            properties. Default value is true.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonSerializableAttribute.DirectSerialize">
+            <summary>
+            Set this flag to true to disable create serialization plan and 
+            enable direct usage of registered serializer.
+            Default value is false.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonPropertyAttribute">
+            <summary>
+            Describes rules of serialization/deserialization of single property
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonPropertyAttribute.SkipSerialize">
+            <summary>
+            Set this flag to true in order to skip property serialization .
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonPropertyAttribute.SkipDeserialize">
+            <summary>
+            Set this flag to true in order to skip property deserialization .
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonPropertyAttribute.JsonName">
+            <summary>
+            Set it to rename the property's name in output (input) JSON.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonPropertyAttribute.JsonAlternateNames">
+            <summary>
+            Set it to rename the property's name in output (input) JSON.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonPropertyAttribute.Name">
+            <summary>
+            Returns real property name.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonPropertyAttribute.AllowNullSerialize">
+            <summary>
+            Flag, indicates that this property must be in output JSON even if its value equals to null.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonPropertyAttribute.AllowNullDeserialize">
+            <summary>
+            Flag, indicates that this property must be set into result object during 
+            deserialization even if its value equals to null.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonPropertyAttribute.SerializerFactory">
+            <summary>
+            Sets type of property serialization factory.
+            See <see cref="T:Genesyslab.Platform.Json.Rules.IJsonPropertySerializerFactory"/>
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonFieldAttribute">
+            <summary>
+            This attribute may be applied to object's field to include it into serialization plan. 
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonFieldAttribute.JsonName">
+            <summary>
+            Set it to rename the property's name in output (input) JSON.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonFieldAttribute.Name">
+            <summary>
+            Returns real property name.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonCreatorAttribute">
+            <summary>
+            Attribute to mark a static method which has to create instance of deserialized class.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonCreatorAttribute.Parameters">
+            <summary>
+            Array of parameters to create instance by default. 
+            Types of parameters have to be equals to parameters of the method.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonConstructorAttribute">
+            <summary>
+            Attribute to mark constructor which has to be used to create instance.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonConstructorAttribute.Parameters">
+            <summary>
+            Array of parameters to create instance by default. 
+            Types of parameters have to be equals to parameters of the constructor.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonMixInClassAttribute">
+            <summary>
+            Describes attribute of class which should be used as mix-in.
+            See <see cref="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.RegisterMixInClass(System.Type,System.Type)"/> function.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonMixInClassAttribute.#ctor(System.Type)">
+            <summary>
+            Constructor of attribute.
+            </summary>
+            <param name="prototypeClass">Class, which this class is related to.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonMixInClassAttribute.#ctor">
+            <summary>
+            Constructor of attribute.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonSerializerFactoryAttribute">
+            <summary>
+            Attribute to mark class which is used as <see cref="T:Genesyslab.Platform.Json.Rules.IJsonPropertySerializerFactory"/>.
+            Used in a couple with <see cref="M:Genesyslab.Platform.Json.Rules.JsonModuleBase.RegisterSerializerFactory(System.Type,Genesyslab.Platform.Json.Rules.IJsonPropertySerializerFactory)"/>.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonSerializerFactoryAttribute.Destination">
+            <summary>
+            Destination type is used only if this factory will be registered in JsonModule.
+            For custom serializers for single property it may be skipped.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonPropertiesListAttribute">
+            <summary>
+            Special attribute for class which should implement <see cref="T:Genesyslab.Platform.Json.Rules.IGetPropertiesListSupport"/> interface.
+            This attribute must be used in a couple with one of <see cref="T:Genesyslab.Platform.Json.Rules.JsonSerializableAttribute"/> or <see cref="T:Genesyslab.Platform.Json.Rules.JsonMixInClassAttribute"/>.
+            </summary>
+            <example>
+            Declatation of attribute
+            <code>
+                [JsonMixInClass(typeof(IMessage))]
+                [JsonObjectPreprocessing(typeof(MessageMixIn))]
+                private class MessageMixIn : IJsonObjectPreprocessing
+            </code>
+            </example>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonPropertiesListAttribute.#ctor(System.Type)">
+            <summary>
+            Initialize new instance of attribute.
+            </summary>
+            <param name="interfaceType">The type which implements <see cref="T:Genesyslab.Platform.Json.Rules.IGetPropertiesListSupport"/> interface</param>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonObjectPreprocessingAttribute">
+            <summary>
+            Special attribute for class which should implement <see cref="T:Genesyslab.Platform.Json.Rules.IJsonObjectPreprocessing"/> interface.
+            This attribute must be used in a couple with one of <see cref="T:Genesyslab.Platform.Json.Rules.JsonSerializableAttribute"/> or <see cref="T:Genesyslab.Platform.Json.Rules.JsonMixInClassAttribute"/>.
+            </summary>
+            <example>
+            Declatation of attribute
+            <code>
+                [JsonMixInClass(typeof(IMessage))]
+                [JsonObjectPreprocessing(typeof(MessageMixIn))]
+                private class MessageMixIn : IJsonObjectPreprocessing
+            </code>
+            </example>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonObjectPreprocessingAttribute.#ctor(System.Type)">
+            <summary>
+            Initialize new instance of attribute.
+            </summary>
+            <param name="interfaceType">The type which implements <see cref="T:Genesyslab.Platform.Json.Rules.IJsonObjectPreprocessing"/> interface</param>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonObjectPreprocessingAttribute.UsedByDerivedClasses">
+            <summary>
+            Flag.<br/>
+            False value means that this attribute affects only destination class.<br/>
+            True  value means that this attribute affects destination class and its subclasses.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.IJsonObjectPostprocessing">
+            <summary>
+            Instances of this interface may be registered to be used as a final step  of serialization/deserialization process.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.IJsonObjectPostprocessing.ToJson(System.Object,Genesyslab.Platform.Json.Rules.JsonSerializableAttribute,Genesyslab.Platform.Json.Rules.IJsonSerializationContext)">
+            <summary>
+            Used as final step of searization process
+            </summary>
+            <param name="value">Object which is being serialized</param>
+            <param name="jsonSerializableAttribute">Class serialization rules. See <see cref="T:Genesyslab.Platform.Json.Rules.JsonSerializableAttribute"/>.</param>
+            <param name="context">Serialization context. <see cref="T:Genesyslab.Platform.Json.Rules.IJsonSerializationContext"/>.</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.IJsonObjectPostprocessing.FromJson(System.Object,Genesyslab.Platform.Json.Rules.JsonSerializableAttribute,Genesyslab.Platform.Json.Rules.IJsonDeserializationContext)">
+            <summary>
+            Used as final step of desearization process
+            </summary>
+            <param name="value">Object which is being deserialized</param>
+            <param name="jsonSerializableAttribute">Class serialization rules. See <see cref="T:Genesyslab.Platform.Json.Rules.JsonSerializableAttribute"/>.</param>
+            <param name="context">Deserialization context. <see cref="T:Genesyslab.Platform.Json.Rules.IJsonDeserializationContext"/>.</param>
+            <returns>Object which is being deserialized</returns>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonObjectPostprocessingAttribute">
+            <summary>
+            Special attribute for class which should implement <see cref="T:Genesyslab.Platform.Json.Rules.IJsonObjectPostprocessing"/> interface.
+            This attribute must be used in a couple with one of <see cref="T:Genesyslab.Platform.Json.Rules.JsonSerializableAttribute"/> or <see cref="T:Genesyslab.Platform.Json.Rules.JsonMixInClassAttribute"/>.
+            </summary>
+            <example>
+            Declatation of attribute
+            <code>
+                [JsonMixInClass(typeof(IMessage))]
+                [JsonObjectPostprocessing(typeof(MessageMixIn))]
+                private class MessageMixIn : IJsonObjectPostprocessing
+            </code>
+            </example>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonObjectPostprocessingAttribute.#ctor(System.Type)">
+            <summary>
+            Initialize new instance of attribute.
+            </summary>
+            <param name="interfaceType">The type which implements <see cref="T:Genesyslab.Platform.Json.Rules.IJsonObjectPostprocessing"/> interface</param>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonObjectPostprocessingAttribute.UsedByDerivedClasses">
+            <summary>
+            Flag.<br/>
+            False value means that this attribute affects only destination class.<br/>
+            True  value means that this attribute affects destination class and its subclasses.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonPropertyAlternativeProcessingAttribute">
+            <summary>
+            Special attribute for class which should implement <see cref="T:Genesyslab.Platform.Json.Rules.IJsonPropertyAlternativeProcessing"/> interface.
+            This attribute must be used in a couple with one of <see cref="T:Genesyslab.Platform.Json.Rules.JsonSerializableAttribute"/> or <see cref="T:Genesyslab.Platform.Json.Rules.JsonMixInClassAttribute"/>.
+            </summary>
+            <example>
+            Declatation of attribute
+            <code>
+                [JsonMixInClass(typeof(IMessage))]
+                [JsonPropertyAlternativeProcessing(typeof(MessageMixIn))]
+                private class MessageMixIn : IJsonPropertyAlternativeProcessing
+            </code>
+            </example>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonPropertyAlternativeProcessingAttribute.#ctor(System.Type)">
+            <summary>
+            Initialize new instance of attribute.
+            </summary>
+            <param name="interfaceType">The type which implements <see cref="T:Genesyslab.Platform.Json.Rules.IJsonPropertyAlternativeProcessing"/> interface</param>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonPropertyFilterAttribute">
+            <summary>
+            Attribute of class which hast to implement <see cref="T:Genesyslab.Platform.Json.Rules.IJsonPropertyFilter"/> interface.
+            Attribute may applied many times for one class. One atribute per one destination class.
+            </summary>
+            <example>Example. Header of class marked with this attribute:
+            <code>    
+            [JsonPropertyFilter(typeof(INullableAttributes), PropertyNames = new string[] { "NullAttributes" })]
+             private class ConstactServerINullableExtension : JsonPropertyFilterBase
+            </code>
+            </example>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonPropertyFilterAttribute.#ctor(System.Type)">
+            <summary>
+            Constructor. Initializes new instance of attribute.
+            </summary>
+            <param name="forType">Type that this attribute has to be applied to</param>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonPropertyFilterAttribute.PropertyNames">
+            <summary>
+            Array of properties names that this filter has to be applied to
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.IJsonNamingStrategy">
+            <summary>
+            Describes behavior of naming strategy.
+            <para>Contract:</para>
+              Assert.IsTrue(ToPropertyName(ToJsonName(strValue)).Equals(strValue));
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.IJsonNamingStrategy.ToJsonName(System.String)">
+            <summary>
+            Converts property name to JSON property name
+            </summary>
+            <param name="propertyName">source property name</param>
+            <returns>JSON property name</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.IJsonNamingStrategy.ToPropertyName(System.String)">
+            <summary>
+            Converts JSON property name to class property name
+            </summary>
+            <param name="jsonName"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonNamingStrategies">
+            <summary>
+            Predefined strategy names enumeration.
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Rules.JsonNamingStrategies.Default">
+            <summary>
+            Json name is used without changes.
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Rules.JsonNamingStrategies.CamelStyle">
+            <summary>
+            Json name starts with lower case letter.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonNamingStrategyFactory">
+            <summary>
+            Factory that keeps the default instance of naming strategy.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonNamingStrategyFactory.GetPredefinedNamingStrategy(Genesyslab.Platform.Json.Rules.JsonNamingStrategies)">
+            <summary>
+            Returns predefined naming strategy. See <see cref="T:Genesyslab.Platform.Json.Rules.JsonNamingStrategies"/>.
+            </summary>
+            <param name="predefinedStrategy"><see cref="T:Genesyslab.Platform.Json.Rules.JsonNamingStrategies"/></param>
+            <returns>Predefined naming strategy</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonNamingStrategyFactory.SetNamingStrategy(Genesyslab.Platform.Json.Rules.IJsonNamingStrategy)">
+            <summary>
+            Sets custom naming strategy, which will be used as default.
+            </summary>
+            <param name="strategy">Custom naming strategy</param>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonPropertyFilterResult">
+            <summary>
+            Describes set of results of property filter functions.
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Rules.JsonPropertyFilterResult.Default">
+            <summary>
+            Use default behavior. 
+            Serializer's behavior depends on <see cref="P:Genesyslab.Platform.Json.Rules.JsonPropertyAttribute.AllowNullSerialize"/> value.
+            Deserializer's behavior depends on <see cref="P:Genesyslab.Platform.Json.Rules.JsonPropertyAttribute.AllowNullDeserialize"/> value.
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Rules.JsonPropertyFilterResult.SkipValue">
+            <summary>
+            Skip property
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Rules.JsonPropertyFilterResult.ProcessValue">
+            <summary>
+            Put the property value in JSON string.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.ResolveSerializerDelegate">
+            <summary>
+            Describes signature of method that returns serializer factory corresponding to input source type
+            </summary>
+            <param name="sourceType">Type which required to obtain serialization factory</param>
+            <returns></returns>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.JsonSerializerConfiguration">
+            <summary>
+            Configuration of JsonSerializer
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonSerializerConfiguration.GetSerializer(System.Type,System.Boolean)">
+            <summary>
+            Returns serializer factory for given type
+            </summary>
+            <param name="forType">Type which requires a serializer factory</param>
+            <param name="createNew">Create new factory for some complex structures such as arrays, lists, dictionary.</param>
+            <returns>Serialization factory for given type</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonSerializerConfiguration.IsInlineType(System.Type)">
+            <summary>
+            Checks if type is registered as inline.
+            </summary>
+            <param name="value">type which has to be checked</param>
+            <returns>true if type is registerd as 'inline' otherwise returns false</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Rules.JsonSerializerConfiguration.CreateSerializer(System.Type,System.Boolean)">
+            <summary>
+            Tries to create serializer based on known types for complex structures
+            such as IList, IDictionary, Array.
+            </summary>
+            <param name="type">The type that requires a serializer</param>
+            <param name="register">Flag indicates that the new serializer has to be saved in cache.</param>
+            <returns></returns>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.JsonSerializerConfiguration.NamingStrategy">
+            <summary>
+            Returns implementation of naming strategy;
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.InitializeCallback">
+            <summary>
+            Signature of callback function to initialize serializer.
+            Used in <see cref="M:Genesyslab.Platform.Json.Rules.JsonPropertySerializerBase.ToJson(Genesyslab.Platform.Json.Rules.IJsonSerializationContext)"/> and <see cref="M:Genesyslab.Platform.Json.Rules.JsonPropertySerializerBase.FromJson(Genesyslab.Platform.Json.Rules.IJsonDeserializationContext)"/> virtual methods.
+            </summary>
+            <param name="serializer">Instance of serializer</param>
+            <param name="property">Attributes of property that has to be serialized(deserialized)</param>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.CreateInstanceCallback">
+            <summary>
+            Delegation of function to create instance where properties will be deserialized.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.IJsonBaseContext">
+            <summary>
+            Represents context of serialization.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.IJsonBaseContext.Configuration">
+            <summary>
+            Configuration. See <see cref="T:Genesyslab.Platform.Json.Rules.JsonSerializerConfiguration"/>.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.IJsonBaseContext.ChannelContext">
+            <summary>
+            Internal usage only.
+            Context of client channel assigned with serializer. 
+            May be null value.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.IJsonSerializationContext">
+            <summary>
+            Represents context of serialization.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.IJsonSerializationContext.Builder">
+            <summary>
+            Json builder. See <see cref="T:Genesyslab.Platform.Json.Utility.JsonBuilder"/>
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.IJsonSerializationContext.ObjectAttribute">
+            <summary>
+            Class serialization plan.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.IJsonSerializationContext.PropertyAttribute">
+            <summary>
+            Property serialization rules.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.IJsonSerializationContext.PropertyValue">
+            <summary>
+            Value of serialized property/field
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.IJsonSerializationContext.ObjectValue">
+            <summary>
+            Value of serialized object
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.IJsonSerializationContext.SkipWriteClassName">
+            <summary>
+            Flag. Set it to true to suppress output of class name.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Rules.IJsonDeserializationContext">
+            <summary>
+            Represents context of deserialization.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.IJsonDeserializationContext.Parser">
+            <summary>
+            Json structure parser. See <see cref="T:Genesyslab.Platform.Json.Utility.JsonParser"/>.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.IJsonDeserializationContext.ResultType">
+            <summary>
+            Expected type of result
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.IJsonDeserializationContext.ResultObject">
+            <summary>
+            Result value
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Rules.IJsonDeserializationContext.PropertyAttribute">
+            <summary>
+            Attributes of current property which is used by deserializer. See <see cref="T:Genesyslab.Platform.Json.Rules.JsonPropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Utility.JsonToken">
+            <summary>
+            Describes Json tokens.
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Utility.JsonToken.BeginStream">
+            <summary>
+            Current is located at the start of stream.
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Utility.JsonToken.StartObject">
+            <summary>
+            Cursor points on the 'begin object' delimiter char.
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Utility.JsonToken.EndObject">
+            <summary>
+            Cursor points on the 'end object' delimiter char.
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Utility.JsonToken.StartArray">
+            <summary>
+            Cursor points on the 'begin array' delimiter char.
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Utility.JsonToken.EndArray">
+            <summary>
+            Cursor points on the 'begin end' delimiter char.
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Utility.JsonToken.FieldName">
+            <summary>
+            Cursor is located at object property name
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Utility.JsonToken.FieldValue">
+            <summary>
+            Cursor is located at object property value
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Utility.JsonToken.FieldStringValue">
+            <summary>
+            Cursor is located at object property value, but the value is enclosed between double quotes. 
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Utility.JsonToken.ArrayValue">
+            <summary>
+            Cursor is located at array value
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Utility.JsonToken.ArrayStringValue">
+            <summary>
+            Cursor is located at array value, but the value is enclosed between double quotes. 
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Utility.JsonToken.EndStream">
+            <summary>
+            Current is located at the end of stream.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Utility.JsonValueType">
+            <summary>
+            Enumeration of JSON value types.
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Utility.JsonValueType.Value">
+            <summary>
+            Property value
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Utility.JsonValueType.StringValue">
+            <summary>
+            Property value, enclosed between double quotes.
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Utility.JsonValueType.JsonArray">
+            <summary>
+            Json value is an array of values
+            </summary>
+        </member>
+        <member name="F:Genesyslab.Platform.Json.Utility.JsonValueType.JsonObject">
+            <summary>
+            Json value is Json object 
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Utility.IJsonElement">
+            <summary>
+            Common interface of all JSON elements. 
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.IJsonElement.Equals(System.Object,System.Boolean)">
+            <summary>
+            Returns true when this element is identical to other one.
+            </summary>
+            <param name="obj">other object which will be compared with this one</param>
+            <param name="skipCheckOrder">flag, that indicates that the properties order doesn't matter</param>
+            <returns>true if two objects are identical otherwise false</returns>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.IJsonElement.Parent">
+            <summary>
+            Returns reference to the upper level object
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Utility.IJsonValue">
+            <summary>
+            Interface describes API of any type of JSON values.
+            See <see cref="T:Genesyslab.Platform.Json.Utility.JsonValueType"/>
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.IJsonValue.ValueType">
+            <summary>
+            Returns type of value. See <see cref="T:Genesyslab.Platform.Json.Utility.JsonValueType"/>.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Utility.JsonValue">
+            <summary>
+            Simple JSON value. May contain string, numeric, boolean data.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonValue.Equals(System.Object,System.Boolean)">
+            <summary>
+            Returns true when this element is identical to other one.
+            </summary>
+            <param name="obj">other object which will be compared with this one</param>
+            <param name="skipCheckOrder">flag, that indicates that the properties order doesn't matter</param>
+            <returns>true if two objects are identical otherwise false</returns>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonValue.Parent">
+            <summary>
+            Returns reference to the upper level object
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonValue.ValueType">
+            <summary>
+            Returns type of value. See <see cref="T:Genesyslab.Platform.Json.Utility.JsonValueType"/>.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonValue.IsString">
+            <summary>
+            Flag, indicates that the value is encolsed in doublle quotes.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonValue.Value">
+            <summary>
+            Returns string representation of value. 
+            To determine if this value is string value use <see cref="P:Genesyslab.Platform.Json.Utility.JsonValue.ValueType"/> or check flag <see cref="P:Genesyslab.Platform.Json.Utility.JsonValue.IsString"/>.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Utility.JsonPair">
+            <summary>
+            Represents json property as Key-Value pair.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonPair.Equals(System.Object,System.Boolean)">
+            <summary>
+            Returns true when this element is identical to other one.
+            </summary>
+            <param name="obj">other object which will be compared with this one</param>
+            <param name="skipCheckOrder">flag, that indicates that the properties order doesn't matter</param>
+            <returns>true if two objects are identical otherwise false</returns>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonPair.Parent">
+            <summary>
+            Returns reference to the upper level object
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonPair.Key">
+            <summary>
+            Returns the property name.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonPair.Value">
+            <summary>
+            Returns the property value.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Utility.JsonObject">
+            <summary>
+            Represents JSON object structure as enumeration of <see cref="T:Genesyslab.Platform.Json.Utility.JsonPair"/>.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonObject.Create">
+            <summary>
+            Creates new instance of JsonObject object
+            </summary>
+            <returns>New instance of JsonObject object</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonObject.Add(System.String,System.String)">
+            <summary>
+            Adds a new property of any simple type except string.
+            </summary>
+            <param name="key">Property name</param>
+            <param name="value">Property value</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonObject.AddString(System.String,System.String)">
+            <summary>
+            Adds a new string property.
+            </summary>
+            <param name="key">Property name</param>
+            <param name="value">Property value</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonObject.Add(System.String,Genesyslab.Platform.Json.Utility.JsonArray)">
+            <summary>
+            Adds a new property of array type.
+            </summary>
+            <param name="key">Property name</param>
+            <param name="value">Array of values</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonObject.Add(System.String,Genesyslab.Platform.Json.Utility.JsonObject)">
+            <summary>
+            Adds a new property of object type.
+            </summary>
+            <param name="key">Property name</param>
+            <param name="value">Json child object</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonObject.Equals(System.Object,System.Boolean)">
+            <summary>
+            Returns true when this element is identical to other one.
+            </summary>
+            <param name="obj">other object which will be compared with this one</param>
+            <param name="skipCheckOrder">flag, that indicates that the properties order doesn't matter</param>
+            <returns>true if two objects are identical otherwise false</returns>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonObject.Parent">
+            <summary>
+            Returns reference to the upper level object
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonObject.ValueType">
+            <summary>
+            Returns type of value. See <see cref="T:Genesyslab.Platform.Json.Utility.JsonValueType"/>.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonObject.Count">
+            <summary>
+            Returns count of properties in JSON object
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Utility.JsonArray">
+            <summary>
+            Represents an array of values.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonArray.Create">
+            <summary>
+            Creates new instance of JsonArray object
+            </summary>
+            <returns>New instance of JsonArray object</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonArray.Add(System.String)">
+            <summary>
+            Adds new simple value of any type except string
+            </summary>
+            <param name="value">String representation of value</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonArray.AddString(System.String)">
+            <summary>
+            Adds new simple value of string type
+            </summary>
+            <param name="value">String value</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonArray.Add(Genesyslab.Platform.Json.Utility.JsonObject)">
+            <summary>
+            Adds new value of <see cref="T:Genesyslab.Platform.Json.Utility.JsonObject"/> type.
+            </summary>
+            <param name="value">JSON object</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonArray.Add(Genesyslab.Platform.Json.Utility.JsonArray)">
+            <summary>
+            Add a new value of <see cref="T:Genesyslab.Platform.Json.Utility.JsonArray"/> type.
+            </summary>
+            <param name="value">JSON array</param>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonArray.Equals(System.Object,System.Boolean)">
+            <summary>
+            Returns true when this element is identical to other one.
+            </summary>
+            <param name="obj">other object which will be compared with this one</param>
+            <param name="skipCheckOrder">flag, that indicates that the properties order doesn't matter</param>
+            <returns>true if two objects are identical otherwise false</returns>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonArray.Parent">
+            <summary>
+            Returns reference to the upper level object
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonArray.ValueType">
+            <summary>
+            Returns type of value. See <see cref="T:Genesyslab.Platform.Json.Utility.JsonValueType"/>.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Utility.JsonBuilder">
+            <summary>
+            Builder of JSON string.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonBuilder.WriteStartObject">
+            <summary>
+            Writes start object token to buffer.
+            </summary>
+            <returns>This instance</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonBuilder.WriteEndObject">
+            <summary>
+            Writes end object token to buffer.
+            </summary>
+            <returns>This instance</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonBuilder.WriteStartArray">
+            <summary>
+            Writes start array token to buffer.
+            </summary>
+            <returns>This instance</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonBuilder.WriteEndArray">
+            <summary>
+            Writes end array token to buffer.
+            </summary>
+            <returns>This instance</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonBuilder.WriteKey(System.String)">
+            <summary>
+            Writes key name and key-value delimter to buffer.
+            </summary>
+            <returns>This instance</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonBuilder.WritePair(System.String,System.String)">
+            <summary>
+            Writes key-value pair to buffer.
+            Value is not enclosed in double quotes.
+            </summary>
+            <returns>This instance</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonBuilder.WriteStringPair(System.String,System.String)">
+            <summary>
+            Writes key-value pair to buffer.
+            Value is enclosed in double quotes.
+            </summary>
+            <returns>This instance</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonBuilder.WriteStringValue(System.String)">
+            <summary>
+            Writes value, enclosed in double quotes into buffer.
+            </summary>
+            <returns>This instance</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonBuilder.WriteValue(System.String)">
+            <summary>
+            Writes value into buffer.
+            </summary>
+            <returns>This instance</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonBuilder.WriteValue(System.String,System.Func{System.Char,System.Char})">
+            <summary>
+            Writes value into buffer. Function char process(char) will be executed before writteing of each symbol.
+            </summary>
+            <returns>This instance</returns>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonBuilder.Json">
+            <summary>
+            Returns built JSON string.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonBuilder.Size">
+            <summary>
+            Returns length of resultJSON string.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.Json.Utility.JsonParser">
+            <summary>
+            Public facade of JSON string parser. 
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonParser.Create(System.String)">
+            <summary>
+            Static creator. Ceates instance of JsonParser implementation.
+            </summary>
+            <param name="data">Incoming JSON string.</param>
+            <returns>Inscance of JsonParser implementation.</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonParser.GetNextToken">
+            <summary>
+            Reads next token starting from current position.
+            Current position is modified. 
+            </summary>
+            <returns>Next Token</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonParser.SkipValue">
+            <summary>
+            Skips value associated with current key;
+            </summary>
+            <returns>Next Token</returns>
+        </member>
+        <member name="M:Genesyslab.Platform.Json.Utility.JsonParser.GetTree">
+            <summary>
+            Returns json structure as tree with child elements.
+            <para>Result value may be <see cref="T:Genesyslab.Platform.Json.Utility.JsonObject"/> or <see cref="T:Genesyslab.Platform.Json.Utility.JsonArray"/> values.</para>
+            </summary>
+            <returns>Json structure</returns>
+            <exception cref="T:Genesyslab.Platform.Json.JsonStructureException">If parsing position is not located at begin of stream or start of object or array.</exception>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonParser.CurrentToken">
+            <summary>
+            Returns JsonToken in current parsing position.
+            Does not modify current parsing positon.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonParser.StringValue">
+            <summary>
+            Returns string value of token. The value is available for 
+            the folowing tokens: <see cref="F:Genesyslab.Platform.Json.Utility.JsonToken.FieldName"/>,
+            <see cref="F:Genesyslab.Platform.Json.Utility.JsonToken.FieldValue"/>,<see cref="F:Genesyslab.Platform.Json.Utility.JsonToken.FieldStringValue"/>,
+            <see cref="F:Genesyslab.Platform.Json.Utility.JsonToken.ArrayStringValue"/>, <see cref="F:Genesyslab.Platform.Json.Utility.JsonToken.ArrayValue"/>.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.Json.Utility.JsonParser.CurrentState">
+            <summary>
+            Allows save and restore current state.
+            This operation is helpful to perform some risk operations which may lead to exception or unexpected results.
+            </summary>
+        </member>
+    </members>
+</doc>

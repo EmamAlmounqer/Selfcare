@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.GetRoamingPlans.API</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.GetRoamingPlans.API.GetRoamingPlans.GetRoamingDataPlans(System.Int32,System.String@)">
+            <summary>
+            Get Roaming Data Plans
+            </summary>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.GetRoamingPlans.API.GetRoamingPlans.GetCurrentRoamingDataPlans(System.String,System.Int32,System.String@)">
+            <summary>
+            Get Current Roaming Data Plans
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="regId"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

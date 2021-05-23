@@ -1,0 +1,231 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Genesyslab.Platform.WebMedia.Protocols.EspEmail</name>
+    </assembly>
+    <members>
+        <member name="T:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Internal.CustomMarshalManager">
+            <summary>
+            Summary description for CustomMarshaling.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.WebMedia.Protocols.EspEmail.EmailAttachmentList">
+            <summary>
+            File attachments for RequestCreateWebEmailIn message.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.WebMedia.Protocols.EspEmail.EspEmailMessagesResolver">
+            <summary>
+            Summary description for UCSMessagesResolver.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.WebMedia.Protocols.EspEmail.IEspEmailProtocolHandshakeOptions">
+            <summary>
+            Dedicated interface to represent ESP based Genesys Email Server protocol handshake parameters.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.IEspEmailProtocolHandshakeOptions.ClientName">
+            <summary>
+             The Email Server client name for connection handshake procedure.
+             Usually it represents application name of this Email Server client.
+            </summary>
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.IEspEmailProtocolHandshakeOptions.ClientApplicationType">
+            <summary>
+            Sets client application type for the Genesys Email Server connection.
+            Usually it represents application type in Configuration Server.
+            </summary>
+        </member>
+        <member name="T:Genesyslab.Platform.WebMedia.Protocols.EspEmail.EspEmailProtocol">
+            <summary>
+            Use an <c>EspEmailProtocol</c> object to establish
+            communication between client application and ESP based Email Server.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.WebMedia.Protocols.EspEmail.EspEmailProtocol.#ctor">
+            <summary>
+            Creates a new <c>EspEmailProtocol</c> object.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.WebMedia.Protocols.EspEmail.EspEmailProtocol.#ctor(Genesyslab.Platform.Commons.Protocols.Endpoint)">
+            <summary>
+            Creates a new <c>EspEmailProtocol</c> object.
+            </summary>
+            <param name="settings">The endpoint (server) you wish to connect to</param>
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.EspEmailProtocol.ClientHandler.RequestorInfo">
+            <summary>
+            Gets/Sets additional requestor information.  See <see cref="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.EspEmailProtocol.ClientHandler.RequestorInfo"/>.
+            </summary>
+        </member>
+        <member name="M:Genesyslab.Platform.WebMedia.Protocols.EspEmail.EspEmailFactory.FillActions">
+            <exclude/>
+        </member>
+        <member name="T:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn">
+            <summary>
+            <!-- provide an alternative to ESJ existing service based on webapi protocol.
+            
+            The alternative will provide the same service through ESP protocol and enable the 
+            possibility to deprecate the webapi protocol in next releases
+            
+            -	Use standardized Genesys ESP protocol
+            
+            ESJ itself does not handle the XML part of received webapi protocol request but instead, 
+            ESJ is submitting the received stream to Genesys.webapi.media.irs.common.* from 
+            multimedia _icc_api.jar library to be processed and unpack content of XML envelop 
+            (see related exception below).  -->			
+            </summary>
+            <remarks>
+            	<strong>Required parameters:</strong>
+            		<list type="table">
+              		  <listheader>
+                			<term>Name</term>
+                			<description>Description</description>
+                 	</listheader>
+            	    	<item>
+              	  		<term><see cref="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn.Subject" /></term>
+                			<description>
+            							Subject of the Email
+                			</description>
+                 	</item>
+            	    	<item>
+              	  		<term><see cref="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn.Text" /></term>
+                			<description>
+            							Text Email Content
+                			</description>
+                 	</item>
+            	    	<item>
+              	  		<term><see cref="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn.FromAddress" /></term>
+                			<description>
+            							The from address of the sender (no personal part)
+                			</description>
+                 	</item>
+            	    	<item>
+              	  		<term><see cref="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn.FirstName" /></term>
+                			<description>
+            							The firstname of the sender
+                			</description>
+                 	</item>
+            	    	<item>
+              	  		<term><see cref="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn.LastName" /></term>
+                			<description>
+            							The lastname of the sender
+                			</description>
+                 	</item>
+            		</list>
+            	<strong>Related Events:</strong>
+            		<list type="table">
+                	<listheader>
+              	  	<term>Name</term>
+                		<description>Description</description>
+                	</listheader>
+                	<item>
+                		<term><see cref="T:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Events.EventCreateWebEmailIn" /></term>
+                		<description>
+            					A successful response on request
+            				</description>
+                 </item>
+                	<item>
+                		<term><see cref="T:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Events.EventError" /></term>
+                		<description>
+            					Indicates that the request encountered an error.
+            				</description>
+                 </item>
+            		</list>
+            	</remarks>
+            <!-- Code Example --> <!--
+            	<example>
+            		...:
+            		<code>
+            			...
+            		</code>
+            	</example> --> 
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn.Subject">
+            <summary>Subject of the Email.</summary>
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn.Text">
+            <summary>Text Email Content.</summary>
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn.Mailbox">
+            <summary>Mailbox used.</summary>
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn.ParentId">
+            <summary>Parent Interaction Id.</summary>
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn.FromAddress">
+            <summary>The from address of the sender (no personal part).</summary>
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn.FirstName">
+            <summary>The firstname of the sender.</summary>
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn.LastName">
+            <summary>The lastname of the sender.</summary>
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn.SubscriberId">
+            <summary>Id of the subscriber (ie customer or contact center) the interaction belongs to.</summary>
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn.QueueEndpoint">
+            <summary>Alternate endpoint to which the email is to be submitted.</summary>
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn.UserData">
+            <summary>Customized attached key/value pair.</summary>
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn.Attachments">
+            <summary>List of attached files.</summary>
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.EmailAttachment.FileName">
+            <summary>Name of attached file.</summary>
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.EmailAttachment.ContentType">
+            <summary>String value (the content type of the file).</summary>
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.EmailAttachment.Content">
+            <summary>Binary value (the content of the file).</summary>
+        </member>
+        <member name="T:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Events.EventCreateWebEmailIn">
+            <summary>A successful response on <see cref="T:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn"/>.
+            </summary>
+            <remarks> 
+            	<strong>Selected Properties:</strong>
+            		<list type="table">
+            			<listheader>
+                		<term>Name</term>
+                		<description>Description</description>
+                	</listheader>
+                	<item>
+                		<term><see cref="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Events.EventCreateWebEmailIn.NewInteractionId" /></term>
+                		<description>Returns the ID of the new inbound e-mail interaction.</description>
+                	</item>
+            		</list> 
+            	<strong>Related Requests:</strong>
+            		<list type="table">
+                	<listheader>
+                		<term>Name</term>
+                		<description>Description</description>
+                	</listheader>
+                	<item>
+                		<term><see cref="T:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Requests.RequestCreateWebEmailIn" /></term>
+                		<description>...</description>
+                	</item>
+            		</list>
+            </remarks> <!--
+            <example>Here is a sample of the console output for a typical request.
+            	<code>
+            	...
+            	</code>
+            </example> --> 
+        </member>
+        <member name="P:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Events.EventCreateWebEmailIn.NewInteractionId">
+            <summary>Returns the ID of the new inbound e-mail interaction.</summary>
+        </member>
+        <member name="T:Genesyslab.Platform.WebMedia.Protocols.EspEmail.Events.EventError">
+            <summary>Indicates that an error has occurred.</summary>
+        </member>
+        <member name="M:Genesyslab.Platform.WebMedia.Protocols.EspEmail.XmlEspEmailMessageSerializer.#ctor">
+            <summary>
+            Constructs <c>XmlContactServerMessageSerializer</c> object.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.Product.API</name>
+    </assembly>
+    <members>
+        <!-- Badly formed XML comment ignored for member "M:LP.WSC.Micro.Product.API.Product.SelectProduct(System.Collections.Generic.Dictionary{System.String,System.String})" -->
+        <!-- Badly formed XML comment ignored for member "M:LP.WSC.Micro.Product.API.Product.SelectAndSaveProduct(System.Int32,System.Collections.Generic.Dictionary{System.String,System.String},LP.WSC.Core.General.ResponseCode@)" -->
+    </members>
+</doc>

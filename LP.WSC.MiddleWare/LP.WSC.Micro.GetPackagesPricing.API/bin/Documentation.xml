@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.GetPackagesPricing.API</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.GetPackagesPricing.API.PackagesPricing.GetPackagesPricing(System.String,System.Int32,System.Boolean,System.String@)">
+            <summary>
+            Get Packages Pricing Table
+            </summary>
+            <param name="MSISDN">971585003220</param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

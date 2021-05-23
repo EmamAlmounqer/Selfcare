@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.Extras</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.Extras.Controllers.ExtrasController.Payment(System.String,System.Nullable{System.Int32})">
+            <summary>
+            Submit the payment of the selected extras. Payment would be 3D Secure.
+            </summary>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

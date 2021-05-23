@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.IsCustomerVerified.API</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.IsCustomerVerified.API.IsCustomerVerified.CheckCustomerVerified(System.Int32,System.String@)">
+            <summary>
+            Check Customer Verified
+            </summary>
+            <param name="regId"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

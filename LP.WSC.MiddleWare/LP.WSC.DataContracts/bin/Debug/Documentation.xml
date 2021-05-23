@@ -1,0 +1,374 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.DataContracts</name>
+    </assembly>
+    <members>
+        <member name="P:LP.WSC.DataContracts.BillingPaymentDetail.SelectedTier">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.BillingPaymentDetail.SavedAmount">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.BillingPaymentDetail.OOBUA">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.BillingPaymentDetail.YourTier">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.TierDetail.OnnetMinutes">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.TierDetail.OffnetMinutes">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.TierDetail.OnnetSMS">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.TierDetail.OffnetSMS">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.TierDetail.Data">
+            <remarks/>
+        </member>
+        <member name="F:LP.WSC.DataContracts.WSCPasswordChangeResponse.Result">
+            <summary>
+            Stores the transaction status and exception message (if an exception occurs).
+            </summary>   
+        </member>
+        <member name="F:LP.WSC.DataContracts.RegistrationValidationResponse.Result">
+            <summary>
+            Stores the transaction status and exception message (if an exception occurs).
+            </summary>
+        </member>
+        <member name="P:LP.WSC.DataContracts.InitSessionResponse.ws_properties">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.InitSessionResponse.ws_results">
+            <remarks/>
+        </member>
+        <member name="T:LP.WSC.DataContracts.rootWs_properties">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_properties.ws_status">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_properties.ws_format">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_properties.ws_quantity">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_properties.error_message">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_properties.error_full_message">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_properties.error_details">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_properties.error_code">
+            <remarks/>
+        </member>
+        <member name="T:LP.WSC.DataContracts.InitSessionResponse_results">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.InitSessionResponse_results.apiVersion">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.InitSessionResponse_results.randomstring">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.InitSessionResponse_results.timestamp">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.InitSessionResponse_results.sessionid">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.InitSessionResponse_results.server">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.InitSessionResponse_results.server_id">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.InitSessionResponse_results.server_name">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.InitSessionResponse_results.server_ip">
+            <remarks/>
+        </member>
+        <member name="T:LP.WSC.DataContracts.StartSessionResponse">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.StartSessionResponse.ws_properties">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.StartSessionResponse.ws_results">
+            <remarks/>
+        </member>
+        <member name="T:LP.WSC.DataContracts.StartSessionResponse_results">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.StartSessionResponse_results.authentication">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.StartSessionResponse_results.buddy_check">
+            <remarks/>
+        </member>
+        <member name="T:LP.WSC.DataContracts.AddBuddiesResponse">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.AddBuddiesResponse.ws_properties">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.AddBuddiesResponse.ws_results">
+            <remarks/>
+        </member>
+        <member name="T:LP.WSC.DataContracts.AddBuddies_results">
+            <remarks/>
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.AddBuddies_results.ws_result">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.DisableBuddyResponse.ws_properties">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.DisableBuddyResponse.ws_results">
+            <remarks/>
+        </member>
+        <member name="T:LP.WSC.DataContracts.DisableBuddy_results">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.DisableBuddy_results.ws_result">
+            <remarks/>
+        </member>
+        <member name="T:LP.WSC.DataContracts.AddSubscription">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.AddSubscription.ws_properties">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.AddSubscription.ws_results">
+            <remarks/>
+        </member>
+        <member name="T:LP.WSC.DataContracts.AddSubscription_results">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.AddSubscription_results.ws_result">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.SnowiteLoginResponse.ws_properties">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.SnowiteLoginResponse.ws_results">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.LoginResponse_results.item_0">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.LoginResponse_resultsItem_0.buddy">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.LoginResponse_resultsItem_0.optins">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0Buddy.item_0">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.db_time">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.buddy_id">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.login">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.pseudo">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.civility">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.first_name">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.last_name">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.avatar">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.email">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.phone">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.address">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.address2">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.zip">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.city">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.birthdate">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.nb_friends">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.nb_playlists">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.cloud_option">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.cloud_tracks_quantity">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.cloud_tracks_size">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.optin">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.mailing">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.mailing_genre_id">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.snowkey">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.admin_multipass">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.category">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.status">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.subscription">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.expiration_date">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.cb_expiration">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.cb_validity">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.cb_hashcode">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.activity">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.status_profile">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.status_library">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.status_activity">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.status_friends">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.facebook_id">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.moderation_status">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.moderation_login">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.moderation_avatar">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.tribe_id">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.nb_connection">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.last_session_id">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.last_access">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.last_update_date">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.last_synchro_date">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.last_reinit_date">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.status_snowite_notification">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.status_facebook_notification">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.buddy_check">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.snowite_notification">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0BuddyItem_0.facebook_notification">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0Optins.item_0">
+            <remarks/>
+        </member>
+        <member name="P:LP.WSC.DataContracts.rootWs_resultsItem_0OptinsItem_0.optins">
+            <remarks/>
+        </member>
+        <member name="M:LP.WSC.BusinessLogic.Utilities.Described`1.ToString">
+            <summary>
+             Get the Description attribute of an item.
+            </summary>
+            <returns>The string from the Description attribute.</returns>
+        </member>
+        <member name="M:WSCExtensions.ValidPassword(System.String)">
+            <summary>
+            Validates the password.
+            </summary>
+            <param name="password">The password.</param>
+            <returns>return if the password valid or not</returns>
+        </member>
+        <member name="M:WSCExtensions.SpecialCharExceptEmptySpaceFound(System.String)">
+            <summary>
+            Returns true if any character in the input string is a special character. 
+            Blank Space is not considered as a special character.
+            </summary>
+            <param name="strText"></param>
+            <returns></returns>
+        </member>
+        <member name="M:WSCExtensions.Encrypt(System.String)">
+            <summary>
+            Encrypts a clear text into an encrypted string using Triple Data Encryption algorithm.
+            </summary>
+            <param name="clearText"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

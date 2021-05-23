@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.NBO.CommitReservation</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.NBO.CommitReservation.NumberBooking.GetNotificationResponse(System.Collections.Generic.List{System.Int32},System.Boolean,System.Boolean)">
+            <summary>
+            to check if the customer uesed social paln or booster data 
+            </summary>
+            <param name="planIDs">user selcted plan </param>
+            <param name="planWithPromo">uthis uesr uesed promo or not </param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.NBO.CommitReservation.SCCommitReservation.commitReservation(System.String)">
+            <summary>
+            to commit reservation 
+            </summary>
+            <param name="bookingCode">number booking reference</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.NBO.CommitReservation.SCCommitReservation.commitReservationForMNP(System.String,System.String,System.Int32)">
+            <summary>
+            commit reservation for MNP number
+            </summary>
+            <param name="bookingCode">number booking reference</param>
+            <param name="externalNumber">number to Port In</param>
+            <param name="Operator">the operator for external number</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.ExternalApis</name>
+    </assembly>
+    <members>
+        <member name="T:LP.WSC.Micro.ExternalApis.Helpers">
+            <summary>
+            Helpers
+            </summary>
+        </member>
+        <member name="M:LP.WSC.Micro.ExternalApis.Helpers.IsValidEmailAddress(System.String)">
+            <summary>
+            Check if input string is email address
+            </summary>
+            <param name="email">Input string with email address</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

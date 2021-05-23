@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.SubscribePlansV2</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.SubscribePlansV2.SubscribePlans.Subscribe(System.String,System.String,System.Int32,System.String,LP.WSC.Core.POPlanServices.ResultCode@,System.Int32@)">
+            <summary>
+            can be used if the user Subscribe Romaing
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="ID"></param>
+            <param name="regID"></param>
+            <param name="email"></param>
+            <param name="result"></param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.SubscribePlansV2.SubscribePlans.Unsubscribe(System.String,System.String,VMSA.Common.ErrorHandling.ResultCode@)">
+            <summary>
+            Unsubscribe plan can't be uesd
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="ID"></param>
+            <param name="result"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.SubscribePlansV2.SubscribePlans.ChangePlan(System.String,System.Int32,System.Int32,VMSA.Common.ErrorHandling.ResultCode@,System.Int32@)">
+            <summary>
+            Change Plan can't be used
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="newID"></param>
+            <param name="regID"></param>
+            <param name="result"></param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

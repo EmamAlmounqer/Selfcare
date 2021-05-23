@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.NBO.ReserveNumbers</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(System.String)">
+            <summary>
+            Generates unique 8-digit alphanumeric booking code for any phone number of length 7 digits.
+            </summary>
+            <param name="phoneNumber">Last 7 digits of the FRiENDi mobile number to be booked.</param>
+            <returns>8-digit alphanumeric booking code.</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.NBO.ReserveNumbers.BookingCodeGenerator.GetReversedNumber(System.String)">
+            <summary>
+            Returns the reverse digit-ed form of the given number.
+            </summary>
+            <param name="phoneNumber"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.NBO.ReserveNumbers.BookingCodeGenerator.GetModuliForBase31Number(System.String)">
+            <summary>
+            Returns the moduli values after converting the base-10 number to a base-36 number.
+            </summary>
+            <param name="number"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.NBO.ReserveNumbers.BookingCodeGenerator.GetCheckDigits(System.Int32[])">
+            <summary>
+            Returns the 3 check-digits for the booking code to be generated.
+            </summary>
+            <param name="moduli"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.NBO.CancelCommitReservation.API</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.NBO.CancelCommitReservation.API.Controllers.CancelCommitReservationController.Cancel(System.String)">
+            <summary>
+            to cancel reservation for committed number
+            </summary>
+            <param name="bookingCode">number booking reference</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

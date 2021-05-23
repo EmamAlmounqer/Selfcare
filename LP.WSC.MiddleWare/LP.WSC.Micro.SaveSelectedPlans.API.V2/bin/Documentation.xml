@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.SaveSelectedPlans.API</name>
+    </assembly>
+    <members>
+        <!-- Badly formed XML comment ignored for member "M:LP.WSC.Micro.SaveSelectedPlans.API.SaveSelectedPlans.SaveUserSelectedPlans(System.Int32,System.String,System.String,System.Int32@)" -->
+        <member name="M:LP.WSC.Micro.SaveSelectedPlans.API.SaveSelectedPlans.GetSavedPlans(System.Int32,System.Boolean,System.Int32@)">
+            <summary>
+            Get Saved Plans
+            </summary>
+            <param name="RegID"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.SaveSelectedPlans.API.SaveSelectedPlans.GetAvailable(System.String,System.Collections.Generic.List{System.Int32}@)">
+            <summary>
+            Get Available
+            </summary>
+            <param name="serviceTypes"></param>
+            <param name="planID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.SaveSelectedPlans.API.SaveSelectedPlans.GetAvailablePlans(System.String,System.String@)">
+            <summary>
+            GetAvailablePlans
+            </summary>
+            <param name="serviceTypes"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.SaveSelectedPlans.API.SaveSelectedPlans.GetPreDefinedBundles(System.String,System.Nullable{System.Boolean})">
+            <summary>
+            Get PreDefined Bundles
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="free_balance_flag"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.SaveSelectedPlans.API.SaveSelectedPlans.CRMFlowStatusSavePlan(System.Int32)">
+            <summary>
+            CRMFlowStatusSavePlan: update CRM status
+            </summary>
+            <param name="RegID"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.SaveSelectedPlans.API.SaveSelectedPlans.ConvertMillisecondsToMinutes(System.Double)">
+            <summary>
+            Get Packages Pricing
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.SaveSelectedPlans.API.SaveSelectedPlans.ValidateTheSelectedPlanWithTheNumberVanity(System.String,System.Int32)">
+            <summary>
+            Validate The Selected Plan With The Number Vanity
+            </summary>
+            <param name="planIds"></param>
+            <param name="regId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.SaveSelectedPlans.API.SaveSelectedPlans.GetPlanById(System.Int32)">
+            <summary>
+            Validate The Selected Social Plan With Promo
+            </summary>
+            <param name="userselectedplan"></param>
+            <param name="regId"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>
