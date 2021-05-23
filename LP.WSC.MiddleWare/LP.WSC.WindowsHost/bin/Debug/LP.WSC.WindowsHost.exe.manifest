@@ -145,7 +145,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>W2GvzwM+wks01i2PTJixCPmVlvIBvNiJ7Sv05FOjNww=</dsig:DigestValue>
+        <dsig:DigestValue>w4B15tKrXlWXFI+prUjs0e1AiVgboOJQgYlcAMopRzk=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -193,7 +193,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>3tXoX4MitVYtIVcve/8tlvPIUPmOlA0SHF4GGDgMQJg=</dsig:DigestValue>
+        <dsig:DigestValue>32V4MQ4gRK/qt+u/+57JUIeG1KCaN0+WHuXfq/nZvTQ=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -385,7 +385,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>lB0Y0uL7LVrUw1YzMycIlQk2U1KsQ+QI8fjchW+YjDg=</dsig:DigestValue>
+        <dsig:DigestValue>rqlW4Od0ayzMGn2p8tXLle2eemv5Hituom6fFqeFo2M=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
