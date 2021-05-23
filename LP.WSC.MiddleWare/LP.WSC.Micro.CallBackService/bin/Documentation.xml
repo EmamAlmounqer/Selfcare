@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.CallBackService</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.CallBackService.CallBackService.TerminationAccount(System.String,System.Int32@)">
+            <summary>
+            call back form ESB Termination Account
+            </summary>
+            <param name="email"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>
