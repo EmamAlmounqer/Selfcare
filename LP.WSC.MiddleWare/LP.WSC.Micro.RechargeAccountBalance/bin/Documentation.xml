@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.RechargeAccountBalance</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.RechargeAccountBalance.RechargeAccountBalance.OneTimeRechargeByCard(System.String,System.Decimal,System.Int32,System.Int32@)">
+            <summary>
+            One Time Recharge By Card In the wallet
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="amount"></param>
+            <param name="regId"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.RechargeAccountBalance.RechargeAccountBalance.OneTimeRechargeByCardOnline(System.String,System.String,System.Decimal,System.Int32,System.Boolean,System.Int32@)">
+            <summary>
+            One Time Recharge By Card Online
+            </summary>
+            <param name="CVV">ex 123</param>
+            <param name="MSISDN"></param>
+            <param name="amount"></param>
+            <param name="regId"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.RechargeAccountBalance.RechargeAccountBalance.ConfirmOneTimeRecharge(System.Int32,System.String,LP.WSC.Core.Utilites.ePaymentStatus,System.Int32@)">
+            <summary>
+            Confirm One Time Recharge (check if the payment COMPLETED or DECLINED) ESB.  
+            </summary>
+            <param name="paymentTransactionId"></param>
+            <param name="orderID"></param>
+            <param name="status"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.RechargeAccountBalance.RechargeAccountBalance.ConfirmPaymentByPaymentTransactionId(System.Int32,LP.WSC.DataAccess.WSCEntities)">
+            <summary>
+            can't be used
+            </summary>
+            <param name="paymentTransactionId"></param>
+            <param name="db"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.RechargeAccountBalance.RechargeAccountBalance.GetSpendinglimit(System.String,System.Int32,System.Int32@)">
+            <summary>
+            Get Spending limit
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="regId"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.RechargeAccountBalance.RechargeAccountBalance.SetSpendinglimit(System.String,System.Int32,System.Int32,System.Int32@)">
+            <summary>
+            Set Spending limit
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="spendLimitValue"></param>
+            <param name="RegId"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.RechargeAccountBalance.RechargeAccountBalance.UpdateserviceAndConfirmDelivery(System.Int32,LP.WSC.DataAccess.WSCEntities,System.Int32)">
+            <summary>
+            Update Service And Confirm Payment Transaction Delivery(log table)
+            </summary>
+            <param name="paymentTransactionId"></param>
+            <param name="db"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.RechargeAccountBalance.RechargeAccountBalance.UpdateServiceAndConfirmDeliveryOnlinePayment(System.Int32,LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ServiceStatus)">
+            <summary>
+            Update Service And Confirm Delivery Online Payment
+            </summary>
+            <param name="paymentTransactionId"></param>
+            <param name="status"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.RechargeAccountBalance.RechargeAccountBalance.IsEligibleSpendinglimit(System.String,System.Int32)">
+            <summary>
+            To Make sure the money is enough to buy the plan
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="limit"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.RechargeAccountBalance.RechargeAccountBalance.GetPackagesPricing(System.Collections.Generic.List{System.Int32})">
+            <summary>
+            Get Packages Pricing
+            </summary>
+            <param name="planId"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>
