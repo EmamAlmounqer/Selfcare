@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.Boosters.API</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.Boosters.API.Booster.GetBoosters(System.String,System.String,System.Int32,System.Int32@)">
+            <summary>
+            Get Boosters
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="serviceType"></param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.Boosters.API.Booster.GetBoosterByIDs(System.String,System.Int32,LP.WSC.Core.General.ResponseCode@)">
+            <summary>
+            GetBoosterByID
+            </summary>
+            <param name="planIds">list of plan IDs separated by commas</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.Boosters.API.Booster.GetRecommendedBooster(System.String,System.Int32,System.String,System.Int32@)">
+            <summary>
+            Get Recommended Booster
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="regId"></param>
+            <param name="serviceTypes"></param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.Boosters.API.Booster.SubscribeBooster(System.String,System.String,System.Int32,System.String,LP.WSC.Core.POPlanServices.ResultCode@,System.Int32@)">
+            <summary>
+            Subscribe Booster
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="planID"></param>
+            <param name="regId"></param>
+            <param name="email"></param>
+            <param name="result"></param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.Boosters.API.Booster.ServiceTypesLowBalanceLevels(System.String,System.Int32,System.Int32@)">
+            <summary>
+            Service Types Low Balance Levels
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="regId"></param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.Boosters.API.Booster.GetUpSellingBooster(System.String,System.Int32,System.Int32@)">
+            <summary>
+            Get up-selling booster
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="serviceType"></param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.Boosters.API.Booster.ConverterByUnit(LP.WSC.Core.POPlanServices.eMeasurementUnit,System.Double)">
+            <summary>
+            Converter By Unit return (Type,Size)
+            </summary>         
+            <param name="unit"></param>
+            <param name="size"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

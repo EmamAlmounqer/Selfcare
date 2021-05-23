@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.CheckEmail.API</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.CheckEmail.API.Controllers.CheckEmailController.Email(System.String)">
+            <summary>
+            to verify email address
+            </summary>
+            <param name="email">email address</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

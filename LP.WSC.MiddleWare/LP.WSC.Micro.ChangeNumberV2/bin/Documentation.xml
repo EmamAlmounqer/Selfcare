@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.ChangeNumberV2</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.ChangeNumberV2.ChangeNumber._ChangeNumber(System.String,System.String,System.Int32,System.String,System.Int32@)">
+            <summary>
+            change number
+            </summary>
+            <param name="oldnumber"></param>
+            <param name="newnumber">new number status resvtion 10</param>
+            <param name="regID"></param>
+            <param name="Email"></param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ChangeNumberV2.ChangeNumber.UpdateserviceAndConfirmDelivery(System.Int32,LP.WSC.DataAccess.WSCEntities)">
+            <summary>
+            Updateservice And Confirm Delivery
+            </summary>
+            <param name="PaymentTransactionId"></param>
+            <param name="db"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ChangeNumberV2.ChangeNumber.notifyChangeNumber(LP.WSC.DataAccess.Booked_Numbers,LP.WSC.DataAccess.Booked_Numbers,LP.WSC.DataAccess.WSCEntities,System.String)">
+            <summary>
+            ingration with cas system
+            </summary>
+            <param name="OldNumber"></param>
+            <param name="NewNumber"></param>
+            <param name="db"></param>
+            <param name="Email"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ChangeNumberV2.ChangeNumber.MNPChangeNumber(System.String,System.String,System.Int32,LP.WSC.Micro.DataContract.ChangeNumber.Signature,System.Int32,System.Int32@)">
+            <summary>
+            MNP Change Number can be use after comlet actvtion
+            </summary>
+            <param name="oldnumber"></param>
+            <param name="ExternalNumber">number from du or etsalat </param>
+            <param name="Operator"> du or etsailat</param>
+            <param name="Signature"></param>
+            <param name="RegId"></param>
+            <param name="Code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ChangeNumberV2.ChangeNumber.IsCustomerAllowedToChangeNumber(System.String,System.Int32,System.Int32@)">
+            <summary>
+            Is Customer Allowed To ChangeNumber
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="regId"></param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ChangeNumberV2.ChangeNumber.ChangeNumberOnlinePayment(System.String,System.String,System.String,System.Int32,System.String,System.Int32@)">
+            <summary>
+            Change Number OnlinePayment
+            </summary>
+            <param name="oldMSISDN"></param>
+            <param name="newMSISDN"></param>
+            <param name="CVV"></param>
+            <param name="regID"></param>
+            <param name="Email"></param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ChangeNumberV2.ChangeNumber.ConfirmChangeNumberOnlinePaymentCallBack(System.Int32,System.String,LP.WSC.Core.Utilites.ePaymentStatus,System.Int32@)">
+            <summary>
+            CallBack from ESB
+            </summary>
+            <param name="PaymentTransactionId"></param>
+            <param name="orderId"></param>
+            <param name="status"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

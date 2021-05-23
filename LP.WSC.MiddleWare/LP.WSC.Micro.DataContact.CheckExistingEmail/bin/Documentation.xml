@@ -1,0 +1,118 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.DataContact.ExternalApis</name>
+    </assembly>
+    <members>
+        <member name="T:LP.WSC.Micro.DataContact.ExternalApis.GetRegistrationInfoResponse">
+            <summary>
+            Get registration info
+            </summary>
+        </member>
+        <member name="P:LP.WSC.Micro.DataContact.ExternalApis.GetRegistrationInfoResponse.Email">
+            <summary>
+            Registration email
+            </summary>
+        </member>
+        <member name="P:LP.WSC.Micro.DataContact.ExternalApis.GetRegistrationInfoResponse.RegisterDate">
+            <summary>
+            Register date
+            </summary>
+        </member>
+        <member name="P:LP.WSC.Micro.DataContact.ExternalApis.GetRegistrationInfoResponse.CurrentReservedPhone">
+            <summary>
+            Current reserved phone number
+            </summary>
+        </member>
+        <member name="P:LP.WSC.Micro.DataContact.ExternalApis.GetRegistrationInfoResponse.IsCurrentPhoneIsActivated">
+            <summary>
+            Is current reserved phone already activated
+            </summary>
+        </member>
+        <member name="T:LP.WSC.Micro.DataContact.ExternalApis.GetNumberInfoResponse">
+            <summary>
+            Get number info
+            </summary>
+        </member>
+        <member name="P:LP.WSC.Micro.DataContact.ExternalApis.GetNumberInfoResponse.Phone">
+            <summary>
+            Phone number
+            </summary>
+        </member>
+        <member name="P:LP.WSC.Micro.DataContact.ExternalApis.GetNumberInfoResponse.VanityLevel">
+            <summary>
+            Vanity level
+            </summary>
+        </member>
+        <member name="P:LP.WSC.Micro.DataContact.ExternalApis.GetNumberInfoResponse.IsAvailableForReservation">
+            <summary>
+            Is current phone number available for reservation
+            </summary>
+        </member>
+        <member name="T:LP.WSC.Micro.DataContact.ExternalApis.ReserveNumberResponse">
+            <summary>
+            Reservation special number for customer result
+            </summary>
+        </member>
+        <member name="T:LP.WSC.Micro.DataContact.ExternalApis.Services">
+            <summary>
+            ///////////////////////
+            </summary>
+        </member>
+        <member name="M:LP.WSC.Micro.DataContact.ExternalApis.ISCSupportService.GetRegistrationInfo(System.String)">
+            <summary>
+            Get registration info
+            If registration is not exist - register
+            </summary>
+            <param name="email">Email</param>
+            <returns>Registered customer info</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.DataContact.ExternalApis.ISCSupportService.GetNumberInfo(System.String)">
+            <summary>
+            Get number info
+            </summary>
+            <param name="msisdn">Phone number</param>
+            <returns>Phone number info</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.DataContact.ExternalApis.ISCSupportService.ReserveNumber(System.String,System.String,System.Int32)">
+            <summary>
+            Reserve special number for customer
+            </summary>
+            <param name="email">Email</param>
+            <param name="msisdn">Phone number</param>
+            <param name="vanityLevel">Vanity level</param>
+            <returns>Reservation response</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.DataContact.ExternalApis.ISCExternalApis.GetRegistrationInfo(System.String)">
+            <summary>
+            Get registration info
+            If registration is not exist - register
+            </summary>
+            <param name="email">Email</param>
+            <returns>Registered customer info</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.DataContact.ExternalApis.ISCExternalApis.GetNumberInfo(System.String)">
+            <summary>
+            Get number info
+            </summary>
+            <param name="msisdn">Phone number</param>
+            <returns>Phone number info</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.DataContact.ExternalApis.ISCExternalApis.ReserveNumber(System.String,System.String,System.Int32)">
+            <summary>
+            Reserve special number for customer
+            </summary>
+            <param name="email">Email</param>
+            <param name="msisdn">Phone number</param>
+            <param name="vanityLevel">Vanity level</param>
+            <returns>Reservation response</returns>
+        </member>
+        <member name="M:LP.WSC.Micro.DataContact.ExternalApis.ISCExternalApis.IsAccountRecovery(System.String)">
+            <summary>
+            to retrieve the customer platform (Android, iOS)
+            </summary>
+            <param name="email">email address</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

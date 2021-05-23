@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.ChangePlans</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.ChangePlans.ChangePlans.ChangePlan(System.String,System.String,System.Int32,LP.WSC.Micro.ChangePlans.PlanServices.ResultCode@,System.Int32@)">
+            <summary>
+            ChangePlan
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="newID"></param>
+            <param name="regID"></param>
+            <param name="result"></param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ChangePlans.ChangePlans.isEligibleChangePlan(System.Int32,System.String,System.String)">
+            <summary>
+            is Eligible ChangePlan
+            </summary>
+            <param name="CreditID"></param>
+            <param name="planId"></param>
+            <param name="MSISDN"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ChangePlans.ChangePlans.GetPackagesPricing">
+            <summary>
+            Get Packages Pricing
+            </summary>
+            <returns></returns>
+        </member>
+    </members>
+</doc>
