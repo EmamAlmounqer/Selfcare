@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.Termination.API</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.Termination.API.Termination.TerminationAccount(System.Int32,System.Int32@)">
+            <summary>
+            Termination Account immediately
+            </summary>
+            <param name="regId"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.Termination.API.Termination.TerminationReason(System.String,System.String,System.Int32@)">
+            <summary>
+            Termination Reason
+            </summary>
+            <param name="email"></param>
+            <param name="reason"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.Termination.API.Termination.ScheduleAccountTermination(System.Int32,System.Int32@)">
+            <summary>
+            Schedule Account Termination add in ESB 
+            </summary>
+            <param name="regId"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.Termination.API.Termination.CancelTermination(System.Int32,System.Int32@)">
+            <summary>
+            Cancel Schedule Termination
+            </summary>
+            <param name="regId"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.Termination.API.Termination.GetNextPlanRenewal(System.String)">
+            <summary>
+            to get Schedule Account Termination Date
+            </summary>
+            <param name="MSISDN"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.Termination.API.Termination.SuspendCustomerSubscriptions(System.String)">
+            <summary>
+            Apply Customer Plans Schedule Status on Plan Services
+            </summary>
+            <param name="MSISDN"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.Termination.API.Termination.CancelCustomerPlansSuspension(System.String,LP.WSC.Core.Utilites.eScheduledAction)">
+            <summary>
+            Cancle Customer Plans Schedule Status in pan Services
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="eAction"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.Termination.API.Termination.AddToQueue(System.String,System.DateTime)">
+             <summary>
+            Add Schedule Account Termination in ESB
+             </summary>
+             <param name="email"></param>
+             <param name="scheduleDate"></param>
+             <returns></returns>
+        </member>
+    </members>
+</doc>
