@@ -324,7 +324,7 @@ namespace LP.WSC.Micro.Activation.API
                         GetSIMResult.IMSI = usereSimDetails.IMSI;
                         GetSIMResult.IsESIM = usereSimDetails.IsESIM ?? false;
                         GetSIMResult.SimPrice = GetSIMResult.IsESIM ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : 0;
-                        if (userplanIds.SubscriptionTypeIDs == "2,1" || userplanIds.SubscriptionTypeIDs == "1,2")
+                        if (userplanIds ==null || userplanIds.SubscriptionTypeIDs == "2,1" || userplanIds.SubscriptionTypeIDs == "1,2" )
                             GetSIMResult.IsQSA = false;
                         else GetSIMResult.IsQSA = usereSimDetails.IsQSA;
 
