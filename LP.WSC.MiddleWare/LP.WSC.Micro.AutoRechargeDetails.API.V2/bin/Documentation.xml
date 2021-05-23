@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.AutoRechargeDetails.API.v2</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.AutoRechargeDetails.API.v2.AutoRechargeDetails.AutomaticRechargeFromCard(System.String,System.Int32@)">
+            <summary>
+            Get Auto Recharge Details
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="regId"></param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>
