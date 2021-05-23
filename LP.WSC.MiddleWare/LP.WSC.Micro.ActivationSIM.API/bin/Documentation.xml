@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.ActivationSIM.API</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.ActivationSIM.API.Activation_SIM.ActivationSIM(System.String,System.String,LP.WSC.Core.General.ResponseCode@)">
+            <summary>
+            Activation SIM 
+            </summary>
+            <param name="bookingcode"> booking number</param>
+            <param name="simNumber"> kit number</param>
+            <param name="responseCode"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ActivationSIM.API.Activation_SIM.DeActivate(System.String,System.String,System.String,System.Int32,System.Int32@)">
+            <summary>
+            lost SIM
+            </summary>
+            <param name="MSISDN"></param>
+            <param name="reason"></param>
+            <param name="email"></param>
+            <param name="regId"></param>
+            <param name="code"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ActivationSIM.API.Activation_SIM.IsActivated(System.String,System.Int32)">
+            <summary>
+            check if the sim Activated after delivery
+            </summary>
+            <param name="bookingcode"></param>
+            <param name="regId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.ActivationSIM.API.Activation_SIM.GetPostSignupProcessingStatus(System.Int32)">
+            <summary>
+            Get Post Signup Processing Status
+            </summary>
+            <param name="regId"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>
