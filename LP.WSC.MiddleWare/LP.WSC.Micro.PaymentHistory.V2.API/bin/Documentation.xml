@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.PaymentHistory.V2.API</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.PaymentHistory.V2.API.Controllers.PaymentHistoryV2Controller.Transactions(System.String,System.String,System.String)">
+            <summary>
+             to get payment transactions history
+            </summary>
+            <param name="fromDate">form date</param>
+            <param name="toDate">to date</param>
+            <param name="MSISDN">phone number</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.PaymentHistory.V2.API.Controllers.PaymentHistoryV2Controller.PaymentHistoryPDF(System.String,System.String,System.String)">
+            <summary>
+            to get the transactions that affect the spending limit
+            </summary>
+            <param name="fromDate">from date</param>
+            <param name="toDate">to date</param>
+            <param name="MSISDN">phone number</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.PaymentHistory.V2.API.PaymentHistory.GetSpendingTransactions(System.String,System.String,System.String)">
+            <summary>
+            to get the transactions that affect the spending limit
+            </summary>
+            <param name="fromDate">form date</param>
+            <param name="toDate">to date</param>
+            <param name="MSISDN">phone number</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.PaymentHistory.V2.API.PaymentHistory._PaymentHistory(System.Collections.Generic.List{System.Int32},System.String,System.DateTime,System.DateTime)">
+            <summary>
+            to get payment transactions 
+            </summary>
+            <param name="creditCardIDs">list of credit cards for specific user</param>
+            <param name="fromDate">from date</param>
+            <param name="toDate">to date</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>
