@@ -64,10 +64,10 @@
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Owin">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (6)\New folder (2)\LP.WSC.Documentation\bin\Microsoft.Owin.dll</HintPath>
+      <HintPath>..\..\LP.WSC.Micro.CheckExistingEmail\bin\Microsoft.Owin.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Owin.Security">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (6)\New folder (2)\LP.WSC.Documentation\bin\Microsoft.Owin.Security.dll</HintPath>
+      <HintPath>..\..\LP.WSC.Micro.CheckExistingEmail\bin\Microsoft.Owin.Security.dll</HintPath>
     </Reference>
     <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
       <HintPath>..\LP.WSC.Micro.GetPreDefinedBundle.V2.API\bin\Swashbuckle.Core.dll</HintPath>
