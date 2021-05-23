@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.GetUsageHistory.API</name>
+    </assembly>
+    <members>
+        <member name="F:LP.WSC.Micro.GetUsageHistory.V2.API.Controllers.GetUsageHistoryController.UsageSummaryPath_Pdf">
+            <summary>
+            to get the Summary for usage history
+            </summary>
+            <param name="planTypes">type of plan not used any more</param>
+            <param name="MSISDN" > phone number</param>
+            <param name="filterId">to specify the duration of data</param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.GetUsageHistory.V2.API.GetUsageHistory.GetDWHData(LP.WSC.NobillCommunicator.UserAccountHistoryRequest)">
+            <summary>
+            Get data from data warehouse
+            </summary>
+            <param name="request">object specify the data needed from data warehouse</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>
