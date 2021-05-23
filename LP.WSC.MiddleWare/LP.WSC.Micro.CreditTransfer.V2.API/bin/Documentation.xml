@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>LP.WSC.Micro.CreditTransfer.V2.API</name>
+    </assembly>
+    <members>
+        <member name="M:LP.WSC.Micro.CreditTransfer.V2.API.Controllers.CreditTransferController.Verification(LP.WSC.Micro.DataContract.CreditTransfer.V2.CreditTransferOTPRequest)">
+            <summary>
+            Validate the credit transfer initial inputs, and send OTP to the customer
+            </summary>
+            <param name="request"></param>
+            <returns></returns>
+        </member>
+        <member name="M:LP.WSC.Micro.CreditTransfer.V2.API.Controllers.CreditTransferController.Transfer(LP.WSC.Micro.DataContract.CreditTransfer.V2.CreditTransferRequest)">
+            <summary>
+            Validate the credit transfer params without sending OTP. Its input is optional, so the passed values would be validated.
+            </summary>
+            <param name="request"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>
