@@ -111,7 +111,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.ServiceModel.Web">
-      <HintPath>..\LP.WSC.Micro.CheckExistingEmail\bin\Microsoft.ServiceModel.Web.dll</HintPath>
+      <HintPath>..\External\Dlls\Microsoft.ServiceModel.Web.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
@@ -134,7 +134,7 @@
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.IdentityModel.Tokens.Jwt">
-      <HintPath>..\LP.WSC.Micro.NBO.AvailableNumbers.API\obj\Release\Package\PackageTmp\bin\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+      <HintPath>..\External\Dlls\System.IdentityModel.Tokens.Jwt.dll</HintPath>
     </Reference>
     <Reference Include="System.Net.Http.Formatting, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.6\lib\net45\System.Net.Http.Formatting.dll</HintPath>
