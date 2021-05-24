@@ -12,6 +12,9 @@ variables:
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
 
+workspace:
+  clean: all
+  
 steps:
    
 - task: VSBuild@1
@@ -21,7 +24,6 @@ steps:
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
     
-
 - task: VSTest@2
   inputs:
     platform: '$(buildPlatform)'
