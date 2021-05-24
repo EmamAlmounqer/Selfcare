@@ -305,3 +305,4 @@ C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.De
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.Unity.dll
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.ServiceLocation.dll
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.Unity.Interception.dll
+C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\ASPSnippets.GoogleAPI.dll
