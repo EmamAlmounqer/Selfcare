@@ -44,9 +44,6 @@
     <OutputPath>bin\KSA_PreProd\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="LP.WSC.Core">
-      <HintPath>..\LP.WSC.Micro.RegisterDevice.API\bin\LP.WSC.Core.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Runtime.Serialization" />
@@ -61,6 +58,12 @@
     <Compile Include="InboxDataContract.cs" />
     <Compile Include="NotificationData_DataContract.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
+      <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
+      <Name>LP.WSC.Core</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
