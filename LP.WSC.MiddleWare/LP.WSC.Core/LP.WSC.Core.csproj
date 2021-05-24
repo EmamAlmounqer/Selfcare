@@ -86,10 +86,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="aspsnippets.facebookapi">
-      <HintPath>bin\Debug\aspsnippets.facebookapi.dll</HintPath>
+      <HintPath>..\External\Dlls\aspsnippets.facebookapi.dll</HintPath>
     </Reference>
     <Reference Include="ASPSnippets.GoogleAPI">
-      <HintPath>bin\Debug\ASPSnippets.GoogleAPI.dll</HintPath>
+      <HintPath>..\External\Dlls\ASPSnippets.GoogleAPI.dll</HintPath>
     </Reference>
     <Reference Include="BasicAuthenticationUsingWCF">
       <HintPath>..\LP.WSC.Micro.CheckExistingEmail\bin\BasicAuthenticationUsingWCF.dll</HintPath>
