@@ -12,9 +12,6 @@ variables:
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
 
-workspace:
-  clean: all
-  
 steps:
    
 - task: VSBuild@1
