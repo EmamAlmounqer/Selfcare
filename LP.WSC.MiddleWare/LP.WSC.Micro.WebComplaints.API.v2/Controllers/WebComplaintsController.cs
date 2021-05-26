@@ -38,9 +38,9 @@ namespace LP.WSC.Micro.WebComplaints.API.v2.Controllers
                 {
                     using (WebComplaintsOperation opration = new WebComplaintsOperation())
                     {
-                        returnParam = opration.GetCategoires(MSISDN, out ListResult);
+                        returnParam = opration.GetCategoires(out ListResult);
                         outParam.Add("ListResult", ListResult);
-                        audit.NotifyOutputParameters(outParam, "", "GetCategoiresV2");
+                        audit.NotifyOutputParameters(outParam, "", "GetCategoires");
                         //returnParam = new List<CategoiresResponse>()
                         //{
                         //    new CategoiresResponse()

@@ -17,12 +17,9 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
     public class WebComplaintsOperation : OperationBase
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
-        private string TestOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string DummyPhoneNumberForFrindiNumbers = ConfigurationManager.AppSettings["DummyPhoneNumberForFrindiNumbers"].ToString();
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
-        private bool ISKSA = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ISKSA"]);
-        private bool ISOman = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ISOman"]);
         public booleanResult CheckCustomerWithOTP(string MSISDN)
         {
             booleanResult Results = new booleanResult();
@@ -80,9 +77,9 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
             WSCEntities db = new WSCEntities();
             if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == MSISDN && p.Code == OTP && p.Status == 1);
-            if (ExistVerification != null || OTP== TestOTP)
+            if (ExistVerification != null)
             {
-                if (ExistVerification.ExpiryDate > DateTime.Now || OTP==TestOTP)
+                if (ExistVerification.ExpiryDate > DateTime.Now)
                 {
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Results;
@@ -114,7 +111,7 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
                 if (ExistVerification.ExpiryDate > DateTime.Now)
                 {
                     //--------------Check If the number is Virgin Or FRINDI-------------------------------------------------------------------------------/
-                    subscriptionType = string.Empty;
+                    subscriptionType=string.Empty;
                     string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(PhoneNo, out subscriptionType);
                     if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                     {
@@ -122,16 +119,16 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
                         if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                         {
 
-
+                            
                             ContactPhone = PhoneNo;
                             PhoneNo = DummyPhoneNumberForFrindiNumbers;
-                            Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description + "," + " " + "ContactPhone" + " " + ":" + " " + ContactPhone;
+                            Summary = "Summary" + " " + ":" + " "+ Summary + ","+" " + "Description" +" "+ ":" +" " + Description + "," +" "+ "ContactPhone" +" " +":" +" " + ContactPhone;
 
                         }
                         else
                         {
 
-                            Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description;
+                            Summary = "Summary" +" "+ ":"+" " + Summary + "," +" "+ "Description" +" "+ ":"+" " + Description;
                         }
                     }
                     else
@@ -211,35 +208,14 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
 
         }
 
-        public List<CategoiresResponse> GetCategoires(string MSISDN, out ResponseResult ListResult)
+        public List<CategoiresResponse> GetCategoires(out ResponseResult ListResult)
         {
             List<CategoiresResponse> listofmainCategoires = new List<CategoiresResponse>();
             List<SubCategory> listofsubCategory = new List<SubCategory>();
             CategoiresResponse mainCategoires = new CategoiresResponse();
             SubCategory subCategory = new SubCategory();
-            int Brand = 0;
-            string subscriptionType = string.Empty;
-            string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
-            if (!string.IsNullOrWhiteSpace(NobillAccountNo))
-            {
-                //Validate the subscription type before proceed with registrtion
-                if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
-                {
-                    Brand = (int)eBrand.FA;
-                }
-                else
-                {
-                    Brand = (int)eBrand.VM;
-                }
 
-            }
-            else
-            {
-                ListResult = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                return listofmainCategoires;
-            }
-            
-            List<TicketCategories> GetTicketLookups = CRMWrapper.GetTicketLookups(Brand);
+            List<TicketCategories> GetTicketLookups = CRMWrapper.GetTicketLookups();
 
             if (GetTicketLookups.Count > 0)
             {

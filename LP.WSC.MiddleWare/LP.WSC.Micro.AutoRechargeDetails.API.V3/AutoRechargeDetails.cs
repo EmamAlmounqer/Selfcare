@@ -1413,7 +1413,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     {
                                         Value = PromotionDenomination.Value ?? 0,
                                         BonusPercentage = 0,
-                                        WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
+                                        WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance??0 //<= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
                                     };
 
                             Results.DenominationsAutoTopUp.Add(AutoTopUpListDenomination);
@@ -1424,7 +1424,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             {
                                 Value = PromotionDenomination.Value ?? 0,
                                 BonusPercentage = 0,
-                                WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance <= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
+                                WalletTopupTriggerValue = PromotionDenomination.MinimumThresholdBalance??0 //<= PromotionDenomination.Value ? Convert.ToDecimal(PromotionDenomination.MinimumThresholdBalance) : 0
                             };
 
                         Results.DenominationsTopUp.Add(OneOffDenomination);

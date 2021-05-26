@@ -55,6 +55,33 @@ namespace LP.WSC.Micro.DataContract.InAppChat
 
     [Serializable]
     [DataContract]
+    public class RequestAgentAvailabilityResponse : ReturnResponse
+    {
+        [DataMember]
+        public int time { get; set; }
+        [DataMember]
+        public int wt { get; set; }
+        [DataMember]
+        public int calls { get; set; }
+        [DataMember]
+        public int wcalls { get; set; }
+        [DataMember]
+        public int pos { get; set; }
+        [DataMember]
+        public int wpos { get; set; }
+        [DataMember]
+        public decimal aqt { get; set; }
+        [DataMember]
+        public decimal ewt { get; set; }
+        [DataMember]
+        public int hit { get; set; }
+
+
+        
+    }
+
+    [Serializable]
+    [DataContract]
     public class Message
     {
         [DataMember]

@@ -33,19 +33,20 @@ namespace LP.WSC.Micro.RechargeByVoucher.api.v2.Controllers
                 {
                     using (RechargeByVoucherOperation rechargeByVoucherOperation = new RechargeByVoucherOperation())
                     {
+
                         RechargeByVoucherResponseResponse = rechargeByVoucherOperation.RechargeByVoucher(voucherCode, MSISDN);
                         outParam.Add("RechargeByVoucherResponseResponse", RechargeByVoucherResponseResponse);
-                    audit.NotifyOutputParameters(outParam, "", "RechargeByVoucherV2");
-                    RechargeByVoucherResponseResponse.Wallet = null;
-                    RechargeByVoucherResponseResponse.Plan = new PlanObj()
-                    {
-                        Value = 12000000,
-                        Type = "DATA",
-                        ValidityInDays = -1,
-                        Unit = "GB",
-                        ExpiryDate=null
-                    };
-                    RechargeByVoucherResponseResponse.Response.Code = 8;
+                        audit.NotifyOutputParameters(outParam, "", "RechargeByVoucherV2");
+                        //RechargeByVoucherResponseResponse.Wallet = null;
+                        //RechargeByVoucherResponseResponse.Plan = new PlanObj()
+                        //{
+                        //    Value = 12000000,
+                        //    Type = "DATA",
+                        //    ValidityInDays = -1,
+                        //    Unit = "GB",
+                        //    ExpiryDate=null
+                        //};
+                        //RechargeByVoucherResponseResponse.Response.Code = 8;
 
                     }
 
