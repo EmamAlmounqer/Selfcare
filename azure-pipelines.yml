@@ -12,9 +12,16 @@ variables:
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
 
+resources:
+  repositories:
+  - repository: selfcare
+    type: bitbucket
+    endpoint: Bitbucket - alhassana
+    name: virginmobiledf/selfcare
+
 steps:
-   
-- checkout: self
+
+- checkout: selfcare
   clean: true
   fetchDepth: 1
   submodules: true
