@@ -1,6 +1,5 @@
 # ASP.NET
 
-
 trigger:
 - Sprint47
 
@@ -12,9 +11,11 @@ variables:
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
 
+
+
 steps:
 
-- checkout: selfcare
+- checkout: virginmobiledf/selfcare
   clean: true
   fetchDepth: 1
   submodules: true
