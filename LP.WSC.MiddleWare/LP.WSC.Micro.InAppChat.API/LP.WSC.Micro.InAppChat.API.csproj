@@ -65,107 +65,107 @@
       <HintPath>..\packages\Genesys.Extensions.Portable.4.18.5.200141\lib\net46\Genesys.Extras.Portable.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Core">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Core.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Core.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.ApplicationBlocks.Commons">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.ApplicationBlocks.Commons.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.ApplicationBlocks.Commons.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.ApplicationBlocks.Commons.Broker">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.ApplicationBlocks.Commons.Broker.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.ApplicationBlocks.Commons.Broker.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.ApplicationBlocks.Commons.Protocols">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.ApplicationBlocks.Commons.Protocols.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.ApplicationBlocks.Commons.Protocols.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.ApplicationBlocks.ConfigurationObjectModel">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.ApplicationBlocks.ConfigurationObjectModel.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.ApplicationBlocks.ConfigurationObjectModel.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.ApplicationBlocks.WarmStandby">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.ApplicationBlocks.WarmStandby.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.ApplicationBlocks.WarmStandby.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.AppTemplate">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.AppTemplate.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.AppTemplate.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.Commons">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.Commons.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.Commons.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.Commons.Collections">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.Commons.Collections.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.Commons.Collections.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.Commons.Collections.Binding">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.Commons.Collections.Binding.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.Commons.Collections.Binding.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.Commons.Connection">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.Commons.Connection.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.Commons.Connection.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.Commons.Protocols">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.Commons.Protocols.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.Commons.Protocols.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.Configuration.Protocols">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.Configuration.Protocols.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.Configuration.Protocols.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.Contacts.Protocols">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.Contacts.Protocols.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.Contacts.Protocols.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.Json">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.Json.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.Json.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.Logging">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.Logging.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.Logging.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.Management.Protocols">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.Management.Protocols.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.Management.Protocols.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.OpenMedia.Protocols">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.OpenMedia.Protocols.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.OpenMedia.Protocols.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.Outbound.Protocols">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.Outbound.Protocols.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.Outbound.Protocols.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.Reporting.Protocols">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.Reporting.Protocols.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.Reporting.Protocols.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.Routing.Protocols">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.Routing.Protocols.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.Routing.Protocols.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.Voice.Protocols">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.Voice.Protocols.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.Voice.Protocols.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.WebMedia.Protocols">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.WebMedia.Protocols.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.WebMedia.Protocols.dll</HintPath>
     </Reference>
     <Reference Include="Genesyslab.Platform.WebMedia.Protocols.EspEmail">
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Genesyslab.Platform.WebMedia.Protocols.EspEmail.dll</HintPath>
+      <HintPath>..\External\Dlls\Genesyslab.Platform.WebMedia.Protocols.EspEmail.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.AI.Web, Version=2.7.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Microsoft.AI.Web.dll</HintPath>
+      <HintPath>..\External\Dlls\Microsoft.AI.Web.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.ApplicationInsights, Version=2.7.2.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\Microsoft.ApplicationInsights.dll</HintPath>
+      <HintPath>..\External\Dlls\Microsoft.ApplicationInsights.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.11.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="RestSharp">
-      <HintPath>..\LP.WSC.Micro.Activation.API\bin\RestSharp.dll</HintPath>
+      <HintPath>..\External\Dlls\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="ServiceStack.Common, Version=3.9.9.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\ServiceStack.Common.dll</HintPath>
+      <HintPath>..\External\Dlls\ServiceStack.Common.dll</HintPath>
     </Reference>
     <Reference Include="ServiceStack.Interfaces, Version=3.9.9.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\ServiceStack.Interfaces.dll</HintPath>
+      <HintPath>..\External\Dlls\ServiceStack.Interfaces.dll</HintPath>
     </Reference>
     <Reference Include="ServiceStack.Redis, Version=3.9.11.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\ServiceStack.Redis.dll</HintPath>
+      <HintPath>..\External\Dlls\ServiceStack.Redis.dll</HintPath>
     </Reference>
     <Reference Include="ServiceStack.Text, Version=3.9.11.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Users\LP-AlhassanAR\Downloads\New folder (2)\LP.WSC.Micro.InAppChat.API\bin\ServiceStack.Text.dll</HintPath>
+      <HintPath>..\External\Dlls\ServiceStack.Text.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
@@ -179,7 +179,7 @@
     <Reference Include="System.Net" />
     <Reference Include="System.Net.Http.Formatting, Version=5.2.7.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\LP.WSC.Micro.Login.API\bin\System.Net.Http.Formatting.dll</HintPath>
+      <HintPath>..\External\Dlls\System.Net.Http.Formatting.dll</HintPath>
     </Reference>
     <Reference Include="System.Numerics" />
     <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
@@ -197,7 +197,7 @@
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Web.Http, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>D:\DLL's\New folder (3)\New folder (2)\System.Web.Http.dll</HintPath>
+      <HintPath>..\External\Dlls\System.Web.Http.dll</HintPath>
     </Reference>
     <Reference Include="System.Web.Http.WebHost">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.6\lib\net45\System.Web.Http.WebHost.dll</HintPath>

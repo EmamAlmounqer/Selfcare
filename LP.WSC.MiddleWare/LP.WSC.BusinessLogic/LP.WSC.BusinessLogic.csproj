@@ -37,7 +37,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="BasicAuthenticationUsingWCF">
-      <HintPath>..\External\BasicAuthenticationUsingWCF.dll</HintPath>
+      <HintPath>..\External\Dlls\BasicAuthenticationUsingWCF.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
@@ -48,17 +48,17 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="MailChimp">
-      <HintPath>..\External\MailChimp.dll</HintPath>
+      <HintPath>..\External\Dlls\MailChimp.dll</HintPath>
     </Reference>
     <Reference Include="MailChimpHelper">
-      <HintPath>..\External\MailChimpHelper.dll</HintPath>
+      <HintPath>..\External\Dlls\MailChimpHelper.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.JScript" />
     <Reference Include="Microsoft.ServiceModel.Web">
-      <HintPath>..\External\Microsoft.ServiceModel.Web.dll</HintPath>
+      <HintPath>..\External\Dlls\Microsoft.ServiceModel.Web.dll</HintPath>
     </Reference>
     <Reference Include="ServiceStack.Text">
-      <HintPath>..\External\ServiceStack.Text.dll</HintPath>
+      <HintPath>..\External\Dlls\ServiceStack.Text.dll</HintPath>
     </Reference>
     <Reference Include="SocialMediaProxy">
       <HintPath>..\SocialMediaProxy\SocialMediaProxy\bin\Debug\SocialMediaProxy.dll</HintPath>
