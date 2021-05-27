@@ -122,9 +122,6 @@
       <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="LP.Core.Utilities">
-      <HintPath>..\2.CoreModules\Utilities\bin\Debug\LP.Core.Utilities.dll</HintPath>
-    </Reference>
     <Reference Include="MailChimp, Version=1.1.65.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\External\Dlls\MailChimp.dll</HintPath>
@@ -186,6 +183,10 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\2.CoreModules\Utilities\LP.Core.Utilities.csproj">
+      <Project>{9c09dca5-682f-4dd2-a18a-9d8daf98a76c}</Project>
+      <Name>LP.Core.Utilities</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
