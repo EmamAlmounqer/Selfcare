@@ -105,7 +105,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API.Controllers
 
         [Route("Details")]
         [HttpGet]
-        public UsageHistoryDetailsResponse Details(string planTypes, string MSISDN, int filterId)
+        public UsageHistoryDetailsResponse Details(string planTypes, string MSISDN, int filterId )  
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "planTypes", planTypes }, { "MSISDN", MSISDN }, { "filterId", filterId }, };
