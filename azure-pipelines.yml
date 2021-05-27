@@ -17,6 +17,7 @@ steps:
 - checkout: self
   clean: true
   fetchDepth: 1
+  submodules: true
 
 - task: VSBuild@1
   inputs:
