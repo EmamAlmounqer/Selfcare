@@ -12,13 +12,7 @@ variables:
   buildConfiguration: 'Release'
 
 
-
 steps:
-
-- checkout: self
-  clean: true
-  fetchDepth: 1
-  submodules: true
 
 - task: VSBuild@1
   inputs:
@@ -33,3 +27,8 @@ steps:
     configuration: '$(buildConfiguration)'
 
 - task: PublishBuildArtifacts@1
+
+- checkout: self
+  clean: true
+  fetchDepth: 1
+  submodules: true
