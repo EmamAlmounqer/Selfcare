@@ -1,6 +1,12 @@
 # ASP.NET
 
-
+resources:
+  repositories:
+  - repository: selfcare
+    type: bitbucket
+    endpoint: Bitbucket - alhassana
+    name: virginmobiledf/selfcare
+  
 trigger:
 - Sprint47
 
@@ -12,12 +18,7 @@ variables:
   buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
 
-resources:
-  repositories:
-  - repository: selfcare
-    type: bitbucket
-    endpoint: Bitbucket - alhassana
-    name: virginmobiledf/selfcare
+
 
 steps:
 
