@@ -15,7 +15,7 @@ variables:
 
 steps:
 
-- checkout: virginmobiledf/selfcare
+- checkout: self
   clean: true
   fetchDepth: 1
   submodules: true
