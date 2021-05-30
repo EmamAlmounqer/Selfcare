@@ -15,7 +15,7 @@ steps:
 
 - task: VSBuild@1
   inputs:
-    solution: '$(projectDirectory)\LP.WSC.MiddleWare\LP.WSC.Micro.CheckEligibility.API\LP.WSC.Micro.CheckEligibility.API.csproj'
+    solution: 'LP.WSC.MiddleWare\LP.WSC.Micro.CheckEligibility.API\LP.WSC.Micro.CheckEligibility.API.csproj'
     msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)"'
     #platform: 'AnyCPU'
     configuration: '$(buildConfiguration)'
