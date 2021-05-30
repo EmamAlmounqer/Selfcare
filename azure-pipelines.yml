@@ -13,22 +13,12 @@ variables:
 
 steps:
 
-- task: VSBuild@1
+# MSBuild
+# Build with MSBuild
+- task: MSBuild@1
   inputs:
-    solution: 'LP.WSC.MiddleWare\LP.WSC.Micro.CheckEligibility.API\LP.WSC.Micro.CheckEligibility.API.csproj'
-    msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)"'
-    platform: '$(buildPlatform)'
-    configuration: '$(buildConfiguration)'
-    
-- task: VSTest@2
-  inputs:
-    platform: '$(buildPlatform)'
-    configuration: '$(buildConfiguration)'
+    #solution: 'LP.WSC.MiddleWare\LP.WSC.Micro.CheckEligibility.API\LP.WSC.Micro.CheckEligibility.API.csproj' 
+    #msbuildLocationMethod: 'version'
+    #msbuildVersion: 'latest'
 
 - task: PublishBuildArtifacts@1
-
-- task: PublishPipelineArtifact@1
-  inputs:
-    targetPath: $(System.DefaultWorkingDirectory)/bin/WebApp
-    artifactName: WebApp
-
