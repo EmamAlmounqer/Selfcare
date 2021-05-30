@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -462,5 +463,93 @@ namespace LP.WSC.Core.CRMIntegration
     {
         public string ContactID { get; set; }
     }
+
+    public class AddTicketResponse
+    {
+        public string ErrorCode { get; set; }
+        public string ErrorMessage { get; set; }
+        public string ResultValue { get; set; }
+
+    }
+
+
+
+    //public class TicketCategory
+    //{
+    //    public int ID { get; set; }
+    //    public string Name { get; set; }
+    //    public List<TicketSubCategories> TicketSubCategories { get; set; }
+    //}
+
+    //public class TicketSubCategories
+    //{
+    //    public int ID { get; set; }
+    //    public string Name { get; set; }
+    //}
+    //public class Rootobject
+    //{
+    //    public List<TicketCategoryResponse> Property1 { get; set; }
+    //}
+
+    //public class TicketCategoryResponse
+    //{
+    //    public Ticketcategory TicketCategory { get; set; }
+    //    public List<Ticketsubcategory> TicketSubCategories { get; set; }
+    //}
+
+
+
+    //public class Ticketcategory
+    //{
+    //    public int ID { get; set; }
+    //    public string Name { get; set; }
+    //}
+
+
+
+    //public class Ticketsubcategory
+    //{
+    //    public int ID { get; set; }
+    //    public string Name { get; set; }
+    //}
+    public class Rootobject
+    {
+        public TicketCategory[] Property1 { get; set; }
+    }
+
+    public class TicketCategoryJson
+    {
+        [JsonProperty("")]
+        public TicketCategory TicketCategory { get; set; }
+    }
+
+    public class TicketCategories
+    {
+        [JsonProperty("TicketCategory")]
+        public TicketCategory TicketCategory { get; set; }
+        [JsonProperty("TicketSubCategories")]
+        public List<Ticketsubcategory> TicketSubCategories { get; set; }
+    }
+    public class Ticketsubcategory
+    {
+        [JsonProperty("ID")]
+        public int ID { get; set; }
+
+        [JsonProperty("Name")]
+        public string Name { get; set; }
+    }
+
+    public class TicketCategory
+    {
+        [JsonProperty("ID")]
+        public int ID { get; set; }
+
+        [JsonProperty("Name")]
+        public string Name { get; set; }
+    }
+
+
+
+
 
 }
