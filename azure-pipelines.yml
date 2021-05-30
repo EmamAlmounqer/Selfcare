@@ -13,22 +13,11 @@ variables:
 
 steps:
 
-- task: NuGetToolInstaller@1
-  inputs:
-    versionSpec: '4.1.0'
-
-- task: NuGetCommand@2
-  inputs:
-     command: 'restore'
-     restoreSolution: '**/*.sln'
-     feedsToUse: 'select'
-     vstsFeed: '0378451c-1df1-4a99-9d63-8df18b692344'
-
 - task: VSBuild@1
   inputs:
-    solution: 'LP.WSC.MiddleWare\LP.WSC.Micro.CheckEligibility.API\LP.WSC.Micro.CheckEligibility.API.csproj'
+    solution: 'Selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.CheckEligibility.API\LP.WSC.Micro.CheckEligibility.API.csproj'
     msbuildArgs: '/p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)"'
-    platform: 'AnyCPU'
+    #platform: 'AnyCPU'
     configuration: '$(buildConfiguration)'
     clean: true
 
