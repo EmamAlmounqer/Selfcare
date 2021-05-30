@@ -53,6 +53,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         private int ImageHeight = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ImageHeight"));
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private bool BlockPaymentAfterDelivery = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["BlockPaymentAfterDelivery"]);
+        private string CRMOnboardingPayment = System.Configuration.ConfigurationManager.AppSettings[" CRMOnboardingPayment"];
+
 
 
         /// <summary>
@@ -340,8 +342,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             {
                                 IsTripCompleted = Client.IsTripCompleted(delivery.CareemBookingID, regId);
                                 tripInfo = Client.GetTripInformation(delivery.CareemBookingID, regId);
-                               
-                             if (!IsTripCompleted && delivery != null && tripInfo != null && tripInfo.status != "CANCELED" && tripInfo.status != "TRIP_ENDED")
+
+                                if (!IsTripCompleted && delivery != null && tripInfo != null && tripInfo.status != "CANCELED" && tripInfo.status != "TRIP_ENDED")
                                 {
 
                                     responseCode = ResponseCode.youcantpaywhilethedeliveryrequestinprogress;
@@ -562,6 +564,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     {
                         responseCode = 0;
+
+
+                        Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
                         return CreditCard;
                     }
                     else if (Convert.ToInt32(paymentresponse.Status) == 20)
@@ -571,6 +577,16 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         CreditCard.Status = "2";
                         db.SaveChanges();
                         responseCode = ResponseCode.WaitingPaymentIdentification;
+                        try
+                        {
+
+                            LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString() + " Payment failure details" + "Waiting Payment Identification.", customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                        }
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(ex, "CRMRegisterCardWithRecharge");
+
+                        };
                         return CreditCard;
                     }
                     else if (Convert.ToInt32(paymentresponse.Status) == 5)
@@ -578,6 +594,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         CreditCard.Response.ErrorMessage = paymentresponse.NCERROR;
                         db.SaveChanges();
                         responseCode = ResponseCode.Thecardisalreadyinuse;
+
+
+                        Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString() + " Payment failure details" + "The card is already in use", customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
                         return CreditCard;
                     }
                     else
@@ -586,6 +606,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         db.SaveChanges();
                         responseCode = ResponseCode.PaymentError;
                         HttpClientContext.Add("ResponseCode", "PaymentError");
+                        Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString() + " Payment failure details" + paymentresponse.NCERROR, customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
                         return CreditCard;
                     }
                 }
@@ -622,7 +643,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         try
                         {
-                            if(servicePayment.ServiceId== (int)Core.Utilites.Services.VerifyCCWithRecharge)
+                            if (servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge)
                             {
                                 RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
                                 rechargeaccountbalance.ConfirmOneTimeRecharge(servicePayment.PaymentTransactionId ?? 0, orderID, ePaymentStatus.COMPLETED, out responseCode);
@@ -717,6 +738,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
                                     Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "Card_No" + " " + cardid.CARDNO, customerjourneystatus = customerjourneystatus_CCregistration, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
                                     Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "CreditCard", customerjourneystatus = customerjourneystatus_PaymentMethod, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
+                                    Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "Amount paid" + servicePayment.Amount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
 
                                     if (user != null)
                                     {
@@ -1068,7 +1092,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     //}
                     //else
                     //{
-                    planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList(), CustomerInfo = new SRECustomerInfo() { MSISDN = bookednumber.BookedNumber, ProductCode = POPlanServices.GetProductCode(regId), Email = email, UID = crmAccountNumber }, paymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard },true, out resultCode);
+                    planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList(), CustomerInfo = new SRECustomerInfo() { MSISDN = bookednumber.BookedNumber, ProductCode = POPlanServices.GetProductCode(regId), Email = email, UID = crmAccountNumber }, paymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard }, true, out resultCode);
                     //}
                 }
             }
@@ -1317,9 +1341,17 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         }
                         CreditCardRegistrationResponse creditcard = paymentgateway.GetCreditCardInfo(credit.CreditID);
                         LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
-                        LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Card_No" + " " + creditcard.CARDNO, customerjourneystatus = customerjourneystatus_CCregistration, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
-                        //LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Card_No" + " " + credicard.CARDNO, customerjourneystatus = customerjourneystatus_CCregistration, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
-                        //LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "CreditCard", customerjourneystatus = customerjourneystatus_PaymentMethod, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                        try
+                        {
+                            LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Card_No" + " " + creditcard.CARDNO, customerjourneystatus = customerjourneystatus_CCregistration, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+
+                            LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                        }
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(ex, "CRMRegisterCardWithRecharge");
+
+                        };
                         responseCode = ResponseCode.Success;
                         CreditCard.OrderID = paymentresponse.OrderId;
                         CreditCard.Note = string.Empty;
@@ -1388,6 +1420,16 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         CreditCard.Status = "2";
                         db.SaveChanges();
                         responseCode = ResponseCode.WaitingPaymentIdentification;
+                        try
+                        {
+                            LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString() + "Payment failure details" + "Waiting Payment Identification.", customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                        }
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(ex, "CRMRegisterCardWithRecharge");
+
+                        };
+
                         return CreditCard;
                     }
                     else if (Convert.ToInt32(paymentresponse.Status) == 5)
@@ -1395,6 +1437,15 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         CreditCard.Response.ErrorMessage = paymentresponse.NCERROR;
                         db.SaveChanges();
                         responseCode = ResponseCode.Thecardisalreadyinuse;
+                        try
+                        {
+                            LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString() + "Payment failure details" + "The card is already in use", customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                        }
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(ex, "CRMRegisterCardWithRecharge");
+
+                        };
                         return CreditCard;
                     }
                     else
@@ -1403,6 +1454,15 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         db.SaveChanges();
                         responseCode = ResponseCode.PaymentError;
                         HttpClientContext.Add("ResponseCode", "PaymentError");
+                        try
+                        {
+                            LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort.ToString() + "Payment failure details" + paymentresponse.NCERROR, customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                        }
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(ex, "CRMRegisterCardWithRecharge");
+
+                        };
                         return CreditCard;
                     }
                     CreditCard.Status = paymentresponse.Status;
@@ -1618,7 +1678,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             decimal paymentAmount = 0;
             bool isPlanPaid = false;
             string plansList = string.Empty;
-            
+
             using (WSCEntities db = new WSCEntities())
             {
                 //-----------------------------block Payment if the customer Ask for delivery 
@@ -1646,7 +1706,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     orderID = null;
                                     statusID = null;
                                     return result;
-                                    
+
                                 }
                             }
                             catch (Exception ex)
@@ -1845,6 +1905,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         statusID = paymentresponse.Status;
 
 
+                        Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.ApplePay.ToString(), customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
                         return result;
 
 
@@ -1874,6 +1936,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         HttpClientContext.Add("ResponseCode", "PaymentError");
                         orderID = null;
                         statusID = null;
+
+                        Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Amount paid" + paymentAmount + "Payment method" + LP.WSC.Core.Utilites.ePaymentTypes.ApplePay.ToString() + " Payment failure details" + paymentresponse.NCERROR, customerjourneystatus = CRMOnboardingPayment, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
+
                         return result;
                     }
                 }

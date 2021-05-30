@@ -40,7 +40,7 @@ namespace LP.WSC.Micro.WebComplaints.API.v2.Controllers
                     {
                         returnParam = opration.GetCategoires(out ListResult);
                         outParam.Add("ListResult", ListResult);
-                        audit.NotifyOutputParameters(outParam, "", "GetCategoires");
+                        audit.NotifyOutputParameters(outParam, "", "GetCategoiresV2");
                         //returnParam = new List<CategoiresResponse>()
                         //{
                         //    new CategoiresResponse()

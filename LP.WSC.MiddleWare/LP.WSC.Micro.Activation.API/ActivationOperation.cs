@@ -19,6 +19,7 @@ using LP.WSC.Core.POPlanServices;
 using Newtonsoft.Json;
 using LP.WSC.Core.Utilites;
 using System.Threading.Tasks;
+using LP.WSC.Core.CRMIntegration;
 
 namespace LP.WSC.Micro.Activation.API
 {
@@ -31,7 +32,7 @@ namespace LP.WSC.Micro.Activation.API
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static double ExpectedExpiryTimeOfAbsherInMin = Convert.ToDouble(ConfigurationManager.AppSettings["ExpectedExpiryTimeOfAbsherInMin"]);
         private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
-
+        private static string CRMSIMType= ConfigurationManager.AppSettings["CRMSIMType"];
         public DataContract.Activations.booleanResult token(string Token, string CreationDate)
         {
             DateTime ExpiryDate = Convert.ToDateTime(CreationDate).ToUniversalTime();
@@ -235,7 +236,7 @@ namespace LP.WSC.Micro.Activation.API
                                         eSimDetails.IsQSA = true;
                                         SIMResult.IsQSA = true;
 
-                                        if(strListOfPlanIds=="1,2" || strListOfPlanIds=="2,1")
+                                        if (strListOfPlanIds == "1,2" || strListOfPlanIds == "2,1")
                                         {
                                             UserPlan.IsPlanPaid = false;
                                             eSimDetails.IsQSA = false;
@@ -324,7 +325,7 @@ namespace LP.WSC.Micro.Activation.API
                         GetSIMResult.IMSI = usereSimDetails.IMSI;
                         GetSIMResult.IsESIM = usereSimDetails.IsESIM ?? false;
                         GetSIMResult.SimPrice = GetSIMResult.IsESIM ? decimal.Parse(ConfigurationManager.AppSettings["ESIMPrice"]) : 0;
-                        if (userplanIds ==null || userplanIds.SubscriptionTypeIDs == "2,1" || userplanIds.SubscriptionTypeIDs == "1,2" )
+                        if (userplanIds == null || userplanIds.SubscriptionTypeIDs == "2,1" || userplanIds.SubscriptionTypeIDs == "1,2")
                             GetSIMResult.IsQSA = false;
                         else GetSIMResult.IsQSA = usereSimDetails.IsQSA;
 
@@ -1591,6 +1592,13 @@ namespace LP.WSC.Micro.Activation.API
                         var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == 3) || (x.ReservationStatus == 1)) && x.BookingExpiryDate >= DateTime.Now);
                         if (BookedNumber != null)
                         {
+                            try
+                            {
+
+                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = UserRegistrationDetails.CustomerID.ToString(), customerjourneystatus = CRMSIMType, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = isESIM ? "eSIM" : "normal SIM" });
+                            }
+                            catch { };
+
                             BookedNumber.ActivationState = 2;
                             db.SaveChanges();
                         }

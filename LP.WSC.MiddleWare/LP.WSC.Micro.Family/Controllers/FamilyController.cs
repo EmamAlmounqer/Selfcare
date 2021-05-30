@@ -84,7 +84,7 @@ namespace LP.WSC.Micro.Family.Controllers
         public ReservationRandomDetailsResponse ReserveRandom(string Email)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> {{ "Email", Email } };
             ReservationRandomDetailsResponse returnParam = new ReservationRandomDetailsResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -173,7 +173,7 @@ namespace LP.WSC.Micro.Family.Controllers
                     {
                         returnParam = opration.Reservation(MSISDN, "en", Email);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "Reservation");
+                        audit.NotifyOutputParameters(outParam, "", "FamilyReservation");
                         //   // return returnParam;
                         ////   var statusCode = returnParam == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
                         //   return SendResponse(returnParam, HttpStatusCode.OK);

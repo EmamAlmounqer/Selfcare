@@ -20,6 +20,8 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string DummyPhoneNumberForFrindiNumbers = ConfigurationManager.AppSettings["DummyPhoneNumberForFrindiNumbers"].ToString();
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
+        private bool ISKSA = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ISKSA"]);
+        private bool ISOman = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["ISOman"]);
         public booleanResult CheckCustomerWithOTP(string MSISDN)
         {
             booleanResult Results = new booleanResult();
@@ -111,7 +113,7 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
                 if (ExistVerification.ExpiryDate > DateTime.Now)
                 {
                     //--------------Check If the number is Virgin Or FRINDI-------------------------------------------------------------------------------/
-                    subscriptionType=string.Empty;
+                    subscriptionType = string.Empty;
                     string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(PhoneNo, out subscriptionType);
                     if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                     {
@@ -119,16 +121,16 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
                         if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                         {
 
-                            
+
                             ContactPhone = PhoneNo;
                             PhoneNo = DummyPhoneNumberForFrindiNumbers;
-                            Summary = "Summary" + " " + ":" + " "+ Summary + ","+" " + "Description" +" "+ ":" +" " + Description + "," +" "+ "ContactPhone" +" " +":" +" " + ContactPhone;
+                            Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description + "," + " " + "ContactPhone" + " " + ":" + " " + ContactPhone;
 
                         }
                         else
                         {
 
-                            Summary = "Summary" +" "+ ":"+" " + Summary + "," +" "+ "Description" +" "+ ":"+" " + Description;
+                            Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description;
                         }
                     }
                     else
@@ -214,8 +216,20 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
             List<SubCategory> listofsubCategory = new List<SubCategory>();
             CategoiresResponse mainCategoires = new CategoiresResponse();
             SubCategory subCategory = new SubCategory();
-
-            List<TicketCategories> GetTicketLookups = CRMWrapper.GetTicketLookups();
+            int Brand = 0;
+            if ( ISOman)
+            {
+                Brand = (int)eBrand.FA;
+            }
+            else if(ISKSA)
+            {
+                Brand = (int)eBrand.VM;
+            }
+            else
+            {
+                Brand = (int)eBrand.Both;
+            }
+            List<TicketCategories> GetTicketLookups = CRMWrapper.GetTicketLookups(Brand);
 
             if (GetTicketLookups.Count > 0)
             {

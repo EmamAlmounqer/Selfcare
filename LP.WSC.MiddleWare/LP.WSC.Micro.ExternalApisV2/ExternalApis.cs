@@ -869,12 +869,25 @@ namespace LP.WSC.Micro.ExternalApisV2
             string email = "";
             using (WSCEntities db = new WSCEntities())
             {
-                var usernumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
-                if (usernumber != null)
+                var numberDeta = db.Booked_Numbers.Where(x => x.BookedNumber == MSISDN).ToList();
+                if (numberDeta.Count > 0)
                 {
-                    if (usernumber.Registration.Email == string.Empty || usernumber.Registration.Email == null) email = usernumber.Registration.DeviceId;
-                    else email = usernumber.Registration.Email;
+                    var usernumber = numberDeta.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial);
+                    if (usernumber != null)
+                    {
+                        
+                        if (usernumber.Registration.Email == string.Empty || usernumber.Registration.Email == null) email = usernumber.Registration.DeviceId;
+                        else email = usernumber.Registration.Email;
+                    }
+
+                    else
+                    {
+                        usernumber = numberDeta.OrderByDescending(y => y.ReservationTime).FirstOrDefault();
+                        if (usernumber.Registration.Email == string.Empty || usernumber.Registration.Email == null) email = usernumber.Registration.DeviceId;
+                        else email = usernumber.Registration.Email;
+                    }
                 }
+
                 responseCode = 0;
                 return email;
             }

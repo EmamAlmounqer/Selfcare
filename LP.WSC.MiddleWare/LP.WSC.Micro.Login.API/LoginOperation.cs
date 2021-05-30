@@ -1334,7 +1334,7 @@ namespace LP.WSC.Micro.Login.API
             {
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
                 DateTime InitialexpiryDate = Intervalfun(ExtendedInitialReservePeriod);
-                foreach (Booked_Numbers item in db.Booked_Numbers.Where(p => p.RegId == user.ID && p.Email == null && p.Registration.Email != ""))
+                foreach (Booked_Numbers item in db.Booked_Numbers.Where(p => p.RegId == user.ID && p.Email == null && user.Email != ""))
                 {
                     item.Email = user.Email;
                     item.BookingExpiryDate = InitialexpiryDate;
