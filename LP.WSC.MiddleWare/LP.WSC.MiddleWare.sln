@@ -1006,6 +1006,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "V2", "V2", "{968FB241-782A-
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.RechargeByVoucher.api.v2", "LP.WSC.Micro.RechargeByVoucher.api.v2\LP.WSC.Micro.RechargeByVoucher.api.v2.csproj", "{2B83ADBF-C1DA-4DA7-A2F5-E1A33E4AF79D}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "WebComplaints", "WebComplaints", "{4859E2C2-9F73-4F22-ABA3-E14E306D139B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "v1", "v1", "{244C885C-451A-4CD9-9F07-B137374BD33B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "V2", "V2", "{E126665E-7B60-4FAD-BF98-D0D9D1D13151}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -4945,10 +4951,13 @@ Global
 		{901E2AAA-9F8A-4069-95E5-02ABAD1572E4} = {E76A3EAC-5DC7-43FF-A0EC-2386A942852E}
 		{968FB241-782A-4F58-9BEA-943A0341EEE7} = {E76A3EAC-5DC7-43FF-A0EC-2386A942852E}
 		{2B83ADBF-C1DA-4DA7-A2F5-E1A33E4AF79D} = {968FB241-782A-4F58-9BEA-943A0341EEE7}
+		{4859E2C2-9F73-4F22-ABA3-E14E306D139B} = {C7B410B7-522E-493A-9BB1-9DC3C64273A0}
+		{244C885C-451A-4CD9-9F07-B137374BD33B} = {4859E2C2-9F73-4F22-ABA3-E14E306D139B}
+		{E126665E-7B60-4FAD-BF98-D0D9D1D13151} = {4859E2C2-9F73-4F22-ABA3-E14E306D139B}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
 	EndGlobalSection
 EndGlobal

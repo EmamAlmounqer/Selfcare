@@ -669,6 +669,85 @@ namespace LP.WSC.Core.CRMIntegration
             }
             return oCleanupOnboardingActivationResponse;
         }
+
+        public static AddTicketResponse AddTicket(AddTicketRequest oAddTicket)
+        {
+            AddTicketResponse oAddTicketResponse = new AddTicketResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/AddTicket");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(oAddTicket);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oAddTicketResponse = JsonConvert.DeserializeObject<AddTicketResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddTicket", "StatusCode: " + response.StatusCode);
+                }
+                if (oAddTicketResponse.ErrorCode != LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success.ToString())
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddTicket", "ErrorCode: " + oAddTicketResponse.ErrorCode + " message: " + oAddTicketResponse.ErrorMessage);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddTicket", "ex: " + ex);
+            }
+            return oAddTicketResponse;
+        }
+
+
+        public static List<TicketCategories> GetTicketLookups(int brand)
+        {
+            List<TicketCategories> oGetTicketLookups = new List<TicketCategories>();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "CRMService/GetTicketLookups/" + brand);
+
+                //var JsonObjDMSDocument = JsonConvert.SerializeObject(oCRMFlowStatus);
+                //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oGetTicketLookups = JsonConvert.DeserializeObject<List<TicketCategories>>(result);
+
+
+                }
+                //else
+                //{
+                //    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_OutgoingintlPAYG, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-OutgoingintlPAYG", "StatusCode: " + response.StatusCode);
+                //}
+                //if (oGetTicketLookups.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                //{
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-OutgoingintlPAYG", "ErrorCode: " + oGetTicketLookups.StatusCode + " message: " + oGetTicketLookups.Status);
+                //}
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_OutgoingintlPAYG, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-OutgoingintlPAYG", "ex: " + ex);
+            }
+            return oGetTicketLookups;
+        }
     }
 
     public class CRMHandler : HttpClientHandler
