@@ -29,3 +29,9 @@ steps:
   inputs:
     pathtoPublish: '$(Build.ArtifactStagingDirectory)' 
     artifactName: 'myWebsiteName' 
+
+- task: DownloadPipelineArtifact@2
+  displayName: 'Download Build Artifacts'
+  inputs:
+    patterns: '**/*.zip'
+    path: '$(Build.ArtifactStagingDirectory)'
