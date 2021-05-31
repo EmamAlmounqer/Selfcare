@@ -474,44 +474,31 @@ namespace LP.WSC.Core.CRMIntegration
 
 
 
-    //public class TicketCategory
-    //{
-    //    public int ID { get; set; }
-    //    public string Name { get; set; }
-    //    public List<TicketSubCategories> TicketSubCategories { get; set; }
-    //}
+    public class AddTicketRequest
+    {
+        public string PhoneNo { get; set; }
+        public string Summary { get; set; }
+        public string Description { get; set; }
 
-    //public class TicketSubCategories
-    //{
-    //    public int ID { get; set; }
-    //    public string Name { get; set; }
-    //}
-    //public class Rootobject
-    //{
-    //    public List<TicketCategoryResponse> Property1 { get; set; }
-    //}
+        public string Group_ID { get; set; }
+        public string Priorty { get; set; }
+        public string Status { get; set; }
 
-    //public class TicketCategoryResponse
-    //{
-    //    public Ticketcategory TicketCategory { get; set; }
-    //    public List<Ticketsubcategory> TicketSubCategories { get; set; }
-    //}
+        public string TicketType { get; set; }
+        public string TicketCategory { get; set; }
+        public string SubTicketCategory { get; set; }
 
+        public string Attachment { get; set; }
+        public string ContactPhone { get; set; }
+        public string PendingFor { get; set; }
+
+        public string Source { get; set; }
+        public string numberLimit { get; set; }
+        public string FileName { get; set; }
 
 
-    //public class Ticketcategory
-    //{
-    //    public int ID { get; set; }
-    //    public string Name { get; set; }
-    //}
+    }
 
-
-
-    //public class Ticketsubcategory
-    //{
-    //    public int ID { get; set; }
-    //    public string Name { get; set; }
-    //}
     public class Rootobject
     {
         public TicketCategory[] Property1 { get; set; }

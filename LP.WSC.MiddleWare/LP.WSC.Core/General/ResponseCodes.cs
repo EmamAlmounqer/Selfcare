@@ -2628,11 +2628,22 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7207")]
         MSISDNAlreadyReceivedData,
 
+        
+        [Description("Exceeded the limit of daily duplicated tickets at the same source. ")]
+        [WSCEnumAttribute("-7210")]
+        Exceededthelimitofdailyduplicatedticketsatthesamesource,
+        [Description("Same Ticket has been reported. Duplicated Tickets are not allowed.. ")]
+        [WSCEnumAttribute("-7211")]
+        SameTickethasbeenreportedDuplicatedTicketsarenotallowed,
+
+        [Description("you have pending Request.")]
+        [WSCEnumAttribute("-7212")]
+        youhavependingRequest,
+
         [Description("Transferring credit for the selected country is not supported at the moment!")]
         [WSCEnumAttribute("-7215")]
         Transferringcreditfortheselectedcountryisnotsupportedatthemoment,
 
-       
 
     }
 
