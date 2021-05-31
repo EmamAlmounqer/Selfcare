@@ -17,8 +17,8 @@ steps:
   inputs:
     solution: 'LP.WSC.MiddleWare\LP.WSC.Micro.CheckEligibility.API\LP.WSC.Micro.CheckEligibility.API.csproj'
     msbuildArgs: '/p:Configuration=Release /p:Platform=AnyCPU /p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:PackageLocation="$(build.artifactStagingDirectory)"'
-    platform: '$(buildPlatform)'
-    configuration: '$(buildConfiguration)'
+    platform: 'Any CPU'
+    configuration: 'Release'
 
 - task: VSTest@2
   inputs:
