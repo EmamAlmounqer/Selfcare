@@ -210,25 +210,34 @@ namespace LP.WSC.Micro.WebComplaints.API.v2
 
         }
 
-        public List<CategoiresResponse> GetCategoires(out ResponseResult ListResult)
+        public List<CategoiresResponse> GetCategoires(string MSISDN, out ResponseResult ListResult)
         {
             List<CategoiresResponse> listofmainCategoires = new List<CategoiresResponse>();
             List<SubCategory> listofsubCategory = new List<SubCategory>();
             CategoiresResponse mainCategoires = new CategoiresResponse();
             SubCategory subCategory = new SubCategory();
             int Brand = 0;
-            if ( ISOman)
+            string subscriptionType = string.Empty;
+            string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);
+            if (!string.IsNullOrWhiteSpace(NobillAccountNo))
             {
-                Brand = (int)eBrand.FA;
-            }
-            else if(ISKSA)
-            {
-                Brand = (int)eBrand.VM;
+                //Validate the subscription type before proceed with registrtion
+                if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                {
+                    Brand = (int)eBrand.FA;
+                }
+                else
+                {
+                    Brand = (int)eBrand.VM;
+                }
+
             }
             else
             {
-                Brand = (int)eBrand.Both;
+                ListResult = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                return listofmainCategoires;
             }
+            
             List<TicketCategories> GetTicketLookups = CRMWrapper.GetTicketLookups(Brand);
 
             if (GetTicketLookups.Count > 0)
