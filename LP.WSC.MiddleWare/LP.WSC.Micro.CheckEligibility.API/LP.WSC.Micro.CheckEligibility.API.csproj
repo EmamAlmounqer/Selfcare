@@ -456,5 +456,11 @@
   </Target>
   <Target Name="AfterBuild">
   </Target>
+  <Target Name="CopyAfterBuild" AfterTargets="PostBuildEvent">
+  <Copy
+    SourceFiles="$(TargetPath)"
+    DestinationFolder="$(SolutionDir)Selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.CheckEligibility.API\"
+  />    
+  </Target>
   -->
 </Project>
