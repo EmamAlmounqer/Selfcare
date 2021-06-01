@@ -281,8 +281,6 @@ C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.De
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Newtonsoft.Json.xml
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\RestSharp.xml
-C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Net.Http.Formatting.xml
-C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Web.Http.xml
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.Web.Http.WebHost.xml
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.NobillCommunicator.pdb
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.NobillCommunicator.dll.config
@@ -302,7 +300,5 @@ D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\b
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Facebook.dll
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\System.IdentityModel.Tokens.Jwt.dll
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Common.dll
-C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.Unity.dll
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.ServiceLocation.dll
-C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.Unity.Interception.dll
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\ASPSnippets.GoogleAPI.dll
