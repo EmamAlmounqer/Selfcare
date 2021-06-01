@@ -176,6 +176,10 @@
       <Project>{f8c4ecd7-8027-4dd9-8bdf-51e209f78c6b}</Project>
       <Name>LP.WSC.Micro.DataContact.NBO.CommitReservation</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.PaymentManagement\LP.WSC.Micro.DataContract.PaymentManagement.csproj">
+      <Project>{810f1d69-2065-464a-aff1-dfeda1455ae9}</Project>
+      <Name>LP.WSC.Micro.DataContract.PaymentManagement</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.NBO.CommitReservation\LP.WSC.Micro.NBO.CommitReservation.csproj">
       <Project>{e05ff71b-e269-415a-aba6-e0ce49a8a5a2}</Project>
       <Name>LP.WSC.Micro.NBO.CommitReservation</Name>
