@@ -54,7 +54,7 @@
     </Reference>
     <Reference Include="Elmah, Version=1.2.14706.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>_dlls\Elmah.dll</HintPath>
+      <HintPath>..\External\Dlls\Elmah.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
@@ -312,7 +312,7 @@
     <Content Include="Scripts\plugins\xlsx.js" />
     <Content Include="Scripts\signalR\jquery.signalR-2.2.0.min.js" />
     <Content Include="Web.config" />
-    <Content Include="_dlls\Elmah.dll" />
+    <Content Include="..\External\Dlls\Elmah.dll" />
     <Content Include="..\External\Dlls\itextsharp.dll" />
   </ItemGroup>
   <ItemGroup>
