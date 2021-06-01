@@ -81,9 +81,6 @@
     <Reference Include="LP.Core.Utilities">
       <HintPath>..\2.CoreModules\Utilities\bin\Debug\LP.Core.Utilities.dll</HintPath>
     </Reference>
-    <Reference Include="LP.WSC.Core">
-      <HintPath>..\LP.WSC.Micro.RegisterDevice.API\bin\LP.WSC.Core.dll</HintPath>
-    </Reference>
     <Reference Include="LP.WSC.DataAccess">
       <HintPath>..\LP.WSC.Micro.RegisterDevice.API\bin\LP.WSC.DataAccess.dll</HintPath>
     </Reference>
@@ -149,10 +146,6 @@
     <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\RestSharp.106.11.3\lib\net452\RestSharp.dll</HintPath>
-    </Reference>
-    <Reference Include="SocialMediaProxy, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\SocialMediaProxy\SocialMediaProxy\bin\Debug\SocialMediaProxy.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Net.Http" />
@@ -252,6 +245,10 @@
     <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
+      <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
+      <Name>LP.WSC.Core</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.Inbox.V1.DataContract\LP.WSC.Micro.Inbox.V1.DataContract.csproj">
       <Project>{dc46e283-ec5c-45a0-a957-60b3a88adf3d}</Project>
       <Name>LP.WSC.Micro.Inbox.V1.DataContract</Name>

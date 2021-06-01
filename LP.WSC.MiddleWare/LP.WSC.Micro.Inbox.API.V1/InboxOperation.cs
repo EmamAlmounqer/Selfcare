@@ -8,7 +8,6 @@ using LP.WSC.Core.SecurityManagement;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
-using SocialMediaProxy;
 using System.Configuration;
 using System.ServiceModel;
 using LP.WSC.Core.CRMIntegration;
