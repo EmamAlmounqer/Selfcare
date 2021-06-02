@@ -3,8 +3,11 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.ExternalApis;
+using Newtonsoft.Json;
+using RestSharp;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Transactions;
@@ -478,7 +481,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         db.SaveChanges();
                     }
                     UserSelectedPlan userplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                    if(userplan!=null && userplan.ServicePaymentId!=null)
+                    if (userplan != null && userplan.ServicePaymentId != null)
                     {
                         userplan.ServicePaymentId = null;
                         db.SaveChanges();
@@ -736,7 +739,6 @@ namespace LP.WSC.Micro.ExternalApisV2
             ExternalApis ExternalApisObj = new ExternalApis();
             int responseCode = -1;
             Response = ExternalApisObj.GetCustomerDetailsAllStatus(Email, out responseCode);
-
             if (responseCode == 0)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -769,7 +771,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             }
             else if (ToDate != default(DateTime) && FromDate != default(DateTime))
             {
-                ContactInfo = db.CustomerContactInfo.Where(x => x.SubmitTime >= FromDate && x.SubmitTime <= ToDate ).ToList();
+                ContactInfo = db.CustomerContactInfo.Where(x => x.SubmitTime >= FromDate && x.SubmitTime <= ToDate).ToList();
                 List<int> Regids = ContactInfo.Select(x => x.RegId).ToList();
                 UsersDetails = db.Registration.Where(x => Regids.Contains(x.ID)).ToList();
 
@@ -777,7 +779,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             else
             {
                 ToDate = FromDate.AddDays(30);
-                ContactInfo = db.CustomerContactInfo.Where(x => x.SubmitTime >= FromDate && x.SubmitTime <= ToDate ).ToList();
+                ContactInfo = db.CustomerContactInfo.Where(x => x.SubmitTime >= FromDate && x.SubmitTime <= ToDate).ToList();
                 List<int> Regids = ContactInfo.Select(x => x.RegId).ToList();
                 UsersDetails = db.Registration.Where(x => Regids.Contains(x.ID)).ToList();
 
@@ -835,5 +837,25 @@ namespace LP.WSC.Micro.ExternalApisV2
 
         }
 
+        public static PaymentTransactionsLogs GetPaymentTransactions(string FromDate, string ToDate, string MSISDN)
+        {
+            PaymentTransactionsLogs Response = new PaymentTransactionsLogs();
+            ExternalApis oExternalApis = new ExternalApis();
+            int responseCode = -1;
+            Response = oExternalApis.GetPaymentTransactions(FromDate, ToDate, MSISDN,out responseCode);
+            if (responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
     }
 }

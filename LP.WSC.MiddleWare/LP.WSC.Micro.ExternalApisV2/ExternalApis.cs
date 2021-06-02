@@ -12,6 +12,7 @@ using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.ExternalApis;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
+using Newtonsoft.Json;
 using RestSharp;
 using System;
 using System.Collections.Generic;
@@ -76,6 +77,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             {
                 try
                 {
+
                     var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
 
                     if (bookednumbers != null)
@@ -2237,7 +2239,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                             {
                                 number.ReservationStatus = (int)ReservationType.cancel;
                                 number.CancelReservationTime = DateTime.Now;
-                               // ValidateVanityNumberWithPlans.CancelUserSelectedPlan(user.ID);
+                                // ValidateVanityNumberWithPlans.CancelUserSelectedPlan(user.ID);
                                 if (MNPNumber != null)
                                 {
                                     MNPNumber.ReservationStatus = (int)ReservationType.cancel;
@@ -2814,7 +2816,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     List<int> ListIDs = UserSelectedPlanDetails.SubscriptionTypeIDs.ToIntegerList();
                     POPlanServices clinet = new POPlanServices();
                     PlanPrice planPrice;
-                    planPrice = clinet.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = clinet.GetProductCode(UserRegistrationDetails.ID) } },true, out resultCode);
+                    planPrice = clinet.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = clinet.GetProductCode(UserRegistrationDetails.ID) } }, true, out resultCode);
                     var promotions = planPrice.Promotions.Select(x => x.PromotionDTO).ToList<PromotionDTO>();
                     if (promotions != null)
                     {
@@ -2871,7 +2873,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     Payment.Key = null;
                     if (UserPaymentDetails?.Amount != null) DAmount = (double)UserPaymentDetails?.Amount;
 
-                    Payment.ExtraData = new Dictionary<string, string>() { { "Amount", string.Format("{0:0.00}", DAmount) + " " + "SAR" ?? null }, { "Payment Date", UserPaymentDetails.CreationDate.ToString() ?? null },{ "payment method", _method } };
+                    Payment.ExtraData = new Dictionary<string, string>() { { "Amount", string.Format("{0:0.00}", DAmount) + " " + "SAR" ?? null }, { "Payment Date", UserPaymentDetails.CreationDate.ToString() ?? null }, { "payment method", _method } };
                     Payment.IsFulfilled = true;
                     Results.Fulfilments.Add(Payment);
                 }
@@ -3270,7 +3272,66 @@ namespace LP.WSC.Micro.ExternalApisV2
             }
         }
 
+        public PaymentTransactionsLogs GetPaymentTransactions(string FromDate, string ToDate, string MSISDN, out int responseCode)
+        {
+            PaymentTransactionsLogs Response = new PaymentTransactionsLogs();
+            WSCEntities oWSCEntities = new WSCEntities();
+            Booked_Numbers oBooked_Numbers = oWSCEntities.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.BookingStatus == 1 && x.ReservationStatus == 3);
+            if (oBooked_Numbers != null)
+            {
 
+                int nRegId = (int)oBooked_Numbers.RegId;
+                var Query = (from ReqSession in oWSCEntities.WSCSessionData
+                             join EmailSession in oWSCEntities.WSCSessionData
+                             on ReqSession.SessionID equals EmailSession.SessionID
+                             join WSC_Session in oWSCEntities.WSCSession
+                             on ReqSession.SessionID equals WSC_Session.ID
+                             where ReqSession.APIKey == "RegId" && ReqSession.APIValue == nRegId.ToString()
+                    && EmailSession.APIKey == "Email" && !string.IsNullOrEmpty(EmailSession.APIValue)
+                             select new
+                             {
+                                 SessionID = ReqSession.SessionID,
+                                 creationDate = WSC_Session.CreationDate,
+                                 WSCAPISessionID = WSC_Session.WSCAPISessionID
+                             }).OrderByDescending(e => e.creationDate).FirstOrDefault();
+
+                int nSessionID = Query.SessionID;
+                List<WSCSessionData> lstWSCSessionData = oWSCEntities.WSCSessionData.Where(p => p.SessionID == nSessionID).ToList();
+                string WSCAPISessionID = Query.WSCAPISessionID;
+                IRestResponse response = null;
+                RestClient client1 = new RestClient(ConfigurationManager.AppSettings["MicroPaymentHistory"]);
+                RestRequest request = new RestRequest(ConfigurationManager.AppSettings["PaymentHistoryAPIURL"], Method.GET);
+                request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                request.AddHeader("Sessionid", WSCAPISessionID); // unauth
+                request.AddHeader("Loginid", ConfigurationManager.AppSettings["LoginId"]);
+                request.AddHeader("Sectokn", ConfigurationManager.AppSettings["Sectokn"]);
+                request.AddHeader("Userip", ConfigurationManager.AppSettings["UserIP"]);
+                request.AddHeader("Channelid", lstWSCSessionData.FirstOrDefault(e => e.APIKey == "ChannelID").APIValue);
+                request.AddHeader("Virgin-Device-Id", lstWSCSessionData.FirstOrDefault(e => e.APIKey == "DeviceID").APIValue); //invalid input value
+                request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
+                request.AddParameter("fromDate", FromDate, ParameterType.QueryString);
+                request.AddParameter("toDate", ToDate, ParameterType.QueryString);
+                response = client1.Execute(request);
+                if (response.StatusCode == System.Net.HttpStatusCode.OK)
+                {
+                    PaymentTransactionsLogs oPaymentTransactionsLogs = JsonConvert.DeserializeObject<PaymentTransactionsLogs>(response.Content);
+                    Response.PaymentTransaction = new List<DataContact.ExternalApis.PaymentTransactions>();
+                    foreach (var item in oPaymentTransactionsLogs.PaymentTransaction)
+                    {
+                        Response.PaymentTransaction.Add(item);
+                    }
+                    Response.SpendingAverage = oPaymentTransactionsLogs.SpendingAverage;
+                    responseCode = 0;
+                }
+                else
+                    responseCode = 1;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                responseCode = -3;
+            }
+            return Response;
+        }
     }
-
 }

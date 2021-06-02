@@ -1378,7 +1378,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             {
                 try
                 {
-                   
+
                     returnParam = ExternalApisOperation.GetDevicePropertyByDeviceId(deviceId);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetDevicePropertyByDeviceId");
@@ -1428,7 +1428,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             {
                 try
                 {
-                    
+
                     returnParam = ExternalApisOperation.GetDevicePropertyByEmail(Email);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetDevicePropertyByEmail");
@@ -1517,7 +1517,7 @@ namespace LP.WSC.Micro.ExternalApisV2
         }
 
 
-        public GetEligibilityDetails GetEligibilityDetails(string Email , DateTime FromDate, DateTime ToDate )
+        public GetEligibilityDetails GetEligibilityDetails(string Email, DateTime FromDate, DateTime ToDate)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
@@ -1528,7 +1528,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             {
                 try
                 {
-                   
+
                     returnParam = ExternalApisOperation.GetEligibilityDetails(Email, FromDate, ToDate);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetEligibilityDetails");
@@ -1620,5 +1620,51 @@ namespace LP.WSC.Micro.ExternalApisV2
             }
         }
 
+        public PaymentTransactionsLogs GetPaymentTransactions(string FromDate, string ToDate, string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "fromDate", FromDate }, { "toDate", ToDate }, { "MSISDN", MSISDN } };
+            PaymentTransactionsLogs returnParam = new PaymentTransactionsLogs();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam = ExternalApisOperation.GetPaymentTransactions(FromDate, ToDate, MSISDN);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "GetPaymentTransactionsHistory");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
     }
 }

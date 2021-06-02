@@ -112,5 +112,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         GetEligibilityDetails GetEligibilityDetails(string Email, DateTime FromDate, DateTime ToDate);
-    }
+
+		[OperationContract]
+		PaymentTransactionsLogs GetPaymentTransactions(string FromDate, string ToDate, string MSISDN);
+	}
 }
