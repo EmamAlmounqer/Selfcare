@@ -77,7 +77,6 @@ namespace LP.WSC.Micro.ExternalApisV2
             {
                 try
                 {
-
                     var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
 
                     if (bookednumbers != null)
@@ -875,7 +874,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                     var usernumber = numberDeta.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial);
                     if (usernumber != null)
                     {
-                        
+
                         if (usernumber.Registration.Email == string.Empty || usernumber.Registration.Email == null) email = usernumber.Registration.DeviceId;
                         else email = usernumber.Registration.Email;
                     }
@@ -3346,5 +3345,8 @@ namespace LP.WSC.Micro.ExternalApisV2
             }
             return Response;
         }
+
+
     }
+
 }

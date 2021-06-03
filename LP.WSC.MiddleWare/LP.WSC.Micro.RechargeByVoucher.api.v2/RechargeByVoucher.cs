@@ -85,7 +85,6 @@ namespace LP.WSC.Micro.RechargeByVoucher.api.v2
                                 rechargeResponse.Plan.ExpiryDate = null;
                                 rechargeResponse.Plan.Type = vocherService.Select(x => x.ChargingType.ToString()).FirstOrDefault();
                                 rechargeResponse.Plan.Value = vocherService.Select(x => x.InitialValue).FirstOrDefault();
-                                rechargeResponse.Plan.Value = vocherService.Select(x => x.DurationInDays).FirstOrDefault();
                                 rechargeResponse.Plan.Unit = UnitMaping(vocherService.Select(x => x.Unit).FirstOrDefault());
 
                                 rechargeResponse.Wallet = null;

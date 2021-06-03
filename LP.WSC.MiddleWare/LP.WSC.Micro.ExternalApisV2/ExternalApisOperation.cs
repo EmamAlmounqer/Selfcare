@@ -3,11 +3,8 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.ExternalApis;
-using Newtonsoft.Json;
-using RestSharp;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Transactions;
@@ -739,6 +736,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             ExternalApis ExternalApisObj = new ExternalApis();
             int responseCode = -1;
             Response = ExternalApisObj.GetCustomerDetailsAllStatus(Email, out responseCode);
+
             if (responseCode == 0)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -825,7 +823,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                             result.PaymentDetails = new PaymentDetails();
                             result.PaymentDetails.Amount = LastBookedNumber.ServicePayment.Amount ?? 0;
                             result.PaymentDetails.date = LastBookedNumber.ServicePayment.CreationDate;
-                            result.PaymentDetails.PaymentMethod = user.ChannelID;
+                            result.PaymentDetails.PaymentMethod = user.ChannelID== "Web" ? "Web" : "app";
                         }
                         else if(LastBookedNumber.DeliveryRequestId!=null)
                         {
@@ -877,7 +875,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             PaymentTransactionsLogs Response = new PaymentTransactionsLogs();
             ExternalApis oExternalApis = new ExternalApis();
             int responseCode = -1;
-            Response = oExternalApis.GetPaymentTransactions(FromDate, ToDate, MSISDN,out responseCode);
+            Response = oExternalApis.GetPaymentTransactions(FromDate, ToDate, MSISDN, out responseCode);
             if (responseCode == 0)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -892,5 +890,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             }
             return Response;
         }
+
+
     }
 }
