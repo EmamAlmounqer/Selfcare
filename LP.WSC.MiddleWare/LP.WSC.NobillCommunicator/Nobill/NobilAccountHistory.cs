@@ -179,7 +179,36 @@ namespace LP.WSC.NobillCommunicator
                                 UserAccountHistoryObj.CounterTypeName = arr[NobillParams.TX_RECORD_PADS_CONTERTYPENAME];
                                 isValideRecorde = true;
 
-                            }//end of details
+                            }
+                            //end of details
+                            else if ((m == "adjustment_details" && arr[4] == "5%_AppRechargeBonus_July2020") && (request.eventType == eEventType.recharge || request.eventType == eEventType.all))
+                            {
+                                UserAccountHistoryObj.InternalReferenceId = arr[9];
+
+                                isValideRecorde = false;
+                                if (arr[0] == "Amount_From_Card")
+                                {
+
+                                    UserAccountHistoryObj.eventTypeField =
+                                        eEventType.creditcardrecharge.ToString();
+                                }
+                                else
+                                {
+
+                                    UserAccountHistoryObj.eventTypeField = eEventType.adjustments.ToString();
+                                }
+
+                                UserAccountHistoryObj.eventDateTimeField = arr[NobillParams.TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX];
+                                UserAccountHistoryObj.dateTimeOrdering = arr[NobillParams.TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX];
+
+                                UserAccountHistoryObj.amountField = arr[5];
+                                UserAccountHistoryObj.currencyField = arr[NobillParams.TX_RECORD_ADJUSTMENT_CURRENCY_INDEX];
+
+                                UserAccountHistoryObj.adjustmentTypeField = arr[NobillParams.TX_RECORD_ADJUSTMENT_DETAILS_INDEX];
+                                UserAccountHistoryObj.adjustmentReasonField = arr[NobillParams.TX_RECORD_ADJUSTMENT_REASON_INDEX];
+                                //  UserAccountHistoryObj.SourceMSISDN = arr[NobillParams.TX_RECORD_CALL_ICOMING_INDEX];
+                                isValideRecorde = true;
+                            }//end oa recharge
                             //else if ((m == "adjustment_details" && (arr[0] == "voucher" || arr[4] == "Amount_From_Card")) && (request.eventType == eEventType.recharge || request.eventType == eEventType.all))
                             //{
                             //    UserAccountHistoryObj.InternalReferenceId = arr[9];

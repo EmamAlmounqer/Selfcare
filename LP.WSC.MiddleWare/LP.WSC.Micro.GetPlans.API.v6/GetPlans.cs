@@ -2194,7 +2194,9 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             }
                             Services.CountryCode = Service.CountryCode;
-                            Services.Zones = Services.Zones.Distinct().ToList();
+                            if (Services.Zones!=null && Services.Zones.Count > 0 )
+                                Services.Zones = Services.Zones.Distinct().ToList();
+                            else Services.Zones = new List<string>();
                             Services.ExpiryDate = Service.ExpiresOn == new DateTime() ? null : Service.ExpiresOn.ToWSCFormat();
                             Services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ServiceChargingType);
                             Services.TimeSegment = Service.TimeSegment.ToString();

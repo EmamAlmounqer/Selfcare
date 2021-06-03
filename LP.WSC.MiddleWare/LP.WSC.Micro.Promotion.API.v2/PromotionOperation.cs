@@ -400,6 +400,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 //------------------------DWH Call---------------------------------------------------------------------------------------
 
                 DateTime fromDateWH = DateTime.Now.AddMonths(-3);
+               //DateTime fromDateWH = DateTime.Now;
                 DateTime ToDateWH = DateTime.Now;
 
                 /*System.Threading.Tasks.Task.Factory.StartNew(() => {*/
@@ -417,7 +418,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 {
                     if (item.eventTypeField == NobillCommunicator.eEventType.adjustments.ToString())
                     {
-                        PromoHistory.Add(new GetAdjustmentDetails_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, /*duration = Convert.ToInt32(item.durationField),*/ timestamp = Convert.ToDateTime(item.dateTimeOrdering), msisdn = item.phoneNumberField, internalreferenceid = item.InternalReferenceId/*, countertypename = item.CounterTypeName*/, adjustmenttype = item.adjustmentTypeField, adjustment_reason = item.adjustmentReasonField });
+                        PromoHistory.Add(new GetAdjustmentDetails_Result() { additional_info = item.amountField/*, currency = item.currencyField,*/, /*duration = Convert.ToInt32(item.durationField),*/ timestamp = Convert.ToDateTime(item.dateTimeOrdering), msisdn = item.phoneNumberField, internalreferenceid = item.InternalReferenceId/*, countertypename = item.CounterTypeName*/, adjustmenttype = item.adjustmentTypeField, adjustment_reason = item.adjustmentReasonField });
                     }
                 }
                 // --------------------------------------------------------------------------------------------------------------------------------------------------------
