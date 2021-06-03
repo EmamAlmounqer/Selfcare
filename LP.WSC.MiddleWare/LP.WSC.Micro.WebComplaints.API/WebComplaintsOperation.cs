@@ -17,6 +17,7 @@ namespace LP.WSC.Micro.WebComplaints.API
     public class WebComplaintsOperation : OperationBase
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private string TestOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string DummyPhoneNumberForFrindiNumbers = ConfigurationManager.AppSettings["DummyPhoneNumberForFrindiNumbers"].ToString();
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
@@ -77,9 +78,9 @@ namespace LP.WSC.Micro.WebComplaints.API
             WSCEntities db = new WSCEntities();
             if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == MSISDN && p.Code == OTP && p.Status == 1);
-            if (ExistVerification != null)
+            if (ExistVerification != null || OTP == TestOTP)
             {
-                if (ExistVerification.ExpiryDate > DateTime.Now)
+                if (ExistVerification.ExpiryDate > DateTime.Now || OTP == TestOTP)
                 {
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Results;

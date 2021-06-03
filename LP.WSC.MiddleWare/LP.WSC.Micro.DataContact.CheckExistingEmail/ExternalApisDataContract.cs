@@ -1980,9 +1980,42 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public DateTime Date { set; get; }
 
         [DataMember]
+        public string CustomerID { set; get; }
+
+        [DataMember]
+        public string OnboardingType { set; get; }
+
+        [DataMember]
+        public string SIMType { set; get; }
+
+        [DataMember]
+        public PaymentDetails PaymentDetails { set; get; }
+
+        [DataMember]
+        public string ActivationType { set; get; }
+        
+        [DataMember]
         public EligibilityDetail EligibilityDetail { set; get; }
 
+      
+       
 
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PaymentDetails
+    {
+        [DataMember]
+        public string PaymentMethod { set; get; }
+
+        [DataMember]
+        public decimal Amount { set; get; }
+
+        [DataMember]
+        public DateTime date { set; get; }
+
+       
     }
 
     [Serializable]

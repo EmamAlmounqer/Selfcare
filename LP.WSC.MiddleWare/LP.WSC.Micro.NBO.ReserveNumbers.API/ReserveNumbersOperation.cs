@@ -300,7 +300,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 }
                 string userEmail = bookedNumber.Registration.Email;
                 string UsePassword = bookedNumber.Registration.Password;
-                if(userEmail !=null && UsePassword!=null) InitialexpiryDate = numberBookingObj.Intervalfun(InitialReserveAfterAccountCreation);
+                if(userEmail !=null /*&& UsePassword!=null*/) InitialexpiryDate = numberBookingObj.Intervalfun(InitialReserveAfterAccountCreation);
                 if (bookedNumber != null)
                 {
                     var IMSE_Details = context.ESimDetails.FirstOrDefault(x =>   x.RegID == RegidInt && x.IsValid == true);

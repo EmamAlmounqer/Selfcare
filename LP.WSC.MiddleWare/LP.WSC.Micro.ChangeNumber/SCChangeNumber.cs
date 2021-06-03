@@ -16,7 +16,7 @@ namespace LP.WSC.Micro.ChangeNumber
         public IsCustomerAllowedToChangeNumberResponse IsCustomerAllowedToChangeNumber(string MSISDN)
         {
             var param = new Dictionary<string, object>();
-            param.Add("MSISDN", MSISDN); 
+            param.Add("MSISDN", MSISDN);
             var outParam = new Dictionary<string, object>();
             IsCustomerAllowedToChangeNumberResponse boolResult = new IsCustomerAllowedToChangeNumberResponse();
 
@@ -29,7 +29,7 @@ namespace LP.WSC.Micro.ChangeNumber
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "IsCustomerAllowedToChangeNumber");
                         return ChangeNumberOperation.IsCustomerAllowedToChangeNumber(MSISDN);
- 
+
                     }
 
                 }
@@ -218,7 +218,7 @@ namespace LP.WSC.Micro.ChangeNumber
                     {
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "ChangeNumberOnlinePayment");
-                        return ChangeNumberOperation.ChangeNumberOnlinePayment(oldMSISDN, newMSISDN,CVV);
+                        return ChangeNumberOperation.ChangeNumberOnlinePayment(oldMSISDN, newMSISDN, CVV);
                     }
 
                 }

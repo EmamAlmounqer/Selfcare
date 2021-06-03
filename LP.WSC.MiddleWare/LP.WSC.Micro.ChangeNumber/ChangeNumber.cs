@@ -305,7 +305,7 @@ namespace LP.WSC.Micro.ChangeNumber
                         db.MNPStaging.Add(MNPStagingobj);
                         db.SaveChanges();
 
-                    
+
                         Code = 0;
                         NumberChangeResult = CAS_ServicesIntegrationobj.NumberChangeWithMNP(reg.Email);
                         if (NumberChangeResult.Code != "0") //to do  status provisioning 
