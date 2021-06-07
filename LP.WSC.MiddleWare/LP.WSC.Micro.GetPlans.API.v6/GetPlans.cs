@@ -2066,7 +2066,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         foreach (var Service in group)
                         {
-                            
+
                             LP.WSC.Micro.DataContract.GetPlans.Services Services = new LP.WSC.Micro.DataContract.GetPlans.Services();
                             double Remaining = Service.RemainingBalance;
                             string RemainingUnit = string.Empty;
@@ -2173,7 +2173,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         //ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneID)).CountryCodeISO3;
                                         //Zone = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneID)).Zones.Select(x=>x.Name).FirstOrDefault();
 
-                                        foreach(var Countrie in CountriesAndZonesDetails)
+                                        foreach (var Countrie in CountriesAndZonesDetails)
                                         {
                                             Services.Countries.Add(Countrie.CountryCodeISO3);
                                             PackCountries.Add(Countrie.CountryCodeISO3);
@@ -2181,12 +2181,12 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                         foreach (var Zones in CountriesAndZonesDetails)
                                         {
-                                            Services.Zones.Add(Zones.Zones.Select(x=>x.Name).FirstOrDefault());
+                                            Services.Zones.Add(Zones.Zones.Select(x => x.Name).FirstOrDefault());
                                             PackZones.Add(Zones.Zones.Select(x => x.Name).FirstOrDefault());
                                         }
 
 
-                                     
+
                                     }
                                 }
 
@@ -2194,7 +2194,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             }
                             Services.CountryCode = Service.CountryCode;
-                            if (Services.Zones!=null && Services.Zones.Count > 0 )
+                            if (Services.Zones != null && Services.Zones.Count > 0)
                                 Services.Zones = Services.Zones.Distinct().ToList();
                             else Services.Zones = new List<string>();
                             Services.ExpiryDate = Service.ExpiresOn == new DateTime() ? null : Service.ExpiresOn.ToWSCFormat();
@@ -2272,14 +2272,17 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     else
                     {
-                        packs.CanBuyAgain = true;
+                        if (group.FirstOrDefault(x => x.ServiceNameEn == "Data_RechargeCard_Anytime_1GB") != null)
+                            packs.CanBuyAgain = false;
+                        else packs.CanBuyAgain = true;
+
                     }
-                    if(PackCountries.Count>0)
+                    if (PackCountries.Count > 0)
                     {
                         packs.Countries = PackCountries.Distinct().ToList();
                     }
 
-                    if(PackZones.Count>0)
+                    if (PackZones.Count > 0)
                     {
                         packs.Zones = PackZones.Distinct().ToList();
                     }
