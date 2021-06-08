@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.Activation.API
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static double ExpectedExpiryTimeOfAbsherInMin = Convert.ToDouble(ConfigurationManager.AppSettings["ExpectedExpiryTimeOfAbsherInMin"]);
         private static string ratePlan = ConfigurationManager.AppSettings["RatePlan"];
-        private static string CRMSIMType= ConfigurationManager.AppSettings["CRMSIMType"];
+        private static string CRMSIMType = ConfigurationManager.AppSettings["CRMSIMType"];
         public DataContract.Activations.booleanResult token(string Token, string CreationDate)
         {
             DateTime ExpiryDate = Convert.ToDateTime(CreationDate).ToUniversalTime();
@@ -170,6 +170,7 @@ namespace LP.WSC.Micro.Activation.API
                             });
                             db.ESimDetails.Add(eSimDetails);
                             db.SaveChanges();
+
                         }
                         else if (IsESIM == false && IMSI != null)
                         {

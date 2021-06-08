@@ -974,10 +974,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 }
             }
         }
-
-
-
-
+        
         [Route("AvailablePacks")]
         [HttpGet]
         public availablePacksResponse AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort)
