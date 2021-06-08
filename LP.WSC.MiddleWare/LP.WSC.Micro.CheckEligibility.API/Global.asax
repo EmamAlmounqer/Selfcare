@@ -1,1 +1,1 @@
-﻿<%@ Application Codebehind="Global.asax.cs" Inherits="LP.WSC.Micro.CheckEligibility.API.WebApiApplication" Language="C#" %>
+﻿<%@ Application Codebehind="Global.asax.cs" Inherits="LP.WSC.Micro.Activation.API.WebApiApplication" Language="C#" %>
