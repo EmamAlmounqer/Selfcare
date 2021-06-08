@@ -49,19 +49,19 @@ namespace LP.WSC.Micro.Promotion.API
                     promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                     if (promocode != null && bookednumber.PromotionID == promocode.ID)
                     {
-                        promotion = GetPromotionEquation(promocode.PromoDiscount, regId);
+                        //promotion = GetPromotionEquation(promocode.PromoDiscount, regId);
                         code = 0;
                         return promotion;
                     }
 
-                    if (promocode?.PromoDiscount?.DiscountTypeID == (int)DataContract.Promotion.PromoDiscountType.RefererCode)
-                    {
-                        if (!promocode.Registration.Any(x => x.IsActive && (x.Booked_Numbers.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1) || !(x.IsPlanPaused == true && x.ScheduledActionDate < DateTime.Now))))
-                        {
-                            code = -2;
-                            return promotion;
-                        }
-                    }
+                    //if (promocode?.PromoDiscount?.DiscountTypeID == (int)DataContract.Promotion.PromoDiscountType.RefererCode)
+                    //{
+                    //    if (!promocode.Registration.Any(x => x.IsActive && (x.Booked_Numbers.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1) || !(x.IsPlanPaused == true && x.ScheduledActionDate < DateTime.Now))))
+                    //    {
+                    //        code = -2;
+                    //        return promotion;
+                    //    }
+                    //}
                     if (promocode != null)
                     {
                         if (promocode.MaxNumberOfUses == -1)
@@ -72,7 +72,7 @@ namespace LP.WSC.Micro.Promotion.API
                                 CancelPromotionEquation(Convert.ToInt32(bookednumber.PromotionID));
                                 bookednumber.PromotionID = null;
                             }
-                            result = ValidatePromoWithIdNumber(idNumber, promoCode, devicesId, regId, (int)promocode?.PromoDiscount?.DiscountTypeID);
+                            //result = ValidatePromoWithIdNumber(idNumber, promoCode, devicesId, regId, (int)promocode?.PromoDiscount?.DiscountTypeID);
                             if (result != 0)
                             {
                                 code = result;
@@ -81,7 +81,7 @@ namespace LP.WSC.Micro.Promotion.API
                             bookednumber.PromotionID = promocode.ID;
                             bookednumber.IDNumber = idNumber;
                             db.SaveChanges();
-                            promotion = GetPromotionEquation(promocode.PromoDiscount, regId);
+                            //promotion = GetPromotionEquation(promocode.PromoDiscount, regId);
                             code = 0;
                             return promotion;
                         }
@@ -95,19 +95,19 @@ namespace LP.WSC.Micro.Promotion.API
                                     CancelPromotionEquation(Convert.ToInt32(bookednumber.PromotionID));
                                     bookednumber.PromotionID = null;
                                 }
-                                result = ValidatePromoWithIdNumber(idNumber, promoCode, devicesId, regId, (int)promocode?.PromoDiscount?.DiscountTypeID);
-                                if (result != 0)
-                                {
-                                    code = result;
-                                    return promotion;
-                                }
+                                //result = ValidatePromoWithIdNumber(idNumber, promoCode, devicesId, regId, (int)promocode?.PromoDiscount?.DiscountTypeID);
+                                //if (result != 0)
+                                //{
+                                //    code = result;
+                                //    return promotion;
+                                //}
                                 bookednumber.PromotionID = promocode.ID;
                                 bookednumber.IDNumber = idNumber;
                                 if (promocode.MaxNumberOfUses - reservationcodecount == 1)
                                 {
                                     promocode.Status = 2;
                                 }
-                                promotion = GetPromotionEquation(promocode.PromoDiscount, regId);
+                                //promotion = GetPromotionEquation(promocode.PromoDiscount, regId);
                                 db.SaveChanges();
                                 code = 0;
                                 return promotion;
@@ -151,13 +151,13 @@ namespace LP.WSC.Micro.Promotion.API
                     service = GetPlanById(Convert.ToInt32(promoDiscount.PlanID));
                     promotion.Type = promoDiscount.Name;
                     promotion.Value = service.InitialValue;
-                    promotion.Unit = service.Unit.ToString();
+                    //promotion.Unit = service.Unit.ToString();
                     break;
                 case (int)DataContract.Promotion.PromoDiscountType.Recurring:
                     service = GetPlanById(Convert.ToInt32(promoDiscount.PlanID));
                     promotion.Type = promoDiscount.Name;
                     promotion.Value = service.InitialValue;
-                    promotion.Unit = service.Unit.ToString();
+                    //promotion.Unit = service.Unit.ToString();
                     break;
                 case (int)DataContract.Promotion.PromoDiscountType.Booster:
                     promotion.Type = promoDiscount.PromoDiscountType.DiscountType;
@@ -323,61 +323,63 @@ namespace LP.WSC.Micro.Promotion.API
                 bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
                 if (bookednumber != null)
                 {
-                    promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now && x.PromoDiscount.DiscountTypeID == (int)DataContract.Promotion.PromoDiscountType.Booster);
-                    if (promocode != null)
-                    {
-                        promotion = ValidateCustomerPromotionEquation(bookednumber.BookedNumber, promocode.PromoDiscount, regId);
-                        if (promotion != null) // todo check in PlanServiecs 
-                        {
-                            if (promocode.MaxNumberOfUses == -1)
-                            {
-                                db.PromotionHistory.Add(new PromotionHistory { CreationDate = DateTime.Now, PromoCodeID = promocode.ID, PromoDiscountID = promocode.PromoDiscount.ID, RegID = regId });
-                                result = DirectSubscribeToServices(promotion, Convert.ToInt32(promocode.PromoDiscount.PricingEquationID), bookednumber.BookedNumber, regId);
-                                if (result)
-                                    responseCode = ResponseCode.Success;
-                                else
-                                    responseCode = ResponseCode.FAILED;
-                                db.SaveChanges();
-                                return promotion;
-                            }
-                            else
-                            {
-                                int reservationcodecount = db.PromotionHistory.Where(x => x.PromoCodeID == promocode.ID).Count();
-                                if (reservationcodecount < promocode.MaxNumberOfUses)
-                                {
-                                    db.PromotionHistory.Add(new PromotionHistory { CreationDate = DateTime.Now, PromoCodeID = promocode.ID, PromoDiscountID = promocode.PromoDiscount.ID, RegID = regId });
-                                    result = DirectSubscribeToServices(promotion, Convert.ToInt32(promocode.PromoDiscount.PricingEquationID), bookednumber.BookedNumber, regId);
-                                    if (result)
-                                        responseCode = ResponseCode.Success;
-                                    else
-                                        responseCode = ResponseCode.FAILED;
+                    responseCode = ResponseCode.Success;
+                    return promotion;
+                    //promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now && x.PromoDiscount.DiscountTypeID == (int)DataContract.Promotion.PromoDiscountType.Booster);
+                    //if (promocode != null)
+                    //{
+                    //    promotion = ValidateCustomerPromotionEquation(bookednumber.BookedNumber, promocode.PromoDiscount, regId);
+                    //    if (promotion != null) // todo check in PlanServiecs 
+                    //    {
+                    //        if (promocode.MaxNumberOfUses == -1)
+                    //        {
+                    //            db.PromotionHistory.Add(new PromotionHistory { CreationDate = DateTime.Now, PromoCodeID = promocode.ID, PromoDiscountID = promocode.PromoDiscount.ID, RegID = regId });
+                    //            result = DirectSubscribeToServices(promotion, Convert.ToInt32(promocode.PromoDiscount.PricingEquationID), bookednumber.BookedNumber, regId);
+                    //            if (result)
+                    //                responseCode = ResponseCode.Success;
+                    //            else
+                    //                responseCode = ResponseCode.FAILED;
+                    //            db.SaveChanges();
+                    //            return promotion;
+                    //        }
+                    //        else
+                    //        {
+                    //            int reservationcodecount = db.PromotionHistory.Where(x => x.PromoCodeID == promocode.ID).Count();
+                    //            if (reservationcodecount < promocode.MaxNumberOfUses)
+                    //            {
+                    //                db.PromotionHistory.Add(new PromotionHistory { CreationDate = DateTime.Now, PromoCodeID = promocode.ID, PromoDiscountID = promocode.PromoDiscount.ID, RegID = regId });
+                    //                result = DirectSubscribeToServices(promotion, Convert.ToInt32(promocode.PromoDiscount.PricingEquationID), bookednumber.BookedNumber, regId);
+                    //                if (result)
+                    //                    responseCode = ResponseCode.Success;
+                    //                else
+                    //                    responseCode = ResponseCode.FAILED;
 
-                                    if (promocode.MaxNumberOfUses - reservationcodecount == 1)
-                                    {
-                                        promocode.Status = 2;
-                                    }
-                                    db.SaveChanges();
-                                    return promotion;
-                                }
-                                else
-                                {
-                                    responseCode = ResponseCode.PromoCodeNotExistOrExpired;
-                                    return promotion;
-                                }
-                            }
-                        }
-                        else
-                        {
-                            responseCode = ResponseCode.CustomerReachedTheMaximumAllowedRewardsForTheCurrentCycle;
-                            return promotion;
-                        }
+                    //                if (promocode.MaxNumberOfUses - reservationcodecount == 1)
+                    //                {
+                    //                    promocode.Status = 2;
+                    //                }
+                    //                db.SaveChanges();
+                    //                return promotion;
+                    //            }
+                    //            else
+                    //            {
+                    //                responseCode = ResponseCode.PromoCodeNotExistOrExpired;
+                    //                return promotion;
+                    //            }
+                    //        }
+                    //    }
+                    //    else
+                    //    {
+                    //        responseCode = ResponseCode.CustomerReachedTheMaximumAllowedRewardsForTheCurrentCycle;
+                    //        return promotion;
+                    //    }
 
-                    }
-                    else
-                    {
-                        responseCode = ResponseCode.PromoCodeNotExistOrExpired;
-                        return promotion;
-                    }
+                    //}
+                    //else
+                    //{
+                    //    responseCode = ResponseCode.PromoCodeNotExistOrExpired;
+                    //    return promotion;
+                    //}
                 }
                 else
                 {
@@ -402,36 +404,39 @@ namespace LP.WSC.Micro.Promotion.API
                 promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                 if (promocode != null)
                 {
-                    if (promocode.PromoDiscount.DiscountTypeID == (int)DataContract.Promotion.PromoDiscountType.Booster)
-                    {
-                        bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
-                        if (bookednumber != null)
-                        {
+                    responseCode = ResponseCode.Success;
+                    return promotion;
 
-                            promotion = ValidateCustomerPromotionEquation(bookednumber.BookedNumber, promocode.PromoDiscount, regId);
-                            if (promotion != null)// todo check in PlanServiecs 
-                            {
-                                responseCode = ResponseCode.Success;
-                                return promotion;
-                            }
-                            else
-                            {
-                                responseCode = ResponseCode.CustomerReachedTheMaximumAllowedRewardsForTheCurrentCycle;
-                                return promotion;
-                            }
+                    //if (promocode.PromoDiscount.DiscountTypeID == (int)DataContract.Promotion.PromoDiscountType.Booster)
+                    //{
+                    //    bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
+                    //    if (bookednumber != null)
+                    //    {
 
-                        }
-                        else
-                        {
-                            responseCode = ResponseCode.PhoneNumberNotFound;
-                            return promotion;
-                        }
-                    }
-                    else
-                    {
-                        responseCode = ResponseCode.Success;
-                        return GetPromotionEquation(promocode.PromoDiscount, regId);
-                    }
+                    //        promotion = ValidateCustomerPromotionEquation(bookednumber.BookedNumber, promocode.PromoDiscount, regId);
+                    //        if (promotion != null)// todo check in PlanServiecs 
+                    //        {
+                    //            responseCode = ResponseCode.Success;
+                    //            return promotion;
+                    //        }
+                    //        else
+                    //        {
+                    //            responseCode = ResponseCode.CustomerReachedTheMaximumAllowedRewardsForTheCurrentCycle;
+                    //            return promotion;
+                    //        }
+
+                    //    }
+                    //    else
+                    //    {
+                    //        responseCode = ResponseCode.PhoneNumberNotFound;
+                    //        return promotion;
+                    //    }
+                    //}
+                    //else
+                    //{
+                    //    responseCode = ResponseCode.Success;
+                    //    return GetPromotionEquation(promocode.PromoDiscount, regId);
+                    //}
                 }
                 else
                 {
