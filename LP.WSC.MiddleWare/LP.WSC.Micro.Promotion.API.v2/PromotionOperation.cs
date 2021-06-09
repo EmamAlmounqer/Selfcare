@@ -240,7 +240,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                 if (PromoDetails != null)
                 {
-                    if (db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == PromoDetails.ID) >= PromoDetails.MaxNumberOfUses && PromoDetails.MaxNumberOfUses != 0 && PromoDetails.MaxNumberOfUses!= -1)
+                    if (db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == PromoDetails.ID) >= PromoDetails.MaxNumberOfUses && PromoDetails.MaxNumberOfUses != 0 && PromoDetails.MaxNumberOfUses != -1)
                     {
 
                         Result.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
@@ -358,6 +358,16 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     string plugincode = "dashboard";
 
                     int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                    //--------------------------------------Number Detail -------------------------------------------
+                    WSCEntities db = new WSCEntities();
+                    MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    Booked_Numbers numberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == RegID);
+                    if (numberDetails == null)
+                    {
+                        ListResult = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        return Response;
+                    }
+                    //-----------------------------------------------------------------------------------------------
                     using (PromotionService.svc.PromotionServiceClient client = new PromotionService.svc.PromotionServiceClient())
                     {
                         LP.WSC.Micro.Promotion.API.v2.PromotionService.svc.PromotionBenefit promo = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), promoId, plugincode, MSISDN, null);
@@ -392,15 +402,35 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
         public RewardsHistoryRespons GetRewardsHistory(string MSISDN)
         {
+            int RegID = 0;
+            try
+            {
+                RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            catch
+            {
+                RegID = 0;
+            }
             List<GetAdjustmentDetails_Result> PromoHistory = new List<GetAdjustmentDetails_Result>();
             RewardsHistoryRespons Response = new RewardsHistoryRespons();
-            if (ClientContext.Instance != null)
+            if (ClientContext.Instance != null && RegID != 0)
             {
+
+                //----------------------------------------------Number details----------------------------------------------------------
+                WSCEntities db = new WSCEntities();
+                MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                Booked_Numbers numberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == RegID);
+                if (numberDetails == null)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return Response;
+                }
+                //----------------------------------------------------------------------------------------------------------------------
                 //MSISDN = "966570001122";
                 //------------------------DWH Call---------------------------------------------------------------------------------------
 
                 DateTime fromDateWH = DateTime.Now.AddMonths(-3);
-               //DateTime fromDateWH = DateTime.Now;
+                //DateTime fromDateWH = DateTime.Now;
                 DateTime ToDateWH = DateTime.Now;
 
                 /*System.Threading.Tasks.Task.Factory.StartNew(() => {*/
@@ -459,7 +489,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         }
 
                         reward.Amount = Convert.ToDouble(IntAmount * 0.05);
-                        reward.Amount=Math.Round(reward.Amount, 2);
+                        reward.Amount = Math.Round(reward.Amount, 2);
                         reward.Datetime = promo.timestamp.ToWSCFormat();
                         reward.Percentage = 5;
                         reward.Type = "Topup";

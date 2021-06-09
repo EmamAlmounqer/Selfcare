@@ -426,7 +426,7 @@ namespace LP.WSC.Micro.Promotion.API.v2.Controllers
                         //};
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "AvailableEventsPromotion");
-                        return returnParam;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)

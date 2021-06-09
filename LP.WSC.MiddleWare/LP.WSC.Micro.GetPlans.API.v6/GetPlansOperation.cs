@@ -8,6 +8,7 @@ using LP.WSC.Micro.DataContract.GetPlans;
 using LP.WSC.Core.PlanServices;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.DataAccess;
+using LP.WSC.Core.Utilites;
 
 namespace LP.WSC.Micro.GetPlans.API
 {
@@ -467,6 +468,17 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
             }
 
+            //------------------------------validate the number-------------------------
+            WSCEntities db = new WSCEntities();
+            Booked_Numbers numberDetail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
+            if(numberDetail==null)
+            {
+                Results.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+
+                return Results;
+            }
+
+            //------------------------------------------------------------------------
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
             Results = getPlansObj.GetCurrentPacks(MSISDN, regId, isIncludePromotion, out responseCode);

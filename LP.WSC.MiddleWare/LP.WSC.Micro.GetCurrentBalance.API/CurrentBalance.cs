@@ -38,13 +38,17 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                 {
                     if (BookedNumbersDetails.RegId != RegID)
                     {
-                        // var bookednumberinfo = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
-
+                       
                         var ChildCheck = db.Access.FirstOrDefault(x => x.RegID == RegID && x.BookedNumberID == BookedNumbersDetails.ID);
                         if (ChildCheck != null)
                         {
                             RegID = BookedNumbersDetails.RegId ?? 0;
 
+                        }
+                        else
+                        {
+                            responseCode = -2;// phone number not found
+                            return result;
                         }
                     }
                 }
@@ -74,12 +78,12 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                         if (getAccountCountersResult == 0)
                         {
                             var aggWalletCounter = counterStrike.FirstOrDefault(x => x.ID == aggCounterID.ToString());
-                           var BonusWalletCounter = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString());
+                            var BonusWalletCounter = counterStrike.FirstOrDefault(x => x.ID == BounceCounter.ToString());
                             if (aggWalletCounter != null)
                             {
                                 if (BonusWalletCounter != null)
                                 {
-                                    result.RemainingBalance = /*(*/Convert.ToDecimal(aggWalletCounter.CounterValue) /*+ Convert.ToDecimal(BonusWalletCounter.CounterValue)).ToString() +*/ +" " + BalanceCurrency;
+                                    result.RemainingBalance = /*(*/Convert.ToDecimal(aggWalletCounter.CounterValue) /*+ Convert.ToDecimal(BonusWalletCounter.CounterValue)).ToString() +*/ + " " + BalanceCurrency;
                                     result.BounsWallet = Convert.ToDecimal(BonusWalletCounter.CounterValue);
                                     result.RemainingBalanceValue = Convert.ToDecimal(aggWalletCounter.CounterValue); /*+ Convert.ToDecimal(BonusWalletCounter.CounterValue);*/
                                 }
@@ -90,7 +94,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                                     result.BounsWallet = 0;
                                 }
                                 result.Currency = BalanceCurrency;
-                                
+
                                 result.BonusPercentage = 0.05m;
                                 result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
 
