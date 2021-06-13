@@ -98,17 +98,9 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\2.CoreModules\Utilities\LP.Core.Utilities.csproj">
-      <Project>{9c09dca5-682f-4dd2-a18a-9d8daf98a76c}</Project>
-      <Name>LP.Core.Utilities</Name>
-    </ProjectReference>
     <ProjectReference Include="..\3.Common\VMSA.Common\VMSA.Common.csproj">
       <Project>{7409e0bf-8328-41e6-977d-e2e9d87ec980}</Project>
       <Name>VMSA.Common</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
-      <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
-      <Name>LP.WSC.Core</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
       <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>

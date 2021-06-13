@@ -117,14 +117,6 @@
       <Project>{50c844d6-c547-4863-8bb6-4b629b58acf5}</Project>
       <Name>LP.WSC.DataContracts</Name>
     </ProjectReference>
-    <ProjectReference Include="..\2.CoreModules\Utilities\LP.Core.Utilities.csproj">
-      <Project>{9c09dca5-682f-4dd2-a18a-9d8daf98a76c}</Project>
-      <Name>LP.Core.Utilities</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
-      <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
-      <Name>LP.WSC.Core</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />

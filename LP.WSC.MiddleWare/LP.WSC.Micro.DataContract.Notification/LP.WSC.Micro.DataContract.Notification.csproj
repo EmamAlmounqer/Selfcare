@@ -111,16 +111,6 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\2.CoreModules\Utilities\LP.Core.Utilities.csproj">
-      <Project>{9c09dca5-682f-4dd2-a18a-9d8daf98a76c}</Project>
-      <Name>LP.Core.Utilities</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
-      <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
-      <Name>LP.WSC.Core</Name>
-    </ProjectReference>
-  </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <VSToolsPath Condition="'$(VSToolsPath)' == '' and '$(VisualStudioVersion)' != '' and '$(VisualStudioVersion)' != '11.0'">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>

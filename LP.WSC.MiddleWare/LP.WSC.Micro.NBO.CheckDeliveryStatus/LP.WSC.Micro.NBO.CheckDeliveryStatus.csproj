@@ -186,6 +186,18 @@
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
+    <None Include="Web.KSA_Dev.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.KSA_Pord.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.KSA_PreProd.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.KSA_UAT.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
     <None Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -219,10 +231,6 @@
     <ProjectReference Include="..\CallDeliveryAPIs\CallDeliveryAPIs.csproj">
       <Project>{8D8EFA87-AE39-48BA-BDF3-7587893F54D9}</Project>
       <Name>CallDeliveryAPIs</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
-      <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
-      <Name>LP.WSC.Core</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
       <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>

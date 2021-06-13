@@ -11,7 +11,7 @@ namespace LP.WSC.DataAccess
 {
     using System;
     using System.Collections.Generic;
-    
+
     public partial class Booked_Numbers
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
@@ -25,7 +25,7 @@ namespace LP.WSC.DataAccess
             this.ShipmentDetails = new HashSet<ShipmentDetails>();
             this.Threshold = new HashSet<Threshold>();
         }
-    
+
         public int ID { get; set; }
         public Nullable<int> RegId { get; set; }
         public string BookedNumber { get; set; }
@@ -79,7 +79,6 @@ namespace LP.WSC.DataAccess
         public Nullable<int> ActivationState { get; set; }
         public string Avatar { get; set; }
         public bool IsMainPlanShare { get; set; }
-
         public virtual BookingStatus BookingStatus1 { get; set; }
         public virtual City City1 { get; set; }
         public virtual IDType IDType1 { get; set; }

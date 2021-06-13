@@ -86,7 +86,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                 user = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
                 if (user != null)
                 {
-                    number = user.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN);
+                    number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN);
                     if (number == null)
                     {
                         Access accessrecord = db.Access.FirstOrDefault(a => a.Booked_Numbers.BookedNumber == MSISDN && a.AccessTypeID == 1);
