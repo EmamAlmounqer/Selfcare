@@ -80,7 +80,7 @@ namespace LP.WSC.Micro.WebComplaints.API
             VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == MSISDN && p.Code == OTP && p.Status == 1);
             if (ExistVerification != null || OTP == TestOTP)
             {
-                if (ExistVerification.ExpiryDate > DateTime.Now || OTP == TestOTP)
+                if ((ExistVerification!=null && ExistVerification.ExpiryDate > DateTime.Now )|| OTP == TestOTP)
                 {
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Results;

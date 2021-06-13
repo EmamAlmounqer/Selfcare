@@ -96,7 +96,7 @@ namespace CallDeliveryAPIs
             WSCEntities db = new WSCEntities();
             var DeliveryDetails = db.DeliveryRequest.FirstOrDefault(x => x.RegID == regId && x.CareemBookingID == bookingId);
             var DeliveryTrackingStatusDetails = db.DeliveryTrackingStatus.OrderByDescending(x => x.LastUpdateDate).FirstOrDefault(x => x.RegId == regId && x.CourierBookingID == bookingId);
-            if (DeliveryDetails != null && DeliveryTrackingStatusDetails != null)
+            if (DeliveryDetails != null /*&& DeliveryTrackingStatusDetails != null*/)
             {
                 TrackInformation.cancelation_reason = DeliveryDetails.DriverCancelationReason;
 
@@ -107,11 +107,24 @@ namespace CallDeliveryAPIs
                     driver_number = DeliveryDetails.DriverPhoneNumber,
                     notes_to_driver = "",
                 };
-                TrackInformation.driver_location_details = new DriverLocationDetails()
+
+                if(DeliveryTrackingStatusDetails==null)
                 {
-                    longitude = Convert.ToDouble(DeliveryTrackingStatusDetails.Longitude),
-                    latitude = Convert.ToDouble(DeliveryTrackingStatusDetails.Latitude),
-                };
+                    TrackInformation.driver_location_details = new DriverLocationDetails()
+                    {
+                        longitude = Convert.ToDouble(DeliveryDetails.Longitude),
+                        latitude = Convert.ToDouble(DeliveryDetails.Latitude),
+                    };
+                }
+                else
+                {
+                    TrackInformation.driver_location_details = new DriverLocationDetails()
+                    {
+                        longitude = Convert.ToDouble(DeliveryTrackingStatusDetails.Longitude),
+                        latitude = Convert.ToDouble(DeliveryTrackingStatusDetails.Latitude),
+                    };
+                }
+              
                 TrackInformation.vehicle_details = new VehicleDetails()
                 {
                     color = DeliveryDetails.VehicleColor,
@@ -119,8 +132,16 @@ namespace CallDeliveryAPIs
                     make = DeliveryDetails.VehicleMake,
                     model = DeliveryDetails.VehicleModel
                 };
-                TrackInformation.status = DeliveryTrackingStatusDetails.Status;
-                TrackInformation.eta = Convert.ToInt16(DeliveryTrackingStatusDetails.ETA);
+                if (DeliveryTrackingStatusDetails == null)
+                {
+                    TrackInformation.status = "DRIVER_COMING";
+                }
+                else
+                {
+                    TrackInformation.status = DeliveryTrackingStatusDetails.Status;
+                }
+                
+                TrackInformation.eta = Convert.ToInt16(0);
                 return TrackInformation;
 
             }

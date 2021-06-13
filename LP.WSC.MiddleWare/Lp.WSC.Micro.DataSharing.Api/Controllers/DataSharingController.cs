@@ -24,8 +24,7 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
             param.Add("Type", ServiceType);
-
-
+            
             var outParam = new Dictionary<string, object>();
             PlanShareSummaryResponse returnParam = new PlanShareSummaryResponse();
             WebAPIResponse faildresponse;
@@ -34,118 +33,199 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
                 try
                 {
 
-                    //    returnParam.TotalPlan = 26843545600;
-                    //    returnParam.Unit = "bytes";
-                    //    returnParam.Used = 2469606195;
-                    //    returnParam.MaxAllowedLimit = 10737418240;
-                    //    returnParam.MaxAllowedConsumers = 5;
-                    //    returnParam.ActiveSharings = new List<ActiveSharingObj>()
-                    //    {
-                    //        new ActiveSharingObj()
-                    //        {
-                    //          Type= "Data",
-                    //          Limit=2147483648,
-                    //          Used= 536870912,
-                    //          MSISDN= "966receiver",
-                    //          Requests= null,
-                    //          PlanShareId=10011,
-                    //          Relation="Family",
-                    //          AvatarName=null,
-                    //          Name="Family1"
-                    //        },
-                    //        new ActiveSharingObj()
-                    //        {
-                    //          Type= "Data",
-                    //          Limit=5368709120,
-                    //          Used= 1342177280,
-                    //          MSISDN= "966receiver",
-                    //          Requests=new List<string>(){ "AskingForMorData" },
-                    //          PlanShareId=10012,
-                    //          Relation="Friends",
-                    //          AvatarName=null,
-                    //          Name="Friends1"
-                    //        }
+                    returnParam.TotalPlan = 26843545600;
+                    returnParam.Unit = "bytes";
+                    returnParam.Used = 2469606195;
+                    returnParam.MaxAllowedLimit = 10737418240;
+                    returnParam.MaxAllowedConsumers = 5;
+                    returnParam.ActiveSharings = new List<ActiveSharingObj>()
+                        {
+                            new ActiveSharingObj()
+                            {
+                              Type= "Data",
+                              Limit=2147483648,
+                              Used= 536870912,
+                              Available=1073741824,
+                              MSISDN= "966receiver",
+                              Requests= null,
+                              PlanShareId=10011,
+                              Relation="Family",
+                              AvatarName=null,
+                              Name="Family1",
+                              IsSuspended=false,
+                              NextCycleShareAction=null
 
-                    //    };
-                    //    returnParam.InactiveSharings = new List<InactiveSharingsObj>()
-                    //    {
-                    //        new InactiveSharingsObj()
-                    //        {
-                    //            MSISDN= "966child1",
-                    //            Type= "Data",
-                    //            Relation="Friends",
-                    //             AvatarName=null,
-                    //              Name="Friends2",
-                    //            Eligilbity= new EligilbityObj()
-                    //            {
-                    //                IsEligible=false,
-                    //                IneligibilityReasons=new List<IneligibilityReasonsObj>()
-                    //                {
-                    //                    new IneligibilityReasonsObj()
-                    //                    {
-                    //                         Action="ManagePlan",
-                    //                         Key="NoActivePlan",
-
-                    //                    },
-                    //                    new IneligibilityReasonsObj()
-                    //                    {
-                    //                         Action="Notificaiton",
-                    //                         Key="AlreadyWithSharedData",
-                    //                    },
-                    //                     new IneligibilityReasonsObj()
-                    //                    {
-                    //                         Action="",
-                    //                         Key="ProductNotAllowed",
-                    //                    },
-                    //                      new IneligibilityReasonsObj()
-                    //                    {
-                    //                         Action="",
-                    //                         Key="NotActive",
-                    //                    },
-                    //                      new IneligibilityReasonsObj()
-                    //                    {
-                    //                         Action="",
-                    //                         Key="LeftByConsumer",
-                    //                    }
-                    //                }
-                    //            }
-
-                    //        },
-                    //        new InactiveSharingsObj()
-                    //        {
-                    //            MSISDN= "966child1",
-                    //            Type= "Data",
-                    //            Relation="Friends",
-                    //            AvatarName=null,
-                    //            Name="Friends3",
-                    //            Eligilbity= new EligilbityObj()
-                    //            {
-                    //                IsEligible=true,
-                    //                IneligibilityReasons=null,
-                    //                Warnings=new List<WarningsObj>()
-                    //                {
-                    //                    new WarningsObj()
-                    //                    {
-                    //                         Key="MaxLimitReached",
-                    //                         Action=""
-                    //                    }
-
-                    //                }
+                            },
+                            new ActiveSharingObj()
+                            {
+                              Type= "Data",
+                              Limit=5368709120,
+                              Used= 1342177280,
+                              Available=1073741824,
+                              MSISDN= "966receiver",
+                              Requests=new List<string>(){ "AskingForMorData" },
+                              PlanShareId=10012,
+                              Relation="Friends",
+                              AvatarName=null,
+                              Name="Friends1",
+                              IsSuspended=false,
+                              NextCycleShareAction =  new NextCycleShareActionObj()
+                                  {
+                                      Action="Downgrade",
+                                      Amount=1073741824
+                                  }
 
 
-                    //            }
-                    //        }
-                    //    };
-                    using (DataShareOperation dataShareOperation = new DataShareOperation())
+
+
+                            },
+                             new ActiveSharingObj()
+                            {
+                              Type= "Data",
+                              Limit=5368709120,
+                              Used= 1342177280,
+                              Available=1073741824,
+                              MSISDN= "966receiver",
+                              Requests=new List<string>(){ "AskingForMorData" },
+                              PlanShareId=10012,
+                              Relation="Friends",
+                              AvatarName=null,
+                              Name="",
+                              IsSuspended=true,
+                              NextCycleShareAction =  new NextCycleShareActionObj()
+                                  {
+                                      Action="Suspend",
+                                      Amount=0
+                                  }
+
+
+
+
+                            }
+
+                        };
+                    returnParam.InactiveSharings = new List<InactiveSharingsObj>()
+                        {
+                            new InactiveSharingsObj()
+                            {
+                                MSISDN= "966child1",
+                                Type= "Data",
+                                Relation="Friends",
+                                AvatarName=null,
+                                Name="Friends2",
+                                Eligilbity= new EligilbityObj()
+                                {
+                                    IsEligible=false,
+                                    IneligibilityReasons=new List<IneligibilityReasonsObj>()
+                                    {
+                                        new IneligibilityReasonsObj()
+                                        {
+                                             Action="ManagePlan",
+                                             Key="NoActivePlan",
+
+                                        },
+                                        new IneligibilityReasonsObj()
+                                        {
+                                             Action="Notificaiton",
+                                             Key="AlreadyWithSharedData",
+                                        },
+                                         new IneligibilityReasonsObj()
+                                        {
+                                             Action="",
+                                             Key="ProductNotAllowed",
+                                        },
+                                          new IneligibilityReasonsObj()
+                                        {
+                                             Action="",
+                                             Key="NotActive",
+                                        },
+                                          new IneligibilityReasonsObj()
+                                        {
+                                             Action="",
+                                             Key="LeftByConsumer",
+                                        },
+                                           new IneligibilityReasonsObj()
+                                        {
+                                             Action="",
+                                             Key="ExceedTotalSharingLimit",
+                                        },
+                                            new IneligibilityReasonsObj()
+                                        {
+                                             Action="",
+                                             Key="ExceedMaxNumberOfConsumers",
+                                        }
+                                    },
+                                    Warnings=null
+                                },
+
+
+                            },
+                            new InactiveSharingsObj()
+                            {
+                                MSISDN= "966child1",
+                                Type= "Data",
+                                Relation="Friends",
+                                AvatarName=null,
+                                Name="Friends3",
+                                Eligilbity= new EligilbityObj()
+                                {
+                                    IsEligible=true,
+                                    IneligibilityReasons=null,
+                                    Warnings=new List<WarningsObj>()
+                                    {
+                                        new WarningsObj()
+                                        {
+                                             Key="MaxLimitReached",
+                                             Action=""
+                                        }
+
+                                    }
+
+
+                                }
+                            }
+                        };
+                    returnParam.RemovedSharings = new List<RemovedSharingsObj>()
                     {
+                        new RemovedSharingsObj()
+                        {
+                            MSISDN="966friend3",
+                            Type="DATA",
+                            Limit=5368709120,
+                            Unit="Byte",
+                            Used=1342177280,
+                            RemoveDate="20210607T123122"
 
-                        returnParam = dataShareOperation.Summary(MSISDN, ServiceType);
-                        outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "PlanShareSummary");
-                        // returnParam.Response.Code = 8;
-                        // return boolResult;
-                        //}
-                    }
+
+                        },
+                        new RemovedSharingsObj()
+                        {
+                            MSISDN="966friend4",
+                            Type="DATA",
+                            Limit=1073741824,
+                            Unit="Byte",
+                            Used=1073741824,
+                            RemoveDate="20210607T123122"
+
+
+                        }
+                    };
+
+
+
+                   
+                    returnParam.Response.Code = 8;
+                    return returnParam;
+                    //using (DataShareOperation dataShareOperation = new DataShareOperation())
+                    //{
+
+                    //    returnParam = dataShareOperation.Summary(MSISDN, ServiceType);
+                    //    outParam.Add("returnParam", returnParam);
+                    //    audit.NotifyOutputParameters(outParam, "", "PlanShareSummary");
+                    //    // returnParam.Response.Code = 8;
+                    //    // return boolResult;
+                    //    //}
+                    //}
                 }
 
                 catch (FaultException ex)
@@ -697,6 +777,97 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
                         audit.NotifyOutputParameters(outParam, "", "PlanShareConsumer");
                         //returnParam.Response.Code = 8;
                         // return boolResult;
+                    }
+
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+
+
+
+            }
+        }
+
+        [Route("Status")]
+        [HttpGet]
+        public PlanShareStatusResponse Status(string MSISDN, string ServiceType)
+        {
+            var param = new Dictionary<string, object>();
+            param.Add("MSISDN", MSISDN);
+            param.Add("ServiceType", ServiceType);
+
+
+            var outParam = new Dictionary<string, object>();
+            PlanShareStatusResponse returnParam = new PlanShareStatusResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (DataShareOperation dataShareOperation = new DataShareOperation())
+                    {
+                        returnParam.IsPlanShared = true;
+                        returnParam.TotalSharingAmounts = 5368709120;
+                        returnParam.Unit = "Byte";
+                        returnParam.ActiveSharingCount = 3;
+                        
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "PlanShareStatus");
+                        returnParam.Response.Code = 8;
+                        return returnParam;
                     }
 
                 }

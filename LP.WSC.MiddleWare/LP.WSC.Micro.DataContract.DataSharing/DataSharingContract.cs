@@ -26,6 +26,10 @@ namespace LP.WSC.Micro.DataContract.DataSharing
         public List<ActiveSharingObj> ActiveSharings { set; get; }
         [DataMember]
         public List<InactiveSharingsObj> InactiveSharings { set; get; }
+        [DataMember]
+        public List<RemovedSharingsObj> RemovedSharings { set; get; }
+
+
 
     }
 
@@ -43,6 +47,9 @@ namespace LP.WSC.Micro.DataContract.DataSharing
         public decimal Used { set; get; }
 
         [DataMember]
+        public decimal Available { set; get; }
+
+        [DataMember]
         public string MSISDN { set; get; }
 
         [DataMember]
@@ -56,7 +63,13 @@ namespace LP.WSC.Micro.DataContract.DataSharing
 
         [DataMember]
         public string Name { set; get; }
-        
+
+        [DataMember]
+        public bool IsSuspended { set; get; }
+
+        [DataMember]
+        public NextCycleShareActionObj NextCycleShareAction { set; get; }
+
 
         [DataMember]
         public List<string> Requests { set; get; }
@@ -84,6 +97,45 @@ namespace LP.WSC.Micro.DataContract.DataSharing
         public EligilbityObj Eligilbity { set; get; }
 
     }
+
+
+
+    [Serializable]
+    [DataContract]
+    public class NextCycleShareActionObj
+    {
+        [DataMember]
+        public string Action { set; get; }
+
+        [DataMember]
+        public decimal Amount { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class RemovedSharingsObj
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+
+        [DataMember]
+        public string Type { set; get; }
+
+        [DataMember]
+        public decimal Limit { set; get; }
+
+        [DataMember]
+        public string Unit { set; get; }
+
+        [DataMember]
+        public decimal Used { set; get; }
+
+        [DataMember]
+        public string RemoveDate { set; get; }
+
+    }
+
 
 
     [Serializable]
@@ -187,6 +239,20 @@ namespace LP.WSC.Micro.DataContract.DataSharing
         public SharedPlanDetailsObj SharedPlanDetails { set; get; }
     }
 
+    [Serializable]
+    [DataContract]
+    public class PlanShareStatusResponse : ReturnResponse
+    {
+        [DataMember]
+        public bool IsPlanShared { set; get; }
+        [DataMember]
+        public decimal TotalSharingAmounts { set; get; }
+        [DataMember]
+        public int ActiveSharingCount { set; get; }
+        [DataMember]
+        public string Unit { set; get; }
+
+    }
 
     [Serializable]
     [DataContract]

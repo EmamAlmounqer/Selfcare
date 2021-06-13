@@ -567,7 +567,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
                 return Response;
             }
             if (!string.IsNullOrEmpty(MSISDN))
-                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             else
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
@@ -578,10 +578,10 @@ namespace Lp.WSC.Micro.DataSharing.Api
                 Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 if (NumberDetails != null)
                 {
-                    bool test = true;
+
                     POPlanServices client = new POPlanServices();
                     ServiceType = ServiceType.ToUpper();
-                    POResponse = client.GetConsumerDetails(MSISDN, (eServiceType)Enum.Parse(typeof(eServiceType), ServiceType),  out resultCode);
+                    POResponse = client.GetConsumerDetails(MSISDN, (eServiceType)Enum.Parse(typeof(eServiceType), ServiceType), out resultCode);
                     if (resultCode.ErrorCode == "000")
                     {
                         Response.SharedPlanDetails = new SharedPlanDetailsObj();
@@ -771,7 +771,54 @@ namespace Lp.WSC.Micro.DataSharing.Api
             }
         }
 
+        public PlanShareStatusResponse Status(string MSISDN, string ServiceType)
+        {
+            PlanShareStatusResponse Response = new PlanShareStatusResponse();
+            ResultCode resultCode;
+            //P.WSC.Core.POPlanServices.SharedPlanDetails POResponse = new SharedPlanDetails();
+            string Email = string.Empty;
+            int regId;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            if (!string.IsNullOrEmpty(MSISDN))
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                return Response;
+            }
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                if (NumberDetails != null)
+                {
+                    POPlanServices client = new POPlanServices();
+                    ServiceType = ServiceType.ToUpper();
 
 
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Response;
+
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return Response;
+                }
+
+            }
+
+
+
+        }
     }
 }
