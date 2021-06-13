@@ -2272,8 +2272,8 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     else
                     {
-                        if (group.FirstOrDefault(x => x.ServiceNameEn == "Data_RechargeCard_Anytime_1GB") != null)
-                            packs.CanBuyAgain = false;
+                        //if (group.FirstOrDefault(x => x.ServiceNameEn == "Data_RechargeCard_Anytime_1GB") != null)
+                        //    packs.CanBuyAgain = false;
                         else packs.CanBuyAgain = true;
 
                     }
