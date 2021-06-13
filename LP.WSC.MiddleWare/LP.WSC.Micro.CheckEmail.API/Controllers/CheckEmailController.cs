@@ -19,6 +19,7 @@ namespace LP.WSC.Micro.CheckEmail.API.Controllers
         /// </summary>
         /// <param name="email">email address</param>
         /// <returns></returns>
+        /// 
         [Route("Email")]
         [HttpPost]
         public CheckEmailResponse Email(string email)
