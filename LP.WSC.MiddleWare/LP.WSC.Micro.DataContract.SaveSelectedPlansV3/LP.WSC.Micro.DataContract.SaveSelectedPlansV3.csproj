@@ -96,6 +96,10 @@
     <Compile Include="SaveSelectedPlansContract.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
+      <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
+      <Name>LP.WSC.Core</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.Extras\LP.WSC.Micro.DataContract.Extras.csproj">
       <Project>{088e8ed4-502b-43cb-90f5-1735258243d3}</Project>
       <Name>LP.WSC.Micro.DataContract.Extras</Name>
