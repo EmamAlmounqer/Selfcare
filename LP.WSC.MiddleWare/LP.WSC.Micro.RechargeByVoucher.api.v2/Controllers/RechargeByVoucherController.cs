@@ -37,7 +37,7 @@ namespace LP.WSC.Micro.RechargeByVoucher.api.v2.Controllers
                         RechargeByVoucherResponseResponse = rechargeByVoucherOperation.RechargeByVoucher(voucherCode, MSISDN);
                         outParam.Add("RechargeByVoucherResponseResponse", RechargeByVoucherResponseResponse);
                         audit.NotifyOutputParameters(outParam, "", "RechargeByVoucherV2");
-                        RechargeByVoucherResponseResponse.Wallet = null;
+                       
 
 
                     }
