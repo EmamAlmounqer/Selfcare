@@ -51,14 +51,14 @@
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\LP.WSC.Micro.RegisterCCWVerify\bin\EntityFramework.dll</HintPath>
+      <HintPath>..\External\Dlls\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\LP.WSC.Micro.RegisterCCWVerify\bin\EntityFramework.SqlServer.dll</HintPath>
+      <HintPath>..\External\Dlls\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="LP.PaymentManagement.DataContracts">
-      <HintPath>\\10.4.1.39\c$\Leading-Point\SCAPI\LP.ESBSubscriber\bin\LP.PaymentManagement.DataContracts.dll</HintPath>
+      <HintPath>..\External\Dlls\LP.PaymentManagement.DataContracts.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.AI.Agent.Intercept, Version=1.2.0.1011, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.1.2.0\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>
@@ -91,10 +91,10 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Common, Version=5.0.414.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\LP.WSC.Micro.CheckExistingEmail\bin\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
+      <HintPath>..\External\Dlls\Microsoft.Practices.EnterpriseLibrary.Common.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Practices.EnterpriseLibrary.Configuration.Design">
-      <HintPath>..\..\..\..\OMSMatrix\CoreModules\Utilities\bin\Debug\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll</HintPath>
+      <HintPath>..\External\Dlls\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.ServiceBus, Version=2.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\ServiceBus.v1_1.1.0.5\lib\net40-full\Microsoft.ServiceBus.dll</HintPath>
@@ -160,10 +160,6 @@
       <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
       <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.ChangeNumber\LP.WSC.Micro.ChangeNumber.csproj">
-      <Project>{27e878a2-c94e-4ed5-883c-2030f7c47dff}</Project>
-      <Name>LP.WSC.Micro.ChangeNumber</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.ConfirmDelivery.API\LP.WSC.Micro.NBO.ConfirmDelivery.API.csproj">
       <Project>{7337e429-add9-4a12-832b-701517674479}</Project>
       <Name>LP.WSC.Micro.NBO.ConfirmDelivery.API</Name>
@@ -213,30 +209,6 @@
     <PlatformTarget>x86</PlatformTarget>
     <ErrorReport>prompt</ErrorReport>
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Pord|AnyCPU'">
-    <OutputPath>bin\</OutputPath>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Pord|x86'">
-    <OutputPath>bin\</OutputPath>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Dev|AnyCPU'">
-    <OutputPath>bin\</OutputPath>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Dev|x86'">
-    <OutputPath>bin\</OutputPath>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_UAT|AnyCPU'">
-    <OutputPath>bin\</OutputPath>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_UAT|x86'">
-    <OutputPath>bin\</OutputPath>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_PreProd|AnyCPU'">
-    <OutputPath>bin\</OutputPath>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_PreProd|x86'">
-    <OutputPath>bin\</OutputPath>
   </PropertyGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />

@@ -50,7 +50,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="BasicAuthenticationUsingWCF">
-      <HintPath>..\External\BasicAuthenticationUsingWCF.dll</HintPath>
+      <HintPath>..\External\Dlls\BasicAuthenticationUsingWCF.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
@@ -62,7 +62,7 @@
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Microsoft.ServiceModel.Web">
-      <HintPath>..\External\Microsoft.ServiceModel.Web.dll</HintPath>
+      <HintPath>..\External\Dlls\Microsoft.ServiceModel.Web.dll</HintPath>
     </Reference>
     <Reference Include="RestSharp">
       <HintPath>..\packages\RestSharp.105.0.1\lib\net4\RestSharp.dll</HintPath>

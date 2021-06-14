@@ -215,7 +215,7 @@ namespace LP.WSC.Micro.WebComplaints.API
             CategoiresResponse mainCategoires = new CategoiresResponse();
             SubCategory subCategory = new SubCategory();
 
-            List<TicketCategories> GetTicketLookups = CRMWrapper.GetTicketLookups();
+            List<TicketCategories> GetTicketLookups = CRMWrapper.GetTicketLookups(2);
 
             if (GetTicketLookups.Count > 0)
             {

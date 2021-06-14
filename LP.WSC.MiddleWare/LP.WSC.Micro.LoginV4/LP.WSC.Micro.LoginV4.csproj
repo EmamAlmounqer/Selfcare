@@ -46,10 +46,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework">
-      <HintPath>..\LP.WSC.Micro.NBO.ConfirmDeliveryV2\bin\EntityFramework.dll</HintPath>
+      <HintPath>..\External\Dlls\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework.SqlServer">
-      <HintPath>..\..\..\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.Micro.PaymentHistoryV3\bin\EntityFramework.SqlServer.dll</HintPath>
+      <HintPath>..\External\Dlls\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.AI.Agent.Intercept, Version=2.0.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.2.0.6\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>

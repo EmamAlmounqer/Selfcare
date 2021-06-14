@@ -51,4 +51,16 @@ namespace LP.WSC.Micro.DataContact.WebComplaints
         public string TicketId { set; get; }
     }
 
+    [Serializable]
+    [DataContract]
+    public enum eBrand
+    {
+        [EnumMember]
+        FA = 1,
+        [EnumMember]
+        VM = 2,
+        [EnumMember]
+        Both = 3,
+
+    }
 }

@@ -19,7 +19,6 @@ using LP.WSC.Core.POPlanServices;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.Utilites;
-using LP.WSC.Micro.NBO.DeliveryInformation;
 using LP.WSC.Core.CRMIntegration;
 using System.Threading.Tasks;
 

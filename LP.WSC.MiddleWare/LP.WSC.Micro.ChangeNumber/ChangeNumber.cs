@@ -3,7 +3,6 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.DataAccess;
-using LP.WSC.Micro.ChangeNumber.PlanServices;
 using LP.WSC.Micro.DataContract.ChangeNumber;
 using LP.WSC.NobillCommunicator;
 using System;

@@ -206,13 +206,21 @@
       <Project>{c845f7d9-1d3b-4b9c-aab1-ec3ca8dfcb01}</Project>
       <Name>LP.WSC.Micro.DataContract.GetCountryRates</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContact.GetUserProfile\LP.WSC.Micro.DataContract.GetUserProfile.csproj">
+      <Project>{4faf5ac7-e664-417c-946c-bd017db1df72}</Project>
+      <Name>LP.WSC.Micro.DataContract.GetUserProfile</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContact.Login\LP.WSC.Micro.DataContact.Login.csproj">
+      <Project>{b89608e3-128c-4d33-8566-d0de24065c43}</Project>
+      <Name>LP.WSC.Micro.DataContact.Login</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.NBO.CommitReservationWithoutCheck\LP.WSC.Micro.DataContact.NBO.CommitReservationWithoutCheck.csproj">
       <Project>{6ddb6013-57d3-4277-a260-d66d27c4833d}</Project>
       <Name>LP.WSC.Micro.DataContact.NBO.CommitReservationWithoutCheck</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.DataContact.NBO.GetNumbers\LP.WSC.Micro.DataContact.NBO.GetNumbers.csproj">
-      <Project>{a77eb70b-53c5-45c9-9edd-ac274a7d280d}</Project>
-      <Name>LP.WSC.Micro.DataContact.NBO.GetNumbers</Name>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContact.NBO.GetNumbersV2\LP.WSC.Micro.DataContact.NBO.GetNumbersV2.csproj">
+      <Project>{46f3649c-e300-4e4e-b8ca-4baa2ae6efe7}</Project>
+      <Name>LP.WSC.Micro.DataContact.NBO.GetNumbersV2</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.NBO.ReserveNumbersWithoutCheck\LP.WSC.Micro.DataContact.NBO.ReserveNumbersWithoutCheck.csproj">
       <Project>{fb334491-9917-468b-a4f8-0d20a53f183b}</Project>
@@ -230,6 +238,10 @@
       <Project>{8d07f40f-8c13-49ad-a52f-b18343b573d1}</Project>
       <Name>LP.WSC.Micro.DataContact.PasswordManagement</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContact.RechargeAccountBalance\LP.WSC.Micro.DataContract.RechargeAccountBalance.csproj">
+      <Project>{c2a86888-c539-4ff1-a188-6312975096db}</Project>
+      <Name>LP.WSC.Micro.DataContract.RechargeAccountBalance</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.RegisterCCWVerify\LP.WSC.Micro.DataContract.RegisterCCWVerify.csproj">
       <Project>{88a9f1b6-d1de-4b13-abe3-7e6afa45abe4}</Project>
       <Name>LP.WSC.Micro.DataContract.RegisterCCWVerify</Name>
@@ -237,6 +249,10 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.Register\LP.WSC.Micro.DataContact.Register.csproj">
       <Project>{12051b69-4ef0-4de5-b229-ee67599f4546}</Project>
       <Name>LP.WSC.Micro.DataContact.Register</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContact.SimReplacement\LP.WSC.Micro.DataContract.SimReplacement.csproj">
+      <Project>{a6d709aa-373b-4c1c-bb83-7ac552be83ed}</Project>
+      <Name>LP.WSC.Micro.DataContract.SimReplacement</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.SNS\LP.WSC.Micro.DataContract.SNS.csproj">
       <Project>{38211cf8-d111-4ad6-9fd5-aba9abd11fe6}</Project>
@@ -333,6 +349,10 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.RegisterDevice\LP.WSC.Micro.DataContract.RegisterDevice.csproj">
       <Project>{36237fc5-f015-4577-bb1c-a0f1c807baec}</Project>
       <Name>LP.WSC.Micro.DataContract.RegisterDevice</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.SaveSelectedPlans\LP.WSC.Micro.DataContract.SaveSelectedPlans.csproj">
+      <Project>{a279b654-7872-4508-8069-9c9a85a0698c}</Project>
+      <Name>LP.WSC.Micro.DataContract.SaveSelectedPlans</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.SubscribePlans\LP.WSC.Micro.DataContract.SubscribePlans.csproj">
       <Project>{6a70da7b-1f1b-4729-aed0-ab0ae1076762}</Project>

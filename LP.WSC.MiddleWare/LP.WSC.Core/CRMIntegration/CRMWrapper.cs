@@ -546,13 +546,13 @@ namespace LP.WSC.Core.CRMIntegration
         }
 
 
-        private static  void PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel channel, SendEmailPRTGAndCriticalError.IntegrationAPIName APIName, SendEmailPRTGAndCriticalError.Type Type, string exception, string code, string message, int regId)
+        private static void PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel channel, SendEmailPRTGAndCriticalError.IntegrationAPIName APIName, SendEmailPRTGAndCriticalError.Type Type, string exception, string code, string message, int regId)
         {
             using (SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient Client = new SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient())
             {
 
-                 Client.RaiseAlarmAsync(channel, APIName, Type, exception, code, message, regId);
-              
+                Client.RaiseAlarmAsync(channel, APIName, Type, exception, code, message, regId);
+
             }
         }
 
@@ -709,7 +709,7 @@ namespace LP.WSC.Core.CRMIntegration
         }
 
 
-        public static List<TicketCategories> GetTicketLookups()
+        public static List<TicketCategories> GetTicketLookups(int brand)
         {
             List<TicketCategories> oGetTicketLookups = new List<TicketCategories>();
             HttpClient client = new HttpClient(new CRMHandler());
@@ -718,7 +718,7 @@ namespace LP.WSC.Core.CRMIntegration
                 client.BaseAddress = new Uri(_baseAddress);
                 client.DefaultRequestHeaders.Accept.Clear();
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
-                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "CRMService/GetTicketLookups");
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "CRMService/GetTicketLookups" + brand);
 
                 //var JsonObjDMSDocument = JsonConvert.SerializeObject(oCRMFlowStatus);
                 //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
@@ -729,7 +729,7 @@ namespace LP.WSC.Core.CRMIntegration
                     var result = response.Content.ReadAsStringAsync().Result;
                     oGetTicketLookups = JsonConvert.DeserializeObject<List<TicketCategories>>(result);
 
-                    
+
                 }
                 //else
                 //{

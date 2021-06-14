@@ -69,7 +69,7 @@
       <HintPath>..\packages\RestSharp.106.6.10\lib\net452\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="Swashbuckle.Core">
-      <HintPath>..\LP.WSC.Micro.CreditTransfer.API\bin\Swashbuckle.Core.dll</HintPath>
+      <HintPath>..\External\Dlls\Swashbuckle.Core.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Net.Http" />
@@ -455,9 +455,17 @@
       <Project>{88a9f1b6-d1de-4b13-abe3-7e6afa45abe4}</Project>
       <Name>LP.WSC.Micro.DataContract.RegisterCCWVerify</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContact.SimReplacement\LP.WSC.Micro.DataContract.SimReplacement.csproj">
+      <Project>{a6d709aa-373b-4c1c-bb83-7ac552be83ed}</Project>
+      <Name>LP.WSC.Micro.DataContract.SimReplacement</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.Activations\LP.WSC.Micro.DataContract.Activations.csproj">
       <Project>{454e8603-5f56-4295-88e4-a2f6c06fe593}</Project>
       <Name>LP.WSC.Micro.DataContract.Activations</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.SaveSelectedPlansV3\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.csproj">
+      <Project>{87544bd9-094b-429b-9871-47e682dc4494}</Project>
+      <Name>LP.WSC.Micro.DataContract.SaveSelectedPlansV3</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
