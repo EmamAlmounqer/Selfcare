@@ -2040,6 +2040,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                 foreach (var group in GroubServeses)
                 {
+                    List<int> CurrentServiceIDs = new List<int>();
                     Pack packs = new Pack();
                     List<string> PackCountries = new List<string>();
                     List<string> PackZones = new List<string>();
@@ -2089,6 +2090,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
                             Services.ID = Service.CurrentServiceID;
+                            CurrentServiceIDs.Add(Service.CurrentServiceID);
                             Services.isBooster = Service.IsBooster;
                             if (Service.ServiceChargingType == eServiceChargingType.RenewableBundle || Service.ServiceChargingType == eServiceChargingType.PAYG)
                             {
@@ -2216,6 +2218,14 @@ namespace LP.WSC.Micro.GetPlans.API
                                 }
 
                             }
+                            ////////////////////////////
+                            if (AvailableService.FirstOrDefault(x => x.Id == CurrentServiceIDs.Distinct().FirstOrDefault() && x.VoucherType != null) != null)
+                            {
+
+                                Services.IsVocherPlan = true;
+
+                            }
+
                             packs.Services.Add(Services);
 
 
@@ -2225,6 +2235,8 @@ namespace LP.WSC.Micro.GetPlans.API
                             packs.PackageType = "Mix";
                         else
                             packs.PackageType = group.Select(p => p.ServiceType).FirstOrDefault().ToString().Replace("_", "-");
+
+
 
                     }
                     catch
@@ -2255,8 +2267,11 @@ namespace LP.WSC.Micro.GetPlans.API
                     else
                     {
                         packs.ValidityInDays = AvailableService.Select(x => x.DurationInDays).FirstOrDefault();
-                        packs.Price = prices;//AvailableService.Select(x => x.Cost).FirstOrDefault();
-                        packs.packCode = "Single" + "_" + AvailableService.Select(x => x.Id).FirstOrDefault();
+                        packs.Price = prices;//AvailableService.Select(x => x.Cost).FirstOrDefault(); 
+                        if (AvailableService.Select(x => x.Id).FirstOrDefault() != 0)
+                            packs.packCode = "Single" + "_" + AvailableService.Select(x => x.Id).FirstOrDefault();
+                        else packs.packCode = "Single" + "_" + CurrentServiceIDs.Distinct().FirstOrDefault();
+
                     }
                     packs.Validity = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault() == new DateTime() ? null : group.Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();
                     packs.ExpiryDate = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault() == new DateTime() ? null : group.Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();
@@ -2272,9 +2287,10 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     else
                     {
-                        //if (group.FirstOrDefault(x => x.ServiceNameEn == "Data_RechargeCard_Anytime_1GB") != null)
-                        //    packs.CanBuyAgain = false;
-                        /*else*/ packs.CanBuyAgain = true;
+                        if (group.FirstOrDefault(x => x.ServiceNameEn == "Data_RechargeCard_Anytime_1GB") != null)
+                            packs.CanBuyAgain = false;
+                        else
+                            packs.CanBuyAgain = true;
 
                     }
                     if (PackCountries.Count > 0)

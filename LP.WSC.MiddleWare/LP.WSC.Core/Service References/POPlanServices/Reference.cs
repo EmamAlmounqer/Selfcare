@@ -7561,6 +7561,13 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/TransferPlanBalance", ReplyAction="http://tempuri.org/IPlanService/TransferPlanBalanceResponse")]
         System.Threading.Tasks.Task<bool> TransferPlanBalanceAsync(string MSISDN, string transferToMSISDN, int transferDenominationId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewal", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewalResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAutoRenewalResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CheckAutoRenewal(string msisdn, bool isForInsurance);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewal", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewalResponse")]
+        System.Threading.Tasks.Task<bool> CheckAutoRenewalAsync(string msisdn, bool isForInsurance);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -8076,6 +8083,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<bool> TransferPlanBalanceAsync(string MSISDN, string transferToMSISDN, int transferDenominationId) {
             return base.Channel.TransferPlanBalanceAsync(MSISDN, transferToMSISDN, transferDenominationId);
+        }
+        
+        public bool CheckAutoRenewal(string msisdn, bool isForInsurance) {
+            return base.Channel.CheckAutoRenewal(msisdn, isForInsurance);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CheckAutoRenewalAsync(string msisdn, bool isForInsurance) {
+            return base.Channel.CheckAutoRenewalAsync(msisdn, isForInsurance);
         }
     }
 }

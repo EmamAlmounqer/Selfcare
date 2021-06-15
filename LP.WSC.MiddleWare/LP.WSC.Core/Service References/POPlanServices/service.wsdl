@@ -554,6 +554,15 @@
   <wsdl:message name="IPlanService_TransferPlanBalance_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q59="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q59:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAutoRenewal_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAutoRenewal" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAutoRenewal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAutoRenewalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAutoRenewal_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q60="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q60:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -855,6 +864,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/TransferPlanBalance" message="tns:IPlanService_TransferPlanBalance_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/TransferPlanBalanceResponse" message="tns:IPlanService_TransferPlanBalance_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/TransferPlanBalanceResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_TransferPlanBalance_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAutoRenewal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CheckAutoRenewal" message="tns:IPlanService_CheckAutoRenewal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CheckAutoRenewalResponse" message="tns:IPlanService_CheckAutoRenewal_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CheckAutoRenewalResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CheckAutoRenewal_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -1570,6 +1584,18 @@
     </wsdl:operation>
     <wsdl:operation name="TransferPlanBalance">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/TransferPlanBalance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAutoRenewal">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CheckAutoRenewal" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
