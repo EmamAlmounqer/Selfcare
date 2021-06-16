@@ -38,13 +38,13 @@ namespace LP.WSC.Micro.DataContract.RechargeByVoucher
     public class WalletObj
     {
         [DataMember]
-        public float RefillAmount { set; get; }
+        public float refill_amount { set; get; }
         [DataMember]
-        public float Balance { set; get; }
+        public float balance { set; get; }
         [DataMember]
-        public float VAT { set; get; }
+        public float vat { set; get; }
         [DataMember]
-        public string BalanceCurrency { set; get; }
+        public string balance_currency { set; get; }
 
     }
 
