@@ -866,6 +866,9 @@
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.SharedPlanDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.SharerStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.SRECustomerInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

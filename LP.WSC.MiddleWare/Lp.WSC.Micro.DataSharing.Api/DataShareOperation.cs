@@ -92,6 +92,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
                 POPlanServices client = new POPlanServices();
                 results.InactiveSharings = new List<InactiveSharingsObj>();
                 results.ActiveSharings = new List<ActiveSharingObj>();
+                results.RemovedSharings = new List<RemovedSharingsObj>();
                 ServiceType = ServiceType.ToUpper();
                 POSummary = client.GetPlanSharingSummaryWithEligiblity(MSISDN, ListOfCustomerNumbers, (eServiceType)Enum.Parse(typeof(eServiceType), ServiceType), out resultCode);
                 if (resultCode.ErrorCode == "000")
@@ -189,67 +190,105 @@ namespace Lp.WSC.Micro.DataSharing.Api
                             results.InactiveSharings.Add(inActive);
 
                         }
-                        //else
-                        //{
-                        //    results.InactiveSharings = null;
-                        //}
 
-                        PlanSharingSummary _planSharingSummary = new PlanSharingSummary();
-                        _planSharingSummary = plan.PlanSharingDetails;
 
-                        if (_planSharingSummary != null)
+                        PlanSharingSummaryResponse _planSharingSummary = new PlanSharingSummaryResponse();
+                        _planSharingSummary = POSummary.PlanSharingDetails;
+
+                        if (_planSharingSummary.ActiveSharings.Count > 0)
                         {
+                            foreach (var ActiveSharing in _planSharingSummary.ActiveSharings)
+                            {
 
-                            string relation = "Family";
-                            ActiveSharingObj Active = new ActiveSharingObj();
-                            Booked_Numbers NumberDetails = numbersWitheAcces.FirstOrDefault(x => x.BookedNumber == _planSharingSummary.Consumer);
-                            Access AccessDetails = access.FirstOrDefault(x => x.BookedNumberID == NumberDetails.ID);
-                            if (AccessDetails == null)
-                            {
-                                relation = "Customer";
-                            }
-                            else
-                            {
-                                if (AccessDetails.AccessTypeID == 1)
+
+                                string relation = "Family";
+                                ActiveSharingObj Active = new ActiveSharingObj();
+                                Booked_Numbers NumberDetails = numbersWitheAcces.FirstOrDefault(x => x.BookedNumber == ActiveSharing.MSISDN);
+                                Access AccessDetails = access.FirstOrDefault(x => x.BookedNumberID == NumberDetails.ID);
+                                if (AccessDetails == null)
                                 {
-                                    relation = "Family";
+                                    relation = "Customer";
                                 }
                                 else
                                 {
-                                    relation = "Friends";
+                                    if (AccessDetails.AccessTypeID == 1)
+                                    {
+                                        relation = "Family";
+                                    }
+                                    else
+                                    {
+                                        relation = "Friends";
+                                    }
                                 }
+
+                                Active.AvatarName = NumberDetails.Avatar;
+                                Active.MSISDN = NumberDetails.BookedNumber;
+                                if (NumberDetails.ProductCode == "2")
+                                    Active.Name = AccessDetails.TagName;
+                                else
+                                    Active.Name = NumberDetails.TagName;
+                                Active.Relation = relation;
+                                Active.Limit = ActiveSharing.Limit;
+                                Active.Used = _planSharingSummary.Used;
+                                Active.Type = eServiceType.DATA.ToString();
+                                Active.PlanShareId = ActiveSharing.PlanSharingId;
+                                Active.Available = ActiveSharing.Available;
+
+                                if (ActiveSharing.NextCycleShareAction != null)
+                                {
+                                    Active.NextCycleShareAction = new NextCycleShareActionObj()
+                                    {
+                                        Action = ActiveSharing.NextCycleShareAction.Action.ToString(),
+                                        Amount = ActiveSharing.NextCycleShareAction.Amount
+                                    };
+
+                                    if (ActiveSharing.NextCycleShareAction.Action == ePlanShareAction.Suspend)
+                                        Active.IsSuspended = true;
+                                    else
+                                     Active.IsSuspended = false;
+                                   
+                                }
+                                else
+                                {
+                                    Active.NextCycleShareAction = null;
+                                    Active.IsSuspended = false;
+                                }
+                                Active.Requests = new List<string>();
+                                CustomersAllowanceRequests AllowanceRequestDetails = db.CustomersAllowanceRequests.FirstOrDefault(x => x.Regid == regId && x.BookedNumberId == NumberDetails.ID && x.IsValied == true);
+
+                                if (AllowanceRequestDetails != null)
+                                {
+                                    Active.Requests.Add("AskingForMorData");
+                                }
+                                else
+                                {
+                                    Active.Requests = null;
+                                }
+
+                                
+
+                                results.ActiveSharings.Add(Active);
+
                             }
-
-                            Active.AvatarName = NumberDetails.Avatar;
-                            Active.MSISDN = NumberDetails.BookedNumber;
-                            if (NumberDetails.ProductCode == "2")
-                                Active.Name = AccessDetails.TagName;
-                            else
-                                Active.Name = NumberDetails.TagName;
-                            Active.Relation = relation;
-                            Active.Limit = _planSharingSummary.Limit;
-                            Active.Used = _planSharingSummary.Used;
-                            Active.Type = eServiceType.DATA.ToString();
-                            Active.PlanShareId = _planSharingSummary.PlanSharingId;
-                            Active.Requests = new List<string>();
-                            CustomersAllowanceRequests AllowanceRequestDetails = db.CustomersAllowanceRequests.FirstOrDefault(x => x.Regid == regId && x.BookedNumberId == NumberDetails.ID && x.IsValied == true);
-
-                            if (AllowanceRequestDetails != null)
-                            {
-                                Active.Requests.Add("AskingForMorData");
-                            }
-                            else
-                            {
-                                Active.Requests = null;
-                            }
-
-                            results.ActiveSharings.Add(Active);
-
                         }
-                        //else
-                        //{
-                        //    results.ActiveSharings = null;
-                        //}
+
+                        if (_planSharingSummary.RemovedSharings.Count > 0)
+                        {
+                            foreach (var RemovedSharing in _planSharingSummary.RemovedSharings)
+                            {
+                                RemovedSharingsObj removed = new RemovedSharingsObj();
+                                removed.MSISDN = RemovedSharing.MSISDN;
+                                removed.Type = RemovedSharing.Type.ToString();
+                                removed.Limit = RemovedSharing.Limit;
+                                removed.Used = RemovedSharing.Used;
+                                removed.Type = eServiceType.DATA.ToString();
+                                removed.RemoveDate = RemovedSharing.RemovedDate.ToWSCFormat();
+
+                                results.RemovedSharings.Add(removed);
+
+                            }
+                        }
+
 
                     }
                     results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -525,7 +564,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
                     {
                         List<int> PlanShareIds = new List<int>();
                         PlanShareIds.Add(PlanShareId);
-                        PoResponse = client.RemovePlanSharings(MSISDN, PlanShareIds, out resultCode);
+                        PoResponse = client.SuspendPlanSharing(MSISDN, PlanShareIds, out resultCode);
                         if (PoResponse)
                         {
                             Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -775,7 +814,6 @@ namespace Lp.WSC.Micro.DataSharing.Api
         {
             PlanShareStatusResponse Response = new PlanShareStatusResponse();
             ResultCode resultCode;
-            //P.WSC.Core.POPlanServices.SharedPlanDetails POResponse = new SharedPlanDetails();
             string Email = string.Empty;
             int regId;
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
@@ -803,10 +841,26 @@ namespace Lp.WSC.Micro.DataSharing.Api
                 {
                     POPlanServices client = new POPlanServices();
                     ServiceType = ServiceType.ToUpper();
+                    SharerStatus shrerInfo = client.GetSharerStatus(MSISDN, (eServiceType)Enum.Parse(typeof(eServiceType), ServiceType), out resultCode);
 
+                    if (resultCode.ErrorCode == "000")
+                    {
+                        Response.ActiveSharingCount = shrerInfo.ActiveSharingCount;
+                        Response.IsPlanShared = shrerInfo.IsPlanShared;
+                        Response.TotalSharingAmounts = shrerInfo.TotalSharingAmounts;
+                        Response.Unit = shrerInfo.Unit;
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Response;
+                    }
+                    else
+                    {
+                        Response.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
+                        Response.Response.IsSuccess = false;
+                        Response.Response.ErrorMessage = resultCode.Message;
+                        Response.Response.SuccessMessage = null;
+                        return Response;
+                    }
 
-                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return Response;
 
                 }
                 else
