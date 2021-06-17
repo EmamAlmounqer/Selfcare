@@ -135,10 +135,13 @@
     <None Include="Web.KSA_Dev.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
-    <None Include="Web.KSA_Pord.config">
+    <None Include="Web.KSA_PreProd.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
-    <None Include="Web.KSA_PreProd.config">
+    <None Include="Web.KSA_Prod.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.KSA_Prod_2.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
     <None Include="Web.KSA_UAT.config">
@@ -192,6 +195,12 @@
     <OutputPath>bin\</OutputPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_PreProd|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Prod_2|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'KSA_Prod|AnyCPU'">
     <OutputPath>bin\</OutputPath>
   </PropertyGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
