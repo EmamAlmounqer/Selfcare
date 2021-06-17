@@ -2120,7 +2120,14 @@ namespace LP.WSC.Micro.GetPlans.API
                             }
                             else
                             {
+                                
                                 Services.ValidityInDays = AvailableService.Where(x => x.Id == Service.CurrentServiceID).Select(x => x.DurationInDays).FirstOrDefault();
+                                //if(Services.ValidityInDays==0 && currents.CustomerServices.FirstOrDefault(x=>x.SubscriptionId== Service.SubscriptionId)!=null)
+                                //{
+                                //    var currentValue = currents.CustomerServices.FirstOrDefault(x => x.SubscriptionId == Service.SubscriptionId;
+                                //    Services.ValidityInDays= currentValue.
+
+                                //}
                             }
 
                             Services.Value = Service.InitialBalance;
