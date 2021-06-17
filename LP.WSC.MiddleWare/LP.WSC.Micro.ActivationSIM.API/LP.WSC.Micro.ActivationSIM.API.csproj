@@ -227,6 +227,10 @@
       <Project>{7409e0bf-8328-41e6-977d-e2e9d87ec980}</Project>
       <Name>VMSA.Common</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
+      <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
+      <Name>LP.WSC.Core</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
       <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
       <Name>LP.WSC.DataAccess</Name>

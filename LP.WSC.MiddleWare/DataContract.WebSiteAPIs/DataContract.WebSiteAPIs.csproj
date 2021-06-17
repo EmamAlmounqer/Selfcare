@@ -115,6 +115,10 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
+      <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
+      <Name>LP.WSC.Core</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.BusinessSettings\LP.WSC.Micro.DataContract.BusinessSettings.csproj">
       <Project>{d60ab26e-e972-47bb-a530-4d64960bed25}</Project>
       <Name>LP.WSC.Micro.DataContract.BusinessSettings</Name>
