@@ -66,7 +66,7 @@ namespace LP.WSC.Micro.friendManagement
                             {
                                 List<int> PlanShareIds = new List<int>();
                                 PlanShareIds.Add(POResponse.PlanShareId);
-                                PoResponse = client.RemovePlanSharings(MSISDN, PlanShareIds, out resultCode);
+                                PoResponse = client.SuspendPlanSharing(MSISDN, PlanShareIds, out resultCode);
                                 if (PoResponse)
                                 {
                                     db.Access.Remove(asseccDetails);
