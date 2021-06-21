@@ -296,6 +296,7 @@ namespace Lp.WSC.Micro.DataSharing.Api.Controllers
         {
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
+            param.Add("planShareDetails", planShareDetails);
             var outParam = new Dictionary<string, object>();
             PlanShareUpdateResponse returnParam = new PlanShareUpdateResponse();
             WebAPIResponse faildresponse;
