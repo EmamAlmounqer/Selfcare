@@ -30,6 +30,7 @@ namespace LP.WSC.Micro.CheckEmail.API
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
         private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
+        private static bool IsOmanOperation= Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOmanOperation"]);
 
         APIResponse APIResultResponse = null;
         public CheckEmailResponse CheckEmail(string email)
@@ -310,7 +311,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                         {
                             status = (new ValidationMsg())[ResponseCode.NotVerifiedEmaild].Result;
                         }
-                        else if (!string.IsNullOrEmpty(user.Password))
+                        else if (!string.IsNullOrEmpty(user.Password) || IsOmanOperation)
                         {
                             if (sendOTP)
                             {

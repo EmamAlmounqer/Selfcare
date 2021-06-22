@@ -2122,12 +2122,12 @@ namespace LP.WSC.Micro.GetPlans.API
                             {
                                 
                                 Services.ValidityInDays = AvailableService.Where(x => x.Id == Service.CurrentServiceID).Select(x => x.DurationInDays).FirstOrDefault();
-                                //if(Services.ValidityInDays==0 && currents.CustomerServices.FirstOrDefault(x=>x.SubscriptionId== Service.SubscriptionId)!=null)
-                                //{
-                                //    var currentValue = currents.CustomerServices.FirstOrDefault(x => x.SubscriptionId == Service.SubscriptionId;
-                                //    Services.ValidityInDays= currentValue.
+                                if (Services.ValidityInDays == 0 && currents.CustomerServices.FirstOrDefault(x => x.SubscriptionId == Service.SubscriptionId) != null)
+                                {
+                                    var currentValue = currents.CustomerServices.FirstOrDefault(x => x.SubscriptionId == Service.SubscriptionId);
+                                    Services.ValidityInDays = currentValue.AccurateDurationInDays;
 
-                                //}
+                                }
                             }
 
                             Services.Value = Service.InitialBalance;
@@ -2226,7 +2226,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             }
                             ////////////////////////////
-                            if (AvailableService.FirstOrDefault(x => x.Id == CurrentServiceIDs.Distinct().FirstOrDefault() && x.VoucherType != null) != null)
+                            if (Service.VoucherType!=null)
                             {
 
                                 Services.IsVocherPlan = true;
@@ -2273,7 +2273,8 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     else
                     {
-                        packs.ValidityInDays = AvailableService.Select(x => x.DurationInDays).FirstOrDefault();
+                        //packs.ValidityInDays = AvailableService.Select(x => x.AccurateDurationInDays).FirstOrDefault();
+                        packs.ValidityInDays = group.Select(x => x.AccurateDurationInDays).FirstOrDefault();
                         packs.Price = prices;//AvailableService.Select(x => x.Cost).FirstOrDefault(); 
                         if (AvailableService.Select(x => x.Id).FirstOrDefault() != 0)
                             packs.packCode = "Single" + "_" + AvailableService.Select(x => x.Id).FirstOrDefault();
