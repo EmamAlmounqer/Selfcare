@@ -36,16 +36,6 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                 string Email = null;
                 //string amountSt = request.Amount.ToString();
                 verificationResult = new VerificationResult() { Response = (new ValidationMsg())[ResponseCode.Success].Result };
-
-                //if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-                //{
-                //    Email = ClientContext.Instance["Email"].Trim();
-                //}
-                //else
-                //{
-                //    verificationResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                //    return verificationResult;
-                //}
                 string statusMessage;
                 string currentCustomerMSISDN = ClientContext.Instance["MSISDN"];
                 int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
@@ -66,6 +56,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                         else
                         {
                             verificationResult.Response = (new ValidationMsg())[ResponseCode.InvalidSourcePhoneNumber].Result;
+                            HttpClientContext.Add("ResponseCode", "Failed");
                             return verificationResult;
                         }
 
@@ -192,18 +183,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     HttpClientContext.Add("uniqueDeviceId", currentCustomerMSISDN);
 
 
-                    //notification.CallNotification("CreditTransfer/Transfer", Email, new PostEventData() { EventParam = parameterList }, "Sender").GetAwaiter().GetResult();
-                    //NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                    //UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
-                    //{
-                    //    Lang = HttpClientContext.Get("Lang"),
-                    //    DeviceId = new List<string>() { (string)HttpClientContext.Get("Virgin-Device-Id") },
-                    //    Email = Email,
-                    //    OperationType = "UPDATELANG",
-                    //    WaitResponse = false
 
-
-                    //}
 
                     #endregion ---------Generate Deeplink & Notification Parameters----------
 
@@ -667,7 +647,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
         public InternatiolDenominationsResponse GetInternatiolDenominations(string MSISDN)
         {
-           
+
             InternatiolDenominationsResponse Results = new InternatiolDenominationsResponse();
             Results.Denominations = new List<InternatiolDenomination>();
             List<InternatiolDenomination> ListofDenominations = new List<InternatiolDenomination>();
