@@ -4,6 +4,7 @@ namespace OAuth
     using System.Linq;
     using System.Collections.Generic;
     using System.Security.Cryptography;
+    using System.Configuration;
 
     public class Manager
     {
@@ -16,7 +17,7 @@ namespace OAuth
             _params["consumer_secret"] = "";
             _params["timestamp"] = GenerateTimeStamp();
             _params["nonce"] = GenerateNonce();
-            _params["signature_method"] = "HMAC-SHA1";
+            _params["signature_method"] = /*"HMAC-SHA1";*/   ConfigurationManager.AppSettings["signature_method"];
             _params["signature"] = "";
             _params["token"] = "";
             _params["token_secret"] = "";
@@ -232,17 +233,30 @@ namespace OAuth
 
         private HashAlgorithm GetHash()
         {
-            if (this["signature_method"] != "HMAC-SHA1")
+            if (this["signature_method"] !=  ConfigurationManager.AppSettings["signature_method"])
                 throw new NotImplementedException();
 
             string keystring = string.Format("{0}&{1}",
                                              UrlEncode(this["consumer_secret"]),
                                              UrlEncode(this["token_secret"]));
-            var hmacsha1 = new HMACSHA1
+
+            if(this["signature_method"]== "HMAC-SHA1")
             {
-                Key = System.Text.Encoding.ASCII.GetBytes(keystring)
-            };
-            return hmacsha1;
+                var hmacsha1 = new HMACSHA1
+                {
+                    Key = System.Text.Encoding.ASCII.GetBytes(keystring)
+                };
+                return hmacsha1;
+            }
+            else
+            {
+                var hmacsha1 = new HMACSHA256
+                {
+                    Key = System.Text.Encoding.ASCII.GetBytes(keystring)
+                };
+                return hmacsha1;
+            }
+            
         }
 
         private static readonly DateTime _epoch = new DateTime(1970, 1, 1, 0, 0, 0, 0);
