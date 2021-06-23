@@ -10555,8 +10555,8 @@ Global
 		{0448AA03-F544-4990-A184-845FE95540E2}.Debug|x64.Build.0 = Debug|Any CPU
 		{0448AA03-F544-4990-A184-845FE95540E2}.Debug|x86.ActiveCfg = Debug|Any CPU
 		{0448AA03-F544-4990-A184-845FE95540E2}.Debug|x86.Build.0 = Debug|Any CPU
-		{0448AA03-F544-4990-A184-845FE95540E2}.KSA_Dev|Any CPU.ActiveCfg = KSA_Dev|Any CPU
-		{0448AA03-F544-4990-A184-845FE95540E2}.KSA_Dev|Any CPU.Build.0 = KSA_Dev|Any CPU
+		{0448AA03-F544-4990-A184-845FE95540E2}.KSA_Dev|Any CPU.ActiveCfg = KSA_PreProd|Any CPU
+		{0448AA03-F544-4990-A184-845FE95540E2}.KSA_Dev|Any CPU.Build.0 = KSA_PreProd|Any CPU
 		{0448AA03-F544-4990-A184-845FE95540E2}.KSA_Dev|x64.ActiveCfg = KSA_Dev|Any CPU
 		{0448AA03-F544-4990-A184-845FE95540E2}.KSA_Dev|x64.Build.0 = KSA_Dev|Any CPU
 		{0448AA03-F544-4990-A184-845FE95540E2}.KSA_Dev|x86.ActiveCfg = KSA_Dev|Any CPU
@@ -10597,8 +10597,8 @@ Global
 		{00EFE0FD-31BD-4AEC-BD7A-ED59FC421ED6}.Debug|x64.Build.0 = Debug|Any CPU
 		{00EFE0FD-31BD-4AEC-BD7A-ED59FC421ED6}.Debug|x86.ActiveCfg = Debug|Any CPU
 		{00EFE0FD-31BD-4AEC-BD7A-ED59FC421ED6}.Debug|x86.Build.0 = Debug|Any CPU
-		{00EFE0FD-31BD-4AEC-BD7A-ED59FC421ED6}.KSA_Dev|Any CPU.ActiveCfg = Debug|Any CPU
-		{00EFE0FD-31BD-4AEC-BD7A-ED59FC421ED6}.KSA_Dev|Any CPU.Build.0 = Debug|Any CPU
+		{00EFE0FD-31BD-4AEC-BD7A-ED59FC421ED6}.KSA_Dev|Any CPU.ActiveCfg = KSA_Prod_2|Any CPU
+		{00EFE0FD-31BD-4AEC-BD7A-ED59FC421ED6}.KSA_Dev|Any CPU.Build.0 = KSA_Prod_2|Any CPU
 		{00EFE0FD-31BD-4AEC-BD7A-ED59FC421ED6}.KSA_Dev|x64.ActiveCfg = Debug|Any CPU
 		{00EFE0FD-31BD-4AEC-BD7A-ED59FC421ED6}.KSA_Dev|x64.Build.0 = Debug|Any CPU
 		{00EFE0FD-31BD-4AEC-BD7A-ED59FC421ED6}.KSA_Dev|x86.ActiveCfg = Debug|Any CPU
@@ -11113,8 +11113,8 @@ Global
 		{E05FF71B-E269-415A-ABA6-E0CE49A8A5A2} = {E756795F-94D3-4981-9B23-27E127087E21}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.0\lib\NET35;packages\Unity.Interception.2.1.505.0\lib\NET35;packages\EnterpriseLibrary.Common.5.0.505.0\lib\NET35
 	EndGlobalSection
 EndGlobal
