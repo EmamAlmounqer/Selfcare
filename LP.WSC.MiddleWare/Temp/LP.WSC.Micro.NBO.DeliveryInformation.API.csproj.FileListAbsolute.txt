@@ -389,3 +389,6 @@ C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContra
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CopyComplete
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.dll
 C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.Family.DataContract.Cart.dll.config
+C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.dll
+C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.pdb
+C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.dll.config

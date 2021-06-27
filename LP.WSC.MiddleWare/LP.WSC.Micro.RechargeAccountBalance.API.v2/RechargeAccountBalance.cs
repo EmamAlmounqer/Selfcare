@@ -13,8 +13,8 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System.Threading.Tasks;
 using LP.WSC.Core.POPlanServices;
-using LP.WSC.Core.NotificationContract;
-using LP.WSC.Micro.Notification;
+//using LP.WSC.Core.NotificationContract;
+//using LP.WSC.Micro.Notification;
 
 namespace LP.WSC.Micro.RechargeAccountBalance.API
 {
