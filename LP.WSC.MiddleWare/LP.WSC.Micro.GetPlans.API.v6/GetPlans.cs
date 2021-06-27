@@ -2120,12 +2120,12 @@ namespace LP.WSC.Micro.GetPlans.API
                             }
                             else
                             {
-                                
+
                                 Services.ValidityInDays = AvailableService.Where(x => x.Id == Service.CurrentServiceID).Select(x => x.DurationInDays).FirstOrDefault();
                                 if (Services.ValidityInDays == 0 && currents.CustomerServices.FirstOrDefault(x => x.SubscriptionId == Service.SubscriptionId) != null)
                                 {
-                                    var currentValue = currents.CustomerServices.FirstOrDefault(x => x.SubscriptionId == Service.SubscriptionId);
-                                    Services.ValidityInDays = currentValue.AccurateDurationInDays;
+                                    // var currentValue = currents.CustomerServices.FirstOrDefault(x => x.SubscriptionId == Service.SubscriptionId);
+                                    Services.ValidityInDays = Service.AccurateDurationInDays;
 
                                 }
                             }
@@ -2137,16 +2137,22 @@ namespace LP.WSC.Micro.GetPlans.API
                             Services.Remaining = Remaining;
                             Services.Ordinal = Service.Ordinal;
                             Services.NextRenewalDate = nextrenewaldetails.NextRenewalDate.ToWSCFormat();
-                            if (Service.ZoneID != null && Service.ZoneID != 0 || (AvailableService.Select(x => x.ZoneIds).FirstOrDefault() != null))
+                            if (Service.ZoneIds != null && Service.ZoneIds.Count > 0 || (AvailableService.Select(x => x.ZoneIds).FirstOrDefault() != null))
                             {
                                 string ISO3 = null;
                                 string Zone = null;
                                 Services.Countries = new List<string>();
                                 Services.Zones = new List<string>();
-                                if (Service.ZoneID != null && Service.ZoneID != 0)
+                                if (Service.ZoneIds != null && Service.ZoneIds.Count > 0)
                                 {
+                                    List<Core.ExternalProductAPIs.Country> CountriesAndZonesDetails = new List<Core.ExternalProductAPIs.Country>();
+                                    foreach (int zone in Service.ZoneIds)
+                                    {
+                                        List<Core.ExternalProductAPIs.Country> CountriesAndZonesDetail = CountriesWithOperators.Where(x => x.ZoneIds.Contains(zone)).ToList();
+                                        CountriesAndZonesDetails.AddRange(CountriesAndZonesDetail);
+                                        
+                                    }
 
-                                    List<Core.ExternalProductAPIs.Country> CountriesAndZonesDetails = CountriesWithOperators.Where(x => x.ZoneIds.Contains(Service.ZoneID ?? 0)).ToList();
 
                                     //ISO3 = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneID)).CountryCodeISO3;
                                     //Zone = CountriesWithOperators.FirstOrDefault(x => x.ZoneIds.Contains(ZoneID)).Zones.Select(x=>x.Name).FirstOrDefault();
@@ -2226,7 +2232,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             }
                             ////////////////////////////
-                            if (Service.VoucherType!=null)
+                            if (Service.VoucherType != null)
                             {
 
                                 Services.IsVocherPlan = true;

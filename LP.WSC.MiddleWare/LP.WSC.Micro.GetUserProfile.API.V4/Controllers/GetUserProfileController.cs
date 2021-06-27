@@ -30,7 +30,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4.Controllers
                     {
                         returnParam = opration.GetUserProfile();
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "GetUserProfile");
+                        audit.NotifyOutputParameters(outParam, "", "GetUserProfileV3");
                         // return returnParam;
                     }
                 }
