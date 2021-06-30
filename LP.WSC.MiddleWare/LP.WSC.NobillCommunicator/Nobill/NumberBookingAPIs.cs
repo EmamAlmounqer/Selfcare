@@ -28,14 +28,16 @@ namespace LP.WSC.NobillCommunicator
 
 
 
-        public static NumberManagementCalls.Response GetAndReserveFreeNumber(int category,string APIName)
+        public static NumberManagementCalls.Response GetAndReserveFreeNumber(int category,string APIName , string SessionId , string email )
         {
             NumberManagementCalls.Response response = null;
             using (NumberManagementCalls.NumberManagementCallsClient serviceInstance = new NumberManagementCalls.NumberManagementCallsClient())
             {
                 using (new OperationContextScope(serviceInstance.InnerChannel))
                 {
-                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", APIName));
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("APIName", "http://tempuri.org", APIName));
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("SessionId", "http://tempuri.org", SessionId));
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("email", "http://tempuri.org", email));
                     response = serviceInstance.GetAndReserveFreeNumber(category);
                 }
               

@@ -858,9 +858,9 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
                 catch
                 {
-                    Response.UsersDetail = results;
-                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return Response;
+                    //Response.UsersDetail = results;
+                    //Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    //return Response;
                 }
 
             }

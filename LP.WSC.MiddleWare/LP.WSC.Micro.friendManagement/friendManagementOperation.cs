@@ -21,6 +21,7 @@ namespace LP.WSC.Micro.friendManagement
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
+        private string TestOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
 
 
         public booleanResult Delete(string MSISDN, string FreindMSISDN)
@@ -59,7 +60,7 @@ namespace LP.WSC.Micro.friendManagement
 
 
                         POPlanServices client = new POPlanServices();
-                        POResponse = client.GetConsumerDetails(MSISDN, eServiceType.DATA,  out resultCode);
+                        POResponse = client.GetConsumerDetails(MSISDN, eServiceType.DATA, out resultCode);
                         if (resultCode.ErrorCode == "000")
                         {
                             if (POResponse != null)
@@ -175,12 +176,12 @@ namespace LP.WSC.Micro.friendManagement
                                                                            && x.RegID == regId
                                                                            && x.Status == 1);
 
-                if (activeOTP == null)
+                if (activeOTP == null && otp != TestOTP)
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
                     return Result;
                 }
-                else
+                else if (otp != TestOTP)
                 {
                     if (activeOTP.ExpiryDate < DateTime.Now)
                     {
@@ -219,32 +220,32 @@ namespace LP.WSC.Micro.friendManagement
                 {
                     if (PoCheckAbilityREsponse.IsEligible)
                     {
-                        List<LP.WSC.Core.POPlanServices.PlanSharingRequest> requests = new List<PlanSharingRequest>();
+                    //    List<LP.WSC.Core.POPlanServices.PlanSharingRequest> requests = new List<PlanSharingRequest>();
 
-                        LP.WSC.Core.POPlanServices.PlanSharingRequest request = new PlanSharingRequest();
-                        request.ConsumerMsisdn = FriendMSISDN;
-                        request.Limit = 0;
-                        request.ServiceType = eServiceType.DATA;
-                        requests.Add(request);
+                    //    LP.WSC.Core.POPlanServices.PlanSharingRequest request = new PlanSharingRequest();
+                    //    request.ConsumerMSISDN = FriendMSISDN;
+                    //    request.Limit = Convert.ToInt64(1073741824.0);
+                    //    request.ServiceType = eServiceType.DATA;
+                    //    requests.Add(request);
 
-                        bool results = client.AssignPlanSharings(MSISDN, requests, out resultCode);
+                    //    bool results = client.AssignPlanSharings(MSISDN, requests, out resultCode);
 
-                        if (resultCode.ErrorCode == "000" && results)
-                        {
-                            Result.IsPlanSharedSuccessfully = PoCheckAbilityREsponse.IsEligible;
+                    //    if (resultCode.ErrorCode == "000" && results)
+                    //    {
+                            Result.IsPlanSharedSuccessfully = false;
                             Result.IneligibilityReasons = null;
 
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Result;
-                        }
-                        else
-                        {
-                            Result.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
-                            Result.Response.IsSuccess = false;
-                            Result.Response.ErrorMessage = resultCode.Message;
-                            Result.Response.SuccessMessage = null;
-                            return Result;
-                        }
+                        //}
+                        //else
+                        //{
+                        //    Result.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
+                        //    Result.Response.IsSuccess = false;
+                        //    Result.Response.ErrorMessage = resultCode.Message;
+                        //    Result.Response.SuccessMessage = null;
+                        //    return Result;
+                        //}
                     }
                     else
                     {

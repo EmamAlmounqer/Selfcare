@@ -341,7 +341,7 @@ namespace LP.WSC.Micro.Family.V2
                 {
                     #region GetRandom
                     List<AvailableNumbers> AvailableNumberList = new List<AvailableNumbers>();
-                    NobillCommunicator.NumberManagementCalls.Response numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "Familyv2_ReserveRandomForMNP");
+                    NobillCommunicator.NumberManagementCalls.Response numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "Familyv2_ReserveRandomForMNP" , (string)HttpClientContext.Get("APISessionId"), !string.IsNullOrEmpty(email)? email:null);
                     if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                     {
                         AvailableNumberList = convertToList(numberCollection.Numbers);
@@ -902,7 +902,7 @@ namespace LP.WSC.Micro.Family.V2
                         }
                     }
                 }
-                var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "FamilyV2_ReservRandomNumber");
+                var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "FamilyV2_ReservRandomNumber",(string)HttpClientContext.Get("APISessionId"), !string.IsNullOrEmpty(Email) ? Email : null);
                 if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                 {
                     if (numberCollection.Numbers[0].Value != null)

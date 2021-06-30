@@ -22,6 +22,8 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
         private string _creditTransferUsername = ConfigurationManager.AppSettings.Get("CreditTransferUsername");
         private string _creditTransferPassword = ConfigurationManager.AppSettings.Get("CreditTransferPassword");
+        private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
+        private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
 
         public VerificationResult Verification(CreditTransferOTPRequest request)
         {
@@ -274,7 +276,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
         public TransferResult Transfer(CreditTransferRequest request)
         {
-            
+
             request.TransferTo = request.TransferTo.Replace(" ", string.Empty);
             TransferResult transferResult = new TransferResult() { Response = (new ValidationMsg())[ResponseCode.Success].Result };
             string verficationCode = string.Empty;
@@ -304,16 +306,19 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     var ProductFeatures = ProductFeaturesTree.FirstOrDefault(x => x.Code == "otp_credit_transfer_verification");
                     if (ProductFeatures != null && ProductFeatures.Enabled == true)
                     {
-                        Verification verficationTbl = db.Verification.Where(p => p.Code == request.VerificationCode && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
-                        if (verficationTbl == null)
+                        if (!(AllowTestEnviromentRegisterationOTP == true && request.VerificationCode == TestEnviromentRegisterationOTP))
                         {
-                            transferResult.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
-                            return transferResult;
-                        }
-                        else
-                        {
-                            verficationTbl.Status = 0;
-                            db.SaveChanges();
+                            Verification verficationTbl = db.Verification.Where(p => p.Code == request.VerificationCode && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
+                            if (verficationTbl == null)
+                            {
+                                transferResult.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                                return transferResult;
+                            }
+                            else
+                            {
+                                verficationTbl.Status = 0;
+                                db.SaveChanges();
+                            }
                         }
                     }
 
@@ -457,7 +462,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                 using (IntCreditTransferService.ICTClient client = new IntCreditTransferService.ICTClient())
                 {
-                  int  clientResult = client.GetDenominations(senderMSISDN, out products);
+                    int clientResult = client.GetDenominations(senderMSISDN, out products);
                     if (clientResult == 0 && products != null)
                     {
                         HttpClientContext.Add("ResponseCode", "Failed");
@@ -512,7 +517,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                     #endregion --------- Save Credit-Transfer and Generate verficationCode ----------
 
-                    
+
                     #region ---------Generate Deeplink & Notification Parameters----------
 
 
@@ -595,7 +600,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                     string denomination = destinationAmount.ToString();
                     string localvalue = localTransferValue.ToString();
-                    int result = client.Transfer(senderMSISDN, destinationMSISDN, denomination, localvalue,"");
+                    int result = client.Transfer(senderMSISDN, destinationMSISDN, denomination, localvalue, "");
 
 
                     if (result != 0)

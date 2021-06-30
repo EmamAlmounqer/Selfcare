@@ -1230,7 +1230,7 @@ namespace LP.WSC.Micro.ExternalApis
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registrationTbl.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                     if (bookednumber == null)
                     {
-                        var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "ExternalApis_GetRandomNumber");
+                        var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "ExternalApis_GetRandomNumber" ,null,email);
                         if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                         {
                             if (numberCollection.Numbers[0].Value != null)
@@ -4908,7 +4908,7 @@ namespace LP.WSC.Micro.ExternalApis
                 //if (registrationTbl != null)
                 //{
 
-                var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "ExternalApis_GetRandomNumberForFamily");
+                var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "ExternalApis_GetRandomNumberForFamily", null, email);
                 if (numberCollection.Numbers != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                 {
                     if (numberCollection.Numbers[0].Value != null)

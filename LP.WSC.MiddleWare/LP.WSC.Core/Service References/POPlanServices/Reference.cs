@@ -4243,12 +4243,6 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         INSURANCE = 20,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VOICE_INT_OFF_PEAK = 21,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SMS_INT_OFF_PEAK = 22,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -7166,6 +7160,9 @@ namespace LP.WSC.Core.POPlanServices {
         private int NobillCounterIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ServiceIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ServiceTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -7239,6 +7236,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.NobillCounterIdField.Equals(value) != true)) {
                     this.NobillCounterIdField = value;
                     this.RaisePropertyChanged("NobillCounterId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ServiceId {
+            get {
+                return this.ServiceIdField;
+            }
+            set {
+                if ((this.ServiceIdField.Equals(value) != true)) {
+                    this.ServiceIdField = value;
+                    this.RaisePropertyChanged("ServiceId");
                 }
             }
         }
@@ -7381,7 +7391,7 @@ namespace LP.WSC.Core.POPlanServices {
         private decimal MaxAllowedLimitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RemodevSharing> RemovedSharingsField;
+        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RemovedSharing> RemovedSharingsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal TotalPlanField;
@@ -7455,7 +7465,7 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RemodevSharing> RemovedSharings {
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RemovedSharing> RemovedSharings {
             get {
                 return this.RemovedSharingsField;
             }
@@ -7752,9 +7762,9 @@ namespace LP.WSC.Core.POPlanServices {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="RemodevSharing", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RemovedSharing", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     [System.SerializableAttribute()]
-    public partial class RemodevSharing : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class RemovedSharing : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -7957,13 +7967,13 @@ namespace LP.WSC.Core.POPlanServices {
     public enum ePlanShareAction : int {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        Assign = 1,
+        Add = 1,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Update = 2,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        Terminate = 3,
+        Stop = 3,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ChangeLimit = 4,
@@ -7972,13 +7982,19 @@ namespace LP.WSC.Core.POPlanServices {
         Suspend = 5,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        Downgrade = 6,
+        DowngradeLimit = 6,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        Upgrade = 7,
+        UpgradeLimit = 7,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Resume = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Unsuspend = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Hold = 10,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -8209,7 +8225,7 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string ConsumerMsisdnField;
+        private string ConsumerMSISDNField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private long LimitField;
@@ -8228,14 +8244,14 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string ConsumerMsisdn {
+        public string ConsumerMSISDN {
             get {
-                return this.ConsumerMsisdnField;
+                return this.ConsumerMSISDNField;
             }
             set {
-                if ((object.ReferenceEquals(this.ConsumerMsisdnField, value) != true)) {
-                    this.ConsumerMsisdnField = value;
-                    this.RaisePropertyChanged("ConsumerMsisdn");
+                if ((object.ReferenceEquals(this.ConsumerMSISDNField, value) != true)) {
+                    this.ConsumerMSISDNField = value;
+                    this.RaisePropertyChanged("ConsumerMSISDN");
                 }
             }
         }
@@ -8608,6 +8624,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Suspended = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        OnHold = 6,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -9088,13 +9107,6 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyBundleExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyBundleExpiryResponse")]
         System.Threading.Tasks.Task NotifyBundleExpiryAsync(string MSISDN, int subscriptionId);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyBundleBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyBundleBeforeExpiryResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyBundleBeforeExpiryResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        void NotifyBundleBeforeExpiry(string MSISDN, int subscriptionId);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyBundleBeforeExpiry", ReplyAction="http://tempuri.org/IPlanService/NotifyBundleBeforeExpiryResponse")]
-        System.Threading.Tasks.Task NotifyBundleBeforeExpiryAsync(string MSISDN, int subscriptionId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDate", ReplyAction="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDateResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyRenewalBeforeActualDateResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -9696,14 +9708,6 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task NotifyBundleExpiryAsync(string MSISDN, int subscriptionId) {
             return base.Channel.NotifyBundleExpiryAsync(MSISDN, subscriptionId);
-        }
-        
-        public void NotifyBundleBeforeExpiry(string MSISDN, int subscriptionId) {
-            base.Channel.NotifyBundleBeforeExpiry(MSISDN, subscriptionId);
-        }
-        
-        public System.Threading.Tasks.Task NotifyBundleBeforeExpiryAsync(string MSISDN, int subscriptionId) {
-            return base.Channel.NotifyBundleBeforeExpiryAsync(MSISDN, subscriptionId);
         }
         
         public void NotifyRenewalBeforeActualDate(string MSISDN) {

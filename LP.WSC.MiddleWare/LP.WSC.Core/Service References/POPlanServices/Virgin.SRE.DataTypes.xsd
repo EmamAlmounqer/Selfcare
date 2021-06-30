@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
@@ -876,20 +876,6 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
-      <xs:enumeration value="VOICE_INT_OFF_PEAK">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">21</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="SMS_INT_OFF_PEAK">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">22</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
@@ -1330,6 +1316,7 @@
       <xs:element minOccurs="0" name="MaxNumberOfShares" type="xs:int" />
       <xs:element minOccurs="0" name="MinRemainingBalance" type="xs:int" />
       <xs:element minOccurs="0" name="NobillCounterId" type="xs:int" />
+      <xs:element minOccurs="0" name="ServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="ServiceType" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
@@ -1355,7 +1342,7 @@
       <xs:element minOccurs="0" name="InactiveSharings" nillable="true" type="tns:ArrayOfInactiveSharing" />
       <xs:element minOccurs="0" name="MaxAllowedConsumers" type="xs:int" />
       <xs:element minOccurs="0" name="MaxAllowedLimit" type="xs:decimal" />
-      <xs:element minOccurs="0" name="RemovedSharings" nillable="true" type="tns:ArrayOfRemodevSharing" />
+      <xs:element minOccurs="0" name="RemovedSharings" nillable="true" type="tns:ArrayOfRemovedSharing" />
       <xs:element minOccurs="0" name="TotalPlan" type="xs:decimal" />
       <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Used" type="xs:decimal" />
@@ -1389,7 +1376,7 @@
   <xs:element name="NextCycleShareAction" nillable="true" type="tns:NextCycleShareAction" />
   <xs:simpleType name="ePlanShareAction">
     <xs:restriction base="xs:string">
-      <xs:enumeration value="Assign">
+      <xs:enumeration value="Add">
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
@@ -1403,7 +1390,7 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
-      <xs:enumeration value="Terminate">
+      <xs:enumeration value="Stop">
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
@@ -1424,14 +1411,14 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
-      <xs:enumeration value="Downgrade">
+      <xs:enumeration value="DowngradeLimit">
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
-      <xs:enumeration value="Upgrade">
+      <xs:enumeration value="UpgradeLimit">
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">7</EnumerationValue>
@@ -1442,6 +1429,20 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Unsuspend">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">9</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Hold">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
@@ -1463,13 +1464,13 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="InactiveSharing" nillable="true" type="tns:InactiveSharing" />
-  <xs:complexType name="ArrayOfRemodevSharing">
+  <xs:complexType name="ArrayOfRemovedSharing">
     <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="RemodevSharing" nillable="true" type="tns:RemodevSharing" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RemovedSharing" nillable="true" type="tns:RemovedSharing" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="ArrayOfRemodevSharing" nillable="true" type="tns:ArrayOfRemodevSharing" />
-  <xs:complexType name="RemodevSharing">
+  <xs:element name="ArrayOfRemovedSharing" nillable="true" type="tns:ArrayOfRemovedSharing" />
+  <xs:complexType name="RemovedSharing">
     <xs:sequence>
       <xs:element minOccurs="0" name="Limit" type="xs:decimal" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
@@ -1480,7 +1481,7 @@
       <xs:element minOccurs="0" name="Used" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="RemodevSharing" nillable="true" type="tns:RemodevSharing" />
+  <xs:element name="RemovedSharing" nillable="true" type="tns:RemovedSharing" />
   <xs:complexType name="PlanSharingSummaryDetailsWithEligibility">
     <xs:sequence>
       <xs:element minOccurs="0" name="Available" type="xs:decimal" />
@@ -1515,7 +1516,7 @@
   <xs:element name="ArrayOfPlanSharingRequest" nillable="true" type="tns:ArrayOfPlanSharingRequest" />
   <xs:complexType name="PlanSharingRequest">
     <xs:sequence>
-      <xs:element minOccurs="0" name="ConsumerMsisdn" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ConsumerMSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Limit" type="xs:long" />
       <xs:element minOccurs="0" name="ServiceType" type="tns:eServiceType" />
     </xs:sequence>
@@ -1581,6 +1582,13 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="OnHold">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>

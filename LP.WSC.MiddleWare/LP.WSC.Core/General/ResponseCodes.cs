@@ -2656,6 +2656,11 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7212")]
         youhavependingRequest,
 
+
+        [Description("No Plan Share For This Customer. ")]
+        [WSCEnumAttribute("-7213")]
+        NoPlanShareforthisNumber,
+
     }
 
     public class ValidationMsg
