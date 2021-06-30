@@ -22,6 +22,10 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
         private string _creditTransferUsername = ConfigurationManager.AppSettings.Get("CreditTransferUsername");
         private string _creditTransferPassword = ConfigurationManager.AppSettings.Get("CreditTransferPassword");
+        private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
+        private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
+
+
 
         public VerificationResult Verification(CreditTransferOTPRequest request)
         {
@@ -285,16 +289,19 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     var ProductFeatures = ProductFeaturesTree.FirstOrDefault(x => x.Code == "otp_credit_transfer_verification");
                     if (ProductFeatures != null && ProductFeatures.Enabled == true)
                     {
-                        Verification verficationTbl = db.Verification.Where(p => p.Code == request.VerificationCode && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
-                        if (verficationTbl == null)
+                        if (!(AllowTestEnviromentRegisterationOTP && request.VerificationCode == TestEnviromentRegisterationOTP))
                         {
-                            transferResult.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
-                            return transferResult;
-                        }
-                        else
-                        {
-                            verficationTbl.Status = 0;
-                            db.SaveChanges();
+                            Verification verficationTbl = db.Verification.Where(p => p.Code == request.VerificationCode && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
+                            if (verficationTbl == null)
+                            {
+                                transferResult.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                                return transferResult;
+                            }
+                            else
+                            {
+                                verficationTbl.Status = 0;
+                                db.SaveChanges();
+                            }
                         }
                     }
 
@@ -555,7 +562,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     return results;
                 }
                 Verification verficationTbl = db.Verification.Where(p => p.Code == OTP && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
-                if (verficationTbl == null)
+                if (verficationTbl == null || !(AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
                 {
                     results.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
                     return results;
