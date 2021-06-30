@@ -236,11 +236,11 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         Verification verficationTbl = registration.Verification.Where(p => p.MonitoredProcessID == (int)MonitoredProcesses.resetPassword).OrderByDescending(p => p.ID).FirstOrDefault();
                         if (verficationTbl != null)
                         {
-                            if (verficationTbl.Code == code)
+                            if (verficationTbl.Code == code || (AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
                             {
                                 HttpClientContext.Add("uniqueDeviceId", email);
 
-                                if (verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1)
+                                if ((verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1) || (AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
                                 {
                                     if (CommonUtilites.ValidPassword(newPassword))
                                     {
@@ -421,9 +421,9 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         {
                             
                             VerificationOTP ValidateOTP = db.VerificationOTP.FirstOrDefault(x => x.MSISDN == MSISDNOrEmail &&  x.Code==code);
-                            if (ValidateOTP!=null)
+                            if (ValidateOTP!=null || (AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
                             {
-                                if(ValidateOTP.ExpiryDate>DateTime.Now && ValidateOTP.Status==1)
+                                if((ValidateOTP.ExpiryDate>DateTime.Now && ValidateOTP.Status==1) ||( AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
                                 {
                                     HttpClientContext.Add("ResponseCode", "8");
                                     return (new ValidationMsg())[ResponseCode.Success].Result;
@@ -448,15 +448,15 @@ namespace LP.WSC.Micro.PasswordManagement.API
 
             using (var db = new WSCEntities())
             {
-                bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
-                string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
+                //bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
+                //string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
 
                 var verficationTbl = db.Verification.OrderByDescending(z => z.CodeDateTime).FirstOrDefault(x => x.Registration.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && x.Code == code);
                 if (verficationTbl != null)
                 {
-                    if (verficationTbl.Code == code)
+                    if (verficationTbl.Code == code|| (AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
                     {
-                        if (verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1)
+                        if ((verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1) || (AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
                         {
                             if (verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.resetPassword || verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode || verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode)
                             {
@@ -476,7 +476,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         return (new ValidationMsg())[ResponseCode.InvalidCode].Result;
                     }
                 }
-                else if (allowTestOTP && TestOTP == code)
+                else if (AllowTestEnviromentRegisterationOTP && TestEnviromentRegisterationOTP == code)
                 {
                     Registration reg = db.Registration.FirstOrDefault(p => p.Email == email);
                     reg.IsEmailVerified = true;

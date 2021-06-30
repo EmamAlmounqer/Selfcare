@@ -24,8 +24,10 @@ namespace LP.WSC.Micro.MNP.API
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
-        private static string TestingOTP = ConfigurationManager.AppSettings["TestingOTP"].ToString();
+       
         private static string InitialReserveAfterAccountCreation = ConfigurationManager.AppSettings["InitialReserveAfterAccountCreation"].ToString();
+        private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
+        private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
 
 
         public MNPResponse GetMNPOTP(string MSISDN)
@@ -195,7 +197,7 @@ namespace LP.WSC.Micro.MNP.API
                         if (CheckIfMNPNumberExist == null)
                         {
                             var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
-                            if (ValidateOTP || OTP == TestingOTP)
+                            if (ValidateOTP || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
                             {
                                 if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x => x.BookingStatus == 1)))
                                 {
@@ -358,7 +360,7 @@ namespace LP.WSC.Micro.MNP.API
                                 if (CheckIfMNPNumberExist == null)
                                 {
                                     var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
-                                    if (ValidateOTP || OTP == TestingOTP)
+                                    if (ValidateOTP ||(AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
                                     {
                                         if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x => x.BookingStatus == 1)))
                                         {

@@ -257,11 +257,11 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                         Verification verficationTbl = registration.Verification.Where(p => p.MonitoredProcessID == (int)MonitoredProcesses.resetPassword || p.MonitoredProcessID == (int)MonitoredProcesses.ResetPasswordOTP).OrderByDescending(p => p.ID).FirstOrDefault();
                         if (verficationTbl != null || AllowTestEnviromentRegisterationOTP)
                         {
-                            if (verficationTbl.Code == code || TestEnviromentRegisterationOTP== code)
+                            if (verficationTbl.Code == code || (AllowTestEnviromentRegisterationOTP && TestEnviromentRegisterationOTP == code))
                             {
                                 HttpClientContext.Add("uniqueDeviceId", _MSISDNOrEmail);
 
-                                if ((verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1 )|| TestEnviromentRegisterationOTP == code)
+                                if ((verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1 ) || (AllowTestEnviromentRegisterationOTP && TestEnviromentRegisterationOTP == code))
                                 {
                                     if (CommonUtilites.ValidPassword(newPassword))
                                     {

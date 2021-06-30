@@ -21,7 +21,9 @@ namespace LP.WSC.Micro.friendManagement
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
-        private string TestOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
+        private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
+        private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
+
 
 
         public booleanResult Delete(string MSISDN, string FreindMSISDN)
@@ -176,12 +178,12 @@ namespace LP.WSC.Micro.friendManagement
                                                                            && x.RegID == regId
                                                                            && x.Status == 1);
 
-                if (activeOTP == null && otp != TestOTP)
+                if (activeOTP == null && !(AllowTestEnviromentRegisterationOTP && otp == TestEnviromentRegisterationOTP))
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
                     return Result;
                 }
-                else if (otp != TestOTP)
+                else if (!(AllowTestEnviromentRegisterationOTP && otp == TestEnviromentRegisterationOTP))
                 {
                     if (activeOTP.ExpiryDate < DateTime.Now)
                     {
@@ -220,23 +222,23 @@ namespace LP.WSC.Micro.friendManagement
                 {
                     if (PoCheckAbilityREsponse.IsEligible)
                     {
-                    //    List<LP.WSC.Core.POPlanServices.PlanSharingRequest> requests = new List<PlanSharingRequest>();
+                        //    List<LP.WSC.Core.POPlanServices.PlanSharingRequest> requests = new List<PlanSharingRequest>();
 
-                    //    LP.WSC.Core.POPlanServices.PlanSharingRequest request = new PlanSharingRequest();
-                    //    request.ConsumerMSISDN = FriendMSISDN;
-                    //    request.Limit = Convert.ToInt64(1073741824.0);
-                    //    request.ServiceType = eServiceType.DATA;
-                    //    requests.Add(request);
+                        //    LP.WSC.Core.POPlanServices.PlanSharingRequest request = new PlanSharingRequest();
+                        //    request.ConsumerMSISDN = FriendMSISDN;
+                        //    request.Limit = Convert.ToInt64(1073741824.0);
+                        //    request.ServiceType = eServiceType.DATA;
+                        //    requests.Add(request);
 
-                    //    bool results = client.AssignPlanSharings(MSISDN, requests, out resultCode);
+                        //    bool results = client.AssignPlanSharings(MSISDN, requests, out resultCode);
 
-                    //    if (resultCode.ErrorCode == "000" && results)
-                    //    {
-                            Result.IsPlanSharedSuccessfully = false;
-                            Result.IneligibilityReasons = null;
+                        //    if (resultCode.ErrorCode == "000" && results)
+                        //    {
+                        Result.IsPlanSharedSuccessfully = false;
+                        Result.IneligibilityReasons = null;
 
-                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                            return Result;
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Result;
                         //}
                         //else
                         //{

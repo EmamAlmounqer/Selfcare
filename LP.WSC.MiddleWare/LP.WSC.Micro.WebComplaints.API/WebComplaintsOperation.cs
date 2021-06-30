@@ -21,6 +21,8 @@ namespace LP.WSC.Micro.WebComplaints.API
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string DummyPhoneNumberForFrindiNumbers = ConfigurationManager.AppSettings["DummyPhoneNumberForFrindiNumbers"].ToString();
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
+        private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
         public booleanResult CheckCustomerWithOTP(string MSISDN)
         {
             booleanResult Results = new booleanResult();
@@ -80,7 +82,7 @@ namespace LP.WSC.Micro.WebComplaints.API
             VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == MSISDN && p.Code == OTP && p.Status == 1);
             if (ExistVerification != null || OTP == TestOTP)
             {
-                if ((ExistVerification!=null && ExistVerification.ExpiryDate > DateTime.Now )|| OTP == TestOTP)
+                if ((ExistVerification!=null && ExistVerification.ExpiryDate > DateTime.Now )||(AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
                 {
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Results;
@@ -107,9 +109,9 @@ namespace LP.WSC.Micro.WebComplaints.API
             WSCEntities db = new WSCEntities();
             if (!PhoneNo.StartsWith(COUNTRY_CODE)) PhoneNo = CommonUtilites.AddCountryCodeToMSISDN(PhoneNo);
             VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == PhoneNo && p.Code == OTP && p.Status == 1);
-            if (ExistVerification != null)
+            if (ExistVerification != null || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
             {
-                if (ExistVerification.ExpiryDate > DateTime.Now)
+                if (ExistVerification.ExpiryDate > DateTime.Now || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
                 {
                     //--------------Check If the number is Virgin Or FRINDI-------------------------------------------------------------------------------/
                     subscriptionType=string.Empty;

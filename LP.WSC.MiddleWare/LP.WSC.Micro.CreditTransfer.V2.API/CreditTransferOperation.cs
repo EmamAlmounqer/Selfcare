@@ -578,7 +578,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     return results;
                 }
                 Verification verficationTbl = db.Verification.Where(p => p.Code == OTP && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
-                if (verficationTbl == null)
+                if (verficationTbl == null || !(AllowTestEnviromentRegisterationOTP && verficationTbl.Code == TestEnviromentRegisterationOTP))
                 {
                     results.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
                     return results;

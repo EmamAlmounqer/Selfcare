@@ -21,6 +21,8 @@ namespace LP.WSC.Micro.CreditTransfer.API
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
         private string _creditTransferUsername = ConfigurationManager.AppSettings.Get("CreditTransferUsername");
         private string _creditTransferPassword = ConfigurationManager.AppSettings.Get("CreditTransferPassword");
+        private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
+        private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
 
         public VerificationResult Verification(CreditTransferOTPRequest request)
         {
@@ -278,7 +280,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
                 using (WSCEntities db = new WSCEntities())
                 {
                     Verification verficationTbl = db.Verification.Where(p => p.Code == request.VerificationCode && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
-                    if (verficationTbl == null)
+                    if (verficationTbl == null || !(AllowTestEnviromentRegisterationOTP && verficationTbl.Code == TestEnviromentRegisterationOTP))
                     {
                         transferResult.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
                         return transferResult;
