@@ -9,6 +9,9 @@ using LP.WSC.DataAccess;
 using System.Configuration;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.POPlanServices;
+using RestSharp;
+using Newtonsoft.Json;
+using LP.WSC.Micro.DataContract.GetCurrentBalance;
 
 namespace LP.WSC.Micro.RechargeByVoucher.api.v2
 {
@@ -16,6 +19,7 @@ namespace LP.WSC.Micro.RechargeByVoucher.api.v2
     public class RechargeByVoucher
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private bool IsOman = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IsOman"]);
         /// <summary>
         /// Recharge Voucher in the wallet
         /// </summary>
@@ -69,9 +73,49 @@ namespace LP.WSC.Micro.RechargeByVoucher.api.v2
                             rechargeResponse.Plan = null;
                             rechargeResponse.Wallet = new WalletObj();
                             rechargeResponse.Wallet.refill_amount = (float)Math.Round(Convert.ToDouble(voucherRefillDetails.refilled_amount) / (1 + Convert.ToDouble(ConfigurationManager.AppSettings["VATPercent"])), 2);
+                            //Get The Current Balnce from Current Api for Oman 
+
+                            if (IsOman == true)
+                            {
+                                string DeviceID = string.Empty;
+                                if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+                                {
+                                    DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+                                }
+                                string ChannelID = (string)HttpClientContext.Get("ChannelID");
+                                IRestResponse response = null;
+                                RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseUserBalance"]);
+                                RestRequest request = new RestRequest(ConfigurationManager.AppSettings["currentAPIURL"], Method.GET);
+                                request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                                request.AddHeader("Channelid", ChannelID);
+                                request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                request.AddHeader("Virgin-Device-Id", DeviceID);
+                                request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
+
+                                response = client.Execute(request);
+                                if (response.StatusCode != System.Net.HttpStatusCode.OK)
+                                {
+                                    rechargeResponse.Wallet.balance = (float)Convert.ToDouble(voucherRefillDetails.balance);
+                                }
+                                else
+                                {
+                                    var currentResponse = JsonConvert.DeserializeObject<CurrentBalanceResponse>(response.Content);
+                                    rechargeResponse.Wallet.balance = (float)currentResponse.RemainingBalanceValue;
+
+                                }
+
+                            }
+
+                            else
+                            {
+                                rechargeResponse.Wallet.balance = (float)Convert.ToDouble(voucherRefillDetails.balance);
+                            }
                             rechargeResponse.Wallet.balance_currency = voucherRefillDetails.balance_currency;
-                            rechargeResponse.Wallet.balance = (float)Convert.ToDouble(voucherRefillDetails.balance);
-                            rechargeResponse.Wallet.vat = (float)Math.Round(Convert.ToDouble(voucherRefillDetails.refilled_amount)) - rechargeResponse.Wallet.refill_amount;//(float)Convert.ToDouble(rechargeResponse.RefillAmount * float.Parse(ConfigurationManager.AppSettings["VATPercent"]));
+                            //rechargeResponse.Wallet.balance = (float)Convert.ToDouble(voucherRefillDetails.balance);
+                            rechargeResponse.Wallet.vat = (float)Convert.ToDouble(rechargeResponse.Wallet.refill_amount * float.Parse(ConfigurationManager.AppSettings["VATPercent"]));//(float)(Convert.ToDouble(voucherRefillDetails.refilled_amount)) - rechargeResponse.Wallet.refill_amount;//(float)Convert.ToDouble(rechargeResponse.RefillAmount * float.Parse(ConfigurationManager.AppSettings["VATPercent"]));
 
                             HttpClientContext.Add("Amount", voucherRefillDetails.refilled_amount);
                             HttpClientContext.Add("ResponseCode", "Voucher");
