@@ -194,7 +194,6 @@ D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInforma
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.pdb
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.Family.DataContract.Cart.pdb
 D:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Documentation.xml
-C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csprojAssemblyReference.cache
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.CoreCompileInputs.cache
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\WinSCP.exe
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\roslyn\csc.exe
@@ -392,3 +391,7 @@ C:\Users\LAP-MAS\source\repos\selfcare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContra
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.dll
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.pdb
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\LP.WSC.Micro.DataContract.SaveSelectedPlansV3.dll.config
+C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll
+C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.Unity.dll
+C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API\bin\Microsoft.Practices.Unity.Interception.dll
+C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\Temp\LP.WSC.Micro.NBO.DeliveryInformation.API.csproj.AssemblyReference.cache
