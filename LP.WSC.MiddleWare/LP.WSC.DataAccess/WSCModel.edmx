@@ -1319,6 +1319,16 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="OrderNo" Type="varchar" MaxLength="50" />
           <Property Name="RequestID" Type="varchar" MaxLength="100" />
         </EntityType>
+        <EntityType Name="OffersDetail">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PromotionId" Type="int" Nullable="false" />
+          <Property Name="PluginCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="OfferType" Type="nvarchar" MaxLength="50" />
+          <Property Name="NavigationKey" Type="nvarchar" MaxLength="50" />
+        </EntityType>
         <EntityType Name="OneTimeRechargeByCardLog">
           <Key>
             <PropertyRef Name="Id" />
@@ -3985,6 +3995,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySet Name="NotificationTypes" EntityType="Self.NotificationTypes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NotificationTypesChannels" EntityType="Self.NotificationTypesChannels" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NPSLogs" EntityType="Self.NPSLogs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OffersDetail" EntityType="Self.OffersDetail" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OneTimeRechargeByCardLog" EntityType="Self.OneTimeRechargeByCardLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OperationType" EntityType="Self.OperationType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PaymentBatchTransactions" EntityType="Self.PaymentBatchTransactions" Schema="dbo" store:Type="Tables" />
@@ -5341,6 +5352,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="AllowanceRequestTypes" EntitySet="AllowanceRequestTypes" />
             <End Role="CustomersAllowanceRequests" EntitySet="CustomersAllowanceRequests" />
           </AssociationSet>
+          <EntitySet Name="OffersDetail" EntityType="WSCModel.OffersDetail" />
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -9398,6 +9410,16 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="OffersDetail">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PromotionId" Type="Int32" Nullable="false" />
+          <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OfferType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NavigationKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -12019,6 +12041,17 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
                 <ScalarProperty Name="TypeId" ColumnName="TypeId" />
                 <ScalarProperty Name="BookedNumberId" ColumnName="BookedNumberId" />
                 <ScalarProperty Name="Regid" ColumnName="Regid" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OffersDetail">
+            <EntityTypeMapping TypeName="WSCModel.OffersDetail">
+              <MappingFragment StoreEntitySet="OffersDetail">
+                <ScalarProperty Name="NavigationKey" ColumnName="NavigationKey" />
+                <ScalarProperty Name="OfferType" ColumnName="OfferType" />
+                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
+                <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>

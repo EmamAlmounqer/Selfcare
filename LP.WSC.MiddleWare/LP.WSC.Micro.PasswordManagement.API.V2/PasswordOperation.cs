@@ -237,7 +237,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                                     }
                                     if (ChannelID.ToLower() != "web")
                                     {
-                                        System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(registration.Email, ClientContext.APISessionId()));
+                                        /*System.Threading.Tasks.Task.Run(() => */CommonSession.ClearSessionsDBExceptSessionID(registration.Email, ClientContext.APISessionId())/*)*/;
                                     }
                                     return (new ValidationMsg())[ResponseCode.Success].Result;
                                 }
@@ -287,7 +287,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                                         }
                                         if (ChannelID.ToLower() != "web")
                                         {
-                                            System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId()));
+                                            /*System.Threading.Tasks.Task.Run(() => */CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId())/*)*/;
                                         }
                                     }
                                     else

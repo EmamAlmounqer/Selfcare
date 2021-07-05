@@ -1414,7 +1414,7 @@ namespace LP.WSC.Micro.ExternalApis
                 var paT = paymentT.FirstOrDefault(x => x.ID == payid);
                 if (paS != null)
                 {
-                    if (paS.IsConfirmed == false || paS.IsConfirmed==null)
+                    if (paS.IsConfirmed == false || paS.IsConfirmed == null)
                     {
                         count += 1;
                         paS.IsConfirmed = true;
@@ -1422,7 +1422,7 @@ namespace LP.WSC.Micro.ExternalApis
                         paS.PaymentStatus = 4;
                         paS.OrderID = paT.OrderID;
                         paS.PAYID = paT.PaymentID;
-                       
+
                     }
                     if (paT.StatusID != 4)
                     {
@@ -1477,13 +1477,51 @@ namespace LP.WSC.Micro.ExternalApis
             //var responseCode = new ResponseCode();
             int responseCode1 = 1;
             var externalApi = new ExternalApis();
-            response = externalApi.ConfirmOneTimeRecharge(paymentTransactionId, orderID, status,out responseCode1);
+            response = externalApi.ConfirmOneTimeRecharge(paymentTransactionId, orderID, status, out responseCode1);
             responseCode = responseCode1;
-           // if(responseCode1 == 0)
+            // if(responseCode1 == 0)
             return response;
         }
 
+        public static GetInitialCustomersForCertainPeriodResponse GetInitialCustomersForCertainPeriod(DateTime fromDate, DateTime toDate)
+        {
+            GetInitialCustomersForCertainPeriodResponse response = new GetInitialCustomersForCertainPeriodResponse();
+            var responseCode = 0;
+            var externalApi = new ExternalApis();
+            response = externalApi.GetInitialCustomersForCertainPeriod( fromDate,  toDate, out responseCode);
+            if (responseCode == 0)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
 
+            return response;
+        }
+
+        public static GetCustomerPropertiesResponse GetCustomerProperties(string MSISDN,List<string> properties)
+        {
+            GetCustomerPropertiesResponse response = new GetCustomerPropertiesResponse();
+            int responseCode = 0;
+            var externalApi = new ExternalApis();
+            response = externalApi.GetCustomerProperties(MSISDN , properties, out responseCode);
+            if (responseCode == 0)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if(responseCode == -4)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result; ;
+            }
+            else
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result; ;
+            }
+
+            return response;
+        }
 
     }
 }

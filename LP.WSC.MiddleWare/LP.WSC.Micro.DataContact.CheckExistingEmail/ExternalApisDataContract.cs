@@ -1963,13 +1963,19 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string Email { set; get; }
         [DataMember]
         public string BookedNumber { set; get; }
-
+        [DataMember]
+        public DateTime BookingDate { set; get; }
+        
         [DataMember]
         public string ReservationState { set; get; }
 
         [DataMember]
         public string ActivationState { set; get; }
 
+       
+        [DataMember]
+        public DateTime ActivationDate { set; get; }
+        
         [DataMember]
         public string Name { set; get; }
 
@@ -2197,6 +2203,30 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public decimal Cost { get; set; }
         [DataMember]
         public string Type { get; set; }
+
+    }
+
+
+    public class GetInitialCustomersForCertainPeriodResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<string> BookedNumbers { get; set; }
+
+    }
+
+    public class GetCustomerPropertiesResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<CustomerProperty> CustomerProperty { get; set; }
+
+    }
+
+    public class CustomerProperty
+    {
+        [DataMember]
+        public string Property { get; set; }
+        [DataMember]
+        public string Value { get; set; }
 
     }
 

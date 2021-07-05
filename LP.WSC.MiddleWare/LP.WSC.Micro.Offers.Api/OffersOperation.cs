@@ -2,10 +2,269 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
+
+using VMSA.Common.ErrorHandling;
+using LP.WSC.Micro.DataContract.Offers;
+using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
+using LP.WSC.Core.POPlanServices;
+using System.Data.SqlClient;
 
 namespace LP.WSC.Micro.Offers.Api
 {
-    public class OffersOperation
+    public class OffersOperation : OperationBase
     {
+        private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        public OffersListResponse OffersList(string MSISDN)
+        {
+            OffersListResponse Response = new OffersListResponse();
+            ResponseCode responseCode;
+            Core.POPlanServices.ResultCode resultCode;
+            Booked_Numbers NumbersDetails = null;
+            UserSelectedPlan UserPlan = null;
+            int[] serviceIds = { };
+            System.Collections.Generic.Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
+            LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit promotionBenefit = new LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit();
+            if (ClientContext.Instance != null)
+            {
+                int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+
+                using (WSCEntities db = new WSCEntities())
+                {
+                    if (MSISDN != null)
+                    {
+                        if (!MSISDN.StartsWith(COUNTRY_CODE))
+                        {
+                            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                        }
+
+                        NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.RegId == RegID);
+                    }
+                    else
+                    {
+
+                        NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.RegId == RegID && x.IsPrimary == true);
+                    }
+
+                    if (NumbersDetails != null)
+                    {
+                        ESimDetails SimType = db.ESimDetails.FirstOrDefault(x => x.RegID == RegID && x.BookedNumberID == NumbersDetails.ID && x.IsValid == true);
+                        if (NumbersDetails.BookingStatus != 1)
+                            UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == RegID && x.BookedNumberId == NumbersDetails.ID);
+
+                        List<OffersDetail> OffersList = db.OffersDetail.ToList();
+                        if (UserPlan != null)
+                        {
+                            serviceIds = Array.ConvertAll<string, int>(UserPlan.SubscriptionTypeIDs.Split(',').ToArray(), int.Parse);
+
+                        }
+
+                        if (SimType != null)
+                        {
+                            if (SimType.IsESIM == true)
+                            {
+                                promotionDetails = new Dictionary<string, string> { { "SimType", "eSim" } };
+                            }
+                            else
+                            {
+                                promotionDetails = new Dictionary<string, string> { { "SimType", "Nourmal" } };
+                            }
+                        }
+
+                        PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
+                        promotionBenefit = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), OffersList.Select(x => x.PromotionId).FirstOrDefault(), OffersList.Select(x => x.PluginCode).FirstOrDefault(), MSISDN, serviceIds, promotionDetails);
+
+                        if (promotionBenefit != null)
+                        {
+                            Response.Offers = new List<Offer>()
+                            {
+                                new Offer()
+                                {
+                                    PromotionId=OffersList.Select(x => x.PromotionId).FirstOrDefault().ToString() +'_' +OffersList.Select(x => x.PluginCode).FirstOrDefault(),
+                                    NavigationKey=OffersList.Select(x=>x.NavigationKey).FirstOrDefault(),
+                                    OfferType=OffersList.Select(x=>x.OfferType).FirstOrDefault(),
+                                    Name=promotionBenefit.Name,
+                                    Unit=promotionBenefit.FreePlan.Unit,
+                                    Value=promotionBenefit.FreePlan.Value,
+                                    IsApplied=promotionBenefit.IsApplicable,
+                                    IsEligible=promotionBenefit.IsAllowed,
+
+                                }
+                            };
+                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        }
+                        else
+                        {
+                            Response.Offers = new List<Offer>();
+                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        }
+
+
+                    }
+                    else
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    }
+
+                }
+                return Response;
+            }
+
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
+        public ApplyOfferResponse Apply(string MSISDN, string PromotionId)
+        {
+            ApplyOfferResponse Response = new ApplyOfferResponse();
+            ResponseCode responseCode;
+            if (ClientContext.Instance != null)
+            {
+                int nRegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+
+                using (WSCEntities db = new WSCEntities())
+                {
+                    if (MSISDN != null)
+                    {
+                        if (!MSISDN.StartsWith(COUNTRY_CODE))
+                        {
+                            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                        }
+                        Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == nRegID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                        if (oBooked_Numbers != null)
+                        {
+                            ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == oBooked_Numbers.ID && x.RegID == nRegID && x.IsValid == true);
+                            if (oESimDetails != null)
+                            {
+                                if (oESimDetails.IsESIM == false)
+                                {
+                                    oESimDetails.IsValid = false;
+                                    ESimDetails oNewESimDetails = new ESimDetails();
+                                    oNewESimDetails.RegID = nRegID;
+                                    oNewESimDetails.BookedNumberID = oBooked_Numbers.ID;
+                                    oNewESimDetails.IsValid = true;
+                                    oNewESimDetails.IsESIM = true;
+                                    oNewESimDetails.IsQSA = false;
+                                    db.ESimDetails.Add(oNewESimDetails);
+                                    db.SaveChanges();
+                                }
+                                //else if (oESimDetails.IsESIM == true)
+                                //{
+                                //   
+                                //    
+                                //}
+                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            }
+                            else
+                            {
+                                oESimDetails = new ESimDetails();
+                                oESimDetails.RegID = nRegID;
+                                oESimDetails.BookedNumberID = oBooked_Numbers.ID;
+                                oESimDetails.IsValid = true;
+                                oESimDetails.IsESIM = true;
+                                oESimDetails.IsQSA = false;
+                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            }
+                        }
+                        else
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                            return Response;
+                        }
+                    }
+                    else
+                    {
+
+                        Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        return Response;
+                    }
+                }
+                return Response;
+            }
+
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
+        public RemoveOfferResponse Remove(string MSISDN, string PromotionId)
+        {
+            RemoveOfferResponse Response = new RemoveOfferResponse();
+            ResponseCode responseCode;
+            if (ClientContext.Instance != null)
+            {
+                int nRegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+
+                using (WSCEntities db = new WSCEntities())
+                {
+                    if (MSISDN != null)
+                    {
+                        if (!MSISDN.StartsWith(COUNTRY_CODE))
+                        {
+                            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                        }
+                        Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == nRegID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                        if (oBooked_Numbers != null)
+                        {
+                            ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == oBooked_Numbers.ID && x.RegID == nRegID && x.IsValid == true);
+                            if (oESimDetails != null)
+                            {
+                                if (oESimDetails.IsESIM == true)
+                                {
+                                    oESimDetails.IsValid = false;
+                                    db.SaveChanges();
+                                }
+                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            }
+                            else
+                            {
+                                Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                                return Response;
+                            }
+                        }
+                        else
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                            return Response;
+                        }
+                    }
+                    else
+                    {
+
+                        Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        return Response;
+                    }
+
+                }
+                return Response;
+            }
+
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
+        public int GetProductCodeByMSISDN(int regId, string MSISDN)
+        {
+            int DefaultProduct = 1;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                if (BookedNumberDetails != null && BookedNumberDetails.ProductCode != null)
+                    return Convert.ToInt32(BookedNumberDetails.ProductCode);
+                else
+                    return DefaultProduct;
+            }
+
+        }
     }
 }

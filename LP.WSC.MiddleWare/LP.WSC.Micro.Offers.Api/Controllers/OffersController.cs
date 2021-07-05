@@ -28,30 +28,30 @@ namespace LP.WSC.Micro.Offers.Api.Controllers
             {
                 try
                 {
-                    //using (PromotionOperation opration = new PromotionOperation())
-                    //{
-                    //    returnParam = opration.RedeemPromoCode(MSISDN, Code);
-                    //returnParam.Response.Code = 8;
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "OffersList");
-
-                    returnParam.Offers = new List<Offer>()
+                    using (OffersOperation opration = new OffersOperation())
                     {
-                        new Offer()
-                        {
-                            PromotionId="22_eSimDoubleData3M",
-                            Name="eSim double data",
-                            Unit="bytes",
-                            Value=1073741824,
-                            NavigationKey="SWITCH_TO_ESIM",
-                            IsApplied=true,
-                            IsEligible=true,
-                            OfferType="ESIM_DOUBLE_DATA"
-                        }
-                    };
+                        returnParam = opration.OffersList(MSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "OffersList");
+                    }
 
-                    returnParam.Response.Code = 8;
-                    return returnParam;
+                    //returnParam.Offers = new List<Offer>()
+                    //{
+                    //    new Offer()
+                    //    {
+                    //        PromotionId="22_eSimDoubleData3M",
+                    //        Name="eSim double data",
+                    //        Unit="bytes",
+                    //        Value=1073741824,
+                    //        NavigationKey="SWITCH_TO_ESIM",
+                    //        IsApplied=true,
+                    //        IsEligible=true,
+                    //        OfferType="ESIM_DOUBLE_DATA"
+                    //    }
+                    //};
+
+                    //returnParam.Response.Code = 8;
+                    //return returnParam;
                     //}
                 }
                 catch (FaultException ex)
@@ -110,10 +110,10 @@ namespace LP.WSC.Micro.Offers.Api.Controllers
 
         [HttpPost]
         [Route("Apply")]
-        public ApplyOfferResponse Apply(string MSISDN,string PromotionId)
+        public ApplyOfferResponse Apply(string MSISDN, string PromotionId)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN },{ "PromotionId", PromotionId } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "PromotionId", PromotionId } };
 
             ApplyOfferResponse returnParam = new ApplyOfferResponse();
             WebAPIResponse faildresponse;
@@ -121,18 +121,12 @@ namespace LP.WSC.Micro.Offers.Api.Controllers
             {
                 try
                 {
-                    //using (PromotionOperation opration = new PromotionOperation())
-                    //{
-                    //    returnParam = opration.RedeemPromoCode(MSISDN, Code);
-                    //returnParam.Response.Code = 8;
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "ApplyOffers");
-
-                   
-
-                    returnParam.Response.Code = 8;
-                    return returnParam;
-                    //}
+                    using (OffersOperation oOffersOperation = new OffersOperation())
+                    {
+                        returnParam = oOffersOperation.Apply(MSISDN, PromotionId);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "ApplyOffers");
+                    }
                 }
                 catch (FaultException ex)
                 {
@@ -193,7 +187,7 @@ namespace LP.WSC.Micro.Offers.Api.Controllers
         public RemoveOfferResponse Remove(string MSISDN, string PromotionId)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN },{ "PromotionId", PromotionId } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "PromotionId", PromotionId } };
 
             RemoveOfferResponse returnParam = new RemoveOfferResponse();
             WebAPIResponse faildresponse;
@@ -201,17 +195,12 @@ namespace LP.WSC.Micro.Offers.Api.Controllers
             {
                 try
                 {
-                    //using (PromotionOperation opration = new PromotionOperation())
-                    //{
-                    //    returnParam = opration.RedeemPromoCode(MSISDN, Code);
-                    //returnParam.Response.Code = 8;
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "RemoveOffers");
-
-                  
-                    returnParam.Response.Code = 8;
-                    return returnParam;
-                    //}
+                    using (OffersOperation oOffersOperation = new OffersOperation())
+                    {
+                        returnParam = oOffersOperation.Remove(MSISDN, PromotionId);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "RemoveOffers");
+                    }
                 }
                 catch (FaultException ex)
                 {

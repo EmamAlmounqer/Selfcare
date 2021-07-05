@@ -56,8 +56,6 @@ namespace LP.WSC.Micro.RechargeByVoucher.API
                 responseCode = CreditManagementAPIs.voucherRefill(MSISDN, voucherCode, out voucherRefillDetails);
                 if (responseCode == 0)
                 {
-
-                  
                     if (voucherRefillDetails != null)
                     {
                         rechargeResponse = new RechargeByVoucherResponse();

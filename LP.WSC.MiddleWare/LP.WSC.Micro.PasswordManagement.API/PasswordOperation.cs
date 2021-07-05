@@ -216,7 +216,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                                     }
                                     if (ChannelID.ToLower() != "web")
                                     {
-                                        System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(registration.Email, ClientContext.APISessionId()));
+                                       /* System.Threading.Tasks.Task.Run(() => */CommonSession.ClearSessionsDBExceptSessionID(registration.Email, ClientContext.APISessionId())/*)*/;
                                     }
                                     return (new ValidationMsg())[ResponseCode.Success].Result;
                                 }
@@ -266,7 +266,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                                         }
                                         if (ChannelID.ToLower() != "web")
                                         {
-                                            System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId()));
+                                            /*System.Threading.Tasks.Task.Run(() =>*/ CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId())/*)*/;
                                         }
                                     }
                                     else
@@ -409,7 +409,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                 string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
                 using (var db = new WSCEntities())
                 {
-                    if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05"))
+                    if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05") || MSISDNOrEmail.All(char.IsDigit))
                     {
 
                         if (!MSISDNOrEmail.StartsWith(COUNTRY_CODE))

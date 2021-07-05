@@ -796,6 +796,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                         Booked_Numbers LastBookedNumber = user.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.IsPrimary == true/* && x.ProductCode == "1"*/);
                         result.BookedNumber = LastBookedNumber.BookedNumber;
+                        result.BookingDate = LastBookedNumber.ReservationTime ?? new DateTime();
                         result.Email = user.Email;
 
                         result.CustomerID = user.CustomerID;
@@ -804,17 +805,17 @@ namespace LP.WSC.Micro.ExternalApisV2
                         ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == user.ID && x.BookedNumberID == LastBookedNumber.ID && x.IsValid == true);
                         if (simDetails != null)
                         {
-                            result.SIMType = "normal";
+                            if(simDetails.IMSI!=null) result.SIMType = "normal";
+                            if(simDetails.IsESIM == true) result.SIMType = "eSIM";
+
                         }
-                        else
-                        {
-                            result.SIMType = "eSIM";
-                        }
+                       
                         result.ReservationState = ((ReservationType)Enum.ToObject(typeof(ReservationType), LastBookedNumber.ReservationStatus)).ToString();
                         if (LastBookedNumber.BookingStatus == 1)
                         {
                             result.ActivationState = "Active";
                             result.ActivationType = LastBookedNumber.ActivationState == 2 ? "customer app" : "dealer app";
+                            result.ActivationDate = LastBookedNumber.RedemptionTime??new DateTime();
                         }
                         else result.ActivationState = "NotActive";
                         //------------------Payment Details--------------------
@@ -890,6 +891,8 @@ namespace LP.WSC.Micro.ExternalApisV2
             }
             return Response;
         }
+
+       
 
 
     }

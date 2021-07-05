@@ -487,8 +487,46 @@ namespace Lp.WSC.Micro.DataSharing.Api
                     MSISDN = ClientContext.Instance["BookedNumber"].Trim();
                 }
             }
+            POPlanServices client = new POPlanServices();
             System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanSharingRequest> requests = new List<PlanSharingRequest>();
+            //---------------------------------------Call the Plan Share Summary Api from PO to get the Already Assigned Numbers Details ---------------------------------
 
+            PlanSharingSummaryResponse AlreadyAssignedNumbersDetails = client.GetPlanSharingSummary(MSISDN, eServiceType.DATA, out resultCode);
+            if (resultCode.ErrorCode == "000")
+            {
+                if (AlreadyAssignedNumbersDetails.ActiveSharings.Count > 0)
+                {
+
+                    foreach (var ActiveShare in AlreadyAssignedNumbersDetails.ActiveSharings)
+                    {
+                       
+                            if (!planShareDetails.Any(x=>x.MSISDN == ActiveShare.MSISDN))
+                            {
+
+                                PlanShareUpdateRequest activeShare = new PlanShareUpdateRequest();
+                                activeShare.Limit = Convert.ToDouble(ActiveShare.Limit);
+                                activeShare.MSISDN = ActiveShare.MSISDN;
+                                activeShare.Type = ActiveShare.Type.ToString();
+                                planShareDetails.Add(activeShare);
+
+                            }
+
+                    }
+                }
+            }
+            else
+            {
+                Response.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
+                Response.Response.IsSuccess = false;
+                Response.Response.ErrorMessage = resultCode.Message;
+                Response.Response.SuccessMessage = null;
+                return Response;
+            }
+
+
+
+
+            ///-------------------------------------------------------------------
             foreach (var planShareDetail in planShareDetails)
             {
                 LP.WSC.Core.POPlanServices.PlanSharingRequest request = new PlanSharingRequest();
@@ -498,7 +536,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
                 request.ServiceType = (eServiceType)Enum.Parse(typeof(eServiceType), planShareDetail.Type);
                 requests.Add(request);
             }
-            POPlanServices client = new POPlanServices();
+
             bool results = client.AssignPlanSharings(MSISDN, requests, out resultCode);
             if (results)
             {
@@ -549,7 +587,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
                     if (PlanShareId == 0)
                     {
                         PoResponse = client.RemoveAllPlanSharings(MSISDN, out resultCode);
-                        if (PoResponse || resultCode.ErrorCode=="000")
+                        if (PoResponse || resultCode.ErrorCode == "000")
                         {
                             NumberDetails.IsMainPlanShare = false;
                             db.SaveChanges();
