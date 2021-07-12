@@ -969,6 +969,10 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         [DataMember]
         public bool force_3ds { get; set; }
         [DataMember]
+        public string ProdactCode { get; set; }
+        [DataMember]
+        public string PendingEmail { get; set; }
+        [DataMember]
         public Dictionary<string, bool> FlowStatusFlags { get; set; }
         public GetFlowStatusV2Response() : base()
         {

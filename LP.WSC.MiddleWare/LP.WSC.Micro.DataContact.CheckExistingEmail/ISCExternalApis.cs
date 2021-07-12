@@ -99,6 +99,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         GetInitialCustomersForCertainPeriodResponse GetInitialCustomersForCertainPeriod(DateTime fromDate, DateTime toDate);
         [OperationContract]
         GetCustomerPropertiesResponse GetCustomerProperties(string MSISDN, List<string> properties);
+        [OperationContract]
+        bool IsCustomerDownloadedApp(string MSISDN);
 
         /// <summary>
         /// Get registration info

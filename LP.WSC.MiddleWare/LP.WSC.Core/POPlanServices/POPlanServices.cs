@@ -2170,6 +2170,36 @@ namespace LP.WSC.Core.POPlanServices
         }
 
 
+        public List<PlanPrice> GetPackagePriceListV2(ServiceRequest subscribeRequest, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            List<PlanPrice> planPrice = new List<PlanPrice>();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        planPrice = client.GetPackagePriceListV2(subscribeRequest);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            return planPrice;
+        }
+
+
     }
 
 }

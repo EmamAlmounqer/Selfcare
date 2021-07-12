@@ -1093,7 +1093,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 SubscriptionContentService = new SubscriptionPlanV2();
                                 SubscriptionContentService.CurrentPlans = new List<SubscribedPlan>();
                                 SubscriptionContentService.NextRenew = new List<PurchasablePlan>();
-                               
+
 
                                 SubscribedPlan subscribedPlan = new SubscribedPlan();
 
@@ -1301,7 +1301,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                                     });
                                                 }
-                                               
+
 
                                             }
                                             if (SubscriptionContentService.CurrentPlans.Count == 0)
@@ -1460,7 +1460,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             }
                                             else
                                             {
-                                               
+
                                                 SubscriptionContentService.NextRenew.Add(new PurchasablePlan()
                                                 {
                                                     Name = PlansService.Name,
@@ -1543,7 +1543,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             }
                                             else
                                             {
-                                               
+
                                                 SubscriptionContentService.NextRenew.Add(new PurchasablePlan()
                                                 {
                                                     Name = PlansService.Name,
@@ -2124,7 +2124,25 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     else
                     {
-                        packagePriceTables = client.GetPackagePriceList(productCode, isIncludePromotion, out resultCode);
+                        OffersDetail list = db.OffersDetail.FirstOrDefault(x => x.OfferType == "ESIM_DOUBLE_DATA");
+                        if (list != null)
+                        {
+                            Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                            ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
+                            if(simDetails!=null && simDetails.IsESIM==true)
+                            {
+                                _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                            }
+                            else
+                            {
+                                _PromotionDetails= new Dictionary<string, string> { { "SimType", "Normal" }  };
+                            }
+                            packagePriceTables = client.GetPackagePriceListV2(new ServiceRequest { ProductCode = productCode, Promotion = new PromotionRequest {PromotionId=list.PromotionId,PluginCode=list.PluginCode, PromotionDetails = _PromotionDetails } ,IncludeOptionalServices= isIncludePromotion}, out resultCode);
+                        }
+                        else
+                        {
+                            packagePriceTables = client.GetPackagePriceList(productCode,isIncludePromotion, out resultCode);
+                        }
                     }
                     if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                     {
@@ -2451,7 +2469,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         Code = Channel.Code,
                                         IsLimited = Channel.IsLimited
                                     };
-                                    Services.SocialChannels=SChannel;
+                                    Services.SocialChannels = SChannel;
                                 }
 
                             }

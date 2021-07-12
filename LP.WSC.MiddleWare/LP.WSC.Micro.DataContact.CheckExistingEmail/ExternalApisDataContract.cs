@@ -1964,7 +1964,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string BookedNumber { set; get; }
         [DataMember]
-        public DateTime BookingDate { set; get; }
+        public string BookingDate { set; get; }
         
         [DataMember]
         public string ReservationState { set; get; }
@@ -1974,7 +1974,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
        
         [DataMember]
-        public DateTime ActivationDate { set; get; }
+        public string ActivationDate { set; get; }
         
         [DataMember]
         public string Name { set; get; }

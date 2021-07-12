@@ -2593,6 +2593,19 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
+                            case (int)FlowStatusFlags.IsFamilyPlanSelected:
+                                //if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now && p.ProductCode == "3"))
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                break;
+                            case (int)FlowStatusFlags.IsAgeRangeSelected:
+                                //if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now && p.ProductCode == "3"))
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else
+                                flowStatusFlags.Add(item.FlagsName, true);
+                                break;
+
                             default:
                                 if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -3645,7 +3658,10 @@ namespace LP.WSC.Core.Utilites
         choose_qsa = 66,
         [EnumMember]
         ActivationFailed = 67,
-
+        [EnumMember]
+        IsAgeRangeSelected = 68,
+        [EnumMember]
+        IsFamilyPlanSelected = 69,
 
     }
     public enum ScannedDocumentPageID

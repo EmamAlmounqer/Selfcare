@@ -1488,7 +1488,7 @@ namespace LP.WSC.Micro.ExternalApis
             GetInitialCustomersForCertainPeriodResponse response = new GetInitialCustomersForCertainPeriodResponse();
             var responseCode = 0;
             var externalApi = new ExternalApis();
-            response = externalApi.GetInitialCustomersForCertainPeriod( fromDate,  toDate, out responseCode);
+            response = externalApi.GetInitialCustomersForCertainPeriod(fromDate, toDate, out responseCode);
             if (responseCode == 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1501,17 +1501,17 @@ namespace LP.WSC.Micro.ExternalApis
             return response;
         }
 
-        public static GetCustomerPropertiesResponse GetCustomerProperties(string MSISDN,List<string> properties)
+        public static GetCustomerPropertiesResponse GetCustomerProperties(string MSISDN, List<string> properties)
         {
             GetCustomerPropertiesResponse response = new GetCustomerPropertiesResponse();
             int responseCode = 0;
             var externalApi = new ExternalApis();
-            response = externalApi.GetCustomerProperties(MSISDN , properties, out responseCode);
+            response = externalApi.GetCustomerProperties(MSISDN, properties, out responseCode);
             if (responseCode == 0)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             }
-            else if(responseCode == -4)
+            else if (responseCode == -4)
             {
                 response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result; ;
             }
@@ -1521,6 +1521,41 @@ namespace LP.WSC.Micro.ExternalApis
             }
 
             return response;
+        }
+
+
+        public bool IsCustomerDownloadedApp(string MSISDN)
+        {
+            WSCEntities context = new WSCEntities();
+            //Get Booked Number Details 
+            Booked_Numbers NumberDetails = context.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+            if(NumberDetails!=null)
+            {
+                //Get Registration Details 
+                Registration UserRegistrtation = context.Registration.FirstOrDefault(x => x.ID == NumberDetails.RegId);
+                if(UserRegistrtation!=null && UserRegistrtation.Email!=null && UserRegistrtation.ChannelID!=null)
+                {
+                    if(UserRegistrtation.ChannelID.ToLower()=="web")
+                    {
+                        bool UserDevice = context.UserDevices.Any(x => x.RegID == UserRegistrtation.ID && x.ChannelID.ToLower() != "web");
+                        return UserDevice;
+                    }
+                    else
+                    {
+                        return true;
+                    }
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            else
+            {
+                return false;
+            }
+
+           
         }
 
     }

@@ -28,7 +28,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
         /// <returns></returns>
         public CurrentBalanceResponse GetCurrentBalance(string MSISDN, int RegID, out int responseCode)
         {
-            LP.WSC.Micro.GetCurrentBalance.API.PromotionService1.PromotionBenefit _evaluatePromotionOneOff = new PromotionService1.PromotionBenefit();
+            LP.WSC.Core.POPlanServices.PromotionBenefit  _evaluatePromotionOneOff = new   LP.WSC.Core.POPlanServices.PromotionBenefit ();
             responseCode = 0;
             CurrentBalanceResponse result = new CurrentBalanceResponse();
             MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
@@ -69,7 +69,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                         using (PromotionService1.PromotionServiceClient client = new PromotionService1.PromotionServiceClient())
                         {
 
-                            _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null);
+                            _evaluatePromotionOneOff = client.EvaluatePromotion(GetProductCodeByMSISDN(RegID, MSISDN), 3, PromotionPluginCode.manual_recharge.ToString(), MSISDN, null,null);
                         };
                         Counter[] counterStrike = null;
                         int getAccountCountersResult = CreditManagementAPIs.GetAccountCounters(MSISDN, out counterStrike);

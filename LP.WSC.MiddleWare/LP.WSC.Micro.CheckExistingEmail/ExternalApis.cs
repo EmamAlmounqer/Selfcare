@@ -5904,6 +5904,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         public GetCustomerPropertiesResponse GetCustomerProperties(string MSISDN, List<string> properties, out int responseCode)
         {
+            
             responseCode = 0;
             GetCustomerPropertiesResponse results = new GetCustomerPropertiesResponse();
 
@@ -5916,7 +5917,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         foreach (var propertie in properties)
                         {
-                            if (propertie == "simType")
+                            if (propertie.ToLower() == "simtype")
                             {
                                 ESimDetails SimTypeDetail = context.ESimDetails.FirstOrDefault(x => x.BookedNumberID == NumberDetails.ID && x.IsValid == true);
                                 if (SimTypeDetail != null)

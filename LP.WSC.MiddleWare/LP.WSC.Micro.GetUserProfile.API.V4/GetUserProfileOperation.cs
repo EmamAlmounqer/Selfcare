@@ -336,6 +336,8 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                 //    }
                 //}
                 Response.force_3ds = Convert.ToBoolean(Force_3ds);
+                Response.ProdactCode = "2";
+                Response.PendingEmail = "test@mailinator.com";
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
             }

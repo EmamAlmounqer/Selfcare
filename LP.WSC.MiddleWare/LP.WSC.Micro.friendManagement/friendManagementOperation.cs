@@ -53,6 +53,14 @@ namespace LP.WSC.Micro.friendManagement
             }
             using (WSCEntities db = new WSCEntities())
             {
+                // Registration Details 
+                Registration MainNumberReg = db.Registration.FirstOrDefault(x => x.ID == regId);
+                if(MainNumberReg==null)
+                {
+                    results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                    return results;
+                }
+                //
                 Booked_Numbers FreindNumerDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == FreindMSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 if (FreindNumerDetails != null)
                 {
@@ -62,19 +70,30 @@ namespace LP.WSC.Micro.friendManagement
 
 
                         POPlanServices client = new POPlanServices();
-                        POResponse = client.GetConsumerDetails(MSISDN, eServiceType.DATA, out resultCode);
+                        POResponse = client.GetConsumerDetails(FreindNumerDetails.BookedNumber, eServiceType.DATA, out resultCode);
                         if (resultCode.ErrorCode == "000")
                         {
                             if (POResponse != null)
                             {
                                 List<int> PlanShareIds = new List<int>();
                                 PlanShareIds.Add(POResponse.PlanShareId);
-                                PoResponse = client.SuspendPlanSharing(MSISDN, PlanShareIds, out resultCode);
+                                PoResponse = client.SuspendPlanSharing(FreindNumerDetails.BookedNumber, PlanShareIds, out resultCode);
                                 if (PoResponse)
                                 {
                                     db.Access.Remove(asseccDetails);
                                     db.SaveChanges();
                                     results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    
+                                    //----------------Add Notification 
+                                    NotificationEngine notification = new NotificationEngine();
+                                    List<EventParam> parameterList = new List<EventParam>();
+                                    parameterList = new List<EventParam>();
+                                    parameterList.Add(new EventParam() { Name = "ParentMSISDN", Value = MSISDN });
+                                    parameterList.Add(new EventParam() { Name = "FriendMSISDN", Value = FreindMSISDN });
+                                    parameterList.Add(new EventParam() { Name = "FriendEmail", Value = FreindNumerDetails.Email });
+
+                                    notification.CallNotification("Friend/Delete", MainNumberReg.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                                    //--------------------------------------------------------------------
                                     return results;
                                 }
                                 else
@@ -91,6 +110,18 @@ namespace LP.WSC.Micro.friendManagement
                                 db.Access.Remove(asseccDetails);
                                 db.SaveChanges();
                                 results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                                //----------------Add Notification 
+                                NotificationEngine notification = new NotificationEngine();
+                                List<EventParam> parameterList = new List<EventParam>();
+                                parameterList = new List<EventParam>();
+                                parameterList.Add(new EventParam() { Name = "ParentMSISDN", Value = MSISDN });
+                                parameterList.Add(new EventParam() { Name = "FriendMSISDN", Value = FreindMSISDN });
+                                parameterList.Add(new EventParam() { Name = "FriendEmail", Value = FreindNumerDetails.Email });
+
+                                notification.CallNotification("Friend/Delete", MainNumberReg.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                                //--------------------------------------------------------------------
+
                                 return results;
                             }
                         }

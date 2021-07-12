@@ -796,7 +796,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                         Booked_Numbers LastBookedNumber = user.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.IsPrimary == true/* && x.ProductCode == "1"*/);
                         result.BookedNumber = LastBookedNumber.BookedNumber;
-                        result.BookingDate = LastBookedNumber.ReservationTime ?? new DateTime();
+                        result.BookingDate = LastBookedNumber.ReservationTime.ToString();
                         result.Email = user.Email;
 
                         result.CustomerID = user.CustomerID;
@@ -815,7 +815,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                         {
                             result.ActivationState = "Active";
                             result.ActivationType = LastBookedNumber.ActivationState == 2 ? "customer app" : "dealer app";
-                            result.ActivationDate = LastBookedNumber.RedemptionTime??new DateTime();
+                            result.ActivationDate = LastBookedNumber.RedemptionTime.ToString();
                         }
                         else result.ActivationState = "NotActive";
                         //------------------Payment Details--------------------

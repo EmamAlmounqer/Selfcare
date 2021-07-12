@@ -463,6 +463,16 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
             }
 
+            var SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);
+
+            if (SimDetails != null)
+            {
+
+                SimDetails.BookedNumberID = booked_numbers.ID;
+                db.SaveChanges();
+
+            }
+
             _bookingCode = booked_numbers.NumberBookingCode;
             ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
             return 0;

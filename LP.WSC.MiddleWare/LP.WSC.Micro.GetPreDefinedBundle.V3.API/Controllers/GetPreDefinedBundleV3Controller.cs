@@ -197,7 +197,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API.Controllers
                         #endregion
                        // getPreDefinedBundlesResponse.Response.Code = 8;
                         outParam.Add("getPreDefinedBundlesResponse", getPreDefinedBundlesResponse);
-                        audit.NotifyOutputParameters(outParam, "", "GetPreDefinedBundlesByProductCode");
+                        audit.NotifyOutputParameters(outParam, "", "GetPreDefinedBundlesByProductCodeV3");
                         //return getPreDefinedBundlesResponse;
                     }
                 }
