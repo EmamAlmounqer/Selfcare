@@ -228,5 +228,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<UserSelectedPlan> UserSelectedPlan { get; set; }
         public virtual DbSet<CustomerContactInfo> CustomerContactInfo { get; set; }
         public virtual DbSet<Threshold> Threshold { get; set; }
+        public virtual DbSet<OffersDetail> OffersDetail { get; set; }
     }
 }
