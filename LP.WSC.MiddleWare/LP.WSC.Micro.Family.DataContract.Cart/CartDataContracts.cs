@@ -161,6 +161,69 @@ namespace LP.WSC.Micro.DataContract.Cart
         [DataMember]
         public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.Zone> Zones;
     }
+    [Serializable]
+    [DataContract]
+    public class SavedPlan
+    {
+        [DataMember]
+        public List<SubscriptionType> Plans { set; get; }
+        [DataMember]
+        public string ID { set; get; }
+        [DataMember]
+        public string ProductCode { set; get; }
+        [DataMember]
+        public bool IsBundle { set; get; }
+        [DataMember]
+        public float OriginalPrice { set; get; }
+        [DataMember]
+        public float DiscountPercentage { set; get; }
+        [DataMember]
+        public float DiscountedPrice { set; get; }
+        [DataMember]
+        public float DiscountValue { set; get; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public decimal DiscountedPriceVATExc { set; get; }
+        [DataMember]
+        public decimal OriginalPriceVATExc { set; get; }
+        [DataMember]
+        public Promotion Promotion { set; get; }
+        [DataMember]
+        public List<Promotions> PlanPromotions { set; get; }
+        [DataMember]
+        public List<String> PromotionIDs { set; get; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Promotions
+    {
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public string Value { set; get; }
+        [DataMember]
+        public bool IsPromoCode { set; get; }
+
+        [DataMember] public string PromotionCode { get; set; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Promotion
+    {
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public decimal Value { set; get; }
+        [DataMember]
+        public string Unit { get; set; }
+    }
 
     public class CartTotal
     {

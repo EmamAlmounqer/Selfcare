@@ -571,8 +571,34 @@ namespace LP.WSC.Micro.Family
                 acces.AccessTypeID = 1;
                 acces.TagName = "";
                 db.Access.Add(acces);
+               
+                //add booked Number Id in user selected plan table 
+                UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
+                if (UserPlan != null)
+                {
+                    UserPlan.BookedNumberId = booked_id;
+                }
                 db.SaveChanges();
             }
+            else
+            {
+                //add booked Number Id in user selected plan table 
+                int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
+                UserSelectedPlan UserPlan = db.UserSelectedPlan.OrderByDescending(x=>x.CreationDate).FirstOrDefault(x => x.RegId == FatherRegidInt);
+                if(UserPlan!=null && UserPlan.BookedNumberId==null)
+                {
+                    UserPlan.BookedNumberId = booked_id;
+                }
+                else if (UserPlan!=null && UserPlan.BookedNumberId!=null)
+                {
+                    if(db.Booked_Numbers.Any(x=>x.ID== UserPlan.BookedNumberId&& x.BookingStatus==0))
+                    {
+                        UserPlan.BookedNumberId = booked_id;
+                    }
+                }
+                db.SaveChanges();
+            }
+
 
 
 

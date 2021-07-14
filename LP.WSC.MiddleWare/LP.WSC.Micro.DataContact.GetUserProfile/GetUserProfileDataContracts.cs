@@ -671,7 +671,7 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public StatusInformation Result;
         [DataMember]
         public string Email { get; set; }
-       
+
         [DataMember]
         public string ReleaseBlockedTime { get; set; }
         [DataMember]
@@ -951,7 +951,7 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         [DataMember]
         public bool force_3ds { get; set; }
         [DataMember]
-        public Dictionary<string, bool> FlowStatusFlages { get; set;}
+        public Dictionary<string, bool> FlowStatusFlages { get; set; }
         public GetFlowStatusResponse() : base()
         {
             FlowStatusFlages = new Dictionary<string, bool>();
@@ -973,6 +973,8 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         [DataMember]
         public string PendingEmail { get; set; }
         [DataMember]
+        public string TagName { get; set; }
+        [DataMember]
         public Dictionary<string, bool> FlowStatusFlags { get; set; }
         public GetFlowStatusV2Response() : base()
         {
@@ -984,7 +986,7 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
     [DataContract]
     public class GetFlowStatusV4Response : ReturnResponse
     {
-    
+
         [DataMember]
         public Dictionary<string, bool> FlowStatusFlags { get; set; }
         public GetFlowStatusV4Response() : base()

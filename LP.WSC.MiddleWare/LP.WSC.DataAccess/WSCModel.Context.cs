@@ -233,5 +233,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AllowanceRequestTypes> AllowanceRequestTypes { get; set; }
         public virtual DbSet<CustomersAllowanceRequests> CustomersAllowanceRequests { get; set; }
         public virtual DbSet<OffersDetail> OffersDetail { get; set; }
+        public virtual DbSet<CustomerAgeRange> CustomerAgeRange { get; set; }
+        public virtual DbSet<AgeRangeLookup> AgeRangeLookup { get; set; }
     }
 }

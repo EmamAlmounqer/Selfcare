@@ -323,21 +323,51 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                 Core.CRMIntegration.ReadCustomerResponse customerData;
                 Response.Status = (int)CommonUtilites.GetFlowStatus(regid, out customerData);
                 Response.FlowStatusFlags = CommonUtilites.GetFamilyFlowStatusFlags(regid/*, out customerData*/);
-                //using (WSCEntities db = new WSCEntities())
-                //{
 
-                //    Registration reg = db.Registration.FirstOrDefault(p => p.ID == regid);
-                //    if (reg != null)
-                //    {
-                //        if (reg?.ChannelID == "DST" || (!db.UserCreditCard.Any(p => p.RegID == regid && p.IsActive) && reg.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)))
-                //        {
-                //            Response.IsCustomerAssisted = true;
-                //        }
-                //    }
-                //}
+
+                //Get the Pending Acoount Details from the data base 
+
+                using (WSCEntities db = new WSCEntities())
+                {
+                    CustomerAgeRange customerAgeRange = db.CustomerAgeRange.FirstOrDefault(x => x.IsPending==true && x.MainRegid == regid);
+                    if(customerAgeRange==null)
+                    {
+                        Response.ProdactCode = null;
+                        Response.PendingEmail = null;
+                        Response.TagName = null;
+                    }
+                    else
+                    {
+                        if(customerAgeRange.MainRegid==customerAgeRange.Regid)
+                        {
+                            Registration MainRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == customerAgeRange.MainRegid);
+                            var numberdetails = MainRegistrationDetails.Booked_Numbers.OrderByDescending(x=>x.ReservationTime).FirstOrDefault(x => x.BookingStatus == 0);
+                            if(numberdetails!=null)
+                            {
+                                Response.ProdactCode = numberdetails.ProductCode;
+                            }
+                            else
+                            {
+                                Response.ProdactCode = MainRegistrationDetails.ProductCode;
+                            }
+                           
+                            Response.PendingEmail = MainRegistrationDetails.Email;
+                        }
+                        else
+                        {
+                            Registration SubRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == customerAgeRange.Regid);
+                            Response.ProdactCode = SubRegistrationDetails.Email;
+                            Response.PendingEmail = SubRegistrationDetails.ProductCode;
+                        }
+                        
+                        Response.TagName = customerAgeRange.TagName;
+                    }
+                }
+
+                //------------------------------------
+
                 Response.force_3ds = Convert.ToBoolean(Force_3ds);
-                Response.ProdactCode = "2";
-                Response.PendingEmail = "test@mailinator.com";
+               
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
             }

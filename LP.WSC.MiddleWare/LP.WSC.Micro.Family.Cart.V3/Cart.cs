@@ -1,5 +1,6 @@
 ﻿using LP.WSC.Core.ExternalProductAPIs;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.Cart;
 using System;
@@ -14,7 +15,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
         private string AddOnExpiryDate = ConfigurationManager.AppSettings["AddOnExpiryDate"];
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
         private string FamilyESIMPrice = ConfigurationManager.AppSettings.Get("FamilyESIMPrice");
-        
+
 
         public List<FamilySimCard> GetNumberDetails(int RegId, string UIProcess)
         {
@@ -80,7 +81,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 List<int> numbersforAccess = context.Access.Where(z => z.RegID == RegId && z.AccessTypeID == 1).Select(b => b.BookedNumberID).ToList();
                 if (numbersforAccess.Count > 0)
                 {
-                    numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && ((y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber) && productcodes.Contains(y.ProductCode)) && y.BookingExpiryDate > DateTime.Now).ToList<Booked_Numbers>();
+                    numbersWitheAcces = context.Booked_Numbers/*.Include("Registration")*/.Where(y => numbersforAccess.Contains(y.ID) && ((y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber) && productcodes.Contains(y.ProductCode)) && y.BookingExpiryDate > DateTime.Now).ToList<Booked_Numbers>();
                     if (numbersWitheAcces.Count > 0)
                     {
                         numbers.AddRange(numbersWitheAcces);
@@ -89,7 +90,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 foreach (Booked_Numbers number in numbers)
                 {
                     var Access = context.Access.FirstOrDefault(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1);
-                    threshold = context.Threshold.FirstOrDefault(x => x.BookedNumberID == number.ID && x.IsActive==1);
+                    threshold = context.Threshold.FirstOrDefault(x => x.BookedNumberID == number.ID && x.IsActive == 1);
                     vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
                     UserSelectedAddOns userAddon = new UserSelectedAddOns();
                     UserSelectedAddOnsDetails userAddonDetails = null;
@@ -108,18 +109,18 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         bookedNumber.Name = number.TagName;
                     }
                     //get selected plan for the number , if no selected plans , get default plans based on productcode
-                    bookedNumber.Plans = GetPlans(number.BookedNumber, number.ProductCode);
+                    bookedNumber.Plans = GetPlans(number, number.ProductCode);
                     //if isPaid is true , the SimPrice must = 0 and DevicePrice = 0 //isPaid it true if ESimDetails.IsValid = true where BookedNumberID = number.ID
                     bool isPaid = context.ESimDetails.Any(x => (x.IsValid == true && x.BookedNumberID == number.ID) || (x.IsESIM == true && x.BookedNumberID == number.ID && x.IsValid == true));
-                    bool IsEsim= context.ESimDetails.Any(x=> x.IsESIM == true && x.BookedNumberID == number.ID && x.IsValid==true);
+                    bool IsEsim = context.ESimDetails.Any(x => x.IsESIM == true && x.BookedNumberID == number.ID && x.IsValid == true);
                     bookedNumber.SimPrice = isPaid ? 0 : decimal.Parse(ConfigurationManager.AppSettings["FamilySIMPrice"]);
-                    if(IsEsim) bookedNumber.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]);
+                    if (IsEsim) bookedNumber.SimPrice = decimal.Parse(ConfigurationManager.AppSettings["FamilyESIMPrice"]);
                     bookedNumber.IsEsim = IsEsim;
                     bookedNumber.MSISDN = number.BookedNumber;
                     bookedNumber.BookingCode = number.NumberBookingCode;
                     bookedNumber.VanityId = vanity.VanityID;
                     bookedNumber.ProductCategory = UIProcess;
-                    if (IOTProdactCode!=string.Empty && number.ProductCode == IOTProdactCode)
+                    if (IOTProdactCode != string.Empty && number.ProductCode == IOTProdactCode)
                     {
                         bookedNumber.DeviceToken = userReg.TrackingToken;
                         bookedNumber.DevicePrice = isPaid ? 0 : (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0);
@@ -133,7 +134,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     {
                         bookedNumber.NumberPrice = vanity.Price;
                     }
-                    if (userAddonDetails != null && threshold != null )
+                    if (userAddonDetails != null && threshold != null)
                     {
                         bookedNumber.IsMonthlyTopup = true;
                         bookedNumber.Allowance = Convert.ToDecimal(userAddonDetails.Value);
@@ -149,7 +150,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     {
                         bookedNumber.IsMonthlyTopup = false;
                         bookedNumber.Allowance = 0;
-                        if(IsEsim) bookedNumber.total = bookedNumber.SimPrice + bookedNumber.DevicePrice + 0;
+                        if (IsEsim) bookedNumber.total = bookedNumber.SimPrice + bookedNumber.DevicePrice + 0;
                         else bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.DevicePrice + 0;
 
                     }
@@ -190,8 +191,17 @@ namespace LP.WSC.Micro.Family.Cart.V3
             return ExpiryreservationDate;
         }
 
-        private List<SimPlan> GetPlans(string MSISDN, string ProductCode)
+        private List<SimPlan> GetPlans(Booked_Numbers Number, string ProductCode)
         {
+            WSCEntities context = new WSCEntities();
+            //check user Select plan 
+            List<int> ListIDs = new List<int>();
+            UserSelectedPlan PlanDetails = context.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == Number.ID && x.RegId == Number.RegId);
+            if (PlanDetails != null)
+            {
+                ListIDs = PlanDetails.SubscriptionTypeIDs.ToIntegerList();
+            }
+
             int RenewalPolicyServiceTypesCounter = 0;
             ExternalProductAPIsClient ProductClinet = new ExternalProductAPIsClient();
             LP.WSC.Core.ExternalProductAPIs.Product ProductDtails = ProductClinet.GetProductDetailsByCode(int.Parse(ProductCode));
@@ -203,8 +213,18 @@ namespace LP.WSC.Micro.Family.Cart.V3
             List<Core.POPlanServices.Service> plans = null;
             using (POPlanServices client1 = new POPlanServices())
             {
-                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                plans = client1.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null, ProductCode = int.Parse(ProductCode) }, out resultCode);
+
+                //MSISDN = Number.BookedNumber.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + Number.BookedNumber;
+                if (PlanDetails != null)
+                {
+                    plans = client1.GetServices(new ServiceRequest { ServiceIds = ListIDs }, out resultCode);
+                }
+                else
+                {
+                    plans = client1.GetServices(new ServiceRequest { MSISDN = Number.BookedNumber, ServiceTypes = null, ProductCode = int.Parse(ProductCode) }, out resultCode);
+                }
+
+
                 //if (plans.Count == 0)
                 //{
                 //	plans = client1.GetServices(new ServiceRequest { ServiceTypes = null, ProductCode = int.Parse(ProductCode) }, out resultCode);
@@ -215,14 +235,16 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 }
                 plans.RemoveAll(x => x.ServiceType == LP.WSC.Core.POPlanServices.eServiceType.SERVICE_CHARGE);
             }
-            List<int> ListIDs = new List<int>();
-            foreach (var plan in plans)
+            //List<int> ListIDs = new List<int>();
+            if (ListIDs.Count == 0)
             {
-                ListIDs.Add((int)(plan.ServiceType));
+                foreach (var plan in plans)
+                {
+                    ListIDs.Add((int)(plan.ServiceType));
+                }
             }
-
             ListIDs = ListIDs.Distinct().ToList();
-            WSCEntities context = new WSCEntities();
+
             List<LP.WSC.DataAccess.PlanType> plantypes = context.PlanType.Where(p => ListIDs.Contains(p.ID)).ToList();
             return plans.Select(x => new SimPlan
             {

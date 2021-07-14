@@ -839,7 +839,7 @@ namespace LP.WSC.Micro.Family.Controllers
 
         [Route("SetAgeRange")]
         [HttpPost]
-        public booleanResult SetAgeRange(int AgeRangID)
+        public booleanResult SetAgeRange(int AgeRangID,string TagName)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
