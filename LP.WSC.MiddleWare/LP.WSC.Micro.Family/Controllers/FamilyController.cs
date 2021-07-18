@@ -84,7 +84,7 @@ namespace LP.WSC.Micro.Family.Controllers
         public ReservationRandomDetailsResponse ReserveRandom(string Email)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> {{ "Email", Email } };
+            var param = new Dictionary<string, object> { { "Email", Email } };
             ReservationRandomDetailsResponse returnParam = new ReservationRandomDetailsResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -233,7 +233,7 @@ namespace LP.WSC.Micro.Family.Controllers
                 }
             }
         }
-        
+
         [Route("RemoveBooking")]
         [HttpPost]
         public booleanResult RemoveBooking(string MSISDN)
@@ -601,7 +601,7 @@ namespace LP.WSC.Micro.Family.Controllers
         [APIResponse(-7176, "New Number Not Available Any More.")]
         [Route("ChangeNumber")]
         [HttpPost]
-        public booleanResult ChangeNumber(string OldMSISDN , string NewMSISDN)
+        public booleanResult ChangeNumber(string OldMSISDN, string NewMSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
@@ -618,7 +618,7 @@ namespace LP.WSC.Micro.Family.Controllers
 
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "ChangeNumber");
-                    
+
                     returnParam = wscOperation.ChangeNumber(OldMSISDN, NewMSISDN);
                     // returnParam = new booleanResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" } };
                     // return returnParam;
@@ -698,7 +698,7 @@ namespace LP.WSC.Micro.Family.Controllers
                         returnParam = opration.FamilyChangeEmail(MSISDN, NewEmail, IsMainAccount);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "FamilyChangeEmail");
-                       
+
                     }
                 }
 
@@ -750,7 +750,7 @@ namespace LP.WSC.Micro.Family.Controllers
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
                     if (returnParam.Response.ErrorMessage == null && returnParam.Response.SuccessMessage != null) faildresponse.ErrorMessage = returnParam.Response.SuccessMessage;
-                   else faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    else faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }
@@ -770,17 +770,13 @@ namespace LP.WSC.Micro.Family.Controllers
             {
                 try
                 {
-                    //using (FamilyOperation opration = new FamilyOperation())
-                    //{
-                    returnParam.AgeRanges.Add(new AgeRanges() { ID = 1, Value = "0-17" });
-                    returnParam.AgeRanges.Add(new AgeRanges() { ID = 2, Value = "18-24" });
-                    returnParam.AgeRanges.Add(new AgeRanges() { ID = 3, Value = "25-40" });
-                    returnParam.AgeRanges.Add(new AgeRanges() { ID = 4, Value = "41+" });
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "familyAgeRangeslist");
-                    returnParam.Response.Code = 8;
-                    return returnParam;
-                    //}
+                    using (FamilyOperation opration = new FamilyOperation())
+                    {
+                        returnParam = opration.GetAgeRanges();
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "familyAgeRangeslist");
+
+                    }
                 }
                 catch (FaultException ex)
                 {
@@ -835,11 +831,10 @@ namespace LP.WSC.Micro.Family.Controllers
                 }
             }
         }
-
-
+        
         [Route("SetAgeRange")]
         [HttpPost]
-        public booleanResult SetAgeRange(int AgeRangID,string TagName)
+        public booleanResult SetAgeRange(int AgeRangID, string TagName)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
@@ -850,10 +845,14 @@ namespace LP.WSC.Micro.Family.Controllers
             {
                 try
                 {
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "FamilySetAgeRange");
-                    returnParam = new booleanResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" } };
-                    return returnParam;
+                    using (FamilyOperation opration = new FamilyOperation())
+                    {
+                        returnParam = opration.SetAgeRange(AgeRangID, TagName);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "FamilySetAgeRange");
+                        //returnParam = new booleanResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" } };
+                        //return returnParam;
+                    }
 
                 }
                 catch (FaultException ex)
@@ -925,10 +924,12 @@ namespace LP.WSC.Micro.Family.Controllers
             {
                 try
                 {
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "FamilySaveSelectedPlan");
-                    returnParam = new booleanResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" } };
-                    return returnParam;
+                    using (FamilyOperation opration = new FamilyOperation())
+                    {
+                        returnParam = opration.SaveSelectedPlan(selectedSubscriptionTypeIDs, PromotionCodes);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "FamilySaveSelectedPlan");
+                    }
 
                 }
                 catch (FaultException ex)
@@ -992,17 +993,19 @@ namespace LP.WSC.Micro.Family.Controllers
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
-          
+
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
                 {
+                    FamilyOperation wscOperation = new FamilyOperation();
+                    returnParam = wscOperation.Onboarding();
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "FamilyClear");
-                    returnParam = new booleanResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" } };
-                    return returnParam;
+                    //returnParam = new booleanResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" } };
+                    //return returnParam;
 
                 }
                 catch (FaultException ex)

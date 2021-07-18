@@ -415,7 +415,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             if (contentSubscriptionStatus.IsEligibleForTrialPeriod)
                             {
-                                var availablePlans = client.GetServices(new ServiceRequest { ServiceTypes = serviceType, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.StandaloneRenewable },MSISDN= MSISDN }, out resultCode);
+                                var availablePlans = client.GetServices(new ServiceRequest { ServiceTypes = serviceType, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.StandaloneRenewable }, MSISDN = MSISDN }, out resultCode);
                                 if (availablePlans.Count > 0)
                                     Response.DaysOfTrailLeft = availablePlans.FirstOrDefault(x => x.IsTrialService).DurationInDays;
                                 else Response.DaysOfTrailLeft = 30;
@@ -429,7 +429,10 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             DateTime DateOfExpiryDate = (DateTime)contentSubscriptionStatus.ExpiryDate;
                             DateTime DateOfSubscriptionDate = (DateTime)contentSubscriptionStatus.SubscriptionDate;
-                            Response.DaysOfTrailLeft = Convert.ToInt32((DateOfExpiryDate.Date - DateOfSubscriptionDate.Date).TotalDays);
+                            if (contentSubscriptionStatus.Service.DurationInDays != 0)
+                                Response.DaysOfTrailLeft = contentSubscriptionStatus.Service.DurationInDays;
+                            else
+                                Response.DaysOfTrailLeft = Convert.ToInt32((DateOfExpiryDate.Date - DateOfSubscriptionDate.Date).TotalDays);
                         }
 
 

@@ -235,14 +235,14 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 }
                 plans.RemoveAll(x => x.ServiceType == LP.WSC.Core.POPlanServices.eServiceType.SERVICE_CHARGE);
             }
-            //List<int> ListIDs = new List<int>();
-            if (ListIDs.Count == 0)
-            {
+            ////List<int> ListIDs = new List<int>();
+            //if (ListIDs.Count == 0)
+            //{
                 foreach (var plan in plans)
                 {
                     ListIDs.Add((int)(plan.ServiceType));
                 }
-            }
+            //}
             ListIDs = ListIDs.Distinct().ToList();
 
             List<LP.WSC.DataAccess.PlanType> plantypes = context.PlanType.Where(p => ListIDs.Contains(p.ID)).ToList();

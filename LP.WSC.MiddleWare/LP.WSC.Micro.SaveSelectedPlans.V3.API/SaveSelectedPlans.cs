@@ -309,13 +309,28 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                         if (priceResultCode.ErrorCode == "000")
                         {
-                            result.DiscountedPrice = (float)planprice.NetCost;
-                            result.DiscountPercentage = (float)planprice.DiscountPercent;
-                            result.DiscountValue = (float)planprice.DiscountAmount;
-                            result.OriginalPrice = (float)planprice.NetCost;
-                            result.OriginalPriceVATExc = planprice.NetCostVATExc;
-                            result.VATPercentage = planprice.VATPercentage;
-                            result.DiscountedPriceVATExc = planprice.NetCostVATExc;
+                            if (userSelectedPlan.PromotionId != null && userSelectedPlan.PromotionId != 0 && bookednumber != null && bookednumber.VanityLevelId != 0)
+                            {
+                                result.DiscountedPrice = 0;
+                                result.DiscountPercentage = 0;
+                                result.DiscountValue = 0;
+                                result.OriginalPrice = 0;
+                                result.OriginalPriceVATExc = 0;
+                                result.VATPercentage = 0;
+                                result.DiscountedPriceVATExc = 0;
+                            }
+                            else
+                            {
+
+
+                                result.DiscountedPrice = (float)planprice.NetCost;
+                                result.DiscountPercentage = (float)planprice.DiscountPercent;
+                                result.DiscountValue = (float)planprice.DiscountAmount;
+                                result.OriginalPrice = (float)planprice.NetCost;
+                                result.OriginalPriceVATExc = planprice.NetCostVATExc;
+                                result.VATPercentage = planprice.VATPercentage;
+                                result.DiscountedPriceVATExc = planprice.NetCostVATExc;
+                            }
 
                             result.PlanPromotions = new List<Promotions>();
                             if (planprice.Promotions != null && planprice.Promotions.Count > 0)

@@ -2245,7 +2245,7 @@ namespace LP.WSC.Core.Utilites
                 //Response = readCustomerResponse;
                 #endregion
                 List<Booked_Numbers> number = user.Booked_Numbers.ToList();
-                CustomerAgeRange AgeRange=  db.CustomerAgeRange.FirstOrDefault(x => x.IsPending == true && x.MainRegid == RegId);
+                CustomerAgeRange AgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == RegId);
                 List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID && p.AccessTypeID == 1).ToList();
                 foreach (var item in flowStatusFlagsList)
                 {
@@ -2376,54 +2376,104 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.IsFamilyPlanSelected:
-                                if (AgeRange!=null)
-                                {
-                                    if(AgeRange.MainRegid!=AgeRange.Regid)
-                                    {
-                                        if(db.UserSelectedPlan.Any(x=>x.RegId== AgeRange.Regid))
-                                        {
-                                            flowStatusFlags.Add(item.FlagsName, true);
-                                        }
-                                        else
-                                        {
-                                            flowStatusFlags.Add(item.FlagsName, false);
-                                        }
-                                    }
-                                    else
-                                    {
-                                        UserSelectedPlan userPlanDetails = db.UserSelectedPlan.OrderByDescending(x=>x.CreationDate).FirstOrDefault(x => x.RegId == AgeRange.MainRegid);
-                                        if(userPlanDetails!=null)
-                                        {
-                                            if(userPlanDetails.BookedNumberId==null)
-                                            {
-                                                flowStatusFlags.Add(item.FlagsName, true);
-                                            }
-                                            else
-                                            {
-                                                Booked_Numbers SubNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.ID == userPlanDetails.BookedNumberId && x.BookingStatus == 0);
-                                                if (SubNumberDetails != null)
-                                                {
-                                                    flowStatusFlags.Add(item.FlagsName, true);
-                                                }
-                                                else
-                                                {
-                                                    flowStatusFlags.Add(item.FlagsName, false);
-                                                }
-                                            }
-                                        }
-                                        else
-                                        {
-                                            flowStatusFlags.Add(item.FlagsName, false);
-                                        }
-                                    }
-                                }
-                                else
+                                //if (AgeRange != null)
+                                //{
+                                //    if (AgeRange.MainRegId != AgeRange.SubRegId)
+                                //    {
+                                //        if (db.UserSelectedPlan.Any(x => x.RegId == AgeRange.SubRegId))
+                                //        {
+                                //            flowStatusFlags.Add(item.FlagsName, true);
+                                //        }
+                                //        else
+                                //        {
+                                //            flowStatusFlags.Add(item.FlagsName, false);
+                                //        }
+                                //    }
+                                //    else
+                                //    {
+                                //        UserSelectedPlan userPlanDetails = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AgeRange.MainRegId);
+                                //        if (userPlanDetails != null)
+                                //        {
+                                //            if (userPlanDetails.BookedNumberId == null)
+                                //            {
+                                //                flowStatusFlags.Add(item.FlagsName, true);
+                                //            }
+                                //            else
+                                //            {
+                                //                Booked_Numbers SubNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.ID == userPlanDetails.BookedNumberId && x.BookingStatus == 0);
+                                //                if (SubNumberDetails != null)
+                                //                {
+                                //                    flowStatusFlags.Add(item.FlagsName, true);
+                                //                }
+                                //                else
+                                //                {
+                                //                    flowStatusFlags.Add(item.FlagsName, false);
+                                //                }
+                                //            }
+                                //        }
+                                //        else
+                                //        {
+                                //            flowStatusFlags.Add(item.FlagsName, false);
+                                //        }
+                                //    }
+                                //}
+                                //else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.IsAgeRangeSelected:
-                                if (AgeRange!=null)
-                                    flowStatusFlags.Add(item.FlagsName, true);
-                                else
+                                //if (AgeRange != null && AgeRange.BookedNumberId == null)
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else if (AgeRange != null && AgeRange.Booked_Numbers.BookingStatus==0)
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.EsimSelected:
+                                //if (AgeRange != null && AgeRange.BookedNumberId == null)
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else if (AgeRange != null && AgeRange.Booked_Numbers.BookingStatus==0)
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else
+                                flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.SimImsiScaned:
+                                //if (AgeRange != null && AgeRange.BookedNumberId == null)
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else if (AgeRange != null && AgeRange.Booked_Numbers.BookingStatus==0)
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else
+                                flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.AbsherTokenIsValid:
+                                //if (AgeRange != null && AgeRange.BookedNumberId == null)
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else if (AgeRange != null && AgeRange.Booked_Numbers.BookingStatus==0)
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else
+                                flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.AbsherNeeded:
+                                //if (AgeRange != null && AgeRange.BookedNumberId == null)
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else if (AgeRange != null && AgeRange.Booked_Numbers.BookingStatus==0)
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else
+                                flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.AbsherEligible:
+                                //if (AgeRange != null && AgeRange.BookedNumberId == null)
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else if (AgeRange != null && AgeRange.Booked_Numbers.BookingStatus==0)
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else
+                                flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.SimAttached:
+                                //if (AgeRange != null && AgeRange.BookedNumberId == null)
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else if (AgeRange != null && AgeRange.Booked_Numbers.BookingStatus==0)
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                //else
                                 flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 

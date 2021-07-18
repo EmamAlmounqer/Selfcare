@@ -15,12 +15,15 @@ namespace LP.WSC.DataAccess
     public partial class CustomerAgeRange
     {
         public int Id { get; set; }
-        public int MainRegid { get; set; }
+        public int MainRegId { get; set; }
         public int AgeRangeId { get; set; }
-        public Nullable<int> Regid { get; set; }
+        public Nullable<int> SubRegId { get; set; }
         public string TagName { get; set; }
-        public Nullable<bool> IsPending { get; set; }
+        public System.DateTime CreationDate { get; set; }
+        public Nullable<int> BookedNumberId { get; set; }
     
         public virtual AgeRangeLookup AgeRangeLookup { get; set; }
+        public virtual Booked_Numbers Booked_Numbers { get; set; }
+        public virtual Registration Registration { get; set; }
     }
 }

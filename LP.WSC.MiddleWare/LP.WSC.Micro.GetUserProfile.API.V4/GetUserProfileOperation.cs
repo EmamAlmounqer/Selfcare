@@ -327,42 +327,42 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
 
                 //Get the Pending Acoount Details from the data base 
 
-                using (WSCEntities db = new WSCEntities())
-                {
-                    CustomerAgeRange customerAgeRange = db.CustomerAgeRange.FirstOrDefault(x => x.IsPending==true && x.MainRegid == regid);
-                    if(customerAgeRange==null)
-                    {
-                        Response.ProdactCode = null;
-                        Response.PendingEmail = null;
-                        Response.TagName = null;
-                    }
-                    else
-                    {
-                        if(customerAgeRange.MainRegid==customerAgeRange.Regid)
-                        {
-                            Registration MainRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == customerAgeRange.MainRegid);
-                            var numberdetails = MainRegistrationDetails.Booked_Numbers.OrderByDescending(x=>x.ReservationTime).FirstOrDefault(x => x.BookingStatus == 0);
-                            if(numberdetails!=null)
-                            {
-                                Response.ProdactCode = numberdetails.ProductCode;
-                            }
-                            else
-                            {
-                                Response.ProdactCode = MainRegistrationDetails.ProductCode;
-                            }
+                //using (WSCEntities db = new WSCEntities())
+                //{
+                //    CustomerAgeRange customerAgeRange = db.CustomerAgeRange.OrderByDescending(x=>x.CreationDate).FirstOrDefault(x =>x.MainRegId == regid);
+                //    if(customerAgeRange==null && (customerAgeRange.BookedNumberId!=null && customerAgeRange.Booked_Numbers.BookingStatus==1))
+                //    {
+                        Response.ProdactCode = "1";
+                        Response.PendingEmail = "Test@mailinator.com";
+                        Response.TagName = "Test";
+                //    }
+                //    else
+                //    {
+                //        if(customerAgeRange.MainRegId == customerAgeRange.SubRegId)
+                //        {
+                //            //Registration MainRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == customerAgeRange.MainRegId);
+                //            //var numberdetails = MainRegistrationDetails.Booked_Numbers.OrderByDescending(x=>x.ReservationTime).FirstOrDefault(x => x.BookingStatus == 0);
+                //            if(customerAgeRange != null && customerAgeRange.BookedNumberId!=null)
+                //            {
+                //                Response.ProdactCode = customerAgeRange.Booked_Numbers.ProductCode;
+                //            }
+                //            else
+                //            {
+                //                Response.ProdactCode = customerAgeRange.Registration.ProductCode;
+                //            }
                            
-                            Response.PendingEmail = MainRegistrationDetails.Email;
-                        }
-                        else
-                        {
-                            Registration SubRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == customerAgeRange.Regid);
-                            Response.ProdactCode = SubRegistrationDetails.Email;
-                            Response.PendingEmail = SubRegistrationDetails.ProductCode;
-                        }
+                //            Response.PendingEmail = customerAgeRange.Registration.Email;
+                //        }
+                //        else
+                //        {
+                //            Registration SubRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == customerAgeRange.SubRegId);
+                //            Response.ProdactCode = customerAgeRange.Registration.Email;
+                //            Response.PendingEmail = customerAgeRange.Registration.ProductCode;
+                //        }
                         
-                        Response.TagName = customerAgeRange.TagName;
-                    }
-                }
+                //        Response.TagName = customerAgeRange.TagName;
+                //    }
+                //}
 
                 //------------------------------------
 

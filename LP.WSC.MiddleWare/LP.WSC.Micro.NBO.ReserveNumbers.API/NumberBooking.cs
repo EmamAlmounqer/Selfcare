@@ -355,10 +355,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             _bookingCode = string.Empty;
             ReservationDate = string.Empty;
             DateTime InitialexpiryDate;
-            //if (registration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now))
-            //{
-            //    return responseCode = 6;
-            //}
+            if (registration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now))
+            {
+                return responseCode = 6;
+            }
 
             string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
             NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);

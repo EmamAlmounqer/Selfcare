@@ -44,6 +44,7 @@ namespace LP.WSC.DataAccess
             this.VerifyEmail = new HashSet<VerifyEmail>();
             this.CustomerAdsConsumption = new HashSet<CustomerAdsConsumption>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
+            this.CustomerAgeRange = new HashSet<CustomerAgeRange>();
         }
     
         public int ID { get; set; }
@@ -135,5 +136,7 @@ namespace LP.WSC.DataAccess
         public virtual CustomerEligibililty CustomerEligibililty { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CustomerAgeRange> CustomerAgeRange { get; set; }
     }
 }

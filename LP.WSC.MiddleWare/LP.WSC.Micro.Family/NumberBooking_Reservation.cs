@@ -578,6 +578,13 @@ namespace LP.WSC.Micro.Family
                 {
                     UserPlan.BookedNumberId = booked_id;
                 }
+
+                //add booked Number Id in CustomerAgeRange table 
+                CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == registration.ID);
+                if(oCustomerAgeRange!=null)
+                {
+                    oCustomerAgeRange.BookedNumberId = booked_id;
+                }
                 db.SaveChanges();
             }
             else
@@ -585,15 +592,18 @@ namespace LP.WSC.Micro.Family
                 //add booked Number Id in user selected plan table 
                 int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
                 UserSelectedPlan UserPlan = db.UserSelectedPlan.OrderByDescending(x=>x.CreationDate).FirstOrDefault(x => x.RegId == FatherRegidInt);
-                if(UserPlan!=null && UserPlan.BookedNumberId==null)
+                CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == FatherRegidInt);
+                if (UserPlan!=null && UserPlan.BookedNumberId==null)
                 {
                     UserPlan.BookedNumberId = booked_id;
+                    oCustomerAgeRange.BookedNumberId = booked_id;
                 }
                 else if (UserPlan!=null && UserPlan.BookedNumberId!=null)
                 {
                     if(db.Booked_Numbers.Any(x=>x.ID== UserPlan.BookedNumberId&& x.BookingStatus==0))
                     {
                         UserPlan.BookedNumberId = booked_id;
+                        oCustomerAgeRange.BookedNumberId = booked_id;
                     }
                 }
                 db.SaveChanges();

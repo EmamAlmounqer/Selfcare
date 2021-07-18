@@ -113,7 +113,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
                             string relation = "Family";
                             InactiveSharingsObj inActive = new InactiveSharingsObj();
                             Booked_Numbers NumberDetails = numbersWitheAcces.FirstOrDefault(x => x.BookedNumber == _planSharingEligibilityDetails.MSISDN);
-                            Access AccessDetails = access.FirstOrDefault(x => x.BookedNumberID == NumberDetails.ID);
+                            Access AccessDetails = access.FirstOrDefault(x => x.BookedNumberID == NumberDetails.ID && x.RegID == regId);
                             if (AccessDetails == null)
                             {
                                 relation = "Customer";
@@ -133,7 +133,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
                             inActive.Relation = relation;
                             inActive.Type = eServiceType.DATA.ToString();
                             inActive.AvatarName = NumberDetails.Avatar;
-                            if (NumberDetails.ProductCode == "2")
+                            if (AccessDetails!=null)
                                 inActive.Name = AccessDetails.TagName;
                             else
                                 inActive.Name = NumberDetails.TagName;
@@ -608,7 +608,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
                         List<int> PlanShareIds = new List<int>();
                         PlanShareIds.Add(PlanShareId);
                         PoResponse = client.SuspendPlanSharing(MSISDN, PlanShareIds, out resultCode);
-                        if (PoResponse)
+                        if (resultCode.ErrorCode=="000")
                         {
                             //if(NumberDetails.IsMainPlanShare==true)
                             //{
