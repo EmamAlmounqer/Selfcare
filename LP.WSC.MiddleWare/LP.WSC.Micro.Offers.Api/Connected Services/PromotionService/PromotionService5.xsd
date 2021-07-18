@@ -13,6 +13,7 @@
       <xs:element minOccurs="0" name="FreePlan" nillable="true" type="tns:PlanDTO" />
       <xs:element minOccurs="0" name="FreeServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="IsAllowed" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsApplicable" type="xs:boolean" />
       <xs:element minOccurs="0" name="LastRenewalFreeServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
@@ -81,6 +82,7 @@
       <xs:enumeration value="Immediate" />
       <xs:enumeration value="Expired" />
       <xs:enumeration value="InActive" />
+      <xs:enumeration value="Action" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="ScheduledCustomerPromotionType" nillable="true" type="tns:ScheduledCustomerPromotionType" />

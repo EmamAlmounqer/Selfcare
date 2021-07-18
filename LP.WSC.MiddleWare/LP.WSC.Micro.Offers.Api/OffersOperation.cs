@@ -26,6 +26,8 @@ namespace LP.WSC.Micro.Offers.Api
             ESimDetails SimType;
             UserSelectedPlan UserPlan = null;
             int[] serviceIds = { };
+            string ListOffPAYGPlan = "2,1";
+            bool PromoUsed = false;
             System.Collections.Generic.Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
             LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit promotionBenefit = new LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit();
             if (ClientContext.Instance != null)
@@ -57,6 +59,21 @@ namespace LP.WSC.Micro.Offers.Api
                         SimType = db.ESimDetails.FirstOrDefault(x => x.RegID == RegID && x.BookedNumberID == NumbersDetails.ID && x.IsValid == true);
                         if (NumbersDetails.BookingStatus != 1)
                             UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == RegID && x.BookedNumberId == NumbersDetails.ID);
+                        else if (NumbersDetails.IsPrimary == false)
+                        {
+                            serviceIds = Array.ConvertAll<string, int>(ListOffPAYGPlan.Split(',').ToArray(), int.Parse);
+                        }
+                        else
+                        {
+                            POPlanServices POclient = new POPlanServices();
+                            var currents = POclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                            if (resultCode.ErrorCode == "000")
+                            {
+                                PromoUsed = currents.CustomerServices.Any(x => x.FreePlanSubscription.PluginCode == OffersList.Select(y => y.PluginCode).FirstOrDefault());
+                            }
+
+                        }
+
                     }
                     else
                     {
@@ -92,7 +109,7 @@ namespace LP.WSC.Micro.Offers.Api
                     PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
                     int ProductCode = 1;
                     if (NumbersDetails != null)
-                         ProductCode = GetProductCodeByMSISDN(RegID, MSISDN);
+                        ProductCode = GetProductCodeByMSISDN(RegID, MSISDN);
                     else
                         ProductCode = GetProductCodeByRegid(RegID);
 
@@ -100,10 +117,12 @@ namespace LP.WSC.Micro.Offers.Api
 
                     promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.Select(x => x.PromotionId).FirstOrDefault(), OffersList.Select(x => x.PluginCode).FirstOrDefault(), MSISDN, serviceIds, promotionDetails);
 
-                    if (promotionBenefit.FreePlan != null)
+                    if (PromoUsed)
                     {
+                        if (promotionBenefit.FreePlan != null)
+                        {
 
-                        Response.Offers = new List<Offer>()
+                            Response.Offers = new List<Offer>()
                             {
                                 new Offer()
                                 {
@@ -118,11 +137,11 @@ namespace LP.WSC.Micro.Offers.Api
 
                                 }
                             };
-                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    }
-                    else
-                    {
-                        Response.Offers = new List<Offer>()
+                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        }
+                        else
+                        {
+                            Response.Offers = new List<Offer>()
                             {
                                 new Offer()
                                 {
@@ -137,7 +156,12 @@ namespace LP.WSC.Micro.Offers.Api
 
                                 }
                             };
-                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        }
+                    }
+                    else
+                    {
+                        Response.Offers = new List<Offer>();
                     }
 
 

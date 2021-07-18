@@ -53,6 +53,9 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
         private bool IsAllowedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsApplicableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int LastRenewalFreeServiceIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -212,6 +215,19 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
                 if ((this.IsAllowedField.Equals(value) != true)) {
                     this.IsAllowedField = value;
                     this.RaisePropertyChanged("IsAllowed");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsApplicable {
+            get {
+                return this.IsApplicableField;
+            }
+            set {
+                if ((this.IsApplicableField.Equals(value) != true)) {
+                    this.IsApplicableField = value;
+                    this.RaisePropertyChanged("IsApplicable");
                 }
             }
         }
@@ -848,6 +864,9 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         InActive = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Action = 5,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1308,17 +1327,17 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/EvaluatePromotion", ReplyAction="http://tempuri.org/IPromotionService/EvaluatePromotionResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.Offers.Api.PromotionService.ResultCode), Action="http://tempuri.org/IPromotionService/EvaluatePromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit EvaluatePromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds);
+        LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit EvaluatePromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/EvaluatePromotion", ReplyAction="http://tempuri.org/IPromotionService/EvaluatePromotionResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit> EvaluatePromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds);
+        System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit> EvaluatePromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/RedeemPromotion", ReplyAction="http://tempuri.org/IPromotionService/RedeemPromotionResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.Offers.Api.PromotionService.ResultCode), Action="http://tempuri.org/IPromotionService/RedeemPromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit RedeemPromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds);
+        LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit RedeemPromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/RedeemPromotion", ReplyAction="http://tempuri.org/IPromotionService/RedeemPromotionResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit> RedeemPromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds);
+        System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit> RedeemPromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetScheduledCustomerPromotion", ReplyAction="http://tempuri.org/IPromotionService/GetScheduledCustomerPromotionResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.Offers.Api.PromotionService.ResultCode), Action="http://tempuri.org/IPromotionService/GetScheduledCustomerPromotionResultCodeFault" +
@@ -1337,10 +1356,10 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/HasPromotion", ReplyAction="http://tempuri.org/IPromotionService/HasPromotionResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.Offers.Api.PromotionService.ResultCode), Action="http://tempuri.org/IPromotionService/HasPromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit HasPromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds);
+        LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit HasPromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/HasPromotion", ReplyAction="http://tempuri.org/IPromotionService/HasPromotionResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit> HasPromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds);
+        System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit> HasPromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPromotionService/GetPromotionDetailsByCustomer", ReplyAction="http://tempuri.org/IPromotionService/GetPromotionDetailsByCustomerResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.Offers.Api.PromotionService.ResultCode), Action="http://tempuri.org/IPromotionService/GetPromotionDetailsByCustomerResultCodeFault" +
@@ -1378,20 +1397,20 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
                 base(binding, remoteAddress) {
         }
         
-        public LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit EvaluatePromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds) {
-            return base.Channel.EvaluatePromotion(productCode, promotionId, pluginCode, msisdn, serviceIds);
+        public LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit EvaluatePromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+            return base.Channel.EvaluatePromotion(productCode, promotionId, pluginCode, msisdn, serviceIds, promotionDetails);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit> EvaluatePromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds) {
-            return base.Channel.EvaluatePromotionAsync(productCode, promotionId, pluginCode, msisdn, serviceIds);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit> EvaluatePromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+            return base.Channel.EvaluatePromotionAsync(productCode, promotionId, pluginCode, msisdn, serviceIds, promotionDetails);
         }
         
-        public LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit RedeemPromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds) {
-            return base.Channel.RedeemPromotion(productCode, promotionId, pluginCode, msisdn, serviceIds);
+        public LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit RedeemPromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+            return base.Channel.RedeemPromotion(productCode, promotionId, pluginCode, msisdn, serviceIds, promotionDetails);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit> RedeemPromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds) {
-            return base.Channel.RedeemPromotionAsync(productCode, promotionId, pluginCode, msisdn, serviceIds);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit> RedeemPromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+            return base.Channel.RedeemPromotionAsync(productCode, promotionId, pluginCode, msisdn, serviceIds, promotionDetails);
         }
         
         public LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit[] GetScheduledCustomerPromotion(string msisdn) {
@@ -1410,12 +1429,12 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
             return base.Channel.GetPromotionDetailsAsync(productCode, promotionId, pluginCode);
         }
         
-        public LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit HasPromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds) {
-            return base.Channel.HasPromotion(productCode, promotionId, pluginCode, msisdn, serviceIds);
+        public LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit HasPromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+            return base.Channel.HasPromotion(productCode, promotionId, pluginCode, msisdn, serviceIds, promotionDetails);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit> HasPromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds) {
-            return base.Channel.HasPromotionAsync(productCode, promotionId, pluginCode, msisdn, serviceIds);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit> HasPromotionAsync(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+            return base.Channel.HasPromotionAsync(productCode, promotionId, pluginCode, msisdn, serviceIds, promotionDetails);
         }
         
         public LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails GetPromotionDetailsByCustomer(int productCode, int promotionId, string pluginCode, string msisdn) {
