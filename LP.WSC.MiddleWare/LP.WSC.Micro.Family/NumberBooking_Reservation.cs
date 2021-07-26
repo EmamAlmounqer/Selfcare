@@ -860,7 +860,7 @@ namespace LP.WSC.Micro.Family
                 }
                 if (!string.IsNullOrEmpty(Email) || regId != -1)
                 {
-                    List<Booked_Numbers> accountRecoveryNumbers = db.Booked_Numbers.Where(p => p.RegId == regId && p.BookingStatus == 2 && p.Registration.AccountStatus == (int)AccountStatus.AccountRecovery).ToList();
+                    List<Booked_Numbers> accountRecoveryNumbers = db.Booked_Numbers.Where(p => p.RegId == regId && p.BookingStatus == 2/* && p.Registration.AccountStatus == (int)AccountStatus.AccountRecovery*/).ToList();
                     foreach (Booked_Numbers num in accountRecoveryNumbers)
                     {
                         DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);

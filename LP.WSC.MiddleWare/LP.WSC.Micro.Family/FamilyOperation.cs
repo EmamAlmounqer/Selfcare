@@ -1874,9 +1874,21 @@ namespace LP.WSC.Micro.Family
                                         }
                                         else
                                         {
-                                            vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes);
+                                            UserSelectedPlan UserSelectedPlanobj = new UserSelectedPlan
+                                            {
+                                                CreationDate = DateTime.Now,
+                                                IsDiscounted = false,
+                                                SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
+                                                PromotionIDs = PromotionCodes,
+                                                RegId = MainRegId,
+
+                                            };
+                                            db.UserSelectedPlan.Add(UserSelectedPlanobj);
                                             db.SaveChanges();
                                             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            //vUpdateUserSelectedPlan(oUserSelectedPlan, selectedSubscriptionTypeIDs, PromotionCodes);
+                                            //db.SaveChanges();
+                                            //Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         }
                                     }
                                     else
