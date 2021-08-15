@@ -2635,7 +2635,13 @@ namespace LP.WSC.Core.General
         NoAgentsAvailable,
 
 
-       
+        [Description("Bad request: API key is missing.")]
+        [WSCEnumAttribute("-7213")]
+        LoyaltyMissingAPIKey,
+
+        [Description("Authentication failure: API key is invalid.")]
+        [WSCEnumAttribute("-7214")]
+        LoyaltyInvalidAPIKey,
 
 
         //---------------Dont use -7209 Adham request---------------// 
