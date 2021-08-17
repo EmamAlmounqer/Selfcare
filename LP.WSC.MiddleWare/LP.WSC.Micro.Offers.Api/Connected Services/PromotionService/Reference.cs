@@ -1398,6 +1398,7 @@ namespace LP.WSC.Micro.Offers.Api.PromotionService {
         }
         
         public LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit EvaluatePromotion(int productCode, int promotionId, string pluginCode, string msisdn, int[] serviceIds, System.Collections.Generic.Dictionary<string, string> promotionDetails) {
+
             return base.Channel.EvaluatePromotion(productCode, promotionId, pluginCode, msisdn, serviceIds, promotionDetails);
         }
         

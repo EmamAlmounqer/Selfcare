@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.MNP.V2.API
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
-       
+
         private string InitialReserveAfterAccountCreation = System.Configuration.ConfigurationManager.AppSettings["InitialReserveAfterAccountCreation"];
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
@@ -152,12 +152,12 @@ namespace LP.WSC.Micro.MNP.V2.API
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
-                if(ContactNumber!=null)
+                if (ContactNumber != null)
                 {
-                    contactNumber= ContactNumber.Replace(" ", string.Empty);
+                    contactNumber = ContactNumber.Replace(" ", string.Empty);
                 }
-              
-              
+
+
                 if ((MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12) || (MNPNumber.StartsWith("05") && MNPNumber.Length == 10))
                 {
                     if (!MNPNumber.StartsWith(COUNTRY_CODE))
@@ -216,82 +216,95 @@ namespace LP.WSC.Micro.MNP.V2.API
                                 if (CheckIfMNPNumberExist == null)
                                 {
                                     var verficationCode = db.VerificationOTP.Where(x => x.Code == OTP && x.MSISDN == MNPNumber);
-                                    if((verficationCode.Count() > 0 && verficationCode != null)|| (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP)) { 
-                                    var ValidateOTP = verficationCode.Any(x => x.Code == OTP && x.MSISDN == MNPNumber && x.ExpiryDate >= DateTime.Now);
-                                    if (ValidateOTP ||  (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
+                                    if ((verficationCode.Count() > 0 && verficationCode != null) || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
                                     {
-                                        if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x => x.BookingStatus == 1)))
+                                        var ValidateOTP = verficationCode.Any(x => x.Code == OTP && x.MSISDN == MNPNumber && x.ExpiryDate >= DateTime.Now);
+                                        if (ValidateOTP || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
                                         {
-                                            Result.Response = (new ValidationMsg())[ResponseCode.youhavependingreservations].Result;
-                                            return Result;
-                                        }
-                                        if (UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.IsPrimary == true))
-                                        {
-                                            IsPrimary = false;
-                                        }
-
-
-                                        Booked_Numbers MNPBookedNumber = new Booked_Numbers
-                                        {
-                                            RegId = UserRegistration.ID,
-                                            //Email = UserRegistration.Email ?? null,
-                                            BookedNumber = MNPNumber,
-                                            OperatorId = OperatorId,
-                                            IsMNP = true,
-                                            ReservationStatus = (int)ReservationType.initial,
-                                            BookingExpiryDate = InitialexpiryDate,
-                                            UserIP = (string)HttpClientContext.Get("UserIP"),
-                                            ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
-                                            VanityLevelId = 0,
-                                            MNPContactNumber = contactNumber,
-                                            ReservationTime = DateTime.Now,
-                                            BookingStatus = 0,
-                                            MNPStatusID = (int)eMNPStatus.Pending,
-                                            IsPrimary = IsPrimary,
-                                            NumberBookingCode = bookingCode,
-
-                                        };
-                                        if (UserRegistration.Email != null && UserRegistration.Email != "")
-                                        {
-                                            MNPBookedNumber.Email = UserRegistration.Email;
-                                            MNPBookedNumber.BookingExpiryDate = InitialexpiryDateAfterCreationEmail;
-                                        };
-                                        db.Booked_Numbers.Add(MNPBookedNumber);
-                                        if (process == "family_new_email_onboarding")
-                                        {
-                                            Access MNPAccessDetails = new Access
+                                            if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x => x.BookingStatus == 1)))
                                             {
-                                                RegID = regId,
-                                                //BookedNumberID = MNPBookedNumber.ID,
-                                                AccessTypeID = 1
+                                                Result.Response = (new ValidationMsg())[ResponseCode.youhavependingreservations].Result;
+                                                return Result;
+                                            }
+                                            if (UserRegistration.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.IsPrimary == true))
+                                            {
+                                                IsPrimary = false;
+                                            }
+
+
+                                            Booked_Numbers MNPBookedNumber = new Booked_Numbers
+                                            {
+                                                RegId = UserRegistration.ID,
+                                                //Email = UserRegistration.Email ?? null,
+                                                BookedNumber = MNPNumber,
+                                                OperatorId = OperatorId,
+                                                IsMNP = true,
+                                                ReservationStatus = (int)ReservationType.initial,
+                                                BookingExpiryDate = InitialexpiryDate,
+                                                UserIP = (string)HttpClientContext.Get("UserIP"),
+                                                ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
+                                                VanityLevelId = 0,
+                                                MNPContactNumber = contactNumber,
+                                                ReservationTime = DateTime.Now,
+                                                BookingStatus = 0,
+                                                MNPStatusID = (int)eMNPStatus.Pending,
+                                                IsPrimary = IsPrimary,
+                                                NumberBookingCode = bookingCode,
+
                                             };
-                                            MNPAccessDetails.Booked_Numbers = MNPBookedNumber;
-                                            db.Access.Add(MNPAccessDetails);
-                                        }
-                                        db.SaveChanges();
-                                        //--------------------------------------------If It is A Main Account And had plan Connect to Expired Number--------------------------------------
-                                        if (process == "family_same_email_onboarding")
-                                        {
-                                            UserSelectedPlan UserplansDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == UserRegistration.ID /*&& x.ServicePayment == null*/);
-                                            //-------------------------------------Extra check if the booked number in Userplans is Expired------------------------------------------------
-                                            if (UserplansDetails != null)
+                                            if (UserRegistration.Email != null && UserRegistration.Email != "")
                                             {
-                                                bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
-                                                if (!IsNumberExpired)
+                                                MNPBookedNumber.Email = UserRegistration.Email;
+                                                MNPBookedNumber.BookingExpiryDate = InitialexpiryDateAfterCreationEmail;
+                                            };
+                                            db.Booked_Numbers.Add(MNPBookedNumber);
+                                            if (process == "family_new_email_onboarding")
+                                            {
+                                                Access MNPAccessDetails = new Access
                                                 {
-                                                    UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
-                                                    db.SaveChanges();
+                                                    RegID = regId,
+                                                    //BookedNumberID = MNPBookedNumber.ID,
+                                                    AccessTypeID = 1
+                                                };
+                                                MNPAccessDetails.Booked_Numbers = MNPBookedNumber;
+                                                db.Access.Add(MNPAccessDetails);
+                                                CustomerAgeRange pendingCustomer = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == UserRegistration.ID);
+                                                if (pendingCustomer != null && pendingCustomer.SubRegId == regId && (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))
+                                                {
+                                                    pendingCustomer.BookedNumberId = MNPBookedNumber.ID;
+                                                }
+                                               
+                                            }
+                                            db.SaveChanges();
+                                            //--------------------------------------------If It is A Main Account And had plan Connect to Expired Number--------------------------------------
+                                            if (process == "family_same_email_onboarding")
+                                            {
+                                                UserSelectedPlan UserplansDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == UserRegistration.ID /*&& x.ServicePayment == null*/);
+                                                //-------------------------------------Extra check if the booked number in Userplans is Expired------------------------------------------------
+                                                if (UserplansDetails != null)
+                                                {
+                                                    bool IsNumberExpired = db.Booked_Numbers.Any(x => x.RegId == UserRegistration.ID && x.ID == UserplansDetails.BookedNumberId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                                    if (!IsNumberExpired)
+                                                    {
+                                                        UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
+
+                                                        CustomerAgeRange pendingCustomer = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == UserRegistration.ID);
+                                                        if (pendingCustomer != null && pendingCustomer.SubRegId == UserRegistration.ID && (pendingCustomer.Booked_Numbers==null || (pendingCustomer.Booked_Numbers!=null&& pendingCustomer.Booked_Numbers.ReservationStatus!=(int)ReservationType.commit)))
+                                                        {
+                                                            pendingCustomer.BookedNumberId = MNPBookedNumber.ID;
+                                                        }
+                                                        db.SaveChanges();
+                                                    }
                                                 }
                                             }
-                                        }
 
-                                        //--------------------------------------------------------------------------------------------------------------------------------------------------
-                                    }
-                                    else
-                                    {
-                                        Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
-                                        return Result;
-                                    }
+                                            //--------------------------------------------------------------------------------------------------------------------------------------------------
+                                        }
+                                        else
+                                        {
+                                            Result.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                                            return Result;
+                                        }
                                     }
                                     else
                                     {

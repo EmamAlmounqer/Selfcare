@@ -105,6 +105,17 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                                 amount += AllowanceCostVatIncluded;
                             }
 
+                            if (sim.PlanPrice != 0)
+                            {
+                                decimal planprice = (decimal)sim.PlanPrice;
+                                decimal PlanPriceFinalCost = Math.Ceiling((planprice * multiplier)) / multiplier;
+                                decimal PlanPriceVATAmount = Math.Ceiling(((PlanPriceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                decimal PlanPriceCostVatIncluded = Math.Ceiling((PlanPriceFinalCost + PlanPriceVATAmount) * multiplier) / multiplier;
+
+                                lstpayment.Add(new PaymentItem() { Amount = PlanPriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE, ExtraDetails = sim.MSISDN });
+                                amount += PlanPriceCostVatIncluded;
+                            }
+
                             if (sim.DevicePrice != 0)
                             {
                                 decimal DevicePrice = (decimal)sim.DevicePrice;

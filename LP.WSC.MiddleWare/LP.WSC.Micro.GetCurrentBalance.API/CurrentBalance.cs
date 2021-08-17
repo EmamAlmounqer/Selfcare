@@ -95,6 +95,8 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                                 
                                 result.BonusPercentage = _evaluatePromotionOneOff.BonusPercentage;
                                 result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
+                                result.ExpiringBonusAmount = 0;
+                                result.ExpiringBonusDate = "2021-07-28T09:57:06Z";
 
                                 if (ThreSholdDetails != null)
                                 {
@@ -130,6 +132,8 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                             result.BonusPercentage = BonusPercentage;
                             result.BonusThresholdValue = Denominations.MinimumThresholdBalance ?? 0;
                             result.BounsWallet = 0;
+                            result.ExpiringBonusAmount = 0;
+                            result.ExpiringBonusDate = "2021-07-28T09:57:06Z";
                             if (ThreSholdDetails != null)
                             {
                                 result.HasFamilyAllowance = true;
@@ -146,6 +150,8 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
+                result.ExpiringBonusAmount = 0;
+                result.ExpiringBonusDate = "2021-07-28T09:57:06Z";
                 return result;
             }
         }

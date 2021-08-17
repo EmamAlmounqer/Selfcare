@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.MNP.API
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"].ToString();
-       
+
         private static string InitialReserveAfterAccountCreation = ConfigurationManager.AppSettings["InitialReserveAfterAccountCreation"].ToString();
         private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
         private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
@@ -56,10 +56,14 @@ namespace LP.WSC.Micro.MNP.API
                     int customerDetails = NobillCustomerDetails.GetCustomerData(MSISDN, out customerDataDetails);
                     if (customerDetails == 0)
                     {
-
                         MNPResult.Response = (new ValidationMsg())[ResponseCode.VMNumber].Result;
                         return MNPResult;
-                        
+
+                    }
+                    else if (customerDetails == -1 || customerDataDetails == null)
+                    {
+                        MNPResult.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                        return MNPResult;
                     }
                     //-------------------------------------------------------------------------------------------------------------------
                     VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1);
@@ -155,6 +159,22 @@ namespace LP.WSC.Micro.MNP.API
                 if (MNPStatus != null)
                 {
                     Result.MNPStatus = MNPStatus.MNPStatusID;
+
+                    MNPService.MNPServiceClient client = new MNPService.MNPServiceClient();
+                    var MNPResults = client.GetMNPRequests(MNPStatus.BookedNumber);
+                    if (MNPResults.FirstOrDefault() != null)
+                    {
+
+
+                        Result.SubmitDate = MNPResults.FirstOrDefault().RequestDate.ToWSCFormat();
+                        Result.Operator = MNPResults.FirstOrDefault().donor;
+                    }
+                    else
+                    {
+                        Result.SubmitDate = MNPStatus.ReservationTime.ToWSCFormat();
+                        Result.Operator = "";
+                    }
+
 
 
 
@@ -360,7 +380,7 @@ namespace LP.WSC.Micro.MNP.API
                                 if (CheckIfMNPNumberExist == null)
                                 {
                                     var ValidateOTP = db.VerificationOTP.Any(x => x.Code == OTP && x.ExpiryDate >= DateTime.Now);
-                                    if (ValidateOTP ||(AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
+                                    if (ValidateOTP || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
                                     {
                                         if (UserRegistration.Booked_Numbers.Any(x => ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now) && !(UserRegistration.Booked_Numbers.Any(x => x.BookingStatus == 1)))
                                         {
@@ -637,8 +657,9 @@ namespace LP.WSC.Micro.MNP.API
             bool cancelRequests;
             WSCEntities db = new WSCEntities();
             int regId = 0;
-            try { 
-             regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            try
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             catch
             {

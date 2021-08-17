@@ -400,16 +400,16 @@ namespace LP.WSC.Micro.PasswordManagement.API
         {
             ResponseResult responseResult = new ResponseResult();
             string email = null;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            {
-                email = ClientContext.Instance["Email"].Trim();
-            }
-            else
-            {
+            //if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            //{
+            //    email = ClientContext.Instance["Email"].Trim();
+            //}
+            //else
+            //{
                 string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
                 using (var db = new WSCEntities())
                 {
-                    if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05") || MSISDNOrEmail.All(char.IsDigit))
+                    if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05") || MSISDNOrEmail.StartsWith("57") ||  MSISDNOrEmail.StartsWith("+966") || MSISDNOrEmail.All(char.IsDigit))
                     {
 
                         if (!MSISDNOrEmail.StartsWith(COUNTRY_CODE))
@@ -443,7 +443,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
 
                 }
 
-            }
+            //}
 
 
             using (var db = new WSCEntities())

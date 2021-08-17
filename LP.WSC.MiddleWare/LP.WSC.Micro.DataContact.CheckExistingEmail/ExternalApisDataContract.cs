@@ -2230,4 +2230,52 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     }
 
+    public class PaymentTestToolResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<PaymentTestList> CommitedNumber { get; set; }
+
+        [DataMember]
+        public int CommitedCounter { get; set; }
+
+        [DataMember]
+        public List<PaymentTestList> InitialNumber { get; set; }
+
+        [DataMember]
+        public int InitialCounter { get; set; }
+
+        [DataMember]
+        public List<PaymentTestList> ExpiredNumber { get; set; }
+
+        [DataMember]
+        public int ExpiredCounter { get; set; }
+
+        [DataMember]
+        public List<PaymentTestList> CanceledNumber { get; set; }
+
+        [DataMember]
+        public int CanceledCounter { get; set; }
+
+    }
+
+    public class PaymentTestList
+    {
+        [DataMember]
+        public int Regid { get; set; }
+        [DataMember]
+        public string Email { get; set; }
+
+        [DataMember]
+        public int BookedNumberid { get; set; }
+
+        [DataMember]
+        public string MSISDN { get; set; }
+
+        [DataMember]
+        public int Stutas { get; set; }
+
+
+
+    }
+
 }

@@ -55,7 +55,7 @@ namespace LP.WSC.Micro.friendManagement
             {
                 // Registration Details 
                 Registration MainNumberReg = db.Registration.FirstOrDefault(x => x.ID == regId);
-                if(MainNumberReg==null)
+                if (MainNumberReg == null)
                 {
                     results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                     return results;
@@ -83,7 +83,7 @@ namespace LP.WSC.Micro.friendManagement
                                     db.Access.Remove(asseccDetails);
                                     db.SaveChanges();
                                     results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                    
+
                                     //----------------Add Notification 
                                     NotificationEngine notification = new NotificationEngine();
                                     List<EventParam> parameterList = new List<EventParam>();
@@ -169,7 +169,11 @@ namespace LP.WSC.Micro.friendManagement
 
 
                 if (!string.IsNullOrEmpty(MSISDN))
-                    MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                {
+                    if (!MSISDN.StartsWith(COUNTRY_CODE))
+                        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                }
+
                 else
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
@@ -179,7 +183,12 @@ namespace LP.WSC.Micro.friendManagement
 
 
                 if (!string.IsNullOrEmpty(FriendMSISDN))
-                    FriendMSISDN = FriendMSISDN.StartsWith(COUNTRY_CODE) ? FriendMSISDN : COUNTRY_CODE + FriendMSISDN;
+                {
+                    if (!FriendMSISDN.StartsWith(COUNTRY_CODE))
+                        FriendMSISDN = CommonUtilites.AddCountryCodeToMSISDN(FriendMSISDN);
+
+                }
+
                 else
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
@@ -346,8 +355,12 @@ namespace LP.WSC.Micro.friendManagement
             try
             {
                 int regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                FriendMSISDN = FriendMSISDN.StartsWith(COUNTRY_CODE) ? FriendMSISDN : COUNTRY_CODE + FriendMSISDN;
+                if (MSISDN!=null && !MSISDN.StartsWith(COUNTRY_CODE))
+                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+
+                if (FriendMSISDN !=null && !FriendMSISDN.StartsWith(COUNTRY_CODE))
+                    FriendMSISDN = CommonUtilites.AddCountryCodeToMSISDN(FriendMSISDN);
+
                 bool HaveBookedNumber = CheckFriendHaveBookedNumber(FriendMSISDN, regid);
                 if (HaveBookedNumber)
                 {

@@ -19,7 +19,13 @@ namespace LP.WSC.Micro.DataContract.Cart
     public class FamilySimCard
     {
         [DataMember]
-        public List<SimPlan> Plans { set; get; }
+        public List<SavedPlan> SavedPlans { set; get; }
+
+        [DataMember]
+        public List<Extra> Extras { get; set; }
+
+        [DataMember]
+        public List<SubscriptionType> Promotions { set; get; }
 
         [DataMember]
         public string Name { set; get; }
@@ -58,11 +64,81 @@ namespace LP.WSC.Micro.DataContract.Cart
         public decimal SimPrice { set; get; }
 
         [DataMember]
+        public decimal PlanPrice { set; get; }
+
+        [DataMember]
         public bool IsEsim { set; get; }
 
 
     }
 
+    [Serializable]
+    [DataContract]
+    public class Extra
+    {
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public string Value { get; set; }
+        [DataMember]
+        public decimal Price { get; set; }
+        [DataMember]
+        public bool Ispaid { get; set; }
+        [DataMember]
+        public double DaysOfTrailLeft { get; set; }
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class Promotion
+    {
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public decimal Value { set; get; }
+        [DataMember]
+        public string Unit { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PreDefinedBundle
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public bool IsPopular { get; set; }
+        [DataMember]
+        public decimal OriginalPrice { set; get; }
+        [DataMember]
+        public decimal DiscountPercentage { set; get; }
+        [DataMember]
+        public decimal DiscountedPrice { set; get; }
+        [DataMember]
+        public decimal DiscountValue { set; get; }
+        [DataMember]
+        public List<PreDefinedPlan> Plan { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PreDefinedPlan
+    {
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+    }
     public class SimPlan
     {
         [DataMember]
@@ -213,17 +289,7 @@ namespace LP.WSC.Micro.DataContract.Cart
 
     }
 
-    [Serializable]
-    [DataContract]
-    public class Promotion
-    {
-        [DataMember]
-        public string Type { set; get; }
-        [DataMember]
-        public decimal Value { set; get; }
-        [DataMember]
-        public string Unit { get; set; }
-    }
+   
 
     public class CartTotal
     {
@@ -368,4 +434,94 @@ namespace LP.WSC.Micro.DataContract.Cart
 
 
     }
+
+
+    [Serializable]
+    [DataContract]
+    public class AvailablePlansResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<PurchasablePlan> AvailablePlans { set; get; }
+        [DataMember]
+        public List<int> RecommendedPlans = new List<int>();
+        [DataMember]
+        public PurchasablePlan UpSellingBooster { set; get; }
+    }
+
+
+
+    [Serializable]
+    [DataContract]
+    public class Plan
+    {
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public bool IsChangeBase { get; set; }
+    }
+
+
+    public class SizeType
+    {
+        public string Type { set; get; }
+        public double Size { set; get; }
+    }
+
+
+
+    [Serializable]
+    [DataContract]
+    public class PurchasablePlan : Plan
+    {
+        [DataMember]
+        public float Price { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public int SubscriptionID { set; get; }
+        [DataMember]
+        public decimal PriceVATExc { get; set; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public string ChargingType { get; set; }
+        [DataMember]
+        public string ResetDate { get; set; }
+        [DataMember]
+        public int ZoneID { get; set; }
+        [DataMember]
+        public List<int> ZoneIDs { get; set; }
+        [DataMember]
+        public string CountryCode { get; set; }
+        [DataMember]
+        public bool PausedRenewal { get; set; }
+        [DataMember]
+        public bool canBoost { get; set; }
+        [DataMember]
+        public int Commitment { get; set; }
+        [DataMember]
+        public string ServiceStatus { get; set; }
+        [DataMember]
+        public decimal PromotionDuration { get; set; }
+        [DataMember]
+        public decimal promotionDuration { get; set; }
+        [DataMember]
+        public string PromotionExpiryDate { get; set; }
+        [DataMember]
+        public string PromotionCode { get; set; }
+
+    }
+
+
+
+
+
 }

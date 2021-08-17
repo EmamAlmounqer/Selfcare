@@ -1939,6 +1939,7 @@ namespace LP.WSC.Core.Utilites
         {
             using (WSCEntities db = new WSCEntities())
             {
+                POPlanServices.ResultCode resultCode = new POPlanServices.ResultCode();
                 DeliveryRequest delivery = new DeliveryRequest();
                 Dictionary<string, bool> flowStatusFlags = new Dictionary<string, bool>();
                 List<DataAccess.FlowStatusFlags> flowStatusFlagsList = db.FlowStatusFlags.Where(x => x.IsVisible == true).ToList();
@@ -2171,6 +2172,13 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
 
                                 break;
+                            case (int)FlowStatusFlags.IsPlanPaid:
+                                if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                           
 
 
                             default:
@@ -2244,7 +2252,7 @@ namespace LP.WSC.Core.Utilites
                 }
                 //Response = readCustomerResponse;
                 #endregion
-                List<Booked_Numbers> number = user.Booked_Numbers.ToList();
+                List<Booked_Numbers> number = db.Booked_Numbers.Where(x=>x.RegId== RegId).ToList();
                 CustomerAgeRange AgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == RegId);
                 List<Access> Accesses = db.Access.Include(p => p.Booked_Numbers).Where(p => p.RegID == user.ID && p.AccessTypeID == 1).ToList();
                 foreach (var item in flowStatusFlagsList)
@@ -2288,7 +2296,7 @@ namespace LP.WSC.Core.Utilites
                                 {
                                     if (payment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed)
                                     {
-                                        if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 && p.ServicePaymentId == payment.ID) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus != 1 && p.Booked_Numbers.ServicePaymentId == payment.ID)))
+                                        if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 /*&& p.ServicePaymentId == payment.ID*/) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus != 1 /*&& p.Booked_Numbers.ServicePaymentId == payment.ID*/)))
                                         {
                                             if ((number.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "1" || p.ProductCode == "2"))
                                                  || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (p.Booked_Numbers.ProductCode == "1" || p.Booked_Numbers.ProductCode == "2")))
@@ -2362,7 +2370,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingFamilyReservation:
-                                if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now /*&& p.ProductCode != "3"*/) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
+                                if (number.Any(p => p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now || (p.ReservationStatus == (int)ReservationType.commit && p.BookingExpiryDate > DateTime.Now && p.BookingStatus==0) ) || Accesses.Any(p => p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial && p.Booked_Numbers.BookingExpiryDate > DateTime.Now || (p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && p.Booked_Numbers.BookingStatus == 0)))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -2450,7 +2458,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.AbsherTokenIsValid:
                                 //if (AgeRange != null)
                                 //{
-                                bool ValidAbsher = db.AbsherDetails.Any(x => x.RegID == AgeRange.MainRegId && x.IsValid == true && x.ExpiryTime >= DateTime.Now);
+                                bool ValidAbsher = db.AbsherDetails.Any(x => x.RegID == user.ID && x.IsValid == true && x.ExpiryTime >= DateTime.Now);
                                 flowStatusFlags.Add(item.FlagsName, ValidAbsher);
                                 //}
                                 //else
@@ -2460,7 +2468,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.AbsherNeeded:
                                 //if (AgeRange != null)
                                 //{
-                                bool NeededAbsher = !(db.AbsherDetails.Any(x => x.RegID == AgeRange.MainRegId && x.IsValid == true && x.ExpiryTime >= DateTime.Now));
+                                bool NeededAbsher = !(db.AbsherDetails.Any(x => x.RegID == user.ID && x.IsValid == true && x.ExpiryTime >= DateTime.Now));
                                 flowStatusFlags.Add(item.FlagsName, NeededAbsher);
                                 //}
                                 //else
@@ -2474,9 +2482,9 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.SimAttached:
-                                if (AgeRange != null )
+                                if (AgeRange != null && AgeRange.Booked_Numbers != null && AgeRange.Booked_Numbers.BookingStatus == 0)
                                 {
-                                    if (db.ESimDetails.Any(p => p.RegID == AgeRange.SubRegId && p.IsESIM == true && p.IsValid == true) || db.ESimDetails.Any(p => p.RegID == AgeRange.SubRegId && p.IMSI != null && p.IsValid == true))
+                                    if (db.ESimDetails.Any(p => p.RegID == AgeRange.SubRegId && p.IsESIM == true && p.IsValid == true&& p.BookedNumberID== AgeRange.BookedNumberId) || db.ESimDetails.Any(p => p.RegID == AgeRange.SubRegId && p.IMSI != null && p.IsValid == true && p.BookedNumberID == AgeRange.BookedNumberId))
                                         flowStatusFlags.Add(item.FlagsName, true);
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);

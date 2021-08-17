@@ -1558,6 +1558,106 @@ namespace LP.WSC.Micro.ExternalApis
            
         }
 
+        public static  PaymentTestToolResponse PaymentTestTool(string Regids)
+        {
+            PaymentTestToolResponse Results = new PaymentTestToolResponse();
+            int CommitCounte = 0;
+            int InitialCounte = 0;
+            int CanceldCounte = 0;
+
+            List<int> ListIDs = Regids.ToIntegerList();
+            ListIDs = ListIDs.Distinct().ToList();
+            WSCEntities db = new WSCEntities();
+
+            List<Booked_Numbers> CommitedNumber = db.Booked_Numbers.Where(x => ListIDs.Contains(x.RegId ?? 0) && x.ReservationStatus == 3).ToList();
+            List<int> ComitR=CommitedNumber.Select(x => x.RegId??0).ToList();
+
+           foreach (int comitR in ComitR)
+            {
+               ListIDs.Remove(comitR);
+            }
+
+
+            List<Booked_Numbers> InitialNUmber  = db.Booked_Numbers.Where(x => ListIDs.Contains(x.RegId ?? 0) && x.ReservationStatus == 1).ToList();
+            List<int> InitialomitR = InitialNUmber.Select(x => x.RegId ?? 0).ToList();
+
+            foreach (int initialomitR in InitialomitR)
+            {
+                ListIDs.Remove(initialomitR);
+            }
+
+            List<Booked_Numbers> CanceldNUmber = db.Booked_Numbers.Where(x => ListIDs.Contains(x.RegId ?? 0) && x.ReservationStatus == 4).OrderByDescending(x => x.ReservationTime).DistinctBy(x=>x.RegId).ToList();
+            List<int> canceledR = CanceldNUmber.Select(x => x.RegId ?? 0).ToList();
+
+            foreach (int CanceledR in canceledR)
+            {
+                ListIDs.Remove(CanceledR);
+            }
+
+           
+
+            Results.CommitedNumber = new List<PaymentTestList>();
+            Results.InitialNumber = new List<PaymentTestList>();
+            Results.CanceledNumber = new List<PaymentTestList>();
+            Results.ExpiredNumber = new List<PaymentTestList>();
+            foreach (var Cnumber in CommitedNumber)
+            {
+               
+                PaymentTestList nuberdetails = new PaymentTestList()
+                {
+                    Regid = Cnumber.RegId ?? 0,
+                    Email = Cnumber.Email,
+                    MSISDN = Cnumber.BookedNumber,
+                    BookedNumberid = Cnumber.ID,
+                    Stutas=Cnumber.ReservationStatus??0
+
+
+                };
+                CommitCounte++;
+                Results.CommitedNumber.Add(nuberdetails);
+                
+            }
+            Results.CommitedCounter = CommitCounte;
+
+            foreach (var Innumber in InitialNUmber)
+            {
+
+                PaymentTestList nuberdetails = new PaymentTestList()
+                {
+                    Regid = Innumber.RegId ?? 0,
+                    Email = Innumber.Email,
+                    MSISDN = Innumber.BookedNumber,
+                    BookedNumberid = Innumber.ID,
+                    Stutas= Innumber.ReservationStatus??0
+
+                };
+                InitialCounte++;
+                Results.InitialNumber.Add(nuberdetails);
+            }
+            Results.InitialCounter = InitialCounte;
+
+            foreach (var canceldNUmber in CanceldNUmber)
+            {
+
+                PaymentTestList nuberdetails = new PaymentTestList()
+                {
+                    Regid = canceldNUmber.RegId ?? 0,
+                    Email = canceldNUmber.Email,
+                    MSISDN = canceldNUmber.BookedNumber,
+                    BookedNumberid = canceldNUmber.ID,
+                    Stutas = canceldNUmber.ReservationStatus ?? 0
+
+                };
+                CanceldCounte++;
+                Results.CanceledNumber.Add(nuberdetails);
+            }
+            Results.InitialCounter = CanceldCounte;
+
+          
+
+            return Results;
+        }
+
     }
 }
 

@@ -119,7 +119,7 @@ namespace CallDeliveryAPIs
             {
                 objResponse = new BookingsResponse() { booking_id = BookingId, message = response.status };
                 DeliveryServiceEntities db = new DeliveryServiceEntities();
-                db.DeliveryLookUPs.FirstOrDefault(x => x.Key == "LastDeliveryDoneBy").Value = CourierType.Carry.ToString();
+                //db.DeliveryLookUPs.FirstOrDefault(x => x.Key == "LastDeliveryDoneBy").Value = CourierType.Carry.ToString();
                 db.SaveChanges();
             }
             else

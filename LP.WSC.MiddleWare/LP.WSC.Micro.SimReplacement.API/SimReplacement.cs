@@ -173,7 +173,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                                     //    code = -2;
                                     //    return false;
                                     //}
-                                    if (BookedNumberDetails.SimReplacementId == null)
+                                    if (BookedNumberDetails.SimReplacementId == null || BookedNumberDetails.SimReplacement.IsActivated==true)
                                     {
                                         DataAccess.SimReplacement log = new DataAccess.SimReplacement() { IsBlocked = true };
                                         db.SimReplacement.Add(log);
@@ -241,7 +241,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                                     //    return false;
                                     //}
 
-                                    if (BookedNumberDetails.SimReplacementId == null)
+                                    if (BookedNumberDetails.SimReplacementId == null || BookedNumberDetails.SimReplacement.IsActivated == true)
                                     {
                                         DataAccess.SimReplacement log = new DataAccess.SimReplacement() { IsBlocked = true };
                                         db.SimReplacement.Add(log);
@@ -305,7 +305,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                                     //    code = -2;
                                     //    return false;
                                     //}
-                                    if (BookedNumberDetails.SimReplacementId == null)
+                                    if (BookedNumberDetails.SimReplacementId == null || BookedNumberDetails.SimReplacement.IsActivated == true)
                                     {
                                         DataAccess.SimReplacement log = new DataAccess.SimReplacement() { IsBlocked = false };
                                         db.SimReplacement.Add(log);
@@ -372,7 +372,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                                     //    return false;
                                     //}
 
-                                    if (BookedNumberDetails.SimReplacementId == null)
+                                    if (BookedNumberDetails.SimReplacementId == null || BookedNumberDetails.SimReplacement.IsActivated == true)
                                     {
                                         DataAccess.SimReplacement log = new DataAccess.SimReplacement() { IsBlocked = true };
                                         db.SimReplacement.Add(log);
@@ -761,7 +761,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                     });
                     db.ESimDetails.Add(SimDetails);
                 }
-               
+
                 db.ServicePayment.Add(servicepayment);
                 //numberDetails.SimReplacement.ServesPaymentId = servicepayment.ID;
 
@@ -792,7 +792,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                     {
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
                         db.SaveChanges();
-                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge||  servicepayment.ServiceId == (int)Core.Utilites.Services.EsimPayment ||  servicepayment.ServiceId == (int)Core.Utilites.Services.SIMChangeFee)
+                        if (servicepayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.TopUp || servicepayment.ServiceId == (int)Core.Utilites.Services.QuickRecharge || servicepayment.ServiceId == (int)Core.Utilites.Services.EsimPayment || servicepayment.ServiceId == (int)Core.Utilites.Services.SIMChangeFee)
                             ConfirmOneTimeRecharge(servicepayment.PaymentTransactionId ?? 0, orderId, ePaymentStatus.COMPLETED, out responseCode);
                     }
                 }
@@ -917,7 +917,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                 if (NumberDetails != null && NumberDetails.SimReplacement != null)
                 {
                     Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.Email == NumberDetails.Email && x.IsActive == true);
-                    AbsherDetails absherDetails = db.AbsherDetails.OrderByDescending(x => x.ExpiryTime).FirstOrDefault(x => x.IsValid == true && x.RegID == Regid);
+                    AbsherDetails absherDetails = db.AbsherDetails.OrderByDescending(x => x.ExpiryTime).FirstOrDefault(x => x.IsValid == true && x.RegID == Regid && x.ExpiryTime > DateTime.Now);
                     if (absherDetails == null)
                     {
 
@@ -925,7 +925,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                         return Results;
                     }
                     ESimDetails IMSIDetails = null;
-                    if (NumberDetails.ProductCode=="2")
+                    if (NumberDetails.ProductCode == "2")
                     {
                         IMSIDetails = db.ESimDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == NumberDetails.RegId && x.BookedNumberID == NumberDetails.ID);
                     }
@@ -933,7 +933,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                     {
                         IMSIDetails = db.ESimDetails.FirstOrDefault(x => x.IsValid == true && x.RegID == Regid && x.BookedNumberID == NumberDetails.ID);
                     }
-                    
+
 
                     if (IMSIDetails == null)
                     {
@@ -961,7 +961,7 @@ namespace LP.WSC.Micro.SimReplacement.API
                         if (!(NumberDetails.SimReplacement.SkipPayment == true))
                         {
                             PaymentId = NumberDetails.SimReplacement.ServesPaymentId ?? 0;
-                            PaymentDetails = db.ServicePayment.FirstOrDefault(x => x.ID == PaymentId && x.IsConfirmed == true &&  x.PaymentStatus == (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed);
+                            PaymentDetails = db.ServicePayment.FirstOrDefault(x => x.ID == PaymentId && x.IsConfirmed == true && x.PaymentStatus == (int)Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed);
                             if (PaymentDetails == null)
                             {
                                 Results.Response = (new ValidationMsg())[ResponseCode.NumberNotPaid].Result;
@@ -1004,28 +1004,31 @@ namespace LP.WSC.Micro.SimReplacement.API
                                 {
                                     Results.smdp_url = ActivationResults.SMDB_URL;
                                     NumberDetails.SimReplacement.IsActivated = true;
+                                    NumberDetails.SimReplacement.IsBlocked = false;
                                 }
                                 else
                                 {
                                     Results.smdp_url = string.Empty;
                                     NumberDetails.SimReplacement.IsActivated = true;
+                                    NumberDetails.SimReplacement.IsBlocked = false;
                                 }
-
+                                db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == absherDetails.Token).IsValid = false;
                                 db.SaveChanges();
                                 Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Results;
                             }
                             else
                             {
+                                NumberDetails.SimReplacement.IsActivated = false;
                                 Results.Response = ActivationMapedResponseError(Convert.ToInt16(ActivationResults.ResponseCode));
                                 LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + ActivationResults.ResponseMessage + "ResponseCode=" + ActivationResults.ResponseCode, null);
 
                                 if (ActivationResults.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
                                 {
                                     db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == absherDetails.Token).IsValid = false;
-                                    db.SaveChanges();
-                                }
 
+                                }
+                                db.SaveChanges();
                                 return Results;
                             }
                         }
@@ -1059,12 +1062,16 @@ namespace LP.WSC.Micro.SimReplacement.API
                                     {
                                         Results.smdp_url = ActivationResults.SMDB_URL;
                                         NumberDetails.SimReplacement.IsActivated = true;
+                                        NumberDetails.SimReplacement.IsBlocked = false;
                                     }
                                     else
                                     {
                                         Results.smdp_url = string.Empty;
                                         NumberDetails.SimReplacement.IsActivated = true;
+                                        NumberDetails.SimReplacement.IsBlocked = false;
                                     }
+
+                                    db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == absherDetails.Token).IsValid = false;
                                     db.SaveChanges();
 
                                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -1072,15 +1079,16 @@ namespace LP.WSC.Micro.SimReplacement.API
                                 }
                                 else
                                 {
+                                    NumberDetails.SimReplacement.IsActivated = false;
                                     Results.Response = ActivationMapedResponseError(Convert.ToInt16(ActivationResults.ResponseCode));
                                     LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + ActivationResults.ResponseMessage + "ResponseCode=" + ActivationResults.ResponseCode, null);
 
                                     if (ActivationResults.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
                                     {
                                         db.AbsherDetails.FirstOrDefault(x => x.RegID == UserRegistrationDetails.ID && x.Token == absherDetails.Token).IsValid = false;
-                                        db.SaveChanges();
-                                    }
 
+                                    }
+                                    db.SaveChanges();
                                     return Results;
                                 }
                             }

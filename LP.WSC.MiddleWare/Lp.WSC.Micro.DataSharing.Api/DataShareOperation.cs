@@ -140,7 +140,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
                             inActive.Eligilbity = new EligilbityObj();
                             inActive.Eligilbity.IsEligible = _planSharingEligibilityDetails.IsEligible;
                             inActive.Eligilbity.IneligibilityReasons = new List<IneligibilityReasonsObj>();
-                            if (_planSharingEligibilityDetails.InEligibilityReasons.Count > 0)
+                            if (_planSharingEligibilityDetails!=null&&_planSharingEligibilityDetails.InEligibilityReasons.Count > 0)
                             {
                                 foreach (string InEligibilityReason in _planSharingEligibilityDetails.InEligibilityReasons)
                                 {
@@ -195,7 +195,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
                     PlanSharingSummaryResponse _planSharingSummary = new PlanSharingSummaryResponse();
                     _planSharingSummary = POSummary.PlanSharingDetails;
 
-                    if (_planSharingSummary.ActiveSharings.Count > 0)
+                    if (_planSharingSummary!=null &&_planSharingSummary.ActiveSharings.Count > 0)
                     {
                         foreach (var ActiveSharing in _planSharingSummary.ActiveSharings)
                         {
@@ -204,7 +204,11 @@ namespace Lp.WSC.Micro.DataSharing.Api
                             string relation = "Family";
                             ActiveSharingObj Active = new ActiveSharingObj();
                             Booked_Numbers NumberDetails = numbersWitheAcces.FirstOrDefault(x => x.BookedNumber == ActiveSharing.MSISDN);
-                            Access AccessDetails = access.FirstOrDefault(x => x.BookedNumberID == NumberDetails.ID);
+                            if(NumberDetails==null)
+                            {
+                                NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == ActiveSharing.MSISDN && x.ReservationStatus==(int)ReservationType.commit&&x.BookingStatus==1);
+                            }
+                            Access AccessDetails = access.FirstOrDefault(x => x.BookedNumberID == NumberDetails.ID &&  x.RegID == regId);
                             if (AccessDetails == null)
                             {
                                 relation = "Customer";
@@ -223,13 +227,13 @@ namespace Lp.WSC.Micro.DataSharing.Api
 
                             Active.AvatarName = NumberDetails.Avatar;
                             Active.MSISDN = NumberDetails.BookedNumber;
-                            if (NumberDetails.ProductCode == "2")
+                            if (AccessDetails != null)
                                 Active.Name = AccessDetails.TagName;
                             else
                                 Active.Name = NumberDetails.TagName;
                             Active.Relation = relation;
                             Active.Limit = ActiveSharing.Limit;
-                            Active.Used = _planSharingSummary.Used;
+                            Active.Used = ActiveSharing.Used;
                             Active.Type = eServiceType.DATA.ToString();
                             Active.PlanShareId = ActiveSharing.PlanSharingId;
                             Active.Available = ActiveSharing.Available;
@@ -272,7 +276,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
                         }
                     }
 
-                    if (_planSharingSummary.RemovedSharings.Count > 0)
+                    if (_planSharingSummary!=null &&_planSharingSummary.RemovedSharings.Count > 0)
                     {
                         foreach (var RemovedSharing in _planSharingSummary.RemovedSharings)
                         {

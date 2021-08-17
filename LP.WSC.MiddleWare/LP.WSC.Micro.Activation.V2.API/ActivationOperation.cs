@@ -2753,6 +2753,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                         if (BookedNumber != null)
                         {
                             BookedNumber.ActivationState = 2;
+                            db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
                             db.SaveChanges();
                         }
 
@@ -2764,16 +2765,13 @@ namespace LP.WSC.Micro.Activation.V2.API
                         if (BookedNumber != null)
                         {
                             BookedNumber.ActivationState = 3;
+                            db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
                             db.SaveChanges();
                             requestActivation.Response = ActivationMapedResponseError(Convert.ToInt16(Results.ResponseCode));
                             LP.WSC.Core.Logs.Logs.IntegrationError("RequestActivationV2", "ErrorMessage=" + requestActivation.Response.ErrorMessage + "" + "ResponseCode=" + requestActivation.Response.Code, null);
 
                         }
-                        if (Results.ResponseCode == ConfigurationManager.AppSettings["AbsherInvalidTokenResponseCode"])
-                        {
-                            db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.Token == absherToken).IsValid = false;
-                            db.SaveChanges();
-                        }
+                        
 
 
 

@@ -7,6 +7,7 @@ using CallDeliveryAPIs.STCDataContracts;
 using LP.WSC.DataAccess;
 using Newtonsoft.Json;
 using System.Web.Script.Serialization;
+using System.Configuration;
 
 namespace CallDeliveryAPIs
 {
@@ -26,31 +27,35 @@ namespace CallDeliveryAPIs
         {
             Request request = new Request()
             {
-                organization_code = "virgin",
-                lmd_code = "V01",
-                journey_code = "delivery",
-                sender_full_name = "virgin",
-                sender_long = "46.737523",
-                sender_lat = "24.681961",
-                sender_mobile = "966500512368",
+                organization_code = ConfigurationManager.AppSettings.Get("organization_code"),
+                lmd_code = ConfigurationManager.AppSettings.Get("lmd_code"),
+                journey_code = ConfigurationManager.AppSettings.Get("journey_code"),
+                sender_full_name = ConfigurationManager.AppSettings.Get("sender_full_name"),
+                sender_long = ConfigurationManager.AppSettings.Get("sender_long"),
+                sender_lat = ConfigurationManager.AppSettings.Get("sender_lat"),
+                sender_mobile = ConfigurationManager.AppSettings.Get("sender_mobile"),
                 receiver_full_name = customerName,
                 receiver_long = longitude.ToString(),
                 receiver_lat = latitude.ToString(),
                 receiver_mobile = MobileNumber,
-                bill_reference_no = "VIS200005434",
+                bill_reference_no = ConfigurationManager.AppSettings.Get("bill_reference_no"),
+                items= "[{\"name\":" + "\"" + ConfigurationManager.AppSettings.Get("Item_Name") + "\"" + ",\"serial\":  " + "\"" + ConfigurationManager.AppSettings.Get("serial") + "\"" + ",\"barcoode\":" + "\"" + ConfigurationManager.AppSettings.Get("barcoode") + "\"" + ",\"item_code\": " + "\"" + ConfigurationManager.AppSettings.Get("Item_Code") + "\"" + ",\"item_business_id\":" + "\"" + ConfigurationManager.AppSettings.Get("item_business_id") + "\"" + ",\"price\": " + "\"" + AmountToCollect.ToString() + "\"" + ",\"requires_scan_before_dispatch\":" + "\"" + ConfigurationManager.AppSettings.Get("requires_scan_before_dispatch") + "\"" + ",\"requires_scan_upon_delivery\":  " + "\"" + ConfigurationManager.AppSettings.Get("requires_scan_upon_delivery") + "\"" + ",\"requires_activation\": " + "\"" + ConfigurationManager.AppSettings.Get("requires_activation") + "\"" + "}]",
+                //items = "[{​​​​​​​\"name\":" + "\"" + ConfigurationManager.AppSettings.Get("Item_Name")+ "\"" + ",\"serial\": " + "\"" + ConfigurationManager.AppSettings.Get("serial") + "\"" + ",\"barcoode\":" + "\"" + ConfigurationManager.AppSettings.Get("barcoode") + "\"" + ",\"item_code\": " + "\"" + ConfigurationManager.AppSettings.Get("Item_Code") + "\"" + ",\"item_business_id\":" + "\"" + ConfigurationManager.AppSettings.Get("item_business_id") + "\"" + ",\"price\": " + "\"" + AmountToCollect.ToString() + "\"" + ",\"requires_scan_before_dispatch\": " + "\"" + ConfigurationManager.AppSettings.Get("requires_scan_before_dispatch") + "\"" + ",\"requires_scan_upon_delivery\": " + "\"" + ConfigurationManager.AppSettings.Get("requires_scan_upon_delivery") + "\"" + ",\"requires_activation\": " + "\"" + ConfigurationManager.AppSettings.Get("requires_activation") + "\"" + "}]",
                 bill_amount = AmountToCollect.ToString(),
                 collect_amount = AmountToCollect.ToString(),
-                items = "[{\"name\": \"iPhone XS MAX\",\"serial\": \"A123456789\",\"price\": \"1678.3\",\"requires_scan_before_dispatch\": \"1\",\"requires_scan_upon_delivery\": \"1\",\"requires_activation\": \"1\"},{\"name\": \"iPhone XS MAX\",\"serial\": \"B123456789\",\"price\": \"1678.3\",\"requires_scan_before_dispatch\": \"1\",\"requires_scan_upon_delivery\": \"1\",\"requires_activation\": \"1\"}]",
-                sender_address = "",
+                sender_address = ConfigurationManager.AppSettings.Get("sender_address"),
                 receiver_address = NavigationInstruction,
-                external_otp = "",
-                notes = "N/A",
-                sender_email = "",
-                receiver_email = "",
-                created_manually = "1",
-                agent_groups = "[\"virgin\"]",
+                external_otp = ConfigurationManager.AppSettings.Get("external_otp"),
+                notes = ConfigurationManager.AppSettings.Get("notes"),
+                sender_email = ConfigurationManager.AppSettings.Get("sender_email"),
+                receiver_email = email,
+                created_manually = ConfigurationManager.AppSettings.Get("created_manually"),
+                agent_groups = ConfigurationManager.AppSettings.Get("agent_groups"),
+                sla_code = ConfigurationManager.AppSettings.Get("sla_code"),
 
             };
+
+
 
             int logId = DeliveryServiceAddRequestLog(RegId, "Bookings", "- PostData" + (new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(request)).ToString());
             var response = CallDeliveryAPIs.STCIntegration.CallAPI(request);
@@ -62,7 +67,7 @@ namespace CallDeliveryAPIs
 
                 objResponse = new BookingsResponse() { booking_id = response.response.shipment_id.ToString(), message = response.error_msg };
                 DeliveryServiceEntities db = new DeliveryServiceEntities();
-               
+
                 db.DeliveryLookUPs.FirstOrDefault(x => x.Key == "LastDeliveryDoneBy").Value = CourierType.STC.ToString();
                 db.SaveChanges();
             }
@@ -108,7 +113,7 @@ namespace CallDeliveryAPIs
                     notes_to_driver = "",
                 };
 
-                if(DeliveryTrackingStatusDetails==null)
+                if (DeliveryTrackingStatusDetails == null)
                 {
                     TrackInformation.driver_location_details = new DriverLocationDetails()
                     {
@@ -124,7 +129,7 @@ namespace CallDeliveryAPIs
                         latitude = Convert.ToDouble(DeliveryTrackingStatusDetails.Latitude),
                     };
                 }
-              
+
                 TrackInformation.vehicle_details = new VehicleDetails()
                 {
                     color = DeliveryDetails.VehicleColor,
@@ -140,7 +145,7 @@ namespace CallDeliveryAPIs
                 {
                     TrackInformation.status = DeliveryTrackingStatusDetails.Status;
                 }
-                
+
                 TrackInformation.eta = Convert.ToInt16(0);
                 return TrackInformation;
 
@@ -182,15 +187,15 @@ namespace CallDeliveryAPIs
                 TripInformationDetails.dropoff_details.nickname = "";
                 TripInformationDetails.product_name = "";
 
-                if(DeliveryTrackingStatusDetails==null)
+                if (DeliveryTrackingStatusDetails == null)
                 {
-                    TripInformationDetails.status = "DRIVER_COMING"; 
+                    TripInformationDetails.status = "DRIVER_COMING";
                 }
                 else
                 {
                     TripInformationDetails.status = DeliveryTrackingStatusDetails.Status;
                 }
-               
+
                 return TripInformationDetails;
 
 

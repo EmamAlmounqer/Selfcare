@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     List<SubscriptionType> Promotions = new List<SubscriptionType>();
                     details = CartObj.GetNumberDetails(FatherRegidInt, UIProcess);
 
-                    // plan Price Detaile 
+                    //plan Price Detaile 
                     decimal planCost = 0;
                     ResultCode priceResultCode;
                     List<int> ListIDs = new List<int>();
@@ -47,16 +47,34 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         }
                         using (POPlanServices client1 = new POPlanServices())
                         {
-                            var planprice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Convert.ToInt16(oCustomerAgeRange.Booked_Numbers.ProductCode), MSISDN = oCustomerAgeRange.Booked_Numbers?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = PlanDetails.PromotionId ?? 0 } }, true, out priceResultCode);
-                            if(priceResultCode.ErrorCode == "000")
+                            if(oCustomerAgeRange.Booked_Numbers!=null && oCustomerAgeRange.Booked_Numbers.ReservationStatus==(int)ReservationType.commit)
                             {
-                                 planCost = (decimal)planprice.NetCostVATExc;
+                                planCost =0;
+                                foreach (var Simplan in details)
+                                {
+                                    Simplan.PlanPrice = planCost;
+                                }
                             }
+                            else
+                            {
+                                var planprice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Convert.ToInt16(oCustomerAgeRange.Booked_Numbers.ProductCode), MSISDN = oCustomerAgeRange.Booked_Numbers?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = PlanDetails.PromotionId ?? 0 } }, true, out priceResultCode);
+                                if (priceResultCode.ErrorCode == "000")
+                                {
+                                    planCost = (decimal)planprice.NetCostVATExc;
+                                    foreach (var Simplan in details)
+                                    {
+                                        Simplan.PlanPrice = planCost;
+                                    }
+
+                                }
+                            }
+                            
                         }
                     }
 
 
-                    //
+
+                   
 
                     if (details == null)
                     {
@@ -69,7 +87,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     {
                         TotalnumberPrice = numberPrice.total + TotalnumberPrice;
                     }
-                    decimal _paymnetAmount = Math.Ceiling(((TotalnumberPrice)+ planCost) * multiplier) / multiplier;
+                    decimal _paymnetAmount = Math.Ceiling(((TotalnumberPrice) + planCost) * multiplier) / multiplier;
                     decimal _vatAmount = Math.Ceiling(((_paymnetAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                     decimal _totalVatIncluded = Math.Ceiling((_paymnetAmount + _vatAmount) * multiplier) / multiplier;
 

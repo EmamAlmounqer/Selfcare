@@ -25,6 +25,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
         private int PromoDiscountID = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["PromoDiscountID"]);
         private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
         private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
+        private bool GetActivationDate = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["GetActivationDate"]);
 
         private ValidationMsg validationMsg;
         public LoginDatav2 GetUserProfile()
@@ -110,7 +111,44 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                         userdata.IsEmailVerified = user.IsEmailVerified;
                         userdata.isPasswordSet = isPasswordSet;
                         userdata.UID = user.ID;
-                        userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                        if (GetActivationDate)
+                        {
+                            SubscribtionData subscribtionDetails = null;
+                            Booked_Numbers NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                            if (NumbersDetails != null)
+                            {
+                                int result = NobillCustomerDetails.GetSubscribtionData(NumbersDetails.BookedNumber, out subscribtionDetails);
+
+                                if (result == 0)
+                                {
+                                    string accountNumber = subscribtionDetails.account_number;
+                                    ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                                    try
+                                    {
+
+                                        userdata.JoiningDate = Client.GetActivationDateByAccountNo(accountNumber).ToWSCFormat();
+                                        if (userdata.JoiningDate == null)
+                                        {
+                                            userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                                        }
+                                    }
+                                    catch
+                                    {
+                                        userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                            }
+
+                        }
+                        else
+                        {
+                            userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                        }
+                        
                         userdata.AnyFrozenNumber = false;//IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList());
                         userdata.FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData);
                         userdata.FlowStatusFlages = null /*CommonUtilites.GetFlowStatusFlags(user.ID/*, out customerData)*/;
@@ -330,7 +368,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                 using (WSCEntities db = new WSCEntities())
                 {
                     CustomerAgeRange customerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == regid);
-                    if (customerAgeRange == null && (customerAgeRange.BookedNumberId != null && customerAgeRange.Booked_Numbers.BookingStatus == 1))
+                    if (customerAgeRange == null || (customerAgeRange.BookedNumberId != null && customerAgeRange.Booked_Numbers.BookingStatus == 1))
                     {
                         Response.ProdactCode = null;
                         Response.PendingEmail = null;
@@ -356,8 +394,8 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                         else
                         {
                             Registration SubRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == customerAgeRange.SubRegId);
-                            Response.ProdactCode = customerAgeRange.Registration.Email;
-                            Response.PendingEmail = customerAgeRange.Registration.ProductCode;
+                            Response.ProdactCode = customerAgeRange.Registration.ProductCode;
+                            Response.PendingEmail = customerAgeRange.Registration.Email;
                         }
 
                         Response.TagName = customerAgeRange.TagName;

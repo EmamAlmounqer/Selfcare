@@ -1679,17 +1679,23 @@ namespace LP.WSC.Micro.Family
                             if (oPlanDetails != null && oPlanDetails.BookedNumberId == null)
                             {
                                 db.UserSelectedPlan.Remove(oPlanDetails);
-                                db.Booked_Numbers.Remove(PendingCustomer.Booked_Numbers);
+                                if (PendingCustomer.Booked_Numbers != null)
+                                    db.Booked_Numbers.Remove(PendingCustomer.Booked_Numbers);
                                 db.CustomerAgeRange.Remove(PendingCustomer);
                             }
                             else
                             {
                                 if (PendingCustomer.BookedNumberId != null && PendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)
                                 {
-                                    db.UserSelectedPlan.Remove(oPlanDetails);
+                                    if (oPlanDetails != null)
+                                        db.UserSelectedPlan.Remove(oPlanDetails);
                                     if (PendingCustomer.Booked_Numbers != null)
                                         db.Booked_Numbers.Remove(PendingCustomer.Booked_Numbers);
 
+                                    db.CustomerAgeRange.Remove(PendingCustomer);
+                                }
+                                else
+                                {
                                     db.CustomerAgeRange.Remove(PendingCustomer);
                                 }
                             }
@@ -1700,9 +1706,30 @@ namespace LP.WSC.Micro.Family
                             if (oPlanDetails != null)
                             {
                                 db.UserSelectedPlan.Remove(oPlanDetails);
+
+                                // Delete Access Record 
+                                Access AccessDetail = db.Access.FirstOrDefault(x => x.BookedNumberID == PendingCustomer.Booked_Numbers.ID && x.RegID == PendingCustomer.MainRegId);
+                                if (AccessDetail != null)
+                                    db.Access.Remove(AccessDetail);
+
+                                //Delete Add On Record 
+                                UserSelectedAddOns AddOns = db.UserSelectedAddOns.FirstOrDefault(x => x.BookedNumberId == PendingCustomer.Booked_Numbers.ID && x.RegID == PendingCustomer.SubRegId);
+                                if (AddOns != null)
+                                {
+                                    UserSelectedAddOnsDetails AddOnsDetails = db.UserSelectedAddOnsDetails.FirstOrDefault(x => x.UserSelectedAddOnID == AddOns.ID);
+                                    if(AddOnsDetails!=null)
+                                    {
+                                        db.UserSelectedAddOnsDetails.Remove(AddOnsDetails);
+                                    }
+                                    db.UserSelectedAddOns.Remove(AddOns);
+                                }
+                                   
+
                                 if (PendingCustomer.Booked_Numbers != null)
                                     db.Booked_Numbers.Remove(PendingCustomer.Booked_Numbers);
-                                db.Registration.Remove(PendingCustomer.Registration);
+
+                                //db.Registration.Remove(PendingCustomer.Registration);
+                                PendingCustomer.Registration.Email = "";
                                 db.CustomerAgeRange.Remove(PendingCustomer);
                             }
 
@@ -1779,7 +1806,7 @@ namespace LP.WSC.Micro.Family
                 }
 
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 booleanResult Results = new booleanResult();
                 Results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
@@ -1843,10 +1870,10 @@ namespace LP.WSC.Micro.Family
                                 {
                                     if (oUserSelectedPlan.BookedNumberId != null && oUserSelectedPlan.BookedNumberId != 0)
                                     {
-                                        //Booked_Numbers oBooked_Numbers = oCustomerAgeRange.Booked_Numbers.FirstOrDefault(x => x.ID == oUserSelectedPlan.BookedNumberId);
+                                        Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.ID == oUserSelectedPlan.BookedNumberId);
                                         if (oCustomerAgeRange.BookedNumberId != null)
                                         {
-                                            if (oCustomerAgeRange.Booked_Numbers.BookingStatus == 1 && oCustomerAgeRange.Booked_Numbers.ReservationStatus == (int)ReservationType.commit)
+                                            if (oBooked_Numbers.BookingStatus == 1 && oBooked_Numbers.ReservationStatus == (int)ReservationType.commit)
                                             {
                                                 UserSelectedPlan UserSelectedPlanobj = new UserSelectedPlan
                                                 {

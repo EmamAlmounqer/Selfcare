@@ -833,9 +833,15 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             {
                 if (Response?.ID != 0)
                 {
+                    bool IsEligibileCheck;
                     HttpClientContext.Add("VATApplied", VATApplied);
                     HttpClientContext.Add("Last4DigitCreditCard", Response.CARDNO.Substring(Math.Max(0, Response.CARDNO.Length - 4)));
-                    bool IsEligibileCheck = IsEligibile(Response.CARDNO, DateTime.Parse(Response.ExpiryDate));
+                    if(Response.PaymentChannel == LP.WSC.Core.wsPaymentGateWay.ePaymentChannelID.ApplePayPayFort)
+                    {
+                        IsEligibileCheck = true;
+                    }
+                    else
+                     IsEligibileCheck = IsEligibile(Response.CARDNO, DateTime.Parse(Response.ExpiryDate));
                     if (IsEligibileCheck)
                     {
                         ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC || p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge) && p.OrderID == orderId);

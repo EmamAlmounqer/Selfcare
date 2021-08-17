@@ -585,28 +585,44 @@ namespace LP.WSC.Micro.Family
                 {
                     oCustomerAgeRange.BookedNumberId = booked_id;
                 }
+                //add booked Number Id in EsimDetails table 
+                ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid==true);
+                if (SimDetails != null)
+                {
+                    SimDetails.BookedNumberID = booked_id;
+                }
                 db.SaveChanges();
             }
             else
             {
+                //add booked Number Id in EsimDetails table 
+               
                 //add booked Number Id in user selected plan table 
                 int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
                 UserSelectedPlan UserPlan = db.UserSelectedPlan.OrderByDescending(x=>x.CreationDate).FirstOrDefault(x => x.RegId == FatherRegidInt);
                 CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == FatherRegidInt);
                 if (UserPlan!=null && UserPlan.BookedNumberId==null)
                 {
+                    ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true && x.BookedNumberID == null);
+                    if (SimDetails != null)
+                        SimDetails.BookedNumberID = booked_id;
                     UserPlan.BookedNumberId = booked_id;
                     oCustomerAgeRange.BookedNumberId = booked_id;
                 }
                 else if (UserPlan!=null && UserPlan.BookedNumberId!=null)
                 {
-                    if(db.Booked_Numbers.Any(x=>x.ID== UserPlan.BookedNumberId&& x.BookingStatus==0))
+                    if(db.Booked_Numbers.Any(x=>x.ID == UserPlan.BookedNumberId&& x.BookingStatus==0))
                     {
+                        ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true && x.BookedNumberID == UserPlan.BookedNumberId);
+                        if (SimDetails != null)
+                            SimDetails.BookedNumberID = booked_id;
                         UserPlan.BookedNumberId = booked_id;
                         oCustomerAgeRange.BookedNumberId = booked_id;
                     }
                 }
+               
                 db.SaveChanges();
+                
             }
 
 

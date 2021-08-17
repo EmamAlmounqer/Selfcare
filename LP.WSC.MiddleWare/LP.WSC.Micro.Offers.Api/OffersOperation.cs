@@ -11,6 +11,8 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Core.POPlanServices;
 using System.Data.SqlClient;
+using System.ServiceModel;
+using System.ServiceModel.Channels;
 
 namespace LP.WSC.Micro.Offers.Api
 {
@@ -52,6 +54,7 @@ namespace LP.WSC.Micro.Offers.Api
                     //}
 
                     List<OffersDetail> OffersList = db.OffersDetail.ToList();
+                    Registration AccountDetails = db.Registration.FirstOrDefault(x => x.ID == RegID);
                     //if (NumbersDetails != null)
                     //{
                     if (NumbersDetails != null)
@@ -70,7 +73,7 @@ namespace LP.WSC.Micro.Offers.Api
                             if (resultCode.ErrorCode == "000")
                             {
                                 if (currents.CustomerServices.Any(y => y.FreePlanSubscription != null))
-                                    PromoUsed = currents.CustomerServices.Any(x => x.FreePlanSubscription.PluginCode == OffersList.Select(y => y.PluginCode).FirstOrDefault());
+                                    PromoUsed = currents.CustomerServices.Any(x => x.FreePlanSubscription?.PluginCode == OffersList.Select(y => y.PluginCode).FirstOrDefault());
                             }
 
                         }
@@ -116,12 +119,58 @@ namespace LP.WSC.Micro.Offers.Api
 
                     if (!PromoUsed)
                     {
-                        promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.Select(x => x.PromotionId).FirstOrDefault(), OffersList.Select(x => x.PluginCode).FirstOrDefault(), MSISDN, serviceIds, promotionDetails);
-
-                        if (promotionBenefit.FreePlan != null)
+                        if (AccountDetails != null && AccountDetails.Email != null && !string.IsNullOrEmpty(AccountDetails.Email))
                         {
+                            promotionDetails = new Dictionary<string, string> { { "SimType", "eSim" } };
+                            using (new OperationContextScope(client.InnerChannel))
+                            {
+                                OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                                promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.Select(x => x.PromotionId).FirstOrDefault(), OffersList.Select(x => x.PluginCode).FirstOrDefault(), MSISDN, serviceIds, promotionDetails);
+                            }
 
-                            Response.Offers = new List<Offer>()
+
+
+                            if (promotionBenefit.FreePlan != null)
+                            {
+
+                                Response.Offers = new List<Offer>()
+                            {
+                                new Offer()
+                                {
+                                    PromotionId=OffersList.Select(x => x.PromotionId).FirstOrDefault().ToString() +'_' +OffersList.Select(x => x.PluginCode).FirstOrDefault(),
+                                    NavigationKey=OffersList.Select(x=>x.NavigationKey).FirstOrDefault(),
+                                    OfferType=OffersList.Select(x=>x.OfferType).FirstOrDefault(),
+                                    Name=promotionBenefit.Name,
+                                    Unit=promotionBenefit.FreePlan.Unit,
+                                    Value=promotionBenefit.FreePlan.Value,
+                                    IsApplied=SimType?.IsESIM ?? false,
+                                    IsEligible=promotionBenefit.IsAllowed,
+
+                                }
+                            };
+                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Response;
+                            }
+                            else
+                            {
+                                Response.Offers = new List<Offer>();
+                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Response;
+                            }
+                        }
+
+
+                        if (!(SimType != null && SimType.IMSI != null))
+                        {
+                            using (new OperationContextScope(client.InnerChannel))
+                            {
+                                OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                                promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.Select(x => x.PromotionId).FirstOrDefault(), OffersList.Select(x => x.PluginCode).FirstOrDefault(), MSISDN, serviceIds, promotionDetails);
+                            }
+                            if (promotionBenefit.FreePlan != null)
+                            {
+
+                                Response.Offers = new List<Offer>()
                             {
                                 new Offer()
                                 {
@@ -136,11 +185,61 @@ namespace LP.WSC.Micro.Offers.Api
 
                                 }
                             };
-                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                            }
+                            else
+                            {
+                                Response.Offers = new List<Offer>()
+                                {
+                                    new Offer()
+                                    {
+                                        PromotionId = OffersList.Select(x => x.PromotionId).FirstOrDefault().ToString() + '_' + OffersList.Select(x => x.PluginCode).FirstOrDefault(),
+                                        NavigationKey = OffersList.Select(x => x.NavigationKey).FirstOrDefault(),
+                                        OfferType = OffersList.Select(x => x.OfferType).FirstOrDefault(),
+                                        Name = "eSim Double Plan",
+                                        Unit = "BYTES",
+                                        Value = 0,
+                                        IsApplied = SimType?.IsESIM ?? false,
+                                        IsEligible = false,
+
+                                    }
+                                };
+                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            }
                         }
                         else
                         {
-                            Response.Offers = new List<Offer>()
+
+                            if (NumbersDetails != null && NumbersDetails.BookingStatus == 1)
+                            {
+                                using (new OperationContextScope(client.InnerChannel))
+                                {
+                                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                                    promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.Select(x => x.PromotionId).FirstOrDefault(), OffersList.Select(x => x.PluginCode).FirstOrDefault(), MSISDN, serviceIds, promotionDetails);
+                                }
+                                if (promotionBenefit.FreePlan != null)
+                                {
+
+                                    Response.Offers = new List<Offer>()
+                            {
+                                new Offer()
+                                {
+                                    PromotionId=OffersList.Select(x => x.PromotionId).FirstOrDefault().ToString() +'_' +OffersList.Select(x => x.PluginCode).FirstOrDefault(),
+                                    NavigationKey=OffersList.Select(x=>x.NavigationKey).FirstOrDefault(),
+                                    OfferType=OffersList.Select(x=>x.OfferType).FirstOrDefault(),
+                                    Name=promotionBenefit.Name,
+                                    Unit=promotionBenefit.FreePlan.Unit,
+                                    Value=promotionBenefit.FreePlan.Value,
+                                    IsApplied=promotionBenefit.IsApplicable,
+                                    IsEligible=promotionBenefit.IsAllowed,
+
+                                }
+                            };
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                }
+                                else
+                                {
+                                    Response.Offers = new List<Offer>()
                             {
                                 new Offer()
                                 {
@@ -155,7 +254,15 @@ namespace LP.WSC.Micro.Offers.Api
 
                                 }
                             };
-                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                }
+                            }
+                            else
+                            {
+                                Response.Offers = new List<Offer>();
+                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            }
+
                         }
                     }
                     else
@@ -264,9 +371,13 @@ namespace LP.WSC.Micro.Offers.Api
                         oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == nRegID && x.IsValid == true);
                         if (oESimDetails == null)
                         {
+                            //get the initial booked Number 
+                            Booked_Numbers OBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.initial && x.RegId == nRegID);
+                            //----------------------------
                             oESimDetails = new ESimDetails();
                             oESimDetails.RegID = nRegID;
-                            // oESimDetails.BookedNumberID = oBooked_Numbers.ID;
+                            if (OBookedNumber != null)
+                                oESimDetails.BookedNumberID = OBookedNumber.ID;
                             oESimDetails.IsValid = true;
                             oESimDetails.IsESIM = true;
                             oESimDetails.IsQSA = false;
@@ -277,6 +388,12 @@ namespace LP.WSC.Micro.Offers.Api
                         {
                             if (oESimDetails.IsESIM == false)
                             {
+                                //get the initial booked Number 
+                                Booked_Numbers OBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.initial && x.RegId == nRegID);
+                                //----------------------------
+                                if (OBookedNumber != null)
+                                    oESimDetails.BookedNumberID = OBookedNumber.ID;
+                                oESimDetails.IMSI = null;
                                 oESimDetails.IsESIM = true;
                                 db.SaveChanges();
                             }

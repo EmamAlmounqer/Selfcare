@@ -55,7 +55,7 @@ namespace LP.WSC.Micro.Customer.API
 
         public List<NumberwithFamilyDetails> GetCustomerNumbers(int regID, out ResponseCode responseCode)
         {
-          
+
             List<string> numbers = new List<string>();
             List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
 
@@ -125,7 +125,10 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.PUKCode = ViewPUKcode(number.BookedNumber);
                         numberwithfamilyDetails.eSIMUrl = _eSIMUrl;
                         numberwithfamilyDetails.AvatarName = number.Avatar;
-                        numberwithfamilyDetails.IsMainPlanShare = number.IsMainPlanShare;
+                        if (number.IsMainPlanShare && number.ProductCode == "2" && registration.ProductCode == "1")
+                            numberwithfamilyDetails.IsMainPlanShare = false;
+                        else
+                            numberwithfamilyDetails.IsMainPlanShare = number.IsMainPlanShare;
                         numberwithfamilyDetails.VanityLevelId = number.VanityLevels.VanityID /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId*/;
                         if (registration.ID == number.RegId)
                         {
@@ -175,7 +178,7 @@ namespace LP.WSC.Micro.Customer.API
                                 numberwithfamilyDetails.Token = null;
                             }
                         }
-                        
+
                         numberwithfamilyDetails.Status = GetStatus(number);
                         Numbers.Add(numberwithfamilyDetails);
 

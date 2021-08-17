@@ -101,6 +101,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         GetCustomerPropertiesResponse GetCustomerProperties(string MSISDN, List<string> properties);
         [OperationContract]
         bool IsCustomerDownloadedApp(string MSISDN);
+        [OperationContract]
+        PaymentTestToolResponse PaymentTestTool(string Regids);
 
         /// <summary>
         /// Get registration info

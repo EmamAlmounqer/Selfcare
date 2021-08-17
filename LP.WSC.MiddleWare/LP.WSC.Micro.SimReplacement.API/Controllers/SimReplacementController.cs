@@ -21,6 +21,7 @@ namespace LP.WSC.Micro.SimReplacement.API.Controllers
         {
             var param = new Dictionary<string, object>();
             param.Add("block", block);
+            param.Add("MSISDN", MSISDN);
             var outParam = new Dictionary<string, object>();
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;

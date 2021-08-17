@@ -429,7 +429,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         {
                             DateTime DateOfExpiryDate = (DateTime)contentSubscriptionStatus.ExpiryDate;
                             DateTime DateOfSubscriptionDate = (DateTime)contentSubscriptionStatus.SubscriptionDate;
-                            if (contentSubscriptionStatus.Service.DurationInDays != 0)
+                            if (contentSubscriptionStatus.Service!=null && contentSubscriptionStatus.Service.DurationInDays != 0)
                                 Response.DaysOfTrailLeft = contentSubscriptionStatus.Service.DurationInDays;
                             else
                                 Response.DaysOfTrailLeft = Convert.ToInt32((DateOfExpiryDate.Date - DateOfSubscriptionDate.Date).TotalDays);

@@ -1,0 +1,64 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Runtime.Serialization;
+using LP.WSC.Core.General;
+
+namespace LP.WSC.Micro.FamilyOffers.DataContract
+{
+    [Serializable]
+    [DataContract]
+    public class FamilyOffersListResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<FamilyOffer> Offers { set; get; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class FamilyOffer
+    {
+        [DataMember]
+        public string PromotionId { set; get; }
+
+        [DataMember]
+        public string Name { set; get; }
+
+        [DataMember]
+        public string Unit { set; get; }
+
+        [DataMember]
+        public decimal Value { set; get; }
+
+        [DataMember]
+        public string NavigationKey { set; get; }
+
+        [DataMember]
+        public bool IsApplied { set; get; }
+
+        [DataMember]
+        public bool IsEligible { set; get; }
+
+        [DataMember]
+        public string OfferType { set; get; }
+    }
+
+
+
+    [Serializable]
+    [DataContract]
+    public class FamilyApplyOfferResponse : ReturnResponse
+    {
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class FamilyRemoveOfferResponse : ReturnResponse
+    {
+
+    }
+}

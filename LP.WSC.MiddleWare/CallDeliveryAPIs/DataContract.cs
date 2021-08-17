@@ -598,6 +598,8 @@ namespace CallDeliveryAPIs.STCDataContracts
         public string receiver_email { get; set; }
         public string created_manually { get; set; }
         public string agent_groups { get; set; }
+        public string sla_code { get; set; }
+        
 
     }
 

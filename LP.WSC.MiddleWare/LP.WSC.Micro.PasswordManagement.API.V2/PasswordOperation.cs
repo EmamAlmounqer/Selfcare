@@ -287,7 +287,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                                         }
                                         if (ChannelID.ToLower() != "web")
                                         {
-                                            /*System.Threading.Tasks.Task.Run(() => */CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId())/*)*/;
+                                            System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId()));
                                         }
                                     }
                                     else
@@ -659,7 +659,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                 string _MSISDNOrEmail;
                 using (WSCEntities db = new WSCEntities())
                 {
-                    if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05"))
+                    if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05") || MSISDNOrEmail.StartsWith("+966") || MSISDNOrEmail.StartsWith("57") || MSISDNOrEmail.All(char.IsDigit))
                     {
 
                         if (!MSISDNOrEmail.StartsWith(COUNTRY_CODE))
