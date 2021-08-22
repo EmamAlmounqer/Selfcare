@@ -55,11 +55,12 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == number.RegId);
                 DateTime FromDate = user.DateTime ?? DateTime.Now;
                 DateTime ToDate = DateTime.Now;
+                DateTime FromDateNew = DateTime.Now;
+
                 ResultCode resultCode = new ResultCode();
                 List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
-                string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
                 if (user.ID == FatherRegidInt || access != null)
                 {
@@ -71,33 +72,46 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                     {
                         renewalHistoryList = renewalHistoryList.Where(p => planRenewalActionsList.Contains(p.Action)).OrderByDescending(p => p.ActionDateTime).ToList();
-                        if (filterId == (int)FilterIdType.CurrentMonth && renewalHistoryList.Count >= 1)
+                        if (IsOMAN)
                         {
-                            FromDate = renewalHistoryList.FirstOrDefault().ActionDateTime;
-                            ToDate = DateTime.Now;
-                        }
-                        else if (filterId == (int)FilterIdType.LastMonth && renewalHistoryList.Count >= 2)
-                        {
-                            FromDate = renewalHistoryList.Skip(1).FirstOrDefault().ActionDateTime;
-                            ToDate = renewalHistoryList.FirstOrDefault().ActionDateTime;
-                        }
+                            var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
 
-                        else if (filterId == (int)FilterIdType.AllTime)
-                        {
-                            FromDate = user.DateTime ?? DateTime.Now;
+                            FromDate = firstDayOfMonth;
+
                             ToDate = DateTime.Now;
                         }
                         else
                         {
-                            if (filterId == (int)FilterIdType.LastMonth)
+
+
+                            if (filterId == (int)FilterIdType.CurrentMonth && renewalHistoryList.Count >= 1)
                             {
-                                FromDate = DateTime.Now.AddDays(-1);
-                                ToDate = DateTime.Now.AddDays(-1);
+                                FromDate = renewalHistoryList.FirstOrDefault().ActionDateTime;
+                                ToDate = DateTime.Now;
                             }
-                            else
+                            else if (filterId == (int)FilterIdType.LastMonth && renewalHistoryList.Count >= 2)
+                            {
+                                FromDate = renewalHistoryList.Skip(1).FirstOrDefault().ActionDateTime;
+                                ToDate = renewalHistoryList.FirstOrDefault().ActionDateTime;
+                            }
+
+                            else if (filterId == (int)FilterIdType.AllTime)
                             {
                                 FromDate = user.DateTime ?? DateTime.Now;
                                 ToDate = DateTime.Now;
+                            }
+                            else
+                            {
+                                if (filterId == (int)FilterIdType.LastMonth)
+                                {
+                                    FromDate = DateTime.Now.AddDays(-1);
+                                    ToDate = DateTime.Now.AddDays(-1);
+                                }
+                                else
+                                {
+                                    FromDate = user.DateTime ?? DateTime.Now;
+                                    ToDate = DateTime.Now;
+                                }
                             }
                         }
                     }
@@ -2201,7 +2215,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
 
         public UsageSummaryResponse UsageSummary(string MSISDN)
         {
-            List<UsageDailyDetails_ResponseV2> UsageDailyDetailsRespons = new List<UsageDailyDetails_ResponseV2>();
+            List<UsageHistorySummaryResponse> UsageDailyDetailsRespons = new List<UsageHistorySummaryResponse>();
             DateTime UserActivationDateTime = DateTime.Now;
             UsageSummaryResponse Response = new UsageSummaryResponse();
             string Email = string.Empty;
@@ -2243,33 +2257,33 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 {
                     Parallel.Invoke(() =>
                     {
-                        UsageDailyDetailsRespons.Add(GetUsageDailyDetailsForOmanwithRegId("1", MSISDN, 2, FatherRegidInt));
+                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("1", MSISDN, 2, FatherRegidInt));
 
                     },
                     () =>
                     {
-                        UsageDailyDetailsRespons.Add(GetUsageDailyDetailsForOmanwithRegId("2", MSISDN, 2, FatherRegidInt));
+                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("2", MSISDN, 2, FatherRegidInt));
                     },
                     () =>
                     {
-                        UsageDailyDetailsRespons.Add(GetUsageDailyDetailsForOmanwithRegId("3", MSISDN, 2, FatherRegidInt));
+                        UsageDailyDetailsRespons.Add(GetUsageHistorySummary("3", MSISDN, 2, FatherRegidInt));
                     }
                     );
                     Response.ServicesSummary = new List<ServiceSummary>();
-                    foreach (UsageDailyDetails_ResponseV2 DailyDetails in UsageDailyDetailsRespons)
+                    foreach (UsageHistorySummaryResponse DailyDetails in UsageDailyDetailsRespons)
                     {
-                        if (DailyDetails.DailyHistory != null)
+                        if (DailyDetails.UsageHistorySummary != null)
                         {
-                            foreach (var item in DailyDetails.DailyHistory)
+                            foreach (var item in DailyDetails.UsageHistorySummary)
                             {
                                 ServiceSummary Summary = new ServiceSummary();
-                                foreach (var details in item.Usage)
-                                {
-                                    Summary.Value = Convert.ToInt64(details.Value);
-                                    Summary.Unit = details.Unit;
-                                    Summary.ServiceType = details.Source;
+                                //foreach (var details in item)
+                                //{
+                                    Summary.Value = Convert.ToInt64(item.Value);
+                                    Summary.Unit = item.Unit;
+                                    Summary.ServiceType = item.Name;
 
-                                }
+                                //}
                                 //var Day_Sum_Duration = TimeSpan.FromMilliseconds(Convert.ToDouble(item.Timestamp));
                                 //Summary.PeriodInDays = Day_Sum_Duration.TotalDays;
                                 Summary.PeriodInDays = 30;
@@ -2312,7 +2326,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     return Response;
                 }
 
-                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]); ;
+                int FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
 
                 if (number.RegId == FatherRegidInt || access != null)
@@ -2726,6 +2740,114 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 return Response;
             }
         }
+
+
+        public UsageHistorySummaryResponse GetUsageHistorySummary(string planTypes, string MSISDN, int filterId, int regId )
+        {
+
+            UsageHistorySummaryResponse Response = new UsageHistorySummaryResponse();
+            string Email = string.Empty;
+            //if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            //{
+            //    Email = ClientContext.Instance["Email"].Trim();
+            //}
+            //else
+            //{
+            //    Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            //    return Response;
+            //}
+            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            // int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                if (number == null)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Response;
+                }
+                Registration user = db.Registration.FirstOrDefault(p => p.ID == number.RegId);
+                DateTime FromDate = user.DateTime ?? DateTime.Now;
+                DateTime ToDate = DateTime.Now;
+                DateTime FromDateNew = DateTime.Now;
+
+                ResultCode resultCode = new ResultCode();
+                List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
+
+                int FatherRegidInt = regId;
+                var access = db.Access.FirstOrDefault(x => x.RegID == FatherRegidInt && x.BookedNumberID == number.ID);
+                if (user.ID == FatherRegidInt || access != null)
+                {
+                    using (POPlanServices client = new POPlanServices())
+                    {
+                        renewalHistoryList = client.GetSubscriptionActionHistory(MSISDN, user.DateTime ?? DateTime.Now, DateTime.Now, false, false, out resultCode);
+                    }
+                    List<string> planRenewalActionsList = _planRenewalActions.Split(',').ToList();
+                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                    {
+                        renewalHistoryList = renewalHistoryList.Where(p => planRenewalActionsList.Contains(p.Action)).OrderByDescending(p => p.ActionDateTime).ToList();
+                        if (IsOMAN)
+                        {
+                            var firstDayOfMonth = new DateTime(FromDateNew.Year, FromDateNew.Month, 1);
+
+                            FromDate = firstDayOfMonth;
+
+                            ToDate = DateTime.Now;
+                        }
+                        else
+                        {
+
+
+                            if (filterId == (int)FilterIdType.CurrentMonth && renewalHistoryList.Count >= 1)
+                            {
+                                FromDate = renewalHistoryList.FirstOrDefault().ActionDateTime;
+                                ToDate = DateTime.Now;
+                            }
+                            else if (filterId == (int)FilterIdType.LastMonth && renewalHistoryList.Count >= 2)
+                            {
+                                FromDate = renewalHistoryList.Skip(1).FirstOrDefault().ActionDateTime;
+                                ToDate = renewalHistoryList.FirstOrDefault().ActionDateTime;
+                            }
+
+                            else if (filterId == (int)FilterIdType.AllTime)
+                            {
+                                FromDate = user.DateTime ?? DateTime.Now;
+                                ToDate = DateTime.Now;
+                            }
+                            else
+                            {
+                                if (filterId == (int)FilterIdType.LastMonth)
+                                {
+                                    FromDate = DateTime.Now.AddDays(-1);
+                                    ToDate = DateTime.Now.AddDays(-1);
+                                }
+                                else
+                                {
+                                    FromDate = user.DateTime ?? DateTime.Now;
+                                    ToDate = DateTime.Now;
+                                }
+                            }
+                        }
+                    }
+                    int response = 0;
+                    Response = GetAccountHistoryByType(FromDate.ToString(DATE_TIME_FORMAT), ToDate.ToString(DATE_TIME_FORMAT), eEventType.all.ToString(), MSISDN, planTypes, out response);
+
+                    if (Response != null && response == 0)
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    else if (response == 1)
+                        Response.Response = (new ValidationMsg())[ResponseCode.theDifferenceBetweenFromDateAndToDateMoreThan90Day].Result;
+                    else
+                        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                }
+                return Response;
+            }
+        }
+
+
 
     }
 }

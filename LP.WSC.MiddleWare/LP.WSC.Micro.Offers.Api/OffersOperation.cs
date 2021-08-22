@@ -117,7 +117,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                     promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.Select(x => x.PromotionId).FirstOrDefault(), OffersList.Select(x => x.PluginCode).FirstOrDefault(), MSISDN, serviceIds, promotionDetails);
 
-                    if (PromoUsed)
+                    if (!PromoUsed)
                     {
                         if (promotionBenefit.FreePlan != null)
                         {
@@ -148,7 +148,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     PromotionId=OffersList.Select(x => x.PromotionId).FirstOrDefault().ToString() +'_' +OffersList.Select(x => x.PluginCode).FirstOrDefault(),
                                     NavigationKey=OffersList.Select(x=>x.NavigationKey).FirstOrDefault(),
                                     OfferType=OffersList.Select(x=>x.OfferType).FirstOrDefault(),
-                                    Name=promotionBenefit.Name,
+                                    Name="eSim double data",//promotionBenefit.Name,
                                     Unit=null,
                                     Value=0,
                                     IsApplied=SimType?.IsESIM??false,
@@ -162,6 +162,7 @@ namespace LP.WSC.Micro.Offers.Api
                     else
                     {
                         Response.Offers = new List<Offer>();
+                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }
 
 

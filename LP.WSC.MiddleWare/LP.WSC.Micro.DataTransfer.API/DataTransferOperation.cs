@@ -229,7 +229,7 @@ namespace LP.WSC.Micro.DataTransfer.API
                 return Response;
             }
             if (!string.IsNullOrEmpty(MSISDN))
-                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             else
             {
                 if (ClientContext.Instance != null && ClientContext.Instance["BookedNumber"] != null)
@@ -237,12 +237,18 @@ namespace LP.WSC.Micro.DataTransfer.API
                     MSISDN = ClientContext.Instance["BookedNumber"].Trim();
                 }
             }
-
+            if (!string.IsNullOrEmpty(DestinationMSISDN))
+                DestinationMSISDN = CommonUtilites.AddCountryCodeToMSISDN(DestinationMSISDN);
             using (WSCEntities db = new WSCEntities())
             {
                 var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 if (bookedNumber != null)
                 {
+                    if(MSISDN == DestinationMSISDN)
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.SourceAndDestinationSame].Result;
+                        return Response;
+                    }
                     POPlanServices client = new POPlanServices();
                     bool transferPlanBalance = client.TransferPlanBalance(MSISDN, DestinationMSISDN, transferDenominationId, out resultCode);
                     if (transferPlanBalance)
