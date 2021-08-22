@@ -4348,6 +4348,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         SMS_INT_OFF_PEAK = 22,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CallBarring = 23,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -9317,6 +9320,13 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/TransferPlanBalance", ReplyAction="http://tempuri.org/IPlanService/TransferPlanBalanceResponse")]
         System.Threading.Tasks.Task<bool> TransferPlanBalanceAsync(string MSISDN, string transferToMSISDN, int transferDenominationId);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewal", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewalResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAutoRenewalResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CheckAutoRenewal(string msisdn, bool isForInsurance);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewal", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewalResponse")]
+        System.Threading.Tasks.Task<bool> CheckAutoRenewalAsync(string msisdn, bool isForInsurance);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanSharingLimits", ReplyAction="http://tempuri.org/IPlanService/GetPlanSharingLimitsResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanSharingLimitsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
         System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanShareSetting> GetPlanSharingLimits(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType);
@@ -9409,13 +9419,6 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SuspendPlanSharing", ReplyAction="http://tempuri.org/IPlanService/SuspendPlanSharingResponse")]
         System.Threading.Tasks.Task<bool> SuspendPlanSharingAsync(string MSISDN, System.Collections.Generic.List<int> sharedPlanIds);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewal", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewalResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAutoRenewalResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        bool CheckAutoRenewal(string msisdn, bool isForInsurance);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAutoRenewal", ReplyAction="http://tempuri.org/IPlanService/CheckAutoRenewalResponse")]
-        System.Threading.Tasks.Task<bool> CheckAutoRenewalAsync(string msisdn, bool isForInsurance);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -9949,6 +9952,14 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.TransferPlanBalanceAsync(MSISDN, transferToMSISDN, transferDenominationId);
         }
         
+        public bool CheckAutoRenewal(string msisdn, bool isForInsurance) {
+            return base.Channel.CheckAutoRenewal(msisdn, isForInsurance);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CheckAutoRenewalAsync(string msisdn, bool isForInsurance) {
+            return base.Channel.CheckAutoRenewalAsync(msisdn, isForInsurance);
+        }
+        
         public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanShareSetting> GetPlanSharingLimits(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
             return base.Channel.GetPlanSharingLimits(MSISDN, serviceType);
         }
@@ -10051,14 +10062,6 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<bool> SuspendPlanSharingAsync(string MSISDN, System.Collections.Generic.List<int> sharedPlanIds) {
             return base.Channel.SuspendPlanSharingAsync(MSISDN, sharedPlanIds);
-        }
-        
-        public bool CheckAutoRenewal(string msisdn, bool isForInsurance) {
-            return base.Channel.CheckAutoRenewal(msisdn, isForInsurance);
-        }
-        
-        public System.Threading.Tasks.Task<bool> CheckAutoRenewalAsync(string msisdn, bool isForInsurance) {
-            return base.Channel.CheckAutoRenewalAsync(msisdn, isForInsurance);
         }
     }
 }

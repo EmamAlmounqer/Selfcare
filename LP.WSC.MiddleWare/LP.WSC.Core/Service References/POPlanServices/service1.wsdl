@@ -572,6 +572,15 @@
   <wsdl:message name="IPlanService_TransferPlanBalance_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q61="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q61:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAutoRenewal_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAutoRenewal" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAutoRenewal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAutoRenewalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAutoRenewal_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q62="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q62:ResultCode" />
+  </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanSharingLimits_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPlanSharingLimits" />
   </wsdl:message>
@@ -579,7 +588,7 @@
     <wsdl:part name="parameters" element="tns:GetPlanSharingLimitsResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanSharingLimits_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q62="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q62:ResultCode" />
+    <wsdl:part xmlns:q63="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q63:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_CheckAbilityToSharePlanWithConsumers_InputMessage">
     <wsdl:part name="parameters" element="tns:CheckAbilityToSharePlanWithConsumers" />
@@ -588,7 +597,7 @@
     <wsdl:part name="parameters" element="tns:CheckAbilityToSharePlanWithConsumersResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_CheckAbilityToSharePlanWithConsumers_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q63="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q63:ResultCode" />
+    <wsdl:part xmlns:q64="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q64:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanSharingSummary_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPlanSharingSummary" />
@@ -597,7 +606,7 @@
     <wsdl:part name="parameters" element="tns:GetPlanSharingSummaryResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanSharingSummary_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q64="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q64:ResultCode" />
+    <wsdl:part xmlns:q65="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q65:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanSharingSummaryWithEligiblity_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPlanSharingSummaryWithEligiblity" />
@@ -606,7 +615,7 @@
     <wsdl:part name="parameters" element="tns:GetPlanSharingSummaryWithEligiblityResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanSharingSummaryWithEligiblity_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q65="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q65:ResultCode" />
+    <wsdl:part xmlns:q66="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q66:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_AssignPlanSharings_InputMessage">
     <wsdl:part name="parameters" element="tns:AssignPlanSharings" />
@@ -615,7 +624,7 @@
     <wsdl:part name="parameters" element="tns:AssignPlanSharingsResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_AssignPlanSharings_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q66="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q66:ResultCode" />
+    <wsdl:part xmlns:q67="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q67:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_RemovePlanSharings_InputMessage">
     <wsdl:part name="parameters" element="tns:RemovePlanSharings" />
@@ -624,7 +633,7 @@
     <wsdl:part name="parameters" element="tns:RemovePlanSharingsResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_RemovePlanSharings_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q67="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q67:ResultCode" />
+    <wsdl:part xmlns:q68="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q68:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_RemoveAllPlanSharings_InputMessage">
     <wsdl:part name="parameters" element="tns:RemoveAllPlanSharings" />
@@ -633,7 +642,7 @@
     <wsdl:part name="parameters" element="tns:RemoveAllPlanSharingsResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_RemoveAllPlanSharings_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q68="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q68:ResultCode" />
+    <wsdl:part xmlns:q69="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q69:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_CheckAbilityToSharePlan_InputMessage">
     <wsdl:part name="parameters" element="tns:CheckAbilityToSharePlan" />
@@ -642,7 +651,7 @@
     <wsdl:part name="parameters" element="tns:CheckAbilityToSharePlanResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_CheckAbilityToSharePlan_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q69="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q69:ResultCode" />
+    <wsdl:part xmlns:q70="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q70:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanSharingSummaryForConsumers_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPlanSharingSummaryForConsumers" />
@@ -651,7 +660,7 @@
     <wsdl:part name="parameters" element="tns:GetPlanSharingSummaryForConsumersResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanSharingSummaryForConsumers_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q70="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q70:ResultCode" />
+    <wsdl:part xmlns:q71="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q71:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetConsumerDetails_InputMessage">
     <wsdl:part name="parameters" element="tns:GetConsumerDetails" />
@@ -660,7 +669,7 @@
     <wsdl:part name="parameters" element="tns:GetConsumerDetailsResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetConsumerDetails_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q71="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q71:ResultCode" />
+    <wsdl:part xmlns:q72="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q72:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanSharingStatus_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPlanSharingStatus" />
@@ -669,7 +678,7 @@
     <wsdl:part name="parameters" element="tns:GetPlanSharingStatusResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanSharingStatus_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q72="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q72:ResultCode" />
+    <wsdl:part xmlns:q73="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q73:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetSharerStatus_InputMessage">
     <wsdl:part name="parameters" element="tns:GetSharerStatus" />
@@ -678,7 +687,7 @@
     <wsdl:part name="parameters" element="tns:GetSharerStatusResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetSharerStatus_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q73="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q73:ResultCode" />
+    <wsdl:part xmlns:q74="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q74:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_SuspendPlanSharing_InputMessage">
     <wsdl:part name="parameters" element="tns:SuspendPlanSharing" />
@@ -687,15 +696,6 @@
     <wsdl:part name="parameters" element="tns:SuspendPlanSharingResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_SuspendPlanSharing_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q74="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q74:ResultCode" />
-  </wsdl:message>
-  <wsdl:message name="IPlanService_CheckAutoRenewal_InputMessage">
-    <wsdl:part name="parameters" element="tns:CheckAutoRenewal" />
-  </wsdl:message>
-  <wsdl:message name="IPlanService_CheckAutoRenewal_OutputMessage">
-    <wsdl:part name="parameters" element="tns:CheckAutoRenewalResponse" />
-  </wsdl:message>
-  <wsdl:message name="IPlanService_CheckAutoRenewal_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q75="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q75:ResultCode" />
   </wsdl:message>
   <wsdl:portType name="IPlanService">
@@ -1010,6 +1010,11 @@
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/TransferPlanBalanceResponse" message="tns:IPlanService_TransferPlanBalance_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/TransferPlanBalanceResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_TransferPlanBalance_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
+    <wsdl:operation name="CheckAutoRenewal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CheckAutoRenewal" message="tns:IPlanService_CheckAutoRenewal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CheckAutoRenewalResponse" message="tns:IPlanService_CheckAutoRenewal_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CheckAutoRenewalResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CheckAutoRenewal_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
     <wsdl:operation name="GetPlanSharingLimits">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingLimits" message="tns:IPlanService_GetPlanSharingLimits_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPlanSharingLimitsResponse" message="tns:IPlanService_GetPlanSharingLimits_OutputMessage" />
@@ -1074,11 +1079,6 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/SuspendPlanSharing" message="tns:IPlanService_SuspendPlanSharing_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/SuspendPlanSharingResponse" message="tns:IPlanService_SuspendPlanSharing_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/SuspendPlanSharingResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_SuspendPlanSharing_ResultCodeFault_FaultMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="CheckAutoRenewal">
-      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CheckAutoRenewal" message="tns:IPlanService_CheckAutoRenewal_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CheckAutoRenewalResponse" message="tns:IPlanService_CheckAutoRenewal_OutputMessage" />
-      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CheckAutoRenewalResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CheckAutoRenewal_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -1828,6 +1828,18 @@
         <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
+    <wsdl:operation name="CheckAutoRenewal">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CheckAutoRenewal" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
     <wsdl:operation name="GetPlanSharingLimits">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPlanSharingLimits" style="document" />
       <wsdl:input>
@@ -1974,18 +1986,6 @@
     </wsdl:operation>
     <wsdl:operation name="SuspendPlanSharing">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/SuspendPlanSharing" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-      <wsdl:fault name="ResultCodeFault">
-        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
-      </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="CheckAutoRenewal">
-      <soap12:operation soapAction="http://tempuri.org/IPlanService/CheckAutoRenewal" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

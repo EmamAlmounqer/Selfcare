@@ -89,6 +89,7 @@ namespace PaymentSolvingTool
             public string ReasonOfSuccessPayment { get; set; }
             public string ResierveForAnoutherCustomer { get; set; }
             public string Fixe { get; set; }
+            public string RefundResponse { get; set; }
 
 
 
@@ -117,11 +118,12 @@ namespace PaymentSolvingTool
                 PaymentDetail.ReasonOfSuccessPayment = dt.Rows[i]["Reason Of Success Payment"].ToString();
                 PaymentDetail.ResierveForAnoutherCustomer = dt.Rows[i]["Resierve For Anouther Customer"].ToString();
                 PaymentDetail.Fixe = dt.Rows[i]["Fixe?"].ToString();
+                PaymentDetail.RefundResponse = dt.Rows[i]["Refund Response"].ToString();
                 CounterRegord++;
 
 
 
-                //PaymentList.Add(PaymentDetail);
+                PaymentList.Add(PaymentDetail);
 
                 WSCEntities db = new WSCEntities();
 
@@ -129,28 +131,21 @@ namespace PaymentSolvingTool
 
 
                 ServicePayment SPayment = db.ServicePayment.FirstOrDefault(y => y.PaymentTransactionId == PaymentDetail.PaymentTransactionId);
-                if (!(PaymentDetail.NumberStatus == "Initial"))
+                if (!(PaymentDetail.NumberStatus == "Initial" ) && string.IsNullOrEmpty(PaymentDetail.Fixe))
                 {
                     if (SPayment != null && (SPayment.IsConfirmed == null || SPayment.IsConfirmed == false) && SPayment.IsServiceDelivered == false)
                     {
                         //Refund tha Payment 
-                        var PaymentRefund = paymentgateway.RefundByCreditCard(SPayment.PaymentTransactionId ?? 0, true);
+                        var PaymentRefund = paymentgateway.RefundPayment(SPayment.PaymentTransactionId ?? 0, PaymentDetail.Amount, "Duplicate payment", "SupportTool");
 
                         ///--------------------------
-                        dataGridView1.DataSource = dt;
-                        var row = dataGridView1.Rows[i];
-                        if (PaymentRefund.response.IsSuccess)
-                        {
-                            row.Cells[14].Value = "Success";
+                        //dataGridView1.DataSource = dt;
+                        //var row = dataGridView1.Rows[CounterRegord-1];
 
-                            x.Cells[CounterRegord, 15] = "Success";
-                        }
-                        else
-                        {
-                            row.Cells[14].Value = PaymentRefund.response.ErrorMessage;
+                        //row.Cells[15].Value = PaymentRefund.Ncerrorplus;
 
-                            x.Cells[CounterRegord, 15] = PaymentRefund.response.ErrorMessage;
-                        }
+                        x.Cells[CounterRegord, 16] = PaymentRefund.Ncerrorplus;
+
 
 
 

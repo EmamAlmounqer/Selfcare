@@ -82,7 +82,7 @@ namespace LP.WSC.Micro.WebComplaints.API
             VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == MSISDN && p.Code == OTP && p.Status == 1);
             if (ExistVerification != null || OTP == TestOTP)
             {
-                if ((ExistVerification!=null && ExistVerification.ExpiryDate > DateTime.Now )||(AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
+                if ((ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now) || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
                 {
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Results;
@@ -111,10 +111,10 @@ namespace LP.WSC.Micro.WebComplaints.API
             VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == PhoneNo && p.Code == OTP && p.Status == 1);
             if (ExistVerification != null || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
             {
-                if (ExistVerification.ExpiryDate > DateTime.Now || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
+                if (((ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now) || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP)))
                 {
                     //--------------Check If the number is Virgin Or FRINDI-------------------------------------------------------------------------------/
-                    subscriptionType=string.Empty;
+                    subscriptionType = string.Empty;
                     string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(PhoneNo, out subscriptionType);
                     if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                     {
@@ -122,16 +122,16 @@ namespace LP.WSC.Micro.WebComplaints.API
                         if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                         {
 
-                            
+
                             ContactPhone = PhoneNo;
                             PhoneNo = DummyPhoneNumberForFrindiNumbers;
-                            Summary = "Summary" + " " + ":" + " "+ Summary + ","+" " + "Description" +" "+ ":" +" " + Description + "," +" "+ "ContactPhone" +" " +":" +" " + ContactPhone;
+                            Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description + "," + " " + "ContactPhone" + " " + ":" + " " + ContactPhone;
 
                         }
                         else
                         {
 
-                            Summary = "Summary" +" "+ ":"+" " + Summary + "," +" "+ "Description" +" "+ ":"+" " + Description;
+                            Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description;
                         }
                     }
                     else
@@ -161,8 +161,13 @@ namespace LP.WSC.Micro.WebComplaints.API
 
                     if (AddTicket.ErrorCode == "0")
                     {
-                        ExistVerification.Status = 0;
-                        db.SaveChanges();
+                        if (ExistVerification != null)
+                        {
+                            ExistVerification.Status = 0;
+                            db.SaveChanges();
+                        }
+
+
                         Results.TicketId = AddTicket.ResultValue;
                         Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return Results;
