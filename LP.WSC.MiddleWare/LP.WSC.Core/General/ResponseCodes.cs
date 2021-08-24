@@ -2666,6 +2666,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7214")]
         youDonthavependingRequest,
 
+        [Description("Your Plan Should Be Selected")]
+        [WSCEnumAttribute("-7222")]
+        YourPlanShouldBeSelected,
+
     }
 
     public class ValidationMsg

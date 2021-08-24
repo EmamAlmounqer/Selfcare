@@ -132,20 +132,40 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.VanityLevelId = number.VanityLevels.VanityID /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId*/;
                         if (registration.ID == number.RegId)
                         {
-                            numberwithfamilyDetails.Name = number.TagName;
-                            if (number.TagName == null)
+                            // get the tage Name from the CustomerAgeRange Table 
+                            CustomerAgeRange customerAgeRange = db.CustomerAgeRange.FirstOrDefault(x => x.MainRegId == regID && x.BookedNumberId == number.ID);
+                            if (customerAgeRange != null && customerAgeRange.TagName != null)
                             {
-                                bool IFTgeNameForChild = db.Access.Any(x => x.BookedNumberID == number.ID && x.TagName != null && x.AccessTypeID == 1);
-                                if (IFTgeNameForChild)
+                                numberwithfamilyDetails.Name = customerAgeRange.TagName;
+                            }
+                            else
+                            {
+
+
+                                numberwithfamilyDetails.Name = number.TagName;
+                                if (number.TagName == null)
                                 {
-                                    var TgeNameForChild = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1).TagName;
-                                    numberwithfamilyDetails.Name = TgeNameForChild;
+                                    bool IFTgeNameForChild = db.Access.Any(x => x.BookedNumberID == number.ID && x.TagName != null && x.AccessTypeID == 1);
+                                    if (IFTgeNameForChild)
+                                    {
+                                        var TgeNameForChild = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID && x.AccessTypeID == 1).TagName;
+                                        numberwithfamilyDetails.Name = TgeNameForChild;
+                                    }
                                 }
                             }
                         }
                         else
                         {
-                            numberwithfamilyDetails.Name = accessForAll.TagName;
+                            CustomerAgeRange customerAgeRange = db.CustomerAgeRange.FirstOrDefault(x => x.MainRegId == regID && x.BookedNumberId == number.ID);
+                            if (customerAgeRange != null && customerAgeRange.TagName != null)
+                            {
+                                numberwithfamilyDetails.Name = customerAgeRange.TagName;
+                            }
+                            else
+                            {
+                                numberwithfamilyDetails.Name = accessForAll.TagName;
+                            }
+
                         }
                         if (number.SimReplacement != null && number.SimReplacement.IsActivated == false) numberwithfamilyDetails.RunningReplacementOperation = number.SimReplacement.ReplacementOperation;
                         else numberwithfamilyDetails.RunningReplacementOperation = null;

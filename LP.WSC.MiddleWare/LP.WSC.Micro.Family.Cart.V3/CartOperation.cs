@@ -47,9 +47,9 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         }
                         using (POPlanServices client1 = new POPlanServices())
                         {
-                            if(oCustomerAgeRange.Booked_Numbers!=null && oCustomerAgeRange.Booked_Numbers.ReservationStatus==(int)ReservationType.commit)
+                            if (oCustomerAgeRange.Booked_Numbers != null && oCustomerAgeRange.Booked_Numbers.ReservationStatus == (int)ReservationType.commit)
                             {
-                                planCost =0;
+                                planCost = 0;
                                 foreach (var Simplan in details)
                                 {
                                     Simplan.PlanPrice = planCost;
@@ -68,13 +68,13 @@ namespace LP.WSC.Micro.Family.Cart.V3
 
                                 }
                             }
-                            
+
                         }
                     }
 
 
 
-                   
+
 
                     if (details == null)
                     {
@@ -184,6 +184,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             bool IsMain = true;
                             ESimDetails SimDetails = _EismDetails.FirstOrDefault(x => x.BookedNumberID == number.ID && x.IsValid == true);
                             ServicePayment payment = number.ServicePayment;
+                            if (payment == null && (number.ServicePaymentId != null && number.ServicePaymentId != 0))
+                                payment = db.ServicePayment.FirstOrDefault(x => x.ID == number.ServicePaymentId);
                             DeliveryRequest deliveryDetail = deliveryDetails.FirstOrDefault(x => x.ID == number.DeliveryRequestId);
                             FamilyBookedNumber BookedNumber = new FamilyBookedNumber();
                             BookedNumber.MSISDN = number.BookedNumber;

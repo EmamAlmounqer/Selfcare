@@ -185,7 +185,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                                 }
                             };
-
+                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             }
                             else
                             {

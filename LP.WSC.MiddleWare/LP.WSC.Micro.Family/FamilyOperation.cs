@@ -653,7 +653,14 @@ namespace LP.WSC.Micro.Family
                                     client.UpdateDeviceAsync(new Core.TraccarProxy.Device { uniqueId = bookedNumberId.DeviceIdentifier, name = TagName });
                                 }
                             }
+                            //check CustomerAgeRange Table and update 
+                            CustomerAgeRange customerAgeRange = db.CustomerAgeRange.FirstOrDefault(x => x.MainRegId == FatherRegidInt && x.BookedNumberId == bookedNumberId.ID);
+                            if (customerAgeRange != null)
+                            {
+                                customerAgeRange.TagName = TagName;
+                            }
                             bookedNumberId.TagName = TagName;
+
                             db.SaveChanges();
                             result.Response = validationMsg[ResponseCode.Success].Result;
                         }
@@ -669,6 +676,12 @@ namespace LP.WSC.Micro.Family
                             var assesRecord = bookedNumberId.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberId.ID && x.RegID == FatherRegidInt);//if for the child the tage name save in the Accessmo on the booked number table
                             if (assesRecord != null)
                             {
+                                CustomerAgeRange customerAgeRange = db.CustomerAgeRange.FirstOrDefault(x => x.MainRegId == FatherRegidInt && x.BookedNumberId == bookedNumberId.ID);
+                                if (customerAgeRange != null)
+                                {
+                                    customerAgeRange.TagName = TagName;
+                                }
+                                bookedNumberId.TagName = TagName;
                                 assesRecord.TagName = TagName;
                                 db.SaveChanges();
                                 result.Response = validationMsg[ResponseCode.Success].Result;
@@ -1681,7 +1694,15 @@ namespace LP.WSC.Micro.Family
                                 db.UserSelectedPlan.Remove(oPlanDetails);
                                 if (PendingCustomer.Booked_Numbers != null)
                                     db.Booked_Numbers.Remove(PendingCustomer.Booked_Numbers);
+
+                                ESimDetails esimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingCustomer.SubRegId && x.IsValid == true && x.BookedNumberID == null);
+                                if (esimDetails != null)
+                                {
+                                    esimDetails.IsValid = false;
+                                }
                                 db.CustomerAgeRange.Remove(PendingCustomer);
+
+
                             }
                             else
                             {
@@ -1692,7 +1713,15 @@ namespace LP.WSC.Micro.Family
                                     if (PendingCustomer.Booked_Numbers != null)
                                         db.Booked_Numbers.Remove(PendingCustomer.Booked_Numbers);
 
+                                    ESimDetails esimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingCustomer.SubRegId && x.IsValid == true && x.BookedNumberID == PendingCustomer.BookedNumberId);
+                                    if (esimDetails != null)
+                                    {
+                                        esimDetails.IsValid = false;
+                                    }
+
                                     db.CustomerAgeRange.Remove(PendingCustomer);
+
+
                                 }
                                 else
                                 {
@@ -1717,13 +1746,19 @@ namespace LP.WSC.Micro.Family
                                 if (AddOns != null)
                                 {
                                     UserSelectedAddOnsDetails AddOnsDetails = db.UserSelectedAddOnsDetails.FirstOrDefault(x => x.UserSelectedAddOnID == AddOns.ID);
-                                    if(AddOnsDetails!=null)
+                                    if (AddOnsDetails != null)
                                     {
                                         db.UserSelectedAddOnsDetails.Remove(AddOnsDetails);
                                     }
                                     db.UserSelectedAddOns.Remove(AddOns);
                                 }
-                                   
+
+                                // check if the customer select Esim 
+                                ESimDetails esimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingCustomer.SubRegId && x.IsValid == true);
+                                if (esimDetails != null)
+                                {
+                                    esimDetails.IsValid = false;
+                                }
 
                                 if (PendingCustomer.Booked_Numbers != null)
                                     db.Booked_Numbers.Remove(PendingCustomer.Booked_Numbers);
