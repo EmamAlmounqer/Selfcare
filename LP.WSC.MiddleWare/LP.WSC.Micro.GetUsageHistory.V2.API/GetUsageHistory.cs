@@ -85,7 +85,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                 }
                 return DataHistory;
             }
-            return null;
+            return null; 
         }
 
 
