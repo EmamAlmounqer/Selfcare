@@ -9,12 +9,12 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
-      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
-      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
+      <xsd:import namespace="http://tempuri.org/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPlanService_Subscribe_InputMessage">
@@ -698,6 +698,24 @@
   <wsdl:message name="IPlanService_SuspendPlanSharing_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q75="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q75:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_GetCustomerSubscriptionInfoSREOnly_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerSubscriptionInfoSREOnly" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetCustomerSubscriptionInfoSREOnly_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerSubscriptionInfoSREOnlyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetCustomerSubscriptionInfoSREOnly_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q76="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q76:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetConsumerDetailsSREOnly_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetConsumerDetailsSREOnly" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetConsumerDetailsSREOnly_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetConsumerDetailsSREOnlyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetConsumerDetailsSREOnly_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q77="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q77:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -1079,6 +1097,16 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/SuspendPlanSharing" message="tns:IPlanService_SuspendPlanSharing_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/SuspendPlanSharingResponse" message="tns:IPlanService_SuspendPlanSharing_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/SuspendPlanSharingResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_SuspendPlanSharing_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerSubscriptionInfoSREOnly">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoSREOnly" message="tns:IPlanService_GetCustomerSubscriptionInfoSREOnly_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoSREOnlyResponse" message="tns:IPlanService_GetCustomerSubscriptionInfoSREOnly_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoSREOnlyResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetCustomerSubscriptionInfoSREOnly_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetConsumerDetailsSREOnly">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnly" message="tns:IPlanService_GetConsumerDetailsSREOnly_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnlyResponse" message="tns:IPlanService_GetConsumerDetailsSREOnly_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnlyResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetConsumerDetailsSREOnly_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -1986,6 +2014,30 @@
     </wsdl:operation>
     <wsdl:operation name="SuspendPlanSharing">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/SuspendPlanSharing" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerSubscriptionInfoSREOnly">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoSREOnly" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetConsumerDetailsSREOnly">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnly" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

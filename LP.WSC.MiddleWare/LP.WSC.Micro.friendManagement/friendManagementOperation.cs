@@ -364,7 +364,7 @@ namespace LP.WSC.Micro.friendManagement
                 bool HaveBookedNumber = CheckFriendHaveBookedNumber(FriendMSISDN, regid);
                 if (HaveBookedNumber)
                 {
-                    GenerateOTP(MSISDN);
+                    GenerateOTP(MSISDN, FriendMSISDN);
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;
                 }
@@ -396,7 +396,7 @@ namespace LP.WSC.Micro.friendManagement
             }
             return HaveBookedNumber;
         }
-        public string GenerateOTP(string MSISDN)
+        public string GenerateOTP(string MSISDN , string FriendMSISDN)
         {
             string verficationCode = string.Empty;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
@@ -430,6 +430,7 @@ namespace LP.WSC.Micro.friendManagement
             string Url = deepLinkingGeneration.GetDeepLinking("profile", "Friend OTP", param);
             HttpClientContext.Add("URl_VerificationCode_DP", Url);
             HttpClientContext.Add("VerficationCode", verficationCode);
+            HttpClientContext.Add("FriendMSISD", FriendMSISDN);
             HttpClientContext.Add("uniqueDeviceId", MSISDN);
             #endregion ---------Generate Deeplink & Notification Parameters----------
             return verficationCode;

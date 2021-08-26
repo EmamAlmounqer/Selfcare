@@ -1327,8 +1327,8 @@ namespace LP.WSC.Micro.Family
                                 //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccount, in Register API , Email=" + NewEmail, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
                                 //    throw new ApplicationException();
                                 //}
-
-                                UpdateNewEmailResponse UdateEmail = CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest() { contactid = bookedNumberDetails.Registration.CustomerID, accountno = bookedNumberDetails.CRMAccountID, oldemail = bookedNumberDetails.Email, newemail = NewEmail, Action_Level = (int)Action_Level.Account });
+                                var CustomerID = db.Registration.FirstOrDefault(x => x.ID == MainAccountRegId).CustomerID;
+                                UpdateNewEmailResponse UdateEmail = CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest() { contactid = CustomerID, accountno = bookedNumberDetails.CRMAccountID, oldemail = bookedNumberDetails.Email, newemail = NewEmail, Action_Level = (int)Action_Level.Account });
                                 if (UdateEmail.StatusCode != (int)CRMEnums.CRM_Response.Success /*|| UdateEmail.Data == null || string.IsNullOrEmpty(UdateEmail.Data.ContactId)*/)
                                 {
                                     LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation, in RegisterByMSISDN API , Email=" + bookedNumberDetails.Email, "ErrorCode: " + UdateEmail.StatusCode + " message: " + UdateEmail.Status, UdateEmail.Data);
@@ -1368,7 +1368,7 @@ namespace LP.WSC.Micro.Family
                         else
                         {
                             Registration MainAccountDetails = db.Registration.FirstOrDefault(x => x.Email == NewEmail && x.ID == MainAccountRegId);
-                            Registration SubAccountDetails = bookedNumberDetails.Registration;
+                            Registration SubAccountDetails = db.Registration.FirstOrDefault(x => x.ID == bookedNumberDetails.RegId);
 
                             //------------------------Delete the Sub Account Registration Record ----------------------------------
                             SubAccountDetails.Email = string.Empty;
@@ -1401,7 +1401,7 @@ namespace LP.WSC.Micro.Family
 
                                 //bookedNumberDetails.CRMAccountID = AddAccounts.Data.AccountNo;
 
-                                UpdateNewEmailResponse UdateEmail = CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest() { contactid = bookedNumberDetails.Registration.CustomerID, accountno = bookedNumberDetails.CRMAccountID, oldemail = bookedNumberDetails.Email, newemail = NewEmail, Action_Level = (int)Action_Level.Account });
+                                UpdateNewEmailResponse UdateEmail = CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest() { contactid = SubAccountDetails.CustomerID, accountno = bookedNumberDetails.CRMAccountID, oldemail = bookedNumberDetails.Email, newemail = NewEmail, Action_Level = (int)Action_Level.Account });
                                 if (UdateEmail.StatusCode != (int)CRMEnums.CRM_Response.Success /*|| UdateEmail.Data == null || string.IsNullOrEmpty(UdateEmail.Data.ContactId)*/)
                                 {
                                     LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation, in RegisterByMSISDN API , Email=" + bookedNumberDetails.Email, "ErrorCode: " + UdateEmail.StatusCode + " message: " + UdateEmail.Status, UdateEmail.Data);

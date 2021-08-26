@@ -4277,6 +4277,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         DoublePlanCVMPromotion = 13,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SharedPlan = 14,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -9419,6 +9422,21 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SuspendPlanSharing", ReplyAction="http://tempuri.org/IPlanService/SuspendPlanSharingResponse")]
         System.Threading.Tasks.Task<bool> SuspendPlanSharingAsync(string MSISDN, System.Collections.Generic.List<int> sharedPlanIds);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoSREOnly", ReplyAction="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoSREOnlyResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoSREOnlyResultCodeFault" +
+            "", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.CustomerSubscriptionInfo GetCustomerSubscriptionInfoSREOnly(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoSREOnly", ReplyAction="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoSREOnlyResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.CustomerSubscriptionInfo> GetCustomerSubscriptionInfoSREOnlyAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnly", ReplyAction="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnlyResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnlyResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.SharedPlanDetails GetConsumerDetailsSREOnly(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnly", ReplyAction="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnlyResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SharedPlanDetails> GetConsumerDetailsSREOnlyAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -10062,6 +10080,22 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<bool> SuspendPlanSharingAsync(string MSISDN, System.Collections.Generic.List<int> sharedPlanIds) {
             return base.Channel.SuspendPlanSharingAsync(MSISDN, sharedPlanIds);
+        }
+        
+        public LP.WSC.Core.POPlanServices.CustomerSubscriptionInfo GetCustomerSubscriptionInfoSREOnly(string MSISDN) {
+            return base.Channel.GetCustomerSubscriptionInfoSREOnly(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.CustomerSubscriptionInfo> GetCustomerSubscriptionInfoSREOnlyAsync(string MSISDN) {
+            return base.Channel.GetCustomerSubscriptionInfoSREOnlyAsync(MSISDN);
+        }
+        
+        public LP.WSC.Core.POPlanServices.SharedPlanDetails GetConsumerDetailsSREOnly(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+            return base.Channel.GetConsumerDetailsSREOnly(MSISDN, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SharedPlanDetails> GetConsumerDetailsSREOnlyAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
+            return base.Channel.GetConsumerDetailsSREOnlyAsync(MSISDN, serviceType);
         }
     }
 }
