@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.4.1.38/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" />
-  <xs:import schemaLocation="http://10.4.1.38/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.ProductSelector" />
+  <xs:import schemaLocation="http://10.4.1.20/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" />
+  <xs:import schemaLocation="http://10.4.1.20/Virgin.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.ProductSelector" />
   <xs:element name="GetActiveProducts">
     <xs:complexType>
       <xs:sequence />
@@ -267,6 +267,32 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" minOccurs="0" name="GetProductFeaturesTreeResult" nillable="true" type="q25:ArrayOfFeature" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetServiceChargingTypes">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetServiceChargingTypesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" minOccurs="0" name="GetServiceChargingTypesResult" nillable="true" type="q26:ArrayOfServiceChargingType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTransferDenominiations">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="productCode" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetTransferDenominiationsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataModels" minOccurs="0" name="GetTransferDenominiationsResult" nillable="true" type="q27:ArrayOfTransferDenominiation" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

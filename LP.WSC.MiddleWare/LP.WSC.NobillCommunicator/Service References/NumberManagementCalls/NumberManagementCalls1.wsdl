@@ -68,6 +68,12 @@
   <wsdl:message name="INumberManagementCalls_SearchNumbersWithVanityPages_OutputMessage">
     <wsdl:part name="parameters" element="tns:SearchNumbersWithVanityPagesResponse" />
   </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_UpdateNumberToWrongStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateNumberToWrongStatus" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_UpdateNumberToWrongStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateNumberToWrongStatusResponse" />
+  </wsdl:message>
   <wsdl:portType name="INumberManagementCalls">
     <wsdl:operation name="ReserveSpecialNumber">
       <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/ReserveSpecialNumber" message="tns:INumberManagementCalls_ReserveSpecialNumber_InputMessage" />
@@ -108,6 +114,10 @@
     <wsdl:operation name="SearchNumbersWithVanityPages">
       <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/SearchNumbersWithVanityPages" message="tns:INumberManagementCalls_SearchNumbersWithVanityPages_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/INumberManagementCalls/SearchNumbersWithVanityPagesResponse" message="tns:INumberManagementCalls_SearchNumbersWithVanityPages_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateNumberToWrongStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/UpdateNumberToWrongStatus" message="tns:INumberManagementCalls_UpdateNumberToWrongStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/INumberManagementCalls/UpdateNumberToWrongStatusResponse" message="tns:INumberManagementCalls_UpdateNumberToWrongStatus_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_INumberManagementCalls" type="tns:INumberManagementCalls">
@@ -195,6 +205,15 @@
     </wsdl:operation>
     <wsdl:operation name="SearchNumbersWithVanityPages">
       <soap:operation soapAction="http://tempuri.org/INumberManagementCalls/SearchNumbersWithVanityPages" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateNumberToWrongStatus">
+      <soap:operation soapAction="http://tempuri.org/INumberManagementCalls/UpdateNumberToWrongStatus" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

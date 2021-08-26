@@ -400,6 +400,12 @@ namespace LP.WSC.NobillCommunicator.NumberManagementCalls {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/SearchNumbersWithVanityPages", ReplyAction="http://tempuri.org/INumberManagementCalls/SearchNumbersWithVanityPagesResponse")]
         System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.Response> SearchNumbersWithVanityPagesAsync(string pattern, LP.WSC.NobillCommunicator.NumberManagementCalls.VanityLevelRequest[] lstVanityLevels);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/UpdateNumberToWrongStatus", ReplyAction="http://tempuri.org/INumberManagementCalls/UpdateNumberToWrongStatusResponse")]
+        int UpdateNumberToWrongStatus(string number);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/UpdateNumberToWrongStatus", ReplyAction="http://tempuri.org/INumberManagementCalls/UpdateNumberToWrongStatusResponse")]
+        System.Threading.Tasks.Task<int> UpdateNumberToWrongStatusAsync(string number);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -507,6 +513,14 @@ namespace LP.WSC.NobillCommunicator.NumberManagementCalls {
         
         public System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.Response> SearchNumbersWithVanityPagesAsync(string pattern, LP.WSC.NobillCommunicator.NumberManagementCalls.VanityLevelRequest[] lstVanityLevels) {
             return base.Channel.SearchNumbersWithVanityPagesAsync(pattern, lstVanityLevels);
+        }
+        
+        public int UpdateNumberToWrongStatus(string number) {
+            return base.Channel.UpdateNumberToWrongStatus(number);
+        }
+        
+        public System.Threading.Tasks.Task<int> UpdateNumberToWrongStatusAsync(string number) {
+            return base.Channel.UpdateNumberToWrongStatusAsync(number);
         }
     }
 }

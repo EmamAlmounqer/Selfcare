@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="hTiFwXU7zK7f2XQ1xcNls+7/8IU=">
+<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="HVBb/Hz8CfuYCW1HPOC/bfl2dAc1LEDwBjK1Ns85PNo=">
   <bindingConfigurations>
-    <bindingConfiguration bindingType="basicHttpBinding" name="BasicHttpBinding_INumberManagementCalls">
+    <bindingConfiguration bindingType="basicHttpBinding" name="BasicHttpBinding_INumberManagementCalls1">
       <properties>
         <property path="/name" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>BasicHttpBinding_INumberManagementCalls</serializedValue>
+          <serializedValue>BasicHttpBinding_INumberManagementCalls1</serializedValue>
         </property>
         <property path="/closeTimeout" isComplexType="false" isExplicitlyDefined="true" clrType="System.TimeSpan, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />
@@ -112,7 +112,7 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="BasicHttpBinding_INumberManagementCalls" contract="NumberManagementCalls.INumberManagementCalls" bindingType="basicHttpBinding" address="http://10.4.1.38/Virgin.NumberManagement/NumberManagementCalls.svc" bindingConfiguration="BasicHttpBinding_INumberManagementCalls">
+    <endpoint name="BasicHttpBinding_INumberManagementCalls1" contract="NumberManagementCalls.INumberManagementCalls" bindingType="basicHttpBinding" address="http://10.4.1.38/Virgin.NumberManagement/NumberManagementCalls.svc" bindingConfiguration="BasicHttpBinding_INumberManagementCalls1">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue>http://10.4.1.38/Virgin.NumberManagement/NumberManagementCalls.svc</serializedValue>
@@ -124,7 +124,7 @@
           <serializedValue>basicHttpBinding</serializedValue>
         </property>
         <property path="/bindingConfiguration" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>BasicHttpBinding_INumberManagementCalls</serializedValue>
+          <serializedValue>BasicHttpBinding_INumberManagementCalls1</serializedValue>
         </property>
         <property path="/contract" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue>NumberManagementCalls.INumberManagementCalls</serializedValue>
@@ -187,7 +187,7 @@
           <serializedValue>False</serializedValue>
         </property>
         <property path="/name" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>BasicHttpBinding_INumberManagementCalls</serializedValue>
+          <serializedValue>BasicHttpBinding_INumberManagementCalls1</serializedValue>
         </property>
         <property path="/kind" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />

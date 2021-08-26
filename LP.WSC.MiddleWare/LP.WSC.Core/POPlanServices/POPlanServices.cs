@@ -2106,8 +2106,6 @@ namespace LP.WSC.Core.POPlanServices
             }
             return results;
         }
-
-        
     }
 
 }

@@ -512,5 +512,38 @@ namespace LP.WSC.NobillCommunicator
                 return true;
             }
         }
+
+        public static int CallBarring(string MSISDN, string csName,BarringType barringType,string numberOrGroup)
+        {
+            int result = -1;
+            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            {
+                serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
+                result = serviceInstance.CallBarring(MSISDN, csName, barringType, numberOrGroup);
+            }
+            return result;
+        }
+
+        public static int CallUnBarring(string MSISDN, string csName, BarringType barringType, string numberOrGroup)
+        {
+            int result = -1;
+            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            {
+                serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
+                result = serviceInstance.CallUnBarring(MSISDN, csName, barringType, numberOrGroup);
+            }
+            return result;
+        }
+
+        public static int CallBarringList(string MSISDN, string csName, out BarringGroupsDTO barringGroupsDTO)
+        {
+            int result = -1;
+            using (VMNobillAPIs.NobillCalls serviceInstance = new VMNobillAPIs.NobillCalls())
+            {
+                serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
+                result = serviceInstance.CallBarringList(MSISDN, csName, out barringGroupsDTO);
+            }
+            return result;
+        }
     }
 }
