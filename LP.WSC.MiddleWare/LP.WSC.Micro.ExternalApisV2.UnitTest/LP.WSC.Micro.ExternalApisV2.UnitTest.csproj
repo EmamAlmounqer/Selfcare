@@ -79,10 +79,6 @@
       <Project>{dc8272d5-3ba4-4f39-af6a-9cba8cfad409}</Project>
       <Name>LP.WSC.Micro.DataContact.ExternalApis</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.ExternalApisV2\LP.WSC.Micro.ExternalApisV2.csproj">
-      <Project>{bab3aae2-2f1c-4801-9feb-f79c5ac46362}</Project>
-      <Name>LP.WSC.Micro.ExternalApisV2</Name>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
