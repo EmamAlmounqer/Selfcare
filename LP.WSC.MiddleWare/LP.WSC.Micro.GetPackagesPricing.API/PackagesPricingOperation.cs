@@ -28,7 +28,7 @@ namespace LP.WSC.Micro.GetPackagesPricing.API
             if (!string.IsNullOrEmpty(MSISDN))
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
 
-            Response = PackagesPricingObj.GetPackagesPricing(MSISDN, RegId, isIncludePromotion, out responseCode,);
+            Response = PackagesPricingObj.GetPackagesPricing(MSISDN, RegId, isIncludePromotion, out responseCode);
             if (Response != null)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

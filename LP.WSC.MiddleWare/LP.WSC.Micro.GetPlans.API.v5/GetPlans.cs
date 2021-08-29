@@ -2007,7 +2007,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     packs.PausedRenewal = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.PausedRenewal).FirstOrDefault();
                     packs.Price = 25;
-                    packs.packagestatus = (int)group.OrderBy(p => p.ServiceChargingType).Select(x => x.ServiceStatus).FirstOrDefault();
+                    packs.packagestatus = group.OrderBy(p => p.ServiceChargingType).Select(x => x.ServiceStatus).FirstOrDefault().ToString();
                     packs.ValidityInDays = ((group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault()).Day - (group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.CreationDate).FirstOrDefault().Day));
                     packs.Validity = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault().Year == 9999 ? Validity : group.Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();
                     packs.ExpiryDate = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();

@@ -2142,69 +2142,69 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     }
 
 
-    [Serializable]
-    [DataContract]
-    public class PaymentTransactionsLogs : ReturnResponse
-    {
-        [DataMember]
-        public List<PaymentTransactions> PaymentTransaction { set; get; }
-        [DataMember]
-        public double SpendingAverage { set; get; }
-    }
+    //[Serializable]
+    //[DataContract]
+    //public class PaymentTransactionsLogs : ReturnResponse
+    //{
+    //    [DataMember]
+    //    public List<PaymentTransactions> PaymentTransaction { set; get; }
+    //    [DataMember]
+    //    public double SpendingAverage { set; get; }
+    //}
 
-    [Serializable]
-    [DataContract]
-    public class PaymentTransactions
-    {
-        [DataMember]
-        public string PaymentMethod { set; get; }
-        [DataMember]
-        public double Amount { set; get; }
-        [DataMember]
-        public double VAT { set { } get { return (ServiceType != Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString() && Amount > 0) ? Amount * 0.05 : 0.00; } }
-        [DataMember]
-        public string Datetime { set; get; }
-        [DataMember]
-        public string ServiceType { get; set; }
-        [DataMember]
-        public List<ServiceTypeDetails> ServiceTypeDetails { get; set; }
-        [DataMember]
-        public string TransactionGroupingKey { get; set; }
-    }
+    //[Serializable]
+    //[DataContract]
+    //public class PaymentTransactions
+    //{
+    //    [DataMember]
+    //    public string PaymentMethod { set; get; }
+    //    [DataMember]
+    //    public double Amount { set; get; }
+    //    [DataMember]
+    //    public double VAT { set { } get { return (ServiceType != Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString() && Amount > 0) ? Amount * 0.05 : 0.00; } }
+    //    [DataMember]
+    //    public string Datetime { set; get; }
+    //    [DataMember]
+    //    public string ServiceType { get; set; }
+    //    [DataMember]
+    //    public List<ServiceTypeDetails> ServiceTypeDetails { get; set; }
+    //    [DataMember]
+    //    public string TransactionGroupingKey { get; set; }
+    //}
 
-    [Serializable]
-    [DataContract]
-    public class UsageDailyDetailsPAYG_Response : ReturnResponse
-    {
-        [DataMember]
-        public List<UsageDailyDetailsPAYG> UsageDailyDetailsPAYG { get; set; }
+    //[Serializable]
+    //[DataContract]
+    //public class UsageDailyDetailsPAYG_Response : ReturnResponse
+    //{
+    //    [DataMember]
+    //    public List<UsageDailyDetailsPAYG> UsageDailyDetailsPAYG { get; set; }
 
-    }
+    //}
 
-    [DataContract]
-    public class UsageDailyDetailsPAYG
-    {
-        [DataMember]
-        public string Source { get; set; }
-        [DataMember]
-        public List<DailyDetailsPAYG_Data> Data { get; set; }
+    //[DataContract]
+    //public class UsageDailyDetailsPAYG
+    //{
+    //    [DataMember]
+    //    public string Source { get; set; }
+    //    [DataMember]
+    //    public List<DailyDetailsPAYG_Data> Data { get; set; }
 
-    }
+    //}
 
-    public class DailyDetailsPAYG_Data
-    {
-        [DataMember]
-        public string Timestamp { get; set; }
-        [DataMember]
-        public double Value { get; set; }
-        [DataMember]
-        public string Unit { get; set; }
-        [DataMember]
-        public decimal Cost { get; set; }
-        [DataMember]
-        public string Type { get; set; }
+    //public class DailyDetailsPAYG_Data
+    //{
+    //    [DataMember]
+    //    public string Timestamp { get; set; }
+    //    [DataMember]
+    //    public double Value { get; set; }
+    //    [DataMember]
+    //    public string Unit { get; set; }
+    //    [DataMember]
+    //    public decimal Cost { get; set; }
+    //    [DataMember]
+    //    public string Type { get; set; }
 
-    }
+    //}
 
 
     public class GetInitialCustomersForCertainPeriodResponse : ReturnResponse
