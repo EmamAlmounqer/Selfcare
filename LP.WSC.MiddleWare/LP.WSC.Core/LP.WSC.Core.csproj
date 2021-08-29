@@ -69,7 +69,7 @@
     </Reference>
     <Reference Include="BasicAuthenticationUsingWCF, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>D:\DLL's\BasicAuthenticationUsingWCF.dll</HintPath>
+      <HintPath>..\External\Dlls\BasicAuthenticationUsingWCF.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
@@ -87,8 +87,9 @@
       <HintPath>..\packages\Mandrill.2.2.12.0\lib\net45\Mandrill.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Microsoft.ServiceModel.Web">
-      <HintPath>D:\DLL's\Microsoft.ServiceModel.Web.dll</HintPath>
+    <Reference Include="Microsoft.ServiceModel.Web, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\External\Dlls\Microsoft.ServiceModel.Web.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
@@ -99,9 +100,6 @@
     </Reference>
     <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
       <HintPath>..\packages\RestSharp.106.6.10\lib\net452\RestSharp.dll</HintPath>
-    </Reference>
-    <Reference Include="SocialMediaProxy">
-      <HintPath>..\SocialMediaProxy\SocialMediaProxy\bin\Debug\SocialMediaProxy.dll</HintPath>
     </Reference>
     <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
       <HintPath>..\packages\Swashbuckle.Core.5.6.0\lib\net40\Swashbuckle.Core.dll</HintPath>
@@ -306,6 +304,10 @@
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
       <Name>LP.WSC.NobillCommunicator</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SocialMediaProxy\SocialMediaProxy\SocialMediaProxy.csproj">
+      <Project>{6b1a770d-759e-40a9-9b27-9a8d35dcafc7}</Project>
+      <Name>SocialMediaProxy</Name>
     </ProjectReference>
     <ProjectReference Include="..\WCF.Validation.Engine\WCF.Validation.Engine.csproj">
       <Project>{25d8726d-9174-4c0d-aacb-eb8def8a2789}</Project>
