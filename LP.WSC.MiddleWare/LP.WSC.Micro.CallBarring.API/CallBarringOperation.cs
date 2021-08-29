@@ -10,6 +10,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.NobillCommunicator;
+using System.Diagnostics;
 
 namespace LP.WSC.Micro.CallBarring.API
 {
@@ -179,10 +180,15 @@ namespace LP.WSC.Micro.CallBarring.API
                     ResultCode resultCode;
                     CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
 
+                    foreach (var item in CountriesWithOperators)
+                    {
+                        Debug.WriteLine(item.DialCode + "   " + item.CountryCodeISO3);
+                    }
+
                     string CountryISO3 = string.Empty;
                     foreach (var item in barringGroupsDTO.Countries)
                     {
-                        CountryISO3 = CountriesWithOperators.SingleOrDefault(x => x.DialCode == item.Code).CountryCodeISO3;
+                        CountryISO3 = CountriesWithOperators.FirstOrDefault(x => x.DialCode == item.Code).CountryCodeISO3;
                         blockedCountriesList.Add(CountryISO3);
                     }
 
@@ -348,7 +354,7 @@ namespace LP.WSC.Micro.CallBarring.API
                 string CountryCode = string.Empty;
                 foreach (var item in countriesList)
                 {
-                    CountryCode = CountriesWithOperators.SingleOrDefault(x => x.CountryCodeISO3 == item).DialCode;
+                    CountryCode = CountriesWithOperators.FirstOrDefault(x => x.CountryCodeISO3 == item).DialCode;
                     NobillCustomerDetails.CallBarring(MSISDN, getCsName(MSISDN, regId), BarringType.Country, CountryCode);
                 }
             }
@@ -454,7 +460,7 @@ namespace LP.WSC.Micro.CallBarring.API
                 string CountryCode = string.Empty;
                 foreach (var item in countriesList)
                 {
-                    CountryCode = CountriesWithOperators.SingleOrDefault(x => x.CountryCodeISO3 == item).DialCode;
+                    CountryCode = CountriesWithOperators.FirstOrDefault(x => x.CountryCodeISO3 == item).DialCode;
                     if (action.ToUpper() == "ADD")
                     {
                         NobillCustomerDetails.CallBarring(MSISDN, getCsName(MSISDN, regId), BarringType.Country, CountryCode);
