@@ -874,7 +874,27 @@ town, string userip, string cardno, PaymentItem[] listpaymenttypeItems, string u
             return paymenttransactions;
         }
 
-
+        public PaymentClientResponse RefundPayment(int paymenttransactionid,decimal Amount, string Reason, string UserName )
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.RefundPayment(paymenttransactionid,Amount, Reason, UserName);
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RefundByCreditCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return new PaymentClientResponse();
+            }
+        }
 
 
 

@@ -62,6 +62,8 @@ namespace LP.WSC.Micro.ExternalApis
         private decimal ESIMPrice = Convert.ToDecimal(ConfigurationManager.AppSettings.Get("ESIMPrice"));
         private decimal FamilyESIMPrice = Convert.ToDecimal(ConfigurationManager.AppSettings.Get("FamilyESIMPrice"));
 
+        //private string periodToGetInitialNumbers = System.Configuration.ConfigurationManager.AppSettings["periodToGetInitialNumbers"];
+
 
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
@@ -1230,7 +1232,7 @@ namespace LP.WSC.Micro.ExternalApis
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registrationTbl.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                     if (bookednumber == null)
                     {
-                        var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free);
+                        var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "ExternalApis_GetRandomNumber", null, email);
                         if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                         {
                             if (numberCollection.Numbers[0].Value != null)
@@ -1763,6 +1765,28 @@ namespace LP.WSC.Micro.ExternalApis
             ExpiryreservationDate = ExpiryreservationDate.AddHours(HourS);
             ExpiryreservationDate = ExpiryreservationDate.AddDays(DayS);
             ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
+
+            return ExpiryreservationDate;
+        }
+
+        public DateTime IntervalfunOpposite(string resarvationPeriod)
+        {
+            string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
+            string partOne = splitSpace[0];
+            string partTwo = splitSpace[1];
+            string[] splitColonPartOne = partOne.Split(new Char[] { ':' });
+            int MonthS = int.Parse(splitColonPartOne[0]);
+            int DayS = int.Parse(splitColonPartOne[1]);
+
+            string[] splitColonPartTwo = partTwo.Split(new Char[] { ':' });
+            int HourS = int.Parse(splitColonPartTwo[0]);
+            int MinuteS = int.Parse(splitColonPartTwo[1]);
+
+            DateTime ExpiryreservationDate = DateTime.Now;
+            ExpiryreservationDate = DateTime.Now.AddMinutes(-MinuteS);
+            ExpiryreservationDate = ExpiryreservationDate.AddHours(-HourS);
+            ExpiryreservationDate = ExpiryreservationDate.AddDays(-DayS);
+            ExpiryreservationDate = ExpiryreservationDate.AddMonths(-MonthS);
 
             return ExpiryreservationDate;
         }
@@ -4908,7 +4932,7 @@ namespace LP.WSC.Micro.ExternalApis
                 //if (registrationTbl != null)
                 //{
 
-                var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free);
+                var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "ExternalApis_GetRandomNumberForFamily", null, email);
                 if (numberCollection.Numbers != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                 {
                     if (numberCollection.Numbers[0].Value != null)
@@ -5854,6 +5878,101 @@ namespace LP.WSC.Micro.ExternalApis
             }
             return result;
         }
+
+        public GetInitialCustomersForCertainPeriodResponse GetInitialCustomersForCertainPeriod(DateTime fromDate, DateTime toDate, out int responseCode)
+        {
+            responseCode = 0;
+            GetInitialCustomersForCertainPeriodResponse results = new GetInitialCustomersForCertainPeriodResponse();
+
+            //DateTime period = IntervalfunOpposite(periodToGetInitialNumbers);
+            using (WSCEntities context = new WSCEntities())
+            {
+                results.BookedNumbers = new List<string>();
+                List<Booked_Numbers> Numbers = context.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.initial && x.Email != null && (x.ReservationTime <= toDate && x.ReservationTime >= fromDate)).ToList();
+                if (Numbers.Count > 0)
+                {
+                    results.BookedNumbers.AddRange(Numbers.Select(x => x.BookedNumber));
+                    results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return results;
+
+                }
+                results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return results;
+            }
+        }
+
+
+        public GetCustomerPropertiesResponse GetCustomerProperties(string MSISDN, List<string> properties, out int responseCode)
+        {
+            
+            responseCode = 0;
+            GetCustomerPropertiesResponse results = new GetCustomerPropertiesResponse();
+
+            using (WSCEntities context = new WSCEntities())
+            {
+                Booked_Numbers NumberDetails = context.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                if (NumberDetails != null)
+                {
+                    if (properties.Count > 0)
+                    {
+                        foreach (var propertie in properties)
+                        {
+                            if (propertie.ToLower() == "simtype")
+                            {
+                                ESimDetails SimTypeDetail = context.ESimDetails.FirstOrDefault(x => x.BookedNumberID == NumberDetails.ID && x.IsValid == true);
+                                if (SimTypeDetail != null)
+                                {
+                                    string _value;
+                                    if(SimTypeDetail.IsESIM==true)
+                                    {
+                                        _value = "eSim";
+                                    }
+                                    else
+                                    {
+                                        _value = "Normal";
+                                    }
+                                    results.CustomerProperty = new List<CustomerProperty>()
+                                    {
+                                        new CustomerProperty
+                                        {
+                                            Property=propertie,
+                                            Value=_value
+                                        }
+                                    };
+
+                                }
+                                else
+                                {
+                                    results.CustomerProperty = new List<CustomerProperty>()
+                                    {
+                                        new CustomerProperty
+                                        {
+                                            Property=propertie,
+                                            Value=""
+                                        }
+                                    };
+                                }
+
+                            }
+                        }
+                    }
+                    else
+                    {
+                        responseCode = -1;
+                    }
+                }
+                else
+                {
+                    responseCode = -4;
+                }
+            }
+
+            return results;
+        }
+
+      
+
+
 
 
 

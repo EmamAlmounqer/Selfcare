@@ -347,7 +347,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string ExpiryDate { set; get; }
         [DataMember]
-        public int packagestatus { set; get; }
+        public string packagestatus { set; get; }
         [DataMember]
         public bool PausedRenewal { set; get; }
         [DataMember]

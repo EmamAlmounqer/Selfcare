@@ -16,19 +16,22 @@ using Genesys.Extensions;
 using Genesys.Extras.IO;
 using static LP.WSC.Micro.InAppChat.API.Utilities;
 
-using Genesyslab.Platform.Commons.Connection.Configuration;
-using Genesyslab.Platform.Reporting.Protocols.StatServer;
-using Genesyslab.Platform.Voice.Protocols;
-using Genesyslab.Platform.Commons.Protocols;
 
-using Genesyslab.Platform.ApplicationBlocks.Commons.Protocols;
-using Genesyslab.Platform.ApplicationBlocks.WarmStandby;
 
 namespace LP.WSC.Micro.InAppChat.API.Controllers
 {
     internal class InAppChatOperation : OperationBase
     {
         private static string _ChatBasePath = ConfigurationManager.AppSettings["ChatBasePath"];
+
+        private static string _CheckAgentAvailabilityBasePath = ConfigurationManager.AppSettings["CheckAgentAvailabilityBasePath"];
+        private static string _genesys_Param_name = ConfigurationManager.AppSettings["genesys_Param_name"];
+        private static string _genesys_Param_aqt = ConfigurationManager.AppSettings["genesys_Param_aqt"];
+        private static string _genesys_Param_tenant = ConfigurationManager.AppSettings["genesys_Param_tenant"];
+        private static decimal _WaitingTimeInSeconds = Convert.ToDecimal(ConfigurationManager.AppSettings["WaitingTimeInSeconds"]);
+
+
+
         private static string _RefreshChatAPIURL = ConfigurationManager.AppSettings["RefreshChatAPIURL"];
         private static string _DeleteSessionAPIURL = ConfigurationManager.AppSettings["DeleteSessionAPIURL"];
         private static string _CacheHost = ConfigurationManager.AppSettings["CacheHost"];
@@ -75,164 +78,28 @@ namespace LP.WSC.Micro.InAppChat.API.Controllers
                     }
 
 
-                    if (emailAddress == "test266@mailinator.com")
+                    // Check Agent Availability
+                    ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
+                    var requestAgentAvailabilityResult = new RequestAgentAvailabilityResponse();
+                    var requsetAgentAvailabilityClient = new RestClient(_CheckAgentAvailabilityBasePath);
+                    var requsetAgentAvailabilityRequest = new RestRequest(Method.GET);
+                    requsetAgentAvailabilityRequest.AddHeader("Content-Type", "application/x-www-form-urlencoded");
+
+                    requsetAgentAvailabilityRequest.AddParameter("name", _genesys_Param_name);
+                    requsetAgentAvailabilityRequest.AddParameter("aqt", _genesys_Param_aqt);
+                    requsetAgentAvailabilityRequest.AddParameter("tenant", _genesys_Param_tenant);
+
+                    IRestResponse requsetAgentAvailabilityResponse = requsetAgentAvailabilityClient.Execute(requsetAgentAvailabilityRequest);
+                    if (requsetAgentAvailabilityResponse.IsSuccessful)
                     {
-                        AsyncCallback CallBack = null;
-                        //try
-                        //{
-                        //var Protocol = new Genesyslab.Platform.Voice.Protocols.TServerProtocol(
-                        //   new Endpoint("T-Server", TServerHost, TServerPort));
-                        //Protocol.ClientName = "";
-
-                        //Protocol.Open();
-
-                        //    var ucs = new Genesyslab.Platform.Contacts.Protocols.UniversalContactServerProtocol(new Endpoint("10.4.1.204", 8443))
-                        //    {
-                        //        Timeout = TimeSpan.FromSeconds(20)
-                        //    };
-                        //    var openedEvent = new System.Threading.ManualResetEvent(false);
-                        //    ucs.Opened += (sender, args) => openedEvent.Set();
-                        //    var closedEvent = new System.Threading.ManualResetEvent(false);
-                        //    ucs.Closed += (sender, args) => closedEvent.Set();
-
-                        //    var state = new State()
-                        //    {
-                        //        Objects= "Agent",
-                        //        Category= "CurrentState",
-                        //        MainMask="*",
-                        //        Subject= "DNAction"
-                        //    };
-
-                        //     ucs.Open();
-
-
-                        //    if (!openedEvent.WaitOne(TimeSpan.FromSeconds(30)))
-                        //    {
-                        //        // channel has not been opened yet
-                        //    }
-                        //    //Genesyslab.Platform.Reporting.Protocols.StatServerProtocol statServerProtocol = new Genesyslab.Platform.Reporting.Protocols.StatServerProtocol(new Endpoint("10.4.1.204", 8443));
-                        //    //statServerProtocol.ClientId = 0;
-                        //    //statServerProtocol.ClientName = "";
-
-                        //    //statServerProtocol.Open();
-                        //    System.Runtime.Serialization.SerializationInfo test2;
-                        //    var requestOpenStatistic = Genesyslab.Platform.Reporting.Protocols.StatServer.Requests.RequestOpenStatistic.Create();
-
-
-                        //    requestOpenStatistic.StatisticObject = Genesyslab.Platform.Reporting.Protocols.StatServer.StatisticObject.Create();
-                        //    requestOpenStatistic.StatisticObject.ObjectId = "Analyst001";
-                        //    requestOpenStatistic.StatisticObject.ObjectType = Genesyslab.Platform.Reporting.Protocols.StatServer.StatisticObjectType.Agent;
-
-                        //    requestOpenStatistic.StatisticObject.TenantName = "Environment";
-                        //    requestOpenStatistic.StatisticObject.TenantPassword = "";
-
-
-
-                        //   var requestCloseStatistic = Genesyslab.Platform.Reporting.Protocols.StatServer.Requests.RequestCloseStatistic.Create();
-                        //    requestCloseStatistic.StatisticId = 3;
-
-                        //    Console.WriteLine("Sending:\n{0}", requestCloseStatistic);
-                        //    ucs.Send(requestCloseStatistic);
-                        //    ucs.BeginClose();
-
-
-                        //    // ... in some other place
-                        //    if (!closedEvent.WaitOne(TimeSpan.FromSeconds(30))) // here might be any timeout value
-                        //    {
-                        //        // channel has not been closed yet
-                        //    }
-
-
-
-                        //    requestChatData.Response = (new ValidationMsg())[ResponseCode.NoAgentsAvailable].Result;
-                        //    return requestChatData;
-                        //}
-                        //catch (Exception x)
-                        //{
-
-                        //}
-
-                        ////////////////////////////////////////////////////////////////////////////////////////////////////
-
-                      //Endpoint tserverEndpoint = new Endpoint("0.4.1.204" 8443);
-                        Endpoint tserverEndpoint = new Endpoint("T-Server","10.4.1.204", 8443);
-                      
-                        TServerProtocol tserverProtocol = new TServerProtocol(tserverEndpoint);
-                       
-                        tserverProtocol.Open();
-
-                        Genesyslab.Platform.Reporting.Protocols.StatServerProtocol statServerProtocol = new Genesyslab.Platform.Reporting.Protocols.StatServerProtocol(new Endpoint("10.4.1.204", 8443));
-                        statServerProtocol.ClientId = 8443;
-                        statServerProtocol.ClientName = "10.4.1.204";
-                        var requestOpenStatistic = Genesyslab.Platform.Reporting.Protocols.StatServer.Requests.RequestOpenStatistic.Create();
-
-
-                        requestOpenStatistic.StatisticObject = Genesyslab.Platform.Reporting.Protocols.StatServer.StatisticObject.Create();
-                        requestOpenStatistic.StatisticObject.ObjectId = "Analyst001";
-                        requestOpenStatistic.StatisticObject.ObjectType = Genesyslab.Platform.Reporting.Protocols.StatServer.StatisticObjectType.Agent;
-
-                        requestOpenStatistic.StatisticObject.TenantName = "Environment";
-                        requestOpenStatistic.StatisticObject.TenantPassword = "";
-
-                        requestOpenStatistic.StatisticMetric = Genesyslab.Platform.Reporting.Protocols.StatServer.StatisticMetric.Create();
-                        requestOpenStatistic.StatisticMetric.StatisticType = "TotalLoginTime";
-                        requestOpenStatistic.StatisticMetric.TimeProfile = "Default";
-
-                        requestOpenStatistic.Notification = Genesyslab.Platform.Reporting.Protocols.StatServer.Notification.Create();
-                        requestOpenStatistic.Notification.Mode = Genesyslab.Platform.Reporting.Protocols.StatServer.NotificationMode.Periodical;
-
-                        requestOpenStatistic.Notification.Frequency = 5;
-                        requestOpenStatistic.ReferenceId = 3;
-
-                        Console.WriteLine("Sending:\n{0}", requestOpenStatistic);
-                        var response =
-                            statServerProtocol.Request(requestOpenStatistic);
-                        Console.WriteLine("Received:\n{0}", response);
-
-                        if (response == null || response.Id != Genesyslab.Platform.Reporting.Protocols.StatServer.Events.EventStatisticOpened.MessageId)
+                        requestAgentAvailabilityResult = Newtonsoft.Json.JsonConvert.DeserializeObject<RequestAgentAvailabilityResponse>(requsetAgentAvailabilityResponse.Content);
+                        if (requestAgentAvailabilityResult.ewt > _WaitingTimeInSeconds)
                         {
-                            // Open failed, proper error handling goes here
-                            throw new Exception("RequestOpenStatistic failed.");
+                            requestChatData.Response = (new ValidationMsg())[ResponseCode.NoAgentsAvailable].Result;
+                            return requestChatData;
                         }
-
-                        var @event = response as Genesyslab.Platform.Reporting.Protocols.StatServer.Events.EventStatisticOpened;
-
-                        var requestCloseStatistic = Genesyslab.Platform.Reporting.Protocols.StatServer.Requests.RequestCloseStatistic.Create();
-                        requestCloseStatistic.StatisticId = 3;
-
-                        Console.WriteLine("Sending:\n{0}", requestCloseStatistic);
-                        tserverProtocol.Send(requestCloseStatistic);
-                        tserverProtocol.Close();
-                        /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-                        //ProtocolManagementService protocolManagementService;
-                        //protocolManagementService = new ProtocolManagementService();
-                        //ConfServerConfiguration confServerConfiguration = new ConfServerConfiguration("Config_Server_App");
-
-                        //confServerConfiguration.Uri = new Uri("tcp://" + "10.4.1.204" + ":" + 8443);
-                        //confServerConfiguration.ClientApplicationType = Genesyslab.Platform.Configuration.Protocols.Types.CfgAppType.CFGSCE;
-                        //confServerConfiguration.ClientName = "Test";
-                        //confServerConfiguration.UserName = "Test";
-                        //confServerConfiguration.UserPassword = "124555";
-                        //protocolManagementService["Config_Server_App"].Open();
-                        //StatServerConfiguration statServerConfiguration = new StatServerConfiguration("Stat_Server_App");
-                        //statServerConfiguration.Uri = new Uri("tcp://10.4.1.204:8443");
-                        //protocolManagementService.Register(statServerConfiguration);
-
-                        //protocolManagementService["Stat_Server_App"].Open();
-
-                        //protocolManagementService.Register(confServerConfiguration);
-
-                        //protocolManagementService["Config_Server_App"].Open();
-                        //protocolManagementService["Stat_Server_App"].Open();
-
-                        //protocolManagementService.BeginOpen();
-                        //protocolManagementService["Config_Server_App"].BeginOpen();
-                        //protocolManagementService["Stat_Server_App"].BeginOpen();
-                        //protocolManagementService.BeginClose();
-                        //protocolManagementService["Config_Server_App"].Close();
-                        //protocolManagementService["Stat_Server_App"].Close();
-
                     }
+                    //----------------------------------
 
                     ServicePointManager.ServerCertificateValidationCallback = delegate { return true; };
                     var requestChatResult = new RequestChatResponse();

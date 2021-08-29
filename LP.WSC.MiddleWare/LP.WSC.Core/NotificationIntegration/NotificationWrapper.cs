@@ -22,6 +22,9 @@ namespace LP.WSC.Core.NotificationIntegration
         public string NotificationUser = System.Configuration.ConfigurationManager.AppSettings["NotificationUser"];
         public string NotificationPassword = System.Configuration.ConfigurationManager.AppSettings["NotificationPassword"];
         public string UpdateCustomerPreferencesUrl = System.Configuration.ConfigurationManager.AppSettings["UpdateCustomerPreferencesUrl"];
+        public string ToParentApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["ToParentApiNameUrl"];
+        public string SendNotificationByApiNameUrl = System.Configuration.ConfigurationManager.AppSettings["SendNotificationByApiNameUrl"];
+        
 
 
         public bool UpdateCustomerPreferences(NotificationContract.UpdateCustomerPreferencesRequest objUpdateCustomerPreferencesRequest)
@@ -554,7 +557,7 @@ namespace LP.WSC.Core.NotificationIntegration
 
                         IRestResponse response1 = null;
                         RestClient client1 = new RestClient(NotificationURL);
-                        RestRequest request1 = new RestRequest("/api/NotificationMGMT/ToParent", Method.POST);
+                        RestRequest request1 = new RestRequest(ToParentApiNameUrl, Method.POST);
                         request1.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
                         request1.AddParameter("email", email, ParameterType.QueryString);

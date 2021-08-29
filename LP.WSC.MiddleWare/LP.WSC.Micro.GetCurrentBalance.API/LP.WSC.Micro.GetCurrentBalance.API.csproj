@@ -108,12 +108,6 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Connected Services\PromotionService1\LP.WSC.Micro.GetCurrentBalance.API.PromotionService1.PromotionBenefit.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Connected Services\PromotionService1\LP.WSC.Micro.GetCurrentBalance.API.PromotionService1.PromotionDetails.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <None Include="Connected Services\PromotionService1\PromotionService.disco" />
     <None Include="Connected Services\PromotionService1\configuration91.svcinfo" />
     <None Include="Connected Services\PromotionService1\configuration.svcinfo" />
@@ -158,6 +152,8 @@
     <None Include="Connected Services\PromotionService1\PromotionService4.xsd">
       <SubType>Designer</SubType>
     </None>
+    <Content Include="Properties\DataSources\LP.WSC.Core.POPlanServices.PromotionBenefit.datasource" />
+    <Content Include="Properties\DataSources\LP.WSC.Core.POPlanServices.PromotionDetails.datasource" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

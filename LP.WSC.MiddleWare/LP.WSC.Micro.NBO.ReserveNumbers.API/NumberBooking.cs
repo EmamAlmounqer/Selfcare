@@ -233,7 +233,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 {
                     #region GetRandom
                     List<AvailableNumbers> AvailableNumberList = new List<AvailableNumbers>();
-                    NobillCommunicator.NumberManagementCalls.Response numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free);
+                    NobillCommunicator.NumberManagementCalls.Response numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "Numbers_ReserveRandomForMNP", (string)HttpClientContext.Get("APISessionId"), email);
                     if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                     {
                         AvailableNumberList = convertToList(numberCollection.Numbers);
@@ -463,6 +463,16 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
             }
 
+            var SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);
+
+            if (SimDetails != null)
+            {
+
+                SimDetails.BookedNumberID = booked_numbers.ID;
+                db.SaveChanges();
+
+            }
+
             _bookingCode = booked_numbers.NumberBookingCode;
             ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
             return 0;
@@ -641,7 +651,12 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                         }
                     }
                 }
-                var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free);
+                if (db.Booked_Numbers.Any(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial) && x.BookingExpiryDate >= DateTime.Now))
+                {
+                    responseCode = 6;
+                    return false;
+                }
+                var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "Numbers_ReserveRandom", (string)HttpClientContext.Get("APISessionId"), !string.IsNullOrEmpty(Email) ? Email : null);
                 if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                 {
                     if (numberCollection.Numbers[0].Value != null)
@@ -709,19 +724,19 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             BookedNumber bookednumber = new BookedNumber();
             using (WSCEntities db = new WSCEntities())
             {
-                var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.initial) || (x.ReservationStatus == (int)ReservationType.initial && x.BookingStatus == 2)) && x.BookingExpiryDate >= DateTime.Now);
+                var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.initial) || (x.ReservationStatus == (int)ReservationType.initial && x.BookingStatus == 2) || (x.ReservationStatus == (int)ReservationType.commit)) && x.BookingExpiryDate >= DateTime.Now);
                 if (bookednumbers != null)
                 {
                     bookednumber = new BookedNumber
                     {
                         BookingCode = bookednumbers.NumberBookingCode,
-                        BookingStatus = ReservationType.initial,
+                        BookingStatus = ReservationType.initial, // (ReservationType)Enum.Parse(typeof(ReservationType), bookednumbers.ReservationStatus.ToString());
                         ExpiryDate = bookednumbers.BookingExpiryDate.ToWSCFormat(), // as per SA (Lope) request, the dates needed in ISO 8601 Format.
                         MSISDN = bookednumbers.BookedNumber,
                         NumberStatus = 1,
                         ReservationDate = bookednumbers.ReservationTime.ToWSCFormat(), // as per SA (Lope) request, the dates needed in ISO 8601 Format.
                         Status = 1,
-                        StatusDesc = Convert.ToString(ReservationType.initial),
+                        StatusDesc = Convert.ToString(ReservationType.initial), //  Convert.ToString((ReservationType)Enum.Parse(typeof(ReservationType), bookednumbers.ReservationStatus.ToString()))
                         SubscriptionStatus = 0,
                         SubscriptionStatusChangeDays = 0,
                         TransferStatus = 0,

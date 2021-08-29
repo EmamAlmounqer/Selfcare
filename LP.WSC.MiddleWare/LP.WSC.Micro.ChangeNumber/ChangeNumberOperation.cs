@@ -150,14 +150,14 @@ namespace LP.WSC.Micro.ChangeNumber
             {
                 int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 string Email = ClientContext.Instance["Email"];
-                result.IsCustomerAllowedToChangeNumber = changeNumberObj.IsCustomerAllowedToChangeNumber(MSISDN, regId,out code);
+                result.IsCustomerAllowedToChangeNumber = changeNumberObj.IsCustomerAllowedToChangeNumber(MSISDN, regId, out code);
                 if (code == 0)
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 }
-                else if(code == -1)
+                else if (code == -1)
                 {
-                    result.Response= (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                 }
                 else
                 {
@@ -181,7 +181,7 @@ namespace LP.WSC.Micro.ChangeNumber
             {
                 int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 string Email = ClientContext.Instance["Email"];
-                result = changeNumberObj.ChangeNumberOnlinePayment(oldMSISDN, newMSISDN,CVV,regId,Email,out code);
+                result = changeNumberObj.ChangeNumberOnlinePayment(oldMSISDN, newMSISDN, CVV, regId, Email, out code);
                 if (code == 0)
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;

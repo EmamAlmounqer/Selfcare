@@ -222,8 +222,26 @@ namespace LP.WSC.Micro.Family.DataContract
         public double Price { set; get; }
     }
 
-   
 
+    [Serializable]
+    [DataContract]
+    public class AgeRanges
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string Value { set; get; }
+    }
 
+    [Serializable]
+    [DataContract]
+    public class AgeRangesResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<AgeRanges> AgeRanges { set; get; }
+    }
 }
+
+
+
 

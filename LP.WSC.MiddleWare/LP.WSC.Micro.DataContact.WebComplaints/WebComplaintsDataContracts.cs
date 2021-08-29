@@ -51,6 +51,7 @@ namespace LP.WSC.Micro.DataContact.WebComplaints
         public string TicketId { set; get; }
     }
 
+
     [Serializable]
     [DataContract]
     public enum eBrand
@@ -61,6 +62,8 @@ namespace LP.WSC.Micro.DataContact.WebComplaints
         VM = 2,
         [EnumMember]
         Both = 3,
-
+        
     }
+
+
 }

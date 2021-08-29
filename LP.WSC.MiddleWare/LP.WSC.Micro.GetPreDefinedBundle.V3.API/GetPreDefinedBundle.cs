@@ -44,7 +44,26 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                     }
                     else
                     {
-                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId) }, out resultCode);
+                        OffersDetail list = db.OffersDetail.FirstOrDefault(x => x.OfferType == "ESIM_DOUBLE_DATA");
+                        if (list != null)
+                        {
+                            Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                            ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
+                            if (simDetails != null && simDetails.IsESIM == true)
+                            {
+                                _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                            }
+                            else
+                            {
+                                _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+                            }
+                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotion = new PromotionRequest { PromotionId = list.PromotionId, PluginCode = list.PluginCode, PromotionDetails = _PromotionDetails } }, out resultCode);
+                        }
+                        else
+                        {
+                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId) }, out resultCode);
+                        }
+
                         responseCode = resultCode.ErrorCode;
                     }
                 }
@@ -184,7 +203,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
             getPreDefinedBundlesResponse.PreDefinedBundle = new List<PreDefinedBundleV3>();
             List<PreDefinedPlan> plans = null;
             List<PackagePromotion> Promotion = null;
-           
+
             List<LP.WSC.Core.POPlanServices.PredefinedPlan> PredefinedPlanService2 = new List<PredefinedPlan>();
             using (WSCEntities db = new WSCEntities())
             {
@@ -210,13 +229,70 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                     string free_balance_flag = db.BusinessSettings.FirstOrDefault(x => x.Key == "free_balance_flag").Value;
                     if (free_balance_flag == "True")
                     {
-                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode,MSISDN= ( !string.IsNullOrEmpty(MSISDN) && !string.IsNullOrWhiteSpace(MSISDN))? MSISDN:null, ChannelID = Channel }, out resultCode);
+                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, MSISDN = (!string.IsNullOrEmpty(MSISDN) && !string.IsNullOrWhiteSpace(MSISDN)) ? MSISDN : null, ChannelID = Channel }, out resultCode);
                         responseCode1 = resultCode.ErrorCode;
                     }
                     else
                     {
-                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode, MSISDN = (!string.IsNullOrEmpty(MSISDN) && !string.IsNullOrWhiteSpace(MSISDN)) ? MSISDN : null, ChannelID = Channel }, out resultCode);
-                        responseCode1 = resultCode.ErrorCode;
+                        OffersDetail list = db.OffersDetail.FirstOrDefault(x => x.OfferType == "ESIM_DOUBLE_DATA");
+                        if (list != null)
+                        {
+                            CustomerAgeRange PendingNumberDetails = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == regId);
+                            if (PendingNumberDetails == null)
+                            {
+                                Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                                ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
+                                if (simDetails != null && simDetails.IsESIM == true)
+                                {
+                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                }
+                                else
+                                {
+                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+                                }
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotion = new PromotionRequest { PromotionId = list.PromotionId, PluginCode = list.PluginCode, PromotionDetails = _PromotionDetails } }, out resultCode);
+                                responseCode1 = resultCode.ErrorCode;
+                            }
+                            else
+                            {
+                                Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                                if (PendingNumberDetails != null && PendingNumberDetails.Booked_Numbers == null)
+                                {
+                                    //Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                                    ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == null);
+                                    if (simDetails != null && simDetails.IsESIM == true)
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                    }
+                                    else
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+                                    }
+                                }
+                                else
+                                {
+                                    // Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                                    ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == PendingNumberDetails.Id);
+                                    if (simDetails != null && simDetails.IsESIM == true)
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                    }
+                                    else
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+                                    }
+                                }
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotion = new PromotionRequest { PromotionId = list.PromotionId, PluginCode = list.PluginCode, PromotionDetails = _PromotionDetails } }, out resultCode);
+                                responseCode1 = resultCode.ErrorCode;
+                            }
+                        }
+                        else
+                        {
+                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId) }, out resultCode);
+                            responseCode1 = resultCode.ErrorCode;
+                        }
+
+                        //responseCode1 = resultCode.ErrorCode;
                     }
                 }
 
@@ -231,11 +307,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
 
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
-                    
+
                     foreach (PredefinedPlan service in PredefinedPlanService)
                     {
                         plans = new List<PreDefinedPlan>();
-                      
+
                         foreach (Service plan in service.ServiceList)
                         {
                             double orignalSize = 0;
@@ -260,11 +336,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), plan.ChargingType)
 
                             });
-                            
+
 
                         }
 
-                        
+
 
                         if (service.PlanPrice.Promotions != null && service.PlanPrice.Promotions.Count > 0)
                         {

@@ -5,6 +5,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 using static LP.WSC.NobillCommunicator.NumberBookingAPIs;
+using System.ServiceModel;
+using System.ServiceModel.Channels;
 
 namespace LP.WSC.NobillCommunicator
 {
@@ -26,13 +28,19 @@ namespace LP.WSC.NobillCommunicator
 
 
 
-        public static NumberManagementCalls.Response GetAndReserveFreeNumber(int category)
+        public static NumberManagementCalls.Response GetAndReserveFreeNumber(int category,string APIName , string SessionId , string email )
         {
             NumberManagementCalls.Response response = null;
             using (NumberManagementCalls.NumberManagementCallsClient serviceInstance = new NumberManagementCalls.NumberManagementCallsClient())
             {
-                //  serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                response = serviceInstance.GetAndReserveFreeNumber(category);
+                using (new OperationContextScope(serviceInstance.InnerChannel))
+                {
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("APIName", "http://tempuri.org", APIName));
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("SessionId", "http://tempuri.org", SessionId));
+                    OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("email", "http://tempuri.org", email));
+                    response = serviceInstance.GetAndReserveFreeNumber(category);
+                }
+              
             }
             return response;
         }

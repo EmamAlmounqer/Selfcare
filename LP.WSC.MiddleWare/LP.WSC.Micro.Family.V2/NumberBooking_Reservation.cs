@@ -341,7 +341,7 @@ namespace LP.WSC.Micro.Family.V2
                 {
                     #region GetRandom
                     List<AvailableNumbers> AvailableNumberList = new List<AvailableNumbers>();
-                    NobillCommunicator.NumberManagementCalls.Response numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free);
+                    NobillCommunicator.NumberManagementCalls.Response numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "Familyv2_ReserveRandomForMNP", (string)HttpClientContext.Get("APISessionId"), !string.IsNullOrEmpty(email) ? email : null);
                     if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                     {
                         AvailableNumberList = convertToList(numberCollection.Numbers);
@@ -458,7 +458,7 @@ namespace LP.WSC.Micro.Family.V2
 
         private int Reserve(string MSISDN, Registration registration, string Email, string process, string lang, WSCEntities db, bool isUserHaveEmail, out string _bookingCode, out string ReservationDate, bool IsRandomNumber = false)
         {
-             
+
 
             int responseCode = -1;
 
@@ -488,11 +488,11 @@ namespace LP.WSC.Micro.Family.V2
                 }
             }
             //-------------------Extra Check if the main Account Terminated And the user try to add IOT Device 
-            if(process.ToLower()=="iot")
+            if (process.ToLower() == "iot")
             {
-                if (!registration.Booked_Numbers.Any(x => x.ProductCode == "1" && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1))
+                if (!db.Booked_Numbers.Any(x => x.ProductCode == "1" && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1&&x.RegId== registration.ID))
                 {
-                    return responseCode =14;
+                    return responseCode = 14;
                 }
             }
 
@@ -547,7 +547,7 @@ namespace LP.WSC.Micro.Family.V2
             }
             //-----------------------------------------------------------------------------------------------------------------------------------------------------------------
             //vanity change 
-            VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version ==null ));
+            VanityLevels vanityDetails = db.VanityLevels.FirstOrDefault(x => x.VanityID == numberResponse.Number.Category && (x.Version == VanityVersion || x.Version == null));
             //------------------------------
 
             Booked_Numbers booked_numbers = new Booked_Numbers();
@@ -600,11 +600,56 @@ namespace LP.WSC.Micro.Family.V2
                 acces.AccessTypeID = 1;
                 acces.TagName = TageName;
                 db.Access.Add(acces);
+                //add booked Number Id in user selected plan table 
+                UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID);
+                if (UserPlan != null)
+                {
+                    UserPlan.BookedNumberId = booked_id;
+                }
+                //add booked Number Id in CustomerAgeRange table 
+                CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == registration.ID);
+                if (oCustomerAgeRange != null)
+                {
+                    oCustomerAgeRange.BookedNumberId = booked_id;
+                }
+
+                ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);
+                if (SimDetails != null)
+                {
+                    SimDetails.BookedNumberID = booked_id;
+                }
+
                 db.SaveChanges();
+
+
             }
             else
             {
                 booked_numbers.TagName = TageName;
+                //add booked Number Id in user selected plan table 
+                int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
+                UserSelectedPlan UserPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == FatherRegidInt);
+                CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == FatherRegidInt);
+                if (UserPlan != null && UserPlan.BookedNumberId == null)
+                {
+                    ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true && x.BookedNumberID == null);
+                    if (SimDetails != null)
+                        SimDetails.BookedNumberID = booked_id;
+
+                    UserPlan.BookedNumberId = booked_id;
+                    oCustomerAgeRange.BookedNumberId = booked_id;
+                }
+                else if (UserPlan != null && UserPlan.BookedNumberId != null)
+                {
+                    if (db.Booked_Numbers.Any(x => x.ID == UserPlan.BookedNumberId && x.BookingStatus == 0))
+                    {
+                        ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true && x.BookedNumberID == UserPlan.BookedNumberId);
+                        if (SimDetails != null)
+                            SimDetails.BookedNumberID = booked_id;
+                        UserPlan.BookedNumberId = booked_id;
+                        oCustomerAgeRange.BookedNumberId = booked_id;
+                    }
+                }
                 db.SaveChanges();
             }
             //----------------------------------------ReAssigned Allowance for the sub Account------------------------------------
@@ -902,7 +947,7 @@ namespace LP.WSC.Micro.Family.V2
                         }
                     }
                 }
-                var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free);
+                var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free, "FamilyV2_ReservRandomNumber", (string)HttpClientContext.Get("APISessionId"), !string.IsNullOrEmpty(Email) ? Email : null);
                 if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                 {
                     if (numberCollection.Numbers[0].Value != null)

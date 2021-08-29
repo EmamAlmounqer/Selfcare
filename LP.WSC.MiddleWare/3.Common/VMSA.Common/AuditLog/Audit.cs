@@ -128,7 +128,7 @@ namespace VMSA.Common.AuditLog
 
             dynamic Params;
             parameters.TryGetValue("returnParam", out Params);
-            if (_methodName != "FamilyPendingReservation" && _methodName != "RegisterBYMSISDN" &&_methodName != "AvailableTopupDenominations"&& _methodName != "CheckCredentials" && _methodName != "AvailableEventsPromotion" && _methodName != "PlanShareUpdate")
+            if (_methodName != "FamilyPendingReservation" && _methodName != "RegisterBYMSISDN" &&_methodName != "AvailableTopupDenominations"&& _methodName != "CheckCredentials" && _methodName != "AvailableEventsPromotion" && _methodName != "PlanShareUpdate"&& _methodName != "IsCustomerDownloadedApp")
             {
                 IsSuccess = Params?.Response?.IsSuccess ?? false;
 

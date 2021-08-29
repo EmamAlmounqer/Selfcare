@@ -339,6 +339,12 @@
         <EntityTypeShape EntityType="WSCModel.AllowanceRequestTypes" Width="1.5" PointX="25.375" PointY="30.25" />
         <EntityTypeShape EntityType="WSCModel.CustomersAllowanceRequests" Width="1.5" PointX="27.625" PointY="29.875" />
         <AssociationConnector Association="WSCModel.FK_CustomersAllowanceRequests_AllowanceRequestTypes" />
+        <EntityTypeShape EntityType="WSCModel.OffersDetail" Width="1.5" PointX="29.375" PointY="7.75" />
+        <EntityTypeShape EntityType="WSCModel.AgeRangeLookup" Width="1.5" PointX="27.125" PointY="33" />
+        <EntityTypeShape EntityType="WSCModel.CustomerAgeRange" Width="1.5" PointX="29.375" PointY="50.125" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_AgeRangeLookup" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Registration" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

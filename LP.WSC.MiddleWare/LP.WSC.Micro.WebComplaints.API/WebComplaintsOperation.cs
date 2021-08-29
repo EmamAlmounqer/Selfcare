@@ -17,9 +17,12 @@ namespace LP.WSC.Micro.WebComplaints.API
     public class WebComplaintsOperation : OperationBase
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private string TestOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static string DummyPhoneNumberForFrindiNumbers = ConfigurationManager.AppSettings["DummyPhoneNumberForFrindiNumbers"].ToString();
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
+        private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
+        private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
         public booleanResult CheckCustomerWithOTP(string MSISDN)
         {
             booleanResult Results = new booleanResult();
@@ -77,9 +80,9 @@ namespace LP.WSC.Micro.WebComplaints.API
             WSCEntities db = new WSCEntities();
             if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == MSISDN && p.Code == OTP && p.Status == 1);
-            if (ExistVerification != null)
+            if (ExistVerification != null || OTP == TestOTP)
             {
-                if (ExistVerification.ExpiryDate > DateTime.Now)
+                if ((ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now) || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
                 {
                     Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Results;
@@ -106,12 +109,12 @@ namespace LP.WSC.Micro.WebComplaints.API
             WSCEntities db = new WSCEntities();
             if (!PhoneNo.StartsWith(COUNTRY_CODE)) PhoneNo = CommonUtilites.AddCountryCodeToMSISDN(PhoneNo);
             VerificationOTP ExistVerification = db.VerificationOTP.FirstOrDefault(p => p.MSISDN == PhoneNo && p.Code == OTP && p.Status == 1);
-            if (ExistVerification != null)
+            if (ExistVerification != null || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
             {
-                if (ExistVerification.ExpiryDate > DateTime.Now)
+                if (((ExistVerification != null && ExistVerification.ExpiryDate > DateTime.Now) || (AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP)))
                 {
                     //--------------Check If the number is Virgin Or FRINDI-------------------------------------------------------------------------------/
-                    subscriptionType=string.Empty;
+                    subscriptionType = string.Empty;
                     string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(PhoneNo, out subscriptionType);
                     if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                     {
@@ -119,16 +122,16 @@ namespace LP.WSC.Micro.WebComplaints.API
                         if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
                         {
 
-                            
+
                             ContactPhone = PhoneNo;
                             PhoneNo = DummyPhoneNumberForFrindiNumbers;
-                            Summary = "Summary" + " " + ":" + " "+ Summary + ","+" " + "Description" +" "+ ":" +" " + Description + "," +" "+ "ContactPhone" +" " +":" +" " + ContactPhone;
+                            Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description + "," + " " + "ContactPhone" + " " + ":" + " " + ContactPhone;
 
                         }
                         else
                         {
 
-                            Summary = "Summary" +" "+ ":"+" " + Summary + "," +" "+ "Description" +" "+ ":"+" " + Description;
+                            Summary = "Summary" + " " + ":" + " " + Summary + "," + " " + "Description" + " " + ":" + " " + Description;
                         }
                     }
                     else
@@ -158,8 +161,13 @@ namespace LP.WSC.Micro.WebComplaints.API
 
                     if (AddTicket.ErrorCode == "0")
                     {
-                        ExistVerification.Status = 0;
-                        db.SaveChanges();
+                        if (ExistVerification != null)
+                        {
+                            ExistVerification.Status = 0;
+                            db.SaveChanges();
+                        }
+
+
                         Results.TicketId = AddTicket.ResultValue;
                         Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return Results;

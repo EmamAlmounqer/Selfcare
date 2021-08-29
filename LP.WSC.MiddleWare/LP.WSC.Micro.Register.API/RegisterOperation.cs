@@ -216,7 +216,26 @@ namespace LP.WSC.Micro.Register.API
                     if (number != null)
                         CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMBooking, customerjourneystatusdate = number.ReservationTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Number: " + number.BookedNumber + ", Vanity: " + number.VanityLevels.Description });
                     if (plan != null)
-                        CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = plan.SubscriptionTypeIDs });
+                    {
+                        var PlanDetails = new List<LP.WSC.Core.POPlanServices.Service>();
+                        using (PlanServiceClient client = new PlanServiceClient())
+                        {
+                            List<int> ListIDs = plan.SubscriptionTypeIDs.ToIntegerList();
+                            PlanDetails = client.GetServices(new ServiceRequest { ServiceIds = ListIDs, IncludeDisabledServices = true });
+                        }
+                        if (PlanDetails.Count > 0)
+                        {
+                            List<String> ListOfPlanIds = new List<string>();
+                            foreach (var Servic in PlanDetails)
+                            {
+                                ListOfPlanIds.Add(Servic.Name);
+                            }
+                           string strListOfPlan = string.Join(",", ListOfPlanIds);
+                           CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = strListOfPlan });
+                        }
+                        else
+                            CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = plan.SubscriptionTypeIDs });
+                    }
                     else
                         CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "PAYG" });
 
@@ -746,7 +765,7 @@ namespace LP.WSC.Micro.Register.API
                 var responseResult = new { ErrorCode = "", ErrorMessage = "" };
                 dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
                 WSCEntities db = new WSCEntities();
-                if (checkResponse.ErrorCode == "-3" && !db.Registration.Any(x=>x.Email== Email))
+                if (checkResponse.ErrorCode == "-3" && !db.Registration.Any(x => x.Email == Email))
                 {
                     results.Email = Email;
                     results.Response = (new ValidationMsg())[ResponseCode.Success].Result;

@@ -1378,7 +1378,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             {
                 try
                 {
-
+                   
                     returnParam = ExternalApisOperation.GetDevicePropertyByDeviceId(deviceId);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetDevicePropertyByDeviceId");
@@ -1428,7 +1428,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             {
                 try
                 {
-
+                    
                     returnParam = ExternalApisOperation.GetDevicePropertyByEmail(Email);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetDevicePropertyByEmail");
@@ -1517,7 +1517,7 @@ namespace LP.WSC.Micro.ExternalApisV2
         }
 
 
-        public GetEligibilityDetails GetEligibilityDetails(string Email, DateTime FromDate, DateTime ToDate)
+        public GetEligibilityDetails GetEligibilityDetails(string Email , DateTime FromDate, DateTime ToDate )
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
@@ -1528,7 +1528,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             {
                 try
                 {
-
+                   
                     returnParam = ExternalApisOperation.GetEligibilityDetails(Email, FromDate, ToDate);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetEligibilityDetails");
@@ -1666,5 +1666,9 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
             }
         }
+
+
+    
+
     }
 }

@@ -96,15 +96,15 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             {
                                 AddPromoresult = client.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, bookednumber.BookedNumber, ServiceId, out resultCode);
                                 //-------------------------------------------Promo Details---------------------------------------------------
-                                PromotionDetails PromoDetails = client.GetPromotionDetails(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, out resultCode);
-                                string PromoID = PromoDetails.PromotionBenefit.PromotionDTO.Value;
+                                //PromotionDetails PromoDetails = client.GetPromotionDetails(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, out resultCode);
+                                string PromoID = AddPromoresult.PromotionDTO.Value;
                                 string PromoSize = PromoID.Split(':')[4].Split(',')[0];
                                 PromoSize = PromoSize.Replace("}", "");
                                 string INTPromoSize = PromoSize;
                                 string PromoType = PromoID.Split(':')[2].Split(',')[0];
                                 PromoType = PromoType.Replace("\"", "");
                                 //------------------------geting the Expiry Data for the Promo Code ---------------------------------
-                                int PromoCurrentId = PromoDetails.PromotionBenefit.FreeServiceId;
+                                int PromoCurrentId = AddPromoresult.FreeServiceId;
                                 CustomerSubscriptionInfo CustomerSubscriptionDetails = client.GetCustomerSubscriptionInfo(bookednumber.BookedNumber, out resultCode);
                                 var promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
 

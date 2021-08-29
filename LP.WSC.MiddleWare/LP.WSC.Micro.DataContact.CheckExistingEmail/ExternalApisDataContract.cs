@@ -1963,13 +1963,19 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string Email { set; get; }
         [DataMember]
         public string BookedNumber { set; get; }
-
+        [DataMember]
+        public string BookingDate { set; get; }
+        
         [DataMember]
         public string ReservationState { set; get; }
 
         [DataMember]
         public string ActivationState { set; get; }
 
+       
+        [DataMember]
+        public string ActivationDate { set; get; }
+        
         [DataMember]
         public string Name { set; get; }
 
@@ -1980,9 +1986,42 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public DateTime Date { set; get; }
 
         [DataMember]
+        public string CustomerID { set; get; }
+
+        [DataMember]
+        public string OnboardingType { set; get; }
+
+        [DataMember]
+        public string SIMType { set; get; }
+
+        [DataMember]
+        public PaymentDetails PaymentDetails { set; get; }
+
+        [DataMember]
+        public string ActivationType { set; get; }
+        
+        [DataMember]
         public EligibilityDetail EligibilityDetail { set; get; }
 
+      
+       
 
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PaymentDetails
+    {
+        [DataMember]
+        public string PaymentMethod { set; get; }
+
+        [DataMember]
+        public decimal Amount { set; get; }
+
+        [DataMember]
+        public DateTime date { set; get; }
+
+       
     }
 
     [Serializable]
@@ -2102,5 +2141,141 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         OneTime_Refill = 8
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class PaymentTransactionsLogs : ReturnResponse
+    {
+        [DataMember]
+        public List<PaymentTransactions> PaymentTransaction { set; get; }
+        [DataMember]
+        public double SpendingAverage { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PaymentTransactions
+    {
+        [DataMember]
+        public string PaymentMethod { set; get; }
+        [DataMember]
+        public double Amount { set; get; }
+        [DataMember]
+        public double VAT { set { } get { return (ServiceType != Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString() && Amount > 0) ? Amount * 0.05 : 0.00; } }
+        [DataMember]
+        public string Datetime { set; get; }
+        [DataMember]
+        public string ServiceType { get; set; }
+        [DataMember]
+        public List<ServiceTypeDetails> ServiceTypeDetails { get; set; }
+        [DataMember]
+        public string TransactionGroupingKey { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class UsageDailyDetailsPAYG_Response : ReturnResponse
+    {
+        [DataMember]
+        public List<UsageDailyDetailsPAYG> UsageDailyDetailsPAYG { get; set; }
+
+    }
+
+    [DataContract]
+    public class UsageDailyDetailsPAYG
+    {
+        [DataMember]
+        public string Source { get; set; }
+        [DataMember]
+        public List<DailyDetailsPAYG_Data> Data { get; set; }
+
+    }
+
+    public class DailyDetailsPAYG_Data
+    {
+        [DataMember]
+        public string Timestamp { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public decimal Cost { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+
+    }
+
+
+    public class GetInitialCustomersForCertainPeriodResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<string> BookedNumbers { get; set; }
+
+    }
+
+    public class GetCustomerPropertiesResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<CustomerProperty> CustomerProperty { get; set; }
+
+    }
+
+    public class CustomerProperty
+    {
+        [DataMember]
+        public string Property { get; set; }
+        [DataMember]
+        public string Value { get; set; }
+
+    }
+
+    public class PaymentTestToolResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<PaymentTestList> CommitedNumber { get; set; }
+
+        [DataMember]
+        public int CommitedCounter { get; set; }
+
+        [DataMember]
+        public List<PaymentTestList> InitialNumber { get; set; }
+
+        [DataMember]
+        public int InitialCounter { get; set; }
+
+        [DataMember]
+        public List<PaymentTestList> ExpiredNumber { get; set; }
+
+        [DataMember]
+        public int ExpiredCounter { get; set; }
+
+        [DataMember]
+        public List<PaymentTestList> CanceledNumber { get; set; }
+
+        [DataMember]
+        public int CanceledCounter { get; set; }
+
+    }
+
+    public class PaymentTestList
+    {
+        [DataMember]
+        public int Regid { get; set; }
+        [DataMember]
+        public string Email { get; set; }
+
+        [DataMember]
+        public int BookedNumberid { get; set; }
+
+        [DataMember]
+        public string MSISDN { get; set; }
+
+        [DataMember]
+        public int Stutas { get; set; }
+
+
+
+    }
 
 }

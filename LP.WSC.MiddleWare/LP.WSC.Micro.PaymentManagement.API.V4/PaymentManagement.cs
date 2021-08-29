@@ -105,6 +105,17 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                                 amount += AllowanceCostVatIncluded;
                             }
 
+                            if (sim.PlanPrice != 0)
+                            {
+                                decimal planprice = (decimal)sim.PlanPrice;
+                                decimal PlanPriceFinalCost = Math.Ceiling((planprice * multiplier)) / multiplier;
+                                decimal PlanPriceVATAmount = Math.Ceiling(((PlanPriceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                decimal PlanPriceCostVatIncluded = Math.Ceiling((PlanPriceFinalCost + PlanPriceVATAmount) * multiplier) / multiplier;
+
+                                lstpayment.Add(new PaymentItem() { Amount = PlanPriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE, ExtraDetails = sim.MSISDN });
+                                amount += PlanPriceCostVatIncluded;
+                            }
+
                             if (sim.DevicePrice != 0)
                             {
                                 decimal DevicePrice = (decimal)sim.DevicePrice;
@@ -209,7 +220,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         OrderID = paymentresponse.OrderId
                     };
                     db.ServicePayment.Add(servicePayment);
-
+                    db.SaveChanges();
                     foreach (FamilySimCard sim in cartResponse.SimCards)
                     {
                         //SimsList += "--" + sim.MSISDN + " -NumberPrice " + sim.NumberPrice + " -Allowance: " + sim.Allowance;
@@ -230,6 +241,12 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         // string cartNUmber = sim.MSISDN.StartsWith(COUNTRY_CODE) ? sim.MSISDN : (sim.MSISDN.StartsWith("0") ? COUNTRY_CODE + sim.MSISDN.Substring(1) : COUNTRY_CODE + sim.MSISDN);
                         Booked_Numbers paidNumber = db.Booked_Numbers.Where(n => n.BookedNumber == sim.MSISDN && n.ReservationStatus == 1 && n.BookingStatus == 0).FirstOrDefault();
                         paidNumber.ServicePayment = servicePayment;
+                        paidNumber.ServicePaymentId = servicePayment.ID;
+                        //Add Payment on the user selected plan table 
+                        UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == paidNumber.ID && x.RegId == paidNumber.RegId);
+                        if (UserPlan != null)
+                            UserPlan.ServicePayment = servicePayment;
+
                     }
                     db.SaveChanges();
 
@@ -642,6 +659,10 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         // string cartNUmber = sim.MSISDN.StartsWith(COUNTRY_CODE) ? sim.MSISDN : (sim.MSISDN.StartsWith("0") ? COUNTRY_CODE + sim.MSISDN.Substring(1) : COUNTRY_CODE + sim.MSISDN);
                         Booked_Numbers paidNumber = db.Booked_Numbers.Where(n => n.BookedNumber == sim.MSISDN && n.ReservationStatus == 1 && n.BookingStatus == 0).FirstOrDefault();
                         paidNumber.ServicePayment = servicePayment;
+                        //Add Payment on the user selected plan table 
+                        UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == paidNumber.ID && x.RegId == paidNumber.RegId);
+                        if (UserPlan != null)
+                            UserPlan.ServicePayment = servicePayment;
                     }
                     db.SaveChanges();
                     bool confirmationResult = ConfirmOnlinePaymentTransaction(paymentresponse.OrderId, paymentresponse.Status, out responseCode);

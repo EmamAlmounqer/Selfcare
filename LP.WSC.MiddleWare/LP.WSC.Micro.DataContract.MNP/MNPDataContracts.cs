@@ -38,6 +38,12 @@ namespace LP.WSC.Micro.DataContract.MNP
     {
         [DataMember]
         public int MNPStatus { set; get; }
+
+        [DataMember]
+        public string Operator { set; get; }
+        
+        [DataMember]
+        public string SubmitDate { set; get; }
     }
     [Serializable]
     [DataContract]

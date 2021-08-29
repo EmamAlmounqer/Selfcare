@@ -21,6 +21,9 @@ namespace LP.WSC.Micro.friendManagement
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
+        private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
+        private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
+
 
 
         public booleanResult Delete(string MSISDN, string FreindMSISDN)
@@ -50,6 +53,14 @@ namespace LP.WSC.Micro.friendManagement
             }
             using (WSCEntities db = new WSCEntities())
             {
+                // Registration Details 
+                Registration MainNumberReg = db.Registration.FirstOrDefault(x => x.ID == regId);
+                if (MainNumberReg == null)
+                {
+                    results.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                    return results;
+                }
+                //
                 Booked_Numbers FreindNumerDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == FreindMSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 if (FreindNumerDetails != null)
                 {
@@ -59,19 +70,30 @@ namespace LP.WSC.Micro.friendManagement
 
 
                         POPlanServices client = new POPlanServices();
-                        POResponse = client.GetConsumerDetails(MSISDN, eServiceType.DATA,  out resultCode);
+                        POResponse = client.GetConsumerDetails(FreindNumerDetails.BookedNumber, eServiceType.DATA, out resultCode);
                         if (resultCode.ErrorCode == "000")
                         {
                             if (POResponse != null)
                             {
                                 List<int> PlanShareIds = new List<int>();
                                 PlanShareIds.Add(POResponse.PlanShareId);
-                                PoResponse = client.RemovePlanSharings(MSISDN, PlanShareIds, out resultCode);
+                                PoResponse = client.SuspendPlanSharing(FreindNumerDetails.BookedNumber, PlanShareIds, out resultCode);
                                 if (PoResponse)
                                 {
                                     db.Access.Remove(asseccDetails);
                                     db.SaveChanges();
                                     results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                                    //----------------Add Notification 
+                                    NotificationEngine notification = new NotificationEngine();
+                                    List<EventParam> parameterList = new List<EventParam>();
+                                    parameterList = new List<EventParam>();
+                                    parameterList.Add(new EventParam() { Name = "ParentMSISDN", Value = MSISDN });
+                                    parameterList.Add(new EventParam() { Name = "FriendMSISDN", Value = FreindMSISDN });
+                                    parameterList.Add(new EventParam() { Name = "FriendEmail", Value = FreindNumerDetails.Email });
+
+                                    notification.CallNotification("Friend/Delete", MainNumberReg.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                                    //--------------------------------------------------------------------
                                     return results;
                                 }
                                 else
@@ -88,6 +110,18 @@ namespace LP.WSC.Micro.friendManagement
                                 db.Access.Remove(asseccDetails);
                                 db.SaveChanges();
                                 results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                                //----------------Add Notification 
+                                NotificationEngine notification = new NotificationEngine();
+                                List<EventParam> parameterList = new List<EventParam>();
+                                parameterList = new List<EventParam>();
+                                parameterList.Add(new EventParam() { Name = "ParentMSISDN", Value = MSISDN });
+                                parameterList.Add(new EventParam() { Name = "FriendMSISDN", Value = FreindMSISDN });
+                                parameterList.Add(new EventParam() { Name = "FriendEmail", Value = FreindNumerDetails.Email });
+
+                                notification.CallNotification("Friend/Delete", MainNumberReg.Email, new PostEventData() { EventParam = parameterList }, "8").GetAwaiter().GetResult();
+                                //--------------------------------------------------------------------
+
                                 return results;
                             }
                         }
@@ -135,7 +169,11 @@ namespace LP.WSC.Micro.friendManagement
 
 
                 if (!string.IsNullOrEmpty(MSISDN))
-                    MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                {
+                    if (!MSISDN.StartsWith(COUNTRY_CODE))
+                        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                }
+
                 else
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
@@ -145,7 +183,12 @@ namespace LP.WSC.Micro.friendManagement
 
 
                 if (!string.IsNullOrEmpty(FriendMSISDN))
-                    FriendMSISDN = FriendMSISDN.StartsWith(COUNTRY_CODE) ? FriendMSISDN : COUNTRY_CODE + FriendMSISDN;
+                {
+                    if (!FriendMSISDN.StartsWith(COUNTRY_CODE))
+                        FriendMSISDN = CommonUtilites.AddCountryCodeToMSISDN(FriendMSISDN);
+
+                }
+
                 else
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
@@ -175,12 +218,12 @@ namespace LP.WSC.Micro.friendManagement
                                                                            && x.RegID == regId
                                                                            && x.Status == 1);
 
-                if (activeOTP == null)
+                if (activeOTP == null && !(AllowTestEnviromentRegisterationOTP && otp == TestEnviromentRegisterationOTP))
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.InvalidOTP].Result;
                     return Result;
                 }
-                else
+                else if (!(AllowTestEnviromentRegisterationOTP && otp == TestEnviromentRegisterationOTP))
                 {
                     if (activeOTP.ExpiryDate < DateTime.Now)
                     {
@@ -219,32 +262,32 @@ namespace LP.WSC.Micro.friendManagement
                 {
                     if (PoCheckAbilityREsponse.IsEligible)
                     {
-                        List<LP.WSC.Core.POPlanServices.PlanSharingRequest> requests = new List<PlanSharingRequest>();
+                        //    List<LP.WSC.Core.POPlanServices.PlanSharingRequest> requests = new List<PlanSharingRequest>();
 
-                        LP.WSC.Core.POPlanServices.PlanSharingRequest request = new PlanSharingRequest();
-                        request.ConsumerMsisdn = FriendMSISDN;
-                        request.Limit = 0;
-                        request.ServiceType = eServiceType.DATA;
-                        requests.Add(request);
+                        //    LP.WSC.Core.POPlanServices.PlanSharingRequest request = new PlanSharingRequest();
+                        //    request.ConsumerMSISDN = FriendMSISDN;
+                        //    request.Limit = Convert.ToInt64(1073741824.0);
+                        //    request.ServiceType = eServiceType.DATA;
+                        //    requests.Add(request);
 
-                        bool results = client.AssignPlanSharings(MSISDN, requests, out resultCode);
+                        //    bool results = client.AssignPlanSharings(MSISDN, requests, out resultCode);
 
-                        if (resultCode.ErrorCode == "000" && results)
-                        {
-                            Result.IsPlanSharedSuccessfully = PoCheckAbilityREsponse.IsEligible;
-                            Result.IneligibilityReasons = null;
+                        //    if (resultCode.ErrorCode == "000" && results)
+                        //    {
+                        Result.IsPlanSharedSuccessfully = false;
+                        Result.IneligibilityReasons = null;
 
-                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                            return Result;
-                        }
-                        else
-                        {
-                            Result.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
-                            Result.Response.IsSuccess = false;
-                            Result.Response.ErrorMessage = resultCode.Message;
-                            Result.Response.SuccessMessage = null;
-                            return Result;
-                        }
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Result;
+                        //}
+                        //else
+                        //{
+                        //    Result.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
+                        //    Result.Response.IsSuccess = false;
+                        //    Result.Response.ErrorMessage = resultCode.Message;
+                        //    Result.Response.SuccessMessage = null;
+                        //    return Result;
+                        //}
                     }
                     else
                     {
@@ -312,12 +355,16 @@ namespace LP.WSC.Micro.friendManagement
             try
             {
                 int regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                FriendMSISDN = FriendMSISDN.StartsWith(COUNTRY_CODE) ? FriendMSISDN : COUNTRY_CODE + FriendMSISDN;
+                if (MSISDN!=null && !MSISDN.StartsWith(COUNTRY_CODE))
+                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+
+                if (FriendMSISDN !=null && !FriendMSISDN.StartsWith(COUNTRY_CODE))
+                    FriendMSISDN = CommonUtilites.AddCountryCodeToMSISDN(FriendMSISDN);
+
                 bool HaveBookedNumber = CheckFriendHaveBookedNumber(FriendMSISDN, regid);
                 if (HaveBookedNumber)
                 {
-                    GenerateOTP(MSISDN);
+                    GenerateOTP(MSISDN, FriendMSISDN);
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;
                 }
@@ -349,7 +396,7 @@ namespace LP.WSC.Micro.friendManagement
             }
             return HaveBookedNumber;
         }
-        public string GenerateOTP(string MSISDN)
+        public string GenerateOTP(string MSISDN , string FriendMSISDN)
         {
             string verficationCode = string.Empty;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
@@ -383,6 +430,7 @@ namespace LP.WSC.Micro.friendManagement
             string Url = deepLinkingGeneration.GetDeepLinking("profile", "Friend OTP", param);
             HttpClientContext.Add("URl_VerificationCode_DP", Url);
             HttpClientContext.Add("VerficationCode", verficationCode);
+            HttpClientContext.Add("FriendMSISD", FriendMSISDN);
             HttpClientContext.Add("uniqueDeviceId", MSISDN);
             #endregion ---------Generate Deeplink & Notification Parameters----------
             return verficationCode;

@@ -296,7 +296,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                 //if (bookednumber != null && bookednumber.PromotionID != null)
                 //    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
-                if (userSelectedPlan != null && userSelectedPlan.IsPlanPaid==false)
+                if (userSelectedPlan != null /*&& userSelectedPlan.IsPlanPaid==false*/)
                 {
                     result.Plans = GetAvailable(userSelectedPlan.SubscriptionTypeIDs, out planID);
                     string IsSelected = "true";

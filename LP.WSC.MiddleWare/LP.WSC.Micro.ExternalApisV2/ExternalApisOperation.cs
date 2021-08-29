@@ -3,11 +3,8 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.ExternalApis;
-using Newtonsoft.Json;
-using RestSharp;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Transactions;
@@ -739,6 +736,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             ExternalApis ExternalApisObj = new ExternalApis();
             int responseCode = -1;
             Response = ExternalApisObj.GetCustomerDetailsAllStatus(Email, out responseCode);
+
             if (responseCode == 0)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -768,6 +766,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                 UsersDetails = db.Registration.Where(x => x.Email == Email && x.IsActive == true).ToList();
                 List<int> Regids = UsersDetails.Select(x => x.ID).ToList();
                 ContactInfo = db.CustomerContactInfo.Where(x => Regids.Contains(x.RegId)).ToList();
+
             }
             else if (ToDate != default(DateTime) && FromDate != default(DateTime))
             {
@@ -792,14 +791,49 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                     if (user.Booked_Numbers != null && user.Booked_Numbers.Count > 0)
                     {
+
                         UserDetail result = new UserDetail();
-                        Booked_Numbers LastBookedNumber = user.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.IsPrimary == true && x.ProductCode == "1");
+
+                        Booked_Numbers LastBookedNumber = user.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.IsPrimary == true/* && x.ProductCode == "1"*/);
                         result.BookedNumber = LastBookedNumber.BookedNumber;
+                        result.BookingDate = LastBookedNumber.ReservationTime.ToString();
                         result.Email = user.Email;
+
+                        result.CustomerID = user.CustomerID;
+                        result.OnboardingType = LastBookedNumber.ProductCode == "2" ? "Family" : "Normal";
+
+                        ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == user.ID && x.BookedNumberID == LastBookedNumber.ID && x.IsValid == true);
+                        if (simDetails != null)
+                        {
+                            if(simDetails.IMSI!=null) result.SIMType = "normal";
+                            if(simDetails.IsESIM == true) result.SIMType = "eSIM";
+
+                        }
+                       
                         result.ReservationState = ((ReservationType)Enum.ToObject(typeof(ReservationType), LastBookedNumber.ReservationStatus)).ToString();
                         if (LastBookedNumber.BookingStatus == 1)
+                        {
                             result.ActivationState = "Active";
+                            result.ActivationType = LastBookedNumber.ActivationState == 2 ? "customer app" : "dealer app";
+                            result.ActivationDate = LastBookedNumber.RedemptionTime.ToString();
+                        }
                         else result.ActivationState = "NotActive";
+                        //------------------Payment Details--------------------
+                        if(LastBookedNumber.ServicePaymentId!=null)
+                        {
+                            result.PaymentDetails = new PaymentDetails();
+                            result.PaymentDetails.Amount = LastBookedNumber.ServicePayment.Amount ?? 0;
+                            result.PaymentDetails.date = LastBookedNumber.ServicePayment.CreationDate;
+                            result.PaymentDetails.PaymentMethod = user.ChannelID== "Web" ? "Web" : "app";
+                        }
+                        else if(LastBookedNumber.DeliveryRequestId!=null)
+                        {
+                            result.PaymentDetails = new PaymentDetails();
+                            result.PaymentDetails.Amount = LastBookedNumber.DeliveryRequest.FirstOrDefault(x => x.ID == LastBookedNumber.DeliveryRequestId).AmountToCollect??0;
+                            result.PaymentDetails.date = LastBookedNumber.DeliveryRequest.FirstOrDefault(x => x.ID == LastBookedNumber.DeliveryRequestId).RequestDateTime;
+                            result.PaymentDetails.PaymentMethod = "COD";
+                        }
+
                         if (user.CustomerEligibililty != null)
                         {
                             result.EligibilityDetail = new EligibilityDetail();
@@ -825,9 +859,9 @@ namespace LP.WSC.Micro.ExternalApisV2
                 }
                 catch
                 {
-                    Response.UsersDetail = results;
-                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return Response;
+                    //Response.UsersDetail = results;
+                    //Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    //return Response;
                 }
 
             }
@@ -842,7 +876,7 @@ namespace LP.WSC.Micro.ExternalApisV2
             PaymentTransactionsLogs Response = new PaymentTransactionsLogs();
             ExternalApis oExternalApis = new ExternalApis();
             int responseCode = -1;
-            Response = oExternalApis.GetPaymentTransactions(FromDate, ToDate, MSISDN,out responseCode);
+            Response = oExternalApis.GetPaymentTransactions(FromDate, ToDate, MSISDN, out responseCode);
             if (responseCode == 0)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -857,5 +891,9 @@ namespace LP.WSC.Micro.ExternalApisV2
             }
             return Response;
         }
+
+       
+
+
     }
 }

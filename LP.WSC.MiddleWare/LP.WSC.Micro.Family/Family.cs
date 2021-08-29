@@ -59,9 +59,8 @@ namespace LP.WSC.Micro.Family
                         FatherRegidInt = Convert.ToInt32(ClientContext.Instance["RegId"]);
                         var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
                         var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == FatherRegidInt && x.ReservationStatus == (int)ReservationType.commit);
-                       // var booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == _bookingCode).OrderByDescending(x => x.ID).FirstOrDefault();
-
-                        AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { EmailAddress = booked_numbers.Registration.Email, ContactID = Convert.ToInt32(FatherRegistration.CustomerID) });
+                        Registration Registrtationdetails = db.Registration.FirstOrDefault(x => x.ID == booked_numbers.RegId);
+                        AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { EmailAddress = Registrtationdetails.Email, ContactID = Convert.ToInt32(FatherRegistration.CustomerID) });
 
 
                         if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
@@ -72,7 +71,7 @@ namespace LP.WSC.Micro.Family
 
 
                         // booked_numbers.Registration.AccountNumber = AddAccounts.Data.AccountNo;
-                        booked_numbers.Registration.CustomerID = FatherRegistration.CustomerID;
+                        Registrtationdetails.CustomerID = FatherRegistration.CustomerID;
                         booked_numbers.CRMAccountID = AddAccounts.Data.AccountNo;
 
 

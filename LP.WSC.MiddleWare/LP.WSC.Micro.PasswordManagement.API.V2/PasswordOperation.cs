@@ -187,7 +187,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
             }
             using (var db = new WSCEntities())
             {
-                if ((MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05")) && !MSISDNOrEmail.Contains('@'))
+                if ((MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05") || MSISDNOrEmail.All(char.IsDigit)) && !MSISDNOrEmail.Contains('@'))
                 {
 
                     if (!MSISDNOrEmail.StartsWith(COUNTRY_CODE))
@@ -257,11 +257,11 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                         Verification verficationTbl = registration.Verification.Where(p => p.MonitoredProcessID == (int)MonitoredProcesses.resetPassword || p.MonitoredProcessID == (int)MonitoredProcesses.ResetPasswordOTP).OrderByDescending(p => p.ID).FirstOrDefault();
                         if (verficationTbl != null || AllowTestEnviromentRegisterationOTP)
                         {
-                            if (verficationTbl.Code == code || TestEnviromentRegisterationOTP== code)
+                            if (verficationTbl.Code == code || (AllowTestEnviromentRegisterationOTP && TestEnviromentRegisterationOTP == code))
                             {
                                 HttpClientContext.Add("uniqueDeviceId", _MSISDNOrEmail);
 
-                                if (verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1)
+                                if ((verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1 ) || (AllowTestEnviromentRegisterationOTP && TestEnviromentRegisterationOTP == code))
                                 {
                                     if (CommonUtilites.ValidPassword(newPassword))
                                     {
@@ -327,6 +327,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
             string screenName = string.Empty;
             bool isUserLoggedin = false;
             string deviceID = string.Empty;
+            NotificationEngine notification = new NotificationEngine();
             if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
                 deviceID = HttpClientContext.Get("Virgin-Device-Id");
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
@@ -390,6 +391,13 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                         }
 
                         HttpClientContext.Add("URl_ForgotPassword_DP", Url);
+                        List<EventParam> parameterList = new List<EventParam>();
+                        PostEventData postEventData = new PostEventData();
+                        postEventData.EventParam.Add(new EventParam() { Name = "URl_ForgotPassword_DP", Value = HttpClientContext.Get("URl_ForgotPassword_DP") });
+                        postEventData.EventParam.Add(new EventParam() { Name = "BookedNumber", Value = BookedNumber });
+                        postEventData.EventParam.Add(new EventParam() { Name = "Lang", Value = HttpClientContext.Get("Lang") });
+
+                        notification.CallNotification("Password/ResetPasswordEmail", Email, postEventData, HttpClientContext.Get("ResponseCode")).GetAwaiter().GetResult();
 
                     }
                     else
@@ -398,6 +406,13 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                         param.Add(new @params { key = "code", value = code });
                         Url = deepLinkingGeneration.GetDeepLinking("email_verification", "verify_email", param);
                         HttpClientContext.Add("URl_VerificationCode_DP", Url);
+
+                        List<EventParam> parameterList = new List<EventParam>();
+                        PostEventData postEventData = new PostEventData();
+                        postEventData.EventParam.Add(new EventParam() { Name = "URl_VerificationCode_DP", Value = HttpClientContext.Get("URl_VerificationCode_DP") });
+                        postEventData.EventParam.Add(new EventParam() { Name = "BookedNumber", Value = BookedNumber });
+                        postEventData.EventParam.Add(new EventParam() { Name = "Lang", Value = HttpClientContext.Get("Lang") });
+                        notification.CallNotification("Password/ResetPasswordEmail", Email, postEventData, HttpClientContext.Get("ResponseCode")).GetAwaiter().GetResult();
 
                     }
                 }
@@ -412,7 +427,10 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     DeviceId = registrationTbl.DeviceId;
                 HttpClientContext.Add("uniqueDeviceId", Email);
                 HttpClientContext.Add("BookedNumber", BookedNumber);
-                CommonUtilites.CallNotification("ResetPasswordEmail", null, Email, null);
+               
+               
+                
+               
                 return (new ValidationMsg())[ResponseCode.Success].Result;
             }
         }
@@ -656,10 +674,11 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
         {
             if (MSISDNOrEmail != null)
             {
+                bool IsEmail = false;
                 string _MSISDNOrEmail;
                 using (WSCEntities db = new WSCEntities())
                 {
-                    if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05"))
+                    if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05") || MSISDNOrEmail.StartsWith("+966") || MSISDNOrEmail.StartsWith("57") || MSISDNOrEmail.All(char.IsDigit))
                     {
 
                         if (!MSISDNOrEmail.StartsWith(COUNTRY_CODE))
@@ -676,6 +695,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     else
                     {
                         _MSISDNOrEmail = MSISDNOrEmail;
+                        IsEmail = true;
                     }
                     int regId;
                     string verficationCode = string.Empty;
@@ -711,12 +731,20 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                         db.SaveChanges();
                     }
 
+                    if (IsEmail )
+                    {
+                        int responseCode;
+                        SendCodeToEmail(user.Email, verficationCode, PrimaryNumber.BookedNumber, out  responseCode);
+                    }
+                    else
+                    {
+                        HttpClientContext.Add("ResponseCode", "OTP");
+                        HttpClientContext.Add("uniqueDeviceId", PrimaryNumber.BookedNumber);
+                        HttpClientContext.Add("VerficationCode", verficationCode);
 
-                    HttpClientContext.Add("ResponseCode", "OTP");
-                    HttpClientContext.Add("uniqueDeviceId", PrimaryNumber.BookedNumber);
-                    HttpClientContext.Add("VerficationCode", verficationCode);
+                        HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));
+                    }
                    
-                    HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));
 
                     return (new ValidationMsg())[ResponseCode.Success].Result;
 
@@ -731,6 +759,8 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                 return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
             }
         }
+
+       
     }
 }
 

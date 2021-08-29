@@ -1,4 +1,5 @@
 ﻿using LP.WSC.Core.General;
+using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
@@ -32,6 +33,49 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     List<SubscriptionType> Promotions = new List<SubscriptionType>();
                     details = CartObj.GetNumberDetails(FatherRegidInt, UIProcess);
 
+                    //plan Price Detaile 
+                    decimal planCost = 0;
+                    ResultCode priceResultCode;
+                    List<int> ListIDs = new List<int>();
+                    CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == FatherRegidInt);
+                    if (oCustomerAgeRange != null)
+                    {
+                        UserSelectedPlan PlanDetails = db.UserSelectedPlan.FirstOrDefault(x => x.BookedNumberId == oCustomerAgeRange.BookedNumberId && x.RegId == oCustomerAgeRange.SubRegId);
+                        if (PlanDetails != null)
+                        {
+                            ListIDs = PlanDetails.SubscriptionTypeIDs.ToIntegerList();
+                        }
+                        using (POPlanServices client1 = new POPlanServices())
+                        {
+                            if (oCustomerAgeRange.Booked_Numbers != null && oCustomerAgeRange.Booked_Numbers.ReservationStatus == (int)ReservationType.commit)
+                            {
+                                planCost = 0;
+                                foreach (var Simplan in details)
+                                {
+                                    Simplan.PlanPrice = planCost;
+                                }
+                            }
+                            else
+                            {
+                                var planprice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Convert.ToInt16(oCustomerAgeRange.Booked_Numbers.ProductCode), MSISDN = oCustomerAgeRange.Booked_Numbers?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = PlanDetails.PromotionId ?? 0 } }, true, out priceResultCode);
+                                if (priceResultCode.ErrorCode == "000")
+                                {
+                                    planCost = (decimal)planprice.NetCostVATExc;
+                                    foreach (var Simplan in details)
+                                    {
+                                        Simplan.PlanPrice = planCost;
+                                    }
+
+                                }
+                            }
+
+                        }
+                    }
+
+
+
+
+
                     if (details == null)
                     {
                         Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
@@ -43,7 +87,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                     {
                         TotalnumberPrice = numberPrice.total + TotalnumberPrice;
                     }
-                    decimal _paymnetAmount = Math.Ceiling((TotalnumberPrice) * multiplier) / multiplier;
+                    decimal _paymnetAmount = Math.Ceiling(((TotalnumberPrice) + planCost) * multiplier) / multiplier;
                     decimal _vatAmount = Math.Ceiling(((_paymnetAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                     decimal _totalVatIncluded = Math.Ceiling((_paymnetAmount + _vatAmount) * multiplier) / multiplier;
 
@@ -77,13 +121,13 @@ namespace LP.WSC.Micro.Family.Cart.V3
                 {
                     Registration UserRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == regId);
                     List<int> UserSubAccount = UserRegistrationDetails.Access.Where(x => x.AccessTypeID == 1).Select(x => x.BookedNumberID).ToList();
-                    List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.Include("VanityLevels").OrderByDescending(x => x.ReservationTime).Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) && ((x.ReservationStatus == (int)ReservationType.autoCancel) || x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit || (x.ReservationStatus == (int)ReservationType.cancel && x.IsMNP )))).ToList();
+                    List<Booked_Numbers> UserBookedNumbers = db.Booked_Numbers.Include("VanityLevels").OrderByDescending(x => x.ReservationTime).Where(x => (x.RegId == regId || UserSubAccount.Contains(x.ID)) && ((x.ReservationStatus == (int)ReservationType.autoCancel) || x.ReservationStatus == (int)ReservationType.initial || (x.ReservationStatus == (int)ReservationType.commit || (x.ReservationStatus == (int)ReservationType.cancel && x.IsMNP)))).ToList();
                     UserBookedNumbers = UserBookedNumbers.DistinctBy(x => x.BookedNumber).ToList();
-                    
+
                     //--------------------------------------------------if the Account has expired number and the same number   re reserved Again and Activated , the Pending reservation must not return the Expired one ------------------------------
 
-                     UserBookedNumbers = UserBookedNumbers.Where(x => x.BookingStatus == 0 && !x.IsHidden).ToList();
-                   
+                    UserBookedNumbers = UserBookedNumbers.Where(x => x.BookingStatus == 0 && !x.IsHidden).ToList();
+
                     //----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
                     List<string> productcodes = new List<string>();
                     Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
@@ -140,6 +184,8 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             bool IsMain = true;
                             ESimDetails SimDetails = _EismDetails.FirstOrDefault(x => x.BookedNumberID == number.ID && x.IsValid == true);
                             ServicePayment payment = number.ServicePayment;
+                            if (payment == null && (number.ServicePaymentId != null && number.ServicePaymentId != 0))
+                                payment = db.ServicePayment.FirstOrDefault(x => x.ID == number.ServicePaymentId);
                             DeliveryRequest deliveryDetail = deliveryDetails.FirstOrDefault(x => x.ID == number.DeliveryRequestId);
                             FamilyBookedNumber BookedNumber = new FamilyBookedNumber();
                             BookedNumber.MSISDN = number.BookedNumber;
@@ -172,7 +218,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             else
                                 BookedNumber.IsPaid = false;
 
-                            if(process.ToLower()== "iot" && SimDetails!=null && SimDetails.IsValid==true)
+                            if (process.ToLower() == "iot" && SimDetails != null && SimDetails.IsValid == true)
                             {
                                 BookedNumber.IsPaid = true;
                             }
@@ -180,7 +226,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             if (deliveryDetail != null /*&& deliveryDetail.DeliveryStatusId == 3*/ && number.ReservationStatus != (int)ReservationType.autoCancel)
                             {
                                 DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient();
-                                bool  IsTripCompleted = Client.IsTripCompleted(deliveryDetail.CareemBookingID, deliveryDetail.RegID);
+                                bool IsTripCompleted = Client.IsTripCompleted(deliveryDetail.CareemBookingID, deliveryDetail.RegID);
                                 BookedNumber.IsDelivered = IsTripCompleted;
                             }
                             else BookedNumber.IsDelivered = false;

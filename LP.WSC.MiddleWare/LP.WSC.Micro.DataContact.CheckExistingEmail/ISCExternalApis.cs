@@ -95,6 +95,14 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         PaymentHistoryLogs GetPaymentTransactionsHistory(string email, DateTime fromDate, DateTime toDate);
         [OperationContract]
         UsageHistoryResponse GetUsageHistorySummaryForPayAsYouGo(string msisdn, DateTime fromDate, DateTime toDate);
+        [OperationContract]
+        GetInitialCustomersForCertainPeriodResponse GetInitialCustomersForCertainPeriod(DateTime fromDate, DateTime toDate);
+        [OperationContract]
+        GetCustomerPropertiesResponse GetCustomerProperties(string MSISDN, List<string> properties);
+        [OperationContract]
+        bool IsCustomerDownloadedApp(string MSISDN);
+        [OperationContract]
+        PaymentTestToolResponse PaymentTestTool(string Regids);
 
         /// <summary>
         /// Get registration info

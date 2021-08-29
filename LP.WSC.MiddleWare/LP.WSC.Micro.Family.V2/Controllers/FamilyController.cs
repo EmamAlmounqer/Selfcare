@@ -90,7 +90,7 @@ namespace LP.WSC.Micro.Family.V2.Controllers
 
                         returnParam = opration.ReservRandomNumber(Email, process);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "ReservRandomNumber");
+                        audit.NotifyOutputParameters(outParam, "", "FamilyReserveRandomNumber");
                         //// return returnParam;
 
                         // //  var statusCode = returnParam. == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;

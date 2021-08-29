@@ -1414,7 +1414,7 @@ namespace LP.WSC.Micro.ExternalApis
                 var paT = paymentT.FirstOrDefault(x => x.ID == payid);
                 if (paS != null)
                 {
-                    if (paS.IsConfirmed == false || paS.IsConfirmed==null)
+                    if (paS.IsConfirmed == false || paS.IsConfirmed == null)
                     {
                         count += 1;
                         paS.IsConfirmed = true;
@@ -1422,7 +1422,7 @@ namespace LP.WSC.Micro.ExternalApis
                         paS.PaymentStatus = 4;
                         paS.OrderID = paT.OrderID;
                         paS.PAYID = paT.PaymentID;
-                       
+
                     }
                     if (paT.StatusID != 4)
                     {
@@ -1477,13 +1477,186 @@ namespace LP.WSC.Micro.ExternalApis
             //var responseCode = new ResponseCode();
             int responseCode1 = 1;
             var externalApi = new ExternalApis();
-            response = externalApi.ConfirmOneTimeRecharge(paymentTransactionId, orderID, status,out responseCode1);
+            response = externalApi.ConfirmOneTimeRecharge(paymentTransactionId, orderID, status, out responseCode1);
             responseCode = responseCode1;
-           // if(responseCode1 == 0)
+            // if(responseCode1 == 0)
+            return response;
+        }
+
+        public static GetInitialCustomersForCertainPeriodResponse GetInitialCustomersForCertainPeriod(DateTime fromDate, DateTime toDate)
+        {
+            GetInitialCustomersForCertainPeriodResponse response = new GetInitialCustomersForCertainPeriodResponse();
+            var responseCode = 0;
+            var externalApi = new ExternalApis();
+            response = externalApi.GetInitialCustomersForCertainPeriod(fromDate, toDate, out responseCode);
+            if (responseCode == 0)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+
+            return response;
+        }
+
+        public static GetCustomerPropertiesResponse GetCustomerProperties(string MSISDN, List<string> properties)
+        {
+            GetCustomerPropertiesResponse response = new GetCustomerPropertiesResponse();
+            int responseCode = 0;
+            var externalApi = new ExternalApis();
+            response = externalApi.GetCustomerProperties(MSISDN, properties, out responseCode);
+            if (responseCode == 0)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -4)
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result; ;
+            }
+            else
+            {
+                response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result; ;
+            }
+
             return response;
         }
 
 
+        public bool IsCustomerDownloadedApp(string MSISDN)
+        {
+            WSCEntities context = new WSCEntities();
+            //Get Booked Number Details 
+            Booked_Numbers NumberDetails = context.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+            if(NumberDetails!=null)
+            {
+                //Get Registration Details 
+                Registration UserRegistrtation = context.Registration.FirstOrDefault(x => x.ID == NumberDetails.RegId);
+                if(UserRegistrtation!=null && UserRegistrtation.Email!=null && UserRegistrtation.ChannelID!=null)
+                {
+                    if(UserRegistrtation.ChannelID.ToLower()=="web")
+                    {
+                        bool UserDevice = context.UserDevices.Any(x => x.RegID == UserRegistrtation.ID && x.ChannelID.ToLower() != "web");
+                        return UserDevice;
+                    }
+                    else
+                    {
+                        return true;
+                    }
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            else
+            {
+                return false;
+            }
+
+           
+        }
+
+        public static  PaymentTestToolResponse PaymentTestTool(string Regids)
+        {
+            PaymentTestToolResponse Results = new PaymentTestToolResponse();
+            int CommitCounte = 0;
+            int InitialCounte = 0;
+            int CanceldCounte = 0;
+
+            List<int> ListIDs = Regids.ToIntegerList();
+            ListIDs = ListIDs.Distinct().ToList();
+            WSCEntities db = new WSCEntities();
+
+            List<Booked_Numbers> CommitedNumber = db.Booked_Numbers.Where(x => ListIDs.Contains(x.RegId ?? 0) && x.ReservationStatus == 3).ToList();
+            List<int> ComitR=CommitedNumber.Select(x => x.RegId??0).ToList();
+
+           foreach (int comitR in ComitR)
+            {
+               ListIDs.Remove(comitR);
+            }
+
+
+            List<Booked_Numbers> InitialNUmber  = db.Booked_Numbers.Where(x => ListIDs.Contains(x.RegId ?? 0) && x.ReservationStatus == 1).ToList();
+            List<int> InitialomitR = InitialNUmber.Select(x => x.RegId ?? 0).ToList();
+
+            foreach (int initialomitR in InitialomitR)
+            {
+                ListIDs.Remove(initialomitR);
+            }
+
+            List<Booked_Numbers> CanceldNUmber = db.Booked_Numbers.Where(x => ListIDs.Contains(x.RegId ?? 0) && x.ReservationStatus == 4).OrderByDescending(x => x.ReservationTime).DistinctBy(x=>x.RegId).ToList();
+            List<int> canceledR = CanceldNUmber.Select(x => x.RegId ?? 0).ToList();
+
+            foreach (int CanceledR in canceledR)
+            {
+                ListIDs.Remove(CanceledR);
+            }
+
+           
+
+            Results.CommitedNumber = new List<PaymentTestList>();
+            Results.InitialNumber = new List<PaymentTestList>();
+            Results.CanceledNumber = new List<PaymentTestList>();
+            Results.ExpiredNumber = new List<PaymentTestList>();
+            foreach (var Cnumber in CommitedNumber)
+            {
+               
+                PaymentTestList nuberdetails = new PaymentTestList()
+                {
+                    Regid = Cnumber.RegId ?? 0,
+                    Email = Cnumber.Email,
+                    MSISDN = Cnumber.BookedNumber,
+                    BookedNumberid = Cnumber.ID,
+                    Stutas=Cnumber.ReservationStatus??0
+
+
+                };
+                CommitCounte++;
+                Results.CommitedNumber.Add(nuberdetails);
+                
+            }
+            Results.CommitedCounter = CommitCounte;
+
+            foreach (var Innumber in InitialNUmber)
+            {
+
+                PaymentTestList nuberdetails = new PaymentTestList()
+                {
+                    Regid = Innumber.RegId ?? 0,
+                    Email = Innumber.Email,
+                    MSISDN = Innumber.BookedNumber,
+                    BookedNumberid = Innumber.ID,
+                    Stutas= Innumber.ReservationStatus??0
+
+                };
+                InitialCounte++;
+                Results.InitialNumber.Add(nuberdetails);
+            }
+            Results.InitialCounter = InitialCounte;
+
+            foreach (var canceldNUmber in CanceldNUmber)
+            {
+
+                PaymentTestList nuberdetails = new PaymentTestList()
+                {
+                    Regid = canceldNUmber.RegId ?? 0,
+                    Email = canceldNUmber.Email,
+                    MSISDN = canceldNUmber.BookedNumber,
+                    BookedNumberid = canceldNUmber.ID,
+                    Stutas = canceldNUmber.ReservationStatus ?? 0
+
+                };
+                CanceldCounte++;
+                Results.CanceledNumber.Add(nuberdetails);
+            }
+            Results.InitialCounter = CanceldCounte;
+
+          
+
+            return Results;
+        }
 
     }
 }

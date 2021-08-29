@@ -39,6 +39,8 @@ namespace LP.WSC.Micro.Login.API
         private bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
         private string testOTP = System.Configuration.ConfigurationManager.AppSettings["TestOTP"];
         private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
+        private bool GetActivationDate = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["GetActivationDate"]);
+
         private ResponseResult Result;
         private ValidationMsg validationMsg;
 
@@ -53,15 +55,15 @@ namespace LP.WSC.Micro.Login.API
         {
             booleanResult result = new booleanResult();
             //WSCAPISession userSessions = null;
-             WSCSession userSessions = null;
+            WSCSession userSessions = null;
             string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id");//WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
             using (WSCEntities db = new WSCEntities())
             {
                 //-----------Old Table------------------
-               // userSessions = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId");
+                // userSessions = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId");
                 //---------------------------------------
                 //----------New Table------------------
-                userSessions = db.WSCSession.Include("WSCSessionData").FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(y=>y.APIKey == "RegId")!=null);
+                userSessions = db.WSCSession.Include("WSCSessionData").FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(y => y.APIKey == "RegId") != null);
                 //---------------------------------------
             }
             CommonSession.ClearSessionsDB(sessionId);
@@ -86,7 +88,7 @@ namespace LP.WSC.Micro.Login.API
             string ChannelID = HttpClientContext.Get("ChannelID");
             using (WSCEntities db = new WSCEntities())
             {
-                string userRegid = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(c=>c.APIKey == "RegId")!=null)?.WSCSessionData.FirstOrDefault(x=>x.APIKey == "RegId").APIValue;
+                string userRegid = db.WSCSession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(c => c.APIKey == "RegId") != null)?.WSCSessionData.FirstOrDefault(x => x.APIKey == "RegId").APIValue;
                 if (userRegid != null)
                 {
 
@@ -154,6 +156,7 @@ namespace LP.WSC.Micro.Login.API
             RegistrationValidationResponse Response = new RegistrationValidationResponse();
             Response.Result = new StatusInformation();
             Response.Result.Status = StatusCode.Valid;
+            //string SJoiningDate = null;
             Access Access = null;
             int scheduledaction = 0;
             bool hadbookednumber = false;
@@ -256,6 +259,37 @@ namespace LP.WSC.Micro.Login.API
                             OwnerEmail = RegidForOwner.Email;
 
                         }
+
+                        //if (GetActivationDate)
+                        //{
+                        //    SubscribtionData subscribtionDetails = null;
+                        //    int result = NobillCustomerDetails.GetSubscribtionData(bookedNumberId.BookedNumber, out subscribtionDetails);
+
+                        //    if (result == 0)
+                        //    {
+                        //        string accountNumber = subscribtionDetails.account_number;
+                        //        ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                        //        try
+                        //        {
+
+                        //            SJoiningDate = Client.GetActivationDateByAccountNo(accountNumber).ToWSCFormat();
+                        //            if (SJoiningDate == null)
+                        //            {
+                        //                SJoiningDate = user.DateTime.ToWSCFormat();
+                        //            }
+                        //        }
+                        //        catch
+                        //        {
+                        //            SJoiningDate = user.DateTime.ToWSCFormat();
+                        //        }
+                        //    }
+
+                        //}
+                        //else
+                        //{
+                        //    SJoiningDate = user.DateTime.ToWSCFormat();
+                        //}
+
                         UserProfileData = new UserProfileData()
                         {
                             EmailAddress = Email,
@@ -264,6 +298,7 @@ namespace LP.WSC.Micro.Login.API
                             isPasswordSet = isPasswordSet,
                             UID = user.ID,
                             #region UpdateProfile
+
                             JoiningDate = user.DateTime.ToWSCFormat(),
                             AnyFrozenNumber = false,//IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out CustomerData, true),
@@ -588,6 +623,7 @@ namespace LP.WSC.Micro.Login.API
                             OwnerEmail = RegidForOwner.Email;
 
                         }
+
                         UserProfileData = new UserProfileData()
                         {
                             EmailAddress = Email,
@@ -1334,7 +1370,7 @@ namespace LP.WSC.Micro.Login.API
             {
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
                 DateTime InitialexpiryDate = Intervalfun(ExtendedInitialReservePeriod);
-                foreach (Booked_Numbers item in db.Booked_Numbers.Where(p => p.RegId == user.ID && p.Email == null && p.Registration.Email != ""))
+                foreach (Booked_Numbers item in db.Booked_Numbers.Where(p => p.RegId == user.ID && p.Email == null && user.Email != ""))
                 {
                     item.Email = user.Email;
                     item.BookingExpiryDate = InitialexpiryDate;
@@ -1549,6 +1585,7 @@ namespace LP.WSC.Micro.Login.API
 
         public LoginData LoginByDeviceID(string password)
         {
+            string SJoiningDate = null;
             string NewSessionId = HttpClientContext.Get("APISessionId").ToString();
             UserProfileData userdata = new UserProfileData();
             LoginData logindata = new LoginData();
@@ -1613,7 +1650,45 @@ namespace LP.WSC.Micro.Login.API
                 {
                     ClientContext.Instance.Add("AppVersion", (string)HttpClientContext.Get("AppVersion"));
                 }
-                userdata.JoiningDate = user.DateTime.ToWSCFormat();
+
+                if (GetActivationDate)
+                {
+                    SubscribtionData subscribtionDetails = null;
+                    Booked_Numbers NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                    if (NumbersDetails != null)
+                    {
+                        int result = NobillCustomerDetails.GetSubscribtionData(NumbersDetails.BookedNumber, out subscribtionDetails);
+
+                        if (result == 0)
+                        {
+                            string accountNumber = subscribtionDetails.account_number;
+                            ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                            try
+                            {
+
+                                userdata.JoiningDate = Client.GetActivationDateByAccountNo(accountNumber).ToWSCFormat();
+                                if (userdata.JoiningDate == null)
+                                {
+                                    userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                                }
+                            }
+                            catch
+                            {
+                                userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                            }
+                        }
+                    }
+                    else
+                    {
+                        userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                    }
+
+                }
+                else
+                {
+                    userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                }
+
                 userdata.force_3ds = Convert.ToBoolean(Force_3ds);
                 userdata.RefererCode = null; //user?.PromoCode?.Code;
                 //Core.CRMIntegration.ReadCustomerResponse CustomerData;
@@ -1782,7 +1857,7 @@ namespace LP.WSC.Micro.Login.API
                     {
                         logindata.Response = validationMsg[ResponseCode.SubscriptionTypeIsNotDigital].Result;
                         return logindata;
-                       
+
                     }
                 }
             }

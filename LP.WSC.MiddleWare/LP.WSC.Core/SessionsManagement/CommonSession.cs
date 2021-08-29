@@ -126,9 +126,9 @@ namespace LP.WSC.Core.SessionsManagement
 
                 //    LogOutSession(seOut);
                 //}
-
+                
                 //-----------------New Table -----------
-                var list = db.WSCSession.Include("WSCSessionData").Where(z => z.WSCSessionData.Any(x=>x.APIValue == Email) && z.WSCAPISessionID != SessionID).Select(si => si.WSCAPISessionID).ToList();
+                var list = db.WSCSession/*.Include("WSCSessionData")*/.Where(z => z.WSCSessionData.Any(x=>x.APIValue == Email) && z.WSCAPISessionID != SessionID).Select(si => si.WSCAPISessionID).ToList();
 
                 foreach (var seOut in list)
                 {

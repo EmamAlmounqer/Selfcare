@@ -25,6 +25,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
         private int PromoDiscountID = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["PromoDiscountID"]);
         private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
         private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
+        private bool GetActivationDate = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["GetActivationDate"]);
 
         private ValidationMsg validationMsg;
         public LoginDatav2 GetUserProfile()
@@ -110,7 +111,44 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                         userdata.IsEmailVerified = user.IsEmailVerified;
                         userdata.isPasswordSet = isPasswordSet;
                         userdata.UID = user.ID;
-                        userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                        if (GetActivationDate)
+                        {
+                            SubscribtionData subscribtionDetails = null;
+                            Booked_Numbers NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                            if (NumbersDetails != null)
+                            {
+                                int result = NobillCustomerDetails.GetSubscribtionData(NumbersDetails.BookedNumber, out subscribtionDetails);
+
+                                if (result == 0)
+                                {
+                                    string accountNumber = subscribtionDetails.account_number;
+                                    ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                                    try
+                                    {
+
+                                        userdata.JoiningDate = Client.GetActivationDateByAccountNo(accountNumber).ToWSCFormat();
+                                        if (userdata.JoiningDate == null)
+                                        {
+                                            userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                                        }
+                                    }
+                                    catch
+                                    {
+                                        userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                            }
+
+                        }
+                        else
+                        {
+                            userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                        }
+                        
                         userdata.AnyFrozenNumber = false;//IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList());
                         userdata.FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData);
                         userdata.FlowStatusFlages = null /*CommonUtilites.GetFlowStatusFlags(user.ID/*, out customerData)*/;
@@ -323,19 +361,51 @@ namespace LP.WSC.Micro.GetUserProfile.API.V4
                 Core.CRMIntegration.ReadCustomerResponse customerData;
                 Response.Status = (int)CommonUtilites.GetFlowStatus(regid, out customerData);
                 Response.FlowStatusFlags = CommonUtilites.GetFamilyFlowStatusFlags(regid/*, out customerData*/);
-                //using (WSCEntities db = new WSCEntities())
-                //{
 
-                //    Registration reg = db.Registration.FirstOrDefault(p => p.ID == regid);
-                //    if (reg != null)
-                //    {
-                //        if (reg?.ChannelID == "DST" || (!db.UserCreditCard.Any(p => p.RegID == regid && p.IsActive) && reg.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)))
-                //        {
-                //            Response.IsCustomerAssisted = true;
-                //        }
-                //    }
-                //}
+
+                //Get the Pending Acoount Details from the data base 
+
+                using (WSCEntities db = new WSCEntities())
+                {
+                    CustomerAgeRange customerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == regid);
+                    if (customerAgeRange == null || (customerAgeRange.BookedNumberId != null && customerAgeRange.Booked_Numbers.BookingStatus == 1))
+                    {
+                        Response.ProdactCode = null;
+                        Response.PendingEmail = null;
+                        Response.TagName = null;
+                    }
+                    else
+                    {
+                        if (customerAgeRange.MainRegId == customerAgeRange.SubRegId)
+                        {
+                            //Registration MainRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == customerAgeRange.MainRegId);
+                            //var numberdetails = MainRegistrationDetails.Booked_Numbers.OrderByDescending(x=>x.ReservationTime).FirstOrDefault(x => x.BookingStatus == 0);
+                            if (customerAgeRange != null && customerAgeRange.BookedNumberId != null)
+                            {
+                                Response.ProdactCode = customerAgeRange.Booked_Numbers.ProductCode;
+                            }
+                            else
+                            {
+                                Response.ProdactCode = customerAgeRange.Registration.ProductCode;
+                            }
+
+                            Response.PendingEmail = customerAgeRange.Registration.Email;
+                        }
+                        else
+                        {
+                            Registration SubRegistrationDetails = db.Registration.FirstOrDefault(x => x.ID == customerAgeRange.SubRegId);
+                            Response.ProdactCode = customerAgeRange.Registration.ProductCode;
+                            Response.PendingEmail = customerAgeRange.Registration.Email;
+                        }
+
+                        Response.TagName = customerAgeRange.TagName;
+                    }
+                }
+
+                //------------------------------------
+
                 Response.force_3ds = Convert.ToBoolean(Force_3ds);
+               
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
             }

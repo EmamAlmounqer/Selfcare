@@ -21,6 +21,7 @@ namespace LP.WSC.Micro.Login.API.V2.Controllers
         {
             var param = new Dictionary<string, object>();
             param.Add("token", token);
+            param.Add("tokenSecret", tokenSecret);
             param.Add("socialMediaType", socialMediaType.ToString());
             param.Add("lang", lang);
             var outParam = new Dictionary<string, object>();
@@ -34,7 +35,7 @@ namespace LP.WSC.Micro.Login.API.V2.Controllers
                     {
                         returnParam = connectOperation.SocialLogin(token, tokenSecret, socialMediaType, lang);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "SocialLogin");
+                        audit.NotifyOutputParameters(outParam, "", "SocialLoginV2");
                         //  return returnParam;
                     }
                 }

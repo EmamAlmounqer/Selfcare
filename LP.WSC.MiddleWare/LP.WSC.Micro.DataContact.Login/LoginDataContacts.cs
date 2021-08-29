@@ -782,6 +782,9 @@ namespace LP.WSC.Micro.DataContact.Login
         [DataMember]
         public string AccountNumber { get; set; }
         [DataMember]
+        public string JoiningDate { get; set; }
+        
+        [DataMember]
         public string PhotoURL { get; set; }
 
         [DataMember]
@@ -791,8 +794,7 @@ namespace LP.WSC.Micro.DataContact.Login
         [DataMember]
         public bool isSubscribed { get; set; }
 
-        [DataMember]
-        public string JoiningDate { get; set; }
+       
         [DataMember]
         public bool AnyFrozenNumber { get; set; }
 

@@ -30,6 +30,10 @@ namespace LP.WSC.Micro.UpdateEmail.API
         DataContract.UpdateEmail.APIResponse APIResultResponse = null;
         private static string Internal_APIURl = ConfigurationManager.AppSettings["Internal_APIURl"];
 
+        private static string TestEnviromentRegisterationOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"].ToString();
+        private static bool AllowTestEnviromentRegisterationOTP = Convert.ToBoolean(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
+
+
         public bool UpdateEmailRequest(string newEmail, string currentEmail, out ResponseCode responseCode)
         {
             using (WSCEntities db = new WSCEntities())
@@ -222,7 +226,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 var readCustomerObj = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = user.CustomerID });
 
                 #region ---------Validations----------
-                if (updateEmailRequest == null)
+                if (updateEmailRequest == null || (AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
                 {
                     responseCode = ResponseCode.VerificationCodeHasBeenExpired;
                     return false;
