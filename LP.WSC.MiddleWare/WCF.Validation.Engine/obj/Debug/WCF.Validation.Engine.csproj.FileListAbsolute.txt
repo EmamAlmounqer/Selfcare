@@ -54,3 +54,4 @@ C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csproj.CoreCompileInputs.cache
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
 C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
+C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csproj.AssemblyReference.cache
