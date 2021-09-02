@@ -534,7 +534,9 @@ namespace Lp.WSC.Micro.DataSharing.Api
 
 
 
-            ///-------------------------------------------------------------------
+            ///-------------------------------------------------------------------///
+             WSCEntities db = new WSCEntities();
+            List<int> BookedNumberIds = new List<int>();
             foreach (var planShareDetail in planShareDetails)
             {
                 LP.WSC.Core.POPlanServices.PlanSharingRequest request = new PlanSharingRequest();
@@ -543,11 +545,27 @@ namespace Lp.WSC.Micro.DataSharing.Api
                 planShareDetail.Type = planShareDetail.Type.ToUpper();
                 request.ServiceType = (eServiceType)Enum.Parse(typeof(eServiceType), planShareDetail.Type);
                 requests.Add(request);
+
+                var GetBookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == planShareDetail.MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                if(GetBookedNumberDetails!=null)
+                {
+                    BookedNumberIds.Add(GetBookedNumberDetails.ID);
+                }
+
             }
 
             bool results = client.AssignPlanSharings(MSISDN, requests, out resultCode);
             if (results)
             {
+
+
+                List<CustomersAllowanceRequests> AllowanceRequestDetails = db.CustomersAllowanceRequests.Where(x => BookedNumberIds.Contains(x.BookedNumberId ?? 0) && x.Regid == regId).ToList();
+                if(AllowanceRequestDetails!=null && AllowanceRequestDetails.Count>0  )
+                {
+                    db.CustomersAllowanceRequests.RemoveRange(AllowanceRequestDetails);
+                    db.SaveChanges();
+                }
+
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
             }

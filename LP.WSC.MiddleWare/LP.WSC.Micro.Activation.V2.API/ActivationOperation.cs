@@ -1509,7 +1509,7 @@ namespace LP.WSC.Micro.Activation.V2.API
 
 
                 WSCEntities db = new WSCEntities();
-                Booked_Numbers MainAccountMSISD = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit /*&& x.BookingStatus == 1*/);
+                Booked_Numbers MainAccountMSISD = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 if (MainAccountMSISD != null)
                 {
                     SubscribtionData subscribtionDetails = null;

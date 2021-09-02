@@ -214,7 +214,7 @@ namespace LP.WSC.Micro.friendManagement.Controllers
                         returnParam = _friendManagementOperation.Delete(MSISDN, FreindMSISDN);
 
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "Request");
+                        audit.NotifyOutputParameters(outParam, "", "FriendDelete");
                        
                     }
                 }

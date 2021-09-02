@@ -190,7 +190,8 @@ namespace LP.WSC.Micro.DeliveryShipaCallBackService
                 bool isPlansSelected = false;
                 WSCEntities db = new WSCEntities();
                 Registration UserInformation = db.Registration.FirstOrDefault(x => x.ID == delivery.RegID);
-                string OrderDescription = "ActivationType" + ":" + "Digital activation Cash On Delivery" + "MSISDN" + ":" + UserInformation.Booked_Numbers.FirstOrDefault(x => x.IsPrimary == true).BookedNumber + "TotalTransactionAmount" + ":" + delivery.AmountToCollect;
+                List<Booked_Numbers> NumberDetails = db.Booked_Numbers.Where(x => x.RegId == UserInformation.ID).ToList();
+                string OrderDescription = "ActivationType" + ":" + "Digital activation Cash On Delivery" + "MSISDN" + ":" + NumberDetails.FirstOrDefault(x => x.IsPrimary == true && x.ReservationStatus==(int)ReservationType.initial).BookedNumber + "TotalTransactionAmount" + ":" + delivery.AmountToCollect;
                 LP.WSC.Core.wsPaymentGateWay.PaymentItem[] PaymentItems = new Core.wsPaymentGateWay.PaymentItem[0];
                 Booked_Numbers number = UserInformation.Booked_Numbers.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit);
                 bool ActiveNumber = UserInformation.Booked_Numbers.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);

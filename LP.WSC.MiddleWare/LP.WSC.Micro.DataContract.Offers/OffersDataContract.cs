@@ -45,6 +45,11 @@ namespace LP.WSC.Micro.DataContract.Offers
 
         [DataMember]
         public string OfferType { set; get; }
+
+        [DataMember]
+        public bool IsOfferRemovable { set; get; }
+
+        
     }
 
 

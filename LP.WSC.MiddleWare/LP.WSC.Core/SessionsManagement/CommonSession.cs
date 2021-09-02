@@ -73,15 +73,15 @@ namespace LP.WSC.Core.SessionsManagement
             //-------------------New Table-----------------------------------
             using (WSCEntities db = new WSCEntities())
             {
-                var sessionOut = db.WSCSession.Include("WSCSessionData").FirstOrDefault(z => z.WSCAPISessionID == SessionID);
+                var sessionOut = db.WSCSession/*.Include("WSCSessionData")*/.FirstOrDefault(z => z.WSCAPISessionID == SessionID);
                 //foreach (var seOut in sessionOut.WSCSessionData)
                 //{
                 //    db.WSCSessionData.Remove(seOut);
                 //}
                 //db.WSCSession.Remove(sessionOut);
                 //db.SaveChanges();
-                db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCSessionData]  where sessionID='" + sessionOut.ID + "'");
-                db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCSession]  where WSCAPISessionID='" + sessionOut.WSCAPISessionID + "'");
+                db.Database.ExecuteSqlCommand("delete from [VMWSC.digital].[dbo].[WSCSessionData]  where sessionID='" + sessionOut.ID + "'");
+                db.Database.ExecuteSqlCommand("delete from [VMWSC.digital].[dbo].[WSCSession]  where WSCAPISessionID='" + sessionOut.WSCAPISessionID + "'");
 
             }
             //------------------------------------------------

@@ -63,7 +63,7 @@ namespace LP.WSC.Micro.Login.API
                 // userSessions = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId");
                 //---------------------------------------
                 //----------New Table------------------
-                userSessions = db.WSCSession.Include("WSCSessionData").FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(y => y.APIKey == "RegId") != null);
+                userSessions = db.WSCSession/*.Include("WSCSessionData")*/.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.WSCSessionData.FirstOrDefault(y => y.APIKey == "RegId") != null);
                 //---------------------------------------
             }
             CommonSession.ClearSessionsDB(sessionId);
