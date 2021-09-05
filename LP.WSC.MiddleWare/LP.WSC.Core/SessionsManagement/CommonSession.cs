@@ -80,8 +80,8 @@ namespace LP.WSC.Core.SessionsManagement
                 //}
                 //db.WSCSession.Remove(sessionOut);
                 //db.SaveChanges();
-                db.Database.ExecuteSqlCommand("delete from [VMWSC.digital].[dbo].[WSCSessionData]  where sessionID='" + sessionOut.ID + "'");
-                db.Database.ExecuteSqlCommand("delete from [VMWSC.digital].[dbo].[WSCSession]  where WSCAPISessionID='" + sessionOut.WSCAPISessionID + "'");
+                db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCSessionData]  where sessionID='" + sessionOut.ID + "'");
+                db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCSession]  where WSCAPISessionID='" + sessionOut.WSCAPISessionID + "'");
 
             }
             //------------------------------------------------
