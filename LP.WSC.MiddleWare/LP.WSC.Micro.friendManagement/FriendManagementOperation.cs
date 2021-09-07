@@ -73,7 +73,7 @@ namespace LP.WSC.Micro.friendManagement
                         POResponse = client.GetConsumerDetails(FreindNumerDetails.BookedNumber, eServiceType.DATA, out resultCode);
                         if (resultCode.ErrorCode == "000")
                         {
-                            if (POResponse != null && POResponse.IsActive==true)
+                            if (POResponse != null)
                             {
                                 List<int> PlanShareIds = new List<int>();
                                 PlanShareIds.Add(POResponse.PlanShareId);
