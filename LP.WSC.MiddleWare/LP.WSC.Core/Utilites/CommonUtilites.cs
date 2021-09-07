@@ -1917,6 +1917,14 @@ namespace LP.WSC.Core.Utilites
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
+
+                            case (int)FlowStatusFlags.EsimSelected:
+                               
+                                if (db.ESimDetails.Any(p => p.RegID == RegId && p.IsESIM == true && p.IsValid == true))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
                             default:
                                 if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
                                     flowStatusFlags.Add(item.FlagsName, true);
