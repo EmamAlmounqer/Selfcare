@@ -258,8 +258,17 @@ namespace LP.WSC.Micro.DataTransfer.API
                     }
                     else
                     {
-                        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                        return Response;
+                        if(resultCode.ErrorCode=="117")
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.Destinationnumbernotactivated].Result;
+                            return Response;
+                        }
+                        else
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                            return Response;
+                        }
+                       
                     }
 
                 }

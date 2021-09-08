@@ -100,9 +100,6 @@
     <Reference Include="RestSharp, Version=106.6.10.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
       <HintPath>..\packages\RestSharp.106.6.10\lib\net452\RestSharp.dll</HintPath>
     </Reference>
-    <Reference Include="SocialMediaProxy">
-      <HintPath>..\External\SocialMediaProxy.dll</HintPath>
-    </Reference>
     <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
       <HintPath>..\packages\Swashbuckle.Core.5.6.0\lib\net40\Swashbuckle.Core.dll</HintPath>
     </Reference>
@@ -306,6 +303,10 @@
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
       <Name>LP.WSC.NobillCommunicator</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SocialMediaProxy\SocialMediaProxy\SocialMediaProxy.csproj">
+      <Project>{6b1a770d-759e-40a9-9b27-9a8d35dcafc7}</Project>
+      <Name>SocialMediaProxy</Name>
     </ProjectReference>
     <ProjectReference Include="..\WCF.Validation.Engine\WCF.Validation.Engine.csproj">
       <Project>{25d8726d-9174-4c0d-aacb-eb8def8a2789}</Project>

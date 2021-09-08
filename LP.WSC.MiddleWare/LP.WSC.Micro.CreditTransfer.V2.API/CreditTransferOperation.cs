@@ -562,15 +562,22 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     return results;
                 }
                 Verification verficationTbl = db.Verification.Where(p => p.Code == OTP && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
-                if (verficationTbl == null || !(AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
+                if (verficationTbl == null)
                 {
-                    results.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
-                    return results;
+                    if (!(AllowTestEnviromentRegisterationOTP && OTP == TestEnviromentRegisterationOTP))
+                    {
+                        results.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                        return results;
+                    }
+
                 }
                 else
                 {
+
                     verficationTbl.Status = 0;
                     db.SaveChanges();
+
+
                 }
 
 
@@ -604,6 +611,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                             case 27:
                             case 33:
+                            case 1:
                                 results.Response = (new ValidationMsg())[ResponseCode.TransferToIsNOTVMCust].Result;
                                 return results;
                             case 40:
