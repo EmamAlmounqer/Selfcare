@@ -2645,6 +2645,11 @@ namespace LP.WSC.Core.General
         Transferringcreditfortheselectedcountryisnotsupportedatthemoment,
 
 
+        [Description("Plan transfer not Allowed")]
+        [WSCEnumAttribute("-7220")]
+        PlantransfernotAllowed,
+
+
     }
 
     public class ValidationMsg

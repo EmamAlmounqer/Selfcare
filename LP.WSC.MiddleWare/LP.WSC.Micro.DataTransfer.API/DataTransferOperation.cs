@@ -263,6 +263,11 @@ namespace LP.WSC.Micro.DataTransfer.API
                             Response.Response = (new ValidationMsg())[ResponseCode.Destinationnumbernotactivated].Result;
                             return Response;
                         }
+                        else if (resultCode.ErrorCode == "149")
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.PlantransfernotAllowed].Result;
+                            return Response;
+                        }
                         else
                         {
                             Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
