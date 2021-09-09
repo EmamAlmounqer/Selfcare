@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
@@ -147,6 +147,7 @@
       <xs:enumeration value="NotifyPromoExpiry" />
       <xs:enumeration value="AddShadowSubscriptionForExistingContentService" />
       <xs:enumeration value="PlanTransfer" />
+      <xs:enumeration value="PlanShare" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eProcessAction" nillable="true" type="tns:eProcessAction" />
@@ -261,6 +262,7 @@
       <xs:element minOccurs="0" name="FreePlan" nillable="true" type="tns:PlanDTO" />
       <xs:element minOccurs="0" name="FreeServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="IsAllowed" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsApplicable" type="xs:boolean" />
       <xs:element minOccurs="0" name="LastRenewalFreeServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
@@ -895,6 +897,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="CallBarring">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">23</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
@@ -979,6 +988,7 @@
       <xs:element minOccurs="0" name="ChannelID" type="xs:int" />
       <xs:element xmlns:q8="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Filters" nillable="true" type="q8:ArrayOfKeyValueOfstringstring" />
       <xs:element minOccurs="0" name="IncludeDisabledServices" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IncludeOptionalServices" type="xs:boolean" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PackageTypeID" type="xs:int" />
       <xs:element xmlns:q9="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PackageTypeIDs" nillable="true" type="q9:ArrayOfint" />
@@ -1009,6 +1019,7 @@
       <xs:element minOccurs="0" name="AdjustmentReason" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="AllowMultiple" type="xs:boolean" />
       <xs:element minOccurs="0" name="ChargingType" type="tns:eServiceChargingType" />
+      <xs:element minOccurs="0" name="ConsiderNobillInitialBalanceField" type="xs:boolean" />
       <xs:element minOccurs="0" name="Cost" type="xs:decimal" />
       <xs:element minOccurs="0" name="CostVATExc" type="xs:decimal" />
       <xs:element minOccurs="0" name="CounterId" type="xs:int" />

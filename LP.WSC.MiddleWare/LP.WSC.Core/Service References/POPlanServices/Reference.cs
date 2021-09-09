@@ -757,6 +757,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         PlanTransfer = 44,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlanShare = 45,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1435,6 +1438,9 @@ namespace LP.WSC.Core.POPlanServices {
         private bool IsAllowedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsApplicableField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int LastRenewalFreeServiceIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1594,6 +1600,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IsAllowedField.Equals(value) != true)) {
                     this.IsAllowedField = value;
                     this.RaisePropertyChanged("IsAllowed");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsApplicable {
+            get {
+                return this.IsApplicableField;
+            }
+            set {
+                if ((this.IsApplicableField.Equals(value) != true)) {
+                    this.IsApplicableField = value;
+                    this.RaisePropertyChanged("IsApplicable");
                 }
             }
         }
@@ -4329,6 +4348,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         SMS_INT_OFF_PEAK = 22,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CallBarring = 23,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -4752,6 +4774,9 @@ namespace LP.WSC.Core.POPlanServices {
         private bool IncludeDisabledServicesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IncludeOptionalServicesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MSISDNField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -4820,6 +4845,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IncludeDisabledServicesField.Equals(value) != true)) {
                     this.IncludeDisabledServicesField = value;
                     this.RaisePropertyChanged("IncludeDisabledServices");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IncludeOptionalServices {
+            get {
+                return this.IncludeOptionalServicesField;
+            }
+            set {
+                if ((this.IncludeOptionalServicesField.Equals(value) != true)) {
+                    this.IncludeOptionalServicesField = value;
+                    this.RaisePropertyChanged("IncludeOptionalServices");
                 }
             }
         }
@@ -4961,6 +4999,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.eServiceChargingType ChargingTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool ConsiderNobillInitialBalanceFieldField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal CostField;
@@ -5150,6 +5191,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ChargingTypeField.Equals(value) != true)) {
                     this.ChargingTypeField = value;
                     this.RaisePropertyChanged("ChargingType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool ConsiderNobillInitialBalanceField {
+            get {
+                return this.ConsiderNobillInitialBalanceFieldField;
+            }
+            set {
+                if ((this.ConsiderNobillInitialBalanceFieldField.Equals(value) != true)) {
+                    this.ConsiderNobillInitialBalanceFieldField = value;
+                    this.RaisePropertyChanged("ConsiderNobillInitialBalanceField");
                 }
             }
         }
