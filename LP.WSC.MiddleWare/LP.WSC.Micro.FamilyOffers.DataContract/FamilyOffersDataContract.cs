@@ -48,7 +48,9 @@ namespace LP.WSC.Micro.FamilyOffers.DataContract
         [DataMember]
         public bool IsOfferRemovable { set; get; }
 
-        
+        [DataMember]
+        public string CategoryId { set; get; }
+
     }
 
 

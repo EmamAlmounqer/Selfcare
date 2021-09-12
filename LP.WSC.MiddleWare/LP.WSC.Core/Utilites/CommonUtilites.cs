@@ -2026,7 +2026,7 @@ namespace LP.WSC.Core.Utilites
                             case (int)FlowStatusFlags.PlanSelected:
                                 if (SimActivated == true)
                                     break;
-                                else if (SimActivated == false && db.UserSelectedPlan.Any(p => p.RegId == RegId))
+                                else if (SimActivated == false && db.UserSelectedPlan.Any(p => p.RegId == RegId && (p.SubscriptionTypeIDs!="2,1" && p.SubscriptionTypeIDs != "1,2")))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
