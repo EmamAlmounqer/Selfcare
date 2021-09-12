@@ -2046,14 +2046,14 @@ namespace LP.WSC.Micro.GetPlans.API
                     List<string> PackZones = new List<string>();
                     POPlanServices client1 = new POPlanServices();
                     packs.Services = new List<DataContract.GetPlans.Services>();
-                    List<PredefinedPlan> PredefinedPlanService = new List<PredefinedPlan>();
+                    //List<PredefinedPlan> PredefinedPlanService = new List<PredefinedPlan>();
                     List<Service> AvailableService = new List<Service>();
                     if (group.Any(x => x.PackCode != null))
                     {
                         List<int> serviceid;
                         serviceid = group.Select(x => x.CurrentServiceID).ToList();
 
-                        PredefinedPlanService = client1.GetPredefinedPlans(new ServiceRequest { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), ChannelID = 0, ServiceIds = serviceid, PackageTypeID = 7 }, out resultCode);
+                       // PredefinedPlanService = client1.GetPredefinedPlans(new ServiceRequest { ProductCode = client1.GetProductCodeByMSISDN(regId, MSISDN), ChannelID = 0, ServiceIds = serviceid, PackageTypeID = 7 }, out resultCode);
                     }
                     else
                     {
@@ -2113,12 +2113,11 @@ namespace LP.WSC.Micro.GetPlans.API
                             Services.ResetDate = Service.RenewalDate.ToWSCFormat();
                             Services.PriceVATExc = Service.ServiceCostVATExc;
                             Services.VATPercentage = Service.VATPercentage;
-                            if (Service.PackCode != null && PredefinedPlanService != null && PredefinedPlanService.Count > 0)
+                            if (Service.PackCode != null /*&& PredefinedPlanService != null && PredefinedPlanService.Count > 0*/)
                             {
-                                if (PredefinedPlanService.Any(x => x.PredefinedPlanNameEn == Service.PackCode))
-                                {
-                                    Services.ValidityInDays = Services.ValidityInDays = PredefinedPlanService.Where(x => x.PredefinedPlanNameEn == Service.PackCode).Select(c => c.ServiceList).FirstOrDefault().Select(x => x.DurationInDays).FirstOrDefault();
-                                }
+                               
+                                    Services.ValidityInDays = Service.AccurateDurationInDays;
+                                
 
                             }
                             else
@@ -2274,14 +2273,14 @@ namespace LP.WSC.Micro.GetPlans.API
 
                     packs.packagestatus = group.OrderBy(p => p.ServiceChargingType).Select(x => x.ServiceStatus).FirstOrDefault().ToString();
                     //packs.ValidityInDays = ((group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault()).Day - (group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.CreationDate).FirstOrDefault().Day));
-                    if (PredefinedPlanService != null && PredefinedPlanService.Count > 0)
+                    if (group.Select(x=>x.PackCode) != null)
                     {
-                        if (PredefinedPlanService.Any(x => x.PredefinedPlanNameEn == group.Select(t => t.PackCode).FirstOrDefault()))
-                        {
-                            packs.ValidityInDays = PredefinedPlanService.Where(x => x.PredefinedPlanNameEn == group.Select(t => t.PackCode).FirstOrDefault()).Select(c => c.ServiceList).FirstOrDefault().Select(x => x.DurationInDays).FirstOrDefault();
-                        }
+                    //    if (PredefinedPlanService.Any(x => x.PredefinedPlanNameEn == group.Select(t => t.PackCode).FirstOrDefault()))
+                        //{
+                            packs.ValidityInDays = group.Select(t => t.AccurateDurationInDays).FirstOrDefault();
+                        //}
                         packs.Price = prices;//PredefinedPlanService.Select(x => x.PlanPrice).FirstOrDefault().NetCost;
-                        packs.packCode = "Pack" + "_" + PredefinedPlanService.Where(o => o.PredefinedPlanNameEn == group.Select(t => t.PackCode).FirstOrDefault()).FirstOrDefault().PredefinedPlanNameEn;
+                        packs.packCode = "Pack" + "_" + group.Select(t => t.ServiceNameEn).FirstOrDefault(); //PredefinedPlanService.Where(o => o.PredefinedPlanNameEn == group.Select(t => t.PackCode).FirstOrDefault()).FirstOrDefault().PredefinedPlanNameEn;
                     }
                     else
                     {
