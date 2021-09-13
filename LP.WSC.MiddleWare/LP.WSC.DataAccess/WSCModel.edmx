@@ -257,6 +257,8 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="IsHidden" Type="bit" Nullable="false" />
           <Property Name="SimReplacementId" Type="int" />
           <Property Name="ActivationState" Type="int" />
+          <Property Name="Avatar" Type="nvarchar" MaxLength="150" />
+          <Property Name="IsMainPlanShare" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -1485,6 +1487,8 @@ warning 6002: The table/view 'VMWSC.dbo.ProcessFulfuilments' does not have a pri
           <Property Name="Status" Type="int" Nullable="false" />
           <Property Name="PluginCode" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="PromoTypeID" Type="int" Nullable="false" />
+          <Property Name="IsMGM" Type="bit" />
+          <Property Name="BookedNumberId" Type="int" />
         </EntityType>
         <EntityType Name="PromoDiscount">
           <Key>
@@ -5205,19 +5209,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </AssociationSet>
           <EntitySet Name="CustomerPromoCodes" EntityType="WSCModel.CustomerPromoCodes" />
           <EntitySet Name="PromoType" EntityType="WSCModel.PromoType" />
-          <EntitySet Name="PromoCode" EntityType="WSCModel.PromoCode" />
-          <AssociationSet Name="FK_Booked_Numbers_PromoCode" Association="WSCModel.FK_Booked_Numbers_PromoCode">
-            <End Role="PromoCode" EntitySet="PromoCode" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_CustomerPromoCodes_PromoCode" Association="WSCModel.FK_CustomerPromoCodes_PromoCode">
-            <End Role="PromoCode" EntitySet="PromoCode" />
-            <End Role="CustomerPromoCodes" EntitySet="CustomerPromoCodes" />
-          </AssociationSet>
-          <AssociationSet Name="FK_PromoCode_PromoType" Association="WSCModel.FK_PromoCode_PromoType">
-            <End Role="PromoType" EntitySet="PromoType" />
-            <End Role="PromoCode" EntitySet="PromoCode" />
-          </AssociationSet>
           <EntitySet Name="ActivationModuleFulfuilments" EntityType="WSCModel.ActivationModuleFulfuilments" />
           <EntitySet Name="ActivationModuleDependency" EntityType="WSCModel.ActivationModuleDependency" />
           <AssociationSet Name="FK_ActivationModuleDependency_ActivationModuleFulfuilments1" Association="WSCModel.FK_ActivationModuleDependency_ActivationModuleFulfuilments1">
@@ -5306,6 +5297,19 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="ThresholdTransaction" EntitySet="ThresholdTransaction" />
           </AssociationSet>
           <EntitySet Name="OffersDetail" EntityType="WSCModel.OffersDetail" />
+          <EntitySet Name="PromoCode" EntityType="WSCModel.PromoCode" />
+          <AssociationSet Name="FK_Booked_Numbers_PromoCode" Association="WSCModel.FK_Booked_Numbers_PromoCode">
+            <End Role="PromoCode" EntitySet="PromoCode" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerPromoCodes_PromoCode" Association="WSCModel.FK_CustomerPromoCodes_PromoCode">
+            <End Role="PromoCode" EntitySet="PromoCode" />
+            <End Role="CustomerPromoCodes" EntitySet="CustomerPromoCodes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PromoCode_PromoCode" Association="WSCModel.FK_PromoCode_PromoCode">
+            <End Role="PromoType" EntitySet="PromoType" />
+            <End Role="PromoCode" EntitySet="PromoCode" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -5509,12 +5513,14 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="ShipmentDetails" Relationship="WSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
           <Property Name="IsHidden" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="CustomerAdsConsumption" Relationship="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" FromRole="Booked_Numbers" ToRole="CustomerAdsConsumption" />
-          <NavigationProperty Name="PromoCode" Relationship="WSCModel.FK_Booked_Numbers_PromoCode" FromRole="Booked_Numbers" ToRole="PromoCode" />
           <NavigationProperty Name="DeliveryRequest" Relationship="WSCModel.FK_DeliveryRequest_Booked_Numbers" FromRole="Booked_Numbers" ToRole="DeliveryRequest" />
           <Property Name="SimReplacementId" Type="Int32" />
           <NavigationProperty Name="SimReplacement" Relationship="WSCModel.FK_Booked_Numbers_SimReplacement" FromRole="Booked_Numbers" ToRole="SimReplacement" />
           <Property Name="ActivationState" Type="Int32" />
           <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
+          <Property Name="Avatar" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="IsMainPlanShare" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="PromoCode" Relationship="WSCModel.FK_Booked_Numbers_PromoCode" FromRole="Booked_Numbers" ToRole="PromoCode" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -8860,60 +8866,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="TypeDescription" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="PromoCode" Relationship="WSCModel.FK_PromoCode_PromoType" FromRole="PromoType" ToRole="PromoCode" />
+          <NavigationProperty Name="PromoCode" Relationship="WSCModel.FK_PromoCode_PromoCode" FromRole="PromoType" ToRole="PromoCode" />
           </EntityType>
-        <EntityType Name="PromoCode">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="PromoID" Type="Int32" Nullable="false" />
-          <Property Name="MaxNumberOfUses" Type="Int32" Nullable="false" />
-          <Property Name="ExpiryDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="Status" Type="Int32" Nullable="false" />
-          <Property Name="PluginCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="PromoTypeID" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_PromoCode" FromRole="PromoCode" ToRole="Booked_Numbers" />
-          <NavigationProperty Name="CustomerPromoCodes" Relationship="WSCModel.FK_CustomerPromoCodes_PromoCode" FromRole="PromoCode" ToRole="CustomerPromoCodes" />
-          <NavigationProperty Name="PromoType" Relationship="WSCModel.FK_PromoCode_PromoType" FromRole="PromoCode" ToRole="PromoType" />
-        </EntityType>
-        <Association Name="FK_Booked_Numbers_PromoCode">
-          <End Type="WSCModel.PromoCode" Role="PromoCode" Multiplicity="0..1" />
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoCode">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="PromotionID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_CustomerPromoCodes_PromoCode">
-          <End Type="WSCModel.PromoCode" Role="PromoCode" Multiplicity="1" />
-          <End Type="WSCModel.CustomerPromoCodes" Role="CustomerPromoCodes" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoCode">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="CustomerPromoCodes">
-              <PropertyRef Name="PromoCodeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_PromoCode_PromoType">
-          <End Type="WSCModel.PromoType" Role="PromoType" Multiplicity="1" />
-          <End Type="WSCModel.PromoCode" Role="PromoCode" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoType">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PromoCode">
-              <PropertyRef Name="PromoTypeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <EntityType Name="ActivationModuleFulfuilments">
           <Key>
             <PropertyRef Name="Id" />
@@ -9421,6 +9375,60 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="OfferType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="NavigationKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
+        <EntityType Name="PromoCode">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PromoID" Type="Int32" Nullable="false" />
+          <Property Name="MaxNumberOfUses" Type="Int32" Nullable="false" />
+          <Property Name="ExpiryDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="Int32" Nullable="false" />
+          <Property Name="PluginCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PromoTypeID" Type="Int32" Nullable="false" />
+          <Property Name="IsMGM" Type="Boolean" />
+          <Property Name="BookedNumberId" Type="Int32" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_PromoCode" FromRole="PromoCode" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="CustomerPromoCodes" Relationship="WSCModel.FK_CustomerPromoCodes_PromoCode" FromRole="PromoCode" ToRole="CustomerPromoCodes" />
+          <NavigationProperty Name="PromoType" Relationship="WSCModel.FK_PromoCode_PromoCode" FromRole="PromoCode" ToRole="PromoType" />
+        </EntityType>
+        <Association Name="FK_Booked_Numbers_PromoCode">
+          <End Type="WSCModel.PromoCode" Role="PromoCode" Multiplicity="0..1" />
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PromoCode">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="PromotionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerPromoCodes_PromoCode">
+          <End Type="WSCModel.PromoCode" Role="PromoCode" Multiplicity="1" />
+          <End Type="WSCModel.CustomerPromoCodes" Role="CustomerPromoCodes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PromoCode">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomerPromoCodes">
+              <PropertyRef Name="PromoCodeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PromoCode_PromoCode">
+          <End Type="WSCModel.PromoType" Role="PromoType" Multiplicity="1" />
+          <End Type="WSCModel.PromoCode" Role="PromoCode" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PromoType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PromoCode">
+              <PropertyRef Name="PromoTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -9562,6 +9570,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="Booked_Numbers">
             <EntityTypeMapping TypeName="WSCModel.Booked_Numbers">
               <MappingFragment StoreEntitySet="Booked_Numbers">
+                <ScalarProperty Name="IsMainPlanShare" ColumnName="IsMainPlanShare" />
+                <ScalarProperty Name="Avatar" ColumnName="Avatar" />
                 <ScalarProperty Name="ActivationState" ColumnName="ActivationState" />
                 <ScalarProperty Name="SimReplacementId" ColumnName="SimReplacementId" />
                 <ScalarProperty Name="IsHidden" ColumnName="IsHidden" />
@@ -11702,20 +11712,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="PromoCode">
-            <EntityTypeMapping TypeName="WSCModel.PromoCode">
-              <MappingFragment StoreEntitySet="PromoCode">
-                <ScalarProperty Name="PromoTypeID" ColumnName="PromoTypeID" />
-                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
-                <ScalarProperty Name="Status" ColumnName="Status" />
-                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
-                <ScalarProperty Name="MaxNumberOfUses" ColumnName="MaxNumberOfUses" />
-                <ScalarProperty Name="PromoID" ColumnName="PromoID" />
-                <ScalarProperty Name="Code" ColumnName="Code" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="ActivationModuleFulfuilments">
             <EntityTypeMapping TypeName="WSCModel.ActivationModuleFulfuilments">
               <MappingFragment StoreEntitySet="ActivationModuleFulfuilments">
@@ -12014,6 +12010,22 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
                 <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PromoCode">
+            <EntityTypeMapping TypeName="WSCModel.PromoCode">
+              <MappingFragment StoreEntitySet="PromoCode">
+                <ScalarProperty Name="BookedNumberId" ColumnName="BookedNumberId" />
+                <ScalarProperty Name="IsMGM" ColumnName="IsMGM" />
+                <ScalarProperty Name="PromoTypeID" ColumnName="PromoTypeID" />
+                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+                <ScalarProperty Name="MaxNumberOfUses" ColumnName="MaxNumberOfUses" />
+                <ScalarProperty Name="PromoID" ColumnName="PromoID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

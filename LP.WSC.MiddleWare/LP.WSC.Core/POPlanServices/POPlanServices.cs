@@ -1819,6 +1819,96 @@ namespace LP.WSC.Core.POPlanServices
 
         }
 
+        public MGMDetails GetActiveMGMReferees(string MSISDN, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            MGMDetails activeMGMReferees = new MGMDetails();
+
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        activeMGMReferees = client.GetActiveMGMReferees(MSISDN);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                //resultCode.MessageDetails = "Renewal-GeneralError";
+                //LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            return activeMGMReferees;
+        }
+
+        public MGMConfigurations GetMGMConfigurations(string MSISDN, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            MGMConfigurations MGMConfigurations = new MGMConfigurations();
+
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        MGMConfigurations = client.GetMGMConfigurations(MSISDN);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                //LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                //resultCode.MessageDetails = "Renewal-GeneralError";
+                //LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            return MGMConfigurations;
+        }
+
+        public MGMDetails GetRecentMGMReferees(string MSISDN, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            MGMDetails recentMGMReferees = new MGMDetails();
+
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    using (new OperationContextScope(client.InnerChannel))
+                    {
+                        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                        recentMGMReferees = client.GetRecentMGMReferees(MSISDN);
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                //LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                //resultCode.MessageDetails = "Renewal-GeneralError";
+                //LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            return recentMGMReferees;
+        }
+
 
     }
 

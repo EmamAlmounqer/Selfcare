@@ -141,7 +141,6 @@
         <EntityTypeShape EntityType="WSCModel.Preference" Width="1.5" PointX="26.75" PointY="29.125" />
         <EntityTypeShape EntityType="WSCModel.Prepaid20150409" Width="1.5" PointX="28.75" PointY="13.125" />
         <EntityTypeShape EntityType="WSCModel.ProAdsParams" Width="1.5" PointX="6" PointY="64.875" />
-        <EntityTypeShape EntityType="WSCModel.PromoCode" Width="1.5" PointX="1.5" PointY="18.375" />
         <EntityTypeShape EntityType="WSCModel.PromoDiscount" Width="1.5" PointX="12" PointY="7.5" />
         <EntityTypeShape EntityType="WSCModel.PromoDiscountType" Width="1.5" PointX="9.75" PointY="11.5" />
         <EntityTypeShape EntityType="WSCModel.PromoEligibilityType" Width="1.5" PointX="9.75" PointY="8.625" />
@@ -233,7 +232,6 @@
         <AssociationConnector Association="WSCModel.FK_AddOnDetails_AddOn" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_AddOn" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PromoCode" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_VanityLevels" />
         <AssociationConnector Association="WSCModel.FK_CustomerAdsConsumption_PromotionalAds" />
         <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
@@ -256,7 +254,6 @@
         <AssociationConnector Association="WSCModel.FK_Registration_CustomerEligibililty" />
         <AssociationConnector Association="WSCModel.FK_CustomerFlowStatusFlags_Registration" />
         <AssociationConnector Association="WSCModel.FK_CustomerIdUpdate_Registration" />
-        <AssociationConnector Association="WSCModel.FK_CustomerPromoCodes_PromoCode" />
         <AssociationConnector Association="WSCModel.FK_DeliveryRequest_DeliveryRequest" />
         <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Registration" />
         <AssociationConnector Association="WSCModel.FK_DeliveryRequest_ServicePayment" />
@@ -335,6 +332,10 @@
         <AssociationConnector Association="WSCModel.FK_Threshold_Registration" />
         <AssociationConnector Association="WSCModel.FK_ThresholdTransaction_Threshold" />
         <EntityTypeShape EntityType="WSCModel.OffersDetail" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="WSCModel.PromoCode" Width="1.5" PointX="3.75" PointY="129.125" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PromoCode" />
+        <AssociationConnector Association="WSCModel.FK_CustomerPromoCodes_PromoCode" />
+        <AssociationConnector Association="WSCModel.FK_PromoCode_PromoCode" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

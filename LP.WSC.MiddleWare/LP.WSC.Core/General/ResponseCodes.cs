@@ -2649,6 +2649,9 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7220")]
         PlantransfernotAllowed,
 
+        [Description("Must Be Active From Month Ago")]
+        [WSCEnumAttribute("-7223")]
+        MustBeActiveFromMonthAgo,
 
     }
 
