@@ -1771,6 +1771,12 @@ namespace LP.WSC.Micro.Family
 
                         }
 
+                        if(PendingCustomer!=null)
+                        {
+                            db.CustomerAgeRange.Remove(PendingCustomer);
+                        }
+
+
                         db.SaveChanges();
                         Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }

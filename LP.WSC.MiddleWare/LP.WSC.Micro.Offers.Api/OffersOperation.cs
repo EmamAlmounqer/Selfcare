@@ -21,6 +21,7 @@ namespace LP.WSC.Micro.Offers.Api
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         public OffersListResponse OffersList(string MSISDN)
         {
+            bool isApplied = false;
             int ProductCode = 1;
             OffersListResponse Response = new OffersListResponse();
             ResponseCode responseCode;
@@ -100,6 +101,7 @@ namespace LP.WSC.Micro.Offers.Api
                             if (SimType.IsESIM == true)
                             {
                                 promotionDetails = new Dictionary<string, string> { { "SimType", "eSim" } };
+                                isApplied = true;
                             }
                             else
                             {
@@ -114,7 +116,7 @@ namespace LP.WSC.Micro.Offers.Api
 
 
                         PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
-                       
+
                         if (NumbersDetails != null)
                             ProductCode = GetProductCodeByMSISDN(RegID, MSISDN);
                         else
@@ -149,20 +151,18 @@ namespace LP.WSC.Micro.Offers.Api
                                     Value=promotionBenefit.FreePlan.Value,
                                     IsApplied=SimType?.IsESIM ?? false,
                                     IsEligible=promotionBenefit.IsAllowed,
-                                    IsOfferRemovable=true
+                                    IsOfferRemovable=true,
 
                                 }
+
                             };
                                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                    //Response.Offers = new List<Offer>();
-                                    //Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                    //return Response;
+
                                 }
                                 else
                                 {
                                     Response.Offers = new List<Offer>();
-                                    //Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                    //return Response;
+
                                 }
                             }
 
@@ -287,26 +287,59 @@ namespace LP.WSC.Micro.Offers.Api
                     if (OffersList.Any(x => x.OfferType != "ESIM_DOUBLE_DATA"))
                     {
                         OffersList.Remove(OffersList.FirstOrDefault(x => x.OfferType == "ESIM_DOUBLE_DATA"));
-                        LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails oPromotionDetails  = new LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails();
+                        LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails oPromotionDetails = new LP.WSC.Micro.Offers.Api.PromotionService.PromotionDetails();
                         foreach (var Offer in OffersList)
                         {
                             PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
                             using (new OperationContextScope(client.InnerChannel))
                             {
-                               OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                                OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
                                 oPromotionDetails = client.GetPromotionDetails(ProductCode, Offer.PromotionId, Offer.PluginCode);
                             }
 
 
                             //oPromotionDetails.PromotionBenefit.FreePlan.Unit
 
-                             Offer oNewOffer = new Offer();
+                            Offer oNewOffer = new Offer();
                             oNewOffer.PromotionId = Offer.PromotionId.ToString() + '_' + Offer.PluginCode;
                             oNewOffer.Name = "UnlimitedLocalMin";
                             oNewOffer.Unit = oPromotionDetails.PromotionBenefit.FreePlan.Unit;
                             oNewOffer.Value = oPromotionDetails.PromotionBenefit.FreePlan.Value;
                             oNewOffer.NavigationKey = "";
-                            oNewOffer.IsApplied = true;
+
+                            if (isApplied == true)
+                            {
+                                UserSelectedPlan Userplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == RegID);
+                                if (Userplan != null && Userplan.PromotionIDs != null)
+                                {
+                                    Userplan.PromotionIDs.Trim();
+                                    List<string> promolist = Userplan.PromotionIDs.ToStringList();
+                                    foreach(string promo in promolist)
+                                    {
+                                        if(string.Equals("2_UnlimitedLocalMin", promo))
+                                        {
+                                            Response.Offers.FirstOrDefault(x => x.OfferType == "ESIM_DOUBLE_DATA").IsApplied = false;
+                                            oNewOffer.IsApplied = true;
+                                        }
+                                        else
+                                        {
+                                            oNewOffer.IsApplied = false;
+                                        }
+                                        
+                                    }
+                                    
+                                }
+                                else
+                                {
+                                    oNewOffer.IsApplied = false;
+                                }
+
+                            }
+                            else
+                            {
+                                oNewOffer.IsApplied = true;
+                            }
+
                             oNewOffer.IsEligible = true;
                             oNewOffer.OfferType = Offer.OfferType;
                             oNewOffer.IsOfferRemovable = false;

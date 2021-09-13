@@ -27,6 +27,7 @@ namespace LP.WSC.Micro.FamilyOffers
             int[] serviceIds = { };
             string ListOffPAYGPlan = "2,1";
             bool PromoUsed = false;
+            bool isApplied = false;
             System.Collections.Generic.Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
             PromotionService.PromotionBenefit promotionBenefit = new PromotionService.PromotionBenefit();
 
@@ -120,6 +121,7 @@ namespace LP.WSC.Micro.FamilyOffers
                         if (SimType.IsESIM == true)
                         {
                             promotionDetails = new Dictionary<string, string> { { "SimType", "eSim" } };
+                            isApplied = true;
                         }
                         else
                         {
@@ -318,7 +320,38 @@ namespace LP.WSC.Micro.FamilyOffers
                             oNewFamilyOffer.Unit = oPromotionDetails.PromotionBenefit.FreePlan.Unit;
                             oNewFamilyOffer.Value = oPromotionDetails.PromotionBenefit.FreePlan.Value;
                             oNewFamilyOffer.NavigationKey = "";
-                            oNewFamilyOffer.IsApplied = true;
+                            if (isApplied == true)
+                            {
+                                UserSelectedPlan Userplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == RegID);
+                                if (Userplan != null && Userplan.PromotionIDs != null)
+                                {
+                                    Userplan.PromotionIDs.Trim();
+                                    List<string> promolist = Userplan.PromotionIDs.ToStringList();
+                                    foreach (string promo in promolist)
+                                    {
+                                        if (string.Equals("2_UnlimitedLocalMin", promo))
+                                        {
+                                            Response.Offers.FirstOrDefault(x => x.OfferType == "ESIM_DOUBLE_DATA").IsApplied = false;
+                                            oNewFamilyOffer.IsApplied = true;
+                                        }
+                                        else
+                                        {
+                                            oNewFamilyOffer.IsApplied = false;
+                                        }
+
+                                    }
+
+                                }
+                                else
+                                {
+                                    oNewFamilyOffer.IsApplied = false;
+                                }
+
+                            }
+                            else
+                            {
+                                oNewFamilyOffer.IsApplied = true;
+                            }
                             oNewFamilyOffer.IsEligible = true;
                             oNewFamilyOffer.OfferType = Offer.OfferType;
                             oNewFamilyOffer.IsOfferRemovable = false;
