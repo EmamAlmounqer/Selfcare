@@ -2670,6 +2670,9 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7222")]
         YourPlanShouldBeSelected,
 
+        [Description("Must Be Active From Month Ago")]
+        [WSCEnumAttribute("-7223")]
+        MustBeActiveFromMonthAgo,
     }
 
     public class ValidationMsg

@@ -740,6 +740,12 @@
     <None Include="Service References\PlanServices\Arrays.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.ContentSubscriptionStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.CustomerRoamingSubscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.CustomerSubscriptionInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -747,6 +753,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.LowBalanceService.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.MGMConfigurations.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.MGMDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.NextRenewalDetails.datasource">
@@ -758,13 +770,43 @@
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanPrice.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanRefund.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanShareSetting.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanSharingEligibilityDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanSharingStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanSharingSummaryDetailsWithEligibility.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PlanSharingSummaryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PredefinedPlan.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PromotionBenefit.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.PromotionDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.Service.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.SharedPlanDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.SharerStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.SRECustomerInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.SubscriptionActionHistory.datasource">
@@ -773,11 +815,24 @@
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.SubscriptionRecommendedPlans.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.TransferDenominiation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.TransferDenominiationHistory.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlanServices\PlanService.wsdl" />
     <None Include="Service References\PlanServices\PlanService.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\PlanServices\PlanService1.wsdl" />
     <None Include="Service References\PlanServices\PlanService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService10.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService11.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlanServices\PlanService2.xsd">
@@ -790,6 +845,18 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlanServices\PlanService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanService9.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlanServices\service.wsdl" />
@@ -827,6 +894,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.LowBalanceService.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.MGMConfigurations.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.MGMDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.NextRenewalDetails.datasource">
@@ -1114,6 +1187,7 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
+    <None Include="Service References\PlanServices\PlanService.disco" />
     <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.disco" />
     <None Include="Service References\POPlanServices\PlanService1.disco" />
     <None Include="Service References\POPlanServices\Reference.svcmap">

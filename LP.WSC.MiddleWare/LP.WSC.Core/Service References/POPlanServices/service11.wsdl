@@ -716,6 +716,33 @@
   <wsdl:message name="IPlanService_GetConsumerDetailsSREOnly_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q77="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q77:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_GetMGMConfigurations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMGMConfigurations" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetMGMConfigurations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMGMConfigurationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetMGMConfigurations_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q78="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q78:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetRecentMGMReferees_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecentMGMReferees" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetRecentMGMReferees_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRecentMGMRefereesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetRecentMGMReferees_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q79="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q79:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetActiveMGMReferees_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetActiveMGMReferees" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetActiveMGMReferees_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetActiveMGMRefereesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetActiveMGMReferees_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q80="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q80:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -1107,6 +1134,21 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnly" message="tns:IPlanService_GetConsumerDetailsSREOnly_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnlyResponse" message="tns:IPlanService_GetConsumerDetailsSREOnly_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnlyResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetConsumerDetailsSREOnly_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMGMConfigurations">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetMGMConfigurations" message="tns:IPlanService_GetMGMConfigurations_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetMGMConfigurationsResponse" message="tns:IPlanService_GetMGMConfigurations_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetMGMConfigurationsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetMGMConfigurations_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRecentMGMReferees">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetRecentMGMReferees" message="tns:IPlanService_GetRecentMGMReferees_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetRecentMGMRefereesResponse" message="tns:IPlanService_GetRecentMGMReferees_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetRecentMGMRefereesResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetRecentMGMReferees_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetActiveMGMReferees">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetActiveMGMReferees" message="tns:IPlanService_GetActiveMGMReferees_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetActiveMGMRefereesResponse" message="tns:IPlanService_GetActiveMGMReferees_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetActiveMGMRefereesResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetActiveMGMReferees_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -2048,12 +2090,48 @@
         <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
+    <wsdl:operation name="GetMGMConfigurations">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetMGMConfigurations" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetRecentMGMReferees">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetRecentMGMReferees" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetActiveMGMReferees">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetActiveMGMReferees" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="PlanService">
     <wsdl:port name="WSHttpBinding_IPlanService" binding="tns:WSHttpBinding_IPlanService">
-      <soap12:address location="http://10.4.1.38/Virgin.SRE.Services/PlanService.svc" />
+      <soap12:address location="http://10.4.1.20/Virgin.SRE.Services/PlanService.svc" />
       <wsa10:EndpointReference>
-        <wsa10:Address>http://10.4.1.38/Virgin.SRE.Services/PlanService.svc</wsa10:Address>
+        <wsa10:Address>http://10.4.1.20/Virgin.SRE.Services/PlanService.svc</wsa10:Address>
       </wsa10:EndpointReference>
     </wsdl:port>
   </wsdl:service>

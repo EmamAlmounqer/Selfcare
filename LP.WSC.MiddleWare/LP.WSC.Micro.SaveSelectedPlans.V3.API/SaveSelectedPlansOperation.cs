@@ -11,6 +11,8 @@ using LP.WSC.Micro.DataContract.Extras;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.DataAccess;
 using LP.WSC.Core.Utilites;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using LP.WSC.NobillCommunicator;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API
 {
@@ -505,12 +507,12 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         }
 
 
-        public DataContract.SaveSelectedPlansV3.booleanResult PackSubscribe(string MSISDN, string packCode)
+        public DataContract.SaveSelectedPlansV3.PackSubscribeResponse PackSubscribe(string MSISDN, string packCode)
         {
             ResultCode result = new ResultCode();
             try
             {
-                DataContract.SaveSelectedPlansV3.booleanResult response = new DataContract.SaveSelectedPlansV3.booleanResult();
+                DataContract.SaveSelectedPlansV3.PackSubscribeResponse response = new DataContract.SaveSelectedPlansV3.PackSubscribeResponse();
 
                 List<PaymentHistory> payments = new List<PaymentHistory>();
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"].Trim());
@@ -533,10 +535,12 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                     //------------------------------
                     var registration = db.Registration.FirstOrDefault(x => x.ID == RegID && x.IsActive);
-                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
+                    //var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
+
                     if (bookednumber == null)
                     {
-                        return new DataContract.SaveSelectedPlansV3.booleanResult
+                        return new DataContract.SaveSelectedPlansV3.PackSubscribeResponse
                         {
                             Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result
                         };
@@ -548,117 +552,205 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         else
                             payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { planId } }, out result);
 
-                    }
 
-                    if (result.ErrorCode == "000")
-                    {
-                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                        return response;
-                    }
-                    else
-                    {
+                        if (result.ErrorCode == "000")
+                        {
+                            //MGM
+                            SubscribtionData subscribtionDetails = null;
+                            int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+                            if (NobillResult == 0)
+                            {
+                                string accountNumber = subscribtionDetails.account_number;
+                                ActivationService.ActivationServiceClient ActivatioClient = new ActivationService.ActivationServiceClient();
+                                try
+                                {
+                                    var UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
+                                }
+                                catch
+                                {
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
+                                    response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return response;
+                                }
+                            }
+                            
 
-                        if (payments == null && result.ErrorCode == "015")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
-                        }
-                        else if (result.ErrorCode == "004")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.InCorrectServiceIDs].Result;
+                            var PromoForLater = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == bookednumber.ID);
+                            if (PromoForLater != null)
+                            {
+                                var promoCode = db.PromoCode.FirstOrDefault(x => x.ID == PromoForLater.PromoCodeID && x.IsMGM == true && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                                if (promoCode != null && promoCode.PluginCode != null)
+                                {
+                                    var generatorCustomer = db.Booked_Numbers.FirstOrDefault(/*x => x.ID == promoCode.BookedNumberId*/);
 
-                        }
-                        else if (result.ErrorCode == "008")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.CustomerPlanStatusIncorrect].Result;
-                        }
-                        else if (result.ErrorCode == "009")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.CustomerPlanNotPaid].Result;
+                                    ResultCode responseResult;
+                                    PromotionBenefit benefit = Client.EvalutePromotion(Client.GetProductCode(RegID), promoCode.PromoID, promoCode.PluginCode, generatorCustomer.BookedNumber, null, out responseResult);
+                                    if (responseResult.ErrorCode == "000")
+                                    {
+                                        string Value = benefit.PromotionDTO.Value;  //value of remaining
 
-                        }
-                        else if (result.ErrorCode == "017")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.PaymentError].Result;
+                                        List<int> ServiceId = null;
+                                        Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                                        if (!(db.RedeemedPromotion.Count(x => x.PromoCodeID == promoCode.ID) >= promoCode.MaxNumberOfUses && promoCode.MaxNumberOfUses != 0))
+                                        {
+                                            bool UserHadPromo = db.RedeemedPromotion.Any(x => x.RegID == generatorCustomer.RegId && x.BookedNumberID == generatorCustomer.ID && x.PromoCodeID == promoCode.ID);
+                                            if (!UserHadPromo)
+                                            {
+                                                PromotionBenefit AddPromoresult = Client.RedeemPromotion(Convert.ToInt16(generatorCustomer.ProductCode), Convert.ToInt16(promoCode.PromoID), promoCode.PluginCode, generatorCustomer.BookedNumber, ServiceId, out resultCode);
+                                                //-------------------------------------------Promo Details---------------------------------------------------
+                                                string PromoID = AddPromoresult.PromotionDTO.Value;
+                                                string PromoSize = PromoID.Split(':')[4].Split(',')[0];
+                                                PromoSize = PromoSize.Replace("}", "");
+                                                string INTPromoSize = PromoSize;
+                                                string PromoType = PromoID.Split(':')[2].Split(',')[0];
+                                                PromoType = PromoType.Replace("\"", "");
+                                                //------------------------geting the Expiry Data for the Promo Code ---------------------------------
+                                                int PromoCurrentId = AddPromoresult.FreeServiceId;
+                                                CustomerSubscriptionInfo CustomerSubscriptionDetails = Client.GetCustomerSubscriptionInfo(generatorCustomer.BookedNumber, out resultCode);
+                                                var promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
 
-                        }
-                        else if (result.ErrorCode == "001")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.CustomerHasNoSubscription].Result;
+                                                //-----------------------------------------------------------------------------------------------------------
+                                                if (resultCode.ErrorCode == "000")
+                                                {
 
-                        }
-                        else if (result.ErrorCode == "016")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.PlanAlreadyStopped].Result;
+                                                    RedeemedPromotion UserPromoData = new RedeemedPromotion()
+                                                    {
+                                                        BookedNumberID = generatorCustomer.ID,
+                                                        RedumptionTime = DateTime.Now,
+                                                        RegID = generatorCustomer?.RegId ?? 0,
+                                                        PromoCodeID = promoCode.ID
+                                                    };
+                                                    db.RedeemedPromotion.Add(UserPromoData);
+                                                    db.SaveChanges();
 
-                        }
-                        else if (result.ErrorCode == "014")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.CustomerPlanHasActivePlan].Result;
+                                                    //send A notification on case of succses 
 
-                        }
-                        else if (result.ErrorCode == "015")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                                                    List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = Code });
+                                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails?.ExpiresOn.ToString() ?? null });
+                                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
+                                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
+                                                    HttpClientContext.Add("PromoRedeem", param);
+                                                    HttpClientContext.Add("ResponseCode", "Success");
 
-                        }
-                        else if (result.ErrorCode == "069")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                                                    response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                    return response;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
 
-                        }
-                        else if (result.ErrorCode == "002")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.InvalidPlan].Result;
 
-                        }
-                        else if (result.ErrorCode == "018")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.CustomerHasNoActiveSubscriptions].Result;
-
-                        }
-                        else if (result.ErrorCode == "019")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
-
-                        }
-                        else if (result.ErrorCode == "020")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
-
-                        }
-                        else if (result.ErrorCode == "061" || result.ErrorCode == "067" || result.ErrorCode == "072" || result.ErrorCode == "101")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.OfflinePaymentFailed].Result;
-                        }
-                        else if (result.ErrorCode == "062")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
-                        }
-                        else if (result.ErrorCode == "084")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.ActionIsNotAllowedSinceSimilarActionJustPerformedSuccessfully].Result;
-                        }
-                        else if (result.ErrorCode == "085")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.AfterSaleActionIsNotAllowedSincePaymentInProgress].Result;
-                        }
-                        else if (result.ErrorCode == "086")
-                        {
-                            response.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+                            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return response;
                         }
                         else
                         {
-                            response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                        }
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SubscribeBooster", "MSISDN=" + MSISDN + ",Code=" + result.ErrorCode + ",Message=" + result.ErrorCode + ",MessageDetails=" + result.ErrorCode);
 
-                        return response;
+                            if (payments == null && result.ErrorCode == "015")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+                            }
+                            else if (result.ErrorCode == "004")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.InCorrectServiceIDs].Result;
+
+                            }
+                            else if (result.ErrorCode == "008")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.CustomerPlanStatusIncorrect].Result;
+                            }
+                            else if (result.ErrorCode == "009")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.CustomerPlanNotPaid].Result;
+
+                            }
+                            else if (result.ErrorCode == "017")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.PaymentError].Result;
+
+                            }
+                            else if (result.ErrorCode == "001")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.CustomerHasNoSubscription].Result;
+
+                            }
+                            else if (result.ErrorCode == "016")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.PlanAlreadyStopped].Result;
+
+                            }
+                            else if (result.ErrorCode == "014")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.CustomerPlanHasActivePlan].Result;
+
+                            }
+                            else if (result.ErrorCode == "015")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+
+                            }
+                            else if (result.ErrorCode == "069")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+
+                            }
+                            else if (result.ErrorCode == "002")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.InvalidPlan].Result;
+
+                            }
+                            else if (result.ErrorCode == "018")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.CustomerHasNoActiveSubscriptions].Result;
+
+                            }
+                            else if (result.ErrorCode == "019")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+
+                            }
+                            else if (result.ErrorCode == "020")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+
+                            }
+                            else if (result.ErrorCode == "061" || result.ErrorCode == "067" || result.ErrorCode == "072" || result.ErrorCode == "101")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.OfflinePaymentFailed].Result;
+                            }
+                            else if (result.ErrorCode == "062")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
+                            }
+                            else if (result.ErrorCode == "084")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.ActionIsNotAllowedSinceSimilarActionJustPerformedSuccessfully].Result;
+                            }
+                            else if (result.ErrorCode == "085")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.AfterSaleActionIsNotAllowedSincePaymentInProgress].Result;
+                            }
+                            else if (result.ErrorCode == "086")
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+                            }
+                            else
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                            }
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SubscribeBooster", "MSISDN=" + MSISDN + ",Code=" + result.ErrorCode + ",Message=" + result.ErrorCode + ",MessageDetails=" + result.ErrorCode);
+
+                            return response;
+                        }
                     }
                 }
             }
             catch
             {
-                return new DataContract.SaveSelectedPlansV3.booleanResult { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
+                return new DataContract.SaveSelectedPlansV3.PackSubscribeResponse { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
             }
         }
 
@@ -703,7 +795,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             }
 
         }
-        
+
         public DataContract.SaveSelectedPlansV3.booleanResult ActivatePromotionNow(string MSISDN, string PromotionId)
         {
             Booked_Numbers bookednumber;
@@ -748,7 +840,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         {
                             PromoDetailsList.Add(strList[i].Trim());
                         }
-                       
+
                         promoRequest.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
                         if (PromoDetailsList.Count > 1)
                             promoRequest.PluginCode = PromoDetailsList[1];
@@ -756,7 +848,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     }
 
                 }
-                Client.RedeemPromotion( Convert.ToInt16(bookednumber.ProductCode), promoRequest.PromotionId, promoRequest.PluginCode,MSISDN,null, out result);
+                Client.RedeemPromotion(Convert.ToInt16(bookednumber.ProductCode), promoRequest.PromotionId, promoRequest.PluginCode, MSISDN, null, out result);
             }
             if (result.ErrorCode == "000")
             {

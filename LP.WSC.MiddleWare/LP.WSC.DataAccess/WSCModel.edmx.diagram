@@ -345,6 +345,7 @@
         <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_AgeRangeLookup" />
         <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Registration" />
+        <AssociationConnector Association="WSCModel.FK_PromoCode_Booked_Numbers" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -29,11 +29,14 @@ namespace LP.WSC.DataAccess
         public int Status { get; set; }
         public string PluginCode { get; set; }
         public int PromoTypeID { get; set; }
+        public Nullable<bool> IsMGM { get; set; }
+        public Nullable<int> BookedNumberId { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CustomerPromoCodes> CustomerPromoCodes { get; set; }
         public virtual PromoType PromoType { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
+        public virtual Booked_Numbers Booked_Numbers1 { get; set; }
     }
 }

@@ -94,11 +94,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
         //}
         [Route("SaveSelected")]
         [HttpPost]
-        public SaveSelectedPlanResponse SaveSelected(string selectedSubscriptionTypeIDs,string PromotionCodes)
+        public SaveSelectedPlanResponse SaveSelected(string selectedSubscriptionTypeIDs, string PromotionCodes)
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "selectedSubscriptionTypeIDs", selectedSubscriptionTypeIDs },{ "PromotionCodes", PromotionCodes } };
+            var param = new Dictionary<string, object> { { "selectedSubscriptionTypeIDs", selectedSubscriptionTypeIDs }, { "PromotionCodes", PromotionCodes } };
 
             SaveSelectedPlanResponse returnParam = new SaveSelectedPlanResponse();
             WebAPIResponse faildresponse;
@@ -171,11 +171,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
         }
         [Route("Confirmation")]
         [HttpGet]
-        public ConfirmationResponse Confirmation( bool? isIncludePromotion=false)
+        public ConfirmationResponse Confirmation(bool? isIncludePromotion = false)
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { {"isIncludePromotion", isIncludePromotion } };
+            var param = new Dictionary<string, object> { { "isIncludePromotion", isIncludePromotion } };
 
             ConfirmationResponse returnParam = new ConfirmationResponse();
             WebAPIResponse faildresponse;
@@ -185,7 +185,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                 {
                     using (SaveSelectedPlansOperation opration = new SaveSelectedPlansOperation())
                     {
-                        returnParam = opration.Confirmation( isIncludePromotion??false);
+                        returnParam = opration.Confirmation(isIncludePromotion ?? false);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetSavedPlans");
                         //return returnParam;
@@ -250,7 +250,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "PlanID", PlanID },{ "PromotionCodes", PromotionCodes } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "PlanID", PlanID }, { "PromotionCodes", PromotionCodes } };
 
             PlanSubscriptionResponse returnParam = new PlanSubscriptionResponse();
             WebAPIResponse faildresponse;
@@ -549,13 +549,13 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
 
         [Route("PackSubscribe")]
         [HttpPost]
-        public booleanResult PackSubscribe(string MSISDN,  string packCode)
+        public PackSubscribeResponse PackSubscribe(string MSISDN, string packCode)
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN },  { "packCode", packCode } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "packCode", packCode } };
 
-            booleanResult returnParam = new booleanResult();
+            PackSubscribeResponse returnParam = new PackSubscribeResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -566,9 +566,39 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                         returnParam = opration.PackSubscribe(MSISDN, packCode);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PackSubscribe");
-                       // returnParam.Response.Code = 8;
+                        // returnParam.Response.Code = 8;
                         //return returnParam;
                     }
+
+                    //returnParam.AddedPromotions = new List<AddedPromotions>()
+                    //{
+                    //    new AddedPromotions()
+                    //    {
+                    //        Type = "FreePlan",
+                    //        Value = new PromotionsValue()
+                    //        {
+                    //            ID = 123,
+                    //            Type = "DATA",
+                    //            Unit = "BYTES",
+                    //            Value = 10737418240,
+                    //            Duration = 30.0,
+                    //            Commitment = 3,
+                    //            PromotionDuration = 90,
+                    //            AlreadyUsed = false,
+                    //            AlreadyStarted = false,
+                    //            Worth = 0.0,
+                    //            IsOptional = false,
+                    //            IsSelected = false,
+                    //            GroupName = null,
+                    //            WalletTopupTriggerValue = null,
+                    //            IsDouble = true
+                    //        }
+                    //    }
+                    //};
+
+                    //outParam.Add("returnParam", returnParam);
+                    //audit.NotifyOutputParameters(outParam, "", "PackSubscribe");
+                    //returnParam.Response.Code = 8;
                 }
                 catch (FaultException ex)
                 {

@@ -4279,7 +4279,7 @@ namespace LP.WSC.Core.POPlanServices {
         DoublePlanCVMPromotion = 13,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        SharedPlan = 14,
+        SharedData = 14,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -8869,6 +8869,269 @@ namespace LP.WSC.Core.POPlanServices {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="MGMConfigurations", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class MGMConfigurations : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CurrentCycleEndDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CurrentCycleStartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DurationTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double DurationValueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int MaxAllowedRefereesField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CurrentCycleEndDate {
+            get {
+                return this.CurrentCycleEndDateField;
+            }
+            set {
+                if ((this.CurrentCycleEndDateField.Equals(value) != true)) {
+                    this.CurrentCycleEndDateField = value;
+                    this.RaisePropertyChanged("CurrentCycleEndDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CurrentCycleStartDate {
+            get {
+                return this.CurrentCycleStartDateField;
+            }
+            set {
+                if ((this.CurrentCycleStartDateField.Equals(value) != true)) {
+                    this.CurrentCycleStartDateField = value;
+                    this.RaisePropertyChanged("CurrentCycleStartDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string DurationType {
+            get {
+                return this.DurationTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DurationTypeField, value) != true)) {
+                    this.DurationTypeField = value;
+                    this.RaisePropertyChanged("DurationType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double DurationValue {
+            get {
+                return this.DurationValueField;
+            }
+            set {
+                if ((this.DurationValueField.Equals(value) != true)) {
+                    this.DurationValueField = value;
+                    this.RaisePropertyChanged("DurationValue");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int MaxAllowedReferees {
+            get {
+                return this.MaxAllowedRefereesField;
+            }
+            set {
+                if ((this.MaxAllowedRefereesField.Equals(value) != true)) {
+                    this.MaxAllowedRefereesField = value;
+                    this.RaisePropertyChanged("MaxAllowedReferees");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="MGMDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class MGMDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.MGMConfigurations MGMConfigurationsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.MGMRefereeDetails> RefereeDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RemainingRefereesField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.MGMConfigurations MGMConfigurations {
+            get {
+                return this.MGMConfigurationsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MGMConfigurationsField, value) != true)) {
+                    this.MGMConfigurationsField = value;
+                    this.RaisePropertyChanged("MGMConfigurations");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.MGMRefereeDetails> RefereeDetails {
+            get {
+                return this.RefereeDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RefereeDetailsField, value) != true)) {
+                    this.RefereeDetailsField = value;
+                    this.RaisePropertyChanged("RefereeDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RemainingReferees {
+            get {
+                return this.RemainingRefereesField;
+            }
+            set {
+                if ((this.RemainingRefereesField.Equals(value) != true)) {
+                    this.RemainingRefereesField = value;
+                    this.RaisePropertyChanged("RemainingReferees");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="MGMRefereeDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class MGMRefereeDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime DateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.PromotionDetails PromotionField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime Date {
+            get {
+                return this.DateField;
+            }
+            set {
+                if ((this.DateField.Equals(value) != true)) {
+                    this.DateField = value;
+                    this.RaisePropertyChanged("Date");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.PromotionDetails Promotion {
+            get {
+                return this.PromotionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionField, value) != true)) {
+                    this.PromotionField = value;
+                    this.RaisePropertyChanged("Promotion");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="POPlanServices.IPlanService")]
     public interface IPlanService {
@@ -9437,6 +9700,27 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnly", ReplyAction="http://tempuri.org/IPlanService/GetConsumerDetailsSREOnlyResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SharedPlanDetails> GetConsumerDetailsSREOnlyAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetMGMConfigurations", ReplyAction="http://tempuri.org/IPlanService/GetMGMConfigurationsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetMGMConfigurationsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.MGMConfigurations GetMGMConfigurations(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetMGMConfigurations", ReplyAction="http://tempuri.org/IPlanService/GetMGMConfigurationsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.MGMConfigurations> GetMGMConfigurationsAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetRecentMGMReferees", ReplyAction="http://tempuri.org/IPlanService/GetRecentMGMRefereesResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetRecentMGMRefereesResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.MGMDetails GetRecentMGMReferees(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetRecentMGMReferees", ReplyAction="http://tempuri.org/IPlanService/GetRecentMGMRefereesResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.MGMDetails> GetRecentMGMRefereesAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetActiveMGMReferees", ReplyAction="http://tempuri.org/IPlanService/GetActiveMGMRefereesResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetActiveMGMRefereesResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.MGMDetails GetActiveMGMReferees(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetActiveMGMReferees", ReplyAction="http://tempuri.org/IPlanService/GetActiveMGMRefereesResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.MGMDetails> GetActiveMGMRefereesAsync(string MSISDN);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -10096,6 +10380,30 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SharedPlanDetails> GetConsumerDetailsSREOnlyAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
             return base.Channel.GetConsumerDetailsSREOnlyAsync(MSISDN, serviceType);
+        }
+        
+        public LP.WSC.Core.POPlanServices.MGMConfigurations GetMGMConfigurations(string MSISDN) {
+            return base.Channel.GetMGMConfigurations(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.MGMConfigurations> GetMGMConfigurationsAsync(string MSISDN) {
+            return base.Channel.GetMGMConfigurationsAsync(MSISDN);
+        }
+        
+        public LP.WSC.Core.POPlanServices.MGMDetails GetRecentMGMReferees(string MSISDN) {
+            return base.Channel.GetRecentMGMReferees(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.MGMDetails> GetRecentMGMRefereesAsync(string MSISDN) {
+            return base.Channel.GetRecentMGMRefereesAsync(MSISDN);
+        }
+        
+        public LP.WSC.Core.POPlanServices.MGMDetails GetActiveMGMReferees(string MSISDN) {
+            return base.Channel.GetActiveMGMReferees(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.MGMDetails> GetActiveMGMRefereesAsync(string MSISDN) {
+            return base.Channel.GetActiveMGMRefereesAsync(MSISDN);
         }
     }
 }

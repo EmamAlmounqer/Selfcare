@@ -11,7 +11,7 @@ namespace LP.WSC.DataAccess
 {
     using System;
     using System.Collections.Generic;
-
+    
     public partial class Booked_Numbers
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
@@ -25,8 +25,9 @@ namespace LP.WSC.DataAccess
             this.ShipmentDetails = new HashSet<ShipmentDetails>();
             this.Threshold = new HashSet<Threshold>();
             this.CustomerAgeRange = new HashSet<CustomerAgeRange>();
+            this.PromoCode1 = new HashSet<PromoCode>();
         }
-
+    
         public int ID { get; set; }
         public Nullable<int> RegId { get; set; }
         public string BookedNumber { get; set; }
@@ -80,7 +81,6 @@ namespace LP.WSC.DataAccess
         public Nullable<int> ActivationState { get; set; }
         public string Avatar { get; set; }
         public bool IsMainPlanShare { get; set; }
-
         public virtual BookingStatus BookingStatus1 { get; set; }
         public virtual City City1 { get; set; }
         public virtual IDType IDType1 { get; set; }
@@ -90,6 +90,7 @@ namespace LP.WSC.DataAccess
         public virtual Registration Registration { get; set; }
         public virtual ReservationStatus ReservationStatus1 { get; set; }
         public virtual Salutation Salutation1 { get; set; }
+
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }
         public virtual Booked_Numbers Booked_Numbers1 { get; set; }
@@ -111,5 +112,7 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<Threshold> Threshold { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CustomerAgeRange> CustomerAgeRange { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<PromoCode> PromoCode1 { get; set; }
     }
 }
