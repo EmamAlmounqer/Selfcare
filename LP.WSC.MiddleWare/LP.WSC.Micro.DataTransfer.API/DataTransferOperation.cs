@@ -244,7 +244,7 @@ namespace LP.WSC.Micro.DataTransfer.API
                 var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 if (bookedNumber != null)
                 {
-                    if(MSISDN == DestinationMSISDN)
+                    if (MSISDN == DestinationMSISDN)
                     {
                         Response.Response = (new ValidationMsg())[ResponseCode.SourceAndDestinationSame].Result;
                         return Response;
@@ -258,7 +258,7 @@ namespace LP.WSC.Micro.DataTransfer.API
                     }
                     else
                     {
-                        if(resultCode.ErrorCode=="117")
+                        if (resultCode.ErrorCode == "117")
                         {
                             Response.Response = (new ValidationMsg())[ResponseCode.Destinationnumbernotactivated].Result;
                             return Response;
@@ -268,12 +268,52 @@ namespace LP.WSC.Micro.DataTransfer.API
                             Response.Response = (new ValidationMsg())[ResponseCode.PlantransfernotAllowed].Result;
                             return Response;
                         }
+                        else if (resultCode.ErrorCode == "015")
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                            return Response;
+                        }
+                        else if (resultCode.ErrorCode == "118")
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.TransferAmountExceedsMaxValue].Result;
+                            return Response;
+                        }
+                        else if (resultCode.ErrorCode == "119")
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.DeductionsForTransferFailed].Result;
+                            return Response;
+                        }
+                        else if (resultCode.ErrorCode == "120")
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.TransferDeductionsFailed].Result;
+                            return Response;
+                        }
+                        else if (resultCode.ErrorCode == "121")
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.InvalidPlanTransferSenderStatus].Result;
+                            return Response;
+                        }
+                        else if (resultCode.ErrorCode == "122")
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.InvalidPlanTransferDenomiation].Result;
+                            return Response;
+                        }
+                        else if (resultCode.ErrorCode == "123")
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.PlanTransferInsufficientBalance].Result;
+                            return Response;
+                        }
+                        else if (resultCode.ErrorCode == "132")
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.CustomerDoesNotHaveTransferableServices].Result;
+                            return Response;
+                        }
                         else
                         {
                             Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                             return Response;
                         }
-                       
+
                     }
 
                 }

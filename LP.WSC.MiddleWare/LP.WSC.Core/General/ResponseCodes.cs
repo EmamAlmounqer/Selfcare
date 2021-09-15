@@ -2653,6 +2653,39 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7223")]
         MustBeActiveFromMonthAgo,
 
+        [Description("you’ve just renewed your plan, are you sure you want to renew it again")]
+        [WSCEnumAttribute("-7224")]
+        areyousureyouwanttorenewitagain,
+
+
+        [Description("Deductions For Transfer Failed ")]
+        [WSCEnumAttribute("-7225")]
+        DeductionsForTransferFailed,
+
+        [Description("Transfer Deductions Failed")]
+        [WSCEnumAttribute("-7226")]
+        TransferDeductionsFailed,
+
+        [Description("Invalid Plan Transfer Sender Status")]
+        [WSCEnumAttribute("-7227")]
+        InvalidPlanTransferSenderStatus,
+
+        [Description("Invalid Plan Transfer Denomiation")]
+        [WSCEnumAttribute("-7228")]
+        InvalidPlanTransferDenomiation,
+
+        [Description("Customer Does Not Have Transferable Services ")]
+        [WSCEnumAttribute("-7229")]
+        CustomerDoesNotHaveTransferableServices,
+
+        [Description("Plan Transfer Insufficient Balance")]
+        [WSCEnumAttribute("-7230")]
+        PlanTransferInsufficientBalance,
+
+        
+
+
+
     }
 
     public class ValidationMsg

@@ -83,8 +83,8 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 {
                     promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                     if (promocode != null && promocode.PluginCode != null)
-                    { 
-                        if((promocode.MaxNumberOfUses != 0 && promocode.MaxNumberOfUses != -1) && db.RedeemedPromotion.Count(x=>x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
+                    {
+                        if ((promocode.MaxNumberOfUses != 0 && promocode.MaxNumberOfUses != -1) && db.RedeemedPromotion.Count(x => x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
                         {
                             Results.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
                             return Results;
@@ -225,25 +225,31 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     return promotion;
                 }
 
-                if ((promocode.MaxNumberOfUses != 0 && promocode.MaxNumberOfUses != -1) && db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
+                if (promocode.MaxNumberOfUses != 0 && db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
                 {
                     responseCode = ResponseCode.PromoNotValidAnyMore;
 
                     return promotion;
                 }
-                if ((promocode.MaxNumberOfUses != 0 && promocode.MaxNumberOfUses != -1) && db.RedeemedPromotion.Count(x => x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
+                if (db.RedeemedPromotion.Count(x => x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses)
                 {
+                    if (promocode.MaxNumberOfUses != 0)
+                    {
 
-                    responseCode = ResponseCode.PromoNotValidAnyMore;
+                        responseCode = ResponseCode.PromoNotValidAnyMore;
 
-                    return promotion;
+                        return promotion;
+                    }
                 }
 
                 if (promocode != null && promocode.PluginCode != null)
                 {
                     if (MSISDN != null)
                     {
-                        bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
+                        if (promocode.IsMGM != true)
+                            bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
+                        else
+                            bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
                         if (bookednumber == null)
                         {
                             responseCode = ResponseCode.PhoneNumberNotFound;
@@ -252,7 +258,67 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
                     using (POPlanServices client = new POPlanServices())
                     {
-                        promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, null, out resultCode);
+                        if (MSISDN != null && !string.IsNullOrEmpty(MSISDN) && promocode.IsMGM != true)
+                        {
+                            promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, out resultCode);
+                        }
+                        else
+                        {
+                            bool IsMGM = promocode.IsMGM ?? false;
+                            if (IsMGM)
+                            {
+                                var currents = client.GetRecentMGMReferees(promocode.Booked_Numbers1.BookedNumber, out resultCode);
+                                if (resultCode.ErrorCode == "000")
+                                {
+                                    if (currents.RefereeDetails != null)
+                                    {
+                                        PromotionDetails oPromotionDetails = currents.RefereeDetails.FirstOrDefault().Promotion;
+                                        if (oPromotionDetails != null && oPromotionDetails.PromotionSubscription != null && oPromotionDetails.PromotionSubscription.PromotionDTO != null)
+                                        {
+                                            promotion.Type = oPromotionDetails.PromotionSubscription.PromotionDTO.Type;
+                                            promotion.Value = Convert.ToInt32(oPromotionDetails.PromotionSubscription.PromotionDTO.Value);
+                                            promotion.PromotionCategory = "MGM";
+                                            promotion.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            responseCode = ResponseCode.Success;
+                                            return promotion;
+                                        }
+                                        else
+                                        {
+                                            promotion.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            responseCode = ResponseCode.Success;
+                                            return promotion;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        promotion.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                        responseCode = ResponseCode.Success;
+                                        return promotion;
+                                    }
+                                }
+                                else
+                                {
+                                    promotion.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
+                                    promotion.Response.IsSuccess = false;
+                                    promotion.Response.ErrorMessage = resultCode.Message;
+                                    promotion.Response.SuccessMessage = null;
+                                    responseCode = ResponseCode.FAILED;
+                                    return promotion;
+                                }
+                            }
+                            UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                            if (planDetails != null)
+                            {
+                                List<int> servicesList = planDetails.SubscriptionTypeIDs.ToIntegerList();
+                                promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, servicesList, out resultCode);
+                            }
+                            else
+                            {
+                                promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, null, null, out resultCode);
+                            }
+
+                        }
+
                         if (resultCode.ErrorCode == "000")
                         {
                             if (bookednumber != null)
@@ -288,10 +354,9 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     responseCode = ResponseCode.PromoCodeNotExistOrExpired;
                     return promotion;
                 }
-
             }
-
         }
+
 
         private SizeType GetSizeType(double byteCount)
         {
