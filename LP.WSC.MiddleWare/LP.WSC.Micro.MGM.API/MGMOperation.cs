@@ -19,7 +19,6 @@ namespace LP.WSC.Micro.MGM.API
     {
         private int DefaultProduct = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DefaultProduct") ?? "1");
         private int PromoID = Convert.ToInt32(ConfigurationManager.AppSettings.Get("PromoID"));
-
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
 
         public MGMCodeDetailsResponse CodeDetails(string MSISDN)
@@ -55,23 +54,24 @@ namespace LP.WSC.Micro.MGM.API
                             catch
                             {
                                 LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + NumbersDetails.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + NumbersDetails.BookedNumber);
-                                Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                Response.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
                                 return Response;
                             }
                         }
                         else
                         {
                             LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + NumbersDetails.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
-                            Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                            Response.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
                             return Response;
                         }
-                        if ((DateTime.Now.AddDays(-30)) > UserActivationDateTime)
+                        int NoOfActiveDays = Convert.ToInt32(ConfigurationManager.AppSettings.Get("NoOfActivationDays"));
+                        if ((DateTime.Now.AddDays(-NoOfActiveDays)) > UserActivationDateTime)
                         {
                             PromoCode oPromoCode = db.PromoCode.FirstOrDefault(e => e.IsMGM == true && e.BookedNumberId == NumbersDetails.ID);
                             if (oPromoCode != null && oPromoCode.ExpiryDate > DateTime.Now)
                             {
                                 Response.Code = oPromoCode.Code;
-                                Response.CanGenerateAfter = UserActivationDateTime.AddDays(30);
+                                Response.CanGenerateAfter = UserActivationDateTime.AddDays(NoOfActiveDays);
                                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Response;
                             }
@@ -102,7 +102,7 @@ namespace LP.WSC.Micro.MGM.API
                                             BookedNumberId = NumbersDetails.ID,
                                             Code = refererCode,
                                             MaxNumberOfUses = 5000,
-                                            ExpiryDate = DateTime.Now.AddDays(30),
+                                            ExpiryDate = DateTime.Now.AddDays(NoOfActiveDays),
                                             Status = 1,
                                             PromoID = Convert.ToInt32(ConfigurationManager.AppSettings.Get("PromoID")),
                                             PromoTypeID = 1,
@@ -110,7 +110,7 @@ namespace LP.WSC.Micro.MGM.API
                                         });
                                         db.SaveChanges();
                                         Response.Code = refererCode;
-                                        Response.CanGenerateAfter = UserActivationDateTime.AddDays(30);
+                                        Response.CanGenerateAfter = UserActivationDateTime.AddDays(NoOfActiveDays);
                                         break;
                                     }
                                 }
@@ -175,13 +175,11 @@ namespace LP.WSC.Micro.MGM.API
                                     Response.Referees.Add(oReferees);
                                 }
                             }
-                            Response.Limits = new List<Limits>();
-                            Limits oLimits = new Limits();
+                            Response.Limits = new Limits();
                             if (currents != null)
                             {
-                                oLimits.Remaining = currents.RemainingReferees;
-                                oLimits.MaxAllowed = currents.MGMConfigurations.MaxAllowedReferees;
-                                Response.Limits.Add(oLimits);
+                                Response.Limits.Remaining = currents.RemainingReferees;
+                                Response.Limits.MaxAllowed = currents.MGMConfigurations.MaxAllowedReferees;
                             }
                             Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Response;
@@ -331,14 +329,14 @@ namespace LP.WSC.Micro.MGM.API
                     catch
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + number.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + number.BookedNumber);
-                        Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                        Result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
                         return Result;
                     }
                 }
                 else
                 {
                     LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + number.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
-                    Result.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    Result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
                     return Result;
                 }
 

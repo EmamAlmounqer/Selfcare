@@ -237,15 +237,15 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                 if (PromoDetails != null)
                 {
-                    if(MSISDN==null)
+                    if (MSISDN == null)
                     {
                         UserSelectedPlan UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                        if(UserPlan==null)
+                        if (UserPlan == null)
                         {
                             Result.Response = (new ValidationMsg())[ResponseCode.YourPlanShouldBeSelected].Result;
                             return Result;
                         }
-                            
+
 
                     }
                     if (db.PromoForLater.Count(z => z.IsReserved == true && z.PromoCodeID == PromoDetails.ID) >= PromoDetails.MaxNumberOfUses && PromoDetails.MaxNumberOfUses != 0)
@@ -436,7 +436,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 Response.Rewards = new List<Reward>();
                 foreach (var promo in PromoHistory)
                 {
-                   
+
                     Reward reward = new Reward();
 
                     if (promo.adjustmenttype == adjustmenttypeForAutoTopUp)
