@@ -528,29 +528,59 @@ namespace LP.WSC.Micro.MGM.API
             }
 
             ResultCode resultCode;
-            List<int> ListIDs = new List<int>();
+            
             List<Service> Services = null;
-            MGMPromotionsResponse obj = new MGMPromotionsResponse();
+            
 
 
             using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
             {
                 PromotionService.PromotionDetails[] promotionEligibilityDetails = client.GetPromotionEligibilityDetails(productCode, PromoID);
 
+
+
                 foreach (var item in promotionEligibilityDetails)
                 {
+                    List<int> ListIDs = new List<int>();
+                    MGMPromotionsResponse obj = new MGMPromotionsResponse();
                     obj.Type = item.PromotionBenefit.PromotionDTO.Type;
                     obj.Value = item.PromotionBenefit.PromotionDTO.Value;
                     obj.EligibleServices = new List<DataContract.MGM.Services>();
 
-                    foreach (var attr in item.PromotionAttributes)
+
+
+                    var attributes = item.PromotionAttributes.Select(x => x.Value);
+
+
+
+                    foreach (var attr in attributes)
                     {
-                        ListIDs.Add(Convert.ToInt32(attr.Value));
+                        if (attr.Contains(','))
+                        {
+                            var lst = attr.Split(',').Select(int.Parse).ToList();
+                            ListIDs.AddRange(lst);
+                        }
+                        else
+                        {
+                            ListIDs.Add(int.Parse(attr));
+                        }
                     }
+
+
+
+
+                    //foreach (var attr in item.PromotionAttributes)
+                    //{
+                    //    ListIDs.Add(int.Parse(attr.Value));
+                    //}
+
+
 
                     using (POPlanServices POclient = new POPlanServices())
                     {
                         Services = POclient.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = POclient.GetProductCode(regId) }, out resultCode);
+
+
 
                         foreach (var service in Services)
                         {
@@ -561,6 +591,8 @@ namespace LP.WSC.Micro.MGM.API
                                 orignalSize = GetSizeType(service.InitialValue).Size;
                                 orignalUnit = GetSizeType(service.InitialValue).Type;
                             }
+
+
 
                             obj.EligibleServices.Add(new DataContract.MGM.Services()
                             {
@@ -595,6 +627,8 @@ namespace LP.WSC.Micro.MGM.API
                             });
                         }
                     }
+
+                    Result.Add(obj);
                 }
             }
 
