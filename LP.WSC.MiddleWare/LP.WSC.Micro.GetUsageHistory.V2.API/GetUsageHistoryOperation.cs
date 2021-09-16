@@ -17,6 +17,7 @@ using static LP.WSC.Core.POPlanServices.POPlanServicesDataContract;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System.Web.Mvc;
 using System.IO;
+using System.Data.SqlClient;
 
 namespace LP.WSC.Micro.GetUsageHistory.V2.API
 {
@@ -1558,7 +1559,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                         Destination = call.ano,
                         Cost = call.amount,
                         Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : ((AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle)),
-                        SourceChannel= "OTHER"
+                        SourceChannel = "OTHER"
 
                     });
                     Id = Id + 1;
@@ -1580,7 +1581,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Unit = "SMS",
                     Value = 1,
                     Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
-                   
+
                 });
             Id = Id + 1;
             #endregion ---------SMS----------
@@ -1627,7 +1628,7 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
                     Cost = record.amount,
                     Source = Enum.GetName(typeof(eServiceChargingType), (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.RenewableBundle),
                     Timestamp = record.localtimestamp.ToWSCFormat(),
-                     SourceChannel = "OTHER"
+                    SourceChannel = "OTHER"
                 });
                 Id = Id + 1;
             }
@@ -2223,15 +2224,68 @@ namespace LP.WSC.Micro.GetUsageHistory.V2.API
             DownloadUsageSummary results = new DownloadUsageSummary();
             results.DownloadPDFLink = "";
 
-           // byte[] fileContents = new BinaryReader(File.Open(@"C:/TestChangesEn.pdf", FileMode.Open));
+            // byte[] fileContents = new BinaryReader(File.Open(@"C:/TestChangesEn.pdf", FileMode.Open));
 
 
             string pdfFilePath = @"C:/TestChangesEn.pdf";
             byte[] bytes = System.IO.File.ReadAllBytes(pdfFilePath);
-           // System.IO.File.WriteAllBytes(pdfFilePath, bytes);
+            // System.IO.File.WriteAllBytes(pdfFilePath, bytes);
 
             return results;
 
+        }
+
+
+        public GetUsageDataResponse GetUsageData(string MSISDN, DateTime fromDate, DateTime toDate)
+        {
+
+            GetUsageDataResponse Result = new GetUsageDataResponse();
+
+            //int regId = 0;
+            using (WSCEntities db = new WSCEntities())
+            {
+                //try
+                //{
+                //    regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                //}
+                //catch
+                //{
+                //    Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                //    return Result;
+                //}
+
+                if (!string.IsNullOrEmpty(MSISDN))
+                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Result;
+                }
+
+                //Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId
+                //                                                                && x.BookedNumber == MSISDN
+                //                                                                && x.ReservationStatus == (int)ReservationType.commit);
+                //if (number == null)
+                //{
+                //    Result.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+                //    return Result;
+                //}
+            }
+
+
+            var GetDataUsage = System.Threading.Tasks.Task.Factory.StartNew(() =>
+            {
+                using (DWHStagingDataEntities db = new DWHStagingDataEntities())
+                {
+                    Result.Data = db.Database.SqlQuery<GetDataUsage_Result>("exec GetDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ",
+                    new SqlParameter("msisdn", MSISDN), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList();
+                }
+            });
+
+
+            
+            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Result;
         }
 
 

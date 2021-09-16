@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 using LP.WSC.Core.General;
+using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.GetPlans;
 
 namespace LP.WSC.Micro.DataContract.GetUsageHistory
@@ -261,5 +262,11 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public string  DownloadPDFLink { get; set; }
 
     }
-    
+
+    [DataContract]
+    public class GetUsageDataResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<GetDataUsage_Result> Data { get; set; }
+    }
 }

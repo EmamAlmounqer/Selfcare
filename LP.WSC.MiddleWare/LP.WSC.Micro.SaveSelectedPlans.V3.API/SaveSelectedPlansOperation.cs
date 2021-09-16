@@ -557,6 +557,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         {
                             //MGM
                             SubscribtionData subscribtionDetails = null;
+                            DateTime UserActivationDateTime;
                             int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                             if (NobillResult == 0)
                             {
@@ -564,7 +565,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 ActivationService.ActivationServiceClient ActivatioClient = new ActivationService.ActivationServiceClient();
                                 try
                                 {
-                                    var UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
+                                    UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
                                 }
                                 catch
                                 {
@@ -573,7 +574,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     return response;
                                 }
                             }
-                            
+                            else
+                            {
+                                LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + bookednumber.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
+                                response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                return response;
+                            }
+
+                            if ((DateTime.Now.AddDays(Convert.ToInt32(ConfigurationManager.AppSettings.Get("NoOfActivationDays")) * -1)) > UserActivationDateTime)
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.MustBeActiveFromMonthAgo].Result;
+                                return response;
+                            }
+
 
                             var PromoForLater = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == bookednumber.ID);
                             if (PromoForLater != null)
