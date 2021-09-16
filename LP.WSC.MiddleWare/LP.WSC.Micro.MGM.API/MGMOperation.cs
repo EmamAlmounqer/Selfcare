@@ -536,9 +536,7 @@ namespace LP.WSC.Micro.MGM.API
             using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
             {
                 PromotionService.PromotionDetails[] promotionEligibilityDetails = client.GetPromotionEligibilityDetails(productCode, PromoID);
-
-
-
+                
                 foreach (var item in promotionEligibilityDetails)
                 {
                     List<int> ListIDs = new List<int>();
@@ -546,13 +544,9 @@ namespace LP.WSC.Micro.MGM.API
                     obj.Type = item.PromotionBenefit.PromotionDTO.Type;
                     obj.Value = item.PromotionBenefit.PromotionDTO.Value;
                     obj.EligibleServices = new List<DataContract.MGM.Services>();
-
-
-
+                    
                     var attributes = item.PromotionAttributes.Select(x => x.Value);
-
-
-
+                    
                     foreach (var attr in attributes)
                     {
                         if (attr.Contains(','))
@@ -566,22 +560,10 @@ namespace LP.WSC.Micro.MGM.API
                         }
                     }
 
-
-
-
-                    //foreach (var attr in item.PromotionAttributes)
-                    //{
-                    //    ListIDs.Add(int.Parse(attr.Value));
-                    //}
-
-
-
                     using (POPlanServices POclient = new POPlanServices())
                     {
-                        Services = POclient.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = POclient.GetProductCode(regId) }, out resultCode);
-
-
-
+                        Services = POclient.GetServices(new ServiceRequest { ServiceIds = ListIDs/*, ProductCode = POclient.GetProductCode(regId)*/ }, out resultCode);
+                        
                         foreach (var service in Services)
                         {
                             double orignalSize = 0;
@@ -591,8 +573,6 @@ namespace LP.WSC.Micro.MGM.API
                                 orignalSize = GetSizeType(service.InitialValue).Size;
                                 orignalUnit = GetSizeType(service.InitialValue).Type;
                             }
-
-
 
                             obj.EligibleServices.Add(new DataContract.MGM.Services()
                             {
