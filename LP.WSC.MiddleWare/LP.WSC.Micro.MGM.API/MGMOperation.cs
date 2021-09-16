@@ -46,33 +46,36 @@ namespace LP.WSC.Micro.MGM.API
                         int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NobillResult == 0)
                         {
-                            int accountNumber = Convert.ToInt16(subscribtionDetails.account_number);
+                            string accountNumber = subscribtionDetails.account_number;
                             ActivationService.GetClient Client = new ActivationService.GetClient();
                             try
                             {
-                               
-                                UserActivationDateTime = Convert.ToDateTime(Client.ActivationDetailsByNobillAccountNo(accountNumber));
+                               var ActivationDetails = Client.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+                                UserActivationDateTime = ActivationDetails.ActivationDate;
+
+
                             }
                             catch
                             {
                                 LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + NumbersDetails.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + NumbersDetails.BookedNumber);
-                                Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                Response.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
                                 return Response;
                             }
                         }
                         else
                         {
                             LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + NumbersDetails.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
-                            Response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                            Response.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
                             return Response;
                         }
-                        if ((DateTime.Now.AddDays(-30)) > UserActivationDateTime)
+                        int NoOfActiveDays = Convert.ToInt32(ConfigurationManager.AppSettings.Get("NoOfActivationDays"));
+                        if ((DateTime.Now.AddDays(-NoOfActiveDays)) > UserActivationDateTime)
                         {
                             PromoCode oPromoCode = db.PromoCode.FirstOrDefault(e => e.IsMGM == true && e.BookedNumberId == NumbersDetails.ID);
                             if (oPromoCode != null && oPromoCode.ExpiryDate > DateTime.Now)
                             {
                                 Response.Code = oPromoCode.Code;
-                                Response.CanGenerateAfter = UserActivationDateTime.AddDays(30);
+                                Response.CanGenerateAfter = UserActivationDateTime.AddDays(NoOfActiveDays);
                                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Response;
                             }
@@ -103,7 +106,7 @@ namespace LP.WSC.Micro.MGM.API
                                             BookedNumberId = NumbersDetails.ID,
                                             Code = refererCode,
                                             MaxNumberOfUses = 5000,
-                                            ExpiryDate = DateTime.Now.AddDays(30),
+                                            ExpiryDate = DateTime.Now.AddDays(NoOfActiveDays),
                                             Status = 1,
                                             PromoID = Convert.ToInt32(ConfigurationManager.AppSettings.Get("PromoID")),
                                             PromoTypeID = 1,
@@ -111,7 +114,7 @@ namespace LP.WSC.Micro.MGM.API
                                         });
                                         db.SaveChanges();
                                         Response.Code = refererCode;
-                                        Response.CanGenerateAfter = UserActivationDateTime.AddDays(30);
+                                        Response.CanGenerateAfter = UserActivationDateTime.AddDays(NoOfActiveDays);
                                         break;
                                     }
                                 }
@@ -176,13 +179,13 @@ namespace LP.WSC.Micro.MGM.API
                                     Response.Referees.Add(oReferees);
                                 }
                             }
-                            Response.Limits = new List<Limits>();
-                            Limits oLimits = new Limits();
+                            Response.Limits = new Limits();
+                            //Limits oLimits = new Limits();
                             if (currents != null)
                             {
-                                oLimits.Remaining = currents.RemainingReferees;
-                                oLimits.MaxAllowed = currents.MGMConfigurations.MaxAllowedReferees;
-                                Response.Limits.Add(oLimits);
+                                Response.Limits.Remaining = currents.RemainingReferees;
+                                Response.Limits.MaxAllowed = currents.MGMConfigurations.MaxAllowedReferees;
+                                //Response.Limits.Add(oLimits);
                             }
                             Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Response;
@@ -323,11 +326,12 @@ namespace LP.WSC.Micro.MGM.API
                 int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                 if (NobillResult == 0)
                 {
-                    int accountNumber = Convert.ToInt16(subscribtionDetails.account_number);
+                    int accountNumber = Convert.ToInt32(subscribtionDetails.account_number);
                     ActivationService.GetClient Client = new ActivationService.GetClient();
                     try
                     {
-                        UserActivationDateTime = Convert.ToDateTime(Client.ActivationDetailsByNobillAccountNo(accountNumber));
+                        var ActivationDetails  = Client.ActivationDetailsByNobillAccountNo(accountNumber);
+                        UserActivationDateTime = ActivationDetails.ActivationDate;
                     }
                     catch
                     {
@@ -343,7 +347,7 @@ namespace LP.WSC.Micro.MGM.API
                     return Result;
                 }
 
-                if ((DateTime.Now.AddDays(-30)) > UserActivationDateTime)
+                if ((DateTime.Now.AddDays(-Convert.ToInt32(ConfigurationManager.AppSettings.Get("NoOfActivationDays")))) > UserActivationDateTime)
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.MustBeActiveFromMonthAgo].Result;
                     return Result;
@@ -526,7 +530,7 @@ namespace LP.WSC.Micro.MGM.API
             ResultCode resultCode;
             List<int> ListIDs = new List<int>();
             List<Service> Services = null;
-            MGMPromotionsResponse obj = null;
+            MGMPromotionsResponse obj = new MGMPromotionsResponse();
 
 
             using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
@@ -541,7 +545,7 @@ namespace LP.WSC.Micro.MGM.API
 
                     foreach (var attr in item.PromotionAttributes)
                     {
-                        ListIDs.Add(int.Parse(attr.Value));
+                        ListIDs.Add(Convert.ToInt32(attr.Value));
                     }
 
                     using (POPlanServices POclient = new POPlanServices())

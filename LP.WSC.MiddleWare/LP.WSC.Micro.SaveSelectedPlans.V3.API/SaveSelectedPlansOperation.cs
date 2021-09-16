@@ -555,14 +555,17 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         {
                             //MGM
                             SubscribtionData subscribtionDetails = null;
+                            DateTime UserActivationDateTime;
                             int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                             if (NobillResult == 0)
                             {
                                 string accountNumber = subscribtionDetails.account_number;
-                                ActivationService.ActivationServiceClient ActivatioClient = new ActivationService.ActivationServiceClient();
+                                ActivationService.GetClient ActivatioClient = new ActivationService.GetClient();
                                 try
                                 {
-                                    var UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
+                                    var ActivationDetails = ActivatioClient.ActivationDetailsByNobillAccountNo(Convert.ToInt32(accountNumber));
+
+                                    UserActivationDateTime = ActivationDetails.ActivationDate;
                                 }
                                 catch
                                 {
@@ -571,7 +574,22 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     return response;
                                 }
                             }
-                            
+                            else
+                            {
+                                LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + bookednumber.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
+                                response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                                return response;
+                            }
+
+
+
+                            if ((DateTime.Now.AddDays(Convert.ToInt32(ConfigurationManager.AppSettings.Get("NoOfActivationDays")) * -1)) > UserActivationDateTime)
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.MustBeActiveFromMonthAgo].Result;
+                                return response;
+                            }
+
+
 
                             var PromoForLater = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == bookednumber.ID);
                             if (PromoForLater != null)
@@ -579,7 +597,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 var promoCode = db.PromoCode.FirstOrDefault(x => x.ID == PromoForLater.PromoCodeID && x.IsMGM == true && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                                 if (promoCode != null && promoCode.PluginCode != null)
                                 {
-                                    var generatorCustomer = db.Booked_Numbers.FirstOrDefault(/*x => x.ID == promoCode.BookedNumberId*/);
+                                    var generatorCustomer = db.Booked_Numbers.FirstOrDefault(x => x.ID == promoCode.BookedNumberId);
 
                                     ResultCode responseResult;
                                     PromotionBenefit benefit = Client.EvalutePromotion(Client.GetProductCode(RegID), promoCode.PromoID, promoCode.PluginCode, generatorCustomer.BookedNumber, null, out responseResult);

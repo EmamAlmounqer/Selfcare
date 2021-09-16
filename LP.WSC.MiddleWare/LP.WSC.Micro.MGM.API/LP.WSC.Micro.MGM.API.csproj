@@ -241,7 +241,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>56699</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/LP.WSC.Micro.MGM.API</IISUrl>
+          <IISUrl>http://localhost/LP.WSC.Micro.MGM.API.v1</IISUrl>
           <OverrideIISAppRootUrl>True</OverrideIISAppRootUrl>
           <IISAppRootUrl>http://localhost/LP.WSC.Micro.MGM.API</IISAppRootUrl>
           <NTLMAuthentication>False</NTLMAuthentication>

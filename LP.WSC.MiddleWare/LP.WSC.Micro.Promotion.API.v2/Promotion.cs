@@ -267,42 +267,18 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             bool IsMGM = promocode.IsMGM ?? false;
                             if (IsMGM)
                             {
-                                var currents = client.GetRecentMGMReferees(promocode.Booked_Numbers1.BookedNumber, out resultCode);
-                                if (resultCode.ErrorCode == "000")
+                                if (promocode.ExpiryDate > DateTime.Now)
                                 {
-                                    if (currents.RefereeDetails != null)
-                                    {
-                                        PromotionDetails oPromotionDetails = currents.RefereeDetails.FirstOrDefault().Promotion;
-                                        if (oPromotionDetails != null && oPromotionDetails.PromotionSubscription != null && oPromotionDetails.PromotionSubscription.PromotionDTO != null)
-                                        {
-                                            promotion.Type = oPromotionDetails.PromotionSubscription.PromotionDTO.Type;
-                                            promotion.Value = Convert.ToInt32(oPromotionDetails.PromotionSubscription.PromotionDTO.Value);
-                                            promotion.PromotionCategory = "MGM";
-                                            promotion.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                            responseCode = ResponseCode.Success;
-                                            return promotion;
-                                        }
-                                        else
-                                        {
-                                            promotion.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                            responseCode = ResponseCode.Success;
-                                            return promotion;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        promotion.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                        responseCode = ResponseCode.Success;
-                                        return promotion;
-                                    }
+                                    promotion.Type = ConfigurationManager.AppSettings.Get("MGMPromoType");
+                                    promotion.Value = "";
+                                    promotion.PromotionCategory = "MGM";
+                                    promotion.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    responseCode = ResponseCode.Success;
+                                    return promotion;
                                 }
                                 else
                                 {
-                                    promotion.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
-                                    promotion.Response.IsSuccess = false;
-                                    promotion.Response.ErrorMessage = resultCode.Message;
-                                    promotion.Response.SuccessMessage = null;
-                                    responseCode = ResponseCode.FAILED;
+                                    responseCode = ResponseCode.PromoCodeNotExistOrExpired;
                                     return promotion;
                                 }
                             }
@@ -354,7 +330,9 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     responseCode = ResponseCode.PromoCodeNotExistOrExpired;
                     return promotion;
                 }
+
             }
+
         }
 
 
