@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.DataContract.MGM
         [DataMember]
         public List<Referees> Referees { get; set; }
         [DataMember]
-        public List<Limits> Limits { get; set; }
+        public Limits Limits { get; set; }
     }
 
     [Serializable]

@@ -84,7 +84,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                     if (promocode != null && promocode.PluginCode != null)
                     {
-                        if (db.RedeemedPromotion.Count(x => x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses && promocode.MaxNumberOfUses!=0)
+                        if (db.RedeemedPromotion.Count(x => x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses && promocode.MaxNumberOfUses != 0)
                         {
                             Results.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
                             return Results;
@@ -246,7 +246,10 @@ namespace LP.WSC.Micro.Promotion.API.v2
                 {
                     if (MSISDN != null)
                     {
-                        bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
+                        if (promocode.IsMGM != true)
+                            bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
+                        else
+                            bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
                         if (bookednumber == null)
                         {
                             responseCode = ResponseCode.PhoneNumberNotFound;
@@ -255,12 +258,30 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
                     using (POPlanServices client = new POPlanServices())
                     {
-                        if (MSISDN != null && !string.IsNullOrEmpty(MSISDN))
+                        if (MSISDN != null && !string.IsNullOrEmpty(MSISDN) && promocode.IsMGM != true)
                         {
                             promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, out resultCode);
                         }
                         else
                         {
+                            bool IsMGM = promocode.IsMGM ?? false;
+                            if (IsMGM)
+                            {
+                                if (promocode.ExpiryDate > DateTime.Now)
+                                {
+                                    promotion.Type = ConfigurationManager.AppSettings.Get("MGMPromoType");
+                                    promotion.Value = "";
+                                    promotion.PromotionCategory = "MGM";
+                                    promotion.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    responseCode = ResponseCode.Success;
+                                    return promotion;
+                                }
+                                else
+                                {
+                                    responseCode = ResponseCode.PromoCodeNotExistOrExpired;
+                                    return promotion;
+                                }
+                            }
                             UserSelectedPlan planDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                             if (planDetails != null)
                             {
