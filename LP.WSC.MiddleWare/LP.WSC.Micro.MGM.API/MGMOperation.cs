@@ -120,7 +120,8 @@ namespace LP.WSC.Micro.MGM.API
                         }
                         else
                         {
-                            Response.Response = (new ValidationMsg())[ResponseCode.MustBeActiveFromMonthAgo].Result;
+                            Response.CanGenerateAfter = UserActivationDateTime.AddDays(NoOfActiveDays);
+                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Response;
                         }
                     }
@@ -285,6 +286,7 @@ namespace LP.WSC.Micro.MGM.API
             MGMCodeResponse Result = new MGMCodeResponse();
 
             int regId = 0;
+
             using (WSCEntities db = new WSCEntities())
             {
                 try
@@ -314,7 +316,6 @@ namespace LP.WSC.Micro.MGM.API
                     return Result;
                 }
 
-
                 SubscribtionData subscribtionDetails = null;
                 DateTime UserActivationDateTime;
                 int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
@@ -340,106 +341,13 @@ namespace LP.WSC.Micro.MGM.API
                     return Result;
                 }
 
-                if ((DateTime.Now.AddDays(-30)) > UserActivationDateTime)
+                int NoOfActiveDays = Convert.ToInt32(ConfigurationManager.AppSettings.Get("NoOfActivationDays"));
+                if ((DateTime.Now.AddDays(-NoOfActiveDays)) > UserActivationDateTime)
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.MustBeActiveFromMonthAgo].Result;
                     return Result;
                 }
-
-                List<int> ServiceId = null;
-                Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
-
-                PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.Code == Code && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
-                if (promocode != null && promocode.PluginCode != null)
-                {
-                    if (db.RedeemedPromotion.Count(x => x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses && promocode.MaxNumberOfUses != 0)
-                    {
-                        Result.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
-                        return Result;
-                    }
-                    bool UserHadPromo = db.RedeemedPromotion.Any(x => x.RegID == number.RegId && x.BookedNumberID == number.ID && x.PromoCodeID == promocode.ID);
-                    if (!UserHadPromo)
-                    {
-                        using (POPlanServices client = new POPlanServices())
-                        {
-                            PromotionBenefit AddPromoresult = client.RedeemPromotion(Convert.ToInt16(number.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, number.BookedNumber, ServiceId, out resultCode);
-                            //-------------------------------------------Promo Details---------------------------------------------------
-                            //PromotionDetails PromoDetails = client.GetPromotionDetails(Convert.ToInt16(bookednumber.ProductCode), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, out resultCode);
-                            //string PromoID = AddPromoresult.PromotionDTO.Value;
-                            //string PromoSize = PromoID.Split(':')[4].Split(',')[0];
-                            //PromoSize = PromoSize.Replace("}", "");
-                            //string INTPromoSize = PromoSize;
-                            //string PromoType = PromoID.Split(':')[2].Split(',')[0];
-                            //PromoType = PromoType.Replace("\"", "");
-                            //------------------------geting the Expiry Data for the Promo Code ---------------------------------
-                            int PromoCurrentId = AddPromoresult.FreeServiceId;
-                            CustomerSubscriptionInfo CustomerSubscriptionDetails = client.GetCustomerSubscriptionInfo(number.BookedNumber, out resultCode);
-                            var promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
-
-                            //-----------------------------------------------------------------------------------------------------------
-                            if (resultCode.ErrorCode == "000")
-                            {
-
-                                RedeemedPromotion UserPromoData = new RedeemedPromotion()
-                                {
-                                    BookedNumberID = number.ID,
-                                    RedumptionTime = DateTime.Now,
-                                    RegID = number?.RegId ?? 0,
-                                    PromoCodeID = promocode.ID
-                                };
-                                db.RedeemedPromotion.Add(UserPromoData);
-                                db.SaveChanges();
-
-                                //send A notification on case of succses 
-
-                                //List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = Code });
-                                //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails?.ExpiresOn.ToString() ?? null });
-                                //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
-                                //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
-                                //HttpClientContext.Add("PromoRedeem", param);
-                                //HttpClientContext.Add("ResponseCode", "Success");
-
-                                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                return Result;
-                            }
-                            else
-                            {
-                                Result.Response.ErrorMessage = resultCode.Message;
-                                Result.Response.IsSuccess = false;
-                                Result.Response.SuccessMessage = "";
-                                Result.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
-                                LP.WSC.Core.Logs.Logs.IntegrationError("Activation", "ErrorMessage=" + resultCode.Message + "ResponseCode=" + Convert.ToInt16(resultCode.ErrorCode), null);
-
-                                if (promoSubscribtionDetails != null)
-                                {
-                                    //List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                    //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = Code });
-                                    //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails.ExpiresOn.ToString() ?? null });
-                                    //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
-                                    //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
-                                    //HttpClientContext.Add("PromoRedeem", param);
-                                    //HttpClientContext.Add("ResponseCode", "Failed");
-                                }
-                                return Result;
-                            }
-                        }
-                    }
-                    else
-                    {
-
-                        Result.Response = (new ValidationMsg())[ResponseCode.PromoUsed].Result;
-                        return Result;
-                    }
-                }
-                else
-                {
-                    Result.Response = (new ValidationMsg())[ResponseCode.NoPromoCode].Result;
-                    return Result;
-                }
             }
-
-
 
 
 
@@ -470,8 +378,8 @@ namespace LP.WSC.Micro.MGM.API
 
             ////notification.CallNotification("CreditTransfer/Transfer", ReceiverEmail, new PostEventData() { EventParam = parameterList }, "Receiver").GetAwaiter().GetResult();
 
-            //Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            //return Result;
+            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Result;
         }
 
         public List<MGMPromotionsResponse> Promotions(string MSISDN, out ResponseResult ListResult)
@@ -521,9 +429,9 @@ namespace LP.WSC.Micro.MGM.API
             }
 
             ResultCode resultCode;
-            List<int> ListIDs = new List<int>();
+
             List<Service> Services = null;
-            MGMPromotionsResponse obj = null;
+
 
 
             using (PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient())
@@ -532,62 +440,105 @@ namespace LP.WSC.Micro.MGM.API
 
                 foreach (var item in promotionEligibilityDetails)
                 {
+                    MGMPromotionsResponse obj = new MGMPromotionsResponse();
+                    List<int> ListIDs = new List<int>();
                     obj.Type = item.PromotionBenefit.PromotionDTO.Type;
                     obj.Value = item.PromotionBenefit.PromotionDTO.Value;
-                    obj.EligibleServices = new List<DataContract.MGM.Services>();
+                    obj.EligibleServices = new List<availablePacks>();
 
-                    foreach (var attr in item.PromotionAttributes)
+                    var attributes = item.PromotionAttributes.Select(x => x.Value);
+
+                    foreach (var attr in attributes)
                     {
-                        ListIDs.Add(int.Parse(attr.Value));
+                        if (attr.Contains(','))
+                        {
+                            var lst = attr.Split(',').Select(int.Parse).ToList();
+                            ListIDs.AddRange(lst);
+                        }
+                        else
+                        {
+                            ListIDs.Add(int.Parse(attr));
+                        }
                     }
 
                     using (POPlanServices POclient = new POPlanServices())
                     {
                         Services = POclient.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = POclient.GetProductCode(regId) }, out resultCode);
 
-                        foreach (var service in Services)
+                        ResultCode ResultCode;
+                        var CountriesWithOperators = POclient.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out ResultCode);
+                        foreach (var availableService in Services)
                         {
-                            double orignalSize = 0;
-                            string orignalUnit = string.Empty;
-                            if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA)
+                            availablePacks pack = new availablePacks();
+                            pack.Services = new List<DataContract.MGM.Services>();
+                            LP.WSC.Micro.DataContract.MGM.Services services = new LP.WSC.Micro.DataContract.MGM.Services();
+                            services.ID = availableService.Id;
+                            //services.IsChangeBase = ;
+                            services.Name = availableService.Name;
+                            //services.PausedRenewal = Service.;
+                            services.Price = availableService.Cost;
+                            services.Type = availableService.ServiceType.ToString().Replace('_', '-');
+                            //services.Used = Service.;
+                            //services.Validity = Service.DurationInDays.Year == 9999 ? Validity : Service.ExpiresOn.ToWSCFormat();
+                            //services.ResetDate = Service..ToWSCFormat();
+                            services.PriceVATExc = availableService.CostVATExc;
+                            services.VATPercentage = availableService.VATPercentage;
+                            services.ValidityInDays = availableService.DurationInDays;
+                            services.Value = availableService.InitialValue;
+                            services.Unit = UnitMaping(availableService.Unit);
+                            //services.SubscriptionID = Service.SubscriptionId;
+                            //services.RemainingUnit = Service.MeasurementUnit.ToString();
+                            //services.Remaining = Remaining;
+                            //services.Ordinal = Service.;
+                            //services.NextRenewalDate = nextrenewaldetails.NextRenewalDate.ToWSCFormat();
+                            //Services.Countries=Service.ZoneID
+                            services.CountryCode = availableService.CountryCode;
+                            //services.ExpiryDate = Service.ExpiresOn.ToWSCFormat();
+                            services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), availableService.ChargingType);
+                            services.TimeSegment = availableService.TimeSegment.ToString();
+                            if (availableService.ZoneIds != null)
                             {
-                                orignalSize = GetSizeType(service.InitialValue).Size;
-                                orignalUnit = GetSizeType(service.InitialValue).Type;
-                            }
+                                services.Countries = new List<string>();
 
-                            obj.EligibleServices.Add(new DataContract.MGM.Services()
-                            {
-                                Price = service.Cost,
-                                Validity = service.DurationInDays.ToString(),
-                                ID = service.Id,
-                                PriceVATExc = service.CostVATExc,
-                                VATPercentage = service.VATPercentage,
-                                ChargingType = Enum.GetName(typeof(eServiceChargingType), service.ChargingType),
-                                Name = service.Name,
-                                Type = ((int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString()),
-                                Value = string.IsNullOrEmpty(orignalUnit) ? Convert.ToDecimal(service.InitialValue) : (decimal)orignalSize,
-                                Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit,
-                                Remaining = 0,
-                                Used = 0,
-                                RemainingUnit = string.Empty,
-                                ExpiryDate = string.Empty,
-                                isBooster = false,
-                                SubscriptionID = 0,
-                                ResetDate = string.Empty,
-                                CountryCode = string.Empty,
-                                PausedRenewal = false,
-                                IsChangeBase = false,
-                                NextRenewalDate = string.Empty,
-                                Ordinal = 0,
-                                ValidityInDays = 0,
-                                Countries = null,
-                                Zones = null,
-                                TimeSegment = string.Empty,
-                                SocialChannels = null,
-                                WalletTopupTriggerValue = 0
-                            });
+                                List<string> ISO3 = null;
+
+                                foreach (int ZoneId in availableService.ZoneIds)
+                                {
+                                    //if (availableService.Zones != null)
+                                    //{
+                                    //    ISO3 = availableService.Zones.Select(x => x.Name).FirstOrDefault();
+                                    //    services.Countries.Add(ISO3);
+                                    //}
+                                    //else
+                                    //{
+                                    var Countries = CountriesWithOperators.Where(x => x.ZoneIds.Contains(ZoneId));
+                                    ISO3 = Countries.Select(x => x.CountryCodeISO3).ToList();
+                                    services.Countries.AddRange(ISO3);
+
+
+
+
+                                    //}
+                                }
+
+
+                            }
+                            pack.Services.Add(services);
+                            pack.ID = availableService.Id.ToString();
+                            pack.PackageType = availableService.ServiceType.ToString().Replace("_", "-"); ;
+                            pack.Price = availableService.CostVATExc;
+                            pack.ValidityInDays = availableService.DurationInDays;
+                            //pack.ExpiryDate = availableService.va.ToWSCFormat();
+                            pack.ChargingType = availableService.ChargingType.ToString();
+                            pack.packCode = "Single" + "_" + availableService.Id;
+
+                            obj.EligibleServices.Add(pack);
+
+
                         }
+
                     }
+                    Result.Add(obj);
                 }
             }
 

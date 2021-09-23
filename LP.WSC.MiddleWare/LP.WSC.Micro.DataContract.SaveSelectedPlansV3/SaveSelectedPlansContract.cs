@@ -48,6 +48,9 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [DataMember]
         public List<String> PromotionIDs { set; get; }
 
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
+
 
     }
 
@@ -76,6 +79,9 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public int SubscriptionID { get; set; }
         [DataMember]
         public string ChargingType { get; set; }
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
+
 
     }
 
@@ -336,7 +342,7 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
 
         [DataMember]
-        public PromotionsValue Value { set; get; }
+        public string Value { set; get; }
     }
 
     [Serializable]
@@ -387,6 +393,16 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 
         [DataMember]
         public bool IsDouble { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PriceDetailsObj
+    {
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
     }
 
 }

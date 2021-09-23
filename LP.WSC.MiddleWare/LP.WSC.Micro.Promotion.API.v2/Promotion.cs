@@ -13,6 +13,8 @@ using LP.WSC.Core.Integration;
 using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.CRMIntegration;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using LP.WSC.NobillCommunicator;
 
 namespace LP.WSC.Micro.Promotion.API.v2
 {
@@ -84,6 +86,66 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                     if (promocode != null && promocode.PluginCode != null)
                     {
+                        bool isMGM = promocode.IsMGM ?? false;
+
+                        if (isMGM)
+                        {
+                            DateTime UserActivationDateTime = DateTime.MinValue;
+                            SubscribtionData subscribtionDetails = null;
+                            int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+                            if (NobillResult == 0)
+                            {
+                                string accountNumber = subscribtionDetails.account_number;
+                                ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                                try
+                                {
+                                    UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                                }
+                                catch
+                                {
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
+                                    Results.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                                    return Results;
+                                }
+                            }
+                            else
+                            {
+                                LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + bookednumber.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
+                                Results.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                                return Results;
+                            }
+
+                            int NoOfActiveDays = Convert.ToInt32(ConfigurationManager.AppSettings.Get("NoOfActivationDays"));
+                            if ((DateTime.Now.AddDays(-NoOfActiveDays)) > UserActivationDateTime)
+                            {
+                                Results.Response = (new ValidationMsg())[ResponseCode.MustBeActiveFromMonthAgo].Result;
+                                return Results;
+                            }
+
+
+
+                            PromoForLater IfHadpromo = db.PromoForLater.FirstOrDefault(x => x.RegID == regId);
+                            foreach (var code in db.PromoForLater.Where(x => x.RegID == regId && x.PromoCodeID != promocode.ID).ToList())
+                            {
+                                code.IsReserved = false;
+                            }
+                            if (IfHadpromo == null)
+                            {
+                                PromoForLater UserPromoDetails = new PromoForLater()
+                                {
+                                    BookedNumberID = bookednumber?.ID ?? 0,
+                                    PromoCodeID = promocode.ID,
+                                    IsReserved = true,
+                                    RegID = regId
+
+                                };
+                                db.PromoForLater.Add(UserPromoDetails);
+                            }
+
+                            Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Results;
+                        }
+
                         if (db.RedeemedPromotion.Count(x => x.PromoCodeID == promocode.ID) >= promocode.MaxNumberOfUses && promocode.MaxNumberOfUses != 0)
                         {
                             Results.Response = (new ValidationMsg())[ResponseCode.PromoNotValidAnyMore].Result;
@@ -249,7 +311,14 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         if (promocode.IsMGM != true)
                             bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
                         else
+                        {
                             bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
+                            if (bookednumber != null && bookednumber.RegId == regId)
+                            {
+                                responseCode = ResponseCode.YouAlreadyGeneratedTheCode;
+                                return promotion;
+                            }
+                        }
                         if (bookednumber == null)
                         {
                             responseCode = ResponseCode.PhoneNumberNotFound;
@@ -267,18 +336,52 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             bool IsMGM = promocode.IsMGM ?? false;
                             if (IsMGM)
                             {
-                                if (promocode.ExpiryDate > DateTime.Now)
+                                DateTime UserActivationDateTime = DateTime.MinValue;
+                                SubscribtionData subscribtionDetails = null;
+                                int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
+                                if (NobillResult == 0)
                                 {
-                                    promotion.Type = ConfigurationManager.AppSettings.Get("MGMPromoType");
-                                    promotion.Value = "";
-                                    promotion.PromotionCategory = "MGM";
-                                    promotion.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                    responseCode = ResponseCode.Success;
-                                    return promotion;
+                                    string accountNumber = subscribtionDetails.account_number;
+                                    ActivationService.ActivationServiceClient Client = new ActivationService.ActivationServiceClient();
+                                    try
+                                    {
+                                        UserActivationDateTime = Convert.ToDateTime(Client.GetActivationDateByAccountNo(accountNumber));
+                                    }
+                                    catch
+                                    {
+                                        LP.WSC.Core.Logs.Logs.IntegrationError("ActivationServices, in GetActivationDateByAccountNo API , Email=" + bookednumber.Email, "ErrorCode: " + "0" + " message: " + "Error from GetActivationDateByAccountNo for Nobill Account Number = " + "" + accountNumber + "Booked Number =" + "" + bookednumber.BookedNumber);
+                                        responseCode = ResponseCode.UnknownErrorFromNobil;
+                                        return promotion;
+                                    }
                                 }
                                 else
                                 {
-                                    responseCode = ResponseCode.PromoCodeNotExistOrExpired;
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + bookednumber.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
+                                    responseCode = ResponseCode.UnknownErrorFromNobil;
+                                    return promotion;
+                                }
+                                int NoOfActiveDays = Convert.ToInt32(ConfigurationManager.AppSettings.Get("NoOfActivationDays"));
+                                if (!((DateTime.Now.AddDays(-NoOfActiveDays)) > UserActivationDateTime))
+                                {
+                                    if (promocode.ExpiryDate > DateTime.Now)
+                                    {
+                                        promotion.Type = ConfigurationManager.AppSettings.Get("MGMPromoType");
+                                        promotion.Value = "";
+                                        promotion.PromotionCategory = "MGM";
+                                        promotion.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                        responseCode = ResponseCode.Success;
+                                        return promotion;
+                                    }
+                                    else
+                                    {
+                                        responseCode = ResponseCode.PromoCodeNotExistOrExpired;
+                                        return promotion;
+                                    }
+                                }
+                                else
+                                {
+
+                                    responseCode = ResponseCode.MustBeActiveFromMonthAgo;
                                     return promotion;
                                 }
                             }

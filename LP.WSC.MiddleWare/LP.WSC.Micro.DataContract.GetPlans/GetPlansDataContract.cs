@@ -101,7 +101,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string PromotionExpiryDate { get; set; }
         [DataMember]
         public string PromotionCode { get; set; }
-
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
     }
     [Serializable]
     [DataContract]
@@ -115,6 +116,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string ServiceType { get; set; }
         [DataMember]
         public bool IsNextRenewalPlanSameToCurrent { get; set; }
+
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
 
     }
 
@@ -485,6 +489,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public decimal? WalletTopupTriggerValue { get; set; }
 
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
+
     }
 
 
@@ -520,6 +527,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal OriginalPriceVATExc { set; get; }
         [DataMember]
         public List<PackagePromotion> Promotions { get; set; }
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
 
     }
     [Serializable]
@@ -734,6 +743,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string ExpiryDate { get; set; }
         [DataMember]
         public int packagestatus { get; set; }
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
     }
 
     [Serializable]
@@ -784,6 +795,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool IsChangeBase { get; set; }
         [DataMember]
         public string NextRenewalDate { get; set; }
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
 
     }
     [Serializable]
@@ -870,7 +883,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     [DataContract]
     public class StopSubscriptionRenewalResponse : ReturnResponse
     {
-
+        
 
     }
 
@@ -888,4 +901,22 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
     //}
 
+
+    [Serializable]
+    [DataContract]
+    public class PackDetailsResponse : ReturnResponse
+    {
+        [DataMember]
+        public availablePacks packDetails { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PriceDetailsObj
+    {
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+    }
 }

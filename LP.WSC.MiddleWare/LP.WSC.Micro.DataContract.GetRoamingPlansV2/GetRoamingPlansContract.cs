@@ -39,6 +39,8 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         public double Value { get; set; }
         public Region Region { get; set; }
 
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
 
     }
 
@@ -65,6 +67,9 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         public string Unit { get; set; }
         public double Value { get; set; }
         public bool IsActive { get; set; }
+
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
     }
 
     public class CurrentPlansResponse : ReturnResponse
@@ -98,6 +103,8 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         public long Value { get; set; }
         [DataMember]
         public string Unit { get; set; }
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
     }
 
     [Serializable]
@@ -116,7 +123,8 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         public List<string> Countries { get; set; }
         [DataMember]
         public decimal Price { get; set; }
-
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
     }
 
     [Serializable]
@@ -173,7 +181,8 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         public bool PausedRenewal { get; set; }
         [DataMember]
         public bool IsChangeBase { get; set; }
-
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
 
     }
 
@@ -197,6 +206,8 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         public string ExpiryDate { get; set; }
         [DataMember]
         public int packagestatus { get; set; }
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
 
     }
 
@@ -234,5 +245,15 @@ namespace LP.WSC.Micro.DataContract.GetRoamingPlansV2
         [EnumMember]
         Expired = 3,
 
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PriceDetailsObj
+    {
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
     }
 }

@@ -64,7 +64,20 @@ namespace LP.WSC.Micro.Boosters.API
                             Validity = item.DurationInDays.ToString(),
                             Value = sizetype.Size,
                             VATPercentage = item.VATPercentage,
-                            PriceVATExc = item.CostVATExc
+                            PriceVATExc = item.CostVATExc,
+                            PriceDetails = new List<PriceDetailsObj>()
+                            {
+                                new PriceDetailsObj()
+                                {
+                                    Type = "Plan|Carbon",
+                                    Value = 150.00
+                                },
+                                new PriceDetailsObj()
+                                {
+                                    Type = "Carbon",
+                                    Value = 2.00
+                                }
+                            }
 
                         };
                         listpurchasableplan.Add(purchasablePlanObj);
@@ -109,7 +122,21 @@ namespace LP.WSC.Micro.Boosters.API
                             Validity = item.DurationInDays.ToString(),
                             Value = sizetype.Size,
                             VATPercentage = item.VATPercentage,
-                            PriceVATExc = item.CostVATExc
+                            PriceVATExc = item.CostVATExc,
+                            PriceDetails = new List<PriceDetailsObj>()
+                            {
+                                new PriceDetailsObj()
+                                {
+                                    Type = "Plan|Carbon",
+                                    Value = 150.00
+                                },
+                                new PriceDetailsObj()
+                                {
+                                    Type = "Carbon",
+                                    Value = 2.00
+                                }
+                            }
+
 
                         };
                         listpurchasableplan.Add(purchasablePlanObj);
@@ -174,7 +201,21 @@ namespace LP.WSC.Micro.Boosters.API
                             Validity = Service.DurationInDays.ToString(),
                             Value = sizetype.Size,
                             VATPercentage = Service.VATPercentage,
-                            PriceVATExc = Service.CostVATExc
+                            PriceVATExc = Service.CostVATExc,
+                            PriceDetails = new List<PriceDetailsObj>()
+                            {
+                                new PriceDetailsObj()
+                                {
+                                    Type = "Plan|Carbon",
+                                    Value = 150.00
+                                },
+                                new PriceDetailsObj()
+                                {
+                                    Type = "Carbon",
+                                    Value = 2.00
+                                }
+                            }
+
 
                         };
                         if ((int)Service.ServiceType == (int)Core.Utilites.PlanType.DATA_SOCIAL)
@@ -377,7 +418,21 @@ namespace LP.WSC.Micro.Boosters.API
                             Validity = item.DurationInDays.ToString(),
                             Value = sizetype.Size,
                             VATPercentage = item.VATPercentage,
-                            PriceVATExc = item.CostVATExc
+                            PriceVATExc = item.CostVATExc,
+                            PriceDetails = new List<PriceDetailsObj>()
+                            {
+                                new PriceDetailsObj()
+                                {
+                                    Type = "Plan|Carbon",
+                                    Value = 150.00
+                                },
+                                new PriceDetailsObj()
+                                {
+                                    Type = "Carbon",
+                                    Value = 2.00
+                                }
+                            }
+
                         };
                         break;
                     }

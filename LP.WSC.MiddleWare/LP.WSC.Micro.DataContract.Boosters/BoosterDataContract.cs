@@ -44,6 +44,9 @@ namespace LP.WSC.Micro.DataContract.Boosters
         [DataMember]
         public int SubscriptionID { set; get; }
 
+        [DataMember]
+        public List<PriceDetailsObj> PriceDetails { get; set; }
+
     }
 
     public class SizeType
@@ -122,5 +125,15 @@ namespace LP.WSC.Micro.DataContract.Boosters
     {
         [DataMember]
         public string BoosterValidity { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PriceDetailsObj
+    {
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
     }
 }

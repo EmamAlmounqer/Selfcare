@@ -318,6 +318,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 result.OriginalPriceVATExc = 0;
                                 result.VATPercentage = 0;
                                 result.DiscountedPriceVATExc = 0;
+                                result.PriceDetails = new List<DataContract.SaveSelectedPlansV3.PriceDetailsObj>()
+                                {
+                                    new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
+                                    {
+                                        Type = "Plan|Carbon",
+                                        Value = 150.00
+                                    },
+                                    new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
+                                    {
+                                        Type = "Carbon",
+                                        Value = 2.00
+                                    }
+                                };
                             }
                             else
                             {
@@ -330,6 +343,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 result.OriginalPriceVATExc = planprice.NetCostVATExc;
                                 result.VATPercentage = planprice.VATPercentage;
                                 result.DiscountedPriceVATExc = planprice.NetCostVATExc;
+                                result.PriceDetails = new List<DataContract.SaveSelectedPlansV3.PriceDetailsObj>()
+                                {
+                                    new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
+                                    {
+                                        Type = "Plan|Carbon",
+                                        Value = 150.00
+                                    },
+                                    new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
+                                    {
+                                        Type = "Carbon",
+                                        Value = 2.00
+                                    }
+                                };
                             }
 
                             result.PlanPromotions = new List<Promotions>();
@@ -436,6 +462,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     result.DiscountedPrice = float.Parse(selectedBundle.DiscountedPrice.ToString());
                     result.ID = selectedBundle.ID.ToString();
                     result.IsBundle = true;
+                    result.PriceDetails = new List<DataContract.SaveSelectedPlansV3.PriceDetailsObj>()
+                    {
+                        new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
+                        {
+                            Type = "Plan|Carbon",
+                            Value = 150.00
+                        },
+                        new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
+                        {
+                            Type = "Carbon",
+                            Value = 2.00
+                        }
+                    };
 
                     //if (bookednumber != null && bookednumber.PromotionID != null)
                     //    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
@@ -686,6 +725,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                             purchasablePlan.Unit = "milliseconds";
                         }
+                        purchasablePlan.PriceDetails = new List<DataContract.GetPlans.PriceDetailsObj>()
+                        {
+                            new DataContract.GetPlans.PriceDetailsObj()
+                            {
+                                Type = "Plan|Carbon",
+                                Value = 150.00
+                            },
+                            new DataContract.GetPlans.PriceDetailsObj()
+                            {
+                                Type = "Carbon",
+                                Value = 2.00
+                            }
+                        };
                         plans.Add(purchasablePlan);
                     }
                 }
@@ -1014,7 +1066,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     promotion.Unit = unit;
                                     promotion.Value = value;
                                     promotion.ChargingType = service.ChargingType.ToString();
-
+                                    promotion.PriceDetails = new List<DataContract.SaveSelectedPlansV3.PriceDetailsObj>()
+                                    {
+                                        new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
+                                        {
+                                            Type = "Plan|Carbon",
+                                            Value = 150.00
+                                        },
+                                        new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
+                                        {
+                                            Type = "Carbon",
+                                            Value = 2.00
+                                        }
+                                    };
                                     plans.Add(promotion);
                                     //}
                                 }
@@ -1112,7 +1176,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     promotion.Unit = unit;
                                     promotion.Value = value;
                                     promotion.ChargingType = service.ChargingType.ToString();
-
+                                    promotion.PriceDetails = new List<DataContract.SaveSelectedPlansV3.PriceDetailsObj>()
+                                    {
+                                        new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
+                                        {
+                                            Type = "Plan|Carbon",
+                                            Value = 150.00
+                                        },
+                                        new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
+                                        {
+                                            Type = "Carbon",
+                                            Value = 2.00
+                                        }
+                                    };
                                     plans.Add(promotion);
                                     //}
                                 }

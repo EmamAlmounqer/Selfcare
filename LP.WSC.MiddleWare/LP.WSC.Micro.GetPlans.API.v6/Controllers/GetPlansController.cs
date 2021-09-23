@@ -1229,7 +1229,111 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
             }
         }
 
+        [Route("PackDetails")]
+        [HttpGet]
+        public PackDetailsResponse PackDetails(string MSISDN, string PackId)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "PackId", PackId } };
+            PackDetailsResponse returnParam = new PackDetailsResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    returnParam.packDetails = new availablePacks()
+                    {
+                        ID = "99",
+                        Code = "Single_99",
+                        SubscriptionId = 0,
+                        Services = new List<Services>()
+                         {
+                             new Services()
+                             {
+                                 Price = (decimal)0.5,
+                                 Validity = null,
+                                 ID = 99,
+                                 PriceVATExc = (decimal)0.5,
+                                 VATPercentage = (decimal)0.0,
+                                 ChargingType = "NonRenewableBundle",
+                                 Name = "250 MB\r\n 5D",
+                                 Type = "DATA",
+                                 Value = (decimal)262144000.0,
+                                 Unit = "bytes",
+                                 Remaining = 0.0,
+                                 Used = 0.0,
+                                 RemainingUnit = null,
+                                 ExpiryDate = null,
+                                 isBooster = false,
+                                 SubscriptionID = 0,
+                                 ResetDate = null,
+                                 CountryCode = null,
+                                 PausedRenewal = false,
+                                 IsChangeBase = false,
+                                 NextRenewalDate = null,
+                                 Ordinal = 0,
+                                 ValidityInDays = 5.0,
+                                 Countries = new List<string>(),
+                                 Zones = new List<string>(),
+                                 TimeSegment = "All",
+                                 SocialChannels = null,
+                                 WalletTopupTriggerValue = null
+                             }
 
+                         },
+                        Validity = null,
+                        Price = (decimal)0.5,
+                        ExpiryDate = null,
+                        packagestatus = 0,
+                        PausedRenewal = false,
+                        ChargingType = "NonRenewableBundle",
+                        PackageType = "DATA",
+                        ValidityInDays = 5.0,
+                        packCode = "Single_99",
+                        Countries = new List<string>(),
+                        Zones = new List<string>()
+                    };
+
+
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "PackDetails");
+                    returnParam.Response.Code = 8;
+                }
+
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
 
     }
 }

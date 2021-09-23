@@ -100,6 +100,19 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                                     Unit = sizetype.Type,
                                     Validity = item.DurationInDays.ToString(),
                                     Value = sizetype.Size,
+                                    PriceDetails = new List<PriceDetailsObj>()
+                                    {
+                                        new PriceDetailsObj()
+                                        {
+                                            Type = "Plan|Carbon",
+                                            Value = 150.00
+                                        },
+                                        new PriceDetailsObj()
+                                        {
+                                            Type = "Carbon",
+                                            Value = 2.00
+                                        }
+                                    }
                                 };
                                 ListRomaingPlanobj.Add(RomaingPlanobj);
 
@@ -199,7 +212,20 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                                         Region = new Region { RegionID = serviceInfo.ZoneId, RegionName = serviceInfo.ZoneName },
                                         Validity = serviceInfo.DurationInDays.ToString(),
                                         RemainingUnit = remainingsize.Type,
-                                        Unit = valuesize.Type
+                                        Unit = valuesize.Type,
+                                        PriceDetails = new List<PriceDetailsObj>()
+                                        {
+                                            new PriceDetailsObj()
+                                            {
+                                                Type = "Plan|Carbon",
+                                                Value = 150.00
+                                            },
+                                            new PriceDetailsObj()
+                                            {
+                                                Type = "Carbon",
+                                                Value = 2.00
+                                            }
+                                        }
                                     };
                                     CurrentPlans.Add(currentplan);
                                 }
@@ -289,6 +315,19 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                                 VATPercentage = Service.VATPercentage,
                                 PriceVATExc = Service.CostVATExc,
                                 Value = Service.InitialValue,
+                                PriceDetails = new List<PriceDetailsObj>()
+                                {
+                                    new PriceDetailsObj()
+                                    {
+                                        Type = "Plan|Carbon",
+                                        Value = 150.00
+                                    },
+                                    new PriceDetailsObj()
+                                    {
+                                        Type = "Carbon",
+                                        Value = 2.00
+                                    }
+                                }
 
                             };
                             ZoneIds.AddRange(Service.ZoneIds);
@@ -301,7 +340,20 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                             Price = PredefinedPlan.PlanPrice.TotalCost,
                             ZonesIDs = ZoneIds.Distinct().ToList(),
                             Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
-                            Services = RoamingPLans
+                            Services = RoamingPLans,
+                            PriceDetails = new List<PriceDetailsObj>()
+                            {
+                                new PriceDetailsObj()
+                                {
+                                    Type = "Plan|Carbon",
+                                    Value = 150.00
+                                },
+                                new PriceDetailsObj()
+                                {
+                                    Type = "Carbon",
+                                    Value = 2.00
+                                }
+                            }
 
                         };
                         RoamingPackList.Add(RoamingPack);
@@ -372,6 +424,19 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                                 VATPercentage = Service.VATPercentage,
                                 PriceVATExc = Service.CostVATExc,
                                 Value = Service.InitialValue,
+                                PriceDetails = new List<PriceDetailsObj>()
+                                {
+                                    new PriceDetailsObj()
+                                    {
+                                        Type = "Plan|Carbon",
+                                        Value = 150.00
+                                    },
+                                    new PriceDetailsObj()
+                                    {
+                                        Type = "Carbon",
+                                        Value = 2.00
+                                    }
+                                }
 
                             };
                             ZoneIds.AddRange(Service.ZoneIds);
@@ -384,7 +449,20 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                             Price = AvailablePlan.PlanPrice.TotalCost,
                             ZonesIDs = ZoneIds.Distinct().ToList(),
                             Countries = zones.Where(x => ZoneIds.Contains(x.Id)).SelectMany(z => z.Countries).Select(z => z.CountryCodeISO3).ToList(),
-                            Services = RoamingPLans
+                            Services = RoamingPLans,
+                            PriceDetails = new List<PriceDetailsObj>()
+                                {
+                                    new PriceDetailsObj()
+                                    {
+                                        Type = "Plan|Carbon",
+                                        Value = 150.00
+                                    },
+                                    new PriceDetailsObj()
+                                    {
+                                        Type = "Carbon",
+                                        Value = 2.00
+                                    }
+                                }
 
                         };
                         RoamingPackList.Add(RoamingPack);
@@ -488,7 +566,19 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                                 VATPercentage = CustomerService.VATPercentage,
                                 Value = string.IsNullOrEmpty(orignalSize.ToString()) ? CustomerService.InitialBalance : orignalSize,
                                 IsChangeBase = false,
-                               
+                                PriceDetails = new List<PriceDetailsObj>()
+                                {
+                                    new PriceDetailsObj()
+                                    {
+                                        Type = "Plan|Carbon",
+                                        Value = 150.00
+                                    },
+                                    new PriceDetailsObj()
+                                    {
+                                        Type = "Carbon",
+                                        Value = 2.00
+                                    }
+                                }
 
 
                             };
@@ -523,7 +613,20 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                         Price = PredefinedPlan.PlanPrice.NetCost,
                         ZonesIDs = PredefinedPlan.ServiceList.SelectMany(x => x.ZoneIds).ToList(),
                         Services = services,
-                        packagestatus = PackageStatus
+                        packagestatus = PackageStatus,
+                        PriceDetails = new List<PriceDetailsObj>()
+                        {
+                            new PriceDetailsObj()
+                            {
+                                Type = "Plan|Carbon",
+                                Value = 150.00
+                            },
+                            new PriceDetailsObj()
+                            {
+                                Type = "Carbon",
+                                Value = 2.00
+                            }
+                        }
 
                     };
                     RoamingPacks.Add(RoamingPack);

@@ -62,4 +62,13 @@ namespace LP.WSC.Micro.DataContract.ChangePlans
 
 
     }
+
+
+    [Serializable]
+    [DataContract]
+    public class ConfirmRenewNow : ReturnResponse
+    {
+
+
+    }
 }
