@@ -18,7 +18,7 @@ namespace CallDeliveryAPIs
         public bool IsEnabled { get; set; }
         public int NumberOfRetries { get; set; }
         public abstract ProductsResponse GetAvaiableCars(double longitude, double latitude, int regId);
-        public abstract BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, string PackageDescription, string PackageName, decimal AmountToCollect);
+        public abstract BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, string PackageDescription, string PackageName, decimal AmountToCollect,int SaveDeliveryRequestId);
         public abstract TripInformationResponse GetTripInformation(string bookingId, int regId);
         public abstract TrackInformationResponse GetTrackInformation(string bookingId, int regId);
         public abstract TimeResponse GetETAInformation(double start_latitude, double start_longitude, int product_id, int regId);

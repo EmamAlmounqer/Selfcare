@@ -115,6 +115,10 @@ namespace LP.WSC.Micro.FamilyOffers
                         serviceIds = Array.ConvertAll<string, int>(UserPlan.SubscriptionTypeIDs.Split(',').ToArray(), int.Parse);
 
                     }
+                    else
+                    {
+                        serviceIds = Array.ConvertAll<string, int>(ListOffPAYGPlan.Split(',').ToArray(), int.Parse);
+                    }
 
                     if (SimType != null)
                     {
@@ -322,7 +326,16 @@ namespace LP.WSC.Micro.FamilyOffers
                             oNewFamilyOffer.NavigationKey = "";
                             if (isApplied == true)
                             {
-                                UserSelectedPlan Userplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == RegID);
+                                UserSelectedPlan Userplan = new UserSelectedPlan();
+                                if (pendingNumber.BookedNumberId != null)
+                                {
+                                    Userplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == RegID&& x.BookedNumberId == pendingNumber.BookedNumberId);
+                                }
+                                else
+                                {
+                                    Userplan = null;
+                                }
+                               
                                 if (Userplan != null && Userplan.PromotionIDs != null)
                                 {
                                     Userplan.PromotionIDs.Trim();
@@ -372,28 +385,55 @@ namespace LP.WSC.Micro.FamilyOffers
                 Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Response;
             }
-            }
+        }
 
-            public FamilyRemoveOfferResponse Remove(string MSISDN, string PromotionId)
+        public FamilyRemoveOfferResponse Remove(string MSISDN, string PromotionId)
+        {
+            FamilyRemoveOfferResponse Response = new FamilyRemoveOfferResponse();
+            ResponseCode responseCode;
+            if (ClientContext.Instance != null)
             {
-                FamilyRemoveOfferResponse Response = new FamilyRemoveOfferResponse();
-                ResponseCode responseCode;
-                if (ClientContext.Instance != null)
-                {
-                    int nRegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                int nRegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
 
-                    using (WSCEntities db = new WSCEntities())
+                using (WSCEntities db = new WSCEntities())
+                {
+                    if (!string.IsNullOrEmpty(MSISDN))
                     {
-                        if (!string.IsNullOrEmpty(MSISDN))
+                        if (!MSISDN.StartsWith(COUNTRY_CODE))
                         {
-                            if (!MSISDN.StartsWith(COUNTRY_CODE))
+                            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                        }
+                        Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.RegId == nRegID);
+                        if (oBooked_Numbers != null)
+                        {
+                            ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oBooked_Numbers.RegId && x.IsValid == true && x.BookedNumberID == oBooked_Numbers.ID);
+                            if (oESimDetails != null)
                             {
-                                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                                oESimDetails.IsValid = false;
+                                db.SaveChanges();
+                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return Response;
                             }
-                            Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.RegId == nRegID);
-                            if (oBooked_Numbers != null)
+                            else
                             {
-                                ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oBooked_Numbers.RegId && x.IsValid == true && x.BookedNumberID == oBooked_Numbers.ID);
+                                Response.Response = (new ValidationMsg())[ResponseCode.youDonthavependingRequest].Result;
+                                return Response;
+                            }
+                        }
+                        else
+                        {
+                            Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                            return Response;
+                        }
+                    }
+                    else
+                    {
+                        CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == nRegID);
+                        if (oCustomerAgeRange != null)
+                        {
+                            if (oCustomerAgeRange.Booked_Numbers != null && oCustomerAgeRange.Booked_Numbers.BookingStatus != 1)
+                            {
+                                ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.BookedNumberID == oCustomerAgeRange.Booked_Numbers.ID);
                                 if (oESimDetails != null)
                                 {
                                     oESimDetails.IsValid = false;
@@ -409,85 +449,143 @@ namespace LP.WSC.Micro.FamilyOffers
                             }
                             else
                             {
-                                Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                                return Response;
+                                ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == null && x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.IsESIM == true);
+                                if (oESimDetails != null)
+                                {
+                                    oESimDetails.IsValid = false;
+                                    db.SaveChanges();
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Response;
+                                }
+                                else
+                                {
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Response;
+                                }
                             }
                         }
                         else
                         {
-                            CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == nRegID);
-                            if (oCustomerAgeRange != null)
+                            Response.Response = (new ValidationMsg())[ResponseCode.youDonthavependingRequest].Result;
+                            return Response;
+                        }
+
+                    }
+                }
+            }
+
+            return Response;
+        }
+
+        public FamilyApplyOfferResponse Apply(string MSISDN, string PromotionId)
+        {
+            FamilyApplyOfferResponse Response = new FamilyApplyOfferResponse();
+            ResponseCode responseCode;
+            ESimDetails oESimDetails;
+            string COUNTRY_CODE = "";
+            if (ClientContext.Instance != null)
+            {
+                int MainRegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    if (!string.IsNullOrEmpty(MSISDN))
+                    {
+                        if (!MSISDN.StartsWith(COUNTRY_CODE))
+                        {
+                            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                        }
+                        Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == MainRegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                        if (oBooked_Numbers != null)
+                        {
+                            oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oBooked_Numbers.RegId && x.IsValid == true && x.BookedNumberID == oBooked_Numbers.ID);
+                            if (oESimDetails != null)
                             {
-                                if (oCustomerAgeRange.Booked_Numbers != null && oCustomerAgeRange.Booked_Numbers.BookingStatus != 1)
+                                if (oESimDetails.IsESIM == false)
                                 {
-                                    ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.BookedNumberID == oCustomerAgeRange.Booked_Numbers.ID);
-                                    if (oESimDetails != null)
-                                    {
-                                        oESimDetails.IsValid = false;
-                                        db.SaveChanges();
-                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                        return Response;
-                                    }
-                                    else
-                                    {
-                                        Response.Response = (new ValidationMsg())[ResponseCode.youDonthavependingRequest].Result;
-                                        return Response;
-                                    }
+                                    oESimDetails.IsValid = false;
+                                    ESimDetails oNewESimDetails = new ESimDetails();
+                                    oNewESimDetails.RegID = (int)oBooked_Numbers.RegId;
+                                    oNewESimDetails.BookedNumberID = oBooked_Numbers.ID;
+                                    oNewESimDetails.IsValid = true;
+                                    oNewESimDetails.IsESIM = true;
+                                    oNewESimDetails.IsQSA = false;
+                                    db.ESimDetails.Add(oNewESimDetails);
+                                    db.SaveChanges();
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Response;
                                 }
                                 else
                                 {
-                                    ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == null && x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.IsESIM == true);
-                                    if (oESimDetails != null)
-                                    {
-                                        oESimDetails.IsValid = false;
-                                        db.SaveChanges();
-                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                        return Response;
-                                    }
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Response;
                                 }
                             }
                             else
                             {
-                                Response.Response = (new ValidationMsg())[ResponseCode.youDonthavependingRequest].Result;
+                                oESimDetails = new ESimDetails();
+                                oESimDetails.RegID = (int)oBooked_Numbers.RegId;
+                                oESimDetails.BookedNumberID = oBooked_Numbers.ID;
+                                oESimDetails.IsValid = true;
+                                oESimDetails.IsESIM = true;
+                                oESimDetails.IsQSA = false;
+                                db.ESimDetails.Add(oESimDetails);
+                                db.SaveChanges();
+                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 return Response;
                             }
-
                         }
                     }
-                }
-
-                return Response;
-            }
-
-            public FamilyApplyOfferResponse Apply(string MSISDN, string PromotionId)
-            {
-                FamilyApplyOfferResponse Response = new FamilyApplyOfferResponse();
-                ResponseCode responseCode;
-                ESimDetails oESimDetails;
-                string COUNTRY_CODE = "";
-                if (ClientContext.Instance != null)
-                {
-                    int MainRegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                    using (WSCEntities db = new WSCEntities())
+                    else
                     {
-                        if (!string.IsNullOrEmpty(MSISDN))
+                        CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == MainRegId);
+                        if (oCustomerAgeRange != null)
                         {
-                            if (!MSISDN.StartsWith(COUNTRY_CODE))
+                            if (oCustomerAgeRange.Booked_Numbers != null && oCustomerAgeRange.Booked_Numbers.BookingStatus != 1)
                             {
-                                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-                            }
-                            Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == MainRegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
-                            if (oBooked_Numbers != null)
-                            {
-                                oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oBooked_Numbers.RegId && x.IsValid == true && x.BookedNumberID == oBooked_Numbers.ID);
+                                oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.BookedNumberID == oCustomerAgeRange.Booked_Numbers.ID);
                                 if (oESimDetails != null)
                                 {
                                     if (oESimDetails.IsESIM == false)
                                     {
                                         oESimDetails.IsValid = false;
                                         ESimDetails oNewESimDetails = new ESimDetails();
-                                        oNewESimDetails.RegID = (int)oBooked_Numbers.RegId;
-                                        oNewESimDetails.BookedNumberID = oBooked_Numbers.ID;
+                                        oNewESimDetails.RegID = (int)oCustomerAgeRange.SubRegId;
+                                        oNewESimDetails.BookedNumberID = oCustomerAgeRange.Booked_Numbers.ID;
+                                        oNewESimDetails.IsValid = true;
+                                        oNewESimDetails.IsESIM = true;
+                                        oNewESimDetails.IsQSA = false;
+                                        db.ESimDetails.Add(oNewESimDetails);
+                                        db.SaveChanges();
+                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                        return Response;
+                                    }
+                                }
+                                else
+                                {
+                                    oESimDetails = new ESimDetails();
+                                    oESimDetails.RegID = (int)oCustomerAgeRange.SubRegId; ;
+                                    oESimDetails.BookedNumberID = oCustomerAgeRange.Booked_Numbers.ID;
+                                    oESimDetails.IsValid = true;
+                                    oESimDetails.IsESIM = true;
+                                    oESimDetails.IsQSA = false;
+                                    db.ESimDetails.Add(oESimDetails);
+                                    db.SaveChanges();
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Response;
+                                }
+                            }
+                            else
+                            {
+                                ESimDetails esimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oCustomerAgeRange.SubRegId && x.IsValid && x.BookedNumberID == null);
+
+                                if (esimDetails != null)
+                                {
+                                    if (esimDetails.IsESIM == false)
+                                    {
+                                        esimDetails.IsValid = false;
+                                        ESimDetails oNewESimDetails = new ESimDetails();
+                                        oNewESimDetails.RegID = (int)oCustomerAgeRange.SubRegId;
+                                        //oNewESimDetails.BookedNumberID = oCustomerAgeRange.Booked_Numbers.ID;
                                         oNewESimDetails.IsValid = true;
                                         oNewESimDetails.IsESIM = true;
                                         oNewESimDetails.IsQSA = false;
@@ -501,12 +599,13 @@ namespace LP.WSC.Micro.FamilyOffers
                                         Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                         return Response;
                                     }
+                                    
                                 }
                                 else
                                 {
                                     oESimDetails = new ESimDetails();
-                                    oESimDetails.RegID = (int)oBooked_Numbers.RegId;
-                                    oESimDetails.BookedNumberID = oBooked_Numbers.ID;
+                                    oESimDetails.RegID = (int)oCustomerAgeRange.SubRegId; ;
+                                    //oESimDetails.BookedNumberID = oCustomerAgeRange.Booked_Numbers.ID;
                                     oESimDetails.IsValid = true;
                                     oESimDetails.IsESIM = true;
                                     oESimDetails.IsQSA = false;
@@ -519,117 +618,42 @@ namespace LP.WSC.Micro.FamilyOffers
                         }
                         else
                         {
-                            CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == MainRegId);
-                            if (oCustomerAgeRange != null)
-                            {
-                                if (oCustomerAgeRange.Booked_Numbers != null && oCustomerAgeRange.Booked_Numbers.BookingStatus != 1)
-                                {
-                                    oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.BookedNumberID == oCustomerAgeRange.Booked_Numbers.ID);
-                                    if (oESimDetails != null)
-                                    {
-                                        if (oESimDetails.IsESIM == false)
-                                        {
-                                            oESimDetails.IsValid = false;
-                                            ESimDetails oNewESimDetails = new ESimDetails();
-                                            oNewESimDetails.RegID = (int)oCustomerAgeRange.SubRegId;
-                                            oNewESimDetails.BookedNumberID = oCustomerAgeRange.Booked_Numbers.ID;
-                                            oNewESimDetails.IsValid = true;
-                                            oNewESimDetails.IsESIM = true;
-                                            oNewESimDetails.IsQSA = false;
-                                            db.ESimDetails.Add(oNewESimDetails);
-                                            db.SaveChanges();
-                                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                            return Response;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        oESimDetails = new ESimDetails();
-                                        oESimDetails.RegID = (int)oCustomerAgeRange.SubRegId; ;
-                                        oESimDetails.BookedNumberID = oCustomerAgeRange.Booked_Numbers.ID;
-                                        oESimDetails.IsValid = true;
-                                        oESimDetails.IsESIM = true;
-                                        oESimDetails.IsQSA = false;
-                                        db.ESimDetails.Add(oESimDetails);
-                                        db.SaveChanges();
-                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                        return Response;
-                                    }
-                                }
-                                else
-                                {
-                                    ESimDetails esimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oCustomerAgeRange.SubRegId && x.IsValid && x.BookedNumberID == null);
-
-                                    if (esimDetails != null)
-                                    {
-                                        if (esimDetails.IsESIM == false)
-                                        {
-                                            esimDetails.IsValid = false;
-                                            ESimDetails oNewESimDetails = new ESimDetails();
-                                            oNewESimDetails.RegID = (int)oCustomerAgeRange.SubRegId;
-                                            //oNewESimDetails.BookedNumberID = oCustomerAgeRange.Booked_Numbers.ID;
-                                            oNewESimDetails.IsValid = true;
-                                            oNewESimDetails.IsESIM = true;
-                                            oNewESimDetails.IsQSA = false;
-                                            db.ESimDetails.Add(oNewESimDetails);
-                                            db.SaveChanges();
-                                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                            return Response;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        oESimDetails = new ESimDetails();
-                                        oESimDetails.RegID = (int)oCustomerAgeRange.SubRegId; ;
-                                        //oESimDetails.BookedNumberID = oCustomerAgeRange.Booked_Numbers.ID;
-                                        oESimDetails.IsValid = true;
-                                        oESimDetails.IsESIM = true;
-                                        oESimDetails.IsQSA = false;
-                                        db.ESimDetails.Add(oESimDetails);
-                                        db.SaveChanges();
-                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                        return Response;
-                                    }
-                                }
-                            }
-                            else
-                            {
-                                Response.Response = (new ValidationMsg())[ResponseCode.youDonthavependingRequest].Result;
-                            }
+                            Response.Response = (new ValidationMsg())[ResponseCode.youDonthavependingRequest].Result;
                         }
                     }
                 }
-                return Response;
+            }
+            return Response;
+        }
+
+        public int GetProductCodeByMSISDN(int regId, string MSISDN)
+        {
+            int DefaultProduct = 1;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                if (BookedNumberDetails != null && BookedNumberDetails.ProductCode != null)
+                    return Convert.ToInt32(BookedNumberDetails.ProductCode);
+                else
+                    return DefaultProduct;
             }
 
-            public int GetProductCodeByMSISDN(int regId, string MSISDN)
+        }
+
+        public int GetProductCodeByRegid(int regId)
+        {
+            int DefaultProduct = 1;
+            using (WSCEntities db = new WSCEntities())
             {
-                int DefaultProduct = 1;
-                using (WSCEntities db = new WSCEntities())
-                {
-                    Booked_Numbers BookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
-                    if (BookedNumberDetails != null && BookedNumberDetails.ProductCode != null)
-                        return Convert.ToInt32(BookedNumberDetails.ProductCode);
-                    else
-                        return DefaultProduct;
-                }
-
-            }
-
-            public int GetProductCodeByRegid(int regId)
-            {
-                int DefaultProduct = 1;
-                using (WSCEntities db = new WSCEntities())
-                {
-                    Registration rege = db.Registration.FirstOrDefault(x => x.ID == regId);
-                    if (rege != null && rege.ProductCode != null)
-                        return Convert.ToInt32(rege.ProductCode);
-                    else
-                        return DefaultProduct;
-                }
-
+                Registration rege = db.Registration.FirstOrDefault(x => x.ID == regId);
+                if (rege != null && rege.ProductCode != null)
+                    return Convert.ToInt32(rege.ProductCode);
+                else
+                    return DefaultProduct;
             }
 
         }
 
     }
+
+}

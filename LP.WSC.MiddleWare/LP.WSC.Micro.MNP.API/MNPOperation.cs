@@ -35,6 +35,7 @@ namespace LP.WSC.Micro.MNP.API
             string verficationCode = string.Empty;
             MNPResponse MNPResult = new MNPResponse();
             CustomerData customerDataDetails;
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if ((MSISDN.StartsWith(COUNTRY_CODE) && MSISDN.Length == 12) || (MSISDN.StartsWith("05") && MSISDN.Length == 10))
             {
                 if (!MSISDN.StartsWith(COUNTRY_CODE))
@@ -44,6 +45,13 @@ namespace LP.WSC.Micro.MNP.API
 
                 using (WSCEntities db = new WSCEntities())
                 {
+                    //-----------Check if There is Any Pending Numbes ---------------------------------------------------------------------
+                    Booked_Numbers CustomerNumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial));
+                    if(CustomerNumbers!=null)
+                    {
+                        MNPResult.Response = (new ValidationMsg())[ResponseCode.youhavependingreservations].Result;
+                        return MNPResult;
+                    }
                     //-----------Check If Number Existing -------------------------------------------------------------------------------
                     Booked_Numbers CheckIfMNPNumberExist = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                     if (CheckIfMNPNumberExist != null)

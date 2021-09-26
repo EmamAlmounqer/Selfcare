@@ -54,7 +54,7 @@ namespace CallDeliveryAPIs
             }
         }
 
-        public override BookingsResponse Bookings(int product_id, double longitude, double latitude, string navigationInstruction, string mobileNumber, int regId, string email, string customerName,string PackageDescription,string PackageName,decimal AmountToCollect)
+        public override BookingsResponse Bookings(int product_id, double longitude, double latitude, string navigationInstruction, string mobileNumber, int regId, string email, string customerName,string PackageDescription,string PackageName,decimal AmountToCollect, int SaveDeliveryRequestId)
         {
             BookingsResponse Response = new BookingsResponse();
             using (var client = new HttpClient())

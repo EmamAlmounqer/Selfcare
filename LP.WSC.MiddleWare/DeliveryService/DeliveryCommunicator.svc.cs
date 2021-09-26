@@ -124,7 +124,7 @@ namespace DeliveryService
                                 }
                             }
 
-                            objBookingsResponse = courier.Bookings(productID, longitude, latitude, NavigationInstruction, MobileNumber, RegId, email, customerName, PackageDescription, PackageName, AmountToCollect);
+                            objBookingsResponse = courier.Bookings(productID, longitude, latitude, NavigationInstruction, MobileNumber, RegId, email, customerName, PackageDescription, PackageName, AmountToCollect, SaveDeliveryRequestId);
                             objBookingsResponse.Courier = courier.ID;
                             if (objBookingsResponse != null && string.IsNullOrEmpty(objBookingsResponse.code) && !string.IsNullOrEmpty(objBookingsResponse.booking_id))
                             {

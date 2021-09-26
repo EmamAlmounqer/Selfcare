@@ -16,6 +16,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string DiscountIdfreebalance = ConfigurationManager.AppSettings.Get("DiscountIdfreebalance");
         private string _excludedPredefinedPlansIds = ConfigurationManager.AppSettings.Get("ExcludedPredefinedPlansIds");
+        //private string _PlanCode = ConfigurationManager.AppSettings.Get("PlanCode");
+        //private bool AllowPlanCodeChange = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("AllowPlanCodeChange"));
+
         /// <summary>
         /// Get PreDefined Bundles
         /// </summary>
@@ -249,6 +252,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 else
                                 {
                                     _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+
                                 }
                                 PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotion = new PromotionRequest { PromotionId = list.PromotionId, PluginCode = list.PluginCode, PromotionDetails = _PromotionDetails } }, out resultCode);
                                 responseCode1 = resultCode.ErrorCode;
@@ -259,7 +263,15 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 if (PendingNumberDetails != null && PendingNumberDetails.Booked_Numbers == null)
                                 {
                                     //Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
-                                    ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == null);
+                                    ESimDetails simDetails = new ESimDetails();
+                                    if (productCode == 2)
+                                    {
+                                         simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingNumberDetails.SubRegId && x.IsValid == true && x.BookedNumberID == null);
+                                    }
+                                    else
+                                    {
+                                        simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingNumberDetails.MainRegId && x.IsValid == true && x.BookedNumberID == null);
+                                    }
                                     if (simDetails != null && simDetails.IsESIM == true)
                                     {
                                         _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
@@ -388,6 +400,10 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                     getPreDefinedBundlesResponse.ProductCode = productCode;
                 }
 
+                //if(AllowPlanCodeChange && MSISDN == null)
+                //{
+                //    getPreDefinedBundlesResponse.PreDefinedBundle.ForEach(x => x.PlanCode = x.PlanCode + _PlanCode);
+                //}
 
                 return getPreDefinedBundlesResponse;
             }

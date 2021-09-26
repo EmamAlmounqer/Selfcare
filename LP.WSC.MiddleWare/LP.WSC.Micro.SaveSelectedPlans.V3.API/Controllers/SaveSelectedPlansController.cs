@@ -185,7 +185,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                 {
                     using (SaveSelectedPlansOperation opration = new SaveSelectedPlansOperation())
                     {
-                        returnParam = opration.Confirmation(isIncludePromotion ?? false);
+                        returnParam = opration.Confirmation(isIncludePromotion??false);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetSavedPlans");
                         //return returnParam;

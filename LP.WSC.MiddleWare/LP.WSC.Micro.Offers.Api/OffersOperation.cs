@@ -32,6 +32,7 @@ namespace LP.WSC.Micro.Offers.Api
             int[] serviceIds = { };
             string ListOffPAYGPlan = "2,1";
             bool PromoUsed = false;
+            bool ActiveNumber = false;
             System.Collections.Generic.Dictionary<string, string> promotionDetails = new Dictionary<string, string>();
             LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit promotionBenefit = new LP.WSC.Micro.Offers.Api.PromotionService.PromotionBenefit();
             if (ClientContext.Instance != null)
@@ -71,6 +72,7 @@ namespace LP.WSC.Micro.Offers.Api
                             }
                             else
                             {
+                                ActiveNumber = true;
                                 POPlanServices POclient = new POPlanServices();
                                 var currents = POclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
                                 if (resultCode.ErrorCode == "000")
@@ -310,7 +312,7 @@ namespace LP.WSC.Micro.Offers.Api
                             if (isApplied == true)
                             {
                                 UserSelectedPlan Userplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == RegID);
-                                if (Userplan != null && Userplan.PromotionIDs != null)
+                                if (Userplan != null && Userplan.PromotionIDs != null && ActiveNumber == false)
                                 {
                                     Userplan.PromotionIDs.Trim();
                                     List<string> promolist = Userplan.PromotionIDs.ToStringList();
@@ -337,7 +339,30 @@ namespace LP.WSC.Micro.Offers.Api
                             }
                             else
                             {
-                                oNewOffer.IsApplied = true;
+                                UserSelectedPlan Userplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == RegID);
+                                if (Userplan != null && Userplan.PromotionIDs != null && ActiveNumber==false )
+                                {
+                                    Userplan.PromotionIDs.Trim();
+                                    List<string> promolist = Userplan.PromotionIDs.ToStringList();
+                                    foreach (string promo in promolist)
+                                    {
+                                        if (string.Equals("2_UnlimitedLocalMin", promo))
+                                        {
+                                            Response.Offers.FirstOrDefault(x => x.OfferType == "ESIM_DOUBLE_DATA").IsApplied = false;
+                                            oNewOffer.IsApplied = true;
+                                        }
+                                        else
+                                        {
+                                            oNewOffer.IsApplied = false;
+                                        }
+
+                                    }
+
+                                }
+                                else
+                                {
+                                    oNewOffer.IsApplied = true;
+                                }
                             }
 
                             oNewOffer.IsEligible = true;

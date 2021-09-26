@@ -54,7 +54,8 @@ namespace CallDeliveryAPIs
             STCResponse.error_msg = STCDResponse["error_msg"];
             //int shipment_id = STCDResponse["response"]["shipment_id"];
             STCResponse.response = new STCDataContracts.response();
-            STCResponse.response.shipment_id = STCDResponse["response"]["shipment_id"];
+            if (STCResponse.is_successful)
+                STCResponse.response.shipment_id = STCDResponse["response"]["shipment_id"];
 
             return STCResponse;
 
