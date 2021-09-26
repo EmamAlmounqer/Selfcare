@@ -11,7 +11,7 @@ namespace LP.WSC.Micro.DataContact.Carbon
         public class CarbonDetailsResponse : ReturnResponse
         {
             [DataMember]
-            public double Cost { get; set; }
+            public decimal Cost { get; set; }
             [DataMember]
             public string Status { get; set; }
         }
@@ -29,5 +29,23 @@ namespace LP.WSC.Micro.DataContact.Carbon
         {
 
         }
+
+    public enum eSurchargeTypes
+    {
+        [DataMember]
+        Carbon = 1,
+        [DataMember]
+        VAT = 2,
     }
+    [DataContract]
+    public enum eSurchargeStatus
+    {
+        [DataMember]
+        Active = 1,
+        [DataMember]
+        Disabled = 2,
+        [DataMember]
+        NotSet = 3,
+    }
+}
 
