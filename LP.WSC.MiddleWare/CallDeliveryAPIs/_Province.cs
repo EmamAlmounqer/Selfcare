@@ -13,6 +13,8 @@ namespace CallDeliveryAPIs
         private string key_Province = System.Configuration.ConfigurationManager.AppSettings["key_Province"];
         private string URL_Province = System.Configuration.ConfigurationManager.AppSettings["URL_Province"];
         private bool Switch_Between_Courier = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["Switch_Between_Courier"]);
+        private bool SetSTC = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SetSTC"]);
+
 
 
         public int GetProvinceID(string lat, string lng)
@@ -85,7 +87,7 @@ namespace CallDeliveryAPIs
                         }
                         else
                         {
-                           var Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == Country.ToLower());
+                            var Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == Country.ToLower());
                             if (Province_id != null)
                             {
                                 return Province_id.Id;
@@ -102,17 +104,30 @@ namespace CallDeliveryAPIs
                         }
                         else
                         {
-                            Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == localityname.ToLower());
-                            if (Province_id != null)
-                            {
-                                return Province_id.Id;
-                            }
-                            else
+                            if (SetSTC == true)
                             {
                                 Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == Country.ToLower());
                                 if (Province_id != null)
                                 {
                                     return Province_id.Id;
+                                }
+                            }
+                            else
+                            {
+
+
+                                Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == localityname.ToLower());
+                                if (Province_id != null)
+                                {
+                                    return Province_id.Id;
+                                }
+                                else
+                                {
+                                    Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == Country.ToLower());
+                                    if (Province_id != null)
+                                    {
+                                        return Province_id.Id;
+                                    }
                                 }
                             }
                         }

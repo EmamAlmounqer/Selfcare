@@ -103,6 +103,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string PromotionCode { get; set; }
         [DataMember]
         public List<PriceDetailsObj> PriceDetails { get; set; }
+        [DataMember]
+        public List<SocialChannels> SocialChannels { get; set; }
+
     }
     [Serializable]
     [DataContract]

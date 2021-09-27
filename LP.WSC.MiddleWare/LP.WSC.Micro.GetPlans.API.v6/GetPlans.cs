@@ -2132,6 +2132,22 @@ namespace LP.WSC.Micro.GetPlans.API
                                 purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                                 purchasablePlan.Unit = "milliseconds";
                             }
+
+                            if (service.SocialChannels != null && service.SocialChannels.Count>0)
+                            {
+                                purchasablePlan.SocialChannels = new List<SocialChannels>();
+                                foreach (var SocialChannel in service.SocialChannels)
+                                {
+                                   var socialChannel = new SocialChannels();
+                                    socialChannel.Code = SocialChannel.Code;
+                                    socialChannel.IsLimited = SocialChannel.IsLimited;
+                                    purchasablePlan.SocialChannels.Add(socialChannel);
+                                }
+
+                                
+
+
+                            }
                             //if(service.Promotions.Count>0)
                             //{
                             //    purchasablePlan.PromotionCode = service.Promotions.Select(x => x.PromotionId).FirstOrDefault() + "_" + service.Promotions.Select(x => x.PluginCode).FirstOrDefault();
