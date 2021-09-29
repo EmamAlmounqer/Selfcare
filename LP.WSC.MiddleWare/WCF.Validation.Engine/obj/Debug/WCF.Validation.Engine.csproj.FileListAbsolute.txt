@@ -61,4 +61,3 @@ C:\Projects\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Eng
 C:\Projects\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
 C:\Projects\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
 C:\Projects\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csproj.AssemblyReference.cache
-C:\Projects\LP.WSC.MiddleWare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csproj.AssemblyReference.cache
