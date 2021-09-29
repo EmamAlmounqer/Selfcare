@@ -743,6 +743,33 @@
   <wsdl:message name="IPlanService_GetActiveMGMReferees_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q80="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q80:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_EnableCustomerSurcharge_InputMessage">
+    <wsdl:part name="parameters" element="tns:EnableCustomerSurcharge" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_EnableCustomerSurcharge_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EnableCustomerSurchargeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_EnableCustomerSurcharge_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q81="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q81:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_DisableCustomerSurcharge_InputMessage">
+    <wsdl:part name="parameters" element="tns:DisableCustomerSurcharge" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_DisableCustomerSurcharge_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DisableCustomerSurchargeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_DisableCustomerSurcharge_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q82="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q82:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetCustomerSurchargeStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerSurchargeStatus" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetCustomerSurchargeStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerSurchargeStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetCustomerSurchargeStatus_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q83="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q83:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -1149,6 +1176,21 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetActiveMGMReferees" message="tns:IPlanService_GetActiveMGMReferees_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetActiveMGMRefereesResponse" message="tns:IPlanService_GetActiveMGMReferees_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetActiveMGMRefereesResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetActiveMGMReferees_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EnableCustomerSurcharge">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/EnableCustomerSurcharge" message="tns:IPlanService_EnableCustomerSurcharge_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/EnableCustomerSurchargeResponse" message="tns:IPlanService_EnableCustomerSurcharge_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/EnableCustomerSurchargeResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_EnableCustomerSurcharge_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DisableCustomerSurcharge">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/DisableCustomerSurcharge" message="tns:IPlanService_DisableCustomerSurcharge_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/DisableCustomerSurchargeResponse" message="tns:IPlanService_DisableCustomerSurcharge_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/DisableCustomerSurchargeResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_DisableCustomerSurcharge_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerSurchargeStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetCustomerSurchargeStatus" message="tns:IPlanService_GetCustomerSurchargeStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetCustomerSurchargeStatusResponse" message="tns:IPlanService_GetCustomerSurchargeStatus_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetCustomerSurchargeStatusResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetCustomerSurchargeStatus_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -2116,6 +2158,42 @@
     </wsdl:operation>
     <wsdl:operation name="GetActiveMGMReferees">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/GetActiveMGMReferees" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="EnableCustomerSurcharge">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/EnableCustomerSurcharge" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DisableCustomerSurcharge">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/DisableCustomerSurcharge" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerSurchargeStatus">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetCustomerSurchargeStatus" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

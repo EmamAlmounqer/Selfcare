@@ -15,6 +15,7 @@ using System.Configuration;
 using Newtonsoft.Json;
 using LP.WSC.Micro.DataContract.GetCurrentBalance;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.SecurityManagement;
 
 namespace LP.WSC.Micro.ChangePlans.API
 {
@@ -578,7 +579,7 @@ namespace LP.WSC.Micro.ChangePlans.API
 
                 using (POPlanServices Client = new POPlanServices())
                 {
-                    ObjEarlyRenew = Client.EarlyRenew(MSISDN, 0, 0, null, promotionRequest, out resultCode);
+                    ObjEarlyRenew = Client.EarlyRenew(MSISDN, 0, 0, null, promotionRequest, false, out resultCode);
 
                     if (resultCode.ErrorCode == "000")
                     {
@@ -592,6 +593,83 @@ namespace LP.WSC.Micro.ChangePlans.API
                         result.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
                         result.Response.IsSuccess = false;
                         LP.WSC.Core.Logs.Logs.IntegrationError("ReNewNow", "ErrorMessage=" + " " + resultCode.MessageDetails + " " + "ResponseCode=" + " " + resultCode.ErrorCode, null);
+                        return result;
+                    }
+                }
+            }
+            else
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return result;
+            }
+
+        }
+
+        public ConfirmRenewNow ConfirmRenewNow(string MSISDN, string PromotionCodes, string Password)
+        {
+            ConfirmRenewNow result = new ConfirmRenewNow();
+            Core.POPlanServices.ResultCode resultCode;
+            List<LP.WSC.Core.POPlanServices.PaymentHistory> ObjEarlyRenew = new List<PaymentHistory>();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (regId != 0)
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                    if (number == null)
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                        return result;
+                    }
+                    
+                    string encryptedPassword = CommonSecurity.EncryptPassword(Password);
+                    bool ifExist = db.Registration.Any(x => x.ID == regId && x.Password == encryptedPassword);
+                    if (!ifExist)
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.Invalidpassword].Result;
+                        return result;
+                    }
+                }
+                List<PromotionRequest> promotionRequest = new List<PromotionRequest>();
+                List<int> promotionIDs = new List<int>();
+                if (PromotionCodes != null)
+                {
+                    List<string> promolist = PromotionCodes.ToStringList();
+                    foreach (string promo in promolist)
+                    {
+                        string[] strList = promo.Split('_');
+
+                        List<string> PromoDetailsList = new List<string>();
+                        for (int i = 0; i < strList.Length; i++)
+                        {
+                            PromoDetailsList.Add(strList[i].Trim());
+                        }
+                        PromotionRequest promoRequest = new PromotionRequest();
+                        promoRequest.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                        if (PromoDetailsList.Count > 1)
+                            promoRequest.PluginCode = PromoDetailsList[1];
+                        promotionRequest.Add(promoRequest);
+                    }
+
+                }
+
+                using (POPlanServices Client = new POPlanServices())
+                {
+                    ObjEarlyRenew = Client.EarlyRenew(MSISDN, 0, 0, null, promotionRequest, true, out resultCode);
+
+                    if (resultCode.ErrorCode == "000")
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return result;
+                    }
+                    else
+                    {
+
+                        result.Response.ErrorMessage = resultCode.MessageDetails;
+                        result.Response.Code = Convert.ToInt16(resultCode.ErrorCode);
+                        result.Response.IsSuccess = false;
+                        LP.WSC.Core.Logs.Logs.IntegrationError("ConfirmRenewNow", "ErrorMessage=" + " " + resultCode.MessageDetails + " " + "ResponseCode=" + " " + resultCode.ErrorCode, null);
                         return result;
                     }
                 }

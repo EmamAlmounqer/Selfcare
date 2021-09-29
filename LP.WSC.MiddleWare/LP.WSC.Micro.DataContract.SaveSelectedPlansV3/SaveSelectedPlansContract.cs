@@ -402,7 +402,7 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [DataMember]
         public string Type { get; set; }
         [DataMember]
-        public double Value { get; set; }
+        public decimal Value { get; set; }
     }
 
 }

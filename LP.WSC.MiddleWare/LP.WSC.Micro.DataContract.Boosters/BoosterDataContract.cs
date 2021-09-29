@@ -134,6 +134,6 @@ namespace LP.WSC.Micro.DataContract.Boosters
         [DataMember]
         public string Type { get; set; }
         [DataMember]
-        public double Value { get; set; }
+        public decimal Value { get; set; }
     }
 }

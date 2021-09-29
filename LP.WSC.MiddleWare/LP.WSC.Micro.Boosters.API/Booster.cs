@@ -65,21 +65,9 @@ namespace LP.WSC.Micro.Boosters.API
                             Value = sizetype.Size,
                             VATPercentage = item.VATPercentage,
                             PriceVATExc = item.CostVATExc,
-                            PriceDetails = new List<PriceDetailsObj>()
-                            {
-                                new PriceDetailsObj()
-                                {
-                                    Type = "Plan|Carbon",
-                                    Value = 150.00
-                                },
-                                new PriceDetailsObj()
-                                {
-                                    Type = "Carbon",
-                                    Value = 2.00
-                                }
-                            }
+                            PriceDetails = item.PriceDetails == null ? null: item.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList(),
 
-                        };
+                    };
                         listpurchasableplan.Add(purchasablePlanObj);
 
                     }
@@ -123,22 +111,10 @@ namespace LP.WSC.Micro.Boosters.API
                             Value = sizetype.Size,
                             VATPercentage = item.VATPercentage,
                             PriceVATExc = item.CostVATExc,
-                            PriceDetails = new List<PriceDetailsObj>()
-                            {
-                                new PriceDetailsObj()
-                                {
-                                    Type = "Plan|Carbon",
-                                    Value = 150.00
-                                },
-                                new PriceDetailsObj()
-                                {
-                                    Type = "Carbon",
-                                    Value = 2.00
-                                }
-                            }
+                            PriceDetails = item.PriceDetails == null ? null : item.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList(),
 
 
-                        };
+                    };
                         listpurchasableplan.Add(purchasablePlanObj);
 
                     }
@@ -202,21 +178,6 @@ namespace LP.WSC.Micro.Boosters.API
                             Value = sizetype.Size,
                             VATPercentage = Service.VATPercentage,
                             PriceVATExc = Service.CostVATExc,
-                            PriceDetails = new List<PriceDetailsObj>()
-                            {
-                                new PriceDetailsObj()
-                                {
-                                    Type = "Plan|Carbon",
-                                    Value = 150.00
-                                },
-                                new PriceDetailsObj()
-                                {
-                                    Type = "Carbon",
-                                    Value = 2.00
-                                }
-                            }
-
-
                         };
                         if ((int)Service.ServiceType == (int)Core.Utilites.PlanType.DATA_SOCIAL)
                         {
@@ -419,21 +380,9 @@ namespace LP.WSC.Micro.Boosters.API
                             Value = sizetype.Size,
                             VATPercentage = item.VATPercentage,
                             PriceVATExc = item.CostVATExc,
-                            PriceDetails = new List<PriceDetailsObj>()
-                            {
-                                new PriceDetailsObj()
-                                {
-                                    Type = "Plan|Carbon",
-                                    Value = 150.00
-                                },
-                                new PriceDetailsObj()
-                                {
-                                    Type = "Carbon",
-                                    Value = 2.00
-                                }
-                            }
+                            PriceDetails = item.PriceDetails == null ? null : item.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList(),
 
-                        };
+                    };
                         break;
                     }
 

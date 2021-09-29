@@ -467,9 +467,12 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
             {
                 try
                 {
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "ConfirmRenewNow");
-                    returnParam.Response.Code = 8;
+                    using (ChangePlansOperation opration = new ChangePlansOperation())
+                    {
+                        returnParam = opration.ConfirmRenewNow(MSISDN, PromotionCodes,Password);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "ConfirmRenewNow");
+                    }
                 }
                 catch (FaultException ex)
                 {

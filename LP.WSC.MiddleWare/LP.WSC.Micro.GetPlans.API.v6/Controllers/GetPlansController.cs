@@ -974,7 +974,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                 }
             }
         }
-        
+
         [Route("AvailablePacks")]
         [HttpGet]
         public availablePacksResponse AvailablePacks(string MSISDN, string producCodes, string ServiceTypes, int packType, string filter, string sort)
@@ -994,7 +994,7 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
                     {
                         //returnParam = opration.AvailablePacks(MSISDN, producCodes, ServiceTypes, packType, filter, sort);
                         outParam.Add("returnParam", returnParam);
-                       // audit.NotifyOutputParameters(outParam, "", "AvailablePacks");
+                        // audit.NotifyOutputParameters(outParam, "", "AvailablePacks");
                         returnParam.Packs = new List<availablePacks>
                         {
                             new availablePacks{
@@ -1231,74 +1231,84 @@ namespace LP.WSC.Micro.GetPlans.API.V4.Controllers
 
         [Route("PackDetails")]
         [HttpGet]
-        public PackDetailsResponse PackDetails(string MSISDN, string PackId)
+        public PackDetailsResponse PackDetails(string MSISDN, string SeviceIds)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "PackId", PackId } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "SeviceIds", SeviceIds } };
             PackDetailsResponse returnParam = new PackDetailsResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
                 {
-                    returnParam.packDetails = new availablePacks()
+                    using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        ID = "99",
-                        Code = "Single_99",
-                        SubscriptionId = 0,
-                        Services = new List<Services>()
-                         {
-                             new Services()
-                             {
-                                 Price = (decimal)0.5,
-                                 Validity = null,
-                                 ID = 99,
-                                 PriceVATExc = (decimal)0.5,
-                                 VATPercentage = (decimal)0.0,
-                                 ChargingType = "NonRenewableBundle",
-                                 Name = "250 MB\r\n 5D",
-                                 Type = "DATA",
-                                 Value = (decimal)262144000.0,
-                                 Unit = "bytes",
-                                 Remaining = 0.0,
-                                 Used = 0.0,
-                                 RemainingUnit = null,
-                                 ExpiryDate = null,
-                                 isBooster = false,
-                                 SubscriptionID = 0,
-                                 ResetDate = null,
-                                 CountryCode = null,
-                                 PausedRenewal = false,
-                                 IsChangeBase = false,
-                                 NextRenewalDate = null,
-                                 Ordinal = 0,
-                                 ValidityInDays = 5.0,
-                                 Countries = new List<string>(),
-                                 Zones = new List<string>(),
-                                 TimeSegment = "All",
-                                 SocialChannels = null,
-                                 WalletTopupTriggerValue = null
-                             }
-
-                         },
-                        Validity = null,
-                        Price = (decimal)0.5,
-                        ExpiryDate = null,
-                        packagestatus = 0,
-                        PausedRenewal = false,
-                        ChargingType = "NonRenewableBundle",
-                        PackageType = "DATA",
-                        ValidityInDays = 5.0,
-                        packCode = "Single_99",
-                        Countries = new List<string>(),
-                        Zones = new List<string>()
-                    };
-
-
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "PackDetails");
-                    returnParam.Response.Code = 8;
+                        returnParam = opration.PackDetails(MSISDN, SeviceIds);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "PackDetails");
+                    }
                 }
+
+                //try
+                //{
+                //    returnParam.packDetails = new availablePacks()
+                //    {
+                //        ID = "99",
+                //        Code = "Single_99",
+                //        SubscriptionId = 0,
+                //        Services = new List<Services>()
+                //         {
+                //             new Services()
+                //             {
+                //                 Price = (decimal)0.5,
+                //                 Validity = null,
+                //                 ID = 99,
+                //                 PriceVATExc = (decimal)0.5,
+                //                 VATPercentage = (decimal)0.0,
+                //                 ChargingType = "NonRenewableBundle",
+                //                 Name = "250 MB\r\n 5D",
+                //                 Type = "DATA",
+                //                 Value = (decimal)262144000.0,
+                //                 Unit = "bytes",
+                //                 Remaining = 0.0,
+                //                 Used = 0.0,
+                //                 RemainingUnit = null,
+                //                 ExpiryDate = null,
+                //                 isBooster = false,
+                //                 SubscriptionID = 0,
+                //                 ResetDate = null,
+                //                 CountryCode = null,
+                //                 PausedRenewal = false,
+                //                 IsChangeBase = false,
+                //                 NextRenewalDate = null,
+                //                 Ordinal = 0,
+                //                 ValidityInDays = 5.0,
+                //                 Countries = new List<string>(),
+                //                 Zones = new List<string>(),
+                //                 TimeSegment = "All",
+                //                 SocialChannels = null,
+                //                 WalletTopupTriggerValue = null
+                //             }
+
+                //         },
+                //        Validity = null,
+                //        Price = (decimal)0.5,
+                //        ExpiryDate = null,
+                //        packagestatus = 0,
+                //        PausedRenewal = false,
+                //        ChargingType = "NonRenewableBundle",
+                //        PackageType = "DATA",
+                //        ValidityInDays = 5.0,
+                //        packCode = "Single_99",
+                //        Countries = new List<string>(),
+                //        Zones = new List<string>()
+                //    };
+
+
+                //    outParam.Add("returnParam", returnParam);
+                //    audit.NotifyOutputParameters(outParam, "", "PackDetails");
+                //    returnParam.Response.Code = 8;
+                //}
 
                 catch (UnAuthorizedException e)
                 {

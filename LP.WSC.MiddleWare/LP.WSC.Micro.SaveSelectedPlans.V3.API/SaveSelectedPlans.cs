@@ -150,7 +150,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     userOldPlanBydeviceId.CreationDate = DateTime.Now;
                                     userOldPlanBydeviceId.RegId = RegID;
                                     userOldPlanBydeviceId.IsProductB = Convert.ToBoolean(IsProductB);
-                                     userOldPlan.PromotionIDs = PromotionCodes;
+                                    userOldPlan.PromotionIDs = PromotionCodes;
                                 }
                                 else
                                 {
@@ -204,7 +204,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             userOldPlan.IsDiscounted = DiscountFlag;
                             userOldPlan.CreationDate = DateTime.Now;
                             userOldPlan.IsProductB = Convert.ToBoolean(IsProductB);
-                             userOldPlan.PromotionIDs = PromotionCodes;
+                            userOldPlan.PromotionIDs = PromotionCodes;
 
                         }
                         else
@@ -318,19 +318,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 result.OriginalPriceVATExc = 0;
                                 result.VATPercentage = 0;
                                 result.DiscountedPriceVATExc = 0;
-                                result.PriceDetails = new List<DataContract.SaveSelectedPlansV3.PriceDetailsObj>()
-                                {
-                                    new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
-                                    {
-                                        Type = "Plan|Carbon",
-                                        Value = 150.00
-                                    },
-                                    new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
-                                    {
-                                        Type = "Carbon",
-                                        Value = 2.00
-                                    }
-                                };
+                                result.PriceDetails = null;
                             }
                             else
                             {
@@ -343,19 +331,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 result.OriginalPriceVATExc = planprice.NetCostVATExc;
                                 result.VATPercentage = planprice.VATPercentage;
                                 result.DiscountedPriceVATExc = planprice.NetCostVATExc;
-                                result.PriceDetails = new List<DataContract.SaveSelectedPlansV3.PriceDetailsObj>()
-                                {
-                                    new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
-                                    {
-                                        Type = "Plan|Carbon",
-                                        Value = 150.00
-                                    },
-                                    new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
-                                    {
-                                        Type = "Carbon",
-                                        Value = 2.00
-                                    }
-                                };
+                                result.PriceDetails = planprice.PriceDetails == null ? null : planprice.PriceDetails.Select(x => new DataContract.SaveSelectedPlansV3.PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                             }
 
                             result.PlanPromotions = new List<Promotions>();
@@ -388,11 +364,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                                             if (p.FreePlan != null && p.FreePlan.IsOptional && PluginCodes.Contains(p.PluginCode))
                                             {
-                                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false","") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+                                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
                                             }
                                             else if (p.FreePlan != null && !p.FreePlan.IsOptional)
                                             {
-                                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false","") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+                                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
                                             }
                                         }
                                         else
@@ -400,7 +376,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                             IsSelected = "false";
                                             if (p.FreePlan != null && !p.FreePlan.IsOptional /*&& isIncludePromotion == false*/)
                                             {
-                                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected+"}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
+                                                result.PlanPromotions.Add(new Promotions() { IsPromoCode = false, Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value.Replace("_", "-").Replace("}", ",").Replace(",\"IsSelected\":false", "") + "\"IsSelected\":" + IsSelected + "}", PromotionCode = p.PromotionId + "_" + p.PluginCode });
                                             }
                                             //else
                                             //{
@@ -462,20 +438,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     result.DiscountedPrice = float.Parse(selectedBundle.DiscountedPrice.ToString());
                     result.ID = selectedBundle.ID.ToString();
                     result.IsBundle = true;
-                    result.PriceDetails = new List<DataContract.SaveSelectedPlansV3.PriceDetailsObj>()
-                    {
-                        new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
-                        {
-                            Type = "Plan|Carbon",
-                            Value = 150.00
-                        },
-                        new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
-                        {
-                            Type = "Carbon",
-                            Value = 2.00
-                        }
-                    };
-
                     //if (bookednumber != null && bookednumber.PromotionID != null)
                     //    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
                     SavedPlans.Add(result);
@@ -725,19 +687,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                             purchasablePlan.Unit = "milliseconds";
                         }
-                        purchasablePlan.PriceDetails = new List<DataContract.GetPlans.PriceDetailsObj>()
-                        {
-                            new DataContract.GetPlans.PriceDetailsObj()
-                            {
-                                Type = "Plan|Carbon",
-                                Value = 150.00
-                            },
-                            new DataContract.GetPlans.PriceDetailsObj()
-                            {
-                                Type = "Carbon",
-                                Value = 2.00
-                            }
-                        };
+                        purchasablePlan.PriceDetails = service.PriceDetails == null ? null : service.PriceDetails.Select(x => new DataContract.GetPlans.PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                         plans.Add(purchasablePlan);
                     }
                 }
@@ -1066,19 +1016,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     promotion.Unit = unit;
                                     promotion.Value = value;
                                     promotion.ChargingType = service.ChargingType.ToString();
-                                    promotion.PriceDetails = new List<DataContract.SaveSelectedPlansV3.PriceDetailsObj>()
-                                    {
-                                        new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
-                                        {
-                                            Type = "Plan|Carbon",
-                                            Value = 150.00
-                                        },
-                                        new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
-                                        {
-                                            Type = "Carbon",
-                                            Value = 2.00
-                                        }
-                                    };
+                                    promotion.PriceDetails = service.PriceDetails == null ? null : service.PriceDetails.Select(x => new DataContract.SaveSelectedPlansV3.PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                                     plans.Add(promotion);
                                     //}
                                 }
@@ -1176,19 +1114,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     promotion.Unit = unit;
                                     promotion.Value = value;
                                     promotion.ChargingType = service.ChargingType.ToString();
-                                    promotion.PriceDetails = new List<DataContract.SaveSelectedPlansV3.PriceDetailsObj>()
-                                    {
-                                        new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
-                                        {
-                                            Type = "Plan|Carbon",
-                                            Value = 150.00
-                                        },
-                                        new DataContract.SaveSelectedPlansV3.PriceDetailsObj()
-                                        {
-                                            Type = "Carbon",
-                                            Value = 2.00
-                                        }
-                                    };
+                                    promotion.PriceDetails = service.PriceDetails == null ? null : service.PriceDetails.Select(x => new DataContract.SaveSelectedPlansV3.PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                                     plans.Add(promotion);
                                     //}
                                 }

@@ -73,19 +73,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     result.OriginalPriceVATExc = planPrice.TotalCostVATExc;
                     result.VATPercentage = planPrice.VATPercentage;
                     result.DiscountedPriceVATExc = planPrice.NetCostVATExc;
-                    result.PriceDetails = new List<PriceDetailsObj>()
-                    {
-                        new PriceDetailsObj()
-                        {
-                            Type = "Plan|Carbon",
-                            Value = 150.00
-                        },
-                        new PriceDetailsObj()
-                        {
-                            Type = "Carbon",
-                            Value = 2.00
-                        }
-                    };
+                    result.PriceDetails = planPrice.PriceDetails == null ? null : planPrice.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                     List<PromotionDTO> lstPromotionDTOs = planPrice.Promotions.Where(p => p.PromotionDTO != null).Select(x => x.PromotionDTO).ToList();
 
                     if (lstPromotionDTOs != null && lstPromotionDTOs.Count > 0)
@@ -162,19 +150,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
                         purchasablePlan.VATPercentage = service.VATPercentage;
                         purchasablePlan.PriceVATExc = service.CostVATExc;
-                        purchasablePlan.PriceDetails = new List<PriceDetailsObj>()
-                        {
-                            new PriceDetailsObj()
-                            {
-                                Type = "Plan|Carbon",
-                                Value = 150.00
-                            },
-                            new PriceDetailsObj()
-                            {
-                                Type = "Carbon",
-                                Value = 2.00
-                            }
-                        };
+                        purchasablePlan.PriceDetails = service.PriceDetails == null ? null : service.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                         if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                         {
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
@@ -353,19 +329,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
                         purchasablePlan.VATPercentage = service.VATPercentage;
                         purchasablePlan.PriceVATExc = service.CostVATExc;
-                        purchasablePlan.PriceDetails = new List<PriceDetailsObj>()
-                        {
-                            new PriceDetailsObj()
-                            {
-                                Type = "Plan|Carbon",
-                                Value = 150.00
-                            },
-                            new PriceDetailsObj()
-                            {
-                                Type = "Carbon",
-                                Value = 2.00
-                            }
-                        };
+                        purchasablePlan.PriceDetails = service.PriceDetails == null ? null : service.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                         purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType);
                         if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                         {
@@ -450,19 +414,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
                         purchasablePlan.VATPercentage = service.VATPercentage;
                         purchasablePlan.PriceVATExc = service.CostVATExc;
-                        purchasablePlan.PriceDetails = new List<PriceDetailsObj>()
-                        {
-                            new PriceDetailsObj()
-                            {
-                                Type = "Plan|Carbon",
-                                Value = 150.00
-                            },
-                            new PriceDetailsObj()
-                            {
-                                Type = "Carbon",
-                                Value = 2.00
-                            }
-                        };
+                        purchasablePlan.PriceDetails = service.PriceDetails == null ? null : service.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                         purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType);
                         purchasablePlan.ZoneID = service.ZoneId ?? 0;
                         if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
@@ -695,20 +647,6 @@ namespace LP.WSC.Micro.GetPlans.API
                                     PausedRenewal = subscription.PausedRenewal,
                                     Used = subscription.UsedBalance,
                                     ServiceStatus = subscription.ServiceStatus.ToString(),
-                                    PriceDetails = new List<PriceDetailsObj>()
-                                    {
-                                        new PriceDetailsObj()
-                                        {
-                                            Type = "Plan|Carbon",
-                                            Value = 150.00
-                                        },
-                                        new PriceDetailsObj()
-                                        {
-                                            Type = "Carbon",
-                                            Value = 2.00
-                                        }
-                                    }
-
                                 }
 
                                 );
@@ -760,19 +698,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                 ObjPurchasablePlan.IsChangeBase = false;
                                                 ObjPurchasablePlan.VATPercentage = AvailableServiceByServiceID.VATPercentage;
                                                 ObjPurchasablePlan.PriceVATExc = AvailableServiceByServiceID.CostVATExc; ;
-                                                ObjPurchasablePlan.PriceDetails = new List<PriceDetailsObj>()
-                                                {
-                                                    new PriceDetailsObj()
-                                                    {
-                                                        Type = "Plan|Carbon",
-                                                        Value = 150.00
-                                                    },
-                                                    new PriceDetailsObj()
-                                                    {
-                                                        Type = "Carbon",
-                                                        Value = 2.00
-                                                    }
-                                                };
+                                                ObjPurchasablePlan.PriceDetails = AvailableServiceByServiceID.PriceDetails == null ? null : AvailableServiceByServiceID.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                                                 ObjPurchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), AvailableServiceByServiceID.ChargingType);
                                                 NextPlansList.Add(subscription.FutureServiceID);
                                                 ObjPurchasablePlan.ZoneID = AvailableServiceByServiceID.ZoneId ?? 0;
@@ -806,19 +732,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     ObjPurchasablePlan.IsChangeBase = false;
                                                     ObjPurchasablePlan.VATPercentage = AvailableServiceByServiceID.VATPercentage;
                                                     ObjPurchasablePlan.PriceVATExc = AvailableServiceByServiceID.CostVATExc; ;
-                                                    ObjPurchasablePlan.PriceDetails = new List<PriceDetailsObj>()
-                                                    {
-                                                        new PriceDetailsObj()
-                                                        {
-                                                            Type = "Plan|Carbon",
-                                                            Value = 150.00
-                                                        },
-                                                        new PriceDetailsObj()
-                                                        {
-                                                            Type = "Carbon",
-                                                            Value = 2.00
-                                                        }
-                                                    };
+                                                    ObjPurchasablePlan.PriceDetails = AvailableServiceByServiceID.PriceDetails == null ? null : AvailableServiceByServiceID.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                                                     ObjPurchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), AvailableServiceByServiceID.ChargingType);
                                                     NextPlansList.Add(subscription.FutureServiceID);
 
@@ -835,19 +749,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     ObjPurchasablePlan.IsChangeBase = false;
                                                     ObjPurchasablePlan.VATPercentage = AvailablePlans.VATPercentage;
                                                     ObjPurchasablePlan.PriceVATExc = AvailablePlans.PriceVATExc;
-                                                    ObjPurchasablePlan.PriceDetails = new List<PriceDetailsObj>()
-                                                    {
-                                                        new PriceDetailsObj()
-                                                        {
-                                                            Type = "Plan|Carbon",
-                                                            Value = 150.00
-                                                        },
-                                                        new PriceDetailsObj()
-                                                        {
-                                                            Type = "Carbon",
-                                                            Value = 2.00
-                                                        }
-                                                    };
+                                                    ObjPurchasablePlan.PriceDetails = AvailablePlans.PriceDetails == null ? null : AvailablePlans.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                                                     ObjPurchasablePlan.ChargingType = AvailablePlans.ChargingType;
                                                     NextPlansList.Add(subscription.FutureServiceID);
                                                     ObjPurchasablePlan.ZoneID = AvailablePlans.ZoneID;
@@ -870,19 +772,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             ObjPurchasablePlan.IsChangeBase = IsChangeBase;
                                             ObjPurchasablePlan.VATPercentage = subscription.VATPercentage;
                                             ObjPurchasablePlan.PriceVATExc = subscription.ServiceCostVATExc;
-                                            ObjPurchasablePlan.PriceDetails = new List<PriceDetailsObj>()
-                                            {
-                                                new PriceDetailsObj()
-                                                {
-                                                    Type = "Plan|Carbon",
-                                                    Value = 150.00
-                                                },
-                                                new PriceDetailsObj()
-                                                {
-                                                    Type = "Carbon",
-                                                    Value = 2.00
-                                                }
-                                            };
+
                                             ObjPurchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), (subscription.ServiceChargingType == LP.WSC.Core.POPlanServices.eServiceChargingType.StandaloneRenewable ? LP.WSC.Core.POPlanServices.eServiceChargingType.Promotion : subscription.ServiceChargingType)); //Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), subscription.ServiceChargingType);
                                             if (planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                                             {
@@ -1051,19 +941,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), freePlanService.ChargingType),
                                             ID = freePlanService.Id,
                                             ZoneID = freePlanService.ZoneId ?? 0,
-                                            PriceDetails = new List<PriceDetailsObj>()
-                                            {
-                                                new PriceDetailsObj()
-                                                {
-                                                    Type = "Plan|Carbon",
-                                                    Value = 150.00
-                                                },
-                                                new PriceDetailsObj()
-                                                {
-                                                    Type = "Carbon",
-                                                    Value = 2.00
-                                                }
-                                            }
+                                            PriceDetails = freePlanService.PriceDetails == null ? null : freePlanService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList()
                                         });
 
 
@@ -1121,19 +999,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                             PriceVATExc = service.CostVATExc,
                                                             ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType),
                                                             ZoneID = service.ZoneId ?? 0,
-                                                            PriceDetails = new List<PriceDetailsObj>()
-                                                            {
-                                                                new PriceDetailsObj()
-                                                                {
-                                                                    Type = "Plan|Carbon",
-                                                                    Value = 150.00
-                                                                },
-                                                                new PriceDetailsObj()
-                                                                {
-                                                                    Type = "Carbon",
-                                                                    Value = 2.00
-                                                                }
-                                                            }
+                                                            PriceDetails = service.PriceDetails == null ? null : service.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList()
                                                             // PromotionCode= service.Promotions.PromotionId + "_" + service.PluginCode
 
                                                         });
@@ -1167,19 +1033,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     IsChangeBase = false,
                                                     VATPercentage = service.VATPercentage,
                                                     PriceVATExc = service.CostVATExc,
-                                                    PriceDetails = new List<PriceDetailsObj>()
-                                                    {
-                                                        new PriceDetailsObj()
-                                                        {
-                                                            Type = "Plan|Carbon",
-                                                            Value = 150.00
-                                                        },
-                                                        new PriceDetailsObj()
-                                                        {
-                                                            Type = "Carbon",
-                                                            Value = 2.00
-                                                        }
-                                                    },
+                                                    PriceDetails = service.PriceDetails == null ? null: service.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList(),
                                                     ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType),
                                                     ZoneID = service.ZoneId ?? 0, } },
                                                     CurrentPlans = new List<SubscribedPlan> { new SubscribedPlan { Name = service.Name, Type = (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString().Replace("_", "-"), Unit = UnitMaping(service.Unit), Validity = service.DurationInDays.ToString(),ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType),
@@ -1261,19 +1115,6 @@ namespace LP.WSC.Micro.GetPlans.API
                                 subscribedPlan.ExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
                                 subscribedPlan.PausedRenewal = ContentService.PausedRenewal;
                                 subscribedPlan.PriceVATExc = ContentService.ServiceCostVATExc;
-                                subscribedPlan.PriceDetails = new List<PriceDetailsObj>()
-                                {
-                                    new PriceDetailsObj()
-                                    {
-                                        Type = "Plan|Carbon",
-                                        Value = 150.00
-                                    },
-                                    new PriceDetailsObj()
-                                    {
-                                        Type = "Carbon",
-                                        Value = 2.00
-                                    }
-                                };
                                 subscribedPlan.ZoneID = ContentService.ZoneID ?? 0;
                                 subscribedPlan.Remaining = ContentService.RemainingBalance;
                                 subscribedPlan.RemainingUnit = string.IsNullOrEmpty(RemainingUnit) ? ContentService.MeasurementUnit.ToString() : RemainingUnit;
@@ -1313,19 +1154,6 @@ namespace LP.WSC.Micro.GetPlans.API
                                 subscribedPlan.ExpiryDate = ContentService.ExpiresOn.ToWSCFormat();
                                 subscribedPlan.PausedRenewal = ContentService.PausedRenewal;
                                 subscribedPlan.PriceVATExc = ContentService.ServiceCostVATExc;
-                                subscribedPlan.PriceDetails = new List<PriceDetailsObj>()
-                                {
-                                    new PriceDetailsObj()
-                                    {
-                                        Type = "Plan|Carbon",
-                                        Value = 150.00
-                                    },
-                                    new PriceDetailsObj()
-                                    {
-                                        Type = "Carbon",
-                                        Value = 2.00
-                                    }
-                                };
                                 subscribedPlan.ZoneID = ContentService.ZoneID ?? 0;
                                 subscribedPlan.Remaining = ContentService.RemainingBalance;
                                 subscribedPlan.RemainingUnit = string.IsNullOrEmpty(RemainingUnit) ? ContentService.MeasurementUnit.ToString() : RemainingUnit;
@@ -1372,19 +1200,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         purchasablePlan.IsChangeBase = false;
                                         purchasablePlan.VATPercentage = AvailableService.VATPercentage;
                                         purchasablePlan.PriceVATExc = AvailableService.CostVATExc;
-                                        purchasablePlan.PriceDetails = new List<PriceDetailsObj>()
-                                        {
-                                            new PriceDetailsObj()
-                                            {
-                                                Type = "Plan|Carbon",
-                                                Value = 150.00
-                                            },
-                                            new PriceDetailsObj()
-                                            {
-                                                Type = "Carbon",
-                                                Value = 2.00
-                                            }
-                                        };
+                                        purchasablePlan.PriceDetails = AvailableService.PriceDetails == null ? null : AvailableService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                                         purchasablePlan.ZoneID = AvailableService.ZoneId ?? 0;
                                         purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), AvailableService.ChargingType);
                                         purchasablePlan.ID = AvailableService.Id;
@@ -1458,19 +1274,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                         IsChangeBase = false,
                                                         VATPercentage = PlansService.VATPercentage,
                                                         PriceVATExc = PlansService.CostVATExc,
-                                                        PriceDetails = new List<PriceDetailsObj>()
-                                                        {
-                                                            new PriceDetailsObj()
-                                                            {
-                                                                Type = "Plan|Carbon",
-                                                                Value = 150.00
-                                                            },
-                                                            new PriceDetailsObj()
-                                                            {
-                                                                Type = "Carbon",
-                                                                Value = 2.00
-                                                            }
-                                                        },
+                                                        PriceDetails = PlansService.PriceDetails == null ? null : PlansService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList(),
                                                         ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), PlansService.ChargingType),
                                                         ID = freePlansService.FreeServiceId,
                                                         ServiceStatus = freePlansService.SchedulingType.ToString(),
@@ -1496,19 +1300,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                         IsChangeBase = false,
                                                         VATPercentage = PlansService.VATPercentage,
                                                         PriceVATExc = PlansService.CostVATExc,
-                                                        PriceDetails = new List<PriceDetailsObj>()
-                                                        {
-                                                            new PriceDetailsObj()
-                                                            {
-                                                                Type = "Plan|Carbon",
-                                                                Value = 150.00
-                                                            },
-                                                            new PriceDetailsObj()
-                                                            {
-                                                                Type = "Carbon",
-                                                                Value = 2.00
-                                                            }
-                                                        },
+                                                        PriceDetails = PlansService.PriceDetails == null ? null : PlansService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList(),
                                                         ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), PlansService.ChargingType),
                                                         ID = freePlansService.FreeServiceId,
                                                         ServiceStatus = freePlansService.SchedulingType.ToString(),
@@ -1562,19 +1354,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                         IsChangeBase = false,
                                                         VATPercentage = PlansService.VATPercentage,
                                                         PriceVATExc = PlansService.CostVATExc,
-                                                        PriceDetails = new List<PriceDetailsObj>()
-                                                        {
-                                                            new PriceDetailsObj()
-                                                            {
-                                                                Type = "Plan|Carbon",
-                                                                Value = 150.00
-                                                            },
-                                                            new PriceDetailsObj()
-                                                            {
-                                                                Type = "Carbon",
-                                                                Value = 2.00
-                                                            }
-                                                        },
+                                                        PriceDetails = PlansService.PriceDetails == null ? null : PlansService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList(),
                                                         ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), PlansService.ChargingType),
                                                         ID = freePlansService.FreeServiceId,
                                                         ServiceStatus = freePlansService.SchedulingType.ToString(),
@@ -1600,19 +1380,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                         IsChangeBase = false,
                                                         VATPercentage = PlansService.VATPercentage,
                                                         PriceVATExc = PlansService.CostVATExc,
-                                                        PriceDetails = new List<PriceDetailsObj>()
-                                                        {
-                                                            new PriceDetailsObj()
-                                                            {
-                                                                Type = "Plan|Carbon",
-                                                                Value = 150.00
-                                                            },
-                                                            new PriceDetailsObj()
-                                                            {
-                                                                Type = "Carbon",
-                                                                Value = 2.00
-                                                            }
-                                                        },
+                                                        PriceDetails = PlansService.PriceDetails == null ? null : PlansService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList(),
                                                         ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), PlansService.ChargingType),
                                                         ID = freePlansService.FreeServiceId,
                                                         ServiceStatus = freePlansService.SchedulingType.ToString(),
@@ -1691,19 +1459,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     IsChangeBase = false,
                                                     VATPercentage = PlansService.VATPercentage,
                                                     PriceVATExc = PlansService.CostVATExc,
-                                                    PriceDetails = new List<PriceDetailsObj>()
-                                                    {
-                                                        new PriceDetailsObj()
-                                                        {
-                                                            Type = "Plan|Carbon",
-                                                            Value = 150.00
-                                                        },
-                                                        new PriceDetailsObj()
-                                                        {
-                                                            Type = "Carbon",
-                                                            Value = 2.00
-                                                        }
-                                                    },
+                                                    PriceDetails = PlansService.PriceDetails == null ? null : PlansService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList(),
                                                     ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), PlansService.ChargingType),
                                                     ID = freePlansService.FreeServiceId,
                                                     ServiceStatus = freePlansService.SchedulingType.ToString(),
@@ -1731,19 +1487,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     IsChangeBase = false,
                                                     VATPercentage = PlansService.VATPercentage,
                                                     PriceVATExc = PlansService.CostVATExc,
-                                                    PriceDetails = new List<PriceDetailsObj>()
-                                                    {
-                                                        new PriceDetailsObj()
-                                                        {
-                                                            Type = "Plan|Carbon",
-                                                            Value = 150.00
-                                                        },
-                                                        new PriceDetailsObj()
-                                                        {
-                                                            Type = "Carbon",
-                                                            Value = 2.00
-                                                        }
-                                                    },
+                                                    PriceDetails = PlansService.PriceDetails == null ? null : PlansService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList(),
                                                     ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), PlansService.ChargingType),
                                                     ID = freePlansService.FreeServiceId,
                                                     ServiceStatus = freePlansService.SchedulingType.ToString(),
@@ -1801,19 +1545,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     IsChangeBase = false,
                                                     VATPercentage = PlansService.VATPercentage,
                                                     PriceVATExc = PlansService.CostVATExc,
-                                                    PriceDetails = new List<PriceDetailsObj>()
-                                                    {
-                                                        new PriceDetailsObj()
-                                                        {
-                                                            Type = "Plan|Carbon",
-                                                            Value = 150.00
-                                                        },
-                                                        new PriceDetailsObj()
-                                                        {
-                                                            Type = "Carbon",
-                                                            Value = 2.00
-                                                        }
-                                                    },
+                                                    PriceDetails = PlansService.PriceDetails == null ? null : PlansService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList(),
                                                     ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), PlansService.ChargingType),
                                                     ID = freePlansService.FreeServiceId,
                                                     ServiceStatus = freePlansService.SchedulingType.ToString(),
@@ -1840,19 +1572,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                                     IsChangeBase = false,
                                                     VATPercentage = PlansService.VATPercentage,
                                                     PriceVATExc = PlansService.CostVATExc,
-                                                    PriceDetails = new List<PriceDetailsObj>()
-                                                    {
-                                                        new PriceDetailsObj()
-                                                        {
-                                                            Type = "Plan|Carbon",
-                                                            Value = 150.00
-                                                        },
-                                                        new PriceDetailsObj()
-                                                        {
-                                                            Type = "Carbon",
-                                                            Value = 2.00
-                                                        }
-                                                    },
+                                                    PriceDetails = PlansService.PriceDetails == null ? null : PlansService.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList(),
                                                     ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), PlansService.ChargingType),
                                                     ID = freePlansService.FreeServiceId,
                                                     ServiceStatus = freePlansService.SchedulingType.ToString(),
@@ -1989,19 +1709,6 @@ namespace LP.WSC.Micro.GetPlans.API
                                     ExpiryDate = CustomerService.ExpiresOn.ToWSCFormat(),
                                     PausedRenewal = CustomerService.PausedRenewal,
                                     PriceVATExc = CustomerService.ServiceCostVATExc,
-                                    PriceDetails = new List<PriceDetailsObj>()
-                                    {
-                                        new PriceDetailsObj()
-                                        {
-                                            Type = "Plan|Carbon",
-                                            Value = 150.00
-                                        },
-                                        new PriceDetailsObj()
-                                        {
-                                            Type = "Carbon",
-                                            Value = 2.00
-                                        }
-                                    },
                                     ZoneID = CustomerService.ZoneID ?? 0,
                                     Remaining = CustomerService.RemainingBalance,
                                     RemainingUnit = string.IsNullOrEmpty(RemainingUnit) ? CustomerService.MeasurementUnit.ToString() : RemainingUnit,
@@ -2108,19 +1815,6 @@ namespace LP.WSC.Micro.GetPlans.API
                                     ExpiryDate = CustomerService.ExpiresOn.ToWSCFormat(),
                                     PausedRenewal = CustomerService.PausedRenewal,
                                     PriceVATExc = CustomerService.ServiceCostVATExc,
-                                    PriceDetails = new List<PriceDetailsObj>()
-                                    {
-                                        new PriceDetailsObj()
-                                        {
-                                            Type = "Plan|Carbon",
-                                            Value = 150.00
-                                        },
-                                        new PriceDetailsObj()
-                                        {
-                                            Type = "Carbon",
-                                            Value = 2.00
-                                        }
-                                    },
                                     ZoneID = CustomerService.ZoneID ?? 0,
                                     Remaining = CustomerService.RemainingBalance,
                                     RemainingUnit = string.IsNullOrEmpty(RemainingUnit) ? CustomerService.MeasurementUnit.ToString() : RemainingUnit,
@@ -2267,19 +1961,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             Unit = UnitMaping(item.Unit),
                             Validity = item.DurationInDays.ToString(),
                             Value = GetSizeType(item.InitialValue).Size,
-                            PriceDetails = new List<PriceDetailsObj>()
-                            {
-                                new PriceDetailsObj()
-                                {
-                                    Type = "Plan|Carbon",
-                                    Value = 150.00
-                                },
-                                new PriceDetailsObj()
-                                {
-                                    Type = "Carbon",
-                                    Value = 2.00
-                                }
-                            }
+                            PriceDetails = item.PriceDetails == null ? null : item.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList()
                         };
                         break;
                     }
@@ -2436,19 +2118,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
                             purchasablePlan.VATPercentage = service.VATPercentage;
                             purchasablePlan.PriceVATExc = service.CostVATExc;
-                            purchasablePlan.PriceDetails = new List<PriceDetailsObj>()
-                            {
-                                new PriceDetailsObj()
-                                {
-                                    Type = "Plan|Carbon",
-                                    Value = 150.00
-                                },
-                                new PriceDetailsObj()
-                                {
-                                    Type = "Carbon",
-                                    Value = 2.00
-                                }
-                            };
+                            purchasablePlan.PriceDetails = service.PriceDetails == null ? null : service.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                             purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType);
                             if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                             {
@@ -2590,19 +2260,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
                                         purchasablePlan.VATPercentage = service.VATPercentage;
                                         purchasablePlan.PriceVATExc = service.CostVATExc;
-                                        purchasablePlan.PriceDetails = new List<PriceDetailsObj>()
-                                        {
-                                            new PriceDetailsObj()
-                                            {
-                                                Type = "Plan|Carbon",
-                                                Value = 150.00
-                                            },
-                                            new PriceDetailsObj()
-                                            {
-                                                Type = "Carbon",
-                                                Value = 2.00
-                                            }
-                                        };
+                                        purchasablePlan.PriceDetails = service.PriceDetails == null ? null : service.PriceDetails.Select(x => new PriceDetailsObj { Type = x.Type, Value = x.Value }).ToList();
                                         if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                                         {
                                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
@@ -2764,19 +2422,6 @@ namespace LP.WSC.Micro.GetPlans.API
                             Services.Validity = Service.ExpiresOn == new DateTime() ? null : Service.ExpiresOn.ToWSCFormat();
                             Services.ResetDate = Service.RenewalDate.ToWSCFormat();
                             Services.PriceVATExc = Service.ServiceCostVATExc;
-                            Services.PriceDetails = new List<PriceDetailsObj>()
-                            {
-                                new PriceDetailsObj()
-                                {
-                                    Type = "Plan|Carbon",
-                                    Value = 150.00
-                                },
-                                new PriceDetailsObj()
-                                {
-                                    Type = "Carbon",
-                                    Value = 2.00
-                                }
-                            };
                             Services.VATPercentage = Service.VATPercentage;
                             if (Service.PackCode != null && PredefinedPlanService != null && PredefinedPlanService.Count > 0)
                             {
@@ -2927,7 +2572,6 @@ namespace LP.WSC.Micro.GetPlans.API
             responseCode = "000";
             return CurrentPacksResponseobj;
         }
-
 
         //public CurrentPacksResponse GetCurrentPacks(string MSISDN, int regId, bool isIncludePromotion, out string responseCode)
         //{
@@ -3436,6 +3080,163 @@ namespace LP.WSC.Micro.GetPlans.API
         //}
 
 
+
+        public PackDetailsResponse GetPackDetails(string MSISDN, string SeviceIds, int regId, out string responseCode)
+        {
+            PackDetailsResponse PackDetailsResponseObj = new PackDetailsResponse();
+
+            using (POPlanServices client = new POPlanServices())
+            {
+                if (!string.IsNullOrWhiteSpace(MSISDN))
+                {
+                    ResultCode ResultCode;
+                    var CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out ResultCode);
+
+                    if (SeviceIds.Contains(','))
+                    {
+                        ResultCode resultCode;
+                        List<int> ServicesIDs = SeviceIds.ToIntegerList();
+                        List<PredefinedPlan> PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { MSISDN = MSISDN, ProductCode = client.GetProductCode(regId), ServiceIds = ServicesIDs }, out resultCode);
+
+                        PredefinedPlan PredefinedPlan = PredefinedPlanService.FirstOrDefault();
+                        List<string> PacksCountries = new List<string>();
+                        availablePacks pack = new availablePacks();
+                        pack.ID = PredefinedPlan.Id.ToString();
+                        pack.Countries = PacksCountries.Distinct().ToList();
+                        pack.PackageType = PredefinedPlan.PackageType;
+                        pack.Price = PredefinedPlan.PlanPrice.NetCostVATExc;
+                        pack.ValidityInDays = PredefinedPlan.ServiceList.Select(x => x.DurationInDays).FirstOrDefault();
+                        pack.ExpiryDate = PredefinedPlan.Validity.ToWSCFormat();
+                        pack.ChargingType = PredefinedPlan.ServiceList.Select(x => x.ChargingType).FirstOrDefault().ToString();
+                        pack.packCode = "Mix" + "_" + PredefinedPlan.PredefinedPlanNameEn;
+                        pack.Zones = new List<string>();
+
+                        pack.Services = new List<DataContract.GetPlans.Services>();
+                        foreach (var Service in PredefinedPlan.ServiceList)
+                        {
+                            DataContract.GetPlans.Services services = new DataContract.GetPlans.Services();
+
+                            services.ID = Service.Id;
+                            services.Name = Service.Name;
+                            services.Price = Service.Cost;
+                            services.Type = Service.ServiceType.ToString().Replace('_', '-');
+                            services.PriceVATExc = Service.CostVATExc;
+                            services.VATPercentage = Service.VATPercentage;
+                            services.ValidityInDays = Service.DurationInDays;
+                            services.Value = Service.InitialValue;
+                            services.Unit = UnitMaping(Service.Unit);
+                            services.CountryCode = Service.CountryCode;
+                            services.Countries = new List<string>();
+                            services.Zones = new List<string>();
+                            if (Service.ZoneIds != null)
+                            {
+                                services.Countries = CountriesWithOperators.Where(x => Service.ZoneIds.Contains(x.ZoneId)).Select(x => x.CountryCodeISO3).ToList();
+                                foreach (string Countrie in services.Countries)
+                                {
+                                    PacksCountries.Add(Countrie);
+                                }
+
+
+                            }
+                            services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
+                            services.TimeSegment = Service.TimeSegment.ToString();
+                            
+
+                            pack.Services.Add(services);
+                        }
+
+                        PackDetailsResponseObj.packDetails = pack;
+
+                        responseCode = "000";
+                        return PackDetailsResponseObj;
+                    }
+                    else
+                    {
+                        ResultCode resultCode;
+                        List<Service> AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN, ProductCode = client.GetProductCode(regId), ServiceIds = new List<int> { int.Parse(SeviceIds) } }, out resultCode);
+
+                        Service availableService = AvailableService.FirstOrDefault();
+
+
+
+                        availablePacks pack = new availablePacks();
+                        pack.Services = new List<DataContract.GetPlans.Services>();
+                        DataContract.GetPlans.Services services = new DataContract.GetPlans.Services();
+                        services.ID = availableService.Id;
+                        //services.IsChangeBase = ;
+                        services.Name = availableService.Name;
+                        //services.PausedRenewal = Service.;
+                        services.Price = availableService.Cost;
+                        services.Type = availableService.ServiceType.ToString().Replace('_', '-');
+                        //services.Used = Service.;
+                        //services.Validity = Service.DurationInDays.Year == 9999 ? Validity : Service.ExpiresOn.ToWSCFormat();
+                        //services.ResetDate = Service..ToWSCFormat();
+                        services.PriceVATExc = availableService.CostVATExc;
+                        services.VATPercentage = availableService.VATPercentage;
+                        services.ValidityInDays = availableService.DurationInDays;
+                        services.Value = availableService.InitialValue;
+                        services.Unit = UnitMaping(availableService.Unit);
+                        //services.SubscriptionID = Service.SubscriptionId;
+                        //services.RemainingUnit = Service.MeasurementUnit.ToString();
+                        //services.Remaining = Remaining;
+                        //services.Ordinal = Service.;
+                        //services.NextRenewalDate = nextrenewaldetails.NextRenewalDate.ToWSCFormat();
+                        //Services.Countries=Service.ZoneID
+                        services.CountryCode = availableService.CountryCode;
+                        //services.ExpiryDate = Service.ExpiresOn.ToWSCFormat();
+                        services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), availableService.ChargingType);
+                        services.TimeSegment = availableService.TimeSegment.ToString();
+                        services.Zones = new List<string>();
+                        if (availableService.ZoneIds != null)
+                        {
+                            services.Countries = new List<string>();
+
+                            List<string> ISO3 = null;
+
+                            foreach (int ZoneId in availableService.ZoneIds)
+                            {
+                                //if (availableService.Zones != null)
+                                //{
+                                //    ISO3 = availableService.Zones.Select(x => x.Name).FirstOrDefault();
+                                //    services.Countries.Add(ISO3);
+                                //}
+                                //else
+                                //{
+                                var Countries = CountriesWithOperators.Where(x => x.ZoneIds.Contains(ZoneId));
+                                ISO3 = Countries.Select(x => x.CountryCodeISO3).ToList();
+                                services.Countries.AddRange(ISO3);
+                                //}
+                            }
+                        }
+                        pack.Services.Add(services);
+                        pack.ID = availableService.Id.ToString();
+                        pack.Code = "Single" + "_" + availableService.Id;
+                        pack.PackageType = availableService.ServiceType.ToString().Replace("_", "-"); ;
+                        pack.Price = availableService.CostVATExc;
+                        pack.ValidityInDays = availableService.DurationInDays;
+                        //pack.ExpiryDate = availableService.va.ToWSCFormat();
+                        pack.ChargingType = availableService.ChargingType.ToString();
+                        pack.packCode = "Single" + "_" + availableService.Id;
+                        pack.Countries = new List<string>();
+                        pack.Zones = new List<string>();
+
+                        PackDetailsResponseObj.packDetails = pack;
+
+
+
+                        responseCode = "000";
+                        return PackDetailsResponseObj;
+                    }
+                }
+                else
+                {
+                    responseCode = "-1";
+                    return PackDetailsResponseObj;
+                }
+
+
+            }
+        }
 
 
     }

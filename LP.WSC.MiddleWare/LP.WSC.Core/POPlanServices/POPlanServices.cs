@@ -548,7 +548,7 @@ namespace LP.WSC.Core.POPlanServices
                     using (new OperationContextScope(client.InnerChannel))
                     {
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        return client.CheckAbilityToPurchaseService(MSISDN, serviceType, planIDs);
+                        return client.CheckAbilityToPurchaseService(MSISDN, serviceType, planIDs,false);
                     }
                 }
             }
@@ -1503,7 +1503,7 @@ namespace LP.WSC.Core.POPlanServices
             return _addCustomerPromotion;
         }
 
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> EarlyRenew(string MSISDN, int TransactionId, int SubscriptionId, string PayID, List<PromotionRequest> POPromotions, out ResultCode resultCode)
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> EarlyRenew(string MSISDN, int TransactionId, int SubscriptionId, string PayID, List<PromotionRequest> POPromotions,bool SkipRecurringLogic, out ResultCode resultCode)
         {
             System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> _earlyRenew = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory>();
             resultCode = _resultCode;
@@ -1514,7 +1514,7 @@ namespace LP.WSC.Core.POPlanServices
                     using (new OperationContextScope(client.InnerChannel))
                     {
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        _earlyRenew = client.EarlyRenew(MSISDN, TransactionId, SubscriptionId, PayID, POPromotions);
+                        _earlyRenew = client.EarlyRenew(MSISDN, TransactionId, SubscriptionId, PayID, POPromotions, SkipRecurringLogic);
                         return _earlyRenew;
                     }
                 }

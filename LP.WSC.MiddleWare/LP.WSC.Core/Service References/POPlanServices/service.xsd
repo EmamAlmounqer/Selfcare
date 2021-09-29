@@ -55,6 +55,7 @@
         <xs:element minOccurs="0" name="SubscriptionId" type="xs:int" />
         <xs:element minOccurs="0" name="PayID" nillable="true" type="xs:string" />
         <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="promotions" nillable="true" type="q7:ArrayOfPromotionRequest" />
+        <xs:element minOccurs="0" name="SkipRecurringLogic" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -397,6 +398,7 @@
         <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="PaymentServiceType" type="xs:int" />
         <xs:element xmlns:q40="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q40:ArrayOfint" />
+        <xs:element minOccurs="0" name="SkipRecurringLogic" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -665,6 +667,7 @@
         <xs:element minOccurs="0" name="SubscriptionId" type="xs:int" />
         <xs:element minOccurs="0" name="PayID" nillable="true" type="xs:string" />
         <xs:element xmlns:q59="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="promotions" nillable="true" type="q59:ArrayOfPromotionRequest" />
+        <xs:element minOccurs="0" name="SkipRecurringLogic" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -683,6 +686,7 @@
         <xs:element minOccurs="0" name="SubscriptionId" type="xs:int" />
         <xs:element minOccurs="0" name="PayID" nillable="true" type="xs:string" />
         <xs:element xmlns:q61="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="promotions" nillable="true" type="q61:ArrayOfPromotionRequest" />
+        <xs:element minOccurs="0" name="SkipRecurringLogic" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -809,6 +813,7 @@
         <xs:element minOccurs="0" name="TransactionId" type="xs:int" />
         <xs:element minOccurs="0" name="SubscriptionId" type="xs:int" />
         <xs:element minOccurs="0" name="PayID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="SkipRecurringLogic" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -1209,6 +1214,51 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element xmlns:q105="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetActiveMGMRefereesResult" nillable="true" type="q105:MGMDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EnableCustomerSurcharge">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="surchargeId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EnableCustomerSurchargeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="EnableCustomerSurchargeResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DisableCustomerSurcharge">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="surchargeId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DisableCustomerSurchargeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="DisableCustomerSurchargeResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomerSurchargeStatus">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="surchargeId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomerSurchargeStatusResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetCustomerSurchargeStatusResult" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

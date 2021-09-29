@@ -140,6 +140,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
 
                                 };
                                 db.PromoForLater.Add(UserPromoDetails);
+                                db.SaveChanges();
                             }
 
                             Results.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -313,7 +314,7 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         else
                         {
                             bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
-                            if (bookednumber != null && bookednumber.RegId == regId)
+                            if (bookednumber != null && bookednumber.ID == promocode.BookedNumberId)
                             {
                                 responseCode = ResponseCode.YouAlreadyGeneratedTheCode;
                                 return promotion;
