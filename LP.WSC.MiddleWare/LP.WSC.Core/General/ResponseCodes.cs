@@ -2673,10 +2673,6 @@ namespace LP.WSC.Core.General
         [Description("Must Be Active From Month Ago")]
         [WSCEnumAttribute("-7223")]
         MustBeActiveFromMonthAgo,
-
-        [Description("You already generated the code")]
-        [WSCEnumAttribute("-7224")]
-        YouAlreadyGeneratedTheCode
     }
 
     public class ValidationMsg

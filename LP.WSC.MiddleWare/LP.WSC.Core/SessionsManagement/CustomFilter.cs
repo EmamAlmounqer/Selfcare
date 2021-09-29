@@ -16,7 +16,6 @@ using System.Web.Script.Serialization;
 using System.Net.Http.Headers;
 using LP.WSC.Core.NotificationIntegration;
 using System.Text;
-using System.Configuration;
 
 namespace LP.WSC.Core.SessionsManagement
 {
@@ -229,7 +228,7 @@ namespace LP.WSC.Core.SessionsManagement
 
             //}
 
-           
+
 
             string channel = filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Channelid").Value?.FirstOrDefault();
 
@@ -248,8 +247,8 @@ namespace LP.WSC.Core.SessionsManagement
             {
                 HttpClientContext.Add("APISessionId", "Unauthorized");
             }
-            
-            if (MethodName.ToLower() == "connect" || ((MethodName.ToLower() == "addhomenotification" || MethodName.ToLower() == "getusagedata" || MethodName.ToLower() == "checkemailverification") && (HttpClientContext.Get("Virgin-Device-Id") == "NotificationEngine" || HttpClientContext.Get("Virgin-Device-Id") == ConfigurationManager.AppSettings["ApetaDeviceId"])))
+
+            if (MethodName.ToLower() == "connect" || ((MethodName.ToLower() == "addhomenotification" || MethodName.ToLower() == "checkemailverification") && HttpClientContext.Get("Virgin-Device-Id") == "NotificationEngine"))
             {
                 //HttpClientContext.Add("APISessionId", string.Format("{0}({1})", Guid.NewGuid().ToString(), "connect"));
 

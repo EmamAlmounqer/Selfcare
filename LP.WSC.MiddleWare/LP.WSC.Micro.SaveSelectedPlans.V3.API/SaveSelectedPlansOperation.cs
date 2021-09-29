@@ -556,11 +556,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         if (result.ErrorCode == "000")
                         {
                             //MGM
-                            response.AddedPromotions = new List<AddedPromotions>();
-
-
                             SubscribtionData subscribtionDetails = null;
-                            DateTime UserActivationDateTime;
                             int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                             if (NobillResult == 0)
                             {
@@ -568,7 +564,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                 ActivationService.ActivationServiceClient ActivatioClient = new ActivationService.ActivationServiceClient();
                                 try
                                 {
-                                    UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
+                                    var UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
                                 }
                                 catch
                                 {
@@ -577,19 +573,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     return response;
                                 }
                             }
-                            else
-                            {
-                                LP.WSC.Core.Logs.Logs.IntegrationError("NobillCustomerDetails, in GetSubscribtionData API , Email=" + bookednumber.Email, "ErrorCode: " + subscribtionDetails.response_code + " message: " + subscribtionDetails.response_description);
-                                response.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                                return response;
-                            }
-
-                            if ((DateTime.Now.AddDays(Convert.ToInt32(ConfigurationManager.AppSettings.Get("NoOfActivationDays")) * -1)) > UserActivationDateTime)
-                            {
-                                response.Response = (new ValidationMsg())[ResponseCode.MustBeActiveFromMonthAgo].Result;
-                                return response;
-                            }
-
+                            
 
                             var PromoForLater = db.PromoForLater.OrderByDescending(z => z.ID).FirstOrDefault(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == bookednumber.ID);
                             if (PromoForLater != null)
@@ -605,25 +589,25 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     {
                                         string Value = benefit.PromotionDTO.Value;  //value of remaining
 
-
+                                        List<int> ServiceId = null;
                                         Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                                         if (!(db.RedeemedPromotion.Count(x => x.PromoCodeID == promoCode.ID) >= promoCode.MaxNumberOfUses && promoCode.MaxNumberOfUses != 0))
                                         {
                                             bool UserHadPromo = db.RedeemedPromotion.Any(x => x.RegID == generatorCustomer.RegId && x.BookedNumberID == generatorCustomer.ID && x.PromoCodeID == promoCode.ID);
                                             if (!UserHadPromo)
                                             {
-                                                PromotionBenefit AddPromoresult = Client.RedeemPromotion(Convert.ToInt16(generatorCustomer.ProductCode), Convert.ToInt16(promoCode.PromoID), null, generatorCustomer.BookedNumber, new List<int> { planId }, out resultCode);
-                                                ////-------------------------------------------Promo Details---------------------------------------------------
-                                                //string PromoID = AddPromoresult.PromotionDTO.Value;
-                                                //string PromoSize = PromoID.Split(':')[4].Split(',')[0];
-                                                //PromoSize = PromoSize.Replace("}", "");
-                                                //string INTPromoSize = PromoSize;
-                                                //string PromoType = PromoID.Split(':')[2].Split(',')[0];
-                                                //PromoType = PromoType.Replace("\"", "");
-                                                ////------------------------geting the Expiry Data for the Promo Code ---------------------------------
-                                                //int PromoCurrentId = AddPromoresult.FreeServiceId;
-                                                //CustomerSubscriptionInfo CustomerSubscriptionDetails = Client.GetCustomerSubscriptionInfo(generatorCustomer.BookedNumber, out resultCode);
-                                                //var promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
+                                                PromotionBenefit AddPromoresult = Client.RedeemPromotion(Convert.ToInt16(generatorCustomer.ProductCode), Convert.ToInt16(promoCode.PromoID), promoCode.PluginCode, generatorCustomer.BookedNumber, ServiceId, out resultCode);
+                                                //-------------------------------------------Promo Details---------------------------------------------------
+                                                string PromoID = AddPromoresult.PromotionDTO.Value;
+                                                string PromoSize = PromoID.Split(':')[4].Split(',')[0];
+                                                PromoSize = PromoSize.Replace("}", "");
+                                                string INTPromoSize = PromoSize;
+                                                string PromoType = PromoID.Split(':')[2].Split(',')[0];
+                                                PromoType = PromoType.Replace("\"", "");
+                                                //------------------------geting the Expiry Data for the Promo Code ---------------------------------
+                                                int PromoCurrentId = AddPromoresult.FreeServiceId;
+                                                CustomerSubscriptionInfo CustomerSubscriptionDetails = Client.GetCustomerSubscriptionInfo(generatorCustomer.BookedNumber, out resultCode);
+                                                var promoSubscribtionDetails = CustomerSubscriptionDetails.CustomerServices.FirstOrDefault(x => x.CurrentServiceID == PromoCurrentId);
 
                                                 //-----------------------------------------------------------------------------------------------------------
                                                 if (resultCode.ErrorCode == "000")
@@ -639,23 +623,15 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                                     db.RedeemedPromotion.Add(UserPromoData);
                                                     db.SaveChanges();
 
-
-                                                    response.AddedPromotions.Add(new AddedPromotions()
-                                                    {
-                                                        Type = AddPromoresult.PromotionDTO.Type,
-                                                        Value = AddPromoresult.PromotionDTO.Value
-                                                    });
-
-
-
                                                     //send A notification on case of succses 
-                                                    //List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                                    //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = Code });
-                                                    //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails?.ExpiresOn.ToString() ?? null });
-                                                    //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
-                                                    //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
-                                                    //HttpClientContext.Add("PromoRedeem", param);
-                                                    //HttpClientContext.Add("ResponseCode", "Success");
+
+                                                    List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "promoCode", Value = Code });
+                                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ExpiryDate", Value = promoSubscribtionDetails?.ExpiresOn.ToString() ?? null });
+                                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Type", Value = PromoType });
+                                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Value", Value = INTPromoSize });
+                                                    HttpClientContext.Add("PromoRedeem", param);
+                                                    HttpClientContext.Add("ResponseCode", "Success");
 
                                                     response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                                     return response;
