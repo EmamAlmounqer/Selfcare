@@ -267,6 +267,13 @@ namespace LP.WSC.Micro.MNP.API
                                         UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
                                         db.SaveChanges();
                                     }
+                                    
+                                }
+                                List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == regId).ToList();
+                                if (Customeroffer != null && Customeroffer.Count > 0)
+                                {
+                                    Customeroffer.ForEach(x => x.BookedNumberId = MNPBookedNumber.ID);
+                                    db.SaveChanges();
                                 }
                             }
                             else

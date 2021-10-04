@@ -2320,6 +2320,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                 paymentRequest.PaymentTransActionId = -1;
                                 paymentRequest.IsOnlinePayment = true;
                                 paymentRequest.Benefited_UID = BenefitedUID;
+                                paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                                 paymentRequest.CVV = CVV;
 
 

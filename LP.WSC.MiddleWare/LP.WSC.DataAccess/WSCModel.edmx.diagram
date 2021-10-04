@@ -345,8 +345,8 @@
         <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Registration" />
         <AssociationConnector Association="WSCModel.FK_PromoCode_Booked_Numbers" />
-        <EntityTypeShape EntityType="WSCModel.CustomersOffers" Width="1.5" PointX="29.375" PointY="7.75" />
         <EntityTypeShape EntityType="WSCModel.OffersDetail" Width="1.5" PointX="11.375" PointY="30.75" />
+        <EntityTypeShape EntityType="WSCModel.CustomersOffers" Width="1.5" PointX="29.375" PointY="7.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

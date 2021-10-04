@@ -611,6 +611,12 @@ namespace LP.WSC.Micro.Family.V2
                 if (oCustomerAgeRange != null)
                 {
                     oCustomerAgeRange.BookedNumberId = booked_id;
+                    List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == registration.ID).ToList();
+                    if (Customeroffer != null && Customeroffer.Count > 0)
+                    {
+                        Customeroffer.ForEach(x => x.BookedNumberId = booked_id);
+                        //db.SaveChanges();
+                    }
                 }
 
                 ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true);
@@ -630,6 +636,7 @@ namespace LP.WSC.Micro.Family.V2
                 int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
                 UserSelectedPlan UserPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == FatherRegidInt);
                 CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.SubRegId == FatherRegidInt);
+                List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == FatherRegidInt).ToList();
                 if (UserPlan != null && UserPlan.BookedNumberId == null)
                 {
                     ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == registration.ID && x.IsValid == true && x.BookedNumberID == null);
@@ -638,6 +645,16 @@ namespace LP.WSC.Micro.Family.V2
 
                     UserPlan.BookedNumberId = booked_id;
                     oCustomerAgeRange.BookedNumberId = booked_id;
+                    if (Customeroffers != null)
+                    {
+                        foreach (var Customeroffer in Customeroffers)
+                        {
+                            if (Customeroffer.BookedNumberId == null)
+                            {
+                                Customeroffer.BookedNumberId = booked_id;
+                            }
+                        }
+                    }
                 }
                 else if (UserPlan != null && UserPlan.BookedNumberId != null)
                 {
@@ -648,6 +665,16 @@ namespace LP.WSC.Micro.Family.V2
                             SimDetails.BookedNumberID = booked_id;
                         UserPlan.BookedNumberId = booked_id;
                         oCustomerAgeRange.BookedNumberId = booked_id;
+                        if (Customeroffers != null)
+                        {
+                            foreach (var Customeroffer in Customeroffers)
+                            {
+                                if (Customeroffer.BookedNumberId == UserPlan.BookedNumberId)
+                                {
+                                    Customeroffer.BookedNumberId = booked_id;
+                                }
+                            }
+                        }
                     }
                 }
                 db.SaveChanges();

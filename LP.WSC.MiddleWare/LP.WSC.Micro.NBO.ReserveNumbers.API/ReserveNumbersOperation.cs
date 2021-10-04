@@ -298,8 +298,9 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                     return Result;
                 }
-                string userEmail = bookedNumber.Registration.Email;
-                string UsePassword = bookedNumber.Registration.Password;
+                Registration RegistrationDetails = context.Registration.FirstOrDefault(x => x.ID == RegidInt);
+                string userEmail = RegistrationDetails.Email;
+                string UsePassword = RegistrationDetails.Password;
                 if(userEmail !=null /*&& UsePassword!=null*/) InitialexpiryDate = numberBookingObj.Intervalfun(InitialReserveAfterAccountCreation);
                 if (bookedNumber != null)
                 {

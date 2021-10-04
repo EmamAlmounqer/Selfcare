@@ -23,6 +23,7 @@ namespace DeliveryService
         private List<BaseCourier> lstCouriers = CourierFactory._GetInstance();
         private int ExpectedTime_TripEndedInMin = Convert.ToInt32(ConfigurationManager.AppSettings["ExpectedTime_TripEndedInMin"] ?? "10");
         private string[] CarryDummyDrivers = System.Configuration.ConfigurationManager.AppSettings["CarryDummyDrivers"].Split(',');
+        private bool StcAllowedCOD = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["StcAllowedCOD"]);
 
         private string UPCOMING = DeliverBookingStatus.UPCOMING.ToString().ToLower();
         private string DRIVER_ASSIGNED = DeliverBookingStatus.DRIVER_ASSIGNED.ToString().ToLower();
@@ -37,16 +38,31 @@ namespace DeliveryService
 
         public ProductsResponse GetAvaiableCars(double longitude, double latitude, int regId)
         {
+            bool COD = false;
             ProductsResponse objProductsResponse = null;
             _Province province = new _Province();
+            WSCEntities db = new WSCEntities();
+            LP.WSC.DataAccess.DeliveryRequest DeliveryInformation = db.DeliveryRequest.Where(x => x.RegID == regId).OrderByDescending(y => y.RequestDateTime).FirstOrDefault();
+            if(DeliveryInformation!=null)
+            {
+                if (DeliveryInformation.AmountToCollect != null && DeliveryInformation.AmountToCollect != 0)
+                    COD = true;
+            }
 
-            int ProvinceId = province.GetProvinceID(latitude.ToString(), longitude.ToString());
+            int ProvinceId = province.GetProvinceID(latitude.ToString(), longitude.ToString(),COD);
             if (ProvinceId == -1)
             {
                 objProductsResponse = new ProductsResponse();
                 objProductsResponse.code = "-7";
                 return objProductsResponse;
 
+            }
+            var doublectcourier = lstCouriers.Where(x => x.Provinces.Contains(ProvinceId.ToString())&& x.IsEnabled==true);
+            if (COD == false && StcAllowedCOD == false && doublectcourier.Count() > 1)
+            {
+                BaseCourier Shipa = lstCouriers.FirstOrDefault(x => x.ID == (int)CourierType.Carry);
+
+                lstCouriers.Remove(Shipa);
             }
             //  lstCouriers.OrderBy(p => p.Priority).Where(p => p.IsEnabled && p.Provinces.Any(x => x == ProvinceId.ToString()) && (p.WorkingStartTime <= DateTime.Now.TimeOfDay && p.WorkingEndTime >= DateTime.Now.TimeOfDay)).ToList().ForEach(courier =>
             foreach (BaseCourier courier in lstCouriers.OrderBy(p => p.Priority).Where(p => p.IsEnabled && p.Provinces.Any(x => x == ProvinceId.ToString()) && (p.CourierWorkingTime.Any(x => x.WorkingStartTime <= DateTime.Now.TimeOfDay && x.WorkingEndTime >= DateTime.Now.TimeOfDay))).ToList())
@@ -79,6 +95,7 @@ namespace DeliveryService
         }
         public BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, int operation, int bookingId, int SaveDeliveryRequestId, out TripInformationResponse TripInformation, string CustomerID, string PackageDescription, string PackageName, decimal AmountToCollect)
         {
+            bool COD = false;
             bool IsDummyDrive = false;
             string DummyDriveOrderId = string.Empty;
             string DummyDriveName = string.Empty;
@@ -87,9 +104,26 @@ namespace DeliveryService
             ProductsResponse objGetAvaiableCarsResponse = null;
             TripInformation = new TripInformationResponse();
             _Province province = new _Province();
-            int ProvinceId = province.GetProvinceID(latitude.ToString(), longitude.ToString());
+
+            WSCEntities WSCdb = new WSCEntities();
+            LP.WSC.DataAccess.DeliveryRequest DeliveryInformation = WSCdb.DeliveryRequest.Where(x => x.RegID == RegId).OrderByDescending(y => y.RequestDateTime).FirstOrDefault();
+            if (DeliveryInformation != null)
+            {
+                if (DeliveryInformation.AmountToCollect != null && DeliveryInformation.AmountToCollect != 0)
+                    COD = true;
+            }
+
+
+            int ProvinceId = province.GetProvinceID(latitude.ToString(), longitude.ToString(), COD);
             if (ProvinceId != -1)
             {
+                var doublectcourier = lstCouriers.Where(x => x.Provinces.Contains(ProvinceId.ToString()) && x.IsEnabled == true );
+                if (COD == false && StcAllowedCOD == false && doublectcourier.Count()>1)
+                {
+                    BaseCourier  Shipa = lstCouriers.FirstOrDefault(x => x.ID == (int)CourierType.Carry);
+
+                    lstCouriers.Remove(Shipa);
+                }
                 List<BaseCourier> Couriers = lstCouriers.OrderBy(p => p.Priority).Where(p => p.IsEnabled && p.Provinces.Any(x => x == ProvinceId.ToString()) && (p.CourierWorkingTime.Any(x => x.WorkingStartTime <= DateTime.Now.TimeOfDay && x.WorkingEndTime >= DateTime.Now.TimeOfDay))).ToList();
                 foreach (BaseCourier courier in Couriers)
                 //  lstCouriers.OrderBy(p => p.Priority).Where(p => p.IsEnabled && (p.WorkingStartTime <= DateTime.Now.TimeOfDay && p.WorkingEndTime >= DateTime.Now.TimeOfDay)).ToList().ForEach(courier =>
@@ -279,11 +313,27 @@ namespace DeliveryService
         public TimeResponse GetETAInformation(double start_latitude, double start_longitude, int product_id, int regId)
         {
             // get carry, if fail get careem
+            bool COD = false;
+            WSCEntities WSCdb = new WSCEntities();
+            LP.WSC.DataAccess.DeliveryRequest DeliveryInformation = WSCdb.DeliveryRequest.Where(x => x.RegID == regId).OrderByDescending(y => y.RequestDateTime).FirstOrDefault();
+            if (DeliveryInformation != null)
+            {
+                if (DeliveryInformation.AmountToCollect != null && DeliveryInformation.AmountToCollect != 0)
+                    COD = true;
+            }
             TimeResponse objTimeResponse = new TimeResponse();
             _Province province = new _Province();
-            int ProvinceId = province.GetProvinceID(start_latitude.ToString(), start_longitude.ToString());
+            int ProvinceId = province.GetProvinceID(start_latitude.ToString(), start_longitude.ToString(), COD);
             if (ProvinceId != -1)
             {
+                var doublectcourier = lstCouriers.Where(x => x.Provinces.Contains(ProvinceId.ToString() ) && x.IsEnabled == true);
+                if (COD == false && StcAllowedCOD == false && doublectcourier.Count()>1)
+                {
+                   
+                    BaseCourier Shipa = lstCouriers.FirstOrDefault(x => x.ID == (int)CourierType.Carry);
+
+                    lstCouriers.Remove(Shipa);
+                }
                 if (lstCouriers.Any(p => p.IsEnabled && p.Provinces.Any(x => x == ProvinceId.ToString()) && (p.CourierWorkingTime.Any(x => x.WorkingStartTime <= DateTime.Now.TimeOfDay && x.WorkingEndTime >= DateTime.Now.TimeOfDay))))
                 {
                     foreach (BaseCourier courier in lstCouriers.OrderBy(p => p.Priority).Where(p => p.IsEnabled && p.Provinces.Any(x => x == ProvinceId.ToString()) && (p.CourierWorkingTime.Any(x => x.WorkingStartTime <= DateTime.Now.TimeOfDay && x.WorkingEndTime >= DateTime.Now.TimeOfDay))).ToList())

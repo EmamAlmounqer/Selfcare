@@ -1700,6 +1700,17 @@ namespace LP.WSC.Micro.Family
                                 {
                                     esimDetails.IsValid = false;
                                 }
+                                List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == PendingCustomer.SubRegId &&  x.BookedNumberId == null).ToList();
+                                if (Customeroffers != null)
+                                {
+                                    foreach (var Customeroffer in Customeroffers)
+                                    {
+                                        if (Customeroffer.BookedNumberId == null)
+                                        {
+                                            db.CustomersOffers.Remove(Customeroffer);
+                                        }
+                                    }
+                                }
                                 db.CustomerAgeRange.Remove(PendingCustomer);
 
 
@@ -1710,8 +1721,7 @@ namespace LP.WSC.Micro.Family
                                 {
                                     if (oPlanDetails != null)
                                         db.UserSelectedPlan.Remove(oPlanDetails);
-                                    if (PendingCustomer.Booked_Numbers != null)
-                                        db.Booked_Numbers.Remove(PendingCustomer.Booked_Numbers);
+                                    
 
                                     ESimDetails esimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingCustomer.SubRegId && x.IsValid == true && x.BookedNumberID == PendingCustomer.BookedNumberId);
                                     if (esimDetails != null)
@@ -1719,12 +1729,37 @@ namespace LP.WSC.Micro.Family
                                         esimDetails.IsValid = false;
                                     }
 
+                                    List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == PendingCustomer.SubRegId && x.BookedNumberId== PendingCustomer.BookedNumberId).ToList();
+                                    if (Customeroffers != null)
+                                    {
+                                        foreach (var Customeroffer in Customeroffers)
+                                        {
+                                            if (Customeroffer.BookedNumberId == PendingCustomer.BookedNumberId)
+                                            {
+                                                db.CustomersOffers.Remove(Customeroffer);
+                                            }
+                                        }
+                                    }
+                                    if (PendingCustomer.Booked_Numbers != null)
+                                        db.Booked_Numbers.Remove(PendingCustomer.Booked_Numbers);
                                     db.CustomerAgeRange.Remove(PendingCustomer);
+
 
 
                                 }
                                 else
                                 {
+                                    List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == PendingCustomer.SubRegId && x.BookedNumberId == null).ToList();
+                                    if (Customeroffers != null)
+                                    {
+                                        foreach (var Customeroffer in Customeroffers)
+                                        {
+                                            if (Customeroffer.BookedNumberId == null)
+                                            {
+                                                db.CustomersOffers.Remove(Customeroffer);
+                                            }
+                                        }
+                                    }
                                     db.CustomerAgeRange.Remove(PendingCustomer);
                                 }
                             }
@@ -1763,7 +1798,18 @@ namespace LP.WSC.Micro.Family
                                 if (PendingCustomer.Booked_Numbers != null)
                                     db.Booked_Numbers.Remove(PendingCustomer.Booked_Numbers);
 
-                                //db.Registration.Remove(PendingCustomer.Registration);
+                                List<CustomersOffers> Customeroffers = db.CustomersOffers.Where(x => x.RegId == PendingCustomer.SubRegId).ToList();
+                                if (Customeroffers != null)
+                                {
+                                    foreach (var Customeroffer in Customeroffers)
+                                    {
+                                        
+                                            db.CustomersOffers.Remove(Customeroffer);
+                                       
+                                    }
+                                }
+                                db.CustomerAgeRange.Remove(PendingCustomer);
+
                                 PendingCustomer.Registration.Email = "";
                                 db.CustomerAgeRange.Remove(PendingCustomer);
                             }

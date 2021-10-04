@@ -330,8 +330,32 @@ namespace LP.WSC.Micro.Family.Cart.V3
                         var productCode = Client.GetProductCode(RegID);
                         Promotion promotion = new Promotion();
                         ResultCode priceResultCode;
-                       
-                        planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, true, out priceResultCode);
+
+                        List<OffersDetail> list = db.OffersDetail.ToList();
+                        CustomersOffers ApplayedOffer = null;
+                        if (bookednumber != null)
+                            ApplayedOffer = db.CustomersOffers.FirstOrDefault(x => x.RegId == RegID && x.BookedNumberId == bookednumber.ID);
+                        if (ApplayedOffer != null)
+                        {
+                            var Offerdetails = list.FirstOrDefault(x => x.PromotionId == ApplayedOffer.PromotionId);
+                            Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                            ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == RegID && x.IsValid == true && x.BookedNumberID== bookednumber.ID);
+                            if (simDetails != null && simDetails.IsESIM == true)
+                            {
+                                _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                            }
+                            else
+                            {
+                                _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+                            }
+                            planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = Offerdetails.PromotionId, PluginCode = Offerdetails.PluginCode, PromotionDetails = _PromotionDetails } }, true, out priceResultCode);
+                        }
+                        else
+                        {
+                            planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, true, out priceResultCode);
+                        }
+
+                        //planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = productCode, MSISDN = bookednumber?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = userSelectedPlan.PromotionId ?? 0 } }, true, out priceResultCode);
                         // var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
 
                         if ( priceResultCode.ErrorCode == "000")
@@ -372,7 +396,7 @@ namespace LP.WSC.Micro.Family.Cart.V3
                                             }
 
 
-                                            if (p.FreePlan != null && p.FreePlan.IsOptional && PluginCodes.Contains(p.PluginCode))
+                                            if (p.FreePlan != null && p.FreePlan.IsOptional && (PluginCodes.Contains(p.PluginCode) || string.IsNullOrEmpty(PluginCodes.FirstOrDefault())|| p.PluginCode==null))
                                             {
 
 

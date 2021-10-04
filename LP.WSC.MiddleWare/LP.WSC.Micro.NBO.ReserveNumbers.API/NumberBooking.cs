@@ -84,7 +84,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     RegId = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
                 }
 
-                Registration registrationTbl = db.Registration.Include("Booked_Numbers").FirstOrDefault(x => x.ID == RegId);
+                Registration registrationTbl = db.Registration/*.Include("Booked_Numbers")*/.FirstOrDefault(x => x.ID == RegId);
                 if (registrationTbl != null)
                 {
                     if (registrationTbl.Booked_Numbers.Count(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate > DateTime.Now) >= MaximumCountOfReservedNumbers)
@@ -472,6 +472,12 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 db.SaveChanges();
 
             }
+            List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == registration.ID).ToList();
+            if(Customeroffer!=null && Customeroffer.Count>0)
+            {
+                Customeroffer.ForEach(x => x.BookedNumberId = booked_numbers.ID);
+                db.SaveChanges();
+            }
 
             _bookingCode = booked_numbers.NumberBookingCode;
             ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
@@ -621,14 +627,14 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 }
                 if (!string.IsNullOrEmpty(Email) || regId != -1)
                 {
-                    List<Booked_Numbers> accountRecoveryNumbers = db.Booked_Numbers.Where(p => p.RegId == regId && p.BookingStatus == 2 && p.Registration.AccountStatus == (int)AccountStatus.AccountRecovery).ToList();
-                    foreach (Booked_Numbers num in accountRecoveryNumbers)
-                    {
-                        DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
-                        num.BookingExpiryDate = InitialexpiryDate;
-                        num.ReservationStatus = (int)ReservationType.initial;
-                        db.SaveChanges();
-                    }
+                    //List<Booked_Numbers> accountRecoveryNumbers = db.Booked_Numbers.Where(p => p.RegId == regId && p.BookingStatus == 2 && p.Registration.AccountStatus == (int)AccountStatus.AccountRecovery).ToList();
+                    //foreach (Booked_Numbers num in accountRecoveryNumbers)
+                    //{
+                    //    DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
+                    //    num.BookingExpiryDate = InitialexpiryDate;
+                    //    num.ReservationStatus = (int)ReservationType.initial;
+                    //    db.SaveChanges();
+                    //}
 
                     var booked_numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookingExpiryDate >= DateTime.Now && x.ReservationStatus == (int)ReservationType.initial);
                     if (booked_numbers != null)

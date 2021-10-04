@@ -199,6 +199,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
         /// <returns></returns>
         public GetPreDefinedBundlesByProductCodeV3 GetPreDefinedBundlesByProductCode(int productCode, int regId, string MSISDN, out string responseCode1)
         {
+            Booked_Numbers NumberDetails = null;
             int Channel = 1;
             responseCode1 = "000";
             List<LP.WSC.Core.POPlanServices.PredefinedPlan> PredefinedPlanService = null;
@@ -213,7 +214,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                 //-----------------------Check If the MSISDN Active Or Not ------------------------------
                 if (MSISDN != null)
                 {
-                    Booked_Numbers NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                    NumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                     if (NumberDetails != null && NumberDetails.BookingStatus == 1)
                     {
                         Channel = 4;
@@ -237,14 +238,104 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                     }
                     else
                     {
-                        OffersDetail list = db.OffersDetail.FirstOrDefault(x => x.OfferType == "ESIM_DOUBLE_DATA");
-                        if (list != null)
+                        List<OffersDetail> list = db.OffersDetail.ToList();
+                        //if (list != null)
+                        //{
+                        CustomerAgeRange PendingNumberDetails = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == regId);
+                        if (PendingNumberDetails == null)
                         {
-                            CustomerAgeRange PendingNumberDetails = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == regId);
-                            if (PendingNumberDetails == null)
+                            int PromotionId = 0;
+                            string PluginCode = null;
+
+                            CustomersOffers ApplayedOffer = null;
+                            if (NumberDetails != null)
+                            {
+                                Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                                ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == NumberDetails.ID);
+                                ApplayedOffer = db.CustomersOffers.FirstOrDefault(x => x.RegId == regId && x.BookedNumberId == NumberDetails.ID);
+                                if (ApplayedOffer != null)
+                                {
+                                    var Offerdetails = list.FirstOrDefault(x => x.PromotionId == ApplayedOffer.PromotionId);
+                                    if (Offerdetails != null)
+                                    {
+                                        PromotionId = Offerdetails.PromotionId;
+                                        PluginCode = Offerdetails.PluginCode;
+                                    }
+
+                                    if (simDetails != null && simDetails.IsESIM == true)
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                    }
+                                    else
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+
+                                    }
+                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotion = new PromotionRequest { PromotionId = PromotionId, PluginCode = PluginCode, PromotionDetails = _PromotionDetails } }, out resultCode);
+                                    responseCode1 = resultCode.ErrorCode;
+
+                                }
+                                else
+                                {
+                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotion = null }, out resultCode);
+                                    responseCode1 = resultCode.ErrorCode;
+                                }
+
+                            }
+                            else
                             {
                                 Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
                                 ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
+                                ApplayedOffer = db.CustomersOffers.FirstOrDefault(x => x.RegId == regId);
+                                if (ApplayedOffer != null)
+                                {
+                                    var Offerdetails = list.FirstOrDefault(x => x.PromotionId == ApplayedOffer.PromotionId);
+                                    if (Offerdetails != null)
+                                    {
+                                        PromotionId = Offerdetails.PromotionId;
+                                        PluginCode = Offerdetails.PluginCode;
+                                    }
+
+                                    if (simDetails != null && simDetails.IsESIM == true)
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                    }
+                                    else
+                                    {
+                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+
+                                    }
+                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotion = new PromotionRequest { PromotionId = PromotionId, PluginCode = PluginCode, PromotionDetails = _PromotionDetails } }, out resultCode);
+                                    responseCode1 = resultCode.ErrorCode;
+
+                                }
+                                else
+                                {
+                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotion = null }, out resultCode);
+                                    responseCode1 = resultCode.ErrorCode;
+                                }
+                            }
+
+
+                        }
+                        else
+                        {
+                            CustomersOffers ApplayedOffer = null;
+                            Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                            if (PendingNumberDetails != null && PendingNumberDetails.Booked_Numbers == null)
+                            {
+                                //Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                                ESimDetails simDetails = new ESimDetails();
+                                if (productCode == 2)
+                                {
+                                    ApplayedOffer = db.CustomersOffers.FirstOrDefault(x => x.RegId == PendingNumberDetails.SubRegId);
+                                    simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingNumberDetails.SubRegId && x.IsValid == true && x.BookedNumberID == null);
+                                }
+                                else
+                                {
+                                    ApplayedOffer = db.CustomersOffers.FirstOrDefault(x => x.RegId == regId && x.BookedNumberId == null);
+                                    simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingNumberDetails.MainRegId && x.IsValid == true && x.BookedNumberID == null);
+                                }
                                 if (simDetails != null && simDetails.IsESIM == true)
                                 {
                                     _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
@@ -252,57 +343,39 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                 else
                                 {
                                     _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
-
                                 }
-                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotion = new PromotionRequest { PromotionId = list.PromotionId, PluginCode = list.PluginCode, PromotionDetails = _PromotionDetails } }, out resultCode);
+                            }
+                            else
+                            {
+                                ApplayedOffer = db.CustomersOffers.FirstOrDefault(x => x.RegId == regId && x.BookedNumberId == PendingNumberDetails.Id);
+                                ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == PendingNumberDetails.Id);
+                                if (simDetails != null && simDetails.IsESIM == true)
+                                {
+                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                }
+                                else
+                                {
+                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+                                }
+                            }
+                            if (ApplayedOffer != null)
+                            {
+                                var OfferDetails = list.FirstOrDefault(x => x.PromotionId == ApplayedOffer.PromotionId);
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotion = new PromotionRequest { PromotionId = OfferDetails.PromotionId, PluginCode = OfferDetails.PluginCode, PromotionDetails = _PromotionDetails } }, out resultCode);
                                 responseCode1 = resultCode.ErrorCode;
                             }
                             else
                             {
-                                Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
-                                if (PendingNumberDetails != null && PendingNumberDetails.Booked_Numbers == null)
-                                {
-                                    //Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
-                                    ESimDetails simDetails = new ESimDetails();
-                                    if (productCode == 2)
-                                    {
-                                         simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingNumberDetails.SubRegId && x.IsValid == true && x.BookedNumberID == null);
-                                    }
-                                    else
-                                    {
-                                        simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == PendingNumberDetails.MainRegId && x.IsValid == true && x.BookedNumberID == null);
-                                    }
-                                    if (simDetails != null && simDetails.IsESIM == true)
-                                    {
-                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
-                                    }
-                                    else
-                                    {
-                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
-                                    }
-                                }
-                                else
-                                {
-                                    // Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
-                                    ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true && x.BookedNumberID == PendingNumberDetails.Id);
-                                    if (simDetails != null && simDetails.IsESIM == true)
-                                    {
-                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
-                                    }
-                                    else
-                                    {
-                                        _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
-                                    }
-                                }
-                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotion = new PromotionRequest { PromotionId = list.PromotionId, PluginCode = list.PluginCode, PromotionDetails = _PromotionDetails } }, out resultCode);
+                                PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId), Promotion =null}, out resultCode);
                                 responseCode1 = resultCode.ErrorCode;
                             }
                         }
-                        else
-                        {
-                            PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId) }, out resultCode);
-                            responseCode1 = resultCode.ErrorCode;
-                        }
+                        //}
+                        //else
+                        //{
+                        //    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId) }, out resultCode);
+                        //    responseCode1 = resultCode.ErrorCode;
+                        //}
 
                         //responseCode1 = resultCode.ErrorCode;
                     }

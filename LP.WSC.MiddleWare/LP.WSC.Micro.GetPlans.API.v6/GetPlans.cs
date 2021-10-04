@@ -666,6 +666,8 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
 
+
+
                                 }
 
                                 if (IsChangeBase /*|| (subscription.ServiceChargingType == eServiceChargingType.Promotion && IsChangeBase==false)*/)
@@ -2058,7 +2060,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatus = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
                         contentSubscriptionStatus = client.GetContentSubscriptionStatus(MSISDN, LP.WSC.Core.POPlanServices.eServiceType.ANGHAMI, out resultCode);
-                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
+                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle} }, out resultCode);
                         if (ListIDs.Contains((int)eServiceType.ANGHAMI))
                         {
                             AvailableAngamiService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.ANGHAMI }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
@@ -2133,21 +2135,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 purchasablePlan.Unit = "milliseconds";
                             }
 
-                            if (service.SocialChannels != null && service.SocialChannels.Count>0)
-                            {
-                                purchasablePlan.SocialChannels = new List<SocialChannels>();
-                                foreach (var SocialChannel in service.SocialChannels)
-                                {
-                                   var socialChannel = new SocialChannels();
-                                    socialChannel.Code = SocialChannel.Code;
-                                    socialChannel.IsLimited = SocialChannel.IsLimited;
-                                    purchasablePlan.SocialChannels.Add(socialChannel);
-                                }
 
-                                
-
-
-                            }
                             //if(service.Promotions.Count>0)
                             //{
                             //    purchasablePlan.PromotionCode = service.Promotions.Select(x => x.PromotionId).FirstOrDefault() + "_" + service.Promotions.Select(x => x.PluginCode).FirstOrDefault();
