@@ -2322,6 +2322,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                 paymentRequest.Benefited_UID = BenefitedUID;
                                 paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
                                 paymentRequest.CVV = CVV;
+                               
+                                
 
 
 
@@ -2347,9 +2349,15 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                 responseCode = -8;
                                 return paymentonetimeresults;
                             }
+
+                            int serviceId = (int)DataContact.RechargeAccountBalance.Services.OneTimeRecharge;
+                            if(SaveCard)
+                            {
+                                serviceId= (int)Core.Utilites.Services.VerifyCCWithRecharge;
+                            }
                             var servicepayment = new ServicePayment
                             {
-                                ServiceId = (int)DataContact.RechargeAccountBalance.Services.OneTimeRecharge,
+                                ServiceId = serviceId,
                                 MSISDN = MSISDN,
                                 PaymentTransactionId = paymentresponse.PaymentTransactionsId,
                                 Amount = AmountWithVat,

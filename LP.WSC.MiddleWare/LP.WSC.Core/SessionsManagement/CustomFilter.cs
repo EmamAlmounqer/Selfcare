@@ -243,12 +243,12 @@ namespace LP.WSC.Core.SessionsManagement
                 HttpClientContext.Add("ChannelID", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Channelid").Value.FirstOrDefault());/* WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/
             }
 
-            if (((MethodName.ToLower() == "addhomenotification" || MethodName.ToLower() == "checkemailverification") && HttpClientContext.Get("Virgin-Device-Id") != "NotificationEngine"))
+            if (((MethodName.ToLower() == "addhomenotification" || MethodName.ToLower() == "checkemailverification" || MethodName.ToLower() == "invalidateemail") && HttpClientContext.Get("Virgin-Device-Id") != "NotificationEngine"))
             {
                 HttpClientContext.Add("APISessionId", "Unauthorized");
             }
 
-            if (MethodName.ToLower() == "connect" || ((MethodName.ToLower() == "addhomenotification" || MethodName.ToLower() == "checkemailverification") && HttpClientContext.Get("Virgin-Device-Id") == "NotificationEngine"))
+            if (MethodName.ToLower() == "connect" || ((MethodName.ToLower() == "addhomenotification" || MethodName.ToLower() == "checkemailverification" || MethodName.ToLower() == "invalidateemail") && HttpClientContext.Get("Virgin-Device-Id") == "NotificationEngine"))
             {
                 //HttpClientContext.Add("APISessionId", string.Format("{0}({1})", Guid.NewGuid().ToString(), "connect"));
 

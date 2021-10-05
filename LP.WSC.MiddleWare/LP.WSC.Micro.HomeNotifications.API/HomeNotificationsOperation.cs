@@ -255,5 +255,43 @@ namespace LP.WSC.Micro.HomeNotifications.API
 
             }
         }
+
+         public booleanResult InvalidateEmail(string Email)
+        {
+
+            booleanResult Result = new booleanResult();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var Registration = db.Registration.FirstOrDefault(x => x.Email == Email);
+                if (Registration != null)
+                {
+                    if (Registration.IsEmailValidated)
+                    {
+                        Registration.IsEmailValidated = false;
+                        db.SaveChanges();
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        Result.Response.IsSuccess = true;
+                        return Result;
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.EmailNotVerifyed].Result;
+                        HttpClientContext.Add("uniqueDeviceId", Email);
+                        return Result;
+                    }
+
+                }
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+                    return Result;
+                }
+
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Result;
+
+            }
+        }
     }
 }
