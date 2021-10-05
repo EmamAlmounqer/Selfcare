@@ -19,5 +19,7 @@ namespace LP.WSC.DataAccess
         public string PluginCode { get; set; }
         public string OfferType { get; set; }
         public string NavigationKey { get; set; }
+        public string PreRequisite { get; set; }
+        public string GroupName { get; set; }
     }
 }

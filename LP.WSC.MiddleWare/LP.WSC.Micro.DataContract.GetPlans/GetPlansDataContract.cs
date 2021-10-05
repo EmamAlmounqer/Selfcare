@@ -133,7 +133,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string ServiceType { get; set; }
         [DataMember]
-        public SocialChannels SocialChannels { get; set; }
+        public List<SocialChannels> SocialChannels { get; set; }
         [DataMember]
         public bool IsNextRenewalPlanSameToCurrent { get; set; }
 

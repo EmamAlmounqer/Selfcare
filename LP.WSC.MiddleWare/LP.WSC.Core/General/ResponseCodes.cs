@@ -2677,6 +2677,15 @@ namespace LP.WSC.Core.General
         [Description("You already generated the code")]
         [WSCEnumAttribute("-7224")]
         YouAlreadyGeneratedTheCode,
+
+
+        [Description("Renew their plan within 12 hours")]
+        [WSCEnumAttribute("-7240")]
+        RenewWithin12Hours,
+
+        [Description("Consumed less than threshold")]
+        [WSCEnumAttribute("-7241")]
+        ConsumedLessThanThreshold,
     }
 
     public class ValidationMsg

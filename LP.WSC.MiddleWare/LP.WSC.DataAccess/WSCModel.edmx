@@ -625,6 +625,16 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="isoCodes" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="process" Type="varchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="CustomersOffers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RegId" Type="int" Nullable="false" />
+          <Property Name="PromotionId" Type="int" />
+          <Property Name="GroupName" Type="nvarchar" MaxLength="50" />
+          <Property Name="BookedNumberId" Type="int" />
+        </EntityType>
         <EntityType Name="CustomerSurvey">
           <Key>
             <PropertyRef Name="Id" />
@@ -1348,6 +1358,8 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="PluginCode" Type="nvarchar" MaxLength="50" />
           <Property Name="OfferType" Type="nvarchar" MaxLength="50" />
           <Property Name="NavigationKey" Type="nvarchar" MaxLength="50" />
+          <Property Name="PreRequisite" Type="nvarchar" MaxLength="50" />
+          <Property Name="GroupName" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="OneTimeRechargeByCardLog">
           <Key>
@@ -4009,6 +4021,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <EntitySet Name="CustomerPromoCodes" EntityType="Self.CustomerPromoCodes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomersAllowanceRequests" EntityType="Self.CustomersAllowanceRequests" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSearchedCountries" EntityType="Self.CustomerSearchedCountries" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomersOffers" EntityType="Self.CustomersOffers" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSurvey" EntityType="Self.CustomerSurvey" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerVATDetails" EntityType="Self.CustomerVATDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CVMPromo" EntityType="Self.CVMPromo" Schema="dbo" store:Type="Tables" />
@@ -5440,7 +5453,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="AllowanceRequestTypes" EntitySet="AllowanceRequestTypes" />
             <End Role="CustomersAllowanceRequests" EntitySet="CustomersAllowanceRequests" />
           </AssociationSet>
-          <EntitySet Name="OffersDetail" EntityType="WSCModel.OffersDetail" />
           <EntitySet Name="AgeRangeLookup" EntityType="WSCModel.AgeRangeLookup" />
           <EntitySet Name="CustomerAgeRange" EntityType="WSCModel.CustomerAgeRange" />
           <AssociationSet Name="FK_CustomerAgeRange_AgeRangeLookup" Association="WSCModel.FK_CustomerAgeRange_AgeRangeLookup">
@@ -5459,6 +5471,8 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="PromoCode" EntitySet="PromoCode" />
           </AssociationSet>
+          <EntitySet Name="CustomersOffers" EntityType="WSCModel.CustomersOffers" />
+          <EntitySet Name="OffersDetail" EntityType="WSCModel.OffersDetail" />
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -9522,16 +9536,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityType Name="OffersDetail">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="PromotionId" Type="Int32" Nullable="false" />
-          <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="OfferType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="NavigationKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-        </EntityType>
         <EntityType Name="AgeRangeLookup">
           <Key>
             <PropertyRef Name="Id" />
@@ -9604,6 +9608,28 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="CustomersOffers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegId" Type="Int32" Nullable="false" />
+          <Property Name="PromotionId" Type="Int32" />
+          <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BookedNumberId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="OffersDetail">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PromotionId" Type="Int32" Nullable="false" />
+          <Property Name="PluginCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OfferType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NavigationKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PreRequisite" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -12231,17 +12257,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OffersDetail">
-            <EntityTypeMapping TypeName="WSCModel.OffersDetail">
-              <MappingFragment StoreEntitySet="OffersDetail">
-                <ScalarProperty Name="NavigationKey" ColumnName="NavigationKey" />
-                <ScalarProperty Name="OfferType" ColumnName="OfferType" />
-                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
-                <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="AgeRangeLookup">
             <EntityTypeMapping TypeName="WSCModel.AgeRangeLookup">
               <MappingFragment StoreEntitySet="AgeRangeLookup">
@@ -12260,6 +12275,30 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
                 <ScalarProperty Name="SubRegId" ColumnName="SubRegId" />
                 <ScalarProperty Name="AgeRangeId" ColumnName="AgeRangeId" />
                 <ScalarProperty Name="MainRegId" ColumnName="MainRegId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomersOffers">
+            <EntityTypeMapping TypeName="WSCModel.CustomersOffers">
+              <MappingFragment StoreEntitySet="CustomersOffers">
+                <ScalarProperty Name="BookedNumberId" ColumnName="BookedNumberId" />
+                <ScalarProperty Name="GroupName" ColumnName="GroupName" />
+                <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OffersDetail">
+            <EntityTypeMapping TypeName="WSCModel.OffersDetail">
+              <MappingFragment StoreEntitySet="OffersDetail">
+                <ScalarProperty Name="GroupName" ColumnName="GroupName" />
+                <ScalarProperty Name="PreRequisite" ColumnName="PreRequisite" />
+                <ScalarProperty Name="NavigationKey" ColumnName="NavigationKey" />
+                <ScalarProperty Name="OfferType" ColumnName="OfferType" />
+                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
+                <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>

@@ -76,7 +76,43 @@ namespace LP.WSC.Micro.DataContract.MGM
         public string Value { set; get; }
 
         [DataMember]
-        public List<Services> EligibleServices { set; get; }
+        public List<availablePacks> EligibleServices { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class availablePacks : ReturnResponse
+    {
+        [DataMember]
+        public string ID { set; get; }
+        [DataMember]
+        public string Code { set; get; }
+        [DataMember]
+        public int SubscriptionId { set; get; }
+        [DataMember]
+        public List<Services> Services { set; get; }
+        [DataMember]
+        public string Validity { set; get; }
+        [DataMember]
+        public decimal Price { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public int packagestatus { set; get; }
+        [DataMember]
+        public bool PausedRenewal { set; get; }
+        [DataMember]
+        public string ChargingType { set; get; }
+        [DataMember]
+        public string PackageType { set; get; }
+        [DataMember]
+        public double ValidityInDays { set; get; }
+        [DataMember]
+        public string packCode { get; set; }
+        [DataMember]
+        public List<string> Countries { set; get; }
+        [DataMember]
+        public List<string> Zones { set; get; }
     }
 
     [Serializable]

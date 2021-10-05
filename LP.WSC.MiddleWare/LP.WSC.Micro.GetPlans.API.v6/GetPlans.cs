@@ -651,12 +651,19 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                 );
 
-                                if (subscriptionPlan.ServiceType == "DATA_SOCIAL".Replace('_', '-') && subscriptionPlan.SocialChannels != null)
+                                if (planType.Name == "DATA-SOCIAL" && subscription.SocialChannels != null)
                                 {
-                                    subscriptionPlan.SocialChannels = new SocialChannels();
+                                    subscriptionPlan.SocialChannels = new List<SocialChannels>();
+                                    foreach (var SocialChannel in subscription.SocialChannels)
+                                    {
+                                        var _SocialChannel = new SocialChannels();
+                                        _SocialChannel.Code = SocialChannel.Code;
+                                        _SocialChannel.IsLimited = SocialChannel.IsLimited;
+                                        subscriptionPlan.SocialChannels.Add(_SocialChannel);
 
-                                    subscriptionPlan.SocialChannels.Code = subscriptionPlan.SocialChannels.Code;
-                                    subscriptionPlan.SocialChannels.IsLimited = subscriptionPlan.SocialChannels.IsLimited;
+                                    }
+
+
 
 
                                 }
@@ -2051,7 +2058,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatus = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
                         contentSubscriptionStatus = client.GetContentSubscriptionStatus(MSISDN, LP.WSC.Core.POPlanServices.eServiceType.ANGHAMI, out resultCode);
-                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle/*, eServiceChargingType.StandaloneRenewable */} }, out resultCode);
+                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                         if (ListIDs.Contains((int)eServiceType.ANGHAMI))
                         {
                             AvailableAngamiService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.ANGHAMI }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
@@ -2144,9 +2151,12 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     else
                     {
-                        OffersDetail list = db.OffersDetail.FirstOrDefault(x => x.OfferType == "ESIM_DOUBLE_DATA");
-                        if (list != null)
+                        List<OffersDetail> list = db.OffersDetail.ToList();
+                        CustomersOffers ApplayedOffer = null;
+                        ApplayedOffer = db.CustomersOffers.FirstOrDefault(x => x.RegId == regId && x.BookedNumberId == null);
+                        if (ApplayedOffer != null)
                         {
+                            var Offerdetails = list.FirstOrDefault(x => x.PromotionId == ApplayedOffer.PromotionId);
                             Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
                             ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
                             if (simDetails != null && simDetails.IsESIM == true)
@@ -2157,7 +2167,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             {
                                 _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
                             }
-                            packagePriceTables = client.GetPackagePriceListV2(new ServiceRequest { ProductCode = productCode, Promotion = new PromotionRequest { PromotionId = list.PromotionId, PluginCode = list.PluginCode, PromotionDetails = _PromotionDetails }, IncludeOptionalServices = isIncludePromotion }, out resultCode);
+                            packagePriceTables = client.GetPackagePriceListV2(new ServiceRequest { ProductCode = productCode, Promotion = new PromotionRequest { PromotionId = Offerdetails.PromotionId, PluginCode = Offerdetails.PluginCode, PromotionDetails = _PromotionDetails }, IncludeOptionalServices = isIncludePromotion }, out resultCode);
                         }
                         else
                         {
@@ -3140,7 +3150,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             }
                             services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ChargingType);
                             services.TimeSegment = Service.TimeSegment.ToString();
-                            
+
 
                             pack.Services.Add(services);
                         }
