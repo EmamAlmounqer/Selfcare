@@ -136,7 +136,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                     }
                     //else if (!bool.Parse(ConfigurationManager.AppSettings["disableHippo"]))
                     //{
-                        if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                    if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
                     {
                         status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                     }
@@ -208,7 +208,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                     {
                         if (bool.Parse(ConfigurationManager.AppSettings["UseCheckInternalService"]))
                         {
-                          
+
 
                             var requestUrl = string.Format("{0}?email={1}", Internal_APIURl, email);
                             var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
@@ -280,7 +280,7 @@ namespace LP.WSC.Micro.CheckEmail.API
             RegexUtilities regUtil = new RegexUtilities();
 
             string email = null;
-
+            MSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
             if (!MSISDN.StartsWith(COUNTRY_CODE))
             {
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);

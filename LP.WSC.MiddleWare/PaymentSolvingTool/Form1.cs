@@ -133,8 +133,8 @@ namespace PaymentSolvingTool
                 ServicePayment SPayment = db.ServicePayment.FirstOrDefault(y => y.PaymentTransactionId == PaymentDetail.PaymentTransactionId);
                 if (!(PaymentDetail.NumberStatus == "Initial" ) && string.IsNullOrEmpty(PaymentDetail.Fixe))
                 {
-                    if (SPayment != null && (SPayment.IsConfirmed == null || SPayment.IsConfirmed == false) && SPayment.IsServiceDelivered == false)
-                    {
+                    //if (SPayment != null && (SPayment.IsConfirmed == null || SPayment.IsConfirmed == false) && SPayment.IsServiceDelivered == false)
+                    //{
                         //Refund tha Payment 
                         var PaymentRefund = paymentgateway.RefundPayment(SPayment.PaymentTransactionId ?? 0, PaymentDetail.Amount, "Duplicate payment", "SupportTool");
 
@@ -151,7 +151,7 @@ namespace PaymentSolvingTool
 
                         //-------------------------------
 
-                    }
+                    //}
                 }
 
 

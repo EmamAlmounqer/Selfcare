@@ -10,7 +10,7 @@ using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.PasswordManagement;
 using System.Configuration;
 using System.Runtime.Remoting.Messaging;
-
+using System.Text.RegularExpressions;
 
 namespace LP.WSC.Micro.PasswordManagement.API.V2
 {
@@ -187,6 +187,12 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
             }
             using (var db = new WSCEntities())
             {
+                
+                // Convert from Arabic Digit to English 
+                MSISDNOrEmail = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDNOrEmail);
+                code = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(code);
+                ///////////////////////////////////////////////////////////////////////////////////
+
                 if ((MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05") || MSISDNOrEmail.All(char.IsDigit)) && !MSISDNOrEmail.Contains('@'))
                 {
 
@@ -261,7 +267,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                             {
                                 HttpClientContext.Add("uniqueDeviceId", _MSISDNOrEmail);
 
-                                if ((verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1 ) || (AllowTestEnviromentRegisterationOTP && TestEnviromentRegisterationOTP == code))
+                                if ((verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1) || (AllowTestEnviromentRegisterationOTP && TestEnviromentRegisterationOTP == code))
                                 {
                                     if (CommonUtilites.ValidPassword(newPassword))
                                     {
@@ -427,10 +433,10 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     DeviceId = registrationTbl.DeviceId;
                 HttpClientContext.Add("uniqueDeviceId", Email);
                 HttpClientContext.Add("BookedNumber", BookedNumber);
-               
-               
-                
-               
+
+
+
+
                 return (new ValidationMsg())[ResponseCode.Success].Result;
             }
         }
@@ -678,7 +684,11 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                 string _MSISDNOrEmail;
                 using (WSCEntities db = new WSCEntities())
                 {
-                    if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05") || MSISDNOrEmail.StartsWith("+966") || MSISDNOrEmail.StartsWith("57") || MSISDNOrEmail.All(char.IsDigit))
+                    // Convert from Arabic Digit to English 
+                    MSISDNOrEmail = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDNOrEmail);
+                    ///////////////////////////////////////////////////////////////////////////////////
+
+                    if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05") || MSISDNOrEmail.StartsWith("+966") || MSISDNOrEmail.StartsWith("57") || MSISDNOrEmail.All(char.IsDigit) && !MSISDNOrEmail.Contains('@'))
                     {
 
                         if (!MSISDNOrEmail.StartsWith(COUNTRY_CODE))
@@ -731,10 +741,10 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                         db.SaveChanges();
                     }
 
-                    if (IsEmail )
+                    if (IsEmail)
                     {
                         int responseCode;
-                        SendCodeToEmail(user.Email, verficationCode, PrimaryNumber.BookedNumber, out  responseCode);
+                        SendCodeToEmail(user.Email, verficationCode, PrimaryNumber.BookedNumber, out responseCode);
                     }
                     else
                     {
@@ -744,7 +754,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
 
                         HttpClientContext.Add("App_Lang", (string)HttpClientContext.Get("Lang"));
                     }
-                   
+
 
                     return (new ValidationMsg())[ResponseCode.Success].Result;
 
@@ -760,7 +770,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
             }
         }
 
-       
+
     }
 }
 

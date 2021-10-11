@@ -22,6 +22,7 @@ using RestSharp;
 using Newtonsoft.Json;
 using LP.WSC.Core.NotificationIntegration;
 using System.Threading.Tasks;
+using System.Text.RegularExpressions;
 
 namespace LP.WSC.Micro.Login.API
 {
@@ -1806,6 +1807,12 @@ namespace LP.WSC.Micro.Login.API
 
         public string GetEmailByMSISD(string MSISDN)
         {
+
+
+            // Convert from Arabic Digit to English 
+            MSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
+            ///////////////////////////////////////////////////////////////////////////////////
+
             if (!MSISDN.StartsWith(COUNTRY_CODE))
             {
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
@@ -1826,6 +1833,7 @@ namespace LP.WSC.Micro.Login.API
 
         internal LoginData LoginByOTP(string MSISDN, string Email, string OTP, string Lang, bool SkipPassword = false, bool isSocial = false)
         {
+            OTP = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(OTP);
             string parentNumber = null;
             UserProfileData userdata = new UserProfileData();
             LoginData logindata = new LoginData();

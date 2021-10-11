@@ -363,6 +363,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 //----------------------------------------------------------------------------
                 try
                 {
+                    CVV = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(CVV);
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
                     Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
                     if (number != null)
@@ -1246,6 +1247,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             RegisterCreditCardWithVerificationResults CreditCard = new RegisterCreditCardWithVerificationResults();
             using (WSCEntities db = new WSCEntities())
             {
+                CVV = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(CVV);
                 if (BlockPaymentAfterDelivery)
                 {
                     bool IsTripCompleted = false;
@@ -2013,7 +2015,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     }
                     else
                     {
-
+                        CVV = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(CVV);
+                        MSISDN= LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
                         numberDetails = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
                         if (numberDetails.RegId != regId)
                         {
@@ -2941,6 +2944,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 //----------------------------------------------------------------------------
                 try
                 {
+                    CVV = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(CVV);
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
                     Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
                     if (number != null)

@@ -31,6 +31,16 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
             VerificationResult verificationResult = new VerificationResult();
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
+                // Convert from Arabic Digit to English 
+
+                request.TransferTo = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(request.TransferTo);
+
+                ///////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
                 string verficationCode = string.Empty;
                 CustomerData customerDataDetails;
                 AccountData accountData = null;
@@ -53,9 +63,35 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                 int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 if (string.IsNullOrWhiteSpace(currentCustomerMSISDN))
                 {
+                    // Convert from Arabic Digit to English 
+                    currentCustomerMSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(currentCustomerMSISDN);
+                    ///////////////////////////////////////////////////////////////////////////////////
                     HttpClientContext.Add("ResponseCode", "9");
                     using (WSCEntities db = new WSCEntities())
                     {
+                        // Convert from Arabic Digit to English 
+                        if (!Regex.IsMatch(currentCustomerMSISDN, "^[a-zA-Z0-9]*$"))
+                        {
+
+
+                            string EnglishNumbers = "";
+
+                            for (int i = 0; i < currentCustomerMSISDN.Length; i++)
+                            {
+                                if (Char.IsDigit(currentCustomerMSISDN[i]))
+                                {
+                                    EnglishNumbers += char.GetNumericValue(currentCustomerMSISDN, i);
+                                }
+                                else
+                                {
+                                    EnglishNumbers += currentCustomerMSISDN[i].ToString();
+                                }
+                            }
+                            currentCustomerMSISDN = EnglishNumbers;
+
+
+                        }
+                        ///////////////////////////////////////////////////////////////////////////////////
                         if (!request.TransferFrom.StartsWith(COUNTRY_CODE))
                         {
                             request.TransferFrom = CommonUtilites.AddCountryCodeToMSISDN(request.TransferFrom);
@@ -77,6 +113,8 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                 request.TransferTo = request.TransferTo.Replace(" ", string.Empty);
                 int AmountRiyal = Convert.ToInt32(request.Amount);
                 //format the number of the transfer to
+
+
                 if (!request.TransferTo.StartsWith(COUNTRY_CODE))
                 {
                     request.TransferTo = CommonUtilites.AddCountryCodeToMSISDN(request.TransferTo);
@@ -293,6 +331,11 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
             {
                 using (WSCEntities db = new WSCEntities())
                 {
+                    // Convert from Arabic Digit to English 
+                    request.TransferTo = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(request.TransferTo);
+                    request.VerificationCode = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(request.VerificationCode);
+                    request.TransferFrom = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(request.TransferFrom);
+                    ///////////////////////////////////////////////////////////////////////////////////
 
                     Registration UserReg = db.Registration.FirstOrDefault(x => x.ID == regId);
                     if (UserReg == null)
@@ -445,6 +488,12 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
             HttpClientContext.Add("ResponseCode", "9");
             using (WSCEntities db = new WSCEntities())
             {
+                // Convert from Arabic Digit to English 
+                senderMSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(senderMSISDN);
+                destinationMSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(destinationMSISDN);
+                ///////////////////////////////////////////////////////////////////////////////////
+
+
                 if (!senderMSISDN.StartsWith(COUNTRY_CODE))
                 {
                     senderMSISDN = CommonUtilites.AddCountryCodeToMSISDN(senderMSISDN);
@@ -570,7 +619,11 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
             }
             using (WSCEntities db = new WSCEntities())
             {
-
+                // Convert from Arabic Digit to English 
+                senderMSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(senderMSISDN);
+                destinationMSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(destinationMSISDN);
+                OTP = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(OTP);
+                ///////////////////////////////////////////////////////////////////////////////////
                 Registration UserReg = db.Registration.FirstOrDefault(x => x.ID == regId);
                 if (UserReg == null)
                 {
@@ -692,6 +745,9 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
             int clientResult;
             using (IntCreditTransferService.ICTClient client = new IntCreditTransferService.ICTClient())
             {
+                // Convert from Arabic Digit to English 
+                MSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
+                ///////////////////////////////////////////////////////////////////////////////////
                 clientResult = client.GetDenominations(MSISDN, out products);
                 if (clientResult == 0 && products != null)
                 {

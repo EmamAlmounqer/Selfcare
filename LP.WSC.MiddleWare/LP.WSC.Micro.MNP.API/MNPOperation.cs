@@ -16,6 +16,7 @@ using LP.WSC.Core.POPlanServices;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Core;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using System.Text.RegularExpressions;
 
 namespace LP.WSC.Micro.MNP.API
 {
@@ -36,6 +37,10 @@ namespace LP.WSC.Micro.MNP.API
             MNPResponse MNPResult = new MNPResponse();
             CustomerData customerDataDetails;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            // Convert from Arabic Digit to English 
+            MSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
+
+            ///////////////////////////////////////////////////////////////////////////////////
             if ((MSISDN.StartsWith(COUNTRY_CODE) && MSISDN.Length == 12) || (MSISDN.StartsWith("05") && MSISDN.Length == 10))
             {
                 if (!MSISDN.StartsWith(COUNTRY_CODE))
@@ -47,7 +52,7 @@ namespace LP.WSC.Micro.MNP.API
                 {
                     //-----------Check if There is Any Pending Numbes ---------------------------------------------------------------------
                     Booked_Numbers CustomerNumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == (int)ReservationType.initial));
-                    if(CustomerNumbers!=null)
+                    if (CustomerNumbers != null)
                     {
                         MNPResult.Response = (new ValidationMsg())[ResponseCode.youhavependingreservations].Result;
                         return MNPResult;
@@ -207,6 +212,11 @@ namespace LP.WSC.Micro.MNP.API
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
+                // Convert from Arabic Digit to English 
+                MNPNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MNPNumber);
+                ContactNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(ContactNumber);
+                OTP = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(OTP);
+                ///////////////////////////////////////////////////////////////////////////////////
                 if ((MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12) || (MNPNumber.StartsWith("05") && MNPNumber.Length == 10))
                 {
                     if (!MNPNumber.StartsWith(COUNTRY_CODE))
@@ -267,7 +277,7 @@ namespace LP.WSC.Micro.MNP.API
                                         UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
                                         db.SaveChanges();
                                     }
-                                    
+
                                 }
                                 List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == regId).ToList();
                                 if (Customeroffer != null && Customeroffer.Count > 0)
@@ -337,6 +347,11 @@ namespace LP.WSC.Micro.MNP.API
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             if (regId != 0)
             {
+                // Convert from Arabic Digit to English 
+                MNPNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MNPNumber);
+                ContactNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(ContactNumber);
+                OTP = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(OTP);
+                ///////////////////////////////////////////////////////////////////////////////////
                 if ((MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12) || (MNPNumber.StartsWith("05") && MNPNumber.Length == 10))
                 {
                     if (!MNPNumber.StartsWith(COUNTRY_CODE))

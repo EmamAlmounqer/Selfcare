@@ -230,6 +230,10 @@ namespace LP.WSC.Micro.GetPlans.API
                 Email = ClientContext.Instance["Email"];
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
+            else if(ClientContext.Instance != null)
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
             Response.AvailablePlansWithPackagesPricing = getPlansObj.GetAvailablePlansByProductCodeAsync(productCodes, includeVanityPlan, regId, serviceTypes, MSISDN, isIncludePromotion, out responseCode);

@@ -10,7 +10,7 @@ using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.PasswordManagement;
 using System.Configuration;
 using System.Runtime.Remoting.Messaging;
-
+using System.Text.RegularExpressions;
 
 namespace LP.WSC.Micro.PasswordManagement.API
 {
@@ -187,6 +187,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                 Registration registration = db.Registration.FirstOrDefault(p => p.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase));
                 if (registration != null)
                 {
+                    code = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(code);
                     if (string.IsNullOrWhiteSpace(code))
                     {
                         if (ClientContext.Instance["Email"] == email)
@@ -406,42 +407,48 @@ namespace LP.WSC.Micro.PasswordManagement.API
             //}
             //else
             //{
-                string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
-                using (var db = new WSCEntities())
+            string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
+            using (var db = new WSCEntities())
+            {
+                // Convert from Arabic Digit to English 
+                code = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(code);
+                MSISDNOrEmail = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDNOrEmail);
+                ///////////////////////////////////////////////////////////////////////////////////
+
+
+                if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05") || MSISDNOrEmail.StartsWith("57") || MSISDNOrEmail.StartsWith("+966") || MSISDNOrEmail.All(char.IsDigit) && !MSISDNOrEmail.Contains('@'))
                 {
-                    if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05") || MSISDNOrEmail.StartsWith("57") ||  MSISDNOrEmail.StartsWith("+966") || MSISDNOrEmail.All(char.IsDigit))
+
+                    if (!MSISDNOrEmail.StartsWith(COUNTRY_CODE))
+                    {
+                        MSISDNOrEmail = CommonUtilites.AddCountryCodeToMSISDN(MSISDNOrEmail);
+                    }
+                    Booked_Numbers MSISDNEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDNOrEmail && x.BookingStatus == 1 && x.ReservationStatus == 3);
+                    if (MSISDNEmail == null)
                     {
 
-                        if (!MSISDNOrEmail.StartsWith(COUNTRY_CODE))
+                        VerificationOTP ValidateOTP = db.VerificationOTP.FirstOrDefault(x => x.MSISDN == MSISDNOrEmail && x.Code == code);
+                        if (ValidateOTP != null || (AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
                         {
-                            MSISDNOrEmail = CommonUtilites.AddCountryCodeToMSISDN(MSISDNOrEmail);
-                        }
-                        Booked_Numbers MSISDNEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDNOrEmail && x.BookingStatus == 1 && x.ReservationStatus == 3);
-                        if (MSISDNEmail == null)
-                        {
-                            
-                            VerificationOTP ValidateOTP = db.VerificationOTP.FirstOrDefault(x => x.MSISDN == MSISDNOrEmail &&  x.Code==code);
-                            if (ValidateOTP!=null || (AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
+                            if ((ValidateOTP.ExpiryDate > DateTime.Now && ValidateOTP.Status == 1) || (AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
                             {
-                                if((ValidateOTP.ExpiryDate>DateTime.Now && ValidateOTP.Status==1) ||( AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
-                                {
-                                    HttpClientContext.Add("ResponseCode", "8");
-                                    return (new ValidationMsg())[ResponseCode.Success].Result;
-                                }
-                                else
-                                {
-                                    return (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
-                                }
-                                
+                                HttpClientContext.Add("ResponseCode", "8");
+                                return (new ValidationMsg())[ResponseCode.Success].Result;
                             }
-                            else { return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result; }
+                            else
+                            {
+                                return (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                            }
 
                         }
-                        email = MSISDNEmail.Email;
-                    }
-                    else { email = MSISDNOrEmail; }
+                        else { return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result; }
 
+                    }
+                    email = MSISDNEmail.Email;
                 }
+                else { email = MSISDNOrEmail; }
+
+            }
 
             //}
 
@@ -454,7 +461,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                 var verficationTbl = db.Verification.OrderByDescending(z => z.CodeDateTime).FirstOrDefault(x => x.Registration.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && x.Code == code);
                 if (verficationTbl != null)
                 {
-                    if (verficationTbl.Code == code|| (AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
+                    if (verficationTbl.Code == code || (AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
                     {
                         if ((verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1) || (AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
                         {
@@ -676,6 +683,12 @@ namespace LP.WSC.Micro.PasswordManagement.API
                 int regId;
                 string verficationCode = string.Empty;
                 ResponseResult Response = new ResponseResult();
+
+                // Convert from Arabic Digit to English 
+                MSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
+                ///////////////////////////////////////////////////////////////////////////////////
+
+
                 var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus == 3);
                 var user = db.Registration.FirstOrDefault(y => y.ID == user1.RegId);
                 regId = user.ID;

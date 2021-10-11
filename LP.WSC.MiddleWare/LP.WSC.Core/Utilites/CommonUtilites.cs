@@ -664,7 +664,35 @@ namespace LP.WSC.Core.Utilites
 
             return ExpiryPeriod;
         }
+
         #endregion
+
+        public static string ArabicConverter(string Digits)
+        {
+            if (!Regex.IsMatch(Digits, "^[a-zA-Z0-9]*$"))
+            {
+                string EnglishNumbers = "";
+
+                for (int i = 0; i < Digits.Length; i++)
+                {
+                    if (Char.IsDigit(Digits[i]))
+                    {
+                        EnglishNumbers += char.GetNumericValue(Digits, i);
+                    }
+                    else
+                    {
+                        EnglishNumbers += Digits[i].ToString();
+                    }
+                }
+                return EnglishNumbers;
+
+
+            }
+            else
+                return Digits;
+
+        }
+
 
         public static bool ValidPassword(string password)
         {

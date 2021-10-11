@@ -13,6 +13,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using System.Configuration;
 using LP.WSC.Core.POPlanServices;
+using System.Text.RegularExpressions;
 
 namespace LP.WSC.Micro.MNP.V2.API
 {
@@ -157,7 +158,11 @@ namespace LP.WSC.Micro.MNP.V2.API
                     contactNumber = ContactNumber.Replace(" ", string.Empty);
                 }
 
-
+                // Convert from Arabic Digit to English 
+                MNPNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MNPNumber);
+                ContactNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(ContactNumber);
+                OTP = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(OTP);
+                ///////////////////////////////////////////////////////////////////////////////////
                 if ((MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12) || (MNPNumber.StartsWith("05") && MNPNumber.Length == 10))
                 {
                     if (!MNPNumber.StartsWith(COUNTRY_CODE))

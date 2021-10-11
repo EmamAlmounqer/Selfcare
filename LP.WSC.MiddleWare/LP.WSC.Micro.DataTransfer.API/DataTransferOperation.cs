@@ -43,6 +43,9 @@ namespace LP.WSC.Micro.DataTransfer.API
                 Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Response;
             }
+            // Convert from Arabic Digit to English 
+            MSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
+            ///////////////////////////////////////////////////////////////////////////////////
             if (!string.IsNullOrEmpty(MSISDN))
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
             else
@@ -112,6 +115,9 @@ namespace LP.WSC.Micro.DataTransfer.API
                 Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Response;
             }
+            // Convert from Arabic Digit to English 
+            MSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
+            ///////////////////////////////////////////////////////////////////////////////////
             if (!string.IsNullOrEmpty(MSISDN))
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
             else
@@ -127,6 +133,7 @@ namespace LP.WSC.Micro.DataTransfer.API
                 var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 if (bookedNumber != null)
                 {
+
                     POPlanServices client = new POPlanServices();
                     List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> ListOfDenominiationHistorys = client.GetPlanTransferDenominiationHistorys(MSISDN, eServiceType.DATA, null, null, out resultCode);
                     if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
@@ -182,6 +189,9 @@ namespace LP.WSC.Micro.DataTransfer.API
                 NobillCommunicator.VMNobillAPIs.CustomerData customerDataDetails;
 
                 MSISDN = MSISDN.Replace(" ", string.Empty);
+                // Convert from Arabic Digit to English 
+                MSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
+                ///////////////////////////////////////////////////////////////////////////////////
                 if (!MSISDN.StartsWith(COUNTRY_CODE))
                 {
                     MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
@@ -198,7 +208,7 @@ namespace LP.WSC.Micro.DataTransfer.API
                 {
                     Response.IsValidForDataTransfer = true;
                 }
-             
+
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
             }
@@ -220,6 +230,10 @@ namespace LP.WSC.Micro.DataTransfer.API
                 Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Response;
             }
+            // Convert from Arabic Digit to English 
+            MSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDN);
+            DestinationMSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(DestinationMSISDN);
+            ///////////////////////////////////////////////////////////////////////////////////
             if (!string.IsNullOrEmpty(MSISDN))
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
             else

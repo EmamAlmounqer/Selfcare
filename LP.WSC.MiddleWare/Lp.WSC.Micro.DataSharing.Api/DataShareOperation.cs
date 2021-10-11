@@ -87,6 +87,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
 
 
                 //---------------------Geting data from Po System ----------------------------------------------------------
+                List<CustomerAgeRange> customerAgeRange = db.CustomerAgeRange.Where(x => x.MainRegId == registration.ID).ToList();
                 List<string> ListOfCustomerNumbers = numbersWitheAcces.Select(x => x.BookedNumber).ToList();
                 PlanSharingSummaryDetailsWithEligibility POSummary = new PlanSharingSummaryDetailsWithEligibility();
                 POPlanServices client = new POPlanServices();
@@ -133,7 +134,17 @@ namespace Lp.WSC.Micro.DataSharing.Api
                             inActive.Relation = relation;
                             inActive.Type = eServiceType.DATA.ToString();
                             inActive.AvatarName = NumberDetails.Avatar;
-                            if (AccessDetails != null)
+                            if (customerAgeRange.Count > 0)
+                            {
+                                var _customerAgeRange = customerAgeRange.FirstOrDefault(x => x.BookedNumberId == NumberDetails.ID);
+                                if (_customerAgeRange != null)
+                                    inActive.Name = _customerAgeRange.TagName;
+                                else if (AccessDetails != null)
+                                    inActive.Name = AccessDetails.TagName;
+                                else
+                                    inActive.Name = NumberDetails.TagName;
+                            }
+                            else if (AccessDetails != null)
                                 inActive.Name = AccessDetails.TagName;
                             else
                                 inActive.Name = NumberDetails.TagName;
@@ -227,7 +238,17 @@ namespace Lp.WSC.Micro.DataSharing.Api
 
                             Active.AvatarName = NumberDetails.Avatar;
                             Active.MSISDN = NumberDetails.BookedNumber;
-                            if (AccessDetails != null)
+                            if (customerAgeRange.Count > 0)
+                            {
+                                var _customerAgeRange = customerAgeRange.FirstOrDefault(x => x.BookedNumberId == NumberDetails.ID);
+                                if (_customerAgeRange != null)
+                                    Active.Name = _customerAgeRange.TagName;
+                                else if (AccessDetails != null)
+                                    Active.Name = AccessDetails.TagName;
+                                else
+                                    Active.Name = NumberDetails.TagName;
+                            }
+                            else if (AccessDetails != null)
                                 Active.Name = AccessDetails.TagName;
                             else
                                 Active.Name = NumberDetails.TagName;
@@ -535,7 +556,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
 
 
             ///-------------------------------------------------------------------///
-             WSCEntities db = new WSCEntities();
+            WSCEntities db = new WSCEntities();
             List<int> BookedNumberIds = new List<int>();
             foreach (var planShareDetail in planShareDetails)
             {
@@ -547,7 +568,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
                 requests.Add(request);
 
                 var GetBookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == planShareDetail.MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                if(GetBookedNumberDetails!=null)
+                if (GetBookedNumberDetails != null)
                 {
                     BookedNumberIds.Add(GetBookedNumberDetails.ID);
                 }
@@ -560,7 +581,7 @@ namespace Lp.WSC.Micro.DataSharing.Api
 
 
                 List<CustomersAllowanceRequests> AllowanceRequestDetails = db.CustomersAllowanceRequests.Where(x => BookedNumberIds.Contains(x.BookedNumberId ?? 0) && x.Regid == regId).ToList();
-                if(AllowanceRequestDetails!=null && AllowanceRequestDetails.Count>0  )
+                if (AllowanceRequestDetails != null && AllowanceRequestDetails.Count > 0)
                 {
                     db.CustomersAllowanceRequests.RemoveRange(AllowanceRequestDetails);
                     db.SaveChanges();
