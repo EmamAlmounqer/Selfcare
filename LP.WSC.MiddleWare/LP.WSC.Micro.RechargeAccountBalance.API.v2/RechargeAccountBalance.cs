@@ -80,7 +80,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Automatic_Recharge_From_Card);
                     }
 
-                    if (amount > 0)
+                    if (amount >= 0.1m)
                     {
                         if (amount >= _maximumAmountAllowedForOfflinePayment)
                         {
@@ -819,7 +819,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         responseCode = 30;
                         return paymentonetimeresults;
                     }
-                    if (amount > 0)
+                    if (amount >= 0.1m)
                     {
                         int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NumberDetails == 0)
@@ -1713,7 +1713,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 //    responseCode = 30;
                 //    return paymentonetimeresults;
                 //}
-                if (amount > 0)
+                if (amount >= 0.1m)
                 {
                     int Code = CreditManagementAPIs.GetAccountData(MSISDN, out accountDetails);
                     if (Code == CreditManagementAPIs.NobillSuccessCode)
