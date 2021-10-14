@@ -153,7 +153,7 @@ namespace LP.WSC.Micro.Offers.Api
 
 
 
-                                if (promotionBenefit != null && promotionBenefit.IsApplicable==true)
+                                if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
                                 {
 
                                     Response.Offers = new List<Offer>()
@@ -169,6 +169,11 @@ namespace LP.WSC.Micro.Offers.Api
                                     IsApplied=_IsApplied,//SimType?.IsESIM ?? false,
                                     IsEligible=promotionBenefit.IsAllowed,
                                     IsOfferRemovable=true,
+                                    GroupName=OffersList.Select(x=>x.GroupName).FirstOrDefault(),
+                                    PromoCode="GHGHHG",
+                                    IsAdvertising=true,
+                                    PromotionDuration=90,
+
 
 
                                 }
@@ -192,7 +197,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
                                     promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PromotionId, OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PluginCode, MSISDN, serviceIds, promotionDetails);
                                 }
-                                if (promotionBenefit != null && promotionBenefit.IsApplicable==true)
+                                if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
                                 {
 
                                     Response.Offers = new List<Offer>()
@@ -207,7 +212,11 @@ namespace LP.WSC.Micro.Offers.Api
                                     Value=0,//promotionBenefit.FreePlan.Value,
                                     IsApplied=_IsApplied,//promotionBenefit.IsApplicable,
                                     IsEligible=promotionBenefit.IsAllowed,
-                                    IsOfferRemovable=true
+                                    IsOfferRemovable=true,
+                                    GroupName=OffersList.Select(x=>x.GroupName).FirstOrDefault(),
+                                    PromoCode="GHGHHG",
+                                    IsAdvertising=true,
+                                    PromotionDuration=90,
 
                                 }
                             };
@@ -227,7 +236,12 @@ namespace LP.WSC.Micro.Offers.Api
                                         Value = 0,
                                         IsApplied = _IsApplied,//SimType?.IsESIM ?? false,
                                         IsEligible = false,
-                                        IsOfferRemovable=true
+                                        IsOfferRemovable=true,
+                                        GroupName=OffersList.Select(x=>x.GroupName).FirstOrDefault(),
+                                        PromoCode="GHGHHG",
+                                        IsAdvertising=true,
+                                        PromotionDuration=90,
+
 
                                     }
                                 };
@@ -244,7 +258,7 @@ namespace LP.WSC.Micro.Offers.Api
                                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
                                         promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PromotionId, OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PluginCode, MSISDN, serviceIds, promotionDetails);
                                     }
-                                    if (promotionBenefit != null && promotionBenefit.IsApplicable==true)
+                                    if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
                                     {
 
                                         Response.Offers = new List<Offer>()
@@ -259,7 +273,11 @@ namespace LP.WSC.Micro.Offers.Api
                                     Value=0,//promotionBenefit.FreePlan.Value,
                                     IsApplied=promotionBenefit.IsApplicable,
                                     IsEligible=promotionBenefit.IsAllowed,
-                                     IsOfferRemovable=true
+                                     IsOfferRemovable=true,
+                                     GroupName=OffersList.Select(x=>x.GroupName).FirstOrDefault(),
+                                    PromoCode="GHGHHG",
+                                    IsAdvertising=true,
+                                    PromotionDuration=90,
 
                                 }
                             };
@@ -279,7 +297,11 @@ namespace LP.WSC.Micro.Offers.Api
                                     Value=0,
                                     IsApplied=SimType?.IsESIM??false,
                                     IsEligible=false,
-                                     IsOfferRemovable=true
+                                     IsOfferRemovable=true,
+                                       GroupName=OffersList.Select(x=>x.GroupName).FirstOrDefault(),
+                                    PromoCode="GHGHHG",
+                                    IsAdvertising=true,
+                                    PromotionDuration=90,
 
                                 }
                             };
@@ -325,6 +347,7 @@ namespace LP.WSC.Micro.Offers.Api
                             else
                             {
                                 _IsApplied = false;
+
                             }
 
                             if (MSISDN != null)
@@ -352,7 +375,7 @@ namespace LP.WSC.Micro.Offers.Api
 
                             //oPromotionDetails.PromotionBenefit.FreePlan.Unit
 
-                            if (oPromotionDetails != null && (oPromotionDetails.IsApplicable==true|| MSISDN==null) )
+                            if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || MSISDN == null))
                             {
                                 Offer oNewOffer = new Offer();
                                 oNewOffer.PromotionId = Offer.PromotionId.ToString() + '_' + Offer.PluginCode;
@@ -365,16 +388,18 @@ namespace LP.WSC.Micro.Offers.Api
                                     oNewOffer.Name = oPromotionDetails.Name;
                                 }
 
-                                oNewOffer.Unit = "";//oPromotionDetails.FreePlan.Unit;
-                                oNewOffer.Value = 0;//oPromotionDetails.FreePlan.Value;
+                                oNewOffer.Unit = "";
+                                oNewOffer.Value = 0;
                                 oNewOffer.NavigationKey = "";
                                 oNewOffer.IsApplied = _IsApplied;
-
-
 
                                 oNewOffer.IsEligible = true;
                                 oNewOffer.OfferType = Offer.OfferType;
                                 oNewOffer.IsOfferRemovable = false;
+                                oNewOffer.GroupName = Offer.GroupName;
+                                oNewOffer.PromoCode = "GHGHHG";
+                                oNewOffer.IsAdvertising = true;
+                                oNewOffer.PromotionDuration = 90;
 
                                 if (ApplayedOffer == null && Offer.OfferType == "UNLIMITED_MINUTES")
                                     oNewOffer.IsApplied = true;
@@ -641,12 +666,17 @@ namespace LP.WSC.Micro.Offers.Api
                         Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == nRegID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                         if (oBooked_Numbers != null)
                         {
+                            CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == nRegID && x.BookedNumberId == oBooked_Numbers.ID);
                             ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == oBooked_Numbers.ID && x.RegID == nRegID && x.IsValid == true);
                             if (oESimDetails != null)
                             {
                                 if (oESimDetails.IsESIM == true)
                                 {
                                     oESimDetails.IsValid = false;
+                                    if (OffersDetails != null && OffersDetails.PromotionId == 24)
+                                    {
+                                        db.CustomersOffers.Remove(OffersDetails);
+                                    }
                                     db.SaveChanges();
                                 }
                                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -665,12 +695,21 @@ namespace LP.WSC.Micro.Offers.Api
                     }
                     else
                     {
+                        CustomersOffers OffersDetails = new CustomersOffers();
                         ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == nRegID && x.IsValid == true);
+                        if (oESimDetails != null)
+                            OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == nRegID && (x.BookedNumberId == null || x.BookedNumberId == oESimDetails.BookedNumberID));
+
                         if (oESimDetails != null)
                         {
                             if (oESimDetails.IsESIM == true)
                             {
                                 oESimDetails.IsValid = false;
+                                if (OffersDetails != null && OffersDetails.PromotionId == 24)
+                                {
+                                    db.CustomersOffers.Remove(OffersDetails);
+                                }
+
                                 db.SaveChanges();
                             }
 

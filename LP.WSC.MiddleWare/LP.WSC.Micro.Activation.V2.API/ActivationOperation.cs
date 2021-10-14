@@ -1767,7 +1767,7 @@ namespace LP.WSC.Micro.Activation.V2.API
                                 }
                         }
                         user = db.Registration.Include("CustomerEligibililty").FirstOrDefault(p => p.ID == regId && p.IsActive);
-                        Booked_Numbers userbookedNumber = user.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == 1));
+                        Booked_Numbers userbookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == user.ID && ((x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0) || x.ReservationStatus == 1));
                         var ifUserHadServicePaymentId = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId /*&& x.ServicePaymentId != null*/);
                         if (ifUserHadServicePaymentId != null && ifUserHadServicePaymentId.ServicePaymentId != null)
                         {

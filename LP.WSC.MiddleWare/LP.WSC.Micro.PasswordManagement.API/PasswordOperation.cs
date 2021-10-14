@@ -187,7 +187,8 @@ namespace LP.WSC.Micro.PasswordManagement.API
                 Registration registration = db.Registration.FirstOrDefault(p => p.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase));
                 if (registration != null)
                 {
-                    code = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(code);
+                    if (code != null)
+                        code = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(code);
                     if (string.IsNullOrWhiteSpace(code))
                     {
                         if (ClientContext.Instance["Email"] == email)

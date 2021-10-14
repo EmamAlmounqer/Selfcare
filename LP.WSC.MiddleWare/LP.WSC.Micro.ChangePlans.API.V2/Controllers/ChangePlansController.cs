@@ -41,7 +41,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                         boolResult = subscribePlansOperation.ChangePlan(MSISDN, newID, PromotionCodes);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "ChangePlan");
-                        boolResult.Response.Code = 8;
+                        //boolResult.Response.Code = 8;
                         // return boolResult;
                     }
 

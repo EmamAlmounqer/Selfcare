@@ -366,7 +366,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                 }
                             }
 
-                            if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || MSISDN == null))
+                            if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true  || MSISDN == null))
                             {
                                 FamilyOffer oNewFamilyOffer = new FamilyOffer();
                                 oNewFamilyOffer.PromotionId = Offer.PromotionId.ToString() + '_' + Offer.PluginCode;
@@ -454,10 +454,16 @@ namespace LP.WSC.Micro.FamilyOffers
                         {
                             if (oCustomerAgeRange.Booked_Numbers != null && oCustomerAgeRange.Booked_Numbers.BookingStatus != 1)
                             {
+                                CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId && x.BookedNumberId == oCustomerAgeRange.Booked_Numbers.ID);
                                 ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.BookedNumberID == oCustomerAgeRange.Booked_Numbers.ID);
                                 if (oESimDetails != null)
                                 {
                                     oESimDetails.IsValid = false;
+                                    if (OffersDetails != null && OffersDetails.PromotionId == 24)
+                                    {
+                                        db.CustomersOffers.Remove(OffersDetails);
+                                    }
+
                                     db.SaveChanges();
                                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                     return Response;
@@ -470,10 +476,15 @@ namespace LP.WSC.Micro.FamilyOffers
                             }
                             else
                             {
+                                CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId && x.BookedNumberId == null);
                                 ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == null && x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.IsESIM == true);
                                 if (oESimDetails != null)
                                 {
                                     oESimDetails.IsValid = false;
+                                    if (OffersDetails != null && OffersDetails.PromotionId == 24)
+                                    {
+                                        db.CustomersOffers.Remove(OffersDetails);
+                                    }
                                     db.SaveChanges();
                                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                     return Response;

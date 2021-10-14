@@ -187,10 +187,11 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
             }
             using (var db = new WSCEntities())
             {
-                
+
                 // Convert from Arabic Digit to English 
                 MSISDNOrEmail = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MSISDNOrEmail);
-                code = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(code);
+                if (code != null)
+                    code = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(code);
                 ///////////////////////////////////////////////////////////////////////////////////
 
                 if ((MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05") || MSISDNOrEmail.All(char.IsDigit)) && !MSISDNOrEmail.Contains('@'))
@@ -243,7 +244,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                                     }
                                     if (ChannelID.ToLower() != "web")
                                     {
-                                        System.Threading.Tasks.Task.Run(() => CommonSession.ClearSessionsDBExceptSessionID(registration.Email, ClientContext.APISessionId()));
+                                        /*System.Threading.Tasks.Task.Run(() =>*/ CommonSession.ClearSessionsDBExceptSessionID(registration.Email, ClientContext.APISessionId()/*)*/);
                                     }
                                     return (new ValidationMsg())[ResponseCode.Success].Result;
                                 }

@@ -192,6 +192,9 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4.Controllers
             var param = new Dictionary<string, object>();
             param.Add("CVV", CVV);
             param.Add("process", process);
+            param.Add("Alias", Alias);
+            param.Add("CustomerName", CustomerName);
+            param.Add("SaveCard", SaveCard);
             var outParam = new Dictionary<string, object>();
 
             Core.General.ResponseResult returnParam = new ResponseResult();
@@ -204,20 +207,20 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4.Controllers
                 {
                     using (PaymentManagementOperation subscribePlansOperation = new PaymentManagementOperation())
                     {
-                        //using (RechargeAccountBalanceOperation opration = new RechargeAccountBalanceOperation())
-                        //{
+                        ////using (RechargeAccountBalanceOperation opration = new RechargeAccountBalanceOperation())
+                        ////{
 
-                        boolResult.Status = "2";
-                        boolResult.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
-                        boolResult.OrderID = "34332162247420203b61c632-ff1a-";
-                        boolResult.Response.Code = 8;
-                        return boolResult;
-                        //}
+                        //boolResult.Status = "2";
+                        //boolResult.HTML_ANSWER = "https://sbcheckout.payfort.com/FortAPI/redirectionResponse/threeDsRedirectURL?token=141967tKypG4yVdZ2fzLN4dpiyDmJ3";
+                        //boolResult.OrderID = "34332162247420203b61c632-ff1a-";
+                        //boolResult.Response.Code = 8;
+                        //return boolResult;
+                        ////}
 
 
-                        //boolResult = subscribePlansOperation.SubmitFamilyTransactionOnlinePayment(CVV, process);/*new SubmitFamilyTransactionOnlinePaymentResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" }, PayLoad = new PayLoad { }, PaymentMethod = new List<PaymentMethod>(), };*/
-                        //outParam.Add("boolResult", boolResult);
-                        //audit.NotifyOutputParameters(outParam, "", "SubmitFamilyTransOnlinePayment");
+                        boolResult = subscribePlansOperation.PayFamily( Alias, CustomerName,  CVV,  process,  SaveCard );/*new SubmitFamilyTransactionOnlinePaymentResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" }, PayLoad = new PayLoad { }, PaymentMethod = new List<PaymentMethod>(), };*/
+                        outParam.Add("boolResult", boolResult);
+                        audit.NotifyOutputParameters(outParam, "", "SubmitFamilyTransOnlinePayment");
                         //boolResult.Response.Code = 8;
                     }
                 }

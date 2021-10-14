@@ -52,8 +52,14 @@ namespace LP.WSC.Micro.DataContract.Offers
         [DataMember]
         public string GroupName { set; get; }
 
-        
+        [DataMember]
+        public int PromotionDuration { set; get; }
 
+        [DataMember]
+        public bool IsAdvertising { set; get; }
+
+        [DataMember]
+        public string PromoCode { set; get; }
 
     }
 

@@ -249,6 +249,10 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                 transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
                                 transaction.PaymentMethod = _method;//Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                                 transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
+                                transaction.CardType = "VISA";
+                                transaction.CardNumber = "4111111111111111";
+
+
                                 if (detail.ServiceType.ToString() == "ESIM_PRICE")
                                     transaction.ServiceType = "ESIM_PRICE";
                                 else
@@ -274,6 +278,8 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                         transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
                                     else
                                         transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
+                                    transaction.CardType = "VISA";
+                                    transaction.CardNumber = "4111111111111111";
                                     transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)detail.ServiceType);
                                     TotalAmount += Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
                                     transaction.ServiceTypeDetails = null;
@@ -316,6 +322,8 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                     transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
                                     transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
                                     transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)ePaymentGatewayMethodServiceType.FAMILY_ALLOWANCE);
+                                    transaction.CardType = "VISA";
+                                    transaction.CardNumber = "4111111111111111";
                                     TotalAmount += Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
                                     transaction.ServiceTypeDetails = null;
 
@@ -349,6 +357,8 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                         LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
 
                         transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+                        transaction.CardType = "VISA";
+                        transaction.CardNumber = "4111111111111111";
                         transaction.Datetime = Convert.ToDateTime(item.ActionDateTime).ToWSCFormat();
                         //TotalAmount = TotalAmount + Math.Abs(item.PaymentHistory.Where(p => p.PaidAmount > 0).Sum(p => Convert.ToDouble(p.PaidAmount))) * -1;
                         if (item.Services.Count == 1 && (item.Action.ToLower() == SREPaymentActions.DirectSubscribe || item.Action.ToLower() == SREPaymentActions.Subscribe))
@@ -542,6 +552,8 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             transaction.ServiceType = ePaymentMethodServiceType.CreditTransfer.ToString();
                             transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
                             transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
+                            transaction.CardType = "VISA";
+                            transaction.CardNumber = "4111111111111111";
                             transaction.ServiceTypeDetails = null;
 
                             TotalAmount += Convert.ToDouble(item.Amount);
@@ -555,6 +567,8 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             transaction.PaymentMethod = ePaymentMethodServiceType.CreditTransfer.ToString();
                             transaction.ServiceType = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
                             transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+                            transaction.CardType = "VISA";
+                            transaction.CardNumber = "4111111111111111";
                             transaction.ServiceTypeDetails = null;
 
                             TotalAmount += Convert.ToDouble(item.Amount);
@@ -643,6 +657,8 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                         transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
                         transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
                         transaction.ServiceTypeDetails = null;
+                        transaction.CardType = "VISA";
+                        transaction.CardNumber = "4111111111111111";
 
                         TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
                         Response.PaymentTransaction.Add(transaction);
@@ -698,6 +714,8 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
                             transaction.ServiceTypeDetails = null;
                             transaction.Datetime = item1.Timestamp.ToString();
+                            transaction.CardType = "VISA";
+                            transaction.CardNumber = "4111111111111111";
 
 
                             //TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;

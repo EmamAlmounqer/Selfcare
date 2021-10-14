@@ -57,15 +57,18 @@ namespace LP.WSC.Micro.Family.Cart.V3
                             }
                             else
                             {
-                                var planprice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Convert.ToInt16(oCustomerAgeRange.Booked_Numbers.ProductCode), MSISDN = oCustomerAgeRange.Booked_Numbers?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = PlanDetails.PromotionId ?? 0 } }, true, out priceResultCode);
-                                if (priceResultCode.ErrorCode == "000")
+                                if (oCustomerAgeRange.BookedNumberId != null)
                                 {
-                                    planCost = (decimal)planprice.NetCostVATExc;
-                                    foreach (var Simplan in details)
+                                    var planprice = client1.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Convert.ToInt16(oCustomerAgeRange.Booked_Numbers.ProductCode), MSISDN = oCustomerAgeRange.Booked_Numbers?.BookedNumber }, Promotion = new PromotionRequest { PromotionId = PlanDetails.PromotionId ?? 0 } }, true, out priceResultCode);
+                                    if (priceResultCode.ErrorCode == "000")
                                     {
-                                        Simplan.PlanPrice = planCost;
-                                    }
+                                        planCost = (decimal)planprice.NetCostVATExc;
+                                        foreach (var Simplan in details)
+                                        {
+                                            Simplan.PlanPrice = planCost;
+                                        }
 
+                                    }
                                 }
                             }
 
