@@ -56,7 +56,7 @@ namespace LP.WSC.Micro.DataContract.Offers
         public int PromotionDuration { set; get; }
 
         [DataMember]
-        public bool IsAdvertising { set; get; }
+        public bool IsAdvertising { set; get; } // For ATL 
 
         [DataMember]
         public string PromoCode { set; get; }
