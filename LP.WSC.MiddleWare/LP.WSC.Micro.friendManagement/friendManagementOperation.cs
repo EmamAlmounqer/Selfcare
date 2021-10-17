@@ -170,6 +170,7 @@ namespace LP.WSC.Micro.friendManagement
 
                 if (!string.IsNullOrEmpty(MSISDN))
                 {
+                    MSISDN = MSISDN.Replace(" ", string.Empty);
                     if (!MSISDN.StartsWith(COUNTRY_CODE))
                         MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                 }
@@ -184,6 +185,7 @@ namespace LP.WSC.Micro.friendManagement
 
                 if (!string.IsNullOrEmpty(FriendMSISDN))
                 {
+                    FriendMSISDN = FriendMSISDN.Replace(" ", string.Empty);
                     if (!FriendMSISDN.StartsWith(COUNTRY_CODE))
                         FriendMSISDN = CommonUtilites.AddCountryCodeToMSISDN(FriendMSISDN);
 
@@ -231,14 +233,14 @@ namespace LP.WSC.Micro.friendManagement
                         return Result;
                     }
 
-                    activeOTP.Status = 0;
+                  
                     db.SaveChanges();
                 }
 
 
                 if (db.Access.Any(x => x.BookedNumberID == friendNumber.ID && (x.AccessTypeID == 1 || x.RegID == regId)))
                 {
-                    Result.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+                    Result.Response = (new ValidationMsg())[ResponseCode.YouaretryingtoaddduplicateFriend].Result;
                     return Result;
                 }
                 else
@@ -250,6 +252,7 @@ namespace LP.WSC.Micro.friendManagement
                         AccessTypeID = 2,
                         TagName = FriendName ?? string.Empty
                     });
+                    activeOTP.Status = 0;
                     db.SaveChanges();
                 }
 
