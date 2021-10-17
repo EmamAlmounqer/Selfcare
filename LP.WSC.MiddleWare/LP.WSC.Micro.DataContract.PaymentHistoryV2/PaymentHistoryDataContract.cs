@@ -102,6 +102,12 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
         public List<ServiceTypeDetails> ServiceTypeDetails { get; set; }
         [DataMember]
         public string TransactionGroupingKey { get; set; }
+        [DataMember]
+        public string CardNumber { get; set; }
+        [DataMember]
+        public string CardType { get; set; }
+        
+            
     }
 
     [Serializable]
