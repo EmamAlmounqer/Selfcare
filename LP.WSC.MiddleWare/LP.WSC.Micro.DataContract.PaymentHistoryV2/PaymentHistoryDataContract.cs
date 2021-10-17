@@ -101,6 +101,8 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
         [DataMember]
         public List<ServiceTypeDetails> ServiceTypeDetails { get; set; }
         [DataMember]
+        public CreditTransferDetails CreditTransferDetails { get; set; }
+        [DataMember]
         public string TransactionGroupingKey { get; set; }
         [DataMember]
         public string CardNumber { get; set; }
@@ -122,7 +124,23 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
         public double Value { get; set; }
         [DataMember]
         public string Unit { get; set; }
+        [DataMember]
+        public string PackName { get; set; }
+        [DataMember]
+        public string PackCode { get; set; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class CreditTransferDetails
+    {
+        [DataMember]
+        public string TransferToMSISDN { get; set; }
+        [DataMember]
+        public string TransferFomMSISDN { get; set; }
+        
+    }
+    
 
     [Serializable]
     [DataContract]

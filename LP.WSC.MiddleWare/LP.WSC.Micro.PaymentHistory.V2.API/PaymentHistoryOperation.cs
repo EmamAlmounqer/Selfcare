@@ -373,7 +373,8 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             transaction.ServiceTypeDetails = new List<ServiceTypeDetails>();
                             transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
                             {
-
+                                PackCode = plan.PackCode,
+                                
                                 Name = plan.CustomerServiceName,
                                 Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
                                 Value = plan.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(plan.InitialValue).Size : plan.InitialValue,
@@ -420,7 +421,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             transaction.ServiceTypeDetails = new List<ServiceTypeDetails>();
                             transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
                             {
-
+                                PackCode = plan.PackCode,
                                 Name = plan.CustomerServiceName,
                                 Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
                                 Value = plan.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(plan.InitialValue).Size : plan.InitialValue,
@@ -466,7 +467,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             transaction.ServiceTypeDetails = new List<ServiceTypeDetails>();
                             transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
                             {
-
+                                PackCode = plan.PackCode,
                                 Name = plan.CustomerServiceName,
                                 Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
                                 Value = plan.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(plan.InitialValue).Size : plan.InitialValue,
@@ -527,48 +528,56 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
 
             #region Credit Transfer Data
 
-            //using (CreditTransferEntities db = new CreditTransferEntities())
-            //{
-            //    List<GetCreditTransferTransactions_Result> result = db.GetCreditTransferTransactions(MSISDN, FromDate, ToDate).ToList();
+            using (CreditTransferEntities db = new CreditTransferEntities())
+            {
+                List<GetCreditTransferTransactions_Result> result = db.GetCreditTransferTransactions(MSISDN, FromDate, ToDate).ToList();
 
-            //    foreach (GetCreditTransferTransactions_Result item in result)
-            //    {
-            //        LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-            //        transaction.ServiceTypeDetails = null;
-            //        transaction.Datetime = Convert.ToDateTime(item.CreationDate).ToWSCFormat();
-            //        //transaction.Amount = Convert.ToDouble(item.Amount);
+                foreach (GetCreditTransferTransactions_Result item in result)
+                {
+                    LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                    transaction.ServiceTypeDetails = null;
+                    transaction.Datetime = Convert.ToDateTime(item.CreationDate).ToWSCFormat();
+                    //transaction.Amount = Convert.ToDouble(item.Amount);
 
-            //        if (item.TransferType == "MoneyIn")
-            //        {
-            //            if (item.Amount != 0)
-            //            {
-            //                transaction.Amount = Convert.ToDouble(item.Amount);
-            //                transaction.ServiceType = ePaymentMethodServiceType.CreditTransfer.ToString();
-            //                transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
-            //                transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
-            //                transaction.ServiceTypeDetails = null;
+                    if (item.TransferType == "MoneyIn")
+                    {
+                        if (item.Amount != 0)
+                        {
+                            transaction.Amount = Convert.ToDouble(item.Amount);
+                            transaction.ServiceType = ePaymentMethodServiceType.CreditTransfer.ToString();
+                            transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
+                            transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
+                            transaction.ServiceTypeDetails = null;
+                            transaction.CreditTransferDetails = new CreditTransferDetails();
+                            transaction.CreditTransferDetails.TransferToMSISDN = MSISDN;
+                            transaction.CreditTransferDetails.TransferFomMSISDN = item.MSISDN;
 
-            //                TotalAmount += Convert.ToDouble(item.Amount);
-            //            }
-            //        }
-            //        else
-            //        {
-            //            if (item.Amount != 0)
-            //            {
-            //                transaction.Amount = Math.Abs(Convert.ToDouble(item.Amount)) * -1;
-            //                transaction.PaymentMethod = ePaymentMethodServiceType.CreditTransfer.ToString();
-            //                transaction.ServiceType = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
-            //                transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
-            //                transaction.ServiceTypeDetails = null;
 
-            //                TotalAmount += Convert.ToDouble(item.Amount);
-            //            }
-            //        }
 
-            //        if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod))
-            //            Response.PaymentTransaction.Add(transaction);
-            //    }
-            //}
+                            TotalAmount += Convert.ToDouble(item.Amount);
+                        }
+                    }
+                    else
+                    {
+                        if (item.Amount != 0)
+                        {
+                            transaction.Amount = Math.Abs(Convert.ToDouble(item.Amount)) * -1;
+                            transaction.PaymentMethod = ePaymentMethodServiceType.CreditTransfer.ToString();
+                            transaction.ServiceType = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
+                            transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+                            transaction.ServiceTypeDetails = null;
+                            transaction.CreditTransferDetails = new CreditTransferDetails();
+                            transaction.CreditTransferDetails.TransferToMSISDN = item.MSISDN;
+                            transaction.CreditTransferDetails.TransferFomMSISDN = MSISDN;
+
+                            TotalAmount += Convert.ToDouble(item.Amount);
+                        }
+                    }
+
+                    if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod))
+                        Response.PaymentTransaction.Add(transaction);
+                }
+            }
 
             #endregion
 
