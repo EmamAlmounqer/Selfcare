@@ -373,14 +373,18 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             transaction.ServiceTypeDetails = new List<ServiceTypeDetails>();
                             transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
                             {
-                                PackCode = plan.PackCode,
-                                
+
+
                                 Name = plan.CustomerServiceName,
                                 Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
                                 Value = plan.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(plan.InitialValue).Size : plan.InitialValue,
                                 Unit = plan.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(plan.InitialValue).Type : plan.Unit.ToString()
 
                             });
+
+                            // Add The Service Details 
+                            transaction.StandalonePack = new availablePacks();
+
 
                             if (item.PaymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet && p.PaidAmount > 0))
                             {
@@ -421,7 +425,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             transaction.ServiceTypeDetails = new List<ServiceTypeDetails>();
                             transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
                             {
-                                PackCode = plan.PackCode,
+
                                 Name = plan.CustomerServiceName,
                                 Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
                                 Value = plan.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(plan.InitialValue).Size : plan.InitialValue,
@@ -467,7 +471,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             transaction.ServiceTypeDetails = new List<ServiceTypeDetails>();
                             transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
                             {
-                                PackCode = plan.PackCode,
+
                                 Name = plan.CustomerServiceName,
                                 Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
                                 Value = plan.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(plan.InitialValue).Size : plan.InitialValue,
@@ -548,9 +552,9 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
                             transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
                             transaction.ServiceTypeDetails = null;
-                            transaction.CreditTransferDetails = new CreditTransferDetails();
-                            transaction.CreditTransferDetails.TransferToMSISDN = MSISDN;
-                            transaction.CreditTransferDetails.TransferFomMSISDN = item.MSISDN;
+
+
+                            transaction.DestinatonNumber = item.MSISDN;
 
 
 
@@ -566,9 +570,8 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             transaction.ServiceType = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
                             transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
                             transaction.ServiceTypeDetails = null;
-                            transaction.CreditTransferDetails = new CreditTransferDetails();
-                            transaction.CreditTransferDetails.TransferToMSISDN = item.MSISDN;
-                            transaction.CreditTransferDetails.TransferFomMSISDN = MSISDN;
+
+                            transaction.DestinatonNumber = item.MSISDN;
 
                             TotalAmount += Convert.ToDouble(item.Amount);
                         }
@@ -722,7 +725,79 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
             #endregion
 
 
+            #region Data Transfer Data
 
+            using (POPlanServices client = new POPlanServices())
+            {
+                ResultCode resultCode = new ResultCode();
+                List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> OTransferDenominiationHistory = client.GetPlanTransferDenominiationHistorys(MSISDN, eServiceType.DATA, FromDate, ToDate, "all", out resultCode);
+                if (resultCode.ErrorCode == "000")
+                {
+                    foreach (TransferDenominiationHistory item in OTransferDenominiationHistory)
+                    {
+                        if (item.IsSuccess)
+                        {
+                            LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                            transaction.ServiceTypeDetails = null;
+                            transaction.Datetime = Convert.ToDateTime(item.ExtensionData).ToWSCFormat();
+                            //transaction.Amount = Convert.ToDouble(item.Amount);
+
+                            if (item.TransferToMSISDN == MSISDN)
+                            {
+
+                                //transaction.Amount = Convert.ToDouble(item.Amount);
+                                transaction.ServiceType = ePaymentMethodServiceType.DataTransfer.ToString();
+                                transaction.PaymentMethod = "DataTransfer";
+                                transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
+                                transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
+                                {
+
+                                    Name = item.TransferDenominiation.DestinationService.CustomerServiceName,
+                                    Type = "Plans",//(int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                                    Value = item.TransferDenominiation.DestinationService.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(item.TransferDenominiation.DestinationService.InitialValue).Size : item.TransferDenominiation.DestinationService.InitialValue,
+                                    Unit = item.TransferDenominiation.DestinationService.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(item.TransferDenominiation.DestinationService.InitialValue).Type : item.TransferDenominiation.DestinationService.Unit.ToString()
+
+                                });
+
+
+                                transaction.DestinatonNumber = item.TransferToMSISDN;
+
+
+
+                               
+
+                            }
+                            else
+                            {
+
+                                //transaction.Amount = Math.Abs(Convert.ToDouble(item.Amount)) * -1;
+                                transaction.ServiceType = ePaymentMethodServiceType.DataTransfer.ToString();
+                                transaction.PaymentMethod = "DataTransfer";
+                                transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
+                                transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
+                                {
+
+                                    Name = item.TransferDenominiation.DestinationService.CustomerServiceName,
+                                    Type = "Plans",//(int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                                    Value = item.TransferDenominiation.DestinationService.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(item.TransferDenominiation.DestinationService.InitialValue).Size : item.TransferDenominiation.DestinationService.InitialValue,
+                                    Unit = item.TransferDenominiation.DestinationService.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(item.TransferDenominiation.DestinationService.InitialValue).Type : item.TransferDenominiation.DestinationService.Unit.ToString()
+
+                                });
+
+
+                                transaction.DestinatonNumber = item.TransferToMSISDN;
+
+                            }
+
+                            if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod))
+                                Response.PaymentTransaction.Add(transaction);
+                        }
+                    }
+
+                }
+            }
+
+            #endregion
 
 
 

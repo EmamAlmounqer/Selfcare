@@ -101,15 +101,19 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
         [DataMember]
         public List<ServiceTypeDetails> ServiceTypeDetails { get; set; }
         [DataMember]
-        public CreditTransferDetails CreditTransferDetails { get; set; }
+        public availablePacks StandalonePack { get; set; }
+        [DataMember]
+        public string DestinatonNumber { set; get; }
         [DataMember]
         public string TransactionGroupingKey { get; set; }
         [DataMember]
         public string CardNumber { get; set; }
         [DataMember]
         public string CardType { get; set; }
+
         
-            
+
+
     }
 
     [Serializable]
@@ -124,28 +128,121 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
         public double Value { get; set; }
         [DataMember]
         public string Unit { get; set; }
-        [DataMember]
-        public string PackName { get; set; }
-        [DataMember]
-        public string PackCode { get; set; }
-    }
 
-    [Serializable]
-    [DataContract]
-    public class CreditTransferDetails
-    {
-        [DataMember]
-        public string TransferToMSISDN { get; set; }
-        [DataMember]
-        public string TransferFomMSISDN { get; set; }
-        
     }
-    
 
     [Serializable]
     [DataContract]
     public class PDFResponse : ReturnResponse
     {
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class availablePacks 
+    {
+        [DataMember]
+        public string ID { set; get; }
+        [DataMember]
+        public string Code { set; get; }
+        [DataMember]
+        public int SubscriptionId { set; get; }
+        [DataMember]
+        public List<Services> Services { set; get; }
+        [DataMember]
+        public string Validity { set; get; }
+        [DataMember]
+        public decimal Price { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public int packagestatus { set; get; }
+        [DataMember]
+        public bool PausedRenewal { set; get; }
+        [DataMember]
+        public string ChargingType { set; get; }
+        [DataMember]
+        public string PackageType { set; get; }
+        [DataMember]
+        public double ValidityInDays { set; get; }
+        [DataMember]
+        public string packCode { get; set; }
+        [DataMember]
+        public List<string> Countries { set; get; }
+        [DataMember]
+        public List<string> Zones { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Services : ReturnResponse
+    {
+
+        [DataMember]
+        public decimal Price { set; get; }
+        [DataMember]
+        public string Validity { set; get; }
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public decimal PriceVATExc { set; get; }
+        [DataMember]
+        public decimal VATPercentage { set; get; }
+        [DataMember]
+        public string ChargingType { set; get; }
+        [DataMember]
+        public string Name { set; get; }
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public decimal Value { set; get; }
+        [DataMember]
+        public string Unit { set; get; }
+        [DataMember]
+        public double Remaining { set; get; }
+        [DataMember]
+        public double Used { set; get; }
+        [DataMember]
+        public string RemainingUnit { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public bool isBooster { set; get; }
+        [DataMember]
+        public int SubscriptionID { set; get; }
+        [DataMember]
+        public string ResetDate { set; get; }
+        [DataMember]
+        public string CountryCode { set; get; }
+        [DataMember]
+        public bool PausedRenewal { set; get; }
+        [DataMember]
+        public bool IsChangeBase { set; get; }
+        [DataMember]
+        public string NextRenewalDate { set; get; }
+        [DataMember]
+        public int Ordinal { set; get; }
+        [DataMember]
+        public double ValidityInDays { set; get; }
+        [DataMember]
+        public List<string> Countries { set; get; }
+        [DataMember]
+        public List<string> Zones { set; get; }
+
+        [DataMember]
+        public string TimeSegment { get; set; }
+        [DataMember]
+        public List<SocialChannels> SocialChannels { get; set; }
+        [DataMember]
+        public decimal? WalletTopupTriggerValue { get; set; }
+
+
+        [DataMember]
+        public bool IsVocherPlan { get; set; }
+
+
 
     }
 }

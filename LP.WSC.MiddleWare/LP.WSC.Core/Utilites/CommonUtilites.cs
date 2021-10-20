@@ -4336,7 +4336,8 @@ namespace LP.WSC.Core.Utilites
         Roaming,
         HibernateCharge,
         Other,
-        CreditTransfer
+        CreditTransfer,
+        DataTransfer
     }
 
     public enum ePaymentGatewayMethodServiceType

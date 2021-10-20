@@ -217,6 +217,7 @@
       <xs:element minOccurs="0" name="NetCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="NetCostVATExc" type="xs:decimal" />
       <xs:element minOccurs="0" name="PaymentComment" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PriceDetails" nillable="true" type="tns:ArrayOfPriceDetail" />
       <xs:element minOccurs="0" name="PromotionDiscountAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="PromotionDiscountAmountWithTax" type="xs:decimal" />
       <xs:element minOccurs="0" name="Promotions" nillable="true" type="tns:ArrayOfPromotionBenefit" />
@@ -244,6 +245,25 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PlanPriceDiscount" nillable="true" type="tns:PlanPriceDiscount" />
+  <xs:complexType name="ArrayOfPriceDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PriceDetail" type="tns:PriceDetail" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPriceDetail" nillable="true" type="tns:ArrayOfPriceDetail" />
+  <xs:complexType name="PriceDetail">
+    <xs:annotation>
+      <xs:appinfo>
+        <IsValueType xmlns="http://schemas.microsoft.com/2003/10/Serialization/">true</IsValueType>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AffectTotalPrice" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PriceDetail" nillable="true" type="tns:PriceDetail" />
   <xs:complexType name="ArrayOfPromotionBenefit">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
@@ -263,6 +283,8 @@
       <xs:element minOccurs="0" name="FreeServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="IsAllowed" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsApplicable" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsAppliedPromotionWithSameServiceType" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsIncludedWithOtherPromotion" nillable="true" type="xs:boolean" />
       <xs:element minOccurs="0" name="LastRenewalFreeServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PluginCode" nillable="true" type="xs:string" />
@@ -911,6 +933,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="CarbonFootprint">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">24</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
@@ -1049,6 +1078,7 @@
       <xs:element minOccurs="0" name="NotificationName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PackCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PaymentFrequency" type="tns:ePaymentFrequency" />
+      <xs:element minOccurs="0" name="PriceDetails" nillable="true" type="tns:ArrayOfPriceDetail" />
       <xs:element minOccurs="0" name="Promotions" nillable="true" type="tns:ArrayOfPromotionBenefit" />
       <xs:element minOccurs="0" name="ProviderCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="RoamingRateType" nillable="true" type="xs:string" />

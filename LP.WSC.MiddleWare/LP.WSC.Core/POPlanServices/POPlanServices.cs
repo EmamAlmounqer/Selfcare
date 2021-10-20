@@ -1728,7 +1728,7 @@ namespace LP.WSC.Core.POPlanServices
             return results;
         }
 
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> GetPlanTransferDenominiationHistorys(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo, out ResultCode resultCode)
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> GetPlanTransferDenominiationHistorys(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo,string transferDirection, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> results = new System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory>();
@@ -1739,7 +1739,7 @@ namespace LP.WSC.Core.POPlanServices
                     using (new OperationContextScope(client.InnerChannel))
                     {
                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
-                        results = client.GetPlanTransferDenominiationHistorys(MSISDN, serviceType, historyFrom, historyTo);
+                        results = client.GetPlanTransferDenominiationHistory(MSISDN, serviceType, historyFrom, historyTo, transferDirection);
                     }
                 }
             }

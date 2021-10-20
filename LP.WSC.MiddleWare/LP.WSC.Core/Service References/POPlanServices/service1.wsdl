@@ -545,13 +545,13 @@
   <wsdl:message name="IPlanService_GetPlanTransferDenominiations_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q58="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q58:ResultCode" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_GetPlanTransferDenominiationHistorys_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetPlanTransferDenominiationHistorys" />
+  <wsdl:message name="IPlanService_GetPlanTransferDenominiationHistory_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanTransferDenominiationHistory" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_GetPlanTransferDenominiationHistorys_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetPlanTransferDenominiationHistorysResponse" />
+  <wsdl:message name="IPlanService_GetPlanTransferDenominiationHistory_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanTransferDenominiationHistoryResponse" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_GetPlanTransferDenominiationHistorys_ResultCodeFault_FaultMessage">
+  <wsdl:message name="IPlanService_GetPlanTransferDenominiationHistory_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q59="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q59:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_CanTransferPlanBalance_InputMessage">
@@ -1022,10 +1022,10 @@
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationsResponse" message="tns:IPlanService_GetPlanTransferDenominiations_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPlanTransferDenominiations_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
-    <wsdl:operation name="GetPlanTransferDenominiationHistorys">
-      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorys" message="tns:IPlanService_GetPlanTransferDenominiationHistorys_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorysResponse" message="tns:IPlanService_GetPlanTransferDenominiationHistorys_OutputMessage" />
-      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorysResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPlanTransferDenominiationHistorys_ResultCodeFault_FaultMessage" />
+    <wsdl:operation name="GetPlanTransferDenominiationHistory">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistory" message="tns:IPlanService_GetPlanTransferDenominiationHistory_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistoryResponse" message="tns:IPlanService_GetPlanTransferDenominiationHistory_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistoryResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPlanTransferDenominiationHistory_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
     <wsdl:operation name="CanTransferPlanBalance">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CanTransferPlanBalance" message="tns:IPlanService_CanTransferPlanBalance_InputMessage" />
@@ -1834,8 +1834,8 @@
         <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
-    <wsdl:operation name="GetPlanTransferDenominiationHistorys">
-      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorys" style="document" />
+    <wsdl:operation name="GetPlanTransferDenominiationHistory">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistory" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
