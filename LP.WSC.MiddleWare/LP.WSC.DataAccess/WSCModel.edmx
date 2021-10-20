@@ -1360,6 +1360,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="NavigationKey" Type="nvarchar" MaxLength="50" />
           <Property Name="PreRequisite" Type="nvarchar" MaxLength="50" />
           <Property Name="GroupName" Type="nvarchar" MaxLength="50" />
+          <Property Name="IsAdvertising" Type="bit" />
         </EntityType>
         <EntityType Name="OneTimeRechargeByCardLog">
           <Key>
@@ -5272,7 +5273,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="VanityLevels1" EntitySet="VanityLevels" />
           </AssociationSet>
           <EntitySet Name="RedeemedPromotion" EntityType="WSCModel.RedeemedPromotion" />
-          <EntitySet Name="PromoForLater" EntityType="WSCModel.PromoForLater" />
           <EntitySet Name="HippoVerifiedEmails" EntityType="WSCModel.HippoVerifiedEmails" />
           <EntitySet Name="NETrigger" EntityType="WSCModel.NETrigger" />
           <EntitySet Name="CustomerAdsConsumption" EntityType="WSCModel.CustomerAdsConsumption" />
@@ -5471,8 +5471,9 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="PromoCode" EntitySet="PromoCode" />
           </AssociationSet>
-          <EntitySet Name="OffersDetail" EntityType="WSCModel.OffersDetail" />
           <EntitySet Name="CustomersOffers" EntityType="WSCModel.CustomersOffers" />
+          <EntitySet Name="PromoForLater" EntityType="WSCModel.PromoForLater" />
+          <EntitySet Name="OffersDetail" EntityType="WSCModel.OffersDetail" />
           </EntityContainer>
         <EntityType Name="AbsherDetails">
           <Key>
@@ -8551,16 +8552,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="BookedNumberID" Type="Int32" />
           <Property Name="RedumptionTime" Type="DateTime" Nullable="false" Precision="3" />
         </EntityType>
-        <EntityType Name="PromoForLater">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="PromoCodeID" Type="Int32" Nullable="false" />
-          <Property Name="RegID" Type="Int32" Nullable="false" />
-          <Property Name="BookedNumberID" Type="Int32" />
-          <Property Name="IsReserved" Type="Boolean" />
-        </EntityType>
         <EntityType Name="HippoVerifiedEmails">
           <Key>
             <PropertyRef Name="ID" />
@@ -9608,6 +9599,26 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="CustomersOffers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegId" Type="Int32" Nullable="false" />
+          <Property Name="PromotionId" Type="Int32" />
+          <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BookedNumberId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="PromoForLater">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PromoCodeID" Type="Int32" Nullable="false" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="BookedNumberID" Type="Int32" />
+          <Property Name="IsReserved" Type="Boolean" />
+        </EntityType>
         <EntityType Name="OffersDetail">
           <Key>
             <PropertyRef Name="Id" />
@@ -9619,16 +9630,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="NavigationKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="PreRequisite" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="CustomersOffers">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="RegId" Type="Int32" Nullable="false" />
-          <Property Name="PromotionId" Type="Int32" />
-          <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="BookedNumberId" Type="Int32" />
+          <Property Name="IsAdvertising" Type="Boolean" />
         </EntityType>
         </Schema>
     </edmx:ConceptualModels>
@@ -11727,17 +11729,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="PromoForLater">
-            <EntityTypeMapping TypeName="WSCModel.PromoForLater">
-              <MappingFragment StoreEntitySet="PromoForLater">
-                <ScalarProperty Name="IsReserved" ColumnName="IsReserved" />
-                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
-                <ScalarProperty Name="RegID" ColumnName="RegID" />
-                <ScalarProperty Name="PromoCodeID" ColumnName="PromoCodeID" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="HippoVerifiedEmails">
             <EntityTypeMapping TypeName="WSCModel.HippoVerifiedEmails">
               <MappingFragment StoreEntitySet="HippoVerifiedEmails">
@@ -12279,19 +12270,6 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OffersDetail">
-            <EntityTypeMapping TypeName="WSCModel.OffersDetail">
-              <MappingFragment StoreEntitySet="OffersDetail">
-                <ScalarProperty Name="GroupName" ColumnName="GroupName" />
-                <ScalarProperty Name="PreRequisite" ColumnName="PreRequisite" />
-                <ScalarProperty Name="NavigationKey" ColumnName="NavigationKey" />
-                <ScalarProperty Name="OfferType" ColumnName="OfferType" />
-                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
-                <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="CustomersOffers">
             <EntityTypeMapping TypeName="WSCModel.CustomersOffers">
               <MappingFragment StoreEntitySet="CustomersOffers">
@@ -12299,6 +12277,31 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
                 <ScalarProperty Name="GroupName" ColumnName="GroupName" />
                 <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PromoForLater">
+            <EntityTypeMapping TypeName="WSCModel.PromoForLater">
+              <MappingFragment StoreEntitySet="PromoForLater">
+                <ScalarProperty Name="IsReserved" ColumnName="IsReserved" />
+                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="PromoCodeID" ColumnName="PromoCodeID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OffersDetail">
+            <EntityTypeMapping TypeName="WSCModel.OffersDetail">
+              <MappingFragment StoreEntitySet="OffersDetail">
+                <ScalarProperty Name="IsAdvertising" ColumnName="IsAdvertising" />
+                <ScalarProperty Name="GroupName" ColumnName="GroupName" />
+                <ScalarProperty Name="PreRequisite" ColumnName="PreRequisite" />
+                <ScalarProperty Name="NavigationKey" ColumnName="NavigationKey" />
+                <ScalarProperty Name="OfferType" ColumnName="OfferType" />
+                <ScalarProperty Name="PluginCode" ColumnName="PluginCode" />
+                <ScalarProperty Name="PromotionId" ColumnName="PromotionId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>

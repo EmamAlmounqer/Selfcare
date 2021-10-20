@@ -490,7 +490,7 @@ namespace LP.WSC.Micro.Register.API
                             var responseResult = new { ErrorCode = "", ErrorMessage = "" };
                             dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
 
-                            Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
+                            //Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
                             if (checkResponse.ErrorCode == "-3")
                             {
                                 string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN, out subscriptionType);

@@ -141,7 +141,6 @@
         <EntityTypeShape EntityType="WSCModel.PromoDiscount" Width="1.5" PointX="8.625" PointY="29" />
         <EntityTypeShape EntityType="WSCModel.PromoDiscountType" Width="1.5" PointX="3.5" PointY="26.625" />
         <EntityTypeShape EntityType="WSCModel.PromoEligibilityType" Width="1.5" PointX="22.75" PointY="11.75" />
-        <EntityTypeShape EntityType="WSCModel.PromoForLater" Width="1.5" PointX="12.75" PointY="22.75" />
         <EntityTypeShape EntityType="WSCModel.PromoStatus" Width="1.5" PointX="22.75" PointY="14.75" />
         <EntityTypeShape EntityType="WSCModel.PromotionalAds" Width="1.5" PointX="8.25" PointY="48.375" />
         <EntityTypeShape EntityType="WSCModel.PromotionHistory" Width="1.5" PointX="8" PointY="61.375" />
@@ -345,8 +344,9 @@
         <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_CustomerAgeRange_Registration" />
         <AssociationConnector Association="WSCModel.FK_PromoCode_Booked_Numbers" />
-        <EntityTypeShape EntityType="WSCModel.OffersDetail" Width="1.5" PointX="11.375" PointY="30.75" />
         <EntityTypeShape EntityType="WSCModel.CustomersOffers" Width="1.5" PointX="29.375" PointY="7.75" />
+        <EntityTypeShape EntityType="WSCModel.PromoForLater" Width="1.5" PointX="29.375" PointY="20.75" />
+        <EntityTypeShape EntityType="WSCModel.OffersDetail" Width="1.5" PointX="11.375" PointY="30.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

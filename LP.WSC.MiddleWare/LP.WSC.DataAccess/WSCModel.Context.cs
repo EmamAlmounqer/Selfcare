@@ -195,7 +195,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
         public virtual DbSet<RedeemedPromotion> RedeemedPromotion { get; set; }
-        public virtual DbSet<PromoForLater> PromoForLater { get; set; }
         public virtual DbSet<HippoVerifiedEmails> HippoVerifiedEmails { get; set; }
         public virtual DbSet<NETrigger> NETrigger { get; set; }
         public virtual DbSet<CustomerAdsConsumption> CustomerAdsConsumption { get; set; }
@@ -234,7 +233,8 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<CustomersAllowanceRequests> CustomersAllowanceRequests { get; set; }
         public virtual DbSet<AgeRangeLookup> AgeRangeLookup { get; set; }
         public virtual DbSet<CustomerAgeRange> CustomerAgeRange { get; set; }
-        public virtual DbSet<OffersDetail> OffersDetail { get; set; }
         public virtual DbSet<CustomersOffers> CustomersOffers { get; set; }
+        public virtual DbSet<PromoForLater> PromoForLater { get; set; }
+        public virtual DbSet<OffersDetail> OffersDetail { get; set; }
     }
 }

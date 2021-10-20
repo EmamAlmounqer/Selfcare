@@ -260,14 +260,17 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     {
                         code.IsReserved = false;
                     }
+                 
                     if (IfHadpromo == null)
                     {
+                      
                         PromoForLater UserPromoDetails = new PromoForLater()
                         {
                             BookedNumberID = BookedNumberDetails?.ID ?? 0,
                             PromoCodeID = PromoDetails.ID,
                             IsReserved = true,
-                            RegID = regId
+                            RegID = regId,
+
 
                         };
                         db.PromoForLater.Add(UserPromoDetails);

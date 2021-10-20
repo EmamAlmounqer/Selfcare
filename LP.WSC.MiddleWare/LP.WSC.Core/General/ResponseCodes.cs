@@ -2686,6 +2686,10 @@ namespace LP.WSC.Core.General
         [Description("Consumed less than threshold")]
         [WSCEnumAttribute("-7241")]
         ConsumedLessThanThreshold,
+        [Description("You alurady have this promo")]
+        [WSCEnumAttribute("-7246")]
+        YouAluradyhavethispromo,
+
     }
 
     public class ValidationMsg

@@ -331,6 +331,20 @@ namespace LP.WSC.Micro.Promotion.API.v2
                         if (MSISDN != null && !string.IsNullOrEmpty(MSISDN) && promocode.IsMGM != true)
                         {
                             promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, out resultCode);
+                            var CustomerSubscripthioninfo = client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                            if(resultCode.ErrorCode=="000" && CustomerSubscripthioninfo != null )
+                            {
+                             List<CustomerService>  promos   = CustomerSubscripthioninfo.CustomerServices.Where(x => x.ServiceChargingType == eServiceChargingType.Promotion).ToList();
+
+                                foreach(var promo in promos)
+                                {
+                                    if(promo.FreePlanSubscription!=null && promo.FreePlanSubscription.PromotionId== promocode.PromoID)
+                                    {
+                                        responseCode = ResponseCode.YouAluradyhavethispromo;
+                                        return promotion;
+                                    }
+                                }
+                            }
                         }
                         else
                         {
@@ -398,9 +412,16 @@ namespace LP.WSC.Micro.Promotion.API.v2
                             }
 
                         }
+                       
 
                         if (resultCode.ErrorCode == "000")
                         {
+                            bool _IsPromotion = true;
+                            OffersDetail Offers = db.OffersDetail.FirstOrDefault(x => x.PromotionId == promotionBenefit.PromotionId);
+                            if (Offers != null)
+                            {
+                                _IsPromotion = false;
+                            }
                             if (bookednumber != null)
                             {
                                 promotion.Type = "PromoPlanId"/*promotionBenefit.PromotionDTO.Type*/;
@@ -408,11 +429,13 @@ namespace LP.WSC.Micro.Promotion.API.v2
                                 string Promo = PromoID.Split(':')[1].Split(',')[0];
                                 int IntPromo = Convert.ToInt16(Promo);
                                 promotion.Value = IntPromo;
+                                promotion.IsPromotion = _IsPromotion;
                             }
                             else
                             {
                                 promotion.Type = promotionBenefit.PromotionDTO.Type;
                                 promotion.Value = promotionBenefit.PromotionDTO.Value.Replace("_", "-");
+                                promotion.IsPromotion = _IsPromotion;
                             }
 
                             responseCode = ResponseCode.Success;

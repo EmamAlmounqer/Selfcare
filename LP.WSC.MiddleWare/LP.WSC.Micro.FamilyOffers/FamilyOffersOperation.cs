@@ -175,7 +175,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                     OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
                                     promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PromotionId, OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PluginCode, MSISDN, serviceIds, promotionDetails);
                                 }
-                                if (promotionBenefit != null && promotionBenefit.IsApplicable==true)
+                                if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
                                 {
 
                                     Response.Offers = new List<FamilyOffer>()
@@ -190,9 +190,13 @@ namespace LP.WSC.Micro.FamilyOffers
                                     Value=0,//promotionBenefit.FreePlan.Value,
                                     IsApplied=_IsApplied,//promotionBenefit.IsApplicable,
                                     IsEligible=promotionBenefit.IsAllowed,
-                                    IsOfferRemovable = true
+                                    IsOfferRemovable = true,
+                                    GroupName=OffersList.Select(x=>x.GroupName).FirstOrDefault(),
+                                    PromoCode = null,
+                                    IsAdvertising = OffersList.Select(x=>x.IsAdvertising).FirstOrDefault()??false,
+                                    PromotionDuration = promotionBenefit?.FreePlan.Duration ?? 30,
 
-                            }
+                                }
                             };
                                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                 }
@@ -210,7 +214,11 @@ namespace LP.WSC.Micro.FamilyOffers
                                     Value=0,
                                     IsApplied=_IsApplied,//SimType?.IsESIM??false,
                                     IsEligible=false,
-                                    IsOfferRemovable = true
+                                    IsOfferRemovable = true,
+                                    GroupName=OffersList.Select(x=>x.GroupName).FirstOrDefault(),
+                                    PromoCode = null,
+                                    IsAdvertising = OffersList.Select(x=>x.IsAdvertising).FirstOrDefault()??false,
+                                    PromotionDuration = promotionBenefit?.FreePlan.Duration ?? 30,
 
                                 }
                             };
@@ -226,7 +234,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                         OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
                                         promotionBenefit = client.EvaluatePromotion(ProductCode, OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PromotionId, OffersList.FirstOrDefault(y => y.OfferType == "ESIM_DOUBLE_DATA").PluginCode, MSISDN, serviceIds, promotionDetails);
                                     }
-                                    if (promotionBenefit!= null && promotionBenefit.IsApplicable==true)
+                                    if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
                                     {
 
                                         Response.Offers = new List<FamilyOffer>()
@@ -241,7 +249,11 @@ namespace LP.WSC.Micro.FamilyOffers
                                     Value=0,//promotionBenefit.FreePlan.Value,
                                     IsApplied=_IsApplied,
                                     IsEligible=promotionBenefit.IsAllowed,
-                                    IsOfferRemovable = true
+                                    IsOfferRemovable = true,
+                                    GroupName = OffersList.Select(x=>x.GroupName).FirstOrDefault(),
+                                    PromoCode = null,
+                                    IsAdvertising = OffersList.Select(x=>x.IsAdvertising).FirstOrDefault()??false,
+                                    PromotionDuration = promotionBenefit?.FreePlan.Duration ?? 30,
 
                                 }
                             };
@@ -279,7 +291,7 @@ namespace LP.WSC.Micro.FamilyOffers
 
 
 
-                                    if (promotionBenefit != null && promotionBenefit.IsApplicable==true)
+                                    if (promotionBenefit != null && promotionBenefit.IsApplicable == true)
                                     {
 
                                         Response.Offers = new List<FamilyOffer>()
@@ -294,7 +306,11 @@ namespace LP.WSC.Micro.FamilyOffers
                                     Value=0,//promotionBenefit.FreePlan.Value,
                                     IsApplied=_IsApplied,//SimType?.IsESIM ?? false,
                                     IsEligible=promotionBenefit.IsAllowed,
-                                    IsOfferRemovable = true
+                                    IsOfferRemovable = true,
+                                    GroupName=OffersList.Select(x=>x.GroupName).FirstOrDefault(),
+                                    PromoCode = null,
+                                    IsAdvertising = OffersList.Select(x=>x.IsAdvertising).FirstOrDefault()??false,
+                                    PromotionDuration = promotionBenefit?.FreePlan.Duration ?? 30,
 
                                 }
                             };
@@ -366,7 +382,7 @@ namespace LP.WSC.Micro.FamilyOffers
                                 }
                             }
 
-                            if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true  || MSISDN == null))
+                            if (oPromotionDetails != null && (oPromotionDetails.IsApplicable == true || MSISDN == null))
                             {
                                 FamilyOffer oNewFamilyOffer = new FamilyOffer();
                                 oNewFamilyOffer.PromotionId = Offer.PromotionId.ToString() + '_' + Offer.PluginCode;
@@ -386,6 +402,10 @@ namespace LP.WSC.Micro.FamilyOffers
                                 oNewFamilyOffer.IsEligible = true;
                                 oNewFamilyOffer.OfferType = Offer.OfferType;
                                 oNewFamilyOffer.IsOfferRemovable = false;
+                                oNewFamilyOffer.GroupName = Offer.GroupName;
+                                oNewFamilyOffer.PromoCode = null;
+                                oNewFamilyOffer.IsAdvertising = Offer.IsAdvertising ?? false;
+                                oNewFamilyOffer.PromotionDuration = oPromotionDetails?.FreePlan.Duration ?? 30;
                                 if (ApplayedOffer == null && Offer.OfferType == "UNLIMITED_MINUTES")
                                     oNewFamilyOffer.IsApplied = true;
                                 Response.Offers.Add(oNewFamilyOffer);
@@ -395,6 +415,121 @@ namespace LP.WSC.Micro.FamilyOffers
 
 
                     }
+
+                    //---- Add BTL Promo To the List 
+                    List<PromoCode> BTLPromotions = db.PromoCode.ToList();
+                    List<PromoForLater> SelectedBTLPromo = null;
+                    if (NumbersDetails != null && NumbersDetails.BookingStatus == 1)
+                    {
+                        SelectedBTLPromo = db.PromoForLater.Where(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == NumbersDetails.ID).ToList();
+                    }
+                    else
+                    {
+                        SelectedBTLPromo = db.PromoForLater.Where(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == 0).ToList();
+                    }
+                    if (SelectedBTLPromo != null && SelectedBTLPromo.Count > 1)
+                    {
+
+                        foreach (var promo in SelectedBTLPromo)
+                        {
+                            var promoDetails = BTLPromotions.FirstOrDefault(x => x.ID == promo.PromoCodeID);
+                            bool _IsApplied = false;
+                            if (ApplayedOffer != null)
+                            {
+                                if (ApplayedOffer.PromotionId == promoDetails.PromoID)
+                                {
+                                    _IsApplied = true;
+                                }
+                                else
+                                {
+                                    _IsApplied = false;
+                                }
+                            }
+
+
+                            //----------------Check If BTL Is A Offer 
+
+                            //if (MSISDN != null)
+                            //{
+                            //    PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
+                            //    using (new OperationContextScope(client.InnerChannel))
+                            //    {
+
+                            //        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                            //        oPromotionDetails = client.EvaluatePromotion(ProductCode, promoDetails.PromoID, promoDetails.PluginCode, MSISDN, null, null);
+                            //    }
+                            //}
+                            //else
+                            //{
+                            //    PromotionService.PromotionServiceClient client = new PromotionService.PromotionServiceClient();
+                            //    using (new OperationContextScope(client.InnerChannel))
+                            //    {
+
+                            //        OperationContext.Current.OutgoingMessageHeaders.Add(MessageHeader.CreateHeader("Source", "http://tempuri.org", "SC"));
+                            //        oPromotionDetails = client.EvaluatePromotion(ProductCode, promoDetails.PromoID, promoDetails.PluginCode, null, null, promotionDetails);
+                            //    }
+                            //}
+
+                            PromotionService.PromotionServiceClient Poclient = new PromotionService.PromotionServiceClient();
+                            LP.WSC.Micro.FamilyOffers.PromotionService.PromotionDetails oPromotionDetails = new LP.WSC.Micro.FamilyOffers.PromotionService.PromotionDetails();
+                            oPromotionDetails = Poclient.GetPromotionDetails(ProductCode, promoDetails.PromoID, promoDetails.PluginCode);
+
+                            var Offer = OffersList.FirstOrDefault(x => x.PromotionId == promoDetails.PromoID && x.PluginCode == promoDetails.PluginCode);
+                            if (Offer != null)
+                            {
+                                FamilyOffer oNewOffer = new FamilyOffer();
+                                oNewOffer.PromotionId = Offer.PromotionId.ToString() + '_' + Offer.PluginCode;
+
+                                oNewOffer.Name = oPromotionDetails.PromotionBenefit.Name;
+
+
+                                oNewOffer.Unit = "";
+                                oNewOffer.Value = 0;
+                                oNewOffer.NavigationKey = "";
+                                oNewOffer.IsApplied = _IsApplied;
+                                oNewOffer.IsEligible = true;
+                                oNewOffer.OfferType = Offer.OfferType;
+                                oNewOffer.IsOfferRemovable = false;
+                                oNewOffer.GroupName = Offer.GroupName;
+                                oNewOffer.PromoCode = promoDetails.Code;
+                                oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
+                                oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan.Duration ?? 30;
+
+                                if (ApplayedOffer == null && Offer.OfferType == "UNLIMITED_MINUTES")
+                                    oNewOffer.IsApplied = true;
+
+                                Response.Offers.Add(oNewOffer);
+                            }
+                            else
+                            {
+                                FamilyOffer oNewOffer = new FamilyOffer();
+                                oNewOffer.PromotionId = promoDetails.PromoID.ToString() + '_' + promoDetails.PluginCode;
+
+
+                                oNewOffer.Name = oPromotionDetails.PromotionBenefit.Name;
+
+
+                                oNewOffer.Unit = "";
+                                oNewOffer.Value = 0;
+                                oNewOffer.NavigationKey = "";
+                                oNewOffer.IsApplied = _IsApplied;
+
+                                oNewOffer.IsEligible = true;
+                                oNewOffer.OfferType = promoDetails.PromoType.TypeDescription;
+                                oNewOffer.IsOfferRemovable = false;
+                                oNewOffer.GroupName = null;
+                                oNewOffer.PromoCode = null;
+                                oNewOffer.IsAdvertising = false;
+                                oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan.Duration ?? 30;
+
+                                if (ApplayedOffer == null && Offer.OfferType == "UNLIMITED_MINUTES")
+                                    oNewOffer.IsApplied = true;
+
+                                Response.Offers.Add(oNewOffer);
+                            }
+                        }
+                    }
+                    //----------------------------------------------------------------------------------------------------------------------
 
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Response;
@@ -416,35 +551,72 @@ namespace LP.WSC.Micro.FamilyOffers
             {
                 int nRegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
 
+
+                string[] strList = PromotionId.Split(',');
+                List<string> PromosList = new List<string>();
+                for (int i = 0; i < strList.Length; i++)
+                {
+                    PromosList.Add(strList[i].Trim());
+                }
                 using (WSCEntities db = new WSCEntities())
                 {
+                    List<OffersDetail> offerDetails = db.OffersDetail.ToList();
+                    List<PromoCode> BTLPromotiones = db.PromoCode.ToList();
+                    OffersDetail SelectedOffer = new OffersDetail();
                     if (!string.IsNullOrEmpty(MSISDN))
                     {
-                        if (!MSISDN.StartsWith(COUNTRY_CODE))
+                        foreach (string Promo in PromosList)
                         {
-                            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-                        }
-                        Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.RegId == nRegID);
-                        if (oBooked_Numbers != null)
-                        {
-                            ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oBooked_Numbers.RegId && x.IsValid == true && x.BookedNumberID == oBooked_Numbers.ID);
-                            if (oESimDetails != null)
+                            string[] strPromo = Promo.Split('_');
+
+                            List<string> PromoDetailsList = new List<string>();
+                            for (int i = 0; i < strPromo.Length; i++)
                             {
-                                oESimDetails.IsValid = false;
-                                db.SaveChanges();
-                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                return Response;
+                                PromoDetailsList.Add(strPromo[i].Trim());
+                            }
+                            if (!MSISDN.StartsWith(COUNTRY_CODE))
+                            {
+                                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                            }
+                            Booked_Numbers oBooked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.RegId == nRegID);
+                            if (oBooked_Numbers != null)
+                            {
+                                CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == nRegID && x.BookedNumberId == oBooked_Numbers.ID && x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
+                                ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oBooked_Numbers.RegId && x.IsValid == true && x.BookedNumberID == oBooked_Numbers.ID);
+                                if (OffersDetails != null)
+                                    SelectedOffer = offerDetails.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
+                                if (oESimDetails != null && OffersDetails != null && SelectedOffer.PreRequisite == "Esim")
+                                {
+                                    oESimDetails.IsValid = false;
+                                    db.SaveChanges();
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Response;
+                                }
+                                else if (OffersDetails != null)
+                                {
+                                    PromoForLater BTLPromo = null;
+                                    var SelectedBtlPromo = BTLPromotiones.FirstOrDefault(x => x.PromoID == Convert.ToInt16(PromoDetailsList[0]) && x.PluginCode == PromoDetailsList[1]);
+                                    if (SelectedBtlPromo != null)
+                                        BTLPromo = db.PromoForLater.FirstOrDefault(x => x.RegID == nRegID && x.PromoCodeID == SelectedBtlPromo.ID);
+
+                                    db.CustomersOffers.Remove(OffersDetails);
+                                    if (BTLPromo != null)
+                                        db.PromoForLater.Remove(BTLPromo);
+
+                                    db.SaveChanges();
+
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                }
+                                else
+                                {
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                }
                             }
                             else
                             {
-                                Response.Response = (new ValidationMsg())[ResponseCode.youDonthavependingRequest].Result;
+                                Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                                 return Response;
                             }
-                        }
-                        else
-                        {
-                            Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                            return Response;
                         }
                     }
                     else
@@ -454,45 +626,90 @@ namespace LP.WSC.Micro.FamilyOffers
                         {
                             if (oCustomerAgeRange.Booked_Numbers != null && oCustomerAgeRange.Booked_Numbers.BookingStatus != 1)
                             {
-                                CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId && x.BookedNumberId == oCustomerAgeRange.Booked_Numbers.ID);
-                                ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.BookedNumberID == oCustomerAgeRange.Booked_Numbers.ID);
-                                if (oESimDetails != null)
+                                foreach (string Promo in PromosList)
                                 {
-                                    oESimDetails.IsValid = false;
-                                    if (OffersDetails != null && OffersDetails.PromotionId == 24)
-                                    {
-                                        db.CustomersOffers.Remove(OffersDetails);
-                                    }
+                                    string[] strPromo = Promo.Split('_');
 
-                                    db.SaveChanges();
-                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                    return Response;
-                                }
-                                else
-                                {
-                                    Response.Response = (new ValidationMsg())[ResponseCode.youDonthavependingRequest].Result;
-                                    return Response;
+                                    List<string> PromoDetailsList = new List<string>();
+                                    for (int i = 0; i < strPromo.Length; i++)
+                                    {
+                                        PromoDetailsList.Add(strPromo[i].Trim());
+                                    }
+                                    CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId && x.BookedNumberId == oCustomerAgeRange.Booked_Numbers.ID && x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
+                                    ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.BookedNumberID == oCustomerAgeRange.Booked_Numbers.ID);
+                                    if (OffersDetails != null)
+                                        SelectedOffer = offerDetails.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
+                                    if (oESimDetails != null && OffersDetails != null && SelectedOffer.PreRequisite == "Esim")
+                                    {
+                                        oESimDetails.IsValid = false;
+                                        if (OffersDetails != null && OffersDetails.PromotionId == 24)
+                                        {
+                                            db.CustomersOffers.Remove(OffersDetails);
+                                        }
+
+                                        db.SaveChanges();
+                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                        return Response;
+                                    }
+                                    else if (OffersDetails != null)
+                                    {
+                                        PromoForLater BTLPromo = null;
+                                        var SelectedBtlPromo = BTLPromotiones.FirstOrDefault(x => x.PromoID == Convert.ToInt16(PromoDetailsList[0]) && x.PluginCode == PromoDetailsList[1]);
+                                        if (SelectedBtlPromo != null)
+                                            BTLPromo = db.PromoForLater.FirstOrDefault(x => x.RegID == nRegID && x.PromoCodeID == SelectedBtlPromo.ID);
+
+                                        db.CustomersOffers.Remove(OffersDetails);
+                                        if (BTLPromo != null)
+                                            db.PromoForLater.Remove(BTLPromo);
+
+                                        db.SaveChanges();
+                                    }
                                 }
                             }
                             else
                             {
-                                CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId && x.BookedNumberId == null);
-                                ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == null && x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.IsESIM == true);
-                                if (oESimDetails != null)
+                                foreach (string Promo in PromosList)
                                 {
-                                    oESimDetails.IsValid = false;
-                                    if (OffersDetails != null && OffersDetails.PromotionId == 24)
+                                    string[] strPromo = Promo.Split('_');
+
+                                    List<string> PromoDetailsList = new List<string>();
+                                    for (int i = 0; i < strPromo.Length; i++)
                                     {
-                                        db.CustomersOffers.Remove(OffersDetails);
+                                        PromoDetailsList.Add(strPromo[i].Trim());
                                     }
-                                    db.SaveChanges();
-                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                    return Response;
-                                }
-                                else
-                                {
-                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                    return Response;
+                                    CustomersOffers OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == oCustomerAgeRange.SubRegId && x.BookedNumberId == null && x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
+                                    ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.BookedNumberID == null && x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.IsESIM == true);
+                                    if (OffersDetails != null)
+                                        SelectedOffer = offerDetails.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
+                                    if (oESimDetails != null && OffersDetails != null && SelectedOffer.PreRequisite == "Esim")
+                                    {
+                                        oESimDetails.IsValid = false;
+                                        if (OffersDetails != null && OffersDetails.PromotionId == 24)
+                                        {
+                                            db.CustomersOffers.Remove(OffersDetails);
+                                        }
+                                        db.SaveChanges();
+                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                        return Response;
+                                    }
+                                    else if (OffersDetails != null)
+                                    {
+                                        PromoForLater BTLPromo = null;
+                                        var SelectedBtlPromo = BTLPromotiones.FirstOrDefault(x => x.PromoID == Convert.ToInt16(PromoDetailsList[0]) && x.PluginCode == PromoDetailsList[1]);
+                                        if (SelectedBtlPromo != null)
+                                            BTLPromo = db.PromoForLater.FirstOrDefault(x => x.RegID == nRegID && x.PromoCodeID == SelectedBtlPromo.ID);
+
+                                        db.CustomersOffers.Remove(OffersDetails);
+                                        if (BTLPromo != null)
+                                            db.PromoForLater.Remove(BTLPromo);
+
+                                        db.SaveChanges();
+                                    }
+                                    else
+                                    {
+                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                        return Response;
+                                    }
                                 }
                             }
                         }
@@ -517,6 +734,12 @@ namespace LP.WSC.Micro.FamilyOffers
             string COUNTRY_CODE = "";
             if (ClientContext.Instance != null)
             {
+                string[] strList = PromotionId.Split(',');
+                List<string> PromosList = new List<string>();
+                for (int i = 0; i < strList.Length; i++)
+                {
+                    PromosList.Add(strList[i].Trim());
+                }
                 int MainRegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 using (WSCEntities db = new WSCEntities())
                 {
@@ -531,25 +754,40 @@ namespace LP.WSC.Micro.FamilyOffers
                         {
                             List<OffersDetail> offersList = db.OffersDetail.ToList();
                             CustomersOffers SelectedOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == MainRegId && x.BookedNumberId == oBooked_Numbers.ID);
-
-                            string[] strList = PromotionId.Split('_');
-
-                            List<string> PromoDetailsList = new List<string>();
-                            for (int i = 0; i < strList.Length; i++)
+                            foreach (string promo in PromosList)
                             {
-                                PromoDetailsList.Add(strList[i].Trim());
-                            }
-                            OffersDetail offer = offersList.FirstOrDefault(x => x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
-                            if (SelectedOffers != null && offer != null)
-                            {
+                                string[] strPromo = promo.Split('_');
 
-                                if (SelectedOffers.GroupName == offer.GroupName)
+                                List<string> PromoDetailsList = new List<string>();
+                                for (int i = 0; i < strPromo.Length; i++)
                                 {
-                                    SelectedOffers.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
-                                    db.SaveChanges();
+                                    PromoDetailsList.Add(strPromo[i].Trim());
                                 }
-                                else
+
+                                OffersDetail offer = offersList.FirstOrDefault(x => x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
+                                if (SelectedOffers != null && offer != null)
                                 {
+
+                                    if (SelectedOffers.GroupName == offer.GroupName)
+                                    {
+                                        SelectedOffers.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                        db.SaveChanges();
+                                    }
+                                    else
+                                    {
+                                        CustomersOffers AddCustomerOffer = new CustomersOffers();
+                                        AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
+                                        AddCustomerOffer.RegId = MainRegId;
+                                        AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                        AddCustomerOffer.GroupName = offer.GroupName;
+                                        db.CustomersOffers.Add(AddCustomerOffer);
+                                        db.SaveChanges();
+                                    }
+                                }
+
+                                else if (offer != null)
+                                {
+
                                     CustomersOffers AddCustomerOffer = new CustomersOffers();
                                     AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
                                     AddCustomerOffer.RegId = MainRegId;
@@ -558,171 +796,32 @@ namespace LP.WSC.Micro.FamilyOffers
                                     db.CustomersOffers.Add(AddCustomerOffer);
                                     db.SaveChanges();
                                 }
-                            }
-
-                            else if (offer != null)
-                            {
-
-                                CustomersOffers AddCustomerOffer = new CustomersOffers();
-                                AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
-                                AddCustomerOffer.RegId = MainRegId;
-                                AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
-                                AddCustomerOffer.GroupName = offer.GroupName;
-                                db.CustomersOffers.Add(AddCustomerOffer);
-                                db.SaveChanges();
-                            }
-                            else
-                            {
-                                Response.Response = (new ValidationMsg())[ResponseCode.InvalidPromoCode].Result;
-                                return Response;
-                            }
-                            if (offer.PreRequisite != null && offer.PreRequisite == "Esim")
-                            {
-                                oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oBooked_Numbers.RegId && x.IsValid == true && x.BookedNumberID == oBooked_Numbers.ID);
-                                if (oESimDetails != null)
-                                {
-                                    if (oESimDetails.IsESIM == false)
-                                    {
-                                        oESimDetails.IsValid = false;
-                                        ESimDetails oNewESimDetails = new ESimDetails();
-                                        oNewESimDetails.RegID = (int)oBooked_Numbers.RegId;
-                                        oNewESimDetails.BookedNumberID = oBooked_Numbers.ID;
-                                        oNewESimDetails.IsValid = true;
-                                        oNewESimDetails.IsESIM = true;
-                                        oNewESimDetails.IsQSA = false;
-                                        db.ESimDetails.Add(oNewESimDetails);
-                                        db.SaveChanges();
-                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                        return Response;
-                                    }
-                                    else
-                                    {
-                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                        return Response;
-                                    }
-                                }
-                                else
-                                {
-                                    oESimDetails = new ESimDetails();
-                                    oESimDetails.RegID = (int)oBooked_Numbers.RegId;
-                                    oESimDetails.BookedNumberID = oBooked_Numbers.ID;
-                                    oESimDetails.IsValid = true;
-                                    oESimDetails.IsESIM = true;
-                                    oESimDetails.IsQSA = false;
-                                    db.ESimDetails.Add(oESimDetails);
-                                    db.SaveChanges();
-                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                    return Response;
-                                }
-                            }
-                            else
-                            {
-                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                return Response;
-                            }
-
-                        }
-                    }
-                    else
-                    {
-                        CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == MainRegId);
-                        if (oCustomerAgeRange != null)
-                        {
-                            List<OffersDetail> offersList = db.OffersDetail.ToList();
-                            CustomersOffers SelectedOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == MainRegId && x.BookedNumberId == null);
-
-                            string[] strList = PromotionId.Split('_');
-
-                            List<string> PromoDetailsList = new List<string>();
-                            for (int i = 0; i < strList.Length; i++)
-                            {
-                                PromoDetailsList.Add(strList[i].Trim());
-                            }
-                            OffersDetail offer = offersList.FirstOrDefault(x => x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
-                            if (SelectedOffers != null && offer != null)
-                            {
-
-                                if (SelectedOffers.GroupName == offer.GroupName)
-                                {
-                                    SelectedOffers.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
-                                    db.SaveChanges();
-                                }
-                                else
+                                else if (offer == null)
                                 {
                                     CustomersOffers AddCustomerOffer = new CustomersOffers();
-                                    AddCustomerOffer.BookedNumberId = null;
-                                    AddCustomerOffer.RegId = oCustomerAgeRange.SubRegId ?? 0;
+                                    AddCustomerOffer.BookedNumberId = oBooked_Numbers.ID;
+                                    AddCustomerOffer.RegId = MainRegId;
                                     AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
-                                    AddCustomerOffer.GroupName = offer.GroupName;
+                                    AddCustomerOffer.GroupName = null;
                                     db.CustomersOffers.Add(AddCustomerOffer);
                                     db.SaveChanges();
                                 }
-                            }
-
-                            else if (offer != null)
-                            {
-
-                                CustomersOffers AddCustomerOffer = new CustomersOffers();
-                                AddCustomerOffer.BookedNumberId = null;
-                                AddCustomerOffer.RegId = oCustomerAgeRange.SubRegId ?? 0;
-                                AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
-                                AddCustomerOffer.GroupName = offer.GroupName;
-                                db.CustomersOffers.Add(AddCustomerOffer);
-                                db.SaveChanges();
-                            }
-                            else
-                            {
-                                Response.Response = (new ValidationMsg())[ResponseCode.InvalidPromoCode].Result;
-                                return Response;
-                            }
-                            if (offer.PreRequisite != null && offer.PreRequisite == "Esim")
-                            {
-                                if (oCustomerAgeRange.Booked_Numbers != null && oCustomerAgeRange.Booked_Numbers.BookingStatus != 1)
+                                else
                                 {
-                                    oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.BookedNumberID == oCustomerAgeRange.Booked_Numbers.ID);
+                                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidPromoCode].Result;
+                                    return Response;
+                                }
+                                if (offer.PreRequisite != null && offer.PreRequisite == "Esim")
+                                {
+                                    oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oBooked_Numbers.RegId && x.IsValid == true && x.BookedNumberID == oBooked_Numbers.ID);
                                     if (oESimDetails != null)
                                     {
                                         if (oESimDetails.IsESIM == false)
                                         {
                                             oESimDetails.IsValid = false;
                                             ESimDetails oNewESimDetails = new ESimDetails();
-                                            oNewESimDetails.RegID = (int)oCustomerAgeRange.SubRegId;
-                                            oNewESimDetails.BookedNumberID = oCustomerAgeRange.Booked_Numbers.ID;
-                                            oNewESimDetails.IsValid = true;
-                                            oNewESimDetails.IsESIM = true;
-                                            oNewESimDetails.IsQSA = false;
-                                            db.ESimDetails.Add(oNewESimDetails);
-                                            db.SaveChanges();
-                                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                            return Response;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        oESimDetails = new ESimDetails();
-                                        oESimDetails.RegID = (int)oCustomerAgeRange.SubRegId; ;
-                                        oESimDetails.BookedNumberID = oCustomerAgeRange.Booked_Numbers.ID;
-                                        oESimDetails.IsValid = true;
-                                        oESimDetails.IsESIM = true;
-                                        oESimDetails.IsQSA = false;
-                                        db.ESimDetails.Add(oESimDetails);
-                                        db.SaveChanges();
-                                        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                        return Response;
-                                    }
-                                }
-                                else
-                                {
-                                    ESimDetails esimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oCustomerAgeRange.SubRegId && x.IsValid && x.BookedNumberID == null);
-
-                                    if (esimDetails != null)
-                                    {
-                                        if (esimDetails.IsESIM == false)
-                                        {
-                                            esimDetails.IsValid = false;
-                                            ESimDetails oNewESimDetails = new ESimDetails();
-                                            oNewESimDetails.RegID = (int)oCustomerAgeRange.SubRegId;
-                                            //oNewESimDetails.BookedNumberID = oCustomerAgeRange.Booked_Numbers.ID;
+                                            oNewESimDetails.RegID = (int)oBooked_Numbers.RegId;
+                                            oNewESimDetails.BookedNumberID = oBooked_Numbers.ID;
                                             oNewESimDetails.IsValid = true;
                                             oNewESimDetails.IsESIM = true;
                                             oNewESimDetails.IsQSA = false;
@@ -736,13 +835,12 @@ namespace LP.WSC.Micro.FamilyOffers
                                             Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                                             return Response;
                                         }
-
                                     }
                                     else
                                     {
                                         oESimDetails = new ESimDetails();
-                                        oESimDetails.RegID = (int)oCustomerAgeRange.SubRegId; ;
-                                        //oESimDetails.BookedNumberID = oCustomerAgeRange.Booked_Numbers.ID;
+                                        oESimDetails.RegID = (int)oBooked_Numbers.RegId;
+                                        oESimDetails.BookedNumberID = oBooked_Numbers.ID;
                                         oESimDetails.IsValid = true;
                                         oESimDetails.IsESIM = true;
                                         oESimDetails.IsQSA = false;
@@ -752,10 +850,151 @@ namespace LP.WSC.Micro.FamilyOffers
                                         return Response;
                                     }
                                 }
+                                else
+                                {
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                    return Response;
+                                }
                             }
-                            else
+
+                        }
+                    }
+                    else
+                    {
+                        CustomerAgeRange oCustomerAgeRange = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == MainRegId);
+                        if (oCustomerAgeRange != null)
+                        {
+                            List<OffersDetail> offersList = db.OffersDetail.ToList();
+                            CustomersOffers SelectedOffers = db.CustomersOffers.FirstOrDefault(x => x.RegId == MainRegId && x.BookedNumberId == null);
+
+                            foreach (string promo in PromosList)
                             {
-                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                string[] strPromo = promo.Split('_');
+
+                                List<string> PromoDetailsList = new List<string>();
+                                for (int i = 0; i < strPromo.Length; i++)
+                                {
+                                    PromoDetailsList.Add(strPromo[i].Trim());
+                                }
+                                OffersDetail offer = offersList.FirstOrDefault(x => x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
+                                if (SelectedOffers != null && offer != null)
+                                {
+
+                                    if (SelectedOffers.GroupName == offer.GroupName)
+                                    {
+                                        SelectedOffers.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                        db.SaveChanges();
+                                    }
+                                    else
+                                    {
+                                        CustomersOffers AddCustomerOffer = new CustomersOffers();
+                                        AddCustomerOffer.BookedNumberId = null;
+                                        AddCustomerOffer.RegId = oCustomerAgeRange.SubRegId ?? 0;
+                                        AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                        AddCustomerOffer.GroupName = offer.GroupName;
+                                        db.CustomersOffers.Add(AddCustomerOffer);
+                                        db.SaveChanges();
+                                    }
+                                }
+
+                                else if (offer != null)
+                                {
+
+                                    CustomersOffers AddCustomerOffer = new CustomersOffers();
+                                    AddCustomerOffer.BookedNumberId = null;
+                                    AddCustomerOffer.RegId = oCustomerAgeRange.SubRegId ?? 0;
+                                    AddCustomerOffer.PromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                                    AddCustomerOffer.GroupName = offer.GroupName;
+                                    db.CustomersOffers.Add(AddCustomerOffer);
+                                    db.SaveChanges();
+                                }
+                                else
+                                {
+                                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidPromoCode].Result;
+                                    return Response;
+                                }
+                                if (offer.PreRequisite != null && offer.PreRequisite == "Esim")
+                                {
+                                    if (oCustomerAgeRange.Booked_Numbers != null && oCustomerAgeRange.Booked_Numbers.BookingStatus != 1)
+                                    {
+                                        oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oCustomerAgeRange.SubRegId && x.IsValid == true && x.BookedNumberID == oCustomerAgeRange.Booked_Numbers.ID);
+                                        if (oESimDetails != null)
+                                        {
+                                            if (oESimDetails.IsESIM == false)
+                                            {
+                                                oESimDetails.IsValid = false;
+                                                ESimDetails oNewESimDetails = new ESimDetails();
+                                                oNewESimDetails.RegID = (int)oCustomerAgeRange.SubRegId;
+                                                oNewESimDetails.BookedNumberID = oCustomerAgeRange.Booked_Numbers.ID;
+                                                oNewESimDetails.IsValid = true;
+                                                oNewESimDetails.IsESIM = true;
+                                                oNewESimDetails.IsQSA = false;
+                                                db.ESimDetails.Add(oNewESimDetails);
+                                                db.SaveChanges();
+                                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                return Response;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            oESimDetails = new ESimDetails();
+                                            oESimDetails.RegID = (int)oCustomerAgeRange.SubRegId; ;
+                                            oESimDetails.BookedNumberID = oCustomerAgeRange.Booked_Numbers.ID;
+                                            oESimDetails.IsValid = true;
+                                            oESimDetails.IsESIM = true;
+                                            oESimDetails.IsQSA = false;
+                                            db.ESimDetails.Add(oESimDetails);
+                                            db.SaveChanges();
+                                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            return Response;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        ESimDetails esimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == oCustomerAgeRange.SubRegId && x.IsValid && x.BookedNumberID == null);
+
+                                        if (esimDetails != null)
+                                        {
+                                            if (esimDetails.IsESIM == false)
+                                            {
+                                                esimDetails.IsValid = false;
+                                                ESimDetails oNewESimDetails = new ESimDetails();
+                                                oNewESimDetails.RegID = (int)oCustomerAgeRange.SubRegId;
+                                                //oNewESimDetails.BookedNumberID = oCustomerAgeRange.Booked_Numbers.ID;
+                                                oNewESimDetails.IsValid = true;
+                                                oNewESimDetails.IsESIM = true;
+                                                oNewESimDetails.IsQSA = false;
+                                                db.ESimDetails.Add(oNewESimDetails);
+                                                db.SaveChanges();
+                                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                return Response;
+                                            }
+                                            else
+                                            {
+                                                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                                return Response;
+                                            }
+
+                                        }
+                                        else
+                                        {
+                                            oESimDetails = new ESimDetails();
+                                            oESimDetails.RegID = (int)oCustomerAgeRange.SubRegId; ;
+                                            //oESimDetails.BookedNumberID = oCustomerAgeRange.Booked_Numbers.ID;
+                                            oESimDetails.IsValid = true;
+                                            oESimDetails.IsESIM = true;
+                                            oESimDetails.IsQSA = false;
+                                            db.ESimDetails.Add(oESimDetails);
+                                            db.SaveChanges();
+                                            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                            return Response;
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                }
                             }
                         }
                         else
