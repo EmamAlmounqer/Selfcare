@@ -349,6 +349,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                     List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
                     ResultCode resultCode = new ResultCode();
                     List<SubscriptionActionHistory> SubscriptionsActionHistory = client.GetSubscriptionActionHistory(MSISDN, FromDate, ToDate, true, true, out resultCode);
+                    
                     SubscriptionsActionHistory = SubscriptionsActionHistory.OrderByDescending(p => p.ActionDateTime).Where(p => p.PaymentHistory.Count > 0).ToList();
                     foreach (SubscriptionActionHistory item in SubscriptionsActionHistory)
                     {
@@ -386,6 +387,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                 Unit = plan.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(plan.InitialValue).Type : plan.Unit.ToString()
 
                             });
+
 
                             if (item.PaymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet && p.PaidAmount > 0))
                             {
