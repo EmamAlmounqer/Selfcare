@@ -245,4 +245,12 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
 
 
     }
+
+    public class SocialChannels
+    {
+        public string Code { set; get; }
+        public bool IsLimited { set; get; }
+    }
 }
+
+
