@@ -449,6 +449,11 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                                 DriverName = TripInformationResponseobj.driver_details.driver_name,
                                 DriverPhoneNumber = TripInformationResponseobj.driver_details.driver_number
                             };
+                            if(DriverDetailsobj.DriverPhoneNumber == "unknown driver_number")
+                            {
+                                DriverDetailsobj.DriverPhoneNumber = "966573996836";
+                            }
+                            
                         }
                         if (TripInformationResponseobj.vehicle_details != null)
                         {

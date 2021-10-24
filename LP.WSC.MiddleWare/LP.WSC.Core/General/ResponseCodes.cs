@@ -2690,6 +2690,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7246")]
         YouAluradyhavethispromo,
 
+        [Description("You can not transfer credit to yourself")]
+        [WSCEnumAttribute("-7247")]
+        Youcannottransfercredittoyourself,
+
     }
 
     public class ValidationMsg

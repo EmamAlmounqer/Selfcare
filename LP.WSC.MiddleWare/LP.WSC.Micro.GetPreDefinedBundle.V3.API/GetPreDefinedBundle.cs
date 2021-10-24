@@ -271,7 +271,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.v3.API
                                         _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
 
                                     }
-                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId) , MSISDN = MSISDN, Promotion = new PromotionRequest { PromotionId = PromotionId, PluginCode = PluginCode, PromotionDetails = _PromotionDetails } }, out resultCode);
+                                    PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId) , MSISDN = MSISDN, Promotion = new PromotionRequest { PromotionId = PromotionId, PluginCode = PluginCode, PromotionDetails = _PromotionDetails }}, out resultCode);
                                     responseCode1 = resultCode.ErrorCode;
 
                                 }

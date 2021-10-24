@@ -801,7 +801,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     [Serializable]
     [DataContract]
-    public class PromotionIDs 
+    public class PromotionIDs
     {
         [DataMember]
         public int PromotionId { get; set; }
@@ -1965,17 +1965,17 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string BookedNumber { set; get; }
         [DataMember]
         public string BookingDate { set; get; }
-        
+
         [DataMember]
         public string ReservationState { set; get; }
 
         [DataMember]
         public string ActivationState { set; get; }
 
-       
+
         [DataMember]
         public string ActivationDate { set; get; }
-        
+
         [DataMember]
         public string Name { set; get; }
 
@@ -1999,12 +1999,36 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [DataMember]
         public string ActivationType { set; get; }
-        
+
         [DataMember]
         public EligibilityDetail EligibilityDetail { set; get; }
 
-      
-       
+        [DataMember]
+        public bool DeliveryCoverage { set; get; }
+
+        [DataMember]
+        public string SimDeliveryStatus { set; get; }
+
+        [DataMember]
+        public DeliveryCoordinates DeliveryCity { set; get; }
+
+    }
+
+
+   
+
+   [Serializable]
+    [DataContract]
+    public class DeliveryCoordinates
+    {
+        [DataMember]
+        public double longitude { set; get; }
+
+        [DataMember]
+        public double latitude { set; get; }
+
+        
+
 
     }
 
@@ -2021,7 +2045,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public DateTime date { set; get; }
 
-       
+
     }
 
     [Serializable]

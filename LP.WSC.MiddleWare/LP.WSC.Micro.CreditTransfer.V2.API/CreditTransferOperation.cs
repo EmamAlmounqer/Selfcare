@@ -63,35 +63,11 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                 int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 if (string.IsNullOrWhiteSpace(currentCustomerMSISDN))
                 {
-                    // Convert from Arabic Digit to English 
-                    currentCustomerMSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(currentCustomerMSISDN);
-                    ///////////////////////////////////////////////////////////////////////////////////
+                   
                     HttpClientContext.Add("ResponseCode", "9");
                     using (WSCEntities db = new WSCEntities())
                     {
-                        // Convert from Arabic Digit to English 
-                        if (!Regex.IsMatch(currentCustomerMSISDN, "^[a-zA-Z0-9]*$"))
-                        {
-
-
-                            string EnglishNumbers = "";
-
-                            for (int i = 0; i < currentCustomerMSISDN.Length; i++)
-                            {
-                                if (Char.IsDigit(currentCustomerMSISDN[i]))
-                                {
-                                    EnglishNumbers += char.GetNumericValue(currentCustomerMSISDN, i);
-                                }
-                                else
-                                {
-                                    EnglishNumbers += currentCustomerMSISDN[i].ToString();
-                                }
-                            }
-                            currentCustomerMSISDN = EnglishNumbers;
-
-
-                        }
-                        ///////////////////////////////////////////////////////////////////////////////////
+                      
                         if (!request.TransferFrom.StartsWith(COUNTRY_CODE))
                         {
                             request.TransferFrom = CommonUtilites.AddCountryCodeToMSISDN(request.TransferFrom);
@@ -111,6 +87,12 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     }
                 }
                 request.TransferTo = request.TransferTo.Replace(" ", string.Empty);
+                // Convert from Arabic Digit to English 
+                request.TransferFrom = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(request.TransferTo);
+               
+                currentCustomerMSISDN = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(currentCustomerMSISDN);
+
+                ///////////////////////////////////////////////////////////////////////////////////
                 int AmountRiyal = Convert.ToInt32(request.Amount);
                 //format the number of the transfer to
 
@@ -129,10 +111,12 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
                 }
 
-
-                // int customerDetails = NobillCustomerDetails.GetCustomerData(request.TransferTo, out customerDataDetails);
-
-                //Validate the Credit transfer inputs through CreditTransferService : ValidateTransferInputs
+                if(currentCustomerMSISDN == request.TransferTo)
+                {
+                    verificationResult.Response = (new ValidationMsg())[ResponseCode.Youcannottransfercredittoyourself].Result;
+                    return verificationResult;
+                }
+               
                 using (CreditTransferService.CreditTransferServiceClient client = new CreditTransferService.CreditTransferServiceClient())
                 {
                     client.ClientCredentials.Windows.ClientCredential.UserName = _creditTransferUsername;
