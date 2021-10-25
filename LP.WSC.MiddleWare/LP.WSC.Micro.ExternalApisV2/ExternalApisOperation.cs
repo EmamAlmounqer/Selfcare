@@ -852,6 +852,25 @@ namespace LP.WSC.Micro.ExternalApisV2
                             result.Date = info.SubmitTime ?? default(DateTime);
                         }
 
+                        // Add delivery Details 
+
+                        DeliveryRequest CustomerDeliveryDetails = db.DeliveryRequest.OrderByDescending(x => x.RequestDateTime).FirstOrDefault(x => x.RegID == user.ID);
+                        if(CustomerDeliveryDetails!=null)
+                        {
+                            result.DeliveryCity = new DeliveryCoordinates();
+                            result.DeliveryCity.latitude = Convert.ToDouble(CustomerDeliveryDetails.Latitude);
+                            result.DeliveryCity.longitude = Convert.ToDouble(CustomerDeliveryDetails.Longitude);
+
+                            result.DeliveryCoverage = false;
+                            if (CustomerDeliveryDetails.TripEndedDateTime != null && CustomerDeliveryDetails.DeliveryStatusId == 5)
+                                result.SimDeliveryStatus = "Delivered";
+                            else if (CustomerDeliveryDetails.DeliveryStatusId == 4)
+                                result.SimDeliveryStatus = "Canceled";
+                            else
+                                result.SimDeliveryStatus = "Not yet";
+
+                        }
+
                         results.Add(result);
 
 
