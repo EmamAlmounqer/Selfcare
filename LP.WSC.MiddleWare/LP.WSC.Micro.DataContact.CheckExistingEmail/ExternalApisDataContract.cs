@@ -2302,4 +2302,35 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class GetOffersDetailsResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<OffersDetails> OffersDetails { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class OffersDetails
+    {
+        [DataMember]
+        public int ID { get; set; }
+        [DataMember]
+        public int PromotionId { get; set; }
+        [DataMember]
+        public string PluginCode { get; set; }
+        [DataMember]
+        public string OfferType { get; set; }
+        [DataMember]
+        public string NavigationKey { get; set; }
+        [DataMember]
+        public string PreRequisite { get; set; }
+        [DataMember]
+        public string GroupName { get; set; }
+        [DataMember]
+        public bool? IsAdvertising { get; set; }
+    }
+
 }

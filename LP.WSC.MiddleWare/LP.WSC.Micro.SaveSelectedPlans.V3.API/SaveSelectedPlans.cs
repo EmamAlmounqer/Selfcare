@@ -13,6 +13,8 @@ using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
 using LP.WSC.Core.POPlanServices;
 using System.Text.RegularExpressions;
 using System.Runtime.Remoting.Messaging;
+using System.Threading.Tasks;
+
 namespace LP.WSC.Micro.SaveSelectedPlans.API
 {
 
@@ -245,6 +247,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     //        LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = number.Registration.CustomerID, description = CRMFlowStatusSavePlan(RegID), customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
                     //    }
                     //}
+                   
                     if (!string.IsNullOrEmpty(deviceId))
                         HttpClientContext.Add("uniqueDeviceId", deviceId);
                     if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
@@ -536,6 +539,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         if (responseResult.ErrorCode == "000")
                             result.PlanPromotions.Add(new Promotions() { IsPromoCode = true, Type = benefit.PromotionDTO.Type, Value = benefit.PromotionDTO.Value.Replace("_", "-") });
                     }
+
+                    Task.Run(() => LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = registration.CustomerID, description = CRMFlowStatusSavePlan(RegID), customerjourneystatus = "Selected Plan", customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") }));
                     responseCode = 0;
                     SavedPlans.Add(result);
                     return SavedPlans;

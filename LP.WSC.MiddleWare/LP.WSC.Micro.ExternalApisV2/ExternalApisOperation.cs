@@ -788,13 +788,13 @@ namespace LP.WSC.Micro.ExternalApisV2
             {
                 try
                 {
-
-                    if (user.Booked_Numbers != null && user.Booked_Numbers.Count > 0)
+                    List<Booked_Numbers> Numberdetails = db.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
+                    if (Numberdetails != null && Numberdetails.Count > 0)
                     {
 
                         UserDetail result = new UserDetail();
 
-                        Booked_Numbers LastBookedNumber = user.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.IsPrimary == true/* && x.ProductCode == "1"*/);
+                        Booked_Numbers LastBookedNumber = Numberdetails.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.IsPrimary == true /* && x.ProductCode == "1"*/);
                         result.BookedNumber = LastBookedNumber.BookedNumber;
                         result.BookingDate = LastBookedNumber.ReservationTime.ToString();
                         result.Email = user.Email;
@@ -828,10 +828,33 @@ namespace LP.WSC.Micro.ExternalApisV2
                         }
                         else if(LastBookedNumber.DeliveryRequestId!=null)
                         {
+                            DeliveryRequest CustomerDeliveryDetails = db.DeliveryRequest.OrderByDescending(x => x.RequestDateTime).FirstOrDefault(x => x.RegID == user.ID &&x.ID== LastBookedNumber.DeliveryRequestId);
                             result.PaymentDetails = new PaymentDetails();
-                            result.PaymentDetails.Amount = LastBookedNumber.DeliveryRequest.FirstOrDefault(x => x.ID == LastBookedNumber.DeliveryRequestId).AmountToCollect??0;
-                            result.PaymentDetails.date = LastBookedNumber.DeliveryRequest.FirstOrDefault(x => x.ID == LastBookedNumber.DeliveryRequestId).RequestDateTime;
+                            result.PaymentDetails.Amount = CustomerDeliveryDetails.AmountToCollect??0;
+                            result.PaymentDetails.date = CustomerDeliveryDetails.RequestDateTime;
                             result.PaymentDetails.PaymentMethod = "COD";
+
+                           
+                            if (CustomerDeliveryDetails != null)
+                            {
+                                result.DeliveryCity = new DeliveryCoordinates();
+                                result.DeliveryCity.latitude = Convert.ToDouble(CustomerDeliveryDetails.Latitude);
+                                result.DeliveryCity.longitude = Convert.ToDouble(CustomerDeliveryDetails.Longitude);
+
+
+                                if (CustomerDeliveryDetails.TripEndedDateTime != null && CustomerDeliveryDetails.DeliveryStatusId == 5)
+                                    result.SimDeliveryStatus = "Delivered";
+                                else if (CustomerDeliveryDetails.DeliveryStatusId == 4 || CustomerDeliveryDetails.CustomerCancelationTime!=null || CustomerDeliveryDetails.DeliveryClosingReason!=null)
+                                    result.SimDeliveryStatus = "Canceled";
+                                else
+                                    result.SimDeliveryStatus = "Not yet";
+
+                                if (CustomerDeliveryDetails.DeliveryClosingReason == 7 && CustomerDeliveryDetails.CustomerCancelationReason == "CanNotGetETA")
+                                    result.DeliveryCoverage = false;
+                                else
+                                    result.DeliveryCoverage = true;
+
+                            }
                         }
 
                         if (user.CustomerEligibililty != null)
@@ -854,22 +877,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                         // Add delivery Details 
 
-                        DeliveryRequest CustomerDeliveryDetails = db.DeliveryRequest.OrderByDescending(x => x.RequestDateTime).FirstOrDefault(x => x.RegID == user.ID);
-                        if(CustomerDeliveryDetails!=null)
-                        {
-                            result.DeliveryCity = new DeliveryCoordinates();
-                            result.DeliveryCity.latitude = Convert.ToDouble(CustomerDeliveryDetails.Latitude);
-                            result.DeliveryCity.longitude = Convert.ToDouble(CustomerDeliveryDetails.Longitude);
-
-                            result.DeliveryCoverage = false;
-                            if (CustomerDeliveryDetails.TripEndedDateTime != null && CustomerDeliveryDetails.DeliveryStatusId == 5)
-                                result.SimDeliveryStatus = "Delivered";
-                            else if (CustomerDeliveryDetails.DeliveryStatusId == 4)
-                                result.SimDeliveryStatus = "Canceled";
-                            else
-                                result.SimDeliveryStatus = "Not yet";
-
-                        }
+                        
 
                         results.Add(result);
 
@@ -911,7 +919,35 @@ namespace LP.WSC.Micro.ExternalApisV2
             return Response;
         }
 
-       
+
+        #region Methods :: OffersDetails
+        public static GetOffersDetailsResponse GetOffersDetails()
+        {
+            GetOffersDetailsResponse oGetOffersDetailsResponse = new GetOffersDetailsResponse();
+            ExternalApis externalApi = new ExternalApis();
+            oGetOffersDetailsResponse = externalApi.GetOffersDetails();
+            return oGetOffersDetailsResponse;
+        }
+
+        public static booleanResult AddOfferDetails(int promotionId, string pluginCode, string offerType, string groupName, string preRequisite, bool isAdvertising, string navigationKey)
+        {
+            booleanResult response = new booleanResult();
+            ExternalApis externalApi = new ExternalApis();
+            response = externalApi.AddOfferDetails(promotionId, pluginCode, offerType, groupName, preRequisite, isAdvertising, navigationKey);
+            return response;
+        }
+
+        public static booleanResult DeleteOfferDetails(int PromotionId)
+        {
+            booleanResult response = new booleanResult();
+            ExternalApis externalApi = new ExternalApis();
+            response = externalApi.DeleteOfferDetails(PromotionId);
+            return response;
+        }
+
+        #endregion
+
+
 
 
     }

@@ -115,5 +115,16 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         PaymentTransactionsLogs GetPaymentTransactions(string FromDate, string ToDate, string MSISDN);
+
+        [OperationContract]
+        booleanResult AddOfferDetails(int PromotionId, string PluginCode, string OfferType, string GroupName, string PreRequisite, bool IsAdvertising, string NavigationKey);
+
+
+        [OperationContract]
+        booleanResult DeleteOfferDetails(int PromotionId);
+
+        [OperationContract]
+        GetOffersDetailsResponse GetOffersDetails();
+
     }
 }

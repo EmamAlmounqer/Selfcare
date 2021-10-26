@@ -328,7 +328,8 @@ namespace LP.WSC.Micro.Promotion.API.v2
                     }
                     using (POPlanServices client = new POPlanServices())
                     {
-                        if (MSISDN != null && !string.IsNullOrEmpty(MSISDN) && promocode.IsMGM != true)
+                        
+                        if (MSISDN != null && !string.IsNullOrEmpty(MSISDN) && bookednumber.BookingStatus==1 && promocode.IsMGM != true)
                         {
                             promotionBenefit = client.EvalutePromotion(client.GetProductCode(regId), Convert.ToInt16(promocode.PromoID), promocode.PluginCode, MSISDN, null, out resultCode);
                             var CustomerSubscripthioninfo = client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);

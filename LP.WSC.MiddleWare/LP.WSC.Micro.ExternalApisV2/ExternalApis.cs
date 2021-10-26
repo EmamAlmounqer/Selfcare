@@ -3347,6 +3347,111 @@ namespace LP.WSC.Micro.ExternalApisV2
         }
 
 
+        #region Methods :: OffersDetails
+        public GetOffersDetailsResponse GetOffersDetails()
+        {
+            GetOffersDetailsResponse oGetOffersDetailsResponse = new GetOffersDetailsResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+                oGetOffersDetailsResponse.OffersDetails = new List<OffersDetails>();
+                List<OffersDetail> lstOffersDetail = db.OffersDetail.ToList();
+                OffersDetails oOffersDetails = null;
+                foreach (OffersDetail item in lstOffersDetail)
+                {
+                    oOffersDetails = new OffersDetails();
+                    oOffersDetails.ID = item.Id;
+                    oOffersDetails.PromotionId = item.PromotionId;
+                    oOffersDetails.PluginCode = item.PluginCode;
+                    oOffersDetails.OfferType = item.OfferType;
+                    oOffersDetails.NavigationKey = item.NavigationKey;
+                    oOffersDetails.PreRequisite = item.PreRequisite;
+                    oOffersDetails.GroupName = item.GroupName;
+                    oOffersDetails.IsAdvertising = item.IsAdvertising;
+                    oGetOffersDetailsResponse.OffersDetails.Add(oOffersDetails);
+                }
+                oGetOffersDetailsResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return oGetOffersDetailsResponse;
+            }
+        }
+
+        public booleanResult AddOfferDetails(int promotionId, string pluginCode, string offerType, string groupName, string preRequisite, bool? isAdvertising, string navigationKey)
+        {
+            booleanResult Result = new booleanResult();
+
+            if (promotionId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+
+                    OffersDetail oOffersDetail = db.OffersDetail.FirstOrDefault(x => x.PromotionId == promotionId);
+                    if (oOffersDetail == null)
+                    {
+                        OffersDetail AddOffersDetail = new OffersDetail()
+                        {
+                            PromotionId = promotionId,
+                            PluginCode = pluginCode,
+                            GroupName = groupName,
+                            OfferType = offerType,
+                            PreRequisite = preRequisite,
+                            IsAdvertising = isAdvertising,
+                            NavigationKey = navigationKey,
+                        };
+                        db.OffersDetail.Add(AddOffersDetail);
+                    }
+                    else
+                    {
+                        oOffersDetail.PromotionId = promotionId != 0 ? promotionId : oOffersDetail.PromotionId;
+                        oOffersDetail.PluginCode = /*!string.IsNullOrEmpty(pluginCode) ? pluginCode :*/ oOffersDetail.PluginCode;
+                        oOffersDetail.GroupName = !string.IsNullOrEmpty(groupName) ? groupName : oOffersDetail.GroupName;
+                        oOffersDetail.OfferType = !string.IsNullOrEmpty(offerType) ? offerType : oOffersDetail.OfferType;
+                        oOffersDetail.PreRequisite = !string.IsNullOrEmpty(preRequisite) ? preRequisite : oOffersDetail.PreRequisite;
+                        oOffersDetail.IsAdvertising = isAdvertising != null ? isAdvertising : oOffersDetail.IsAdvertising;
+                        oOffersDetail.NavigationKey = !string.IsNullOrEmpty(navigationKey) ? navigationKey : oOffersDetail.NavigationKey;
+                    }
+
+                    db.SaveChanges();
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
+                }
+            }
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.InvalidParameter].Result;
+                return Result;
+            }
+        }
+
+        public booleanResult DeleteOfferDetails(int PromotionId)
+        {
+            booleanResult Result = new booleanResult();
+            if (PromotionId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    OffersDetail oOffersDetail = db.OffersDetail.FirstOrDefault(x => x.PromotionId == PromotionId);
+                    if (oOffersDetail != null)
+                    {
+                        db.OffersDetail.Remove(oOffersDetail);
+                        db.SaveChanges();
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return Result;
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.InvalidParameter].Result;
+                        return Result;
+                    }
+                }
+            }
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.InvalidParameter].Result;
+                return Result;
+            }
+        }
+        #endregion
+
+
     }
 
 }
