@@ -233,7 +233,7 @@ namespace LP.WSC.Micro.friendManagement
                         return Result;
                     }
 
-                  
+
                     db.SaveChanges();
                 }
 
@@ -252,7 +252,8 @@ namespace LP.WSC.Micro.friendManagement
                         AccessTypeID = 2,
                         TagName = FriendName ?? string.Empty
                     });
-                    activeOTP.Status = 0;
+                    if (activeOTP != null)
+                        activeOTP.Status = 0;
                     db.SaveChanges();
                 }
 
@@ -358,10 +359,10 @@ namespace LP.WSC.Micro.friendManagement
             try
             {
                 int regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                if (MSISDN!=null && !MSISDN.StartsWith(COUNTRY_CODE))
+                if (MSISDN != null && !MSISDN.StartsWith(COUNTRY_CODE))
                     MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
 
-                if (FriendMSISDN !=null && !FriendMSISDN.StartsWith(COUNTRY_CODE))
+                if (FriendMSISDN != null && !FriendMSISDN.StartsWith(COUNTRY_CODE))
                     FriendMSISDN = CommonUtilites.AddCountryCodeToMSISDN(FriendMSISDN);
 
                 bool HaveBookedNumber = CheckFriendHaveBookedNumber(FriendMSISDN, regid);
@@ -399,7 +400,7 @@ namespace LP.WSC.Micro.friendManagement
             }
             return HaveBookedNumber;
         }
-        public string GenerateOTP(string MSISDN , string FriendMSISDN)
+        public string GenerateOTP(string MSISDN, string FriendMSISDN)
         {
             string verficationCode = string.Empty;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
