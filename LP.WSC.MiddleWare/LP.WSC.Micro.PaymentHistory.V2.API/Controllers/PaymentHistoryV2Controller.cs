@@ -35,7 +35,8 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API.Controllers
                 {
                     using (PaymentHistoryOperation opration = new PaymentHistoryOperation())
                     {
-                        returnParam = opration._GetPaymentTransactionsHistory(fromDate, toDate, MSISDN);
+                        returnParam = opration._GetPaymentTransactionsHistory
+                            (fromDate, toDate, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetPaymentTransactionsHistory");
                         //returnParam = new PaymentTransactionsLogs
