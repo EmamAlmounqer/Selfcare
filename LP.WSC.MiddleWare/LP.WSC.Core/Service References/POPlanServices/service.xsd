@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
-  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
   <xs:element name="Subscribe">
     <xs:complexType>
       <xs:sequence>
@@ -885,20 +885,21 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="GetPlanTransferDenominiationHistorys">
+  <xs:element name="GetPlanTransferDenominiationHistory">
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
         <xs:element xmlns:q73="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="serviceType" type="q73:eServiceType" />
         <xs:element minOccurs="0" name="historyFrom" nillable="true" type="xs:dateTime" />
         <xs:element minOccurs="0" name="historyTo" nillable="true" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="transferDirection" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="GetPlanTransferDenominiationHistorysResponse">
+  <xs:element name="GetPlanTransferDenominiationHistoryResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q74="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPlanTransferDenominiationHistorysResult" nillable="true" type="q74:ArrayOfTransferDenominiationHistory" />
+        <xs:element xmlns:q74="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPlanTransferDenominiationHistoryResult" nillable="true" type="q74:ArrayOfTransferDenominiationHistory" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -1214,6 +1215,21 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element xmlns:q105="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetActiveMGMRefereesResult" nillable="true" type="q105:MGMDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="HandleMGMExpiredCycleSubscription">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="subscriptionid" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="HandleMGMExpiredCycleSubscriptionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="HandleMGMExpiredCycleSubscriptionResult" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

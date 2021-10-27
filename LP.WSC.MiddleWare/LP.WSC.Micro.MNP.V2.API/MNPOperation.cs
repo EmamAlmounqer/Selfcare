@@ -284,7 +284,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                         db.SaveChanges();
                                                     }
                                                 }
-                                               
+
                                             }
                                             db.SaveChanges();
                                             //--------------------------------------------If It is A Main Account And had plan Connect to Expired Number--------------------------------------
@@ -300,12 +300,22 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                         UserplansDetails.BookedNumberId = MNPBookedNumber.ID;
 
                                                         CustomerAgeRange pendingCustomer = db.CustomerAgeRange.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.MainRegId == UserRegistration.ID);
-                                                        if (pendingCustomer != null && pendingCustomer.SubRegId == UserRegistration.ID && (pendingCustomer.Booked_Numbers==null || (pendingCustomer.Booked_Numbers!=null&& pendingCustomer.Booked_Numbers.ReservationStatus!=(int)ReservationType.commit)))
+                                                        if (pendingCustomer != null && pendingCustomer.SubRegId == UserRegistration.ID && (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))
                                                         {
                                                             pendingCustomer.BookedNumberId = MNPBookedNumber.ID;
                                                             List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == pendingCustomer.SubRegId).ToList();
                                                             if (Customeroffer != null && Customeroffer.Count > 0)
                                                             {
+                                                                Customeroffer.ForEach(x => x.BookedNumberId = MNPBookedNumber.ID);
+                                                                db.SaveChanges();
+                                                            }
+                                                        }
+                                                        else
+                                                        {
+                                                            List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == UserRegistration.ID).ToList();
+                                                            if (Customeroffer != null && Customeroffer.Count > 0)
+                                                            {
+
                                                                 Customeroffer.ForEach(x => x.BookedNumberId = MNPBookedNumber.ID);
                                                                 db.SaveChanges();
                                                             }

@@ -2694,6 +2694,12 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7247")]
         Youcannottransfercredittoyourself,
 
+        [Description("You are trying to addduplicate Friend")]
+        [WSCEnumAttribute("-7248")]
+        YouaretryingtoaddduplicateFriend,
+
+
+        
     }
 
     public class ValidationMsg

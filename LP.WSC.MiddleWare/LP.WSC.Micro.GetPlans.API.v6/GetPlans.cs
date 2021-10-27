@@ -2060,7 +2060,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     {
                         LP.WSC.Core.POPlanServices.ContentSubscriptionStatus contentSubscriptionStatus = new LP.WSC.Core.POPlanServices.ContentSubscriptionStatus();
                         contentSubscriptionStatus = client.GetContentSubscriptionStatus(MSISDN, LP.WSC.Core.POPlanServices.eServiceType.ANGHAMI, out resultCode);
-                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle} }, out resultCode);
+                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                         if (ListIDs.Contains((int)eServiceType.ANGHAMI))
                         {
                             AvailableAngamiService = client.GetServices(new ServiceRequest { ServiceTypes = new List<int> { (int)eServiceType.ANGHAMI }, ProductCode = productCode, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.StandaloneRenewable } }, out resultCode);
@@ -2156,22 +2156,31 @@ namespace LP.WSC.Micro.GetPlans.API
                     else
                     {
                         List<OffersDetail> list = db.OffersDetail.ToList();
-                        CustomersOffers ApplayedOffer = null;
-                        ApplayedOffer = db.CustomersOffers.FirstOrDefault(x => x.RegId == regId && x.BookedNumberId == null);
-                        if (ApplayedOffer != null)
+                        List<CustomersOffers> ApplayedOffer = null;
+                        List<PromotionRequest> PoPromoList = new List<PromotionRequest>();
+                        ApplayedOffer = db.CustomersOffers.Where(x => x.RegId == regId && x.BookedNumberId == null).ToList();
+                        if (ApplayedOffer != null && ApplayedOffer.Count > 0)
                         {
-                            var Offerdetails = list.FirstOrDefault(x => x.PromotionId == ApplayedOffer.PromotionId);
-                            Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
-                            ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
-                            if (simDetails != null && simDetails.IsESIM == true)
+                            foreach (var offre in ApplayedOffer)
                             {
-                                _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                PromotionRequest PoPromo = new PromotionRequest();
+                                var Offerdetails = list.FirstOrDefault(x => x.PromotionId == offre.PromotionId);
+                                Dictionary<string, string> _PromotionDetails = new Dictionary<string, string>();
+                                PoPromo.PluginCode = Offerdetails.PluginCode;
+                                PoPromo.PromotionId = Offerdetails.PromotionId;
+                                ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
+                                if (simDetails != null && simDetails.IsESIM == true)
+                                {
+                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "esim" } };
+                                }
+                                else
+                                {
+                                    _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
+                                }
+                                PoPromo.PromotionDetails = _PromotionDetails;
+                                PoPromoList.Add(PoPromo);
                             }
-                            else
-                            {
-                                _PromotionDetails = new Dictionary<string, string> { { "SimType", "Normal" } };
-                            }
-                            packagePriceTables = client.GetPackagePriceListV2(new ServiceRequest { ProductCode = productCode, Promotion = new PromotionRequest { PromotionId = Offerdetails.PromotionId, PluginCode = Offerdetails.PluginCode, PromotionDetails = _PromotionDetails }, IncludeOptionalServices = isIncludePromotion }, out resultCode);
+                            packagePriceTables = client.GetPackagePriceListV2(new ServiceRequest { ProductCode = productCode,Promotions= PoPromoList, IncludeOptionalServices = isIncludePromotion }, out resultCode);
                         }
                         else
                         {

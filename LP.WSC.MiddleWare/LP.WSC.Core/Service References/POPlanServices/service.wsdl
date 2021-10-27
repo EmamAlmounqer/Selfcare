@@ -9,12 +9,12 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
-      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
-      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
+      <xsd:import namespace="http://tempuri.org/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPlanService_Subscribe_InputMessage">
@@ -545,13 +545,13 @@
   <wsdl:message name="IPlanService_GetPlanTransferDenominiations_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q58="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q58:ResultCode" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_GetPlanTransferDenominiationHistorys_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetPlanTransferDenominiationHistorys" />
+  <wsdl:message name="IPlanService_GetPlanTransferDenominiationHistory_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanTransferDenominiationHistory" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_GetPlanTransferDenominiationHistorys_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetPlanTransferDenominiationHistorysResponse" />
+  <wsdl:message name="IPlanService_GetPlanTransferDenominiationHistory_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanTransferDenominiationHistoryResponse" />
   </wsdl:message>
-  <wsdl:message name="IPlanService_GetPlanTransferDenominiationHistorys_ResultCodeFault_FaultMessage">
+  <wsdl:message name="IPlanService_GetPlanTransferDenominiationHistory_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q59="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q59:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_CanTransferPlanBalance_InputMessage">
@@ -743,6 +743,15 @@
   <wsdl:message name="IPlanService_GetActiveMGMReferees_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q80="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q80:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_HandleMGMExpiredCycleSubscription_InputMessage">
+    <wsdl:part name="parameters" element="tns:HandleMGMExpiredCycleSubscription" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_HandleMGMExpiredCycleSubscription_OutputMessage">
+    <wsdl:part name="parameters" element="tns:HandleMGMExpiredCycleSubscriptionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_HandleMGMExpiredCycleSubscription_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q81="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q81:ResultCode" />
+  </wsdl:message>
   <wsdl:message name="IPlanService_EnableCustomerSurcharge_InputMessage">
     <wsdl:part name="parameters" element="tns:EnableCustomerSurcharge" />
   </wsdl:message>
@@ -750,7 +759,7 @@
     <wsdl:part name="parameters" element="tns:EnableCustomerSurchargeResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_EnableCustomerSurcharge_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q81="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q81:ResultCode" />
+    <wsdl:part xmlns:q82="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q82:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_DisableCustomerSurcharge_InputMessage">
     <wsdl:part name="parameters" element="tns:DisableCustomerSurcharge" />
@@ -759,7 +768,7 @@
     <wsdl:part name="parameters" element="tns:DisableCustomerSurchargeResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_DisableCustomerSurcharge_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q82="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q82:ResultCode" />
+    <wsdl:part xmlns:q83="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q83:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetCustomerSurchargeStatus_InputMessage">
     <wsdl:part name="parameters" element="tns:GetCustomerSurchargeStatus" />
@@ -768,7 +777,7 @@
     <wsdl:part name="parameters" element="tns:GetCustomerSurchargeStatusResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetCustomerSurchargeStatus_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q83="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q83:ResultCode" />
+    <wsdl:part xmlns:q84="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q84:ResultCode" />
   </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
@@ -1067,10 +1076,10 @@
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationsResponse" message="tns:IPlanService_GetPlanTransferDenominiations_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPlanTransferDenominiations_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
-    <wsdl:operation name="GetPlanTransferDenominiationHistorys">
-      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorys" message="tns:IPlanService_GetPlanTransferDenominiationHistorys_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorysResponse" message="tns:IPlanService_GetPlanTransferDenominiationHistorys_OutputMessage" />
-      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorysResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPlanTransferDenominiationHistorys_ResultCodeFault_FaultMessage" />
+    <wsdl:operation name="GetPlanTransferDenominiationHistory">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistory" message="tns:IPlanService_GetPlanTransferDenominiationHistory_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistoryResponse" message="tns:IPlanService_GetPlanTransferDenominiationHistory_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistoryResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPlanTransferDenominiationHistory_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
     <wsdl:operation name="CanTransferPlanBalance">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CanTransferPlanBalance" message="tns:IPlanService_CanTransferPlanBalance_InputMessage" />
@@ -1176,6 +1185,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetActiveMGMReferees" message="tns:IPlanService_GetActiveMGMReferees_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetActiveMGMRefereesResponse" message="tns:IPlanService_GetActiveMGMReferees_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetActiveMGMRefereesResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetActiveMGMReferees_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="HandleMGMExpiredCycleSubscription">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/HandleMGMExpiredCycleSubscription" message="tns:IPlanService_HandleMGMExpiredCycleSubscription_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/HandleMGMExpiredCycleSubscriptionResponse" message="tns:IPlanService_HandleMGMExpiredCycleSubscription_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/HandleMGMExpiredCycleSubscriptionResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_HandleMGMExpiredCycleSubscription_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
     <wsdl:operation name="EnableCustomerSurcharge">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/EnableCustomerSurcharge" message="tns:IPlanService_EnableCustomerSurcharge_InputMessage" />
@@ -1904,8 +1918,8 @@
         <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
-    <wsdl:operation name="GetPlanTransferDenominiationHistorys">
-      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorys" style="document" />
+    <wsdl:operation name="GetPlanTransferDenominiationHistory">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistory" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -2158,6 +2172,18 @@
     </wsdl:operation>
     <wsdl:operation name="GetActiveMGMReferees">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/GetActiveMGMReferees" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="HandleMGMExpiredCycleSubscription">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/HandleMGMExpiredCycleSubscription" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

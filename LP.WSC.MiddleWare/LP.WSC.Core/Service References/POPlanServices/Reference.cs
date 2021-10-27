@@ -1347,6 +1347,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CustomCounterConfigField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal DiscountValueField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1365,6 +1368,19 @@ namespace LP.WSC.Core.POPlanServices {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CustomCounterConfig {
+            get {
+                return this.CustomCounterConfigField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CustomCounterConfigField, value) != true)) {
+                    this.CustomCounterConfigField = value;
+                    this.RaisePropertyChanged("CustomCounterConfig");
+                }
             }
         }
         
@@ -1549,6 +1565,12 @@ namespace LP.WSC.Core.POPlanServices {
         private bool IsApplicableField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsAppliedPromotionWithSameServiceTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsIncludedWithOtherPromotionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int LastRenewalFreeServiceIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1721,6 +1743,32 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.IsApplicableField.Equals(value) != true)) {
                     this.IsApplicableField = value;
                     this.RaisePropertyChanged("IsApplicable");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> IsAppliedPromotionWithSameServiceType {
+            get {
+                return this.IsAppliedPromotionWithSameServiceTypeField;
+            }
+            set {
+                if ((this.IsAppliedPromotionWithSameServiceTypeField.Equals(value) != true)) {
+                    this.IsAppliedPromotionWithSameServiceTypeField = value;
+                    this.RaisePropertyChanged("IsAppliedPromotionWithSameServiceType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> IsIncludedWithOtherPromotion {
+            get {
+                return this.IsIncludedWithOtherPromotionField;
+            }
+            set {
+                if ((this.IsIncludedWithOtherPromotionField.Equals(value) != true)) {
+                    this.IsIncludedWithOtherPromotionField = value;
+                    this.RaisePropertyChanged("IsIncludedWithOtherPromotion");
                 }
             }
         }
@@ -2318,6 +2366,12 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eProcessAction> RedeemProccesesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> ReferrerCustomerIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> RelatedCustomerPromotionIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool SkipPromotionValidationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2498,6 +2552,32 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.RedeemProccesesField, value) != true)) {
                     this.RedeemProccesesField = value;
                     this.RaisePropertyChanged("RedeemProcceses");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> ReferrerCustomerId {
+            get {
+                return this.ReferrerCustomerIdField;
+            }
+            set {
+                if ((this.ReferrerCustomerIdField.Equals(value) != true)) {
+                    this.ReferrerCustomerIdField = value;
+                    this.RaisePropertyChanged("ReferrerCustomerId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> RelatedCustomerPromotionID {
+            get {
+                return this.RelatedCustomerPromotionIDField;
+            }
+            set {
+                if ((this.RelatedCustomerPromotionIDField.Equals(value) != true)) {
+                    this.RelatedCustomerPromotionIDField = value;
+                    this.RaisePropertyChanged("RelatedCustomerPromotionID");
                 }
             }
         }
@@ -4906,6 +4986,9 @@ namespace LP.WSC.Core.POPlanServices {
         private LP.WSC.Core.POPlanServices.PromotionRequest PromotionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionRequest> PromotionsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eServiceChargingType> ServiceChargingTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -5037,6 +5120,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.PromotionField, value) != true)) {
                     this.PromotionField = value;
                     this.RaisePropertyChanged("Promotion");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionRequest> Promotions {
+            get {
+                return this.PromotionsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionsField, value) != true)) {
+                    this.PromotionsField = value;
+                    this.RaisePropertyChanged("Promotions");
                 }
             }
         }
@@ -7293,6 +7389,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CreationDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ErrorMessageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -7314,6 +7413,19 @@ namespace LP.WSC.Core.POPlanServices {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CreationDate {
+            get {
+                return this.CreationDateField;
+            }
+            set {
+                if ((this.CreationDateField.Equals(value) != true)) {
+                    this.CreationDateField = value;
+                    this.RaisePropertyChanged("CreationDate");
+                }
             }
         }
         
@@ -9691,13 +9803,13 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiations", ReplyAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationsResponse")]
         System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiation>> GetPlanTransferDenominiationsAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, bool includeEnoughBalanceCheck);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorys", ReplyAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorysResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorysResultCodeFau" +
-            "lt", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> GetPlanTransferDenominiationHistorys(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistory", ReplyAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistoryResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistoryResultCodeFaul" +
+            "t", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> GetPlanTransferDenominiationHistory(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo, string transferDirection);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorys", ReplyAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistorysResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory>> GetPlanTransferDenominiationHistorysAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistory", ReplyAction="http://tempuri.org/IPlanService/GetPlanTransferDenominiationHistoryResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory>> GetPlanTransferDenominiationHistoryAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo, string transferDirection);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanTransferPlanBalance", ReplyAction="http://tempuri.org/IPlanService/CanTransferPlanBalanceResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CanTransferPlanBalanceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -9848,6 +9960,13 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetActiveMGMReferees", ReplyAction="http://tempuri.org/IPlanService/GetActiveMGMRefereesResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.MGMDetails> GetActiveMGMRefereesAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/HandleMGMExpiredCycleSubscription", ReplyAction="http://tempuri.org/IPlanService/HandleMGMExpiredCycleSubscriptionResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/HandleMGMExpiredCycleSubscriptionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool HandleMGMExpiredCycleSubscription(string MSISDN, int subscriptionid);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/HandleMGMExpiredCycleSubscription", ReplyAction="http://tempuri.org/IPlanService/HandleMGMExpiredCycleSubscriptionResponse")]
+        System.Threading.Tasks.Task<bool> HandleMGMExpiredCycleSubscriptionAsync(string MSISDN, int subscriptionid);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/EnableCustomerSurcharge", ReplyAction="http://tempuri.org/IPlanService/EnableCustomerSurchargeResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/EnableCustomerSurchargeResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -10378,12 +10497,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.GetPlanTransferDenominiationsAsync(MSISDN, serviceType, includeEnoughBalanceCheck);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> GetPlanTransferDenominiationHistorys(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo) {
-            return base.Channel.GetPlanTransferDenominiationHistorys(MSISDN, serviceType, historyFrom, historyTo);
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> GetPlanTransferDenominiationHistory(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo, string transferDirection) {
+            return base.Channel.GetPlanTransferDenominiationHistory(MSISDN, serviceType, historyFrom, historyTo, transferDirection);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory>> GetPlanTransferDenominiationHistorysAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo) {
-            return base.Channel.GetPlanTransferDenominiationHistorysAsync(MSISDN, serviceType, historyFrom, historyTo);
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory>> GetPlanTransferDenominiationHistoryAsync(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType serviceType, System.Nullable<System.DateTime> historyFrom, System.Nullable<System.DateTime> historyTo, string transferDirection) {
+            return base.Channel.GetPlanTransferDenominiationHistoryAsync(MSISDN, serviceType, historyFrom, historyTo, transferDirection);
         }
         
         public bool CanTransferPlanBalance(string MSISDN, int transferDenominationId, LP.WSC.Core.POPlanServices.eServiceType serviceType) {
@@ -10552,6 +10671,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.MGMDetails> GetActiveMGMRefereesAsync(string MSISDN) {
             return base.Channel.GetActiveMGMRefereesAsync(MSISDN);
+        }
+        
+        public bool HandleMGMExpiredCycleSubscription(string MSISDN, int subscriptionid) {
+            return base.Channel.HandleMGMExpiredCycleSubscription(MSISDN, subscriptionid);
+        }
+        
+        public System.Threading.Tasks.Task<bool> HandleMGMExpiredCycleSubscriptionAsync(string MSISDN, int subscriptionid) {
+            return base.Channel.HandleMGMExpiredCycleSubscriptionAsync(MSISDN, subscriptionid);
         }
         
         public bool EnableCustomerSurcharge(string MSISDN, int surchargeId) {
