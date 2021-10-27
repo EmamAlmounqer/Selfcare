@@ -880,20 +880,21 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="GetPlanTransferDenominiationHistorys">
+  <xs:element name="GetPlanTransferDenominiationHistory">
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
         <xs:element xmlns:q73="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="serviceType" type="q73:eServiceType" />
         <xs:element minOccurs="0" name="historyFrom" nillable="true" type="xs:dateTime" />
         <xs:element minOccurs="0" name="historyTo" nillable="true" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="transferDirection" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="GetPlanTransferDenominiationHistorysResponse">
+  <xs:element name="GetPlanTransferDenominiationHistoryResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q74="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPlanTransferDenominiationHistorysResult" nillable="true" type="q74:ArrayOfTransferDenominiationHistory" />
+        <xs:element xmlns:q74="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" minOccurs="0" name="GetPlanTransferDenominiationHistoryResult" nillable="true" type="q74:ArrayOfTransferDenominiationHistory" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

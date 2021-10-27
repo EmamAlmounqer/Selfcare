@@ -2682,7 +2682,9 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7230")]
         PlanTransferInsufficientBalance,
 
-        
+        [Description("You already generated the code")]
+        [WSCEnumAttribute("-7224")]
+        YouAlreadyGeneratedTheCode
 
 
 

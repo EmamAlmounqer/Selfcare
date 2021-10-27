@@ -2038,6 +2038,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                 }
 
+                
                 foreach (var group in GroubServeses)
                 {
                     List<int> CurrentServiceIDs = new List<int>();
@@ -2218,7 +2219,11 @@ namespace LP.WSC.Micro.GetPlans.API
                             Services.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), Service.ServiceChargingType);
                             Services.TimeSegment = Service.TimeSegment.ToString();
                             if (Service.FreePlan != null)
+                            {
                                 Services.WalletTopupTriggerValue = Service.FreePlan.WalletTopupTriggerValue ?? 0;
+                                Services.WalletTopupTriggerValueV2 = Service.FreePlan.WalletTopupTriggerValueV2 ?? 0;
+                                Services.PromotionClass = Service.FreePlan.PromotionClass;
+                            }
                             if (Service.ServiceType.ToString() == "DATA_SOCIAL" && Service.SocialChannels != null)
                             {
                                 Services.SocialChannels = new List<SocialChannels>();
@@ -2281,6 +2286,12 @@ namespace LP.WSC.Micro.GetPlans.API
                         //}
                         packs.Price = prices;//PredefinedPlanService.Select(x => x.PlanPrice).FirstOrDefault().NetCost;
                         packs.packCode = "Pack" + "_" + group.Select(t => t.ServiceNameEn).FirstOrDefault(); //PredefinedPlanService.Where(o => o.PredefinedPlanNameEn == group.Select(t => t.PackCode).FirstOrDefault()).FirstOrDefault().PredefinedPlanNameEn;
+
+                        packs.Code = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.PackCode).FirstOrDefault();
+                        if (packs.Code == null)
+                            packs.Code = packs.packCode;
+                        else
+                            packs.Code = "Pack" + "_" + packs.Code;
                     }
                     else
                     {
@@ -2291,11 +2302,22 @@ namespace LP.WSC.Micro.GetPlans.API
                             packs.packCode = "Single" + "_" + AvailableService.Select(x => x.Id).FirstOrDefault();
                         else packs.packCode = "Single" + "_" + CurrentServiceIDs.Distinct().FirstOrDefault();
 
+                        packs.Code = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.PackCode).FirstOrDefault();
+                        if (packs.Code == null)
+                            packs.Code = packs.packCode;
+                        else
+                            packs.Code = "Single" + "_" + packs.Code;
                     }
                     packs.Validity = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault() == new DateTime() ? null : group.Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();
                     packs.ExpiryDate = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ExpiresOn).FirstOrDefault() == new DateTime() ? null : group.Select(x => x.ExpiresOn).FirstOrDefault().ToWSCFormat();
-                    packs.Code = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.PackCode).FirstOrDefault();
-                    if (packs.Code == null) packs.Code = packs.packCode;
+                    //if (string.IsNullOrEmpty(packs.packCode))
+                    //    packs.Code = group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.PackCode).FirstOrDefault();
+                    //else
+                    //    packs.Code = packs.packCode;
+                    //if (packs.Code == null) packs.Code = packs.packCode;
+                    if (packs.Code == null) 
+                        packs.Code = packs.packCode;
+
                     packs.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), group.Where(p => p.ServiceChargingType != eServiceChargingType.Promotion).Select(x => x.ServiceChargingType).FirstOrDefault());
                     packs.SubscriptionId = group.Select(x => x.SubscriptionId).FirstOrDefault();
                     if (group.FirstOrDefault(x => x.ServiceChargingType == eServiceChargingType.Promotion) != null)

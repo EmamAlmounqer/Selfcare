@@ -478,6 +478,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public decimal? WalletTopupTriggerValue { get; set; }
 
+        [DataMember]
+        public decimal? WalletTopupTriggerValueV2 { get; set; }
+        [DataMember]
+        public string PromotionClass { get; set; }
 
         [DataMember]
         public bool IsVocherPlan { get; set; }

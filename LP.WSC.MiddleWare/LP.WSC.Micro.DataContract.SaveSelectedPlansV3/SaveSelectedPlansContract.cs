@@ -337,7 +337,7 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public string Type { get; set; }
         
         [DataMember]
-        public PromotionsValue Value { set; get; }
+        public string Value { set; get; }
     }
 
 
