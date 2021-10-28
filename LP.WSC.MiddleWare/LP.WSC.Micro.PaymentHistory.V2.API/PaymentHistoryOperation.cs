@@ -887,7 +887,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
             #region Data Transfer Data
 
             using (POPlanServices client = new POPlanServices())
-            {
+          {
                 ResultCode resultCode = new ResultCode();
                 List<LP.WSC.Core.POPlanServices.TransferDenominiationHistory> OTransferDenominiationHistory = client.GetPlanTransferDenominiationHistorys(MSISDN, eServiceType.DATA, FromDate, ToDate, "all", out resultCode);
                 if (resultCode.ErrorCode == "000")
@@ -898,7 +898,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                         {
                             LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
                             transaction.ServiceTypeDetails = null;
-                            transaction.Datetime = Convert.ToDateTime(FromDate).ToWSCFormat();
+                            transaction.Datetime = Convert.ToDateTime(item.CreationDate).ToWSCFormat();
                             //transaction.Amount = Convert.ToDouble(item.Amount);
 
                             if (item.TransferToMSISDN == MSISDN)
@@ -907,6 +907,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                                 //transaction.Amount = Convert.ToDouble(item.Amount);
                                 transaction.ServiceType = ePaymentMethodServiceType.DataTransfer.ToString();
                                 transaction.PaymentMethod = "DataTransfer";
+                                transaction.Amount = Convert.ToDouble(item.TransferDenominiation.TransferAmount);
                                 transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
                                 transaction.ServiceTypeDetails = new List<ServiceTypeDetails>();
                                 transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
@@ -930,7 +931,7 @@ namespace LP.WSC.Micro.PaymentHistory.V2.API
                             else
                             {
 
-                                //transaction.Amount = Math.Abs(Convert.ToDouble(item.Amount)) * -1;
+                                transaction.Amount = Convert.ToDouble(item.TransferDenominiation.TransferAmount) * -1;
                                 transaction.ServiceType = ePaymentMethodServiceType.DataTransfer.ToString();
                                 transaction.PaymentMethod = "DataTransfer";
                                 transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
