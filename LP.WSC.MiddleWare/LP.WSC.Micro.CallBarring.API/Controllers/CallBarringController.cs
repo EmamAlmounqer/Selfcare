@@ -169,6 +169,8 @@ namespace LP.WSC.Micro.CallBarring.Controllers
 
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                   
                 }
 
                 if (returnParam.Response.Code == 8)
