@@ -431,7 +431,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         VerificationOTP ValidateOTP = db.VerificationOTP.FirstOrDefault(x => x.MSISDN == MSISDNOrEmail && x.Code == code);
                         if (ValidateOTP != null || (AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
                         {
-                            if ((ValidateOTP.ExpiryDate > DateTime.Now && ValidateOTP.Status == 1) || (AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
+                            if ((ValidateOTP != null && ValidateOTP.ExpiryDate > DateTime.Now && ValidateOTP.Status == 1) || (AllowTestEnviromentRegisterationOTP && code == TestEnviromentRegisterationOTP))
                             {
                                 HttpClientContext.Add("ResponseCode", "8");
                                 return (new ValidationMsg())[ResponseCode.Success].Result;

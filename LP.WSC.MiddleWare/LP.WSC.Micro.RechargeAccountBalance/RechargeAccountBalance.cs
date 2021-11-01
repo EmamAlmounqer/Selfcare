@@ -463,15 +463,23 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                 //paymentgateway.ConfirmPaymentByOrderId(payment.OrderID);
                                 if (!string.IsNullOrWhiteSpace(payment.CardALIAS))
                                 {
-                                    var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
-                                    if (cardInfo.CARDNO != null)
+                                    if (payment.CardALIAS != "DEBITCARD")
                                     {
-                                        DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
-                                        comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
+                                        var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
+                                        if (cardInfo.CARDNO != null)
+                                        {
+
+                                            DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
+                                            comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
+                                        }
+                                        else
+                                        {
+                                            comment = "ApplePay;" + servicepayment.PAYID;
+                                        }
                                     }
                                     else
                                     {
-                                        comment = "ApplePay;" + servicepayment.PAYID;
+                                         comment = "DEBITCARD;" + servicepayment.PAYID;
                                     }
                                 }
                                 else

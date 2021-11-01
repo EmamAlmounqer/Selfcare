@@ -104,6 +104,8 @@ namespace DeliveryService
             ProductsResponse objGetAvaiableCarsResponse = null;
             TripInformation = new TripInformationResponse();
             _Province province = new _Province();
+            if (MobileNumber != null)
+                MobileNumber= MobileNumber.Replace("+", "").Replace(" ", "");
 
             WSCEntities WSCdb = new WSCEntities();
             LP.WSC.DataAccess.DeliveryRequest DeliveryInformation = WSCdb.DeliveryRequest.Where(x => x.RegID == RegId).OrderByDescending(y => y.RequestDateTime).FirstOrDefault();

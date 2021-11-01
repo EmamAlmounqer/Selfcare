@@ -156,11 +156,12 @@ namespace LP.WSC.Micro.MNP.V2.API
                 if (ContactNumber != null)
                 {
                     contactNumber = ContactNumber.Replace(" ", string.Empty);
+                    ContactNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(ContactNumber);
                 }
 
                 // Convert from Arabic Digit to English 
                 MNPNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(MNPNumber);
-                ContactNumber = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(ContactNumber);
+               
                 OTP = LP.WSC.Core.Utilites.CommonUtilites.ArabicConverter(OTP);
                 ///////////////////////////////////////////////////////////////////////////////////
                 if ((MNPNumber.StartsWith(COUNTRY_CODE) && MNPNumber.Length == 12) || (MNPNumber.StartsWith("05") && MNPNumber.Length == 10))
@@ -278,9 +279,15 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                 {
                                                     pendingCustomer.BookedNumberId = MNPBookedNumber.ID;
                                                     List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == pendingCustomer.SubRegId).ToList();
+                                                    ESimDetails SimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == pendingCustomer.SubRegId && x.IsValid == true);
                                                     if (Customeroffer != null && Customeroffer.Count > 0)
                                                     {
                                                         Customeroffer.ForEach(x => x.BookedNumberId = MNPBookedNumber.ID);
+                                                        db.SaveChanges();
+                                                    }
+                                                    if (SimDetails != null)
+                                                    {
+                                                        SimDetails.BookedNumberID = MNPBookedNumber.ID;
                                                         db.SaveChanges();
                                                     }
                                                 }
@@ -290,7 +297,7 @@ namespace LP.WSC.Micro.MNP.V2.API
                                             //--------------------------------------------If It is A Main Account And had plan Connect to Expired Number--------------------------------------
                                             if (process == "family_same_email_onboarding")
                                             {
-                                                UserSelectedPlan UserplansDetails = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == UserRegistration.ID /*&& x.ServicePayment == null*/);
+                                                UserSelectedPlan UserplansDetails = db.UserSelectedPlan.OrderByDescending(x=>x.CreationDate).FirstOrDefault(x => x.RegId == UserRegistration.ID && x.ServicePayment == null);
                                                 //-------------------------------------Extra check if the booked number in Userplans is Expired------------------------------------------------
                                                 if (UserplansDetails != null)
                                                 {
@@ -303,23 +310,52 @@ namespace LP.WSC.Micro.MNP.V2.API
                                                         if (pendingCustomer != null && pendingCustomer.SubRegId == UserRegistration.ID && (pendingCustomer.Booked_Numbers == null || (pendingCustomer.Booked_Numbers != null && pendingCustomer.Booked_Numbers.ReservationStatus != (int)ReservationType.commit)))
                                                         {
                                                             pendingCustomer.BookedNumberId = MNPBookedNumber.ID;
-                                                            List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == pendingCustomer.SubRegId).ToList();
-                                                            if (Customeroffer != null && Customeroffer.Count > 0)
-                                                            {
-                                                                Customeroffer.ForEach(x => x.BookedNumberId = MNPBookedNumber.ID);
-                                                                db.SaveChanges();
-                                                            }
+                                                            //List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == pendingCustomer.SubRegId).ToList();
+                                                            //if (Customeroffer != null && Customeroffer.Count > 0)
+                                                            //{
+                                                            //    Customeroffer.ForEach(x => x.BookedNumberId = MNPBookedNumber.ID);
+                                                            //    db.SaveChanges();
+                                                            //}
                                                         }
-                                                        else
-                                                        {
-                                                            List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == UserRegistration.ID).ToList();
-                                                            if (Customeroffer != null && Customeroffer.Count > 0)
-                                                            {
 
-                                                                Customeroffer.ForEach(x => x.BookedNumberId = MNPBookedNumber.ID);
+                                                        List<ESimDetails> SimDetails = db.ESimDetails.Where(x => x.RegID == UserRegistration.ID && x.IsValid == true).ToList();
+                                                        List<CustomersOffers> Customeroffer = db.CustomersOffers.Where(x => x.RegId == UserRegistration.ID).ToList();
+                                                        if (Customeroffer != null && Customeroffer.Count > 0)
+                                                        {
+                                                            foreach (var offer in Customeroffer)
+                                                            {
+                                                                if (offer.BookedNumberId == null)
+                                                                    offer.BookedNumberId = MNPBookedNumber.ID;
+                                                                else if (offer.BookedNumberId != null)
+                                                                {
+                                                                    Booked_Numbers bookedNumberDetais = db.Booked_Numbers.FirstOrDefault(x => x.ID == offer.BookedNumberId && x.BookingStatus != 1);
+                                                                    if (bookedNumberDetais != null)
+                                                                    {
+                                                                        offer.BookedNumberId = MNPBookedNumber.ID;
+                                                                    }
+                                                                }
                                                                 db.SaveChanges();
                                                             }
+
                                                         }
+                                                        if (SimDetails != null && SimDetails.Count > 0)
+                                                        {
+                                                            foreach (var sim in SimDetails)
+                                                            {
+                                                                if (sim.BookedNumberID == null)
+                                                                    sim.BookedNumberID = MNPBookedNumber.ID;
+                                                                else
+                                                                {
+                                                                    Booked_Numbers bookedNumberDetais = db.Booked_Numbers.FirstOrDefault(x => x.ID == sim.BookedNumberID && x.BookingStatus != 1);
+                                                                    if (bookedNumberDetais != null)
+                                                                    {
+                                                                        sim.BookedNumberID = MNPBookedNumber.ID;
+                                                                    }
+                                                                }
+                                                            }
+
+                                                        }
+
                                                         db.SaveChanges();
                                                     }
                                                 }

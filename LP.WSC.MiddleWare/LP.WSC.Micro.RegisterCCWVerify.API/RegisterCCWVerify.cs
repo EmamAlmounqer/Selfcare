@@ -850,7 +850,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         IsEligibileCheck = IsEligibile(Response.CARDNO, DateTime.Parse(Response.ExpiryDate));
                     if (IsEligibileCheck)
                     {
-                        ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC || p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge) && p.OrderID == orderId);
+                        ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC || p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || p.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge) && p.OrderID == orderId);
                         if (servicePayment != null && servicePayment.PaymentTransactionId != 0)
                         {
                             ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderId, ePaymentStatus.COMPLETED, out responseCode);
@@ -3069,22 +3069,23 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     }
                     else
                     {
-                        PaymentRequest paymentRequest = new PaymentRequest();
-                        paymentRequest.CardAlias = ALIAS;
-                        paymentRequest.CVV = CVV;
-                        paymentRequest.Items = lstpayment.ToArray();
-                        paymentRequest.EmailAddresss = emailAddresss;
-                        paymentRequest.UserIp = userIp;
-                        paymentRequest.UID = userReg.AccountNumber;
-                        paymentRequest.Channel = ChannelID;
-                        paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
-                        paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();
-                        paymentRequest.PaymentTransActionId = -1;
-                        paymentRequest.IsOnlinePayment = true;
-                        paymentRequest.Benefited_UID = userReg.AccountNumber;
-                        paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                        //PaymentRequest paymentRequest = new PaymentRequest();
+                        //paymentRequest.CardAlias = ALIAS;
+                        //paymentRequest.CVV = CVV;
+                        //paymentRequest.Items = lstpayment.ToArray();
+                        //paymentRequest.EmailAddresss = emailAddresss;
+                        //paymentRequest.UserIp = userIp;
+                        //paymentRequest.UID = userReg.AccountNumber;
+                        //paymentRequest.Channel = ChannelID;
+                        //paymentRequest.PaymentMethodID = eMethodID.PURCHASE;
+                        //paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();
+                        //paymentRequest.PaymentTransActionId = -1;
+                        //paymentRequest.IsOnlinePayment = true;
+                        //paymentRequest.Benefited_UID = userReg.AccountNumber;
+                        //paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
 
-                        paymentresponse = paymentgateway.Pay(paymentRequest, summaryResponse.NumberDetails.MSISDN);
+                        //paymentresponse = paymentgateway.Pay(paymentRequest, summaryResponse.NumberDetails.MSISDN);
+                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", CustomerName, "", CVV, emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(), userReg.AccountNumber, ChannelID);
                     }
 
                     int serviceId = (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment;
