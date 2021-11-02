@@ -2307,7 +2307,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             if (SaveCard)
                             {
 
-                                paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", CVV, emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
+                                paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "","", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
                             }
 
                             else
@@ -2332,7 +2332,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
 
                                 //paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
-                                paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", CVV, emailAddresss, userIp,  Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
+                                paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", "", emailAddresss, userIp,  Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
                             }
                             //--------------------------------------------------------------------------
 

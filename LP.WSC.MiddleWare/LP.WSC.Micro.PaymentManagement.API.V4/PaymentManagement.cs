@@ -878,7 +878,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                     if (SaveCard)
                     {
 
-                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", CVV, emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
+                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
                     }
 
                     else
@@ -905,7 +905,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V4
                         //paymentresponse = paymentgateway.Pay(paymentRequest, number.BookedNumber);
 
 
-                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", CVV, emailAddresss, userIp,  Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
+                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", "", emailAddresss, userIp,  Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
                     }
                     //--------------------------------------------------------------------------
                     ////--------------------------------------------------------------------------
