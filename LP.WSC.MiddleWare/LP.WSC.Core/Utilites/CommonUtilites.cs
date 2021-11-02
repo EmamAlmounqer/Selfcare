@@ -3901,7 +3901,8 @@ namespace LP.WSC.Core.Utilites
         FamilyPayment = 22,
         VerifyCCWithRecharge = 23,
         QuickRecharge = 24,
-        EsimPayment = 25
+        EsimPayment = 25,
+        Onboarding = 26
 
     }
 

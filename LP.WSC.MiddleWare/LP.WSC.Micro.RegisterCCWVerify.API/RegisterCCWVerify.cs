@@ -645,7 +645,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         try
                         {
-                            if (servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge || servicePayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge)
+                            if (servicePayment.ServiceId == (int)Core.Utilites.Services.VerifyCCWithRecharge /*|| servicePayment.ServiceId == (int)Core.Utilites.Services.OneTimeRecharge*/)
                             {
                                 RechargeAccountBalance.RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance.RechargeAccountBalance();
                                 rechargeaccountbalance.ConfirmOneTimeRecharge(servicePayment.PaymentTransactionId ?? 0, orderID, ePaymentStatus.COMPLETED, out responseCode);
@@ -674,7 +674,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                         if (oldCreditCard != null)
                                         {
                                             paymentgateway.ReplaceCreditCard(oldCreditCard.CreditID, cardid.ID);
-                                            if (userselectedplan != null && servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment)
+                                            if (userselectedplan != null && (servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding))
                                             {
                                                 if (userselectedplan.IsPlanPaid == false) userselectedplan.ServicePaymentId = servicePayment.ID;
                                                 bookednumber.ServicePaymentId = servicePayment.ID;
@@ -1149,9 +1149,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     UserSelectedPlan userselectedplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == servicePayment.RegId);
                     //new chnage for svaed creditcard 
                     bool savedCard = db.UserCreditCard.Any(x => x.RegID == servicePayment.RegId);
-                    if (savedCard == true || savedCard == false && servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge)
+                    if (savedCard == true || savedCard == false )
                     {
-                        if (userselectedplan != null && (servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge))
+                        if (userselectedplan != null && (servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment || servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.Onboarding))
                         {
                             if (userselectedplan.IsPlanPaid == false) userselectedplan.ServicePaymentId = servicePayment.ID;
                             //------------------------------------Add Payment Serves Id on the Addons Table if the Customer pay for the plan  with the Extra ----------------------
@@ -3065,7 +3065,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (paymentAmount <= 0 || isPlanPaid)
                             return RegisterCCWVerificationPayFort(regId.ToString(), ALIAS, CustomerName, out responseCode);
                         else
-                            paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", CustomerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(), userReg.AccountNumber, ChannelID);
+                            paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", CustomerName, "", CVV, emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(), userReg.AccountNumber, ChannelID);
                     }
                     else
                     {
@@ -3085,14 +3085,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         //paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
 
                         //paymentresponse = paymentgateway.Pay(paymentRequest, summaryResponse.NumberDetails.MSISDN);
-                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", CustomerName, "", CVV, emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(), userReg.AccountNumber, ChannelID);
+                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", CustomerName, "", CVV, emailAddresss, userIp, "Onboarding"/*Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString() */+ "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(), userReg.AccountNumber, ChannelID);
                     }
 
                     int serviceId = (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment;
                     if (SaveCard)
                         serviceId = (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment;
                     else
-                        serviceId = (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge;
+                        serviceId = (int)LP.WSC.Core.Utilites.Services.Onboarding;
 
                     var servicePayment = new ServicePayment
                     {

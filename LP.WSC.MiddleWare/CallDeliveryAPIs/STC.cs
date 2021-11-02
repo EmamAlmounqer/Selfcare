@@ -26,7 +26,7 @@ namespace CallDeliveryAPIs
         public override BookingsResponse Bookings(int product_id, double longitude, double latitude, string NavigationInstruction, string MobileNumber, int RegId, string email, string customerName, string PackageDescription, string PackageName, decimal AmountToCollect, int SaveDeliveryRequestId)
         {
             if (MobileNumber != null)
-                MobileNumber = MobileNumber.Replace("+", "").Replace(" ", "");
+                MobileNumber = MobileNumber.Replace("+", string.Empty).Replace(" ", string.Empty);
             Request request = new Request()
             {
                 organization_code = ConfigurationManager.AppSettings.Get("organization_code"),
