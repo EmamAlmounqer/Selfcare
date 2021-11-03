@@ -68,6 +68,7 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
                     }
                 }
                 request.TransferTo = request.TransferTo.Replace(" ", string.Empty);
+                request.TransferTo = request.TransferTo.Replace("+", string.Empty);
                 decimal AmountRiyal = request.Amount;
                 //format the number of the transfer to
                 if (!request.TransferTo.StartsWith(COUNTRY_CODE))
@@ -335,12 +336,14 @@ namespace LP.WSC.Micro.CreditTransfer.V2.API
 
             decimal AmountRiyal = request.Amount;
 
-            //format the number of the transfer to
+            request.TransferTo = request.TransferTo.Replace(" ", string.Empty);
+            request.TransferTo = request.TransferTo.Replace("+", string.Empty);
             if (!request.TransferTo.StartsWith(COUNTRY_CODE))
             {
                 request.TransferTo = CommonUtilites.AddCountryCodeToMSISDN(request.TransferTo);
             }
 
+            
             string MSISDN = request.TransferTo.ToString();
             // int customerDetails = NobillCustomerDetails.GetCustomerData(request.TransferTo, out customerDataDetails);
 
