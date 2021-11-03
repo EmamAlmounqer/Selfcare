@@ -2327,7 +2327,7 @@ namespace LP.WSC.Core.Utilites
 
 
                             case (int)FlowStatusFlags.FamilyPaymentCompleted:
-                                List<ServicePayment> payments = db.ServicePayment.Where(p => p.RegId == RegId && p.ServiceId == (int)Services.FamilyPayment).OrderByDescending(p => p.CreationDate).ToList();
+                                List<ServicePayment> payments = db.ServicePayment.Where(p => p.RegId == RegId && (p.ServiceId == (int)Services.FamilyPayment|| p.ServiceId == (int)Services.VerifyCCWithPayment)).OrderByDescending(p => p.CreationDate).ToList();
                                 foreach (ServicePayment payment in payments)
                                 {
                                     if (payment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed)
