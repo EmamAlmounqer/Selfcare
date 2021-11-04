@@ -27,7 +27,8 @@ namespace LP.WSC.Micro.Offers.Api
             ResponseCode responseCode;
             Core.POPlanServices.ResultCode resultCode;
             Booked_Numbers NumbersDetails = null;
-            CustomersOffers ApplayedOffer = null;
+            //CustomersOffers ApplayedOffer = null;
+            List<CustomersOffers> lstApplayedOffer = null;
             ESimDetails SimType;
             UserSelectedPlan UserPlan = null;
             int[] serviceIds = { };
@@ -50,7 +51,7 @@ namespace LP.WSC.Micro.Offers.Api
                         }
 
                         NumbersDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.RegId == RegID);
-                        ApplayedOffer = db.CustomersOffers.FirstOrDefault(x => x.RegId == RegID && x.BookedNumberId == NumbersDetails.ID);
+                        lstApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID && x.BookedNumberId == NumbersDetails.ID).ToList();
                     }
 
 
@@ -87,7 +88,7 @@ namespace LP.WSC.Micro.Offers.Api
                         }
                         else
                         {
-                            ApplayedOffer = db.CustomersOffers.FirstOrDefault(x => x.RegId == RegID);
+                            lstApplayedOffer = db.CustomersOffers.Where(x => x.RegId == RegID).ToList();
                             SimType = db.ESimDetails.FirstOrDefault(x => x.RegID == RegID && x.IsValid == true);
 
                             UserPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == RegID);
@@ -131,9 +132,11 @@ namespace LP.WSC.Micro.Offers.Api
                         if (!PromoUsed)
                         {
                             bool _IsApplied = false;
-                            if (ApplayedOffer != null)
+                            if (lstApplayedOffer != null && lstApplayedOffer.Count() > 0)
                             {
-                                if (ApplayedOffer.PromotionId == OffersList.Select(x => x.PromotionId).FirstOrDefault())
+                                int? Promo = OffersList.Select(x => x.PromotionId).FirstOrDefault();
+
+                                if (lstApplayedOffer.Where(x => x.PromotionId == Promo) != null && lstApplayedOffer.Where(x => x.PromotionId == Promo).Count() > 0)
                                 {
                                     _IsApplied = true;
                                 }
@@ -172,7 +175,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     GroupName=OffersList.Select(x=>x.GroupName).FirstOrDefault(),
                                     PromoCode=null,
                                     IsAdvertising=OffersList.Select(x=>x.IsAdvertising).FirstOrDefault()??false,
-                                    PromotionDuration=promotionBenefit?.FreePlan.Duration??30,
+                                    PromotionDuration=promotionBenefit?.FreePlan?.Duration??30,
 
 
 
@@ -216,7 +219,7 @@ namespace LP.WSC.Micro.Offers.Api
                                     GroupName=OffersList.Select(x=>x.GroupName).FirstOrDefault(),
                                     PromoCode=null,
                                     IsAdvertising=OffersList.Select(x=>x.IsAdvertising).FirstOrDefault()??false,
-                                    PromotionDuration=promotionBenefit?.FreePlan.Duration??30,
+                                    PromotionDuration=promotionBenefit?.FreePlan?.Duration??30,
 
                                 }
                             };
@@ -240,7 +243,7 @@ namespace LP.WSC.Micro.Offers.Api
                                         GroupName=OffersList.Select(x=>x.GroupName).FirstOrDefault(),
                                         PromoCode=null,
                                         IsAdvertising=OffersList.Select(x=>x.IsAdvertising).FirstOrDefault()??false,
-                                        PromotionDuration=promotionBenefit?.FreePlan.Duration??30,
+                                        PromotionDuration=promotionBenefit?.FreePlan?.Duration??30,
 
 
                                     }
@@ -277,7 +280,7 @@ namespace LP.WSC.Micro.Offers.Api
                                      GroupName=OffersList.Select(x=>x.GroupName).FirstOrDefault(),
                                     PromoCode=null,
                                     IsAdvertising=OffersList.Select(x=>x.IsAdvertising).FirstOrDefault()??false,
-                                    PromotionDuration=promotionBenefit?.FreePlan.Duration??30,
+                                    PromotionDuration=promotionBenefit?.FreePlan?.Duration??30,
 
                                 }
                             };
@@ -301,7 +304,7 @@ namespace LP.WSC.Micro.Offers.Api
                                        GroupName=OffersList.Select(x=>x.GroupName).FirstOrDefault(),
                                     PromoCode=null,
                                     IsAdvertising=OffersList.Select(x=>x.IsAdvertising).FirstOrDefault()??false,
-                                    PromotionDuration=promotionBenefit?.FreePlan.Duration??30,
+                                    PromotionDuration=promotionBenefit?.FreePlan?.Duration??30,
 
                                 }
                             };
@@ -333,9 +336,9 @@ namespace LP.WSC.Micro.Offers.Api
                         foreach (var Offer in OffersList)
                         {
 
-                            if (ApplayedOffer != null)
+                            if (lstApplayedOffer != null && lstApplayedOffer.Count() > 0)
                             {
-                                if (ApplayedOffer.PromotionId == Offer.PromotionId)
+                                if (lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId) != null && lstApplayedOffer.Where(x => x.PromotionId == Offer.PromotionId).Count() > 0)
                                 {
                                     _IsApplied = true;
                                 }
@@ -399,9 +402,9 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.GroupName = Offer.GroupName;
                                 oNewOffer.PromoCode = null;
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
-                                oNewOffer.PromotionDuration = oPromotionDetails?.FreePlan.Duration ?? 30;
+                                oNewOffer.PromotionDuration = oPromotionDetails?.FreePlan?.Duration ?? 30;
 
-                                if (ApplayedOffer == null && Offer.OfferType == "UNLIMITED_MINUTES")
+                                if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer.OfferType == "UNLIMITED_MINUTES")
                                     oNewOffer.IsApplied = true;
 
                                 Response.Offers.Add(oNewOffer);
@@ -421,16 +424,16 @@ namespace LP.WSC.Micro.Offers.Api
                     {
                         SelectedBTLPromo = db.PromoForLater.Where(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == 0).ToList();
                     }
-                    if (SelectedBTLPromo != null && SelectedBTLPromo.Count > 1)
+                    if (SelectedBTLPromo != null && SelectedBTLPromo.Count > 0)
                     {
 
                         foreach (var promo in SelectedBTLPromo)
                         {
                             var promoDetails = BTLPromotions.FirstOrDefault(x => x.ID == promo.PromoCodeID);
                             bool _IsApplied = false;
-                            if (ApplayedOffer != null)
+                            if (lstApplayedOffer != null && lstApplayedOffer.Count() > 0)
                             {
-                                if (ApplayedOffer.PromotionId == promoDetails.PromoID)
+                                if (lstApplayedOffer.Where(x => x.PromotionId == promoDetails.PromoID) != null && lstApplayedOffer.Where(x => x.PromotionId == promoDetails.PromoID).Count() > 0)
                                 {
                                     _IsApplied = true;
                                 }
@@ -487,9 +490,9 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.GroupName = Offer.GroupName;
                                 oNewOffer.PromoCode = promoDetails.Code;
                                 oNewOffer.IsAdvertising = Offer.IsAdvertising ?? false;
-                                oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan.Duration ?? 30;
+                                oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.Duration ?? 30;
 
-                                if (ApplayedOffer == null && Offer.OfferType == "UNLIMITED_MINUTES")
+                                if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer.OfferType == "UNLIMITED_MINUTES")
                                     oNewOffer.IsApplied = true;
 
                                 Response.Offers.Add(oNewOffer);
@@ -514,9 +517,9 @@ namespace LP.WSC.Micro.Offers.Api
                                 oNewOffer.GroupName = null;
                                 oNewOffer.PromoCode = null;
                                 oNewOffer.IsAdvertising = false;
-                                oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan.Duration ?? 30;
+                                oNewOffer.PromotionDuration = oPromotionDetails.PromotionBenefit?.FreePlan?.Duration ?? 30;
 
-                                if (ApplayedOffer == null && Offer.OfferType == "UNLIMITED_MINUTES")
+                                if ((lstApplayedOffer == null || lstApplayedOffer.Count() == 0) && Offer != null && Offer.OfferType == "UNLIMITED_MINUTES")
                                     oNewOffer.IsApplied = true;
 
                                 Response.Offers.Add(oNewOffer);
@@ -744,7 +747,7 @@ namespace LP.WSC.Micro.Offers.Api
                                 return Response;
                             }
 
-                            if (offer.PreRequisite != null && offer.PreRequisite == "Esim")
+                            if (offer != null && offer.PreRequisite != null && offer.PreRequisite == "Esim")
                             {
                                 oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == nRegID && x.IsValid == true);
                                 if (oESimDetails == null)
@@ -894,7 +897,12 @@ namespace LP.WSC.Micro.Offers.Api
                             CustomersOffers OffersDetails = new CustomersOffers();
                             ESimDetails oESimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == nRegID && x.IsValid == true);
                             //if (oESimDetails != null)
-                            OffersDetails = db.CustomersOffers.FirstOrDefault(x => x.RegId == nRegID && (x.BookedNumberId == null || x.BookedNumberId == oESimDetails.BookedNumberID) && x.PromotionId == Convert.ToInt16(PromoDetailsList[0]));
+                            int? nPromotionId = Convert.ToInt16(PromoDetailsList[0]);
+                            List<CustomersOffers> lstOffersDetails = db.CustomersOffers.Where(x => x.RegId == nRegID && x.PromotionId == nPromotionId).ToList();
+                            if (oESimDetails != null)
+                                OffersDetails = lstOffersDetails.FirstOrDefault(x => x.BookedNumberId == null || x.BookedNumberId == oESimDetails.BookedNumberID);
+                            else
+                                OffersDetails = lstOffersDetails.FirstOrDefault(x => x.BookedNumberId == null);
                             if (OffersDetails != null)
                                 SelectedOffer = offerDetails.FirstOrDefault(x => x.PromotionId == OffersDetails.PromotionId);
 
