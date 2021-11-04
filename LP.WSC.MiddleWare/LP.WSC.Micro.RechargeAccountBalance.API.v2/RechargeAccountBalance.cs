@@ -2312,27 +2312,27 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                             else
                             {
-                                //PaymentRequest paymentRequest = new PaymentRequest();
-                                //paymentRequest.Items = lstpayment.ToArray();
-                                //paymentRequest.EmailAddresss = emailAddresss;
-                                //paymentRequest.UserIp = userIp;
-                                //paymentRequest.UID = MainUaid;
-                                //paymentRequest.Channel = ChannelID;
-                                //paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
-                                //paymentRequest.CardAlias = Alias;
-                                //paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();
-                                //paymentRequest.PaymentTransActionId = -1;
-                                //paymentRequest.IsOnlinePayment = true;
-                                //paymentRequest.Benefited_UID = BenefitedUID;
-                                //paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
-                                //paymentRequest.CVV = CVV;
+                                PaymentRequest paymentRequest = new PaymentRequest();
+                                paymentRequest.Items = lstpayment.ToArray();
+                                paymentRequest.EmailAddresss = emailAddresss;
+                                paymentRequest.UserIp = userIp;
+                                paymentRequest.UID = MainUaid;
+                                paymentRequest.Channel = ChannelID;
+                                paymentRequest.PaymentMethodID = eMethodID.CREDI_CARD_ONLINE;
+                                paymentRequest.CardAlias = Alias;
+                                paymentRequest.COM = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString();
+                                paymentRequest.PaymentTransActionId = -1;
+                                paymentRequest.IsOnlinePayment = true;
+                                paymentRequest.Benefited_UID = BenefitedUID;
+                                paymentRequest.PaymentChannelID = ePaymentChannelID.CreditCardPayFort;
+                                paymentRequest.CVV = "";
 
 
 
 
 
-                                //paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
-                                paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", "", emailAddresss, userIp,  Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
+                                paymentresponse = paymentgateway.Pay(paymentRequest, MSISDN);
+                                //paymentresponse = paymentgateway.RegisterCreditCardWithPayment(Alias, "", "", CustomerName, "", "", emailAddresss, userIp,  Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), lstpayment.ToArray(), MainUaid, ChannelID);
                             }
                             //--------------------------------------------------------------------------
 

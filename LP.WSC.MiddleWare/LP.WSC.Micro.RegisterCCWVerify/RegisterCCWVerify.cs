@@ -422,8 +422,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                 ServicePayment servicePayment = db.ServicePayment.FirstOrDefault(p => p.PaymentTransactionId == paymentTransactionId);
                 if (status == ePaymentStatus.COMPLETED)//&& paymentStatus == PaymentStatus.WaitingPINVerification)
                 {
-                    if (paymentsManagement.ConfirmPaymentByPaymentTransactionId(paymentTransactionId, db))
-                    {
+                    //if (paymentsManagement.ConfirmPaymentByPaymentTransactionId(paymentTransactionId, db))
+                    //{
                         try
                         {
                             using (var pay = new PaymentGateWayAPIs())
@@ -543,11 +543,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                             servicePayment.IsServiceDelivered = false;
                             result = false;
                         }
-                    }
-                    else
-                    {
-                        return true;
-                    }
+                    //}
+                    //else
+                    //{
+                    //    return true;
+                    //}
                     db.SaveChanges();
                 }
                 else

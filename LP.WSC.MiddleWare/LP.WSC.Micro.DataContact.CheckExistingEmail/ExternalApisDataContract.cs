@@ -2004,13 +2004,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public EligibilityDetail EligibilityDetail { set; get; }
 
         [DataMember]
-        public bool DeliveryCoverage { set; get; }
+        public DeliveryDetails DeliveryDetails { set; get; }
 
-        [DataMember]
-        public string SimDeliveryStatus { set; get; }
-
-        [DataMember]
-        public DeliveryCoordinates DeliveryCity { set; get; }
+        
 
     }
 
@@ -2028,6 +2024,24 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public double latitude { set; get; }
 
         
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class DeliveryDetails
+    {
+        [DataMember]
+        public bool DeliveryCoverage { set; get; }
+
+        [DataMember]
+        public string SimDeliveryStatus { set; get; }
+
+        [DataMember]
+        public DeliveryCoordinates DeliveryCity { set; get; }
+
+
 
 
     }

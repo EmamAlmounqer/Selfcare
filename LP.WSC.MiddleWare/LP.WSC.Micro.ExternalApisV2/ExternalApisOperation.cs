@@ -805,11 +805,11 @@ namespace LP.WSC.Micro.ExternalApisV2
                         ESimDetails simDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == user.ID && x.BookedNumberID == LastBookedNumber.ID && x.IsValid == true);
                         if (simDetails != null)
                         {
-                            if(simDetails.IMSI!=null) result.SIMType = "normal";
-                            if(simDetails.IsESIM == true) result.SIMType = "eSIM";
+                            if (simDetails.IMSI != null) result.SIMType = "normal";
+                            if (simDetails.IsESIM == true) result.SIMType = "eSIM";
 
                         }
-                       
+
                         result.ReservationState = ((ReservationType)Enum.ToObject(typeof(ReservationType), LastBookedNumber.ReservationStatus)).ToString();
                         if (LastBookedNumber.BookingStatus == 1)
                         {
@@ -819,41 +819,47 @@ namespace LP.WSC.Micro.ExternalApisV2
                         }
                         else result.ActivationState = "NotActive";
                         //------------------Payment Details--------------------
-                        if(LastBookedNumber.ServicePaymentId!=null)
+                        if (LastBookedNumber.ServicePaymentId != null)
                         {
                             result.PaymentDetails = new PaymentDetails();
                             result.PaymentDetails.Amount = LastBookedNumber.ServicePayment.Amount ?? 0;
                             result.PaymentDetails.date = LastBookedNumber.ServicePayment.CreationDate;
-                            result.PaymentDetails.PaymentMethod = user.ChannelID== "Web" ? "Web" : "app";
+                            result.PaymentDetails.PaymentMethod = user.ChannelID == "Web" ? "Web" : "app";
                         }
-                        else if(LastBookedNumber.DeliveryRequestId!=null)
+                        else if (LastBookedNumber.DeliveryRequestId != null)
                         {
-                            DeliveryRequest CustomerDeliveryDetails = db.DeliveryRequest.OrderByDescending(x => x.RequestDateTime).FirstOrDefault(x => x.RegID == user.ID &&x.ID== LastBookedNumber.DeliveryRequestId);
+                            DeliveryRequest CustomerDeliveryDetails = db.DeliveryRequest.OrderByDescending(x => x.RequestDateTime).FirstOrDefault(x => x.RegID == user.ID && x.ID == LastBookedNumber.DeliveryRequestId);
                             result.PaymentDetails = new PaymentDetails();
-                            result.PaymentDetails.Amount = CustomerDeliveryDetails.AmountToCollect??0;
+                            result.PaymentDetails.Amount = CustomerDeliveryDetails.AmountToCollect ?? 0;
                             result.PaymentDetails.date = CustomerDeliveryDetails.RequestDateTime;
                             result.PaymentDetails.PaymentMethod = "COD";
 
-                           
+
                             if (CustomerDeliveryDetails != null)
                             {
-                                result.DeliveryCity = new DeliveryCoordinates();
-                                result.DeliveryCity.latitude = Convert.ToDouble(CustomerDeliveryDetails.Latitude);
-                                result.DeliveryCity.longitude = Convert.ToDouble(CustomerDeliveryDetails.Longitude);
+                                result.DeliveryDetails = new DeliveryDetails();
+                                result.DeliveryDetails.DeliveryCity = new DeliveryCoordinates();
+                                result.DeliveryDetails.DeliveryCity.latitude = Convert.ToDouble(CustomerDeliveryDetails.Latitude);
+                                result.DeliveryDetails.DeliveryCity.longitude = Convert.ToDouble(CustomerDeliveryDetails.Longitude);
 
 
                                 if (CustomerDeliveryDetails.TripEndedDateTime != null && CustomerDeliveryDetails.DeliveryStatusId == 5)
-                                    result.SimDeliveryStatus = "Delivered";
-                                else if (CustomerDeliveryDetails.DeliveryStatusId == 4 || CustomerDeliveryDetails.CustomerCancelationTime!=null || CustomerDeliveryDetails.DeliveryClosingReason!=null)
-                                    result.SimDeliveryStatus = "Canceled";
+                                    result.DeliveryDetails.SimDeliveryStatus = "Delivered";
+                                else if (CustomerDeliveryDetails.DeliveryStatusId == 4 || CustomerDeliveryDetails.CustomerCancelationTime != null || CustomerDeliveryDetails.DeliveryClosingReason != null)
+                                    result.DeliveryDetails.SimDeliveryStatus = "Canceled";
                                 else
-                                    result.SimDeliveryStatus = "Not yet";
+                                    result.DeliveryDetails.SimDeliveryStatus = "Not yet";
 
                                 if (CustomerDeliveryDetails.DeliveryClosingReason == 7 && CustomerDeliveryDetails.CustomerCancelationReason == "CanNotGetETA")
-                                    result.DeliveryCoverage = false;
+                                    result.DeliveryDetails.DeliveryCoverage = false;
                                 else
-                                    result.DeliveryCoverage = true;
+                                    result.DeliveryDetails.DeliveryCoverage = true;
+                                result.DeliveryDetails.DeliveryCoverage = false;
 
+                            }
+                            else
+                            {
+                                result.DeliveryDetails = null;
                             }
                         }
 
@@ -877,7 +883,7 @@ namespace LP.WSC.Micro.ExternalApisV2
 
                         // Add delivery Details 
 
-                        
+
 
                         results.Add(result);
 

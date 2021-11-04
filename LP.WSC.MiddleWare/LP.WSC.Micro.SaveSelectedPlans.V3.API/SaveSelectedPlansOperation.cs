@@ -558,15 +558,15 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             //MGM
                             try
                             {
-                                response.AddedPromotions = new List<AddedPromotions>();
-
                                 var promoForLater = db.PromoForLater.FirstOrDefault(x => x.RegID == RegID && x.IsReserved == true && x.BookedNumberID == bookednumber.ID);
 
                                 if (promoForLater != null)
                                 {
+                                    
                                     var promoCode = db.PromoCode.FirstOrDefault(x => x.ID == promoForLater.PromoCodeID && x.IsMGM == true && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                                     if (promoCode != null && promoCode.PluginCode != null)
                                     {
+                                        response.AddedPromotions = new List<AddedPromotions>();
                                         SubscribtionData subscribtionDetails = null;
                                         DateTime UserActivationDateTime;
                                         int NobillResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
@@ -576,7 +576,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                             ActivationService.ActivationServiceClient ActivatioClient = new ActivationService.ActivationServiceClient();
                                             try
                                             {
-                                                 UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
+                                                UserActivationDateTime = Convert.ToDateTime(ActivatioClient.GetActivationDateByAccountNo(accountNumber));
                                             }
                                             catch
                                             {
