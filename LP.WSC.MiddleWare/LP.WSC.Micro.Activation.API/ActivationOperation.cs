@@ -282,7 +282,19 @@ namespace LP.WSC.Micro.Activation.API
                             db.SaveChanges();
                         }
 
-                        if (SIMResult.Response.Code == 0) SIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        if (SIMResult.Response.Code == 0)
+                        {
+                            try
+                            {
+                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = UserRegistration.CustomerID.ToString(), customerjourneystatus = CRMSIMType, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = IsESIM ? "eSIM" : "normal SIM" });
+                            }
+                            catch (Exception e)
+                            {
+
+                            }
+
+                            SIMResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        }
 
                     }
 
@@ -1618,9 +1630,9 @@ namespace LP.WSC.Micro.Activation.API
                         }
 
 
-                       
-                       
-                       
+
+
+
 
 
                     }

@@ -822,17 +822,23 @@ namespace LP.WSC.Micro.ExternalApisV2
                         if (LastBookedNumber.ServicePaymentId != null)
                         {
                             result.PaymentDetails = new PaymentDetails();
-                            result.PaymentDetails.Amount = LastBookedNumber.ServicePayment.Amount ?? 0;
-                            result.PaymentDetails.date = LastBookedNumber.ServicePayment.CreationDate;
+                            var PaymentDetails = db.ServicePayment.FirstOrDefault(x => x.ID == LastBookedNumber.ServicePaymentId);
+                            result.PaymentDetails.Amount = PaymentDetails.Amount ?? 0;
+                            result.PaymentDetails.date = PaymentDetails.CreationDate;
                             result.PaymentDetails.PaymentMethod = user.ChannelID == "Web" ? "Web" : "app";
                         }
-                        else if (LastBookedNumber.DeliveryRequestId != null)
+                        if (LastBookedNumber.DeliveryRequestId != null)
                         {
                             DeliveryRequest CustomerDeliveryDetails = db.DeliveryRequest.OrderByDescending(x => x.RequestDateTime).FirstOrDefault(x => x.RegID == user.ID && x.ID == LastBookedNumber.DeliveryRequestId);
-                            result.PaymentDetails = new PaymentDetails();
-                            result.PaymentDetails.Amount = CustomerDeliveryDetails.AmountToCollect ?? 0;
-                            result.PaymentDetails.date = CustomerDeliveryDetails.RequestDateTime;
-                            result.PaymentDetails.PaymentMethod = "COD";
+
+                            if (CustomerDeliveryDetails.AmountToCollect != 0)
+                            {
+                                result.PaymentDetails = new PaymentDetails();
+                                result.PaymentDetails.Amount = CustomerDeliveryDetails.AmountToCollect ?? 0;
+                                result.PaymentDetails.date = CustomerDeliveryDetails.RequestDateTime;
+                                result.PaymentDetails.PaymentMethod = "COD";
+
+                            }
 
 
                             if (CustomerDeliveryDetails != null)
@@ -854,7 +860,7 @@ namespace LP.WSC.Micro.ExternalApisV2
                                     result.DeliveryDetails.DeliveryCoverage = false;
                                 else
                                     result.DeliveryDetails.DeliveryCoverage = true;
-                                result.DeliveryDetails.DeliveryCoverage = false;
+
 
                             }
                             else

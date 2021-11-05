@@ -123,6 +123,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember] public string Type { get; set; }
         [DataMember] public string Value { get; set; }
         [DataMember] public string PromotionCode { get; set; }
+        [DataMember] public bool IsMetrics { get; set; }
 
     }
     [Serializable]
